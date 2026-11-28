@@ -2,7 +2,7 @@
 
 Can cheap rules or a small classifier drop documents that help no patient, before they are indexed? We tested both on the VM's `documents` table (612,527 documents, 28 November 2026).
 
-**Result: no.** No approach meets both bars at once. The only safe rule drops 0.04% of the table. Every rule that drops 2% or more also drops many documents that could help a patient. The classifier finds no safe cut-off at all. So we recommend dropping nothing automatically. The `erratum` rule would be the only safe candidate.
+**Result: no.** No approach meets both bars at once. The only safe rule drops 0.04% of the table. Every rule that drops 2% or more also drops many documents that could help a patient. The classifier finds no safe cut-off at all, and a small local LLM is far too slow for the whole table. So we recommend dropping nothing automatically. The `erratum` rule would be the only safe candidate.
 
 ## Question and success criteria
 
@@ -12,6 +12,10 @@ A document is **unhelpful** if it helps no patient with any disease:
 - **Group 2, little information:** errata, corrections, and letters, comments or editorials that only react to another paper, and documents whose title and summary say nothing usable.
 
 A missing summary alone does not make a document unhelpful: if the title shows a useful paper, it is kept. Lab work about a drug patients take, regional statistics and rare patient subgroups are kept too. In doubt, keep. The full guide is in [`prefilter/labels.json`](prefilter/labels.json).
+
+Redundant documents, such as a preprint and its journal version, are out of scope: finding them means comparing documents with each other, which is deduplication, not filtering.
+
+A pre-filter can only remove part of the matching noise. In the hand judgments of #11, 18 of 58 matches are graded 0 or 1, but only one of them is unhelpful on its own. The other 17 are good papers for the wrong patient or phase, which a pre-filter cannot see.
 
 Fixed before measuring:
 
@@ -33,11 +37,11 @@ Fixed before measuring:
    - **Drops:** 300 random rule drops, plus 30 per rule where the 300 held fewer.
 3. **Labels.** An LLM proposed a label for every document. Its label counts unless a person changes it.
    - Claude Opus 5.5 labeled 938 documents, as parallel agents reading 25 documents per batch.
-   - Codex labeled 377.
+   - Codex (luna 6, medium effort) labeled 377.
    - Qwen3-4B labeled 123 under an earlier definition; 121 of them were relabeled by Claude, 2 were checked by a person.
 
    All proposals follow the definition above.
-4. **Measure.** [`scripts/prefilter.py`](https://github.com/amosproj/amos2026ws03-patient-journey-matcher/blob/897f0928d7509b9c7646c6f4d5c35127a8022b04/scripts/prefilter.py) `measure` counts the drops on the whole table and checks the labeled drop samples.
+4. **Measure.** Count the drops on the whole table and check them against the labeled drop samples.
 
 ## Results
 
@@ -68,7 +72,7 @@ Variants are only reported, not part of the rule set.
 
 The classifier ranks documents sensibly: the 10 lowest scores hold 1 document labeled keep. But at 100 drops about a quarter are keep, far from 1%. The embedding mostly captures the topic, while the guide splits on whether the topic is usable: a mouse study of a mechanism versus a mouse study of a drug patients take. Of the 700 training documents, 124 (18%) had no embedding and could not be judged at all.
 
-The fallback in the plan, a small local LLM on the classifier's uncertain band, was not built: the band holds as many keep as unhelpful documents.
+The fallback in the plan, a small local LLM on the classifier's uncertain band, was not built. The band holds as many keep as unhelpful documents, so it is not small, and a local LLM is too slow for that many documents (see [speed and cost](#speed-and-cost)).
 
 ### How common unhelpful documents are
 
@@ -76,23 +80,22 @@ In the random sample of 300, 34 documents are unhelpful (11%, 95% interval about
 
 ### Speed and cost
 
-All rules over the whole table take 0.4 seconds in Postgres. Scoring with the classifier is one dot product per document. Speed and cost were never the problem.
+All rules over the whole table take 0.4 seconds in Postgres. Scoring with the classifier is one dot product per document. Neither was the problem.
+
+A small local LLM is too slow to filter the table. Qwen3-4B took about 4 seconds per document on a Mac GPU, measured on a first run of 3 label proposals. At that speed all 612,527 documents take about 28 days, and the bar is one night on the VM's CPU, about 20 documents per second.
 
 ## Limitations
 
-- **The labels are LLM labels.** A person checked 2 of 1,317. The safety numbers are measured against Claude's judgment, not a person's. The finding is robust to this, since the gap to the bar is large (39% wrong versus 1%). A person reading the drop samples would make the numbers final.
+- **The labels are LLM labels.** A person checked 2 of 1,317. The safety numbers are measured against Claude's judgment, not a person's. The finding is robust to this, since the gap to the bar is large (39% wrong versus 1%). No person has checked the drop samples.
 - **The definition decides the result.** With "a missing summary is group 2", `no_summary` would pass easily. We chose the patient-friendly definition: "in doubt, keep" and "judge by the title".
+- **The classifier sees only half the table.** It needs the stored embeddings, which existed for 309,853 of 609,968 documents when the study began. Even a safe classifier could not judge the rest.
+
+## Proposal not adopted: a reviewed drop list
+
+Since nothing is safe to drop automatically, we also tried a drop list that a person reviews. Rules only propose drops. A person drops or keeps each one, and only a dropped document leaves the indexes and the match results. The document itself stays stored, so a drop can be undone.
+
+It was not adopted. The only safe rule drops 269 documents (0.04%). That does not justify a new table, a review screen and an extra step for every index. This is a research issue, so the study keeps no product code. If a safe rule with a larger share is found, this design is the starting point.
 
 ## Reproduce
 
-These commands run with the state of commit `897f092`, the last one that has [`scripts/prefilter.py`](https://github.com/amosproj/amos2026ws03-patient-journey-matcher/blob/897f0928d7509b9c7646c6f4d5c35127a8022b04/scripts/prefilter.py). They run against the VM's database through the SSH tunnel; all connections are read only. See `--help` for the options.
-
-```sh
-uv run --locked scripts/prefilter.py sample --set train        # then --low-score --n 200
-uv run --locked scripts/prefilter.py import-proposals FILE --model NAME
-uv run --locked scripts/prefilter.py train
-uv run --locked scripts/prefilter.py sample --set random
-uv run --locked scripts/prefilter.py measure                   # label the drop samples, then measure again
-```
-
-The labels and the results are in [`prefilter/`](prefilter/).
+The study's script, the trained classifier, a screen for reading and changing the labels, and the drop list are in commit [`897f092`](https://github.com/amosproj/amos2026ws03-patient-journey-matcher/tree/897f0928d7509b9c7646c6f4d5c35127a8022b04). The measurements only read the VM's database, through the SSH tunnel. The labels and the results are in [`prefilter/`](prefilter/).
