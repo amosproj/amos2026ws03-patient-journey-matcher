@@ -19,7 +19,7 @@ uv run crawler pubmed --topic prostate_cancer --store
 
 `--store` needs `DATABASE_URL` (see [`crawler/.env.example`](../../crawler/.env.example)) and the schema (`make db`); the crawler checks both before the crawl and exits with 2 if one is missing. Cited papers that are already stored are not fetched again. The JSON Lines on stdout stay the same.
 
-A command over several topics crawls and stores them one after another, each as a run of its own with its own row in `crawl_runs`; a query that topics share runs for each of them. So a crawl that is stopped or crashes loses only the topic it was working on, and `--resume` continues with it.
+A command over several topics crawls and stores them one after another, each as a run of its own with its own row in `crawl_runs`; a query that topics share runs for each of them. So a crawl that is stopped or crashes loses only the topic it was working on, and `--resume` continues with it. An arXiv harvest stores each month of the feed as a run instead, with the days it read in `stats.harvest`.
 
 After the crawl, a YouTube run refreshes the stored videos of its channels that expire within 15 days. Then one transaction:
 

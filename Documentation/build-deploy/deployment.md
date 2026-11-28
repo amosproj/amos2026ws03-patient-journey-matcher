@@ -74,16 +74,18 @@ On the VM:
 
 Every night a systemd timer starts one crawler container per data source (`crawler-<source>` in [`compose.yaml`](../../compose.yaml)), and in the morning `make index` adds the new documents to the indexes. Each run goes through the topics one after another, stores each when it is done and continues from that topic's last successful run (`--since auto`, see [crawler](../../crawler/README.md#run)). A topic without one, as on a new VM or with a new topic file, is crawled without a date. `--max-results` caps every query, channel or feed in every run, so it also sets the size of this first crawl. Any successful run counts, even a small one such as that of `make seed`, and a query, channel or feed added to a topic later starts from the topic's last run. To fill in such a topic, crawl it once without a date and with the results per run below (see the tasks).
 
+arXiv is harvested instead (`arxiv-harvest`): each run reads the papers that arXiv added or changed since the last run and keeps those with a term of a topic, so it needs no results per query. On a new VM and after a new topic file it reads all of arXiv again, month by month. A month that failed is read again by the next run, as is the rest of a run that stopped. Terms added to a topic count from then on; to fill them in, harvest the topic once without a date (see the tasks).
+
 | Source | Starts (UTC) | Results per run | Bound by |
 |---|---|---|---|
 | PubMed | 03:00 | 50 per query | NCBI: 3 requests/s, 5 with our key; large jobs between 21:00 and 05:00 US Eastern |
-| arXiv | 00:00 | 3 per query | 1 request every 3 s, so the run takes hours |
+| arXiv | 04:00 | Every paper added or changed since the last run that has a term of a topic | 1 request every 3 s; the first run reads all of arXiv (3.3 million records) in about four hours. After arXiv's nightly update, so no record changes while the feed is read |
 | Zenodo | 00:10 | 25 per query (one page) | 30 searches a minute |
 | YouTube | 00:30 | 50 per channel | 10,000 quota units a day. Stored videos expire after 30 days unless a run refreshes them, so it must run at least every 14 days |
 | Podcasts | 00:20 | 100 per feed | One request per feed and day |
-| Index | 06:00 | New and changed documents | arXiv allows one download every 15 s, so the first index after the first crawl takes days |
+| Index | 06:00 | New and changed documents | arXiv allows one download every 15 s, so the first index after the first crawl takes days, after the first arXiv harvest about a week |
 
-The PubMed and arXiv runs do not follow references (`--max-depth 0`): on a first crawl they would fetch millions of cited papers. The other sources have no references to follow.
+The PubMed run does not follow references (`--max-depth 0`): on a first crawl it would fetch millions of cited papers. The other sources have no references to follow.
 
 **API keys** go into `/opt/patient-journey-matcher/crawler/.env`, which the setup creates from [`crawler/.env.example`](../../crawler/.env.example). YouTube needs `YOUTUBE_API_KEY`; PubMed should have `NCBI_ENTREZ_EMAIL` and `NCBI_API_KEY`. Without a YouTube key, turn its timer off: `sudo systemctl disable --now crawler-youtube.timer`; an update of the VM turns it on again.
 
@@ -93,6 +95,7 @@ The PubMed and arXiv runs do not follow references (`--max-depth 0`): on a first
 | Log of a run | `journalctl -u crawler@pubmed`, `journalctl -u matcher-index` |
 | Crawl a source now | `sudo systemctl start --no-block crawler@pubmed` |
 | Fill in a topic | `cd /opt/patient-journey-matcher && docker compose run --rm --build crawler-pubmed pubmed --topic prostate_cancer --store --max-results 50 --max-depth 0` |
+| Fill in a topic on arXiv (about four hours; not next to the nightly arXiv run) | `cd /opt/patient-journey-matcher && docker compose run --rm --build crawler-arxiv arxiv-harvest --topic prostate_cancer --store` |
 | Stored runs | `docker exec amos-postgres psql -U amos -d patient_journey_matcher -c 'SELECT source, topics, started_at, ok, inserted FROM crawl_runs ORDER BY id DESC LIMIT 10'` |
 | Failed runs | `systemctl --failed` |
 

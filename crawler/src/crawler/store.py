@@ -29,6 +29,8 @@ __all__ = [
     "StoreReport",
     "database_url",
     "document_row",
+    "harvest_ranges",
+    "harvested_windows",
     "last_successful_runs",
     "prepare_store",
     "resume_date",
@@ -195,6 +197,75 @@ async def last_successful_runs(
     return {str(row["topic"]): row["started_at"] for row in rows}
 
 
+async def harvested_windows(url: str, topics: Sequence[str]) -> dict[str, list[tuple[date, date]]]:
+    """The windows that successful arXiv harvests read completely, per topic, as (first day,
+    last day); topics without one are left out."""
+    async with _connect(url) as connection:
+        try:
+            rows = await connection.fetch(_HARVESTED, list(topics))
+        except _DATABASE_ERRORS as error:
+            raise StoreError(f"cannot read from the database: {_describe(error)}") from error
+    windows: dict[str, list[tuple[date, date]]] = {}
+    for row in rows:
+        windows.setdefault(str(row["topic"]), []).append((row["start"], row["until"]))
+    return windows
+
+
+def harvest_ranges(
+    windows: Mapping[str, Sequence[tuple[date, date]]], topics: Sequence[str], first: date
+) -> list[tuple[date, date | None]]:
+    """The days `--since auto` lets an arXiv harvest read, as (first day, last day or None for up
+    to now): each gap since `first` (arXiv's first datestamp) in the windows that were read
+    completely for all the topics, and everything from `RESUME_OVERLAP` before the end of the
+    last of them. Without such windows for a topic, everything from `first`."""
+    covered: list[tuple[date, date]] | None = None
+    for topic in topics:
+        merged = _merge([(max(start, first), until) for start, until in windows.get(topic, [])])
+        covered = merged if covered is None else _intersect(covered, merged)
+        if not covered:
+            return [(first, None)]
+    if not covered:
+        return [(first, None)]
+    tail = max(first, covered[-1][1] - RESUME_OVERLAP)
+    ranges: list[tuple[date, date | None]] = []
+    day = first
+    for start, until in covered:
+        last = min(start, tail) - timedelta(days=1)
+        if day <= last:
+            ranges.append((day, last))
+        day = max(day, until + timedelta(days=1))
+    ranges.append((tail, None))
+    return ranges
+
+
+def _merge(intervals: Sequence[tuple[date, date]]) -> list[tuple[date, date]]:
+    """Days as sorted intervals that neither overlap nor touch."""
+    merged: list[tuple[date, date]] = []
+    for start, until in sorted(interval for interval in intervals if interval[0] <= interval[1]):
+        if merged and start <= merged[-1][1] + timedelta(days=1):
+            merged[-1] = (merged[-1][0], max(merged[-1][1], until))
+        else:
+            merged.append((start, until))
+    return merged
+
+
+def _intersect(
+    left: Sequence[tuple[date, date]], right: Sequence[tuple[date, date]]
+) -> list[tuple[date, date]]:
+    """The days in both lists of merged intervals."""
+    both: list[tuple[date, date]] = []
+    i = j = 0
+    while i < len(left) and j < len(right):
+        start, until = max(left[i][0], right[j][0]), min(left[i][1], right[j][1])
+        if start <= until:
+            both.append((start, until))
+        if left[i][1] < right[j][1]:
+            i += 1
+        else:
+            j += 1
+    return _merge(both)
+
+
 async def stored_topics(url: str, source: SourceName, arguments: Sequence[str]) -> frozenset[str]:
     """The topics that a successful run of `source` with exactly these arguments has stored,
     whenever that was: what `--resume` skips."""
@@ -251,7 +322,8 @@ async def save_result(
         for cited_id, citing_ids in result.citations.items()
         if cited_id not in collected
     }
-    stats = _json(result.stats.model_dump(mode="json"))
+    # Without the harvest counters in the runs of other commands.
+    stats = _json(result.stats.model_dump(mode="json", exclude_none=True))
     failures = _json(_storable([failure.model_dump(mode="json") for failure in result.failures]))
     async with _connect(url) as connection:
         try:
@@ -358,6 +430,14 @@ SELECT topic, max(started_at) AS started_at
 FROM crawl_runs, unnest(topics) AS topic
 WHERE source = $1 AND ok AND topic = ANY($2::text[])
 GROUP BY topic
+"""
+
+_HARVESTED = """
+SELECT topic, (stats -> 'harvest' ->> 'start')::date AS start,
+    (stats -> 'harvest' ->> 'until')::date AS until
+FROM crawl_runs, unnest(topics) AS topic
+WHERE source = 'arxiv' AND ok AND stats -> 'harvest' ->> 'until' IS NOT NULL
+    AND topic = ANY($1::text[])
 """
 
 _STORED_TOPICS = """

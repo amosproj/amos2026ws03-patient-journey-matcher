@@ -15,6 +15,7 @@ from crawler.cli import main, parser, requests_from_args
 from crawler.models import (
     CollectionResult,
     CollectionStats,
+    HarvestStats,
     RequestFailure,
     ScrapeRequest,
     SourceDocument,
@@ -1242,3 +1243,400 @@ def test_json_lines_are_utf8_whatever_the_encoding_of_stdout(
 
     stdout.flush()
     assert json.loads(buffer.getvalue().decode("utf-8"))["title"] == "γ-H2AX foci"
+
+
+def preprint(native_id: str = "2611.00001") -> SourceDocument:
+    return SourceDocument(
+        id=f"arxiv:{native_id}",
+        source=SourceName.ARXIV,
+        content_type="preprint",
+        source_id=native_id,
+        title="Prostate cancer biopsy",
+        url=f"https://arxiv.org/abs/{native_id}",
+    )
+
+
+def harvested(
+    start: date,
+    until: date | None,
+    *,
+    documents: Sequence[SourceDocument] = (),
+    failures: Sequence[RequestFailure] = (),
+    run_error: str | None = None,
+) -> CollectionResult:
+    """The result of one window of an arXiv harvest that made two requests."""
+    return CollectionResult(
+        documents=list(documents),
+        failures=list(failures),
+        run_error=run_error,
+        stats=CollectionStats(
+            seed_requests=1,
+            finished_requests=2,
+            failed_requests=len(failures),
+            documents=len(documents),
+            lookups_queued=len(documents),
+            harvest=HarvestStats(
+                start=start, until=until, records=1300, matched=len(documents), requests=2
+            ),
+        ),
+    )
+
+
+def lookup_failure(retryable: bool = True) -> RequestFailure:
+    return RequestFailure(
+        kind="lookup",
+        source=SourceName.ARXIV,
+        detail="1 ID(s): 2611.00001",
+        depth=0,
+        error="HTTPError: Page request resulted in HTTP 500",
+        retries=3 if retryable else 0,
+        retryable=retryable,
+    )
+
+
+SEPTEMBER = (date(2026, 9, 1), date(2026, 9, 30))
+OCTOBER = (date(2026, 10, 1), date(2026, 10, 31))
+NOVEMBER = (date(2026, 11, 1), None)
+
+
+class FakeHarvest:
+    """Stands in for the harvester and the database calls of `arxiv-harvest`."""
+
+    def __init__(
+        self,
+        results: Sequence[CollectionResult],
+        *,
+        windows: Sequence[Sequence[tuple[date, date | None]]] = ((OCTOBER, NOVEMBER),),
+        complete: dict[str, list[tuple[date, date]]] | None = None,
+    ) -> None:
+        self.results = list(results)
+        self.windows = [list(each) for each in windows]
+        """The windows that `months` returns, one list for each range it is asked for."""
+        self.complete = complete or {}
+        self.calls: list[str] = []
+        self.topics: list[str] = []
+        self.ranges: list[tuple[date, date | None]] = []
+        self.read: list[tuple[date, date | None, int | None]] = []
+        self.runs: list[RunInfo] = []
+        self.expire: list[bool] = []
+
+    @property
+    def start(self) -> date:
+        return self.ranges[0][0]
+
+    def install(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setattr(cli, "database_url", lambda: "postgresql://test/db")
+        monkeypatch.setattr(cli, "prepare_store", self.prepare_store)
+        monkeypatch.setattr(cli, "harvested_windows", self.harvested_windows)
+        monkeypatch.setattr(cli, "save_result", self.save_result)
+        monkeypatch.setattr(cli, "Harvester", self.harvester)
+        monkeypatch.setattr(cli, "months", self.months)
+
+    async def prepare_store(
+        self, _url: str, source: SourceName, *, load_ids: bool
+    ) -> frozenset[str]:
+        self.calls.append("prepare")
+        assert source is SourceName.ARXIV
+        assert not load_ids
+        return frozenset()
+
+    async def harvested_windows(
+        self, _url: str, topics: Sequence[str]
+    ) -> dict[str, list[tuple[date, date]]]:
+        self.calls.append("complete")
+        return {topic: windows for topic, windows in self.complete.items() if topic in topics}
+
+    def months(
+        self, start: date, _today: date, end: date | None = None
+    ) -> list[tuple[date, date | None]]:
+        self.ranges.append((start, end))
+        return self.windows.pop(0)
+
+    def harvester(self, topics: Sequence[seeds.Topic]) -> "FakeHarvest":
+        self.topics = [topic.id for topic in topics]
+        return self
+
+    def window(
+        self, start: date, until: date | None, *, budget: int | None = None
+    ) -> CollectionResult:
+        self.calls.append("window")
+        self.read.append((start, until, budget))
+        return self.results.pop(0)
+
+    async def save_result(
+        self,
+        _url: str,
+        result: CollectionResult,
+        run: RunInfo,
+        *,
+        refreshed: Sequence[SourceDocument] = (),
+        expire: bool = True,
+    ) -> StoreReport:
+        self.calls.append("save")
+        self.runs.append(run)
+        self.expire.append(expire)
+        return StoreReport(
+            run_id=len(self.runs),
+            inserted=len(result.documents),
+            changed=0,
+            unchanged=0,
+            cited=0,
+            expired=0,
+        )
+
+
+def topic_files(directory: Path) -> list[str]:
+    """A topic with terms and a field without, as `--topic` arguments."""
+    (directory / "demo_topic.yaml").write_text(TOPIC, encoding="utf-8")
+    (directory / "demo_field.yaml").write_text(FIELD, encoding="utf-8")
+    return [
+        "--topic",
+        str(directory / "demo_topic.yaml"),
+        "--topic",
+        str(directory / "demo_field.yaml"),
+    ]
+
+
+def test_arxiv_harvest_stores_each_month_as_a_run_of_the_topics_with_terms(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    fake = FakeHarvest(
+        [
+            harvested(*OCTOBER, documents=[preprint()]),
+            harvested(date(2026, 11, 1), date(2026, 11, 27)),
+        ]
+    )
+    fake.install(monkeypatch)
+    argv = ["arxiv-harvest", *topic_files(tmp_path), "--store"]
+
+    assert main(argv) == 0
+
+    output = capsys.readouterr()
+    assert fake.calls == ["prepare", "window", "save", "window", "save"]
+    assert fake.topics == ["demo_topic"]
+    assert fake.start == date(2005, 9, 16)
+    assert [(start, until) for start, until, _budget in fake.read] == [OCTOBER, NOVEMBER]
+    assert [(run.source, run.topics, run.arguments) for run in fake.runs] == [
+        (SourceName.ARXIV, ["demo_topic"], argv),
+        (SourceName.ARXIV, ["demo_topic"], argv),
+    ]
+    assert fake.expire == [False, True]
+    assert [json.loads(line)["id"] for line in output.out.splitlines()] == ["arxiv:2611.00001"]
+    assert "window 1 of 2: 2026-10-01 to 2026-10-31" in output.err
+    assert "window 2 of 2: 2026-11-01 to today" in output.err
+    assert (
+        "1300 record(s) read (0 deleted), 1 with a topic term; complete up to 2026-10-31"
+        in output.err
+    )
+    assert "looked up 1 paper(s): 1 returned, 0 not returned by arXiv" in output.err
+    assert "stored (run 1): 1 new, 0 changed, 0 unchanged" in output.err
+
+
+def test_arxiv_harvest_since_auto_goes_on_two_days_before_the_complete_months_end(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    fake = FakeHarvest(
+        [harvested(date(2026, 11, 18), date(2026, 11, 27))],
+        windows=[[(date(2026, 11, 18), None)]],
+        complete={
+            "demo_topic": [
+                (date(2005, 9, 16), date(2026, 10, 31)),
+                (date(2026, 10, 29), date(2026, 11, 20)),
+            ]
+        },
+    )
+    fake.install(monkeypatch)
+
+    assert main(["arxiv-harvest", *topic_files(tmp_path), "--since", "auto", "--store"]) == 0
+
+    assert fake.calls == ["prepare", "complete", "window", "save"]
+    assert fake.ranges == [(date(2026, 11, 18), None)]
+    assert "since auto: 2026-11-18" in capsys.readouterr().err
+
+
+def test_arxiv_harvest_since_auto_reads_the_gaps_again(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    fake = FakeHarvest(
+        [harvested(*SEPTEMBER), harvested(date(2026, 11, 18), date(2026, 11, 27))],
+        windows=[[SEPTEMBER], [(date(2026, 11, 18), None)]],
+        complete={
+            "demo_topic": [
+                (date(2005, 9, 16), date(2026, 8, 31)),
+                (date(2026, 10, 1), date(2026, 11, 20)),
+            ]
+        },
+    )
+    fake.install(monkeypatch)
+
+    assert main(["arxiv-harvest", *topic_files(tmp_path), "--since", "auto", "--store"]) == 0
+
+    assert fake.ranges == [SEPTEMBER, (date(2026, 11, 18), None)]
+    assert (
+        "since auto: 2026-11-18; 1 gap(s) read again: 2026-09-01 to 2026-09-30"
+        in capsys.readouterr().err
+    )
+
+
+def test_arxiv_harvest_since_auto_reads_all_of_arxiv_without_a_complete_harvest(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    fake = FakeHarvest([harvested(*OCTOBER), harvested(date(2026, 11, 1), date(2026, 11, 27))])
+    fake.install(monkeypatch)
+
+    assert main(["arxiv-harvest", *topic_files(tmp_path), "--since", "auto", "--store"]) == 0
+
+    assert fake.ranges == [(date(2005, 9, 16), None)]
+    assert "since auto: no complete harvest yet, so all of arXiv" in capsys.readouterr().err
+
+
+def test_a_failed_month_does_not_hold_up_the_later_ones(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    fake = FakeHarvest(
+        [
+            harvested(*OCTOBER, failures=[lookup_failure()]),
+            harvested(date(2026, 11, 1), date(2026, 11, 27)),
+        ]
+    )
+    fake.install(monkeypatch)
+
+    assert main(["arxiv-harvest", *topic_files(tmp_path), "--store"]) == 1
+
+    error = capsys.readouterr().err
+    assert fake.calls == ["prepare", "window", "save", "window", "save"]
+    assert (
+        "failed lookup arxiv (depth 0) 1 ID(s): 2611.00001: "
+        "HTTPError: Page request resulted in HTTP 500 (after 3 retries)" in error
+    )
+    assert "to be read again" in error
+    assert "1 of 2 window(s) failed; the next run reads them again" in error
+
+
+def test_a_busy_arxiv_stops_the_harvest(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    busy = "arXiv is busy or out of reach: HTTPError: HTTP Error 429: error"
+    fake = FakeHarvest(
+        [harvested(*OCTOBER, failures=[lookup_failure()], run_error=busy), harvested(*OCTOBER)]
+    )
+    fake.install(monkeypatch)
+
+    assert main(["arxiv-harvest", *topic_files(tmp_path), "--store"]) == 1
+
+    error = capsys.readouterr().err
+    assert fake.calls == ["prepare", "window", "save"]
+    assert f"window aborted: {busy}" in error
+    assert (
+        "stopped after window 1 of 2: arXiv is busy or out of reach; "
+        "the next run reads the failed windows again" in error
+    )
+
+
+def test_three_failed_months_in_a_row_stop_the_harvest(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    months_to_read = [SEPTEMBER, OCTOBER, (date(2026, 11, 1), date(2026, 11, 30)), NOVEMBER]
+    fake = FakeHarvest(
+        [harvested(*window, failures=[lookup_failure(False)]) for window in months_to_read],
+        windows=[months_to_read],
+    )
+    fake.install(monkeypatch)
+
+    assert main(["arxiv-harvest", *topic_files(tmp_path), "--store"]) == 1
+
+    assert fake.calls.count("window") == 3
+    assert "stopped after window 3 of 4: 3 windows in a row failed" in capsys.readouterr().err
+
+
+def test_arxiv_harvest_since_a_date_starts_there_and_asks_no_stored_harvest(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    fake = FakeHarvest([harvested(*OCTOBER), harvested(date(2026, 11, 1), date(2026, 11, 27))])
+    fake.install(monkeypatch)
+
+    assert main(["arxiv-harvest", *topic_files(tmp_path), "--since", "2026-10-01", "--store"]) == 0
+
+    assert fake.ranges == [(date(2026, 10, 1), None)]
+    assert "complete" not in fake.calls
+
+
+def test_arxiv_harvest_since_a_date_before_the_feed_starts_with_the_feed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    fake = FakeHarvest([harvested(*OCTOBER), harvested(date(2026, 11, 1), date(2026, 11, 27))])
+    fake.install(monkeypatch)
+
+    assert main(["arxiv-harvest", *topic_files(tmp_path), "--since", "1990-01-01"]) == 0
+
+    assert fake.ranges == [(date(2005, 9, 16), None)]
+
+
+def test_a_stopped_arxiv_harvest_stores_its_month_and_exits_with_130(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    stopped = harvested(OCTOBER[0], None, documents=[preprint()])
+    stopped.stats.unprocessed_requests = 1
+    stopped.interrupted = True
+    fake = FakeHarvest([stopped, harvested(*OCTOBER)])
+    fake.install(monkeypatch)
+
+    assert main(["arxiv-harvest", *topic_files(tmp_path), "--store"]) == 130
+
+    assert fake.calls == ["prepare", "window", "save"]
+    assert "interrupted" in capsys.readouterr().err
+
+
+def test_arxiv_harvest_gives_each_month_what_is_left_of_max_requests(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    fake = FakeHarvest([harvested(*OCTOBER), harvested(date(2026, 11, 1), date(2026, 11, 27))])
+    fake.install(monkeypatch)
+
+    assert main(["arxiv-harvest", *topic_files(tmp_path), "--max-requests", "5"]) == 0
+
+    assert [budget for _start, _until, budget in fake.read] == [5, 3]
+
+
+def test_arxiv_harvest_stops_when_max_requests_are_used_up_between_months(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    fake = FakeHarvest([harvested(*OCTOBER), harvested(date(2026, 11, 1), date(2026, 11, 27))])
+    fake.install(monkeypatch)
+
+    assert main(["arxiv-harvest", *topic_files(tmp_path), "--max-requests", "2", "--store"]) == 1
+
+    assert fake.calls == ["prepare", "window", "save"]
+    assert "stopped at --max-requests: 1 window(s) not read" in capsys.readouterr().err
+
+
+def test_arxiv_harvest_without_store_never_touches_the_database(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    def forbidden(*_args: object, **_kwargs: object) -> None:
+        raise AssertionError("the database must not be used without --store")
+
+    fake = FakeHarvest([harvested(*OCTOBER), harvested(date(2026, 11, 1), date(2026, 11, 27))])
+    fake.install(monkeypatch)
+    for name in ("database_url", "prepare_store", "harvested_windows", "save_result"):
+        monkeypatch.setattr(cli, name, forbidden)
+
+    assert main(["arxiv-harvest", *topic_files(tmp_path)]) == 0
+    assert "stored" not in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    ("argv", "message"),
+    [
+        (["arxiv-harvest", "--all-topics", "--since", "auto"], "--since auto needs --store"),
+        (["arxiv-harvest"], "one of the arguments --topic --all-topics is required"),
+    ],
+)
+def test_arxiv_harvest_needs_topics_and_since_auto_needs_store(
+    argv: list[str], message: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    with pytest.raises(SystemExit) as exit_info:
+        main(argv)
+
+    assert exit_info.value.code == 2
+    assert message in capsys.readouterr().err

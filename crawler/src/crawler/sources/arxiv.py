@@ -3,7 +3,7 @@ import re
 import time
 import urllib.request
 import xml.etree.ElementTree as ET
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from datetime import datetime
 from http.client import HTTPException
 from typing import Any
@@ -34,6 +34,10 @@ LOOKUP_BATCH_SIZE = 100
 """IDs per `id_list` query; one page of the arXiv API."""
 API_DELAY_SECONDS = 3.0
 """arXiv allows one request every three seconds, shared by its API and OAI-PMH."""
+RATE_LIMIT_PAUSE_SECONDS = 300.0
+"""The wait before a request that arXiv refused with HTTP 429 (`Rate exceeded`) is tried again.
+arXiv sends it when the service is busy, to all clients at once and without `Retry-After`;
+its staff advise trying again later, and in 2026 waits of a few seconds or minutes did not help."""
 OAI_URL = "https://oaipmh.arxiv.org/oai"
 DEFAULT_LICENCE = "arxiv-nonexclusive-1.0"
 """arXiv's own licence; also what records without a licence (1991–2003) carry."""
@@ -125,6 +129,7 @@ class ArxivScraper(BaseScraper):
         if request.source is not self.source:
             raise ValueError("arXiv scraper received a request for another source")
         if request.is_lookup:
+            self._client.page_size = LOOKUP_BATCH_SIZE
             documents = self._lookup(request.ids)
         else:
             if not request.query:
@@ -135,6 +140,8 @@ class ArxivScraper(BaseScraper):
                 max_results=request.max_results,
                 sort_by=arxiv.SortCriterion.SubmittedDate,
             )
+            # The client asks for a whole page even when fewer results are wanted.
+            self._client.page_size = min(request.max_results, LOOKUP_BATCH_SIZE)
             documents = [self.parse_result(result) for result in self._client.results(search)]
         if not self._licences:
             return documents
@@ -157,20 +164,28 @@ class ArxivScraper(BaseScraper):
                 continue
         return documents
 
+    def oai_request(self, parameters: Mapping[str, str]) -> bytes:
+        """One OAI-PMH request, three seconds after the last API or OAI-PMH request; the caller
+        handles errors."""
+        request = urllib.request.Request(
+            f"{OAI_URL}?{urlencode(parameters)}", headers={"User-Agent": USER_AGENT}
+        )
+        self._wait_for_budget()
+        try:
+            return self._fetch(request, self._timeout)
+        finally:
+            self._mark_call()
+
     def _licence(self, arxiv_id: str) -> str | None:
         """Best effort: a failed lookup leaves the licence unknown instead of failing the run."""
-        query = urlencode(
-            {
-                "verb": "GetRecord",
-                "identifier": f"oai:arXiv.org:{arxiv_id}",
-                "metadataPrefix": "arXiv",
-            }
-        )
-        request = urllib.request.Request(f"{OAI_URL}?{query}", headers={"User-Agent": USER_AGENT})
+        parameters = {
+            "verb": "GetRecord",
+            "identifier": f"oai:arXiv.org:{arxiv_id}",
+            "metadataPrefix": "arXiv",
+        }
         for attempt in range(2):
-            self._wait_for_budget()
             try:
-                return parse_licence(self._fetch(request, self._timeout))
+                return parse_licence(self.oai_request(parameters))
             except HTTPError as error:
                 retry_after = str(error.headers.get("Retry-After", "")) if error.headers else ""
                 if attempt == 0 and error.code in {429, 503} and retry_after.isdigit():
@@ -179,8 +194,6 @@ class ArxivScraper(BaseScraper):
                 logger.warning("arXiv licence lookup failed for %s: %s", arxiv_id, error)
             except (OSError, HTTPException, ET.ParseError) as error:
                 logger.warning("arXiv licence lookup failed for %s: %s", arxiv_id, error)
-            finally:
-                self._mark_call()
             return None
         return None
 

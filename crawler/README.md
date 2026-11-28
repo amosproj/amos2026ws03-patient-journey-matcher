@@ -27,6 +27,7 @@ uv run crawler pubmed "prostate cancer" --max-results 10
 uv run crawler pubmed --topic prostate_cancer
 uv run crawler pubmed --topic prostate_cancer --store   # needs DATABASE_URL and `make db`
 uv run crawler pubmed --all-topics --since auto --store   # continue from the last run
+uv run crawler arxiv-harvest --topic prostate_cancer --since 2026-11-01   # arXiv's OAI-PMH feed
 docker compose run --rm crawler-pubmed   # the scheduled run, from the repository root
 ```
 
@@ -34,6 +35,12 @@ The scheduled runs and their options: [deployment](../Documentation/build-deploy
 
 Sources: `pubmed`, `arxiv`, `zenodo`, `youtube`, `podcast`. `uv run crawler <source> --help`
 lists the options. Each output line is a `SourceDocument` (`src/crawler/models.py`).
+
+`arxiv-harvest` reads every record that arXiv added or changed since `--since` (without it, all of
+arXiv) and keeps the papers with a term of a topic in their title or abstract
+([arXiv](../Documentation/design/sources.md#notes-per-source)). With `--store` each month is a run of
+its own; `--since auto` reads the months that earlier harvests did not read completely and goes on
+from two days before the last one they did.
 
 With `--store`, several topics are crawled and stored one after another, each as a run of its
 own: a crawl that is stopped or crashes loses the topic it was working on and nothing else.
@@ -68,7 +75,7 @@ A feed may also set `language` and `trusted_because`.
 ```yaml
 id: prostate_cancer
 label: Prostate cancer
-terms: [prostate cancer, prostatic neoplasm]        # topic filter for cited papers
+terms: [prostate cancer, prostatic neoplasm]        # cited papers, arxiv-harvest
 queries: [prostate cancer, prostate cancer biopsy]  # PubMed, arXiv, Zenodo
 channels:                                           # YouTube
   - name: ZERO Prostate Cancer

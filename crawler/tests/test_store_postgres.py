@@ -20,6 +20,7 @@ from crawler.models import (
     CollectionResult,
     CollectionStats,
     FullTextLocator,
+    HarvestStats,
     QueryProvenance,
     RequestFailure,
     ScrapeRequest,
@@ -34,6 +35,7 @@ from crawler.store import (
     RunInfo,
     StoreError,
     StoreReport,
+    harvested_windows,
     last_successful_runs,
     prepare_store,
     resume_date,
@@ -453,6 +455,66 @@ def test_a_run_that_reached_max_results_moves_the_start_date(url: str) -> None:
 
     assert last == {"a": RETRIEVED + timedelta(days=1)}
     assert resume_date(last, ["a"]) == date(2026, 10, 31)
+
+
+def log_harvest(
+    url: str,
+    topics: list[str],
+    start: date,
+    until: date | None,
+    *,
+    ok: bool = True,
+    source: SourceName = SourceName.ARXIV,
+) -> None:
+    failure = RequestFailure(
+        kind="harvest",
+        source=source,
+        detail="window",
+        depth=0,
+        error="HTTPError: HTTP Error 500",
+        retries=3,
+        retryable=True,
+    )
+    result = CollectionResult(
+        documents=[],
+        failures=[] if ok else [failure],
+        stats=CollectionStats(harvest=HarvestStats(start=start, until=until)),
+    )
+    run = RunInfo(
+        source=source,
+        topics=topics,
+        arguments=["arxiv-harvest", "--all-topics", "--since", "auto", "--store"],
+        started_at=RETRIEVED,
+        finished_at=RETRIEVED + timedelta(minutes=5),
+    )
+    asyncio.run(save_result(url, result, run))
+
+
+def test_harvested_windows_are_the_complete_windows_of_successful_arxiv_harvests(
+    url: str,
+) -> None:
+    october = (date(2026, 10, 1), date(2026, 10, 31))
+    log_harvest(url, ["a", "b"], *october)
+    log_harvest(url, ["a"], date(2026, 11, 1), date(2026, 11, 20))
+    log_harvest(url, ["a"], date(2026, 11, 1), None)  # not complete
+    log_harvest(url, ["b"], date(2026, 11, 1), date(2026, 11, 20), ok=False)
+    log_harvest(url, ["b"], date(2026, 11, 1), date(2026, 11, 20), source=SourceName.PUBMED)
+    log_run(url, ["c"], RETRIEVED, source=SourceName.ARXIV)  # a search, no harvest
+
+    windows = asyncio.run(harvested_windows(url, ["a", "b", "c"]))
+
+    assert {topic: sorted(found) for topic, found in windows.items()} == {
+        "a": [october, (date(2026, 11, 1), date(2026, 11, 20))],
+        "b": [october],
+    }
+
+
+def test_runs_of_other_commands_store_no_harvest_counters(url: str) -> None:
+    log_run(url, ["a"], RETRIEVED)
+
+    [run] = query(url, "SELECT stats FROM crawl_runs")
+    assert "harvest" not in run["stats"]
+    assert run["stats"]["documents"] == 0
 
 
 def test_stored_topics_are_those_of_successful_runs_with_the_same_arguments(url: str) -> None:

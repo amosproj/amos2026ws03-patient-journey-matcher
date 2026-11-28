@@ -128,11 +128,12 @@ UNIT
   timers+=("$1.timer")
 }
 
-# One run of crawler-<source> from compose.yaml; stdout only repeats the stored documents.
+# One run of crawler-<source> from compose.yaml; stdout only repeats the stored documents, the
+# summary and the errors on stderr go to the journal.
 # Stopping the unit ends the docker client, not the container. So the container has a fixed
 # name: a start removes one that was left behind, and a stop sends it Ctrl+C, on which the
-# crawler finishes the request at work and stores what it has (killed after 120 s). 130 is
-# the exit code of a stopped client and of a stopped crawler: no failure.
+# crawler stores what it has (killed after 120 s). 130 is the exit code of a stopped client and
+# of a stopped crawler: no failure.
 cat > /etc/systemd/system/crawler@.service <<UNIT
 [Unit]
 Description=Crawl %i (Documentation/build-deploy/deployment.md)
@@ -149,9 +150,12 @@ ExecStopPost=-/bin/sh -c '/usr/bin/docker stop -s INT -t 120 crawler-%i >/dev/nu
 TimeoutStopSec=150
 SuccessExitStatus=130
 StandardOutput=null
+StandardError=journal
 UNIT
-# Daily in UTC, a few minutes apart; PubMed in NCBI's off-peak hours (21:00-05:00 US Eastern).
-for entry in pubmed=03:00 arxiv=00:00 zenodo=00:10 youtube=00:30 podcast=00:20; do
+# Daily in UTC, a few minutes apart; PubMed in NCBI's off-peak hours (21:00-05:00 US Eastern);
+# arXiv after its nightly update, which follows the announcements at 20:00 US Eastern: records
+# that change while the feed is read can shift its pages.
+for entry in pubmed=03:00 arxiv=04:00 zenodo=00:10 youtube=00:30 podcast=00:20; do
   name=${entry%%=*}
   timer "crawler-$name" "*-*-* ${entry#*=}:00 UTC" "crawler@$name.service" "Daily $name crawl"
 done

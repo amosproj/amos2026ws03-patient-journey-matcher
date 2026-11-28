@@ -35,7 +35,9 @@ How the full texts are read: [keyword matching](keyword-matching.md#full-texts).
 - Errors only warn; the record is stored without the link.
 
 **arXiv**
-- `--since` filters by the submission date, so new versions of older papers are missed.
+- The scheduled run (`arxiv-harvest`) reads arXiv's OAI-PMH feed: every record added or changed since a day, new versions included, 1,300 per request. It keeps a paper if its title or abstract has a term of a topic. A term of one word counts only next to a clinical word such as `patients`, an abbreviation only in capitals, so that `depression` in astrophysics and the `Nash` of game theory are left out. The metadata then comes from the search API, 100 papers per request, the licence from the feed.
+- A search (`arxiv`) filters `--since` by the submission date, so new versions of older papers are missed.
+- arXiv answers HTTP 429 to all its clients when it is busy; the crawler waits five minutes before it tries again.
 - References come from Semantic Scholar.
 
 **Zenodo**
@@ -70,7 +72,7 @@ Shared per key or host by the crawler and the indexer.
 | Budget | Limit | Used by |
 |---|---|---|
 | NCBI E-utilities | 5 requests a second with our key, 3 without | PubMed crawler and its references |
-| arXiv API and OAI-PMH | 1 request every 3 s | arXiv crawler, one licence lookup per paper included |
+| arXiv API and OAI-PMH | 1 request every 3 s | arXiv crawler; a search adds one licence lookup per paper |
 | arxiv.org pages | `Crawl-delay: 15` in its robots.txt | Indexer |
 | Zenodo | 30 searches a minute; the indexer fetches one file a second | Crawler, indexer |
 | YouTube Data API | 10,000 units a day | Crawler |

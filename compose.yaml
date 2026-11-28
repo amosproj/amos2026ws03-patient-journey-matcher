@@ -39,9 +39,11 @@ services:
   crawler-pubmed:
     <<: *crawler
     command: [pubmed, --all-topics, --since, auto, --store, --max-results, "50", --max-depth, "0"]
+  # arXiv's OAI-PMH feed instead of searches: every paper with a term of a topic. The first run
+  # reads all of arXiv, about four hours; the next run reads again what failed or was left.
   crawler-arxiv:
     <<: *crawler
-    command: [arxiv, --all-topics, --since, auto, --store, --max-results, "3", --max-depth, "0"]
+    command: [arxiv-harvest, --all-topics, --since, auto, --store]
   crawler-zenodo:
     <<: *crawler
     command: [zenodo, --all-topics, --since, auto, --store, --max-results, "25"]
