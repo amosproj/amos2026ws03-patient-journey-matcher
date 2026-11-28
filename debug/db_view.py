@@ -188,7 +188,7 @@ def document_filter(params: dict[str, list[str]], indexed: bool) -> tuple[str, l
             states = FULL_TEXT_FILTERS.get(full_text)
             if states is None:
                 raise ValueError("Unknown full-text state")
-            conditions.append(f"{document_full_text()} = ANY ({arg(states)}::text[])")
+            conditions.append(f"{DOCUMENT_FULL_TEXT} = ANY ({arg(states)}::text[])")
         if detail:
             conditions.append(
                 "EXISTS (SELECT FROM keyword.full_texts AS f"
@@ -200,7 +200,7 @@ def document_filter(params: dict[str, list[str]], indexed: bool) -> tuple[str, l
 async def db_documents(connection: Any, params: dict[str, list[str]]) -> dict[str, Any]:
     indexed = await has_keyword_index(connection)
     where, args = document_filter(params, indexed)
-    state = document_full_text() if indexed else "NULL::text"
+    state = DOCUMENT_FULL_TEXT if indexed else "NULL::text"
     sort = DOCUMENT_SORTS.get(first(params, "sort") or "changed")
     if sort is None:
         raise ValueError("Unknown sort column")
@@ -268,9 +268,8 @@ async def db_titles(connection: Any, ids: list[str]) -> dict[str, Any]:
     return {"rows": rows}
 
 
-def index_current() -> str:
-    """An index row `i` holds the current version of its document `d` (`toIndex` in @matcher/db)."""
-    return f"i.document_changed_at = date_trunc('milliseconds', {version('d')})"
+INDEX_CURRENT = f"i.document_changed_at = date_trunc('milliseconds', {version('d')})"
+"""An index row `i` holds the current version of its document `d` (`toIndex` in @matcher/db)."""
 
 
 async def document_index(connection: Any, document_id: str) -> dict[str, Any] | None:
@@ -279,7 +278,7 @@ async def document_index(connection: Any, document_id: str) -> dict[str, Any] | 
         return None
     metadata = await fetch_json(
         connection,
-        f"""SELECT i.content, {index_current()} AS current
+        f"""SELECT i.content, {INDEX_CURRENT} AS current
             FROM keyword.documents AS i JOIN documents AS d ON d.id = i.document_id
             WHERE i.document_id = $1""",
         document_id,
@@ -288,7 +287,7 @@ async def document_index(connection: Any, document_id: str) -> dict[str, Any] | 
     full_text = await fetch_json(
         connection,
         f"""SELECT i.status, i.detail, i.url, i.media_type, i.words, i.fetched_at,
-                   {index_current()} AS current,
+                   {INDEX_CURRENT} AS current,
                    (SELECT count(DISTINCT word) FROM {words}) AS distinct_words,
                    (SELECT coalesce(jsonb_agg(top ORDER BY top.count DESC, top.word), '[]')
                     FROM (SELECT word, count(*) AS count FROM {words}
@@ -460,14 +459,11 @@ async def db_table(connection: Any, params: dict[str, list[str]]) -> dict[str, A
     }
 
 
-def document_full_text() -> str:
-    """The full-text state of a row of the documents table."""
-    return (
-        f"coalesce((SELECT {full_text_state('f', 'documents')} FROM keyword.full_texts AS f"
-        " WHERE f.document_id = documents.id), 'new')"
-    )
-
-
+DOCUMENT_FULL_TEXT = (
+    f"coalesce((SELECT {full_text_state('f', 'documents')} FROM keyword.full_texts AS f"
+    " WHERE f.document_id = documents.id), 'new')"
+)
+"""The full-text state of a row of the documents table."""
 FULL_TEXT_FILTERS = {
     "indexed": ["indexed"],
     "skipped": ["skipped"],

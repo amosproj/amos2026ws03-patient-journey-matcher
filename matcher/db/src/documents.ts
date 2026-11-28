@@ -81,22 +81,12 @@ export interface Queryable {
   ): Promise<QueryResult<Row>>;
 }
 
-/**
- * Reads `documents`, which only the crawler writes. Expired rows count as gone. A document whose
- * drop a person accepted (`document_drops`, #92) is given to the indexes without its text, and
- * left out of match results.
- */
+/** Reads `documents`, which only the crawler writes. Expired rows count as gone. */
 export interface DocumentStore {
   /** The document, or `undefined` if it is not stored. */
   getDocument(id: string): Promise<DocumentRow | undefined>;
-  /**
-   * The stored documents among `ids`, in the order of `ids`; unknown IDs are left out, and with
-   * `withoutDrops` also the accepted drops.
-   */
-  getDocuments(
-    ids: readonly string[],
-    options?: { withoutDrops?: boolean },
-  ): Promise<DocumentRow[]>;
+  /** The stored documents among `ids`, in the order of `ids`; unknown IDs are left out. */
+  getDocuments(ids: readonly string[]): Promise<DocumentRow[]>;
   /**
    * Documents that an index has not seen or that changed since, oldest change first.
    * `indexTable` has one row per indexed document: `document_id` and the
@@ -138,52 +128,24 @@ const COLUMNS = [
   "changed_at",
 ] as const satisfies readonly (keyof DocumentRow)[];
 
-// What an index reads of an accepted drop `dr`: no text, so every index stores an empty entry.
-const EMPTIED: Partial<Record<(typeof COLUMNS)[number], string>> = {
-  title: "''",
-  summary: "NULL",
-  subjects: "'[]'::jsonb",
-  full_text: "'[]'::jsonb",
-};
-
-/**
- * The columns of a document `d`, with `changed` as its `changed_at`; with `drops`, the text of an
- * accepted drop `dr` is emptied.
- */
-function selectDocument(changed = "d.changed_at", drops = false): string {
-  return COLUMNS.map((column) => {
-    const emptied = EMPTIED[column];
-    if (drops && emptied) {
-      return `CASE WHEN dr.status = 'accepted' THEN ${emptied} ELSE d.${column} END AS ${column}`;
-    }
+/** The columns of a document `d`, with `changed` as its `changed_at`. */
+function selectDocument(changed = "d.changed_at"): string {
+  return COLUMNS.map((column) =>
     // As text: pg would turn a `date` into a JavaScript Date at local midnight.
-    return column === "published_at"
+    column === "published_at"
       ? "d.published_at::text AS published_at"
       : column === "changed_at"
         ? `${changed} AS changed_at`
-        : `d.${column}`;
-  }).join(", ");
+        : `d.${column}`,
+  ).join(", ");
 }
 
 const SELECT_DOCUMENT = selectDocument();
 
 // The version of a document `d` for its indexes: its last change, or the time the transcription
-// job stored its transcript, or the time a drop `dr` took effect (accepted, or undone after it was
-// accepted), whichever is latest, so that every index reads the transcript or the emptied text.
-const TRANSCRIPT_READ = `(SELECT t.read_at FROM transcripts AS t
-  WHERE t.document_id = d.id AND t.status <> 'failed')`;
-
-function version(drops: boolean): string {
-  return drops
-    ? `greatest(d.changed_at, ${TRANSCRIPT_READ}, dr.effect_at)`
-    : `greatest(d.changed_at, ${TRANSCRIPT_READ})`;
-}
-
-// The drop list is a table of its own (db/init/05-document-drops.sql); a database that does not
-// have it yet works as before.
-const DROPS_EXIST =
-  "SELECT to_regclass('document_drops') IS NOT NULL AS exists";
-const JOIN_DROPS = "LEFT JOIN document_drops AS dr ON dr.document_id = d.id";
+// job stored its transcript, if later, so that every index reads the transcript.
+const VERSION = `greatest(d.changed_at, (SELECT t.read_at FROM transcripts AS t
+  WHERE t.document_id = d.id AND t.status <> 'failed'))`;
 
 // The next store run deletes rows past `expires_at`; until then they must not be used.
 const NOT_EXPIRED = "(d.expires_at IS NULL OR d.expires_at > now())";
@@ -200,28 +162,12 @@ function tableName(name: string): string {
 }
 
 export function createDocumentStore(db: Queryable): DocumentStore {
-  // Once the table exists it stays; until then every call checks again, so a long-running server
-  // sees a table applied after it started, and a failed check is not kept.
-  let dropsExist = false;
-  const hasDrops = async () => {
-    if (!dropsExist) {
-      const { rows } = await db.query<{ exists: boolean }>(DROPS_EXIST);
-      dropsExist = rows[0]?.exists === true;
-    }
-    return dropsExist;
-  };
-
-  async function getDocuments(
-    ids: readonly string[],
-    options: { withoutDrops?: boolean } = {},
-  ): Promise<DocumentRow[]> {
+  async function getDocuments(ids: readonly string[]): Promise<DocumentRow[]> {
     if (ids.length === 0) return [];
-    const withoutDrops = options.withoutDrops === true && (await hasDrops());
     const { rows } = await db.query<DocumentRow>(
       `SELECT ${SELECT_DOCUMENT}
-       FROM documents AS d ${withoutDrops ? JOIN_DROPS : ""}
+       FROM documents AS d
        WHERE d.id = ANY($1::text[]) AND ${NOT_EXPIRED}
-         ${withoutDrops ? "AND dr.status IS DISTINCT FROM 'accepted'" : ""}
        ORDER BY array_position($1::text[], d.id)`,
       [ids],
     );
@@ -242,20 +188,16 @@ export function createDocumentStore(db: Queryable): DocumentStore {
           `limit must be a positive whole number, not ${limit}`,
         );
       }
-      tableName(indexTable); // refused before the database is asked anything
-      const drops = await hasDrops();
       const { rows } = await db.query<DocumentRow>(
-        `SELECT ${selectDocument(version(drops), drops)} ${toIndex(indexTable, drops)}
-         ORDER BY d.changed_at, d.id LIMIT $1`,
+        `SELECT ${selectDocument(VERSION)} ${toIndex(indexTable)} ORDER BY d.changed_at, d.id LIMIT $1`,
         [limit ?? null],
       );
       return rows;
     },
 
     async countToIndex(indexTable) {
-      tableName(indexTable);
       const { rows } = await db.query<{ count: number }>(
-        `SELECT count(*)::int AS count ${toIndex(indexTable, await hasDrops())}`,
+        `SELECT count(*)::int AS count ${toIndex(indexTable)}`,
       );
       return rows[0]?.count ?? 0;
     },
@@ -268,12 +210,11 @@ export function createDocumentStore(db: Queryable): DocumentStore {
  * late. In milliseconds, as a JavaScript Date holds no more, so an indexer can store the
  * `changed_at` it read.
  */
-function toIndex(indexTable: string, drops: boolean): string {
+function toIndex(indexTable: string): string {
   return `FROM documents AS d
           LEFT JOIN ${tableName(indexTable)} AS i ON i.document_id = d.id
-          ${drops ? JOIN_DROPS : ""}
           WHERE (i.document_id IS NULL
-                 OR i.document_changed_at IS DISTINCT FROM date_trunc('milliseconds', ${version(drops)}))
+                 OR i.document_changed_at IS DISTINCT FROM date_trunc('milliseconds', ${VERSION}))
             AND ${NOT_EXPIRED}`;
 }
 

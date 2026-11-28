@@ -5,8 +5,7 @@ crawler's uv environment and only uses the crawler's public Python API (`run_req
 with its factory and sleep hooks, `crawler.store` for `--store`), asyncpg and the standard
 library, so the crawler needs nothing extra for it. The database view only reads, except when
 the user empties tables and types the database name to confirm, and when the Index overview sets
-how many audio files the transcription job reads at once. The Pre-filter screen saves labels to
-research/prefilter/labels.json, never to the database.
+how many audio files the transcription job reads at once.
 
 The matcher is TypeScript, so its logic stays there: the Index screens start the indexer job
 (`matcher/indexer`) as a child process, for every approach or one, and read its tables, and the
@@ -47,7 +46,6 @@ from common import (
     first,
     refresh_env,
     run_db,
-    string_list,
 )
 from db_view import (
     db_document,
@@ -75,14 +73,6 @@ from indexing import (
 )
 from info import info, probe, topic_detail
 from matching import graph_meta, graph_normalize, load_journey, match, match_meta, source
-from prefilter import (
-    db_prefilter_documents,
-    prefilter_drops,
-    prefilter_labels,
-    prefilter_results,
-    save_prefilter_drops,
-    save_prefilter_label,
-)
 from runs import (
     EventLogHandler,
     Run,
@@ -111,6 +101,15 @@ WEB_TYPES = {
 }
 ALLOWED_HOSTS: set[str] = set()
 """`Host` header values of this server, set in main(); other hosts are DNS rebinding."""
+
+
+def string_list(body: dict[str, Any], key: str, limit: int) -> list[str]:
+    values = body.get(key)
+    if not isinstance(values, list) or not all(isinstance(value, str) for value in values):
+        raise ValueError(f"{key} must be a list of texts")
+    if len(values) > limit:
+        raise ValueError(f"At most {limit} {key}")
+    return values
 
 
 # ── Docs screen: the Markdown files of the checkout, and the files they show ──────
@@ -340,12 +339,6 @@ class Handler(BaseHTTPRequestHandler):
             params = parse_qs(url.query)
             kind, name, score = (first(params, key) for key in ("kind", "name", "min_score"))
             self.send_result(lambda: graph_normalize(kind, name, score))
-        elif path == "/api/prefilter/results":
-            self.send_result(prefilter_results)
-        elif path == "/api/prefilter/drops":
-            self.send_db(lambda connection: prefilter_drops(connection, parse_qs(url.query)))
-        elif path == "/api/prefilter/labels":
-            self.send_result(lambda: prefilter_labels(parse_qs(url.query)))
         elif path == "/api/match/meta":
             self.send_json(match_meta())
         elif path == "/api/info":
@@ -400,11 +393,8 @@ class Handler(BaseHTTPRequestHandler):
             "/api/index/terms",
             "/api/index/transcription",
             "/api/db/titles",
-            "/api/prefilter/documents",
-            "/api/prefilter/drops",
             "/api/match",
             "/api/match/source",
-            "/api/prefilter/label",
         ):
             try:
                 body = self.read_json()
@@ -426,16 +416,6 @@ class Handler(BaseHTTPRequestHandler):
                 )
             elif path == "/api/match/source":
                 self.send_result(lambda: source(body))
-            elif path == "/api/prefilter/label":
-                self.send_result(lambda: save_prefilter_label(body))
-            elif path == "/api/prefilter/drops":
-                self.send_db(lambda connection: save_prefilter_drops(connection, body), write=True)
-            elif path == "/api/prefilter/documents":
-                self.send_db(
-                    lambda connection: db_prefilter_documents(
-                        connection, string_list(body, "ids", 500)
-                    )
-                )
             elif path == "/api/db/titles":
                 self.send_db(
                     lambda connection: db_titles(connection, string_list(body, "ids", 5000))

@@ -35,14 +35,12 @@ function answer(json: unknown) {
   return { status: 200, body: new TextEncoder().encode(JSON.stringify(json)) };
 }
 
-// Schema creation, the check for the drop list (#92), one batch, its upserts, then no more
-// changed documents.
+// Schema creation, one batch, its upserts, then no more changed documents.
 function batch(rows: unknown[] = documents) {
   return {
     query: vi
       .fn()
       .mockResolvedValueOnce({ rows: [] })
-      .mockResolvedValueOnce({ rows: [{ exists: false }] })
       .mockResolvedValueOnce({ rows })
       .mockResolvedValue({ rows: [] }),
   };
@@ -64,7 +62,7 @@ test("indexes the matching PMID, keeps entity-only papers and never requests ano
   expect(new URL(get.mock.calls[0][0]).searchParams.get("pmids")).toBe(
     "32343890,2",
   );
-  const rows = JSON.parse(db.query.mock.calls[3][1][0]);
+  const rows = JSON.parse(db.query.mock.calls[2][1][0]);
   expect(rows[0]).toMatchObject({
     id: documents[0].id,
     changed: changed.toISOString(),
@@ -106,7 +104,7 @@ test("only missing PubMed records are scheduled for retry", async () => {
   await createGraphIndexer(db, async () => answer({ PubTator3: [] })).index(
     () => {},
   );
-  const rows = JSON.parse(db.query.mock.calls[3][1][0]);
+  const rows = JSON.parse(db.query.mock.calls[2][1][0]);
   expect(rows).toHaveLength(documents.length);
   for (const row of rows)
     expect(row).toMatchObject({ entities: {}, relations: [] });
@@ -130,7 +128,7 @@ test("a bad paper and an unrecognized PMID do not discard the rest of the export
       ],
     }),
   ).index(log);
-  const rows = JSON.parse(db.query.mock.calls[3][1][0]);
+  const rows = JSON.parse(db.query.mock.calls[2][1][0]);
   expect(rows[0]).toMatchObject({
     retry: false,
     entities: { "mesh:D011471": { inTitle: true } },
@@ -147,7 +145,7 @@ test.each([400, 404])(
   async (status) => {
     const db = batch();
     await createGraphIndexer(db, async () => ({ status })).index(() => {});
-    const rows = JSON.parse(db.query.mock.calls[3][1][0]);
+    const rows = JSON.parse(db.query.mock.calls[2][1][0]);
     expect(rows.map((row: { retry: boolean }) => row.retry)).toEqual([
       true,
       true,
@@ -225,7 +223,7 @@ test("oversized combined exports retain every paper that fits individually", asy
       PubTator3: [{ ...exportDocument, id: ids[0], pmid: ids[0] }],
     });
   }).index(log);
-  const rows = JSON.parse(db.query.mock.calls[3][1][0]);
+  const rows = JSON.parse(db.query.mock.calls[2][1][0]);
   for (const row of rows.slice(0, 2)) {
     expect(row.retry).toBe(false);
     expect(row.entities).toHaveProperty("mesh:D011471");
@@ -265,7 +263,7 @@ test.each([
   async (get) => {
     const db = batch();
     await expect(createGraphIndexer(db, get).index(() => {})).rejects.toThrow();
-    expect(db.query).toHaveBeenCalledTimes(3);
+    expect(db.query).toHaveBeenCalledTimes(2);
   },
 );
 

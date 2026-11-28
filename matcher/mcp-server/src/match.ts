@@ -86,11 +86,8 @@ export function createMatchService(
             );
           },
         });
-        // A person's accepted drop (#92) is never shown, even before the indexes ran again; until
-        // that run, a match can have fewer results than `limit`.
         const documents = await store.getDocuments(
           hits.map((hit) => hit.documentId),
-          { withoutDrops: true },
         );
         const result: MatchResult = {
           ...answer,

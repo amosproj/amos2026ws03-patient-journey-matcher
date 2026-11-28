@@ -138,7 +138,6 @@ def run_db(
             message = URL_PASSWORD.sub(r"\1<redacted>@", describe_error(error))
             raise DbUnavailable(message, connection_hint(error)) from error
         try:
-            await note_drops_table(connection)
             return await query(connection)
         finally:
             await connection.close()
@@ -175,15 +174,6 @@ def page(params: dict[str, list[str]]) -> tuple[int, int]:
     return min(max(limit, 1), 500), max(offset, 0)
 
 
-def string_list(body: dict[str, Any], key: str, limit: int) -> list[str]:
-    values = body.get(key)
-    if not isinstance(values, list) or not all(isinstance(value, str) for value in values):
-        raise ValueError(f"{key} must be a list of texts")
-    if len(values) > limit:
-        raise ValueError(f"At most {limit} {key}")
-    return values
-
-
 async def has_keyword_index(connection: Any) -> bool:
     """Whether the keyword indexer has created its tables (`make index`)."""
     return bool(
@@ -194,31 +184,14 @@ async def has_keyword_index(connection: Any) -> bool:
     )
 
 
-DROPS_EXIST = "SELECT to_regclass('document_drops') IS NOT NULL"
-DROPS_TABLE = False
-"""Whether the database has the drop list of #92 (db/init/05-document-drops.sql); `run_db` checks
-it before every query, so the version below matches the matcher's on old and new databases."""
-
-
-async def note_drops_table(connection: Any) -> None:
-    global DROPS_TABLE
-    DROPS_TABLE = bool(await connection.fetchval(DROPS_EXIST))
-
-
 def version(document: str) -> str:
-    """The version of `document` for its indexes: its last change, a later stored transcript, or
-    the time a person's drop took effect, whichever is latest.
+    """The version of `document` for its indexes: its last change, or a later stored transcript.
 
     `VERSION` in matcher/db/src/documents.ts.
     """
-    drop = (
-        f", (SELECT dr.effect_at FROM document_drops AS dr WHERE dr.document_id = {document}.id)"
-        if DROPS_TABLE
-        else ""
-    )
     return (
         f"greatest({document}.changed_at, (SELECT t.read_at FROM transcripts AS t"
-        f" WHERE t.document_id = {document}.id AND t.status <> 'failed'){drop})"
+        f" WHERE t.document_id = {document}.id AND t.status <> 'failed'))"
     )
 
 
