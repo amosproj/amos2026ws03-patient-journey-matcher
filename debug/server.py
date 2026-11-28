@@ -545,8 +545,10 @@ def main() -> None:
     print(f"Debug UI: http://{arguments.host}:{arguments.port}", flush=True)
     print(f"Crawler .env: {ENV_FILE} ({'found' if ENV_FILE.exists() else 'missing'})", flush=True)
     # A stop (make debug-ai, systemd) or a closed terminal also stops the encoder it started.
-    for stopping in (signal.SIGTERM, signal.SIGHUP):
-        signal.signal(stopping, interrupt)
+    # Windows has no SIGHUP.
+    for stopping in ("SIGTERM", "SIGHUP"):
+        if hasattr(signal, stopping):
+            signal.signal(getattr(signal, stopping), interrupt)
     try:
         with contextlib.suppress(KeyboardInterrupt):
             server.serve_forever()
