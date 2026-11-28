@@ -12,6 +12,12 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 PROPOSAL = {"label": "unhelpful", "group": 1, "reason": "cell lines only", "model": "m"}
+PARTS = ("common", "db_view", "encoder", "indexing", "info", "matching", "prefilter", "runs")
+
+
+def part(name):
+    """A module of the server the fixture loaded; its functions look up names there."""
+    return sys.modules[name]
 
 
 def entry(document_id, sets, label=None, group=None, proposal=None):
@@ -29,13 +35,15 @@ def entry(document_id, sets, label=None, group=None, proposal=None):
 
 @pytest.fixture
 def server(monkeypatch, tmp_path):
+    for name in PARTS:  # fresh modules, so no state of one test reaches the next
+        monkeypatch.delitem(sys.modules, name, raising=False)
     spec = importlib.util.spec_from_file_location(
         "debug_prefilter_test_server", ROOT / "debug/server.py"
     )
     module = importlib.util.module_from_spec(spec)
     monkeypatch.setitem(sys.modules, spec.name, module)
     spec.loader.exec_module(module)
-    monkeypatch.setattr(module, "PREFILTER_DIR", tmp_path)
+    monkeypatch.setattr(part("prefilter"), "PREFILTER_DIR", tmp_path)
     return module
 
 
@@ -53,11 +61,12 @@ def labels_file(tmp_path):
 
 
 def test_status_compares_the_label_with_the_proposal(server):
-    assert server.prefilter_status(entry("a", [], proposal=PROPOSAL)) == "unchecked"
-    assert server.prefilter_status(entry("a", [], "unhelpful", 1, PROPOSAL)) == "accepted"
-    assert server.prefilter_status(entry("a", [], "unhelpful", 2, PROPOSAL)) == "changed"
-    assert server.prefilter_status(entry("a", [], "keep", proposal=PROPOSAL)) == "changed"
-    assert server.prefilter_status(entry("a", [], "keep")) == "changed"
+    status = part("prefilter").prefilter_status
+    assert status(entry("a", [], proposal=PROPOSAL)) == "unchecked"
+    assert status(entry("a", [], "unhelpful", 1, PROPOSAL)) == "accepted"
+    assert status(entry("a", [], "unhelpful", 2, PROPOSAL)) == "changed"
+    assert status(entry("a", [], "keep", proposal=PROPOSAL)) == "changed"
+    assert status(entry("a", [], "keep")) == "changed"
 
 
 def test_labels_filter_by_set_and_status(server, labels_file):
@@ -151,13 +160,13 @@ def test_save_label_keeps_the_proposal(server, labels_file):
 
 
 def test_parallel_saves_keep_both_labels(server, labels_file):
-    original = server.prefilter_write
+    original = part("prefilter").prefilter_write
 
     def slow_write(path, data):  # widen the window between reading and writing
         time.sleep(0.05)
         original(path, data)
 
-    server.prefilter_write = slow_write
+    part("prefilter").prefilter_write = slow_write
     threads = [
         threading.Thread(
             target=server.save_prefilter_label,
@@ -295,9 +304,9 @@ def test_version_follows_an_accepted_drop_like_the_matcher(server, url):
     )
 
     async def versions(connection):
-        await server.note_drops_table(connection)
+        await part("common").note_drops_table(connection)
         return await connection.fetchrow(
-            f"SELECT {server.version('d')} AS version, d.changed_at, dr.effect_at"
+            f"SELECT {part('common').version('d')} AS version, d.changed_at, dr.effect_at"
             " FROM documents d JOIN document_drops dr ON dr.document_id = d.id"
         )
 
@@ -317,8 +326,8 @@ def test_drops_without_the_table(server, url):
         )
 
     async def version(connection):
-        await server.note_drops_table(connection)
-        return await connection.fetchval(f"SELECT {server.version('d')} FROM documents d")
+        await part("common").note_drops_table(connection)
+        return await connection.fetchval(f"SELECT {part('common').version('d')} FROM documents d")
 
     assert on(url, version) is not None
 
