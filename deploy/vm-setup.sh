@@ -160,6 +160,8 @@ for entry in pubmed=03:00 arxiv=05:30 zenodo=00:10 youtube=00:30 podcast=00:20; 
   name=${entry%%=*}
   timer "crawler-$name" "*-*-* ${entry#*=}:00 UTC" "crawler@$name.service" "Daily $name crawl"
 done
+# Weekly, at the weekend and away from the nightly PubMed run, which shares the NCBI key.
+timer crawler-pubmed-refresh "Sun *-*-* 12:00:00 UTC" crawler@pubmed-refresh.service "Weekly PubMed refresh"
 
 cat > /etc/systemd/system/matcher-index.service <<UNIT
 [Unit]

@@ -30,6 +30,8 @@ After the crawl, a YouTube run refreshes the stored videos of its channels that 
 
 Storing is tried again for two minutes, so a database that restarts costs nothing. If it still fails, nothing of the run is stored, the crawl stops, `storing failed` goes to stderr and the exit code is 1.
 
+`pubmed-refresh` ([data sources](sources.md#notes-per-source)) only updates stored rows whose content changed and leaves `found_by` as it is; an unchanged row keeps its `retrieved_at` and `changed_at`.
+
 ## Documents
 
 [`db/init/02-documents.sql`](../../db/init/02-documents.sql) defines `documents`, one row per record; [`03-crawl-runs.sql`](../../db/init/03-crawl-runs.sql) defines the run log. PMC and OpenAlex have no rows of their own; they add full-text links to PubMed rows ([data sources](sources.md)).
@@ -105,7 +107,7 @@ The last run per data source: `SELECT DISTINCT ON (source) * FROM crawl_runs ORD
 ## Limits
 
 - Expired rows are deleted by the next store run. YouTube rows stay while their channels are crawled with `--store` at least every two weeks and the videos stay public.
-- Stored cited papers are not refreshed; search results are.
+- Stored cited papers are not refreshed, apart from recent PubMed records that may gain MeSH terms or a PMC full text; search results are.
 - YouTube rows have no `venue`, and a few rows have no `title` (shown as `Untitled`).
 
 ## Graph index

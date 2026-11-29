@@ -14,16 +14,20 @@ from typing import Any
 
 import asyncpg
 from dotenv import dotenv_values
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, JsonValue
 
-from crawler.models import CollectionResult, SourceDocument, SourceName
+from crawler.models import CollectionResult, FullTextLocator, SourceDocument, SourceName
 from crawler.runner import ENV_FILE
+from crawler.sources.pmc import EXTRA_KEYS as PMC_EXTRA_KEYS
+from crawler.sources.pmc import LOCATOR_KIND as PMC_LOCATOR_KIND
+from crawler.sources.pubmed import NOT_INDEXED, REFRESH_WINDOW, RELEASE_WINDOW
 from crawler.sources.youtube import REFRESH_WITHIN
 
 __all__ = [
     "COLUMNS",
     "DATABASE_URL",
     "RESUME_OVERLAP",
+    "RefreshCandidate",
     "RunInfo",
     "StoreError",
     "StoreReport",
@@ -33,7 +37,9 @@ __all__ = [
     "harvested_windows",
     "last_successful_runs",
     "prepare_store",
+    "pubmed_to_refresh",
     "resume_date",
+    "save_refreshed",
     "save_result",
     "stored_topics",
     "videos_to_refresh",
@@ -111,6 +117,26 @@ class StoreReport(BaseModel):
     cited: int
     """Stored documents not collected in this run that got a new `cited_by` entry."""
     expired: int
+
+
+class RefreshCandidate(BaseModel):
+    """A stored PubMed record that `pubmed-refresh` fetches again, with what it has so far."""
+
+    model_config = ConfigDict(frozen=True)
+
+    native_id: str
+    not_indexed: bool
+    """MEDLINE had not indexed it when it was fetched."""
+    without_pmcid: bool
+    pmc_released: bool
+    """It has a PMCID but no PMC link, and PMC released it within `RELEASE_WINDOW`."""
+    has_mesh: bool
+    has_pmc: bool
+    full_text: list[FullTextLocator]
+    licence: str | None
+    external_ids: dict[str, str]
+    pmc_extra: dict[str, JsonValue]
+    """The `extra` fields that PMC added."""
 
 
 def database_url() -> str:
@@ -288,6 +314,43 @@ async def videos_to_refresh(url: str, channel_ids: Sequence[str]) -> list[str]:
     return [str(row["native_id"]) for row in rows]
 
 
+async def pubmed_to_refresh(
+    url: str, today: date, *, after: str = "", limit: int
+) -> list[RefreshCandidate]:
+    """The first `limit` stored PubMed records by `id` after `after` that may have gained MeSH
+    terms or a PMC full text: those that entered PubMed within `REFRESH_WINDOW` and that MEDLINE
+    had not indexed or that had no PMCID when they were fetched, and those with a PMCID but no
+    PMC link that PMC released within `RELEASE_WINDOW`."""
+    async with _connect(url) as connection:
+        try:
+            rows = await connection.fetch(
+                _PUBMED_TO_REFRESH,
+                list(NOT_INDEXED),
+                today - REFRESH_WINDOW,
+                today - RELEASE_WINDOW,
+                today,
+                _json([{"kind": PMC_LOCATOR_KIND}]),
+                after,
+                limit,
+            )
+        except _DATABASE_ERRORS as error:
+            raise StoreError(f"cannot read from the database: {_describe(error)}") from error
+    candidates = []
+    for row in rows:
+        extra = json.loads(row["extra"])
+        candidates.append(
+            RefreshCandidate.model_validate(
+                dict(row)
+                | {
+                    "full_text": json.loads(row["full_text"]),
+                    "external_ids": json.loads(row["external_ids"]),
+                    "pmc_extra": {key: extra[key] for key in PMC_EXTRA_KEYS if key in extra},
+                }
+            )
+        )
+    return candidates
+
+
 def resume_date(last_runs: Mapping[str, datetime], topics: Sequence[str]) -> date | None:
     """The date `--since auto` stands for: `RESUME_OVERLAP` before the oldest of the topics' last
     successful runs, so no topic misses a day. None while a topic has none yet: its first run
@@ -322,9 +385,6 @@ async def save_result(
         for cited_id, citing_ids in result.citations.items()
         if cited_id not in collected
     }
-    # Without the harvest counters in the runs of other commands.
-    stats = _json(result.stats.model_dump(mode="json", exclude_none=True))
-    failures = _json(_storable([failure.model_dump(mode="json") for failure in result.failures]))
     async with _connect(url) as connection:
         try:
             async with connection.transaction():
@@ -337,34 +397,73 @@ async def save_result(
                 expired = _count(await connection.execute(_EXPIRE)) if expire else 0
                 inserted = sum(1 for flag in flags if flag["inserted"])
                 changed = sum(1 for flag in flags if flag["changed"] and not flag["inserted"])
-                unchanged = len(flags) - inserted - changed
-                run_id = await connection.fetchval(
-                    _LOG_RUN,
-                    run.source.value,
-                    run.topics,
-                    run.arguments,
-                    _utc(run.started_at),
-                    _utc(run.finished_at),
-                    result.ok,
-                    stats,
-                    failures,
-                    _storable(result.run_error) or ("interrupted" if result.interrupted else None),
-                    inserted,
-                    changed,
-                    unchanged,
-                    cited,
-                    expired,
+                report = StoreReport(
+                    run_id=0,
+                    inserted=inserted,
+                    changed=changed,
+                    unchanged=len(flags) - inserted - changed,
+                    cited=cited,
+                    expired=expired,
                 )
+                return await _log_run(connection, run, result, report)
         except _DATABASE_ERRORS as error:
             raise StoreError(f"cannot write to the database: {_describe(error)}") from error
-    return StoreReport(
-        run_id=int(run_id),
-        inserted=inserted,
-        changed=changed,
-        unchanged=unchanged,
-        cited=cited,
-        expired=expired,
+
+
+async def save_refreshed(url: str, result: CollectionResult, run: RunInfo) -> StoreReport:
+    """Store the PubMed records that `pubmed-refresh` fetched again, and the run; all or nothing.
+
+    Unlike `save_result`, it only updates stored rows, and only those whose content changed:
+    `found_by`, the citations and `created_at` stay, and an unchanged row is not written, so it
+    keeps its `retrieved_at` and `changed_at` and the indexes do not read it again. A record
+    deleted in the meantime is not stored again.
+    """
+    position = {column: number for number, column in enumerate(COLUMNS)}
+    rows = [
+        tuple(row[position[column]] for column in ("id", *_REFRESHED))
+        for row in (document_row(document) for document in result.documents)
+    ]
+    async with _connect(url) as connection:
+        try:
+            async with connection.transaction():
+                await connection.execute("SELECT pg_advisory_xact_lock($1)", STORE_LOCK)
+                changed = len(await connection.fetchmany(_REFRESH, rows)) if rows else 0
+                report = StoreReport(
+                    run_id=0,
+                    inserted=0,
+                    changed=changed,
+                    unchanged=len(rows) - changed,
+                    cited=0,
+                    expired=0,
+                )
+                return await _log_run(connection, run, result, report)
+        except _DATABASE_ERRORS as error:
+            raise StoreError(f"cannot write to the database: {_describe(error)}") from error
+
+
+async def _log_run(
+    connection: Any, run: RunInfo, result: CollectionResult, report: StoreReport
+) -> StoreReport:
+    """Write the run to `crawl_runs`; returns `report` with the ID of its row."""
+    run_id = await connection.fetchval(
+        _LOG_RUN,
+        run.source.value,
+        run.topics,
+        run.arguments,
+        _utc(run.started_at),
+        _utc(run.finished_at),
+        result.ok,
+        # Without the harvest and refresh counters in the runs of other commands.
+        _json(result.stats.model_dump(mode="json", exclude_none=True)),
+        _json(_storable([failure.model_dump(mode="json") for failure in result.failures])),
+        _storable(result.run_error) or ("interrupted" if result.interrupted else None),
+        report.inserted,
+        report.changed,
+        report.unchanged,
+        report.cited,
+        report.expired,
     )
+    return report.model_copy(update={"run_id": int(run_id)})
 
 
 @asynccontextmanager
@@ -413,6 +512,48 @@ UPDATE documents AS d
 SET found_by = {_merged_found_by("d.found_by", "cited.found_by")}
 FROM jsonb_each($1::jsonb) AS cited (id, found_by)
 WHERE d.id = cited.id AND NOT d.found_by @> cited.found_by
+"""
+
+_REFRESHED = (*_CONTENT, "retrieved_at")
+"""The columns `save_refreshed` writes, by `id`."""
+_REFRESH = f"""
+UPDATE documents AS d SET
+    {", ".join(f"{column} = ${number}" for number, column in enumerate(_REFRESHED, 2))},
+    changed_at = now()
+WHERE d.id = $1
+    AND ({", ".join(f"d.{column}" for column in _CONTENT)})
+        IS DISTINCT FROM ({", ".join(f"${number}" for number in range(2, len(_CONTENT) + 2))})
+RETURNING d.id
+"""
+
+# The dates come from the crawler (`extra.entrez_date`, `extra.pmc_release_date`), so they cast.
+_PUBMED_TO_REFRESH = """
+SELECT native_id, not_indexed, without_pmcid, pmc_released, full_text @> $5::jsonb AS has_pmc,
+    EXISTS (SELECT FROM jsonb_array_elements(subjects) AS s WHERE s ->> 'scheme' = 'mesh')
+        AS has_mesh,
+    full_text, licence, external_ids, extra
+FROM (
+    SELECT id, native_id, subjects, full_text, licence, external_ids, extra,
+        coalesce(
+            extra ->> 'status' = ANY($1::text[]) AND (extra ->> 'entrez_date')::date >= $2,
+            false
+        ) AS not_indexed,
+        coalesce(
+            content_type = 'journal_article' AND NOT external_ids ? 'pmcid'
+                AND (extra ->> 'entrez_date')::date >= $2,
+            false
+        ) AS without_pmcid,
+        coalesce(
+            external_ids ? 'pmcid' AND NOT full_text @> $5::jsonb
+                AND (extra ->> 'pmc_release_date')::date BETWEEN $3 AND $4,
+            false
+        ) AS pmc_released
+    FROM documents
+    WHERE source = 'pubmed' AND id > $6
+) AS stored
+WHERE not_indexed OR without_pmcid OR pmc_released
+ORDER BY id
+LIMIT $7
 """
 
 _EXPIRE = "DELETE FROM documents WHERE expires_at < now()"

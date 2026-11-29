@@ -547,6 +547,11 @@ def test_an_openalex_error_keeps_the_records_and_the_request(error: Exception) -
     assert [document.full_text for document in documents] == [[JATS], []]
 
 
+def test_the_scraper_can_leave_openalex_out() -> None:
+    assert PubMedScraper.from_env()._open_access is not None
+    assert PubMedScraper.from_env(open_access=False)._open_access is None
+
+
 BOOK_CHAPTER = (
     b'<?xml version="1.0" ?>'
     b'<!DOCTYPE PubmedArticleSet PUBLIC "-//NLM//DTD PubMedArticle, 1st January 2025//EN"'

@@ -28,6 +28,7 @@ uv run crawler pubmed --topic prostate_cancer
 uv run crawler pubmed --topic prostate_cancer --store   # needs DATABASE_URL and `make db`
 uv run crawler pubmed --all-topics --since auto --store   # continue from the last run
 uv run crawler arxiv-harvest --topic prostate_cancer --since 2026-11-01   # arXiv's OAI-PMH feed
+uv run crawler pubmed-refresh --store   # stored records that may have gained MeSH terms or a PMC link
 docker compose run --rm crawler-pubmed   # the scheduled run, from the repository root
 ```
 

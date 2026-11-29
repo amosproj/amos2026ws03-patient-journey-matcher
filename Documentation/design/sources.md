@@ -23,6 +23,7 @@ How the full texts are read: [keyword matching](keyword-matching.md#full-texts).
 - At most 9,999 IDs per query; `--since` filters by the entry date.
 - Books and chapters are stored as `content_type: book` with `external_ids.bookshelf_id`.
 - References (`--max-depth 1`) come from NCBI ELink.
+- MEDLINE adds MeSH terms weeks after a record enters PubMed, PubMed links many records to PMC only later, and PMC releases some full texts after an embargo. Once a week `pubmed-refresh` fetches stored records again: those that entered PubMed in the last 6 months and that MEDLINE had not indexed (`Publisher`, `In-Process`, `In-Data-Review`) or that had no PMCID, and for 30 days after their PMC release those with a PMCID but no PMC link. It asks PMC only for PMCIDs that are new or released in these 30 days, and never OpenAlex: a stored OpenAlex link stays after a new PMC one. It works in parts of 10,000 records, each stored as a run of its own.
 
 **PMC**
 - The PubMed crawler adds the JATS XML link from the PMC bucket (S3) to records with a PMCID: a non-manuscript version first, else the highest version.

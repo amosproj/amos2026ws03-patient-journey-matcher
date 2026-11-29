@@ -22,10 +22,12 @@ from crawler.models import (
     FullTextLocator,
     HarvestStats,
     QueryProvenance,
+    RefreshStats,
     RequestFailure,
     ScrapeRequest,
     SourceDocument,
     SourceName,
+    Subject,
 )
 from crawler.refresh import refresh_documents
 from crawler.runner import CollectionOptions, run_requests
@@ -38,7 +40,9 @@ from crawler.store import (
     harvested_windows,
     last_successful_runs,
     prepare_store,
+    pubmed_to_refresh,
     resume_date,
+    save_refreshed,
     save_result,
     stored_topics,
     videos_to_refresh,
@@ -514,7 +518,152 @@ def test_runs_of_other_commands_store_no_harvest_counters(url: str) -> None:
 
     [run] = query(url, "SELECT stats FROM crawl_runs")
     assert "harvest" not in run["stats"]
+    assert "refresh" not in run["stats"]
     assert run["stats"]["documents"] == 0
+
+
+PDF = FullTextLocator(kind="pdf", url="https://example.org/1.pdf", media_type="application/pdf")
+JATS = FullTextLocator(kind="jats", url="https://pmc-oa-opendata.s3.amazonaws.com/PMC5.1/x.xml")
+MESH = Subject(scheme="mesh", id="D011471", label="Prostatic Neoplasms", major=True)
+
+
+def pubmed_record(native_id: str, status: str, entered: str, **fields: Any) -> SourceDocument:
+    extra = {"status": status, "entrez_date": entered, **fields.pop("extra", {})}
+    return paper(native_id, extra=extra, **fields)
+
+
+def test_pubmed_to_refresh_selects_records_that_may_have_gained_mesh_or_a_pmc_text(
+    url: str,
+) -> None:
+    def indexed(native_id: str, **fields: Any) -> SourceDocument:
+        """Indexed for MEDLINE and with a PMCID."""
+        return pubmed_record(
+            native_id,
+            "MEDLINE",
+            fields.pop("entered", "2026-06-01"),
+            subjects=[MESH],
+            external_ids={"pmcid": f"PMC{native_id}"},
+            **fields,
+        )
+
+    def released(native_id: str, release: str, **fields: Any) -> SourceDocument:
+        extra = {"pmc_release_date": release, **fields.pop("extra", {})}
+        return indexed(native_id, extra=extra, **fields)
+
+    save(
+        url,
+        pubmed_record(
+            "1",
+            "Publisher",
+            "2026-11-20",
+            full_text=[PDF],
+            licence="CC-BY",
+            external_ids={"openalex": "W1"},
+        ),
+        pubmed_record("2", "In-Process", "2026-05-29"),  # entered more than 183 days ago
+        indexed("3", entered="2026-11-20", full_text=[JATS]),
+        pubmed_record("4", "PubMed-not-MEDLINE", "2026-11-20"),  # no PMCID yet
+        # Released by PMC in the last 30 days, before or after the last fetch.
+        released("5", "2026-11-20", extra={"is_manuscript": False, "copyright": "©"}),
+        released("8", "2026-11-10", retrieved_at=datetime(2026, 11, 20, tzinfo=UTC)),
+        released("6", "2026-10-20"),  # released too long ago: not open access
+        released("7", "2026-12-15"),  # not released yet
+        released("9", "2026-11-20", full_text=[JATS]),  # PMC link already there
+        pubmed_record("10", "In-Data-Review", "2026-06-01"),
+        indexed("11", entered="2026-11-20"),  # a PMCID, never in the bucket: PMC is not asked
+        pubmed_record("12", "", "2026-11-20", content_type="book"),  # books get no PMCID
+        paper(
+            "2611.00001",
+            id="arxiv:2611.00001",
+            source=SourceName.ARXIV,
+            content_type="preprint",
+            url="https://arxiv.org/abs/2611.00001",
+            extra={"status": "Publisher", "entrez_date": "2026-11-20"},
+        ),
+    )
+    today = date(2026, 11, 29)
+
+    candidates = asyncio.run(pubmed_to_refresh(url, today, limit=100))
+
+    assert [candidate.native_id for candidate in candidates] == ["1", "10", "4", "5", "8"]
+    first, _, fourth, fifth, eighth = candidates
+    assert eighth.pmc_released
+    assert (first.not_indexed, first.without_pmcid, first.pmc_released) == (True, True, False)
+    assert (first.has_mesh, first.has_pmc) == (False, False)
+    assert (first.full_text, first.licence) == ([PDF], "CC-BY")
+    assert (first.external_ids, first.pmc_extra) == ({"openalex": "W1"}, {})
+    assert (fourth.not_indexed, fourth.without_pmcid) == (False, True)
+    assert (fifth.not_indexed, fifth.without_pmcid, fifth.pmc_released) == (False, False, True)
+    assert (fifth.has_mesh, fifth.has_pmc) == (True, False)
+    assert (fifth.external_ids, fifth.pmc_extra) == ({"pmcid": "PMC5"}, {"is_manuscript": False})
+    # Part by part, by `id`.
+    first_part = asyncio.run(pubmed_to_refresh(url, today, limit=2))
+    assert [candidate.native_id for candidate in first_part] == ["1", "10"]
+    rest = asyncio.run(pubmed_to_refresh(url, today, after="pubmed:10", limit=2))
+    assert [candidate.native_id for candidate in rest] == ["4", "5"]
+
+
+def test_save_refreshed_writes_only_changed_records_and_keeps_their_provenance(
+    url: str,
+) -> None:
+    found_by = [
+        QueryProvenance(topic="prostate_cancer", query="prostate cancer"),
+        CitationProvenance(cited_by="pubmed:9"),
+    ]
+    save(
+        url,
+        pubmed_record("1", "Publisher", "2026-11-20", found_by=found_by),
+        pubmed_record("2", "Publisher", "2026-11-20"),
+    )
+    before = datetime(2026, 11, 2, tzinfo=UTC)
+    for document_id in ("pubmed:1", "pubmed:2"):
+        set_timestamps(url, document_id, before)
+    later = datetime(2026, 11, 29, 12, 0, tzinfo=UTC)
+    result = CollectionResult(
+        documents=[
+            pubmed_record("1", "MEDLINE", "2026-11-20", subjects=[MESH], retrieved_at=later),
+            pubmed_record("2", "Publisher", "2026-11-20", retrieved_at=later),
+            pubmed_record("3", "MEDLINE", "2026-11-20", retrieved_at=later),  # deleted meanwhile
+        ],
+        stats=CollectionStats(documents=3, refresh=RefreshStats(records=3, mesh_added=1)),
+    )
+    run = RunInfo(
+        source=SourceName.PUBMED,
+        topics=[],
+        arguments=["pubmed-refresh", "--store"],
+        started_at=later,
+        finished_at=later + timedelta(minutes=5),
+    )
+
+    report = asyncio.run(save_refreshed(url, result, run))
+
+    assert (report.inserted, report.changed, report.unchanged) == (0, 1, 2)
+    rows = {
+        row["id"]: row
+        for row in query(
+            url, "SELECT id, subjects, found_by, retrieved_at, changed_at, extra FROM documents"
+        )
+    }
+    assert set(rows) == {"pubmed:1", "pubmed:2"}
+    changed, unchanged = rows["pubmed:1"], rows["pubmed:2"]
+    assert changed["extra"]["status"] == "MEDLINE"
+    assert changed["subjects"][0]["id"] == "D011471"
+    assert changed["found_by"] == [entry.model_dump(exclude_none=True) for entry in found_by]
+    assert changed["retrieved_at"] == later
+    assert changed["changed_at"] > before
+    assert (unchanged["retrieved_at"], unchanged["changed_at"]) == (RETRIEVED, before)
+    [logged] = query(
+        url,
+        "SELECT topics, inserted, changed, unchanged, stats FROM crawl_runs WHERE id = $1",
+        report.run_id,
+    )
+    assert (logged["topics"], logged["inserted"], logged["changed"], logged["unchanged"]) == (
+        [],
+        0,
+        1,
+        2,
+    )
+    assert logged["stats"]["refresh"]["mesh_added"] == 1
 
 
 def test_stored_topics_are_those_of_successful_runs_with_the_same_arguments(url: str) -> None:

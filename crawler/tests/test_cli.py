@@ -15,16 +15,18 @@ from crawler.cli import main, parser, requests_from_args
 from crawler.models import (
     CollectionResult,
     CollectionStats,
+    FullTextLocator,
     HarvestStats,
     RequestFailure,
     ScrapeRequest,
     SourceDocument,
     SourceName,
+    Subject,
 )
 from crawler.refresh import RefreshReport
 from crawler.runner import CollectionOptions
 from crawler.sources.youtube import YouTubeScraper
-from crawler.store import RunInfo, StoreError, StoreReport
+from crawler.store import RefreshCandidate, RunInfo, StoreError, StoreReport
 
 TOPIC = """
 id: demo_topic
@@ -1645,3 +1647,300 @@ def test_arxiv_harvest_needs_topics_and_since_auto_needs_store(
 
     assert exit_info.value.code == 2
     assert message in capsys.readouterr().err
+
+
+PDF = FullTextLocator(kind="pdf", url="https://example.org/1.pdf", media_type="application/pdf")
+MESH = Subject(scheme="mesh", id="D011471", label="Prostatic Neoplasms", major=True)
+
+
+def record(native_id: str, **fields: Any) -> SourceDocument:
+    """A PubMed record as `pubmed-refresh` fetches it again."""
+    values: dict[str, Any] = {
+        "id": f"pubmed:{native_id}",
+        "source": SourceName.PUBMED,
+        "content_type": "journal_article",
+        "source_id": native_id,
+        "title": "Prostate cancer",
+        "url": f"https://pubmed.ncbi.nlm.nih.gov/{native_id}/",
+    }
+    return SourceDocument.model_validate(values | fields)
+
+
+def waiting(native_id: str, **fields: Any) -> RefreshCandidate:
+    """A stored record that MEDLINE had not indexed yet and that has no PMCID."""
+    values: dict[str, Any] = {
+        "native_id": native_id,
+        "not_indexed": True,
+        "without_pmcid": True,
+        "pmc_released": False,
+        "has_mesh": False,
+        "has_pmc": False,
+        "full_text": [],
+        "licence": None,
+        "external_ids": {},
+        "pmc_extra": {},
+    }
+    return RefreshCandidate.model_validate(values | fields)
+
+
+def fetched_again(*documents: SourceDocument) -> CollectionResult:
+    return CollectionResult(
+        documents=list(documents),
+        stats=CollectionStats(seed_requests=1, finished_requests=1, documents=len(documents)),
+    )
+
+
+def no_scraper(_source: SourceName) -> object:
+    raise AssertionError("the fake run makes no scraper")
+
+
+class FakeRefresh:
+    """Stands in for the database calls and the lookups of `pubmed-refresh`."""
+
+    def __init__(
+        self,
+        candidates: Sequence[RefreshCandidate],
+        results: Sequence[CollectionResult] = (),
+        *,
+        save_error: str | None = None,
+    ) -> None:
+        self.candidates = list(candidates)
+        self.results = list(results)
+        """One for each part."""
+        self.save_error = save_error
+        self.calls: list[str] = []
+        self.afters: list[str] = []
+        self.parts: list[list[str]] = []
+        self.options: list[CollectionOptions | None] = []
+        self.saved: list[CollectionResult] = []
+        self.runs: list[RunInfo] = []
+        self.sleeps: list[float] = []
+
+    def install(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setattr(cli, "database_url", lambda: "postgresql://test/db")
+        monkeypatch.setattr(cli, "prepare_store", self.prepare_store)
+        monkeypatch.setattr(cli, "pubmed_to_refresh", self.pubmed_to_refresh)
+        monkeypatch.setattr(cli, "refresh_source", self.refresh_source)
+        monkeypatch.setattr(cli, "run_requests", self.run_requests)
+        monkeypatch.setattr(cli, "save_refreshed", self.save_refreshed)
+        monkeypatch.setattr(cli.time, "sleep", self.sleeps.append)
+
+    async def prepare_store(
+        self, _url: str, source: SourceName, *, load_ids: bool
+    ) -> frozenset[str]:
+        self.calls.append("prepare")
+        assert source is SourceName.PUBMED
+        assert not load_ids
+        return frozenset()
+
+    async def pubmed_to_refresh(
+        self, _url: str, today: date, *, after: str = "", limit: int
+    ) -> list[RefreshCandidate]:
+        self.calls.append("select")
+        self.afters.append(after)
+        assert today == datetime.now(UTC).date()
+        later = [c for c in self.candidates if f"pubmed:{c.native_id}" > after]
+        return later[:limit]
+
+    def refresh_source(
+        self, candidates: Sequence[RefreshCandidate]
+    ) -> Callable[[SourceName], object]:
+        self.parts.append([candidate.native_id for candidate in candidates])
+        return no_scraper
+
+    async def run_requests(
+        self,
+        seeds: Iterable[ScrapeRequest],
+        *,
+        options: CollectionOptions | None = None,
+        source_factory: Callable[[SourceName], object],
+    ) -> CollectionResult:
+        self.calls.append("fetch")
+        assert [native_id for seed in seeds for native_id in seed.ids] == self.parts[-1]
+        assert source_factory is no_scraper
+        self.options.append(options)
+        return self.results.pop(0)
+
+    async def save_refreshed(
+        self, _url: str, result: CollectionResult, run: RunInfo
+    ) -> StoreReport:
+        self.calls.append("save")
+        if self.save_error is not None:
+            raise StoreError(self.save_error)
+        self.saved.append(result)
+        self.runs.append(run)
+        changed = len(result.documents) // 2
+        return StoreReport(
+            run_id=len(self.runs),
+            inserted=0,
+            changed=changed,
+            unchanged=len(result.documents) - changed,
+            cited=0,
+            expired=0,
+        )
+
+
+def test_pubmed_refresh_fetches_the_records_again_and_stores_them(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    fake = FakeRefresh(
+        [
+            waiting("1", full_text=[PDF], licence="CC-BY", external_ids={"openalex": "W1"}),
+            waiting("2"),
+        ],
+        [fetched_again(record("1", subjects=[MESH]), record("2"))],
+    )
+    fake.install(monkeypatch)
+    argv = ["pubmed-refresh", "--store"]
+
+    assert main(argv) == 0
+
+    output = capsys.readouterr()
+    assert fake.calls == ["prepare", "select", "fetch", "save"]
+    assert fake.parts == [["1", "2"]]
+    [options] = fake.options
+    assert options is not None
+    assert (options.max_depth, options.max_requests) == (0, None)
+    [saved] = fake.saved
+    # PubMed and PMC only; the OpenAlex copy stays as stored.
+    assert saved.documents[0].full_text == [PDF]
+    assert saved.documents[0].external_ids["openalex"] == "W1"
+    assert saved.stats.refresh is not None
+    assert (saved.stats.refresh.records, saved.stats.refresh.mesh_added) == (2, 1)
+    [run] = fake.runs
+    assert (run.source, run.topics, run.arguments) == (SourceName.PUBMED, [], argv)
+    assert [json.loads(line)["id"] for line in output.out.splitlines()] == [
+        "pubmed:1",
+        "pubmed:2",
+    ]
+    assert (
+        "part 1: 2 stored record(s) to fetch again: 2 not indexed for MEDLINE yet, "
+        "2 without a PMCID, 0 released by PMC lately but without a PMC link" in output.err
+    )
+    assert "fetched 2 of 2 record(s) again, 0 not returned by PubMed" in output.err
+    assert "stored (run 1): 1 changed, 1 unchanged" in output.err
+    assert (
+        "1 part(s) with 2 record(s), 0 with failures; gained: 1 record(s) MeSH terms, "
+        "0 a PMC full text" in output.err
+    )
+
+
+def test_pubmed_refresh_goes_part_by_part_and_stores_each(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(cli, "PART_SIZE", 2)
+    fake = FakeRefresh(
+        [waiting("1"), waiting("2"), waiting("3")],
+        [fetched_again(record("1"), record("2")), fetched_again(record("3"))],
+    )
+    fake.install(monkeypatch)
+
+    assert main(["pubmed-refresh", "--store"]) == 0
+
+    assert fake.calls == ["prepare", "select", "fetch", "save", "select", "fetch", "save"]
+    assert fake.afters == ["", "pubmed:2"]
+    assert fake.parts == [["1", "2"], ["3"]]
+    assert len(fake.runs) == 2
+    err = capsys.readouterr().err
+    assert "part 2: 1 stored record(s) to fetch again" in err
+    assert "2 part(s) with 3 record(s), 0 with failures" in err
+
+
+def test_pubmed_refresh_stops_between_parts_when_max_requests_are_used_up(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(cli, "PART_SIZE", 2)
+    fake = FakeRefresh(
+        [waiting("1"), waiting("2"), waiting("3")], [fetched_again(record("1"), record("2"))]
+    )
+    fake.install(monkeypatch)
+
+    assert main(["pubmed-refresh", "--max-requests", "1"]) == 1
+
+    assert fake.calls == ["prepare", "select", "fetch"]
+    assert fake.options[0] is not None
+    assert fake.options[0].max_requests == 1
+    assert "stopped at --max-requests after part 1" in capsys.readouterr().err
+
+
+def test_pubmed_refresh_without_store_only_reads_the_database(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    fake = FakeRefresh([waiting("1")], [fetched_again(record("1"))])
+    fake.install(monkeypatch)
+
+    assert main(["pubmed-refresh"]) == 0
+
+    assert fake.calls == ["prepare", "select", "fetch"]
+    assert "stored (run" not in capsys.readouterr().err
+
+
+def test_pubmed_refresh_with_nothing_to_fetch_does_nothing(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    fake = FakeRefresh([])
+    fake.install(monkeypatch)
+
+    assert main(["pubmed-refresh", "--store"]) == 0
+
+    assert fake.calls == ["prepare", "select"]
+    assert "0 stored record(s) to fetch again" in capsys.readouterr().err
+
+
+def test_pubmed_refresh_with_a_failed_lookup_stores_the_rest_and_exits_with_1(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    failure = RequestFailure(
+        kind="lookup",
+        source=SourceName.PUBMED,
+        detail="1 ID(s): 2",
+        depth=0,
+        error="HTTPError: HTTP Error 500",
+        retries=3,
+        retryable=True,
+    )
+    result = fetched_again(record("1")).model_copy(update={"failures": [failure]})
+    fake = FakeRefresh([waiting("1"), waiting("2")], [result])
+    fake.install(monkeypatch)
+
+    assert main(["pubmed-refresh", "--store"]) == 1
+
+    assert fake.calls == ["prepare", "select", "fetch", "save"]
+    err = capsys.readouterr().err
+    assert "failed lookup pubmed (depth 0) 1 ID(s): 2" in err
+    assert "1 part(s) with 2 record(s), 1 with failures" in err
+
+
+def test_pubmed_refresh_tries_storing_again_and_exits_with_1_if_it_keeps_failing(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    fake = FakeRefresh(
+        [waiting("1")], [fetched_again(record("1"))], save_error="cannot write to the database"
+    )
+    fake.install(monkeypatch)
+
+    assert main(["pubmed-refresh", "--store"]) == 1
+
+    assert fake.calls == ["prepare", "select", "fetch", *["save"] * 5]
+    assert fake.sleeps == [5, 15, 30, 60]
+    err = capsys.readouterr().err
+    assert err.rstrip().endswith("storing failed: cannot write to the database")
+
+
+def test_pubmed_refresh_without_a_database_is_a_usage_error(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    fake = FakeRefresh([waiting("1")])
+    fake.install(monkeypatch)
+
+    def missing() -> str:
+        raise StoreError("DATABASE_URL is not set")
+
+    monkeypatch.setattr(cli, "database_url", missing)
+
+    with pytest.raises(SystemExit) as exit_info:
+        main(["pubmed-refresh"])
+
+    assert exit_info.value.code == 2
+    assert "DATABASE_URL is not set" in capsys.readouterr().err
+    assert fake.calls == []
