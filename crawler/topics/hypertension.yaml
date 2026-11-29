@@ -11,7 +11,6 @@ terms:
   - elevated blood pressure
   - raised blood pressure
   - hypertensive
-  - HTN
 
 # arXiv harvest only: what papers name instead of the disease, such as an examination or a
 # data set; too broad for the filter of cited papers.
@@ -32,6 +31,8 @@ queries:
   - hypertensive emergency
   - hypertension in older adults
   - chronic hypertension pregnancy
+  - hypertension children
+  - hypertension cognitive decline
   # Diagnosis and screening
   - hypertension screening
   - hypertension blood pressure measurement
@@ -42,6 +43,7 @@ queries:
   - hypertension left ventricular hypertrophy
   - hypertension primary aldosteronism
   - hypertension renal artery stenosis
+  - hypertension albuminuria
   # Treatment
   - hypertension lifestyle modification
   - hypertension salt reduction
@@ -57,6 +59,8 @@ queries:
   - hypertension single pill combination
   - hypertension renal denervation
   - hypertension intensive blood pressure lowering
+  - hypertension baxdrostat
+  - hypertension aprocitentan
   # Living with
   - hypertension self-management
   - hypertension medication adherence

@@ -24,6 +24,8 @@ terms:
   - ovarian cystadenocarcinoma
   - ovarian germ cell tumor
   - granulosa cell tumor
+  - ovarian germ cell tumour
+  - granulosa cell tumour
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -39,6 +41,7 @@ queries:
   - platinum-sensitive ovarian cancer
   - recurrent ovarian cancer
   - borderline ovarian tumor
+  - ovarian cancer older adults
   # Diagnosis and screening
   - ovarian cancer screening
   - ovarian cancer symptoms
@@ -48,6 +51,8 @@ queries:
   - ovarian cancer homologous recombination deficiency
   - ovarian cancer folate receptor alpha
   - ovarian cancer risk-reducing surgery
+  - ovarian cancer opportunistic salpingectomy
+  - ovarian cancer staging
   # Treatment
   - ovarian cancer cytoreductive surgery
   - ovarian cancer interval debulking
@@ -64,6 +69,7 @@ queries:
   - ovarian cancer relacorilant
   - ovarian cancer pegylated liposomal doxorubicin
   - ovarian cancer secondary cytoreduction
+  - ovarian cancer avutometinib
   # Living with
   - ovarian cancer fertility-sparing surgery
   - ovarian cancer survivorship

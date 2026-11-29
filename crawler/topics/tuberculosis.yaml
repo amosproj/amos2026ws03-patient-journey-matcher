@@ -16,6 +16,8 @@ terms:
   - XDR-TB
   - M. tuberculosis
   - Mtb
+  - pre-XDR-TB
+  - tuberculous meningitis
 
 # arXiv harvest only: what papers name instead of the disease, such as an examination or a
 # data set; too broad for the filter of cited papers.
@@ -44,6 +46,8 @@ queries:
   - tuberculosis meningitis
   - childhood tuberculosis
   - tuberculosis HIV coinfection
+  - tuberculosis pregnancy
+  - tuberculosis older adults
   # Diagnosis and screening
   - tuberculosis diagnosis
   - tuberculosis molecular diagnostic test
@@ -67,6 +71,7 @@ queries:
   - tuberculosis BCG vaccine
   - tuberculosis vaccine candidates
   - tuberculosis directly observed therapy
+  - tuberculosis BPaLM
   # Living with
   - tuberculosis treatment adherence
   - tuberculosis stigma

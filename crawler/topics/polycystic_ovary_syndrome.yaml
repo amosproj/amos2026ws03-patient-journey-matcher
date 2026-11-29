@@ -33,6 +33,7 @@ queries:
   - polycystic ovary syndrome hyperandrogenism
   - polycystic ovary syndrome insulin resistance
   - polycystic ovary syndrome genetics
+  - PCOS fatty liver
   # Diagnosis and screening
   - polycystic ovary syndrome diagnosis
   - polycystic ovary syndrome Rotterdam criteria
@@ -56,6 +57,7 @@ queries:
   - PCOS anti-androgens
   - PCOS inositol
   - PCOS hirsutism
+  - PCOS GLP-1 receptor agonists
   # Living with
   - polycystic ovary syndrome fertility
   - polycystic ovary syndrome pregnancy

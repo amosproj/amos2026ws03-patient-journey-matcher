@@ -16,7 +16,6 @@ terms:
   - rectal carcinoma
   - rectal neoplasm
   - bowel cancer
-  - CRC
   - mCRC
   - Lynch syndrome
   - colorectal tumor
@@ -51,6 +50,7 @@ queries:
   - BRAF V600E colorectal cancer
   - MSI-H colorectal cancer
   - Lynch syndrome
+  - colorectal cancer older adults
   # Diagnosis and screening
   - colorectal cancer screening
   - colorectal cancer colonoscopy
@@ -59,6 +59,7 @@ queries:
   - colorectal cancer circulating tumor DNA
   - rectal cancer MRI staging
   - colorectal cancer RAS mutation
+  - colon cancer staging
   # Treatment
   - colon cancer colectomy
   - rectal cancer total mesorectal excision
@@ -74,6 +75,8 @@ queries:
   - colorectal cancer anti-EGFR
   - colorectal cancer bevacizumab
   - colorectal cancer encorafenib
+  - rectal cancer dostarlimab
+  - colon cancer atezolizumab
   # Living with
   - colorectal cancer stoma
   - rectal cancer bowel function
@@ -83,6 +86,7 @@ queries:
   - colorectal cancer physical activity
   - colorectal cancer peripheral neuropathy
   - colorectal cancer caregivers
+  - colorectal cancer palliative care
 
 # YouTube channels.
 channels:

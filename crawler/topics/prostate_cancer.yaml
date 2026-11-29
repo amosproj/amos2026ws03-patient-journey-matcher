@@ -21,6 +21,7 @@ terms:
   - prostate tumor
   - prostate tumour
   - prostate neoplasm
+  - PRAD
 
 # arXiv harvest only: what papers name instead of the disease, such as an examination or a
 # data set; too broad for the filter of cited papers.

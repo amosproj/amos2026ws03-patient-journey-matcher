@@ -27,6 +27,8 @@ channels:
     url: https://www.youtube.com/channel/UCwT_eU7vwGtHSapN8PKc-Hw
   - name: Renal Support Network (RSN)
     url: https://www.youtube.com/channel/UClsRVyI5y5pI9NuT2-8fGgA
+  - name: UK Kidney Association (UKKA)
+    url: https://www.youtube.com/channel/UC3GAscCE_7L7RfYY8442zHg
 
 # Podcast feeds. `key` is part of every episode ID: keep it stable, never reuse it.
 podcasts:

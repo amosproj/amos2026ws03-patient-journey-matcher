@@ -41,6 +41,8 @@ queries:
   - hepatitis D
   - hepatitis A virus infection
   - hepatitis E
+  - hepatitis C pregnancy
+  - hepatitis B children
   # Diagnosis and screening
   - hepatitis B screening
   - hepatitis B surface antigen
@@ -64,6 +66,8 @@ queries:
   - hepatitis D bulevirtide
   - hepatitis A virus vaccine
   - hepatitis E ribavirin
+  - hepatitis B bepirovirsen
+  - acute hepatitis C treatment
   # Living with
   - hepatitis B quality of life
   - hepatitis C quality of life

@@ -1,0 +1,61 @@
+# Seeds for one disease area. Schema: crawler/README.md#topic-files
+id: hernia
+label: Inguinal and abdominal wall hernia
+
+# A cited paper is kept only if one of these terms is in its title, abstract or keywords.
+terms:
+  - inguinal hernia
+  - Hernia, Inguinal
+  - femoral hernia
+  - umbilical hernia
+  - incisional hernia
+  - ventral hernia
+  - Hernia, Ventral
+  - abdominal wall hernia
+  - parastomal hernia
+  - hernia repair
+  - herniorrhaphy
+  - hernioplasty
+
+# PubMed, arXiv and Zenodo search queries.
+queries:
+  # Disease
+  - inguinal hernia
+  - umbilical hernia
+  - incisional hernia
+  - ventral hernia
+  - femoral hernia
+  - parastomal hernia
+  - pediatric inguinal hernia
+  - inguinal hernia women
+  - incarcerated hernia
+  # Diagnosis and screening
+  - inguinal hernia ultrasound diagnosis
+  - occult inguinal hernia
+  - incisional hernia prophylactic mesh
+  # Treatment
+  - inguinal hernia repair
+  - laparoscopic inguinal hernia repair
+  - Lichtenstein repair
+  - robotic hernia repair
+  - inguinal hernia watchful waiting
+  - ventral hernia repair mesh
+  - abdominal wall reconstruction
+  - hernia mesh complications
+  - emergency hernia repair
+  - inguinal hernia repair local anaesthesia
+  # Living with
+  - chronic postoperative inguinal pain
+  - hernia recurrence
+  - hernia repair return to work
+  - hernia repair quality of life
+  - hernia repair older adults
+
+# YouTube channels.
+channels:
+  - name: American Hernia Society (AHS)
+    url: https://www.youtube.com/channel/UC9x1v4Hxye-_gnsT6K1gmCA
+  - name: European Hernia Society (EHS)
+    url: https://www.youtube.com/channel/UCnFM2rvtymtJKPv27GRGeJw
+  - name: Hernia Society of India (HSI)
+    url: https://www.youtube.com/channel/UCmGBW3kwjkZKgcCEGyYDpCw

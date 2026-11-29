@@ -40,6 +40,7 @@ queries:
   - bipolar disorder adolescents
   - bipolar disorder older adults
   - bipolar disorder pregnancy
+  - bipolar disorder postpartum
   # Diagnosis and screening
   - bipolar disorder diagnosis
   - bipolar disorder screening
@@ -62,6 +63,7 @@ queries:
   - bipolar disorder social rhythm therapy
   - bipolar disorder family-focused therapy
   - bipolar disorder electroconvulsive therapy
+  - bipolar disorder lumateperone
   # Living with
   - bipolar disorder relapse prevention
   - bipolar disorder self-management

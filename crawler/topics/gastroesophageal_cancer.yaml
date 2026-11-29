@@ -26,6 +26,13 @@ terms:
   - oesophageal carcinoma
   - ESCC
   - cancer of the stomach
+  - oesophageal neoplasm
+  - gastro-oesophageal cancer
+  - gastrooesophageal cancer
+  - gastro-oesophageal junction cancer
+  - gastro-oesophageal junction adenocarcinoma
+  - esophagogastric cancer
+  - oesophagogastric cancer
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -73,6 +80,11 @@ queries:
   - esophageal cancer dysphagia
   - esophageal cancer nutrition
   - esophageal cancer quality of life
+  - gastric cancer survivorship
+  - esophageal cancer survivorship
+  - gastric cancer follow-up
+  - esophageal cancer palliative care
+  - gastric cancer caregivers
 
 # YouTube channels.
 channels:

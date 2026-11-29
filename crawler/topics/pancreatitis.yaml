@@ -45,6 +45,9 @@ queries:
   - pediatric acute pancreatitis
   - pancreatic exocrine insufficiency
   - pancreatogenic diabetes
+  - pancreatitis pregnancy
+  - pancreatitis older adults
+  - pancreatitis GLP-1
   # Diagnosis and screening
   - acute pancreatitis severity classification
   - acute pancreatitis computed tomography

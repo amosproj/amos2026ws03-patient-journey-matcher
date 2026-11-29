@@ -24,6 +24,10 @@ terms:
   - intracranial tumor
   - central nervous system tumor
   - vestibular schwannoma
+  - diffuse midline glioma
+  - intracranial tumour
+  - central nervous system tumour
+  - acoustic neuroma
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -38,6 +42,7 @@ queries:
   - diffuse midline glioma
   - meningioma
   - brain metastases
+  - medulloblastoma
   # Diagnosis and screening
   - glioma MRI
   - glioma WHO classification
@@ -62,6 +67,7 @@ queries:
   - brain metastases stereotactic radiosurgery
   - brain metastases whole brain radiotherapy
   - brain metastases immunotherapy
+  - vestibular schwannoma treatment
   # Living with
   - brain tumor cognitive function
   - brain tumor epilepsy
@@ -70,6 +76,8 @@ queries:
   - brain tumor fatigue
   - brain tumor caregivers
   - glioblastoma palliative care
+  - brain tumor survivorship
+  - brain tumor follow-up
 
 # YouTube channels.
 channels:

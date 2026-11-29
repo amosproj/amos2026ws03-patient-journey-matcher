@@ -23,6 +23,10 @@ terms:
   - hepatoblastoma
   - LIHC
   - intrahepatic cholangiocarcinoma
+  - hepatic tumour
+  - bile duct cancer
+  - biliary tract cancer
+  - fibrolamellar carcinoma
 
 # arXiv harvest only: what papers name instead of the disease, such as an examination or a
 # data set; too broad for the filter of cited papers.
@@ -66,12 +70,14 @@ queries:
   - cholangiocarcinoma durvalumab
   - cholangiocarcinoma FGFR2
   - cholangiocarcinoma ivosidenib
+  - hepatocellular carcinoma nivolumab ipilimumab
   # Living with
   - hepatocellular carcinoma quality of life
   - hepatocellular carcinoma palliative care
   - hepatocellular carcinoma nutrition
   - hepatocellular carcinoma follow-up
   - liver cancer caregivers
+  - hepatocellular carcinoma survivorship
 
 # YouTube channels.
 channels:

@@ -25,6 +25,10 @@ terms:
   - ureteral calculus
   - ureterolithiasis
   - urinary tract stone
+  - ureteric calculus
+  - ureteric calculi
+  - staghorn calculus
+  - staghorn calculi
 
 # arXiv harvest only: what papers name instead of the disease, such as an examination or a
 # data set; too broad for the filter of cited papers.
@@ -47,6 +51,7 @@ queries:
   - cystinuria kidney stones
   - kidney stones children
   - kidney stones pregnancy
+  - kidney stones older adults
   # Diagnosis and screening
   - kidney stones CT
   - kidney stones ultrasound

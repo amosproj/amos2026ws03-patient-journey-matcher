@@ -20,6 +20,10 @@ terms:
   - CTEPH
   - pulmonary emboli
   - pulmonary embolus
+  - superficial venous thrombosis
+  - superficial vein thrombosis
+  - thrombophlebitis
+  - post-pulmonary embolism syndrome
 
 # arXiv harvest only: what papers name instead of the disease, such as an examination or a
 # data set; too broad for the filter of cited papers.
@@ -44,6 +48,8 @@ queries:
   - venous thromboembolism pregnancy
   - chronic thromboembolic pulmonary hypertension
   - post-thrombotic syndrome
+  - venous thromboembolism children
+  - venous thromboembolism older adults
   # Diagnosis and screening
   - venous thromboembolism D-dimer
   - deep vein thrombosis compression ultrasound
@@ -67,6 +73,9 @@ queries:
   - CTEPH pulmonary endarterectomy
   - CTEPH balloon pulmonary angioplasty
   - chronic thromboembolic pulmonary hypertension riociguat
+  - venous thromboembolism edoxaban
+  - venous thromboembolism dabigatran
+  - venous thromboembolism factor XI inhibitors
   # Living with
   - venous thromboembolism quality of life
   - venous thromboembolism long-term outcomes

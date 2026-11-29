@@ -17,9 +17,9 @@ terms:
   - post-COVID syndrome
   - post-acute sequelae of SARS-CoV-2
   - 2019-nCoV
-  - novel coronavirus
   - Omicron variant
   - multisystem inflammatory syndrome in children
+  - MIS-C
 
 # arXiv harvest only: what papers name instead of the disease, such as an examination or a
 # data set; too broad for the filter of cited papers.
@@ -40,6 +40,7 @@ queries:
   - COVID-19 children
   - COVID-19 pregnancy
   - COVID-19 immunocompromised
+  - COVID-19 older adults
   # Diagnosis and screening
   - COVID-19 diagnosis
   - COVID-19 rapid antigen test
@@ -61,6 +62,7 @@ queries:
   - COVID-19 vaccine effectiveness
   - COVID-19 booster vaccination
   - COVID-19 vaccine safety
+  - COVID-19 ensitrelvir
   # Living with
   - long COVID
   - post-COVID-19 condition

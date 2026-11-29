@@ -19,6 +19,8 @@ terms:
   - plasmacytoma
   - plasma cell dyscrasia
   - plasma cell leukemia
+  - plasma cell leukaemia
+  - monoclonal gammopathy of renal significance
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -31,6 +33,7 @@ queries:
   - smoldering multiple myeloma
   - monoclonal gammopathy of undetermined significance
   - MGUS
+  - multiple myeloma kidney injury
   # Diagnosis and screening
   - multiple myeloma diagnosis
   - multiple myeloma free light chain
@@ -58,6 +61,9 @@ queries:
   - multiple myeloma talquetamab
   - multiple myeloma zoledronic acid
   - smoldering multiple myeloma treatment
+  - multiple myeloma bispecific antibodies
+  - multiple myeloma CAR T-cell therapy
+  - multiple myeloma belantamab mafodotin
   # Living with
   - multiple myeloma quality of life
   - multiple myeloma peripheral neuropathy
@@ -66,6 +72,7 @@ queries:
   - multiple myeloma infections
   - multiple myeloma caregivers
   - multiple myeloma survivorship
+  - multiple myeloma palliative care
 
 # YouTube channels.
 channels:

@@ -41,6 +41,7 @@ queries:
   - bladder cancer MRI
   - bladder cancer urinary biomarkers
   - bladder cancer circulating tumor DNA
+  - bladder cancer staging
   # Treatment
   - bladder cancer BCG therapy
   - bladder cancer intravesical therapy
@@ -65,6 +66,7 @@ queries:
   - bladder cancer enfortumab vedotin
   - bladder cancer erdafitinib
   - upper tract urothelial carcinoma nephroureterectomy
+  - bladder cancer gemcitabine intravesical system
   # Living with
   - bladder cancer stoma care
   - bladder cancer sexual function
@@ -75,6 +77,7 @@ queries:
   - bladder cancer follow-up
   - bladder cancer caregivers
   - bladder cancer smoking cessation
+  - bladder cancer palliative care
 
 # YouTube channels.
 channels:

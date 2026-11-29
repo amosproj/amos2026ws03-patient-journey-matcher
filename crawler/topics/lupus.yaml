@@ -7,7 +7,6 @@ terms:
   - lupus
   - systemic lupus erythematosus
   - Lupus Erythematosus, Systemic
-  - SLE
   - lupus nephritis
   - disseminated lupus erythematosus
 
@@ -59,6 +58,8 @@ queries:
   - lupus nephritis induction therapy
   - lupus nephritis maintenance therapy
   - lupus nephritis kidney transplantation
+  - lupus nephritis obinutuzumab
+  - lupus CAR T-cell therapy
   # Living with
   - lupus pregnancy
   - lupus fatigue
@@ -68,6 +69,7 @@ queries:
   - lupus vaccination
   - lupus depression
   - lupus caregivers
+  - lupus contraception
 
 # YouTube channels.
 channels:

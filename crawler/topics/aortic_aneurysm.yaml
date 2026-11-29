@@ -1,0 +1,63 @@
+# Seeds for one disease area. Schema: crawler/README.md#topic-files
+id: aortic_aneurysm
+label: Aortic aneurysm and aortic dissection
+
+# A cited paper is kept only if one of these terms is in its title, abstract or keywords.
+terms:
+  - aortic aneurysm
+  - abdominal aortic aneurysm
+  - Aortic Aneurysm, Abdominal
+  - thoracic aortic aneurysm
+  - aortic dissection
+  - acute aortic syndrome
+  - endovascular aneurysm repair
+  - EVAR
+  - TEVAR
+
+# PubMed, arXiv and Zenodo search queries.
+queries:
+  # Disease
+  - abdominal aortic aneurysm
+  - thoracic aortic aneurysm
+  - aortic dissection
+  - type B aortic dissection
+  - ruptured abdominal aortic aneurysm
+  - aortic aneurysm women
+  - Marfan syndrome aortic aneurysm
+  - bicuspid aortic valve aortopathy
+  # Diagnosis and screening
+  - abdominal aortic aneurysm screening
+  - abdominal aortic aneurysm ultrasound surveillance
+  - aortic aneurysm growth
+  - aortic dissection diagnosis
+  # Treatment
+  - endovascular aneurysm repair
+  - open abdominal aortic aneurysm repair
+  - thoracic endovascular aortic repair
+  - aortic dissection surgery
+  - small abdominal aortic aneurysm drug therapy
+  - endoleak
+  - fenestrated endovascular aneurysm repair
+  # Living with
+  - endovascular aneurysm repair surveillance
+  - abdominal aortic aneurysm quality of life
+  - aortic dissection survivors
+  - aortic aneurysm physical activity
+  - abdominal aortic aneurysm smoking cessation
+
+# YouTube channels.
+channels:
+  - name: John Ritter Foundation for Aortic Health
+    url: https://www.youtube.com/channel/UCiPlWXRU3KPw_JlNTxshkCQ
+  - name: Aortic Dissection Charitable Trust (ADCT)
+    url: https://www.youtube.com/channel/UC31rgExq_SoVjUT3sh5hsbg
+
+# Podcast feeds. `key` is part of every episode ID: keep it stable, never reuse it.
+podcasts:
+  - key: adct_aortic_dissection_podcast
+    name: Aortic Dissection Podcast
+    url: https://anchor.fm/s/108b238e8/podcast/rss
+    publisher: Aortic Dissection Charitable Trust (ADCT)
+    audience: patients
+    language: en
+    trusted_because: Official podcast of the Aortic Dissection Charitable Trust, the UK aortic dissection charity, with patients and experts on recovery and life after aortic dissection.

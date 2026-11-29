@@ -10,9 +10,7 @@ terms:
   - acute lymphoblastic leukemia
   - chronic lymphocytic leukemia
   - chronic myeloid leukemia
-  - AML
   - CLL
-  - CML
   - Leukemia, Myeloid, Acute
   - Precursor Cell Lymphoblastic Leukemia-Lymphoma
   - Leukemia, Lymphocytic, Chronic, B-Cell
@@ -25,6 +23,9 @@ terms:
   - lymphocytic leukaemia
   - promyelocytic leukemia
   - acute leukemia
+  - B-ALL
+  - T-ALL
+  - small lymphocytic lymphoma
 
 # arXiv harvest only: what papers name instead of the disease, such as an examination or a
 # data set; too broad for the filter of cited papers.
@@ -41,6 +42,7 @@ queries:
   - chronic myeloid leukemia
   - acute promyelocytic leukemia
   - childhood leukemia
+  - leukemia older adults
   # Diagnosis and screening
   - leukemia diagnosis
   - leukemia bone marrow biopsy
@@ -70,6 +72,9 @@ queries:
   - CML tyrosine kinase inhibitor
   - leukemia allogeneic stem cell transplantation
   - leukemia graft-versus-host disease
+  - chronic lymphocytic leukemia pirtobrutinib
+  - acute myeloid leukemia decitabine cedazuridine
+  - leukemia febrile neutropenia
   # Living with
   - leukemia survivors
   - leukemia quality of life
@@ -77,6 +82,7 @@ queries:
   - leukemia caregivers
   - leukemia exercise
   - childhood leukemia late effects
+  - leukemia palliative care
 
 # YouTube channels.
 channels:

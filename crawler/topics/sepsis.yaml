@@ -34,6 +34,7 @@ queries:
   - maternal sepsis
   - sepsis older adults
   - sepsis acute kidney injury
+  - sepsis-associated encephalopathy
   # Diagnosis and screening
   - sepsis early recognition
   - sepsis screening tools
@@ -43,6 +44,7 @@ queries:
   - sepsis blood cultures
   - sepsis biomarkers
   - sepsis early prediction
+  - pediatric sepsis Phoenix criteria
   # Treatment
   - sepsis care bundle
   - sepsis antibiotic timing

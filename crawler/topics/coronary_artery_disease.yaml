@@ -24,6 +24,10 @@ terms:
   - unstable angina
   - stable angina
   - coronary stenosis
+  - myocardial ischaemia
+  - MINOCA
+  - INOCA
+  - ANOCA
 
 # arXiv harvest only: what papers name instead of the disease, such as an examination or a
 # data set; too broad for the filter of cited papers.
@@ -51,6 +55,8 @@ queries:
   - myocardial infarction nonobstructive coronary arteries
   - multivessel coronary artery disease
   - left main coronary artery disease
+  - coronary artery disease women
+  - coronary artery disease older adults
   # Diagnosis and screening
   - coronary artery disease CT angiography
   - coronary artery disease calcium scoring
@@ -74,6 +80,7 @@ queries:
   - ST elevation myocardial infarction fibrinolysis
   - myocardial infarction complete revascularization
   - myocardial infarction cardiogenic shock
+  - coronary artery disease semaglutide
   # Living with
   - coronary artery disease cardiac rehabilitation
   - coronary artery disease secondary prevention

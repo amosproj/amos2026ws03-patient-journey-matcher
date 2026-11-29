@@ -1,0 +1,59 @@
+# Seeds for one disease area. Schema: crawler/README.md#topic-files
+id: neck_pain
+label: Neck pain and cervical radiculopathy
+
+# A cited paper is kept only if one of these terms is in its title, abstract or keywords.
+terms:
+  - neck pain
+  - cervicalgia
+  - cervical radiculopathy
+  - degenerative cervical myelopathy
+  - cervical spondylotic myelopathy
+  - cervical spondylosis
+  - cervical disc herniation
+  - whiplash-associated disorder
+  - whiplash injury
+
+# PubMed, arXiv and Zenodo search queries.
+queries:
+  # Disease
+  - neck pain
+  - chronic neck pain
+  - cervical radiculopathy
+  - degenerative cervical myelopathy
+  - cervical spondylosis
+  - cervical disc herniation
+  - whiplash-associated disorders
+  - neck pain office workers
+  - neck pain older adults
+  - cervicogenic headache
+  # Diagnosis and screening
+  - neck pain clinical examination
+  - cervical spine MRI degenerative findings
+  - degenerative cervical myelopathy diagnosis delay
+  - neck pain red flags
+  # Treatment
+  - neck pain exercise therapy
+  - neck pain manual therapy
+  - neck pain physiotherapy
+  - cervical radiculopathy epidural steroid injection
+  - anterior cervical discectomy and fusion
+  - cervical disc arthroplasty
+  - degenerative cervical myelopathy surgery
+  - neck pain acupuncture
+  - neck pain analgesics
+  - neck pain radiofrequency denervation
+  - neck pain telerehabilitation
+  # Living with
+  - neck pain ergonomics
+  - neck pain work disability
+  - neck pain self-management
+  - chronic neck pain psychological factors
+  - neck pain quality of life
+
+# YouTube channels.
+channels:
+  - name: Cervical Spine Research Society (CSRS)
+    url: https://www.youtube.com/channel/UCZXXCZVaDQ5tXTG9jUBUdfw
+  - name: Myelopathy.org
+    url: https://www.youtube.com/channel/UCFXIsdwgz2NTOWsQmkqFZaw

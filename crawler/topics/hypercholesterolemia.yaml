@@ -19,6 +19,7 @@ terms:
   - cholesterol lowering
   - hypertriglyceridemia
   - hypertriglyceridaemia
+  - hyperlipoproteinaemia
 
 # arXiv harvest only: what papers name instead of the disease, such as an examination or a
 # data set; too broad for the filter of cited papers.
@@ -37,6 +38,7 @@ queries:
   - hyperlipidemia
   - lipoprotein a
   - hypercholesterolemia children
+  - hypercholesterolemia older adults
   # Diagnosis and screening
   - familial hypercholesterolemia screening
   - familial hypercholesterolemia cascade screening
@@ -63,6 +65,7 @@ queries:
   - hypercholesterolemia combination lipid-lowering therapy
   - dyslipidemia fenofibrate
   - lipoprotein a lowering
+  - hypertriglyceridemia plozasiran
   # Living with
   - hypercholesterolemia diet
   - hypercholesterolemia exercise

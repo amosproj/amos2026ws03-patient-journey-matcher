@@ -130,3 +130,31 @@ podcasts:
     audience: patients
     language: en
     trusted_because: Practical health advice for the public from Cleveland Clinic experts.
+  - key: nejm_interviews
+    name: NEJM Interviews
+    url: https://podcast.nejm.org/nejm_audio_interview.xml
+    publisher: NEJM Group
+    audience: clinicians
+    language: en
+    trusted_because: Interviews of the peer-reviewed New England Journal of Medicine on clinical medicine, research and health policy.
+  - key: jama_medical_news
+    name: JAMA Medical News
+    url: https://jamamedicalnews.libsyn.com/rss
+    publisher: JAMA Network
+    audience: clinicians
+    language: en
+    trusted_because: News podcast of JAMA, the peer-reviewed journal of the American Medical Association, on guidelines, approvals and public health.
+  - key: ema_inside_ema
+    name: Inside EMA
+    url: https://anchor.fm/s/10b869e9c/podcast/rss
+    publisher: European Medicines Agency (EMA)
+    audience: patients
+    language: en
+    trusted_because: Official podcast of the European Medicines Agency, the EU medicines regulator, on how medicines are approved and monitored.
+  - key: who_europe_health_reality_check
+    name: Health Reality Check
+    url: https://feeds.buzzsprout.com/2633329.rss
+    publisher: WHO Regional Office for Europe
+    audience: patients
+    language: en
+    trusted_because: Official podcast of the WHO Regional Office for Europe, in which WHO experts check the evidence behind health claims for the public.

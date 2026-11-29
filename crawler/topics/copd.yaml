@@ -35,6 +35,8 @@ queries:
   - alpha-1 antitrypsin deficiency emphysema
   - COPD never smokers
   - early COPD
+  - COPD cardiovascular disease
+  - COPD pulmonary hypertension
   # Diagnosis and screening
   - COPD diagnosis
   - COPD spirometry
@@ -60,6 +62,7 @@ queries:
   - COPD lung transplantation
   - COPD smoking cessation
   - COPD vaccination
+  - COPD RSV vaccination
   # Living with
   - COPD pulmonary rehabilitation
   - COPD self-management

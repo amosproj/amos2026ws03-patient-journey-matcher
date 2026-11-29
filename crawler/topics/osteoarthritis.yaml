@@ -38,6 +38,7 @@ queries:
   - post-traumatic osteoarthritis
   - osteoarthritis progression
   - osteoarthritis risk factors
+  - osteoarthritis older adults
   # Diagnosis and screening
   - osteoarthritis diagnosis
   - osteoarthritis radiography
@@ -59,6 +60,7 @@ queries:
   - unicompartmental knee arthroplasty
   - robotic knee arthroplasty
   - total hip arthroplasty anterior approach
+  - osteoarthritis platelet-rich plasma
   # Living with
   - osteoarthritis self-management
   - osteoarthritis patient education

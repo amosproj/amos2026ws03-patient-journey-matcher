@@ -5,10 +5,13 @@ label: Irritable bowel syndrome
 # A cited paper is kept only if one of these terms is in its title, abstract or keywords.
 terms:
   - irritable bowel syndrome
-  - IBS
   - irritable bowel
   - irritable colon
   - mucous colitis
+  - spastic colon
+  - IBS-D
+  - IBS-C
+  - IBS-M
 
 # arXiv harvest only: what papers name instead of the disease, such as an examination or a
 # data set; too broad for the filter of cited papers.
@@ -28,12 +31,15 @@ queries:
   - irritable bowel syndrome gut-brain axis
   - irritable bowel syndrome microbiome
   - irritable bowel syndrome visceral hypersensitivity
+  - irritable bowel syndrome older adults
+  - irritable bowel syndrome pregnancy
   # Diagnosis and screening
   - irritable bowel syndrome diagnosis
   - IBS Rome IV criteria
   - irritable bowel syndrome fecal calprotectin
   - irritable bowel syndrome colonoscopy
   - irritable bowel syndrome breath testing
+  - irritable bowel syndrome bile acid malabsorption
   # Treatment
   - IBS low FODMAP diet
   - irritable bowel syndrome dietary fiber

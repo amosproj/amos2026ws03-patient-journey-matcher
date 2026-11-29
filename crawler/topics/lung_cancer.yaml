@@ -50,6 +50,9 @@ queries:
   - EGFR-mutant lung cancer
   - ALK-positive lung cancer
   - KRAS G12C lung cancer
+  - HER2-mutant lung cancer
+  - ROS1-positive lung cancer
+  - lung cancer brain metastases
   # Diagnosis and screening
   - lung cancer screening
   - lung cancer pulmonary nodule
@@ -73,6 +76,7 @@ queries:
   - lung cancer ALK inhibitor
   - SCLC tarlatamab
   - lung cancer antibody-drug conjugate
+  - small cell lung cancer lurbinectedin
   # Living with
   - lung cancer pulmonary rehabilitation
   - lung cancer quality of life
@@ -81,6 +85,7 @@ queries:
   - lung cancer smoking cessation
   - lung cancer symptom management
   - lung cancer caregivers
+  - lung cancer survivorship
 
 # YouTube channels.
 channels:

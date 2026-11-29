@@ -1,0 +1,77 @@
+# Seeds for one disease area. Schema: crawler/README.md#topic-files
+id: constipation
+label: Constipation
+
+# A cited paper is kept only if one of these terms is in its title, abstract or keywords.
+terms:
+  - constipation
+  - chronic constipation
+  - functional constipation
+  - chronic idiopathic constipation
+  - opioid-induced constipation
+  - slow transit constipation
+  - dyssynergic defecation
+  - obstructed defecation
+  - fecal impaction
+  - faecal impaction
+  - colonic inertia
+
+# PubMed, arXiv and Zenodo search queries.
+queries:
+  # Disease
+  - constipation
+  - chronic constipation
+  - functional constipation
+  - chronic idiopathic constipation
+  - pediatric functional constipation
+  - constipation older adults
+  - constipation pregnancy
+  - opioid-induced constipation
+  - slow transit constipation
+  - dyssynergic defecation
+  - fecal impaction
+  # Diagnosis and screening
+  - constipation diagnosis
+  - constipation Rome IV criteria
+  - constipation anorectal manometry
+  - constipation balloon expulsion test
+  - constipation colonic transit study
+  - constipation defecography
+  - constipation colonoscopy
+  # Treatment
+  - constipation dietary fiber
+  - constipation psyllium
+  - constipation polyethylene glycol
+  - constipation stimulant laxatives
+  - functional constipation children treatment
+  - chronic constipation linaclotide
+  - chronic constipation plecanatide
+  - chronic constipation prucalopride
+  - chronic constipation lubiprostone
+  - opioid-induced constipation peripherally acting mu-opioid receptor antagonists
+  - constipation biofeedback therapy
+  - constipation probiotics
+  - constipation transanal irrigation
+  - slow transit constipation surgery
+  # Living with
+  - constipation quality of life
+  - constipation diet
+  - constipation physical activity
+  - constipation self-management
+  - constipation palliative care
+  - constipation patient education
+
+# YouTube channels.
+channels:
+  - name: ERIC, The Children's Bowel & Bladder Charity
+    url: https://www.youtube.com/channel/UCzyX8Nkg-dWXe98FmNd1JNA
+
+# Podcast feeds. `key` is part of every episode ID: keep it stable, never reuse it.
+podcasts:
+  - key: eric_helpline_podcast
+    name: The ERIC Helpline Podcast
+    url: https://anchor.fm/s/2e29e98c/podcast/rss
+    publisher: ERIC, The Children's Bowel & Bladder Charity
+    audience: patients
+    language: en
+    trusted_because: Podcast of ERIC, the UK children's bowel and bladder charity, answering parents' questions on constipation, soiling, laxatives and toilet training.

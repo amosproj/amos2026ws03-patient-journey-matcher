@@ -14,7 +14,6 @@ terms:
   - diverticular bleeding
   - diverticular hemorrhage
   - diverticular haemorrhage
-  - diverticular
   - SUDD
   - pericolic abscess
 
@@ -40,6 +39,8 @@ queries:
   - diverticular bleeding
   - symptomatic uncomplicated diverticular disease
   - diverticulitis immunocompromised patients
+  - diverticulitis older adults
+  - diverticulitis fistula
   # Diagnosis and screening
   - diverticulitis computed tomography
   - diverticulitis ultrasound

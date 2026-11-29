@@ -29,7 +29,6 @@ terms:
   - nasopharyngeal cancer
   - oral leukoplakia
   - oral potentially malignant disorder
-  - OPMD
   - oral submucous fibrosis
   - HNSC
 
@@ -75,6 +74,7 @@ queries:
   - laryngeal cancer laryngectomy
   - nasopharyngeal carcinoma toripalimab
   - nasopharyngeal carcinoma induction chemotherapy
+  - salivary gland cancer treatment
   # Living with
   - head and neck cancer dysphagia
   - head and neck cancer rehabilitation
@@ -85,6 +85,10 @@ queries:
   - head and neck cancer trismus
   - head and neck cancer depression
   - head and neck cancer survivorship
+  - head and neck cancer quality of life
+  - head and neck cancer follow-up
+  - head and neck cancer palliative care
+  - head and neck cancer nutrition
 
 # YouTube channels.
 channels:

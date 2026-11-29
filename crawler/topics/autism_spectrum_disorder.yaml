@@ -21,6 +21,7 @@ terms:
   - autistic individual
   - autistic user
   - children with autism
+  - Aspergers syndrome
 
 # arXiv harvest only: what papers name instead of the disease, such as an examination or a
 # data set; too broad for the filter of cited papers.
@@ -44,6 +45,7 @@ queries:
   - autism epilepsy
   - autism sleep problems
   - autism gastrointestinal problems
+  - autism older adults
   # Diagnosis and screening
   - autism screening toddlers
   - autism M-CHAT
@@ -74,6 +76,7 @@ queries:
   - autism family caregivers
   - autism camouflaging
   - autistic burnout
+  - autism sensory processing
 
 # YouTube channels.
 channels:

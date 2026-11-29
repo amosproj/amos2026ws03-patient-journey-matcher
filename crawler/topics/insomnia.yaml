@@ -11,6 +11,7 @@ terms:
   - CBT-I
   - CBTi
   - insomnia disorder
+  - COMISA
 
 # arXiv harvest only: what papers name instead of the disease, such as an examination or a
 # data set; too broad for the filter of cited papers.
@@ -35,6 +36,8 @@ queries:
   - comorbid insomnia and sleep apnea
   - insomnia depression
   - insomnia chronic pain
+  - insomnia pregnancy
+  - insomnia children
   # Diagnosis and screening
   - insomnia diagnosis
   - insomnia diagnostic criteria

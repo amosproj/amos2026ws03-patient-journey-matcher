@@ -1,0 +1,105 @@
+# Seeds for one disease area. Schema: crawler/README.md#topic-files
+id: infertility
+label: Infertility and assisted reproduction
+
+# A cited paper is kept only if one of these terms is in its title, abstract or keywords.
+terms:
+  - infertility
+  - female infertility
+  - male infertility
+  - subfertility
+  - in vitro fertilization
+  - in vitro fertilisation
+  - assisted reproductive technology
+  - assisted reproduction
+  - intracytoplasmic sperm injection
+  - ICSI
+  - embryo transfer
+  - recurrent pregnancy loss
+  - recurrent miscarriage
+  - diminished ovarian reserve
+  - azoospermia
+
+# PubMed, arXiv and Zenodo search queries.
+queries:
+  # Disease
+  - infertility
+  - female infertility
+  - male infertility
+  - unexplained infertility
+  - recurrent pregnancy loss
+  - diminished ovarian reserve
+  - azoospermia
+  - infertility obesity
+  - age-related fertility decline
+  # Diagnosis and screening
+  - infertility evaluation
+  - anti-Mullerian hormone ovarian reserve
+  - semen analysis
+  - hysterosalpingography
+  - preimplantation genetic testing
+  # Treatment
+  - in vitro fertilization
+  - intracytoplasmic sperm injection
+  - ovarian stimulation protocols
+  - intrauterine insemination
+  - ovulation induction letrozole
+  - frozen embryo transfer
+  - single embryo transfer
+  - oocyte cryopreservation
+  - fertility preservation cancer
+  - varicocele repair male infertility
+  - ovarian hyperstimulation syndrome
+  - IVF add-ons
+  - oocyte donation
+  # Living with
+  - infertility psychological distress
+  - infertility quality of life
+  - infertility couples
+  - IVF pregnancy outcomes
+  - IVF children long-term health
+  - fertility treatment access
+
+# YouTube channels.
+channels:
+  - name: American Society for Reproductive Medicine (ASRM)
+    url: https://www.youtube.com/channel/UCGlJk7a1I3rqNcOoZZLARsg
+  - name: European Society of Human Reproduction and Embryology (ESHRE)
+    url: https://www.youtube.com/channel/UCgr_EdU4PhemCQI6-MS5y1A
+  - name: Human Fertilisation & Embryology Authority (HFEA)
+    url: https://www.youtube.com/channel/UCaGVgdGWKlmia6_LcaWmwRg
+  - name: "RESOLVE: The National Infertility Association"
+    url: https://www.youtube.com/channel/UCN0S9ra9vLA3X3Ta56tqHxA
+  - name: Fertility Network UK
+    url: https://www.youtube.com/channel/UCwVqKDOogTMzZj3dyg7UD0A
+
+# Podcast feeds. `key` is part of every episode ID: keep it stable, never reuse it.
+podcasts:
+  - key: asrm_fertility_and_sterility_on_air
+    name: Fertility and Sterility On Air
+    url: https://rss.libsyn.com/shows/297920/destinations/2353235.xml
+    publisher: American Society for Reproductive Medicine (ASRM)
+    audience: clinicians
+    language: en
+    trusted_because: Podcast of Fertility and Sterility, the peer-reviewed journal of the ASRM, with author interviews on reproductive medicine.
+  - key: asrm_today
+    name: ASRM Today Podcast
+    url: https://rss.libsyn.com/shows/181937/destinations/1243742.xml
+    publisher: American Society for Reproductive Medicine (ASRM)
+    audience: clinicians
+    language: en
+    trusted_because: Official podcast of the ASRM on fertility care, family building and reproductive health policy.
+  - key: sart_fertility_experts
+    name: SART Fertility Experts
+    url: https://rss.libsyn.com/shows/255173/destinations/1930949.xml
+    publisher: Society for Assisted Reproductive Technology (SART)
+    audience: patients
+    language: en
+    trusted_because: Educational series of SART, the US society of IVF clinics within the American Society for Reproductive Medicine, on fertility testing, treatment and preservation.
+  - key: fertility_network_uk_unspoken
+    name: "Unspoken: The Fertility Network Podcast"
+    url: https://media.rss.com/unspoken-the-fertility-network-podcast/feed.xml
+    publisher: Fertility Network UK
+    audience: patients
+    language: en
+    trusted_because: Podcast of Fertility Network UK, the UK charity for people affected by infertility, with patient stories and expert advice on fertility treatment.

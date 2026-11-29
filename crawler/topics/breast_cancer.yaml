@@ -19,6 +19,8 @@ terms:
   - lobular carcinoma in situ
   - mammary carcinoma
   - breast malignancy
+  - Paget disease of the breast
+  - Paget's disease of the breast
 
 # arXiv harvest only: what papers name instead of the disease, such as an examination or a
 # data set; too broad for the filter of cited papers.
@@ -45,6 +47,7 @@ queries:
   - metastatic breast cancer
   - ductal carcinoma in situ
   - invasive lobular breast cancer
+  - breast cancer pregnancy
   # Diagnosis and screening
   - breast cancer screening
   - breast cancer mammography
@@ -52,6 +55,7 @@ queries:
   - breast cancer biopsy
   - breast cancer BRCA mutation
   - breast cancer multigene assay
+  - breast cancer staging
   # Treatment
   - breast cancer breast-conserving surgery
   - breast cancer mastectomy
@@ -70,6 +74,8 @@ queries:
   - breast cancer pembrolizumab
   - breast cancer sacituzumab govitecan
   - breast cancer PARP inhibitor
+  - breast cancer datopotamab deruxtecan
+  - breast cancer oral SERD
   # Living with
   - breast cancer lymphedema
   - breast cancer survivorship
@@ -80,6 +86,8 @@ queries:
   - breast cancer sexual health
   - breast cancer exercise
   - breast cancer follow-up
+  - breast cancer palliative care
+  - breast cancer caregivers
 
 # YouTube channels.
 channels:

@@ -33,6 +33,7 @@ queries:
   - atopic dermatitis atopic march
   - atopic dermatitis skin infections
   - hand eczema
+  - atopic dermatitis pregnancy
   # Diagnosis and screening
   - atopic dermatitis diagnosis
   - atopic dermatitis severity EASI SCORAD
@@ -57,6 +58,10 @@ queries:
   - atopic dermatitis baricitinib
   - atopic dermatitis ciclosporin
   - atopic dermatitis methotrexate
+  - atopic dermatitis nemolizumab
+  - atopic dermatitis roflumilast cream
+  - atopic dermatitis difamilast
+  - hand eczema delgocitinib
   # Living with
   - atopic dermatitis quality of life
   - atopic dermatitis sleep

@@ -1,0 +1,59 @@
+# Seeds for one disease area. Schema: crawler/README.md#topic-files
+id: peptic_ulcer_disease
+label: Peptic ulcer disease and Helicobacter pylori
+
+# A cited paper is kept only if one of these terms is in its title, abstract or keywords.
+terms:
+  - peptic ulcer
+  - gastric ulcer
+  - duodenal ulcer
+  - stomach ulcer
+  - Helicobacter pylori
+  - H. pylori
+  - Helicobacter infection
+  - gastritis
+  - upper gastrointestinal bleeding
+  - upper gastrointestinal hemorrhage
+  - upper gastrointestinal haemorrhage
+  - functional dyspepsia
+  - dyspepsia
+
+# PubMed, arXiv and Zenodo search queries.
+queries:
+  # Disease
+  - peptic ulcer disease
+  - Helicobacter pylori infection
+  - gastric ulcer
+  - duodenal ulcer
+  - NSAID-induced peptic ulcer
+  - peptic ulcer bleeding
+  - perforated peptic ulcer
+  - upper gastrointestinal bleeding
+  - atrophic gastritis
+  - functional dyspepsia
+  - Helicobacter pylori children
+  # Diagnosis and screening
+  - Helicobacter pylori urea breath test
+  - Helicobacter pylori stool antigen test
+  - Helicobacter pylori antibiotic resistance
+  - upper gastrointestinal bleeding Glasgow-Blatchford score
+  - Helicobacter pylori screening gastric cancer prevention
+  - dyspepsia endoscopy
+  # Treatment
+  - Helicobacter pylori eradication therapy
+  - Helicobacter pylori bismuth quadruple therapy
+  - Helicobacter pylori vonoprazan
+  - Helicobacter pylori high-dose dual therapy
+  - peptic ulcer proton pump inhibitor
+  - peptic ulcer bleeding endoscopic hemostasis
+  - upper gastrointestinal bleeding transfusion threshold
+  - perforated peptic ulcer surgery
+  - functional dyspepsia treatment
+  - Helicobacter pylori probiotics
+  # Living with
+  - Helicobacter pylori reinfection
+  - peptic ulcer recurrence
+  - functional dyspepsia quality of life
+  - Helicobacter pylori household transmission
+  - long-term proton pump inhibitor use risks
+  - dyspepsia diet

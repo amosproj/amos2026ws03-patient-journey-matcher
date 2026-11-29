@@ -6,7 +6,6 @@ label: Pulmonary fibrosis
 terms:
   - pulmonary fibrosis
   - idiopathic pulmonary fibrosis
-  - IPF
   - lung fibrosis
   - fibrosing alveolitis
   - interstitial lung disease
@@ -19,6 +18,7 @@ terms:
   - Alveolitis, Extrinsic Allergic
   - fibrotic lung disease
   - diffuse parenchymal lung disease
+  - extrinsic allergic alveolitis
 
 # arXiv harvest only: what papers name instead of the disease, such as an examination or a
 # data set; too broad for the filter of cited papers.
@@ -43,6 +43,8 @@ queries:
   - idiopathic pulmonary fibrosis acute exacerbation
   - combined pulmonary fibrosis and emphysema
   - post-COVID pulmonary fibrosis
+  - pulmonary fibrosis pulmonary hypertension
+  - pulmonary fibrosis older adults
   # Diagnosis and screening
   - idiopathic pulmonary fibrosis diagnosis
   - interstitial lung disease HRCT

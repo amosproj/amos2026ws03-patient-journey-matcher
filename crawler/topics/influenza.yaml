@@ -47,6 +47,7 @@ queries:
   - influenza older adults
   - influenza high-risk groups
   - influenza hospitalization
+  - influenza immunocompromised
   # Diagnosis and screening
   - influenza diagnosis
   - influenza rapid antigen test
@@ -70,6 +71,7 @@ queries:
   - influenza recombinant vaccine
   - influenza vaccination pregnancy
   - influenza vaccination children
+  - influenza mRNA vaccine
   # Living with
   - influenza recovery
   - influenza long-term outcomes

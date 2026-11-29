@@ -23,6 +23,8 @@ terms:
   - anti-epileptic drug
   - antiseizure drug
   - anti-seizure drug
+  - West syndrome
+  - epileptic negative myoclonus
 
 # arXiv harvest only: what papers name instead of the disease, such as an examination or a
 # data set; too broad for the filter of cited papers.
@@ -48,6 +50,7 @@ queries:
   - Lennox-Gastaut syndrome
   - infantile spasms
   - SUDEP
+  - epilepsy older adults
   # Diagnosis and screening
   - epilepsy diagnosis
   - epilepsy first unprovoked seizure
@@ -56,6 +59,7 @@ queries:
   - epilepsy genetic testing
   - epilepsy psychogenic nonepileptic seizures
   - epilepsy wearable seizure detection
+  - epilepsy ILAE classification
   # Treatment
   - epilepsy antiseizure medication
   - epilepsy levetiracetam
@@ -73,12 +77,14 @@ queries:
   - epilepsy laser interstitial thermal therapy
   - status epilepticus benzodiazepines
   - epilepsy pregnancy
+  - epilepsy seizure clusters
   # Living with
   - epilepsy quality of life
   - epilepsy self-management
   - epilepsy depression anxiety
   - epilepsy medication adherence
   - epilepsy transition adolescents
+  - epilepsy driving
 
 # YouTube channels.
 channels:

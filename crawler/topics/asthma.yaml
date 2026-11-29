@@ -30,6 +30,7 @@ queries:
   - asthma-COPD overlap
   - asthma clinical remission
   - acute asthma exacerbation
+  - asthma older adults
   # Diagnosis and screening
   - asthma diagnosis
   - asthma spirometry
@@ -53,6 +54,7 @@ queries:
   - asthma tezepelumab
   - asthma allergen immunotherapy
   - asthma bronchial thermoplasty
+  - asthma anti-inflammatory reliever
   # Living with
   - asthma self-management
   - asthma action plan

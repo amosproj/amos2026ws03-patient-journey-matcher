@@ -13,8 +13,6 @@ channels:
     url: https://www.youtube.com/channel/UC5oJcoImmxwCMuSvSugpJtg
   - name: American Tinnitus Association (ATA)
     url: https://www.youtube.com/channel/UCHPFy-XMxiFY6WtxCllLr-A
-  - name: Vestibular Disorders Association (VeDA)
-    url: https://www.youtube.com/channel/UCn-Qx6uwbpZLmggujp9hHfw
 
 # Podcast feeds. `key` is part of every episode ID: keep it stable, never reuse it.
 podcasts:

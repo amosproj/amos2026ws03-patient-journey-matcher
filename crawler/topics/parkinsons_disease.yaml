@@ -58,6 +58,8 @@ queries:
   - Parkinson's disease psychosis
   - Parkinson's disease orthostatic hypotension
   - Parkinson's disease depression
+  - Parkinson's disease tavapadon
+  - Parkinson's disease pimavanserin
   # Living with
   - Parkinson's disease exercise
   - Parkinson's disease physiotherapy
@@ -69,6 +71,8 @@ queries:
   - Parkinson's disease quality of life
   - Parkinson's disease palliative care
   - Parkinson's disease self-management
+  - Parkinson's disease impulse control disorders
+  - Parkinson's disease constipation
 
 # YouTube channels.
 channels:

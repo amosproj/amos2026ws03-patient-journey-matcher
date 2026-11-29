@@ -40,6 +40,7 @@ queries:
   - metastatic cervical cancer
   - cervical adenocarcinoma
   - cervical intraepithelial neoplasia
+  - cervical cancer pregnancy
   # Diagnosis and screening
   - cervical cancer screening
   - cervical cancer HPV testing
@@ -72,6 +73,8 @@ queries:
   - cervical cancer lymphedema
   - cervical cancer late effects radiotherapy
   - cervical cancer follow-up
+  - cervical cancer palliative care
+  - cervical cancer caregivers
 
 # YouTube channels.
 channels:

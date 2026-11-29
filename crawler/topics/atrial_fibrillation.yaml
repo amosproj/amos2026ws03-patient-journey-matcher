@@ -34,6 +34,7 @@ queries:
   - atrial fibrillation heart failure
   - atrial fibrillation stroke
   - atrial fibrillation in older adults
+  - atrial fibrillation pregnancy
   # Diagnosis and screening
   - atrial fibrillation screening
   - atrial fibrillation electrocardiogram
@@ -42,6 +43,7 @@ queries:
   - atrial fibrillation stroke risk stratification
   - atrial fibrillation bleeding risk
   - atrial fibrillation detection deep learning
+  - atrial fibrillation CHA2DS2-VA
   # Treatment
   - atrial fibrillation anticoagulation
   - atrial fibrillation direct oral anticoagulants
@@ -60,6 +62,8 @@ queries:
   - atrial fibrillation pulsed field ablation
   - atrial fibrillation surgical ablation
   - atrial fibrillation risk factor modification
+  - atrial fibrillation AF-CARE
+  - atrial fibrillation flecainide
   # Living with
   - atrial fibrillation quality of life
   - atrial fibrillation patient education

@@ -17,7 +17,6 @@ terms:
   - separation anxiety
   - panic attack
   - obsessive-compulsive disorder
-  - OCD
   - social anxiety
   - obsessive compulsive
   - health anxiety
@@ -45,6 +44,7 @@ queries:
   - anxiety disorders older adults
   - panic attacks
   - obsessive-compulsive disorder
+  - anxiety disorders pregnancy
   # Diagnosis and screening
   - anxiety disorder screening
   - anxiety disorder diagnosis
@@ -70,6 +70,7 @@ queries:
   - OCD exposure response prevention
   - OCD SSRI
   - anxiety disorder physical activity
+  - anxiety disorders benzodiazepines
   # Living with
   - anxiety disorder relapse prevention
   - anxiety disorder self-help

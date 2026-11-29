@@ -13,6 +13,8 @@ terms:
   - Caplan syndrome
   - Caplan's syndrome
   - rheumatoid
+  - Feltys syndrome
+  - Caplans syndrome
 
 # arXiv harvest only: what papers name instead of the disease, such as an examination or a
 # data set; too broad for the filter of cited papers.
@@ -36,6 +38,7 @@ queries:
   - rheumatoid arthritis cardiovascular risk
   - rheumatoid arthritis remission
   - rheumatoid arthritis flare
+  - rheumatoid arthritis older adults
   # Diagnosis and screening
   - rheumatoid arthritis classification criteria
   - rheumatoid arthritis rheumatoid factor
@@ -61,6 +64,9 @@ queries:
   - rheumatoid arthritis biosimilars
   - rheumatoid arthritis tapering
   - rheumatoid arthritis joint replacement
+  - rheumatoid arthritis vagus nerve stimulation
+  - rheumatoid arthritis rituximab
+  - rheumatoid arthritis sulfasalazine
   # Living with
   - rheumatoid arthritis exercise
   - rheumatoid arthritis occupational therapy
@@ -70,6 +76,7 @@ queries:
   - rheumatoid arthritis diet
   - rheumatoid arthritis pregnancy
   - rheumatoid arthritis work disability
+  - rheumatoid arthritis vaccination
 
 # YouTube channels.
 channels:

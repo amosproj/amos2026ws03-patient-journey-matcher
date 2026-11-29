@@ -39,6 +39,7 @@ queries:
   - multiple sclerosis disability progression
   - neuromyelitis optica spectrum disorder
   - MOGAD
+  - multiple sclerosis older adults
   # Diagnosis and screening
   - multiple sclerosis diagnosis
   - multiple sclerosis McDonald criteria
@@ -64,6 +65,9 @@ queries:
   - multiple sclerosis pregnancy
   - multiple sclerosis spasticity
   - multiple sclerosis fatigue
+  - multiple sclerosis BTK inhibitors
+  - multiple sclerosis ublituximab
+  - NMOSD treatment
   # Living with
   - multiple sclerosis rehabilitation
   - multiple sclerosis exercise
@@ -71,6 +75,7 @@ queries:
   - multiple sclerosis self-management
   - multiple sclerosis depression
   - multiple sclerosis cognitive impairment
+  - multiple sclerosis caregivers
 
 # YouTube channels.
 channels:

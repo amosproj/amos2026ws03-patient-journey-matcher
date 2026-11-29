@@ -1,0 +1,91 @@
+# Seeds for one disease area. Schema: crawler/README.md#topic-files
+id: traumatic_brain_injury
+label: Traumatic brain injury and concussion
+
+# A cited paper is kept only if one of these terms is in its title, abstract or keywords.
+terms:
+  - traumatic brain injury
+  - Brain Injuries, Traumatic
+  - TBI
+  - head injury
+  - head trauma
+  - Craniocerebral Trauma
+  - concussion
+  - post-concussion syndrome
+  - postconcussion syndrome
+  - chronic traumatic encephalopathy
+  - subdural hematoma
+  - subdural haematoma
+  - epidural hematoma
+  - extradural haematoma
+  - diffuse axonal injury
+  - skull fracture
+
+# PubMed, arXiv and Zenodo search queries.
+queries:
+  # Disease
+  - traumatic brain injury
+  - mild traumatic brain injury
+  - concussion
+  - sports-related concussion
+  - pediatric traumatic brain injury
+  - traumatic brain injury older adults
+  - severe traumatic brain injury
+  - chronic subdural hematoma
+  - chronic traumatic encephalopathy
+  - post-concussion syndrome
+  - post-traumatic epilepsy
+  - military traumatic brain injury
+  # Diagnosis and screening
+  - traumatic brain injury CT decision rules
+  - traumatic brain injury blood biomarkers
+  - concussion assessment
+  - traumatic brain injury MRI
+  - traumatic brain injury prognosis
+  # Treatment
+  - traumatic brain injury intracranial pressure management
+  - decompressive craniectomy
+  - traumatic brain injury tranexamic acid
+  - chronic subdural hematoma middle meningeal artery embolization
+  - concussion return to school
+  - concussion return to sport
+  - concussion early physical activity
+  - traumatic brain injury rehabilitation
+  - traumatic brain injury cognitive rehabilitation
+  # Living with
+  - traumatic brain injury long-term outcomes
+  - traumatic brain injury depression
+  - traumatic brain injury return to work
+  - traumatic brain injury caregivers
+  - persistent post-concussive symptoms
+  - post-traumatic headache
+  - traumatic brain injury sleep
+  - traumatic brain injury quality of life
+
+# YouTube channels.
+channels:
+  - name: Headway - the brain injury association
+    url: https://www.youtube.com/channel/UCVzYeMgDrXQ4mBuSjqP-osQ
+  - name: Brain Injury Association of America (BIAA)
+    url: https://www.youtube.com/channel/UCuCtr-qHqUzWyyy4L_xbGRQ
+  - name: Brain Injury Canada
+    url: https://www.youtube.com/channel/UC709iOpBRg7535XfgwtEqUw
+  - name: Concussion & CTE Foundation
+    url: https://www.youtube.com/channel/UCk630zBwAeV4qtTjb0pPdeA
+
+# Podcast feeds. `key` is part of every episode ID: keep it stable, never reuse it.
+podcasts:
+  - key: concussion_cte_foundation_invisible_impact
+    name: "Invisible Impact: A Post-Concussion Podcast"
+    url: https://anchor.fm/s/108ccb7b8/podcast/rss
+    publisher: Concussion & CTE Foundation
+    audience: patients
+    language: en
+    trusted_because: Official podcast of the Concussion & CTE Foundation, a US non-profit, on living with post-concussion syndrome and persistent post-concussion symptoms.
+  - key: bia_colorado_talking_brain_injury
+    name: "TBI: Talking Brain Injury with Brain Injury Association of Colorado"
+    url: https://feeds.castos.com/z29w7
+    publisher: Brain Injury Association of Colorado
+    audience: patients
+    language: en
+    trusted_because: Monthly podcast of the Brain Injury Association of Colorado with survivors and supporters on recovery and life after brain injury.

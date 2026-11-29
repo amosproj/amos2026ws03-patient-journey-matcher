@@ -41,6 +41,7 @@ queries:
   - neovascular glaucoma
   - congenital glaucoma
   - glaucoma progression
+  - glaucoma pregnancy
   # Diagnosis and screening
   - glaucoma screening
   - glaucoma optical coherence tomography
@@ -72,6 +73,7 @@ queries:
   - glaucoma follow-up
   - glaucoma patient education
   - glaucoma depression
+  - glaucoma driving
 
 # YouTube channels.
 channels:

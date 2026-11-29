@@ -20,6 +20,9 @@ terms:
   - parapneumonic effusion
   - pneumococcal
   - pneumococcus
+  - Legionnaires' disease
+  - Legionnaires disease
+  - pleural empyema
 
 # arXiv harvest only: what papers name instead of the disease, such as an examination or a
 # data set; too broad for the filter of cited papers.
@@ -40,6 +43,9 @@ queries:
   - childhood pneumonia
   - pneumonia older adults
   - pneumonia pleural empyema
+  - pneumonia immunocompromised
+  - pneumonia pregnancy
+  - pneumonia RSV
   # Diagnosis and screening
   - pneumonia diagnosis
   - pneumonia chest radiograph
@@ -63,6 +69,7 @@ queries:
   - pneumococcal conjugate vaccine
   - pneumococcal vaccine adults
   - invasive pneumococcal disease
+  - pneumonia PCV21
   # Living with
   - pneumonia recovery
   - pneumonia long-term outcomes
