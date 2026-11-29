@@ -7,9 +7,20 @@ terms:
   - lupus
   - systemic lupus erythematosus
   - Lupus Erythematosus, Systemic
-  - SLE
   - lupus nephritis
   - disseminated lupus erythematosus
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - SLEDAI
+  - anti-dsDNA
+  - belimumab
+  - anifrolumab
+  - voclosporin
+  - malar rash
+  - SLICC
+  - ISN/RPS classification
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -47,6 +58,8 @@ queries:
   - lupus nephritis induction therapy
   - lupus nephritis maintenance therapy
   - lupus nephritis kidney transplantation
+  - lupus nephritis obinutuzumab
+  - lupus CAR T-cell therapy
   # Living with
   - lupus pregnancy
   - lupus fatigue
@@ -56,6 +69,7 @@ queries:
   - lupus vaccination
   - lupus depression
   - lupus caregivers
+  - lupus contraception
 
 # YouTube channels.
 channels:

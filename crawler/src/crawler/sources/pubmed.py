@@ -5,7 +5,7 @@ import time
 import xml.etree.ElementTree as ET
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from contextlib import contextmanager
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any
 from urllib.error import HTTPError
 
@@ -35,6 +35,17 @@ NCBI_REQUESTS_PER_SECOND = "NCBI_REQUESTS_PER_SECOND"
 """Env var for the NCBI request rate; our key allows 5 requests/s, shared by every user of it."""
 RATE_WITH_KEY = 5.0
 RATE_WITHOUT_KEY = 3.0
+NOT_INDEXED = ("Publisher", "In-Process", "In-Data-Review")
+"""`MedlineCitation/@Status` of the records that MEDLINE has not indexed yet, so without MeSH
+terms; `PubMed-not-MEDLINE` records never get any."""
+REFRESH_WINDOW = timedelta(days=183)
+"""`pubmed-refresh` fetches a record again that MEDLINE has not indexed or that has no PMCID while
+it entered PubMed no longer ago than this. 85 % of the records stored 2 to 6 months after their
+entry had MeSH terms (VM, 29.11.2026); PubMed's share of articles with a PMC full text grows for
+about as long."""
+RELEASE_WINDOW = timedelta(days=30)
+"""`pubmed-refresh` fetches a record with a PMCID but no PMC link again for this long after its PMC
+release date: the PMC bucket may get the article some days later."""
 
 _PMID = re.compile(r"[1-9][0-9]{0,9}")
 # Biopython keeps the formatting tags and MathML of mixed-content elements (title, abstract,
@@ -183,13 +194,14 @@ class PubMedScraper(BaseScraper):
         self._open_access = open_access
 
     @classmethod
-    def from_env(cls) -> "PubMedScraper":
+    def from_env(cls, *, pmc: PmcClient | None = None, open_access: bool = True) -> "PubMedScraper":
+        """`open_access=False`: without OpenAlex, which `crawler refresh` can ask later."""
         email, api_key = ncbi_credentials_from_env()
         return cls(
             email=email,
             api_key=api_key,
-            pmc=PmcClient(),
-            open_access=OpenAlexClient.from_env(),
+            pmc=pmc or PmcClient(),
+            open_access=OpenAlexClient.from_env() if open_access else None,
             requests_per_second=ncbi_requests_per_second(
                 api_key, os.getenv(NCBI_REQUESTS_PER_SECOND)
             ),

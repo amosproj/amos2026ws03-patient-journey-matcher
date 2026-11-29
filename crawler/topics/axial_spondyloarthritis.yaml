@@ -17,6 +17,17 @@ terms:
   - Spondylarthropathies
   - Bechterew disease
   - Bechterew's disease
+  - sacroiliitis
+  - Bechterews disease
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - BASDAI
+  - BASFI
+  - ASDAS
+  - syndesmophyte
+  - inflammatory back pain
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -31,6 +42,7 @@ queries:
   - axial spondyloarthritis inflammatory bowel disease
   - axial spondyloarthritis women
   - ankylosing spondylitis syndesmophytes
+  - axial spondyloarthritis spinal fracture
   # Diagnosis and screening
   - axial spondyloarthritis diagnosis
   - axial spondyloarthritis classification criteria
@@ -52,6 +64,7 @@ queries:
   - axial spondyloarthritis JAK inhibitors
   - axial spondyloarthritis upadacitinib
   - ankylosing spondylitis hip arthroplasty
+  - axial spondyloarthritis tofacitinib
   # Living with
   - axial spondyloarthritis exercise
   - axial spondyloarthritis physiotherapy

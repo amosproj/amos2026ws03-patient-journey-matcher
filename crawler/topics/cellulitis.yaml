@@ -1,0 +1,55 @@
+# Seeds for one disease area. Schema: crawler/README.md#topic-files
+id: cellulitis
+label: Cellulitis and skin and soft tissue infections
+
+# A cited paper is kept only if one of these terms is in its title, abstract or keywords.
+terms:
+  - cellulitis
+  - erysipelas
+  - skin and soft tissue infection
+  - Soft Tissue Infections
+  - skin abscess
+  - cutaneous abscess
+  - impetigo
+  - necrotizing fasciitis
+  - necrotising fasciitis
+  - necrotizing soft tissue infection
+  - necrotising soft tissue infection
+
+# PubMed, arXiv and Zenodo search queries.
+queries:
+  # Disease
+  - cellulitis
+  - erysipelas
+  - skin and soft tissue infections
+  - skin abscess
+  - impetigo
+  - necrotizing fasciitis
+  - orbital cellulitis
+  - recurrent cellulitis
+  - cellulitis lymphedema
+  - MRSA skin infections
+  - skin infections people who inject drugs
+  - pediatric skin and soft tissue infections
+  - diabetic foot infection
+  # Diagnosis and screening
+  - cellulitis diagnosis
+  - cellulitis misdiagnosis
+  - skin abscess point-of-care ultrasound
+  - necrotizing soft tissue infection diagnosis
+  # Treatment
+  - cellulitis antibiotic treatment
+  - cellulitis antibiotic duration
+  - skin abscess incision and drainage
+  - skin abscess antibiotics after drainage
+  - necrotizing fasciitis surgical debridement
+  - recurrent cellulitis penicillin prophylaxis
+  - skin and soft tissue infections dalbavancin
+  - cellulitis compression therapy
+  - impetigo treatment
+  # Living with
+  - cellulitis recurrence prevention
+  - cellulitis quality of life
+  - necrotizing fasciitis survivors
+  - cellulitis hospital admission
+  - cellulitis patient education

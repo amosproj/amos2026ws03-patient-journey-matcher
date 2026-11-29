@@ -13,6 +13,14 @@ terms:
   - acute stress disorder
   - Stress Disorders, Traumatic
   - combat disorder
+  - CPTSD
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - EMDR
+  - eye movement desensitization and reprocessing
+  - cognitive processing therapy
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -28,6 +36,8 @@ queries:
   - PTSD sexual assault
   - PTSD after childbirth
   - PTSD intensive care survivors
+  - PTSD older adults
+  - PTSD substance use disorder
   # Diagnosis and screening
   - PTSD diagnosis
   - PTSD screening

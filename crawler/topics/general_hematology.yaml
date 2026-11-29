@@ -94,3 +94,10 @@ podcasts:
     audience: patients
     language: en
     trusted_because: Patient and donor information on stem cell transplants and CAR T-cell therapy from the UK stem cell charity Anthony Nolan.
+  - key: eha_hemasphere_podcast
+    name: HemaSphere Podcast
+    url: https://hemasphere-podcast.captivate.fm/rssfeed
+    publisher: European Hematology Association (EHA)
+    audience: clinicians
+    language: en
+    trusted_because: Podcast of HemaSphere, the peer-reviewed journal of the European Hematology Association.

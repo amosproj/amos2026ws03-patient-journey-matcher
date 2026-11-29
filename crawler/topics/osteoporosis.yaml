@@ -16,6 +16,13 @@ terms:
   - osteopenia
   - low bone mass
   - low bone mineral density
+  - osteoporotic
+  - vertebral compression fracture
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - FRAX
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -30,6 +37,7 @@ queries:
   - fragility fracture
   - osteoporosis vertebral fracture
   - hip fracture
+  - osteoporosis pregnancy
   # Diagnosis and screening
   - osteoporosis screening
   - osteoporosis bone mineral density
@@ -53,6 +61,7 @@ queries:
   - hip fracture hemiarthroplasty
   - intertrochanteric fracture intramedullary nail
   - hip fracture orthogeriatric care
+  - osteoporosis denosumab discontinuation
   # Living with
   - hip fracture rehabilitation
   - hip fracture functional recovery
@@ -63,6 +72,7 @@ queries:
   - osteoporosis quality of life
   - osteoporosis medication adherence
   - osteoporosis self-management
+  - osteoporosis osteonecrosis of the jaw
 
 # YouTube channels.
 channels:

@@ -15,6 +15,18 @@ terms:
   - pancreatic enzyme replacement therapy
   - pancreatogenic diabetes
   - type 3c diabetes
+  - pancreatic insufficiency
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - pancrelipase
+  - Atlanta classification
+  - Ranson criteria
+  - BISAP
+  - necrosectomy
+  - fecal elastase
+  - faecal elastase
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -33,6 +45,9 @@ queries:
   - pediatric acute pancreatitis
   - pancreatic exocrine insufficiency
   - pancreatogenic diabetes
+  - pancreatitis pregnancy
+  - pancreatitis older adults
+  - pancreatitis GLP-1
   # Diagnosis and screening
   - acute pancreatitis severity classification
   - acute pancreatitis computed tomography

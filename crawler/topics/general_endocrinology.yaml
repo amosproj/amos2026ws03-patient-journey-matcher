@@ -23,6 +23,8 @@ channels:
     url: https://www.youtube.com/channel/UCqW5N7c-qG6RxVsl8qkf0aA
   - name: The Pituitary Foundation
     url: https://www.youtube.com/channel/UCnzncZctddYi1Oe9bxZd18Q
+  - name: National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)
+    url: https://www.youtube.com/channel/UC8u1kzshIF8Zb5s-tYGnbGA
 
 # Podcast feeds. `key` is part of every episode ID: keep it stable, never reuse it.
 podcasts:

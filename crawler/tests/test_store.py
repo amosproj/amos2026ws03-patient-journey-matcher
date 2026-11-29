@@ -20,6 +20,7 @@ from crawler.store import (
     StoreError,
     database_url,
     document_row,
+    harvest_ranges,
     prepare_store,
     resume_date,
 )
@@ -222,3 +223,56 @@ def test_resume_date_is_none_while_a_topic_has_no_successful_run() -> None:
     assert resume_date(last_runs, ["a", "b"]) is None
     assert resume_date(last_runs, ["b"]) is None
     assert resume_date(last_runs, []) is None
+
+
+FIRST = date(2005, 9, 16)
+
+
+def test_a_harvest_goes_on_two_days_before_the_end_of_its_complete_windows() -> None:
+    windows = {
+        "a": [
+            (date(2026, 10, 1), date(2026, 10, 31)),
+            (FIRST, date(2005, 9, 30)),
+            (date(2005, 10, 1), date(2026, 9, 30)),
+            # Nightly runs overlap the windows before them.
+            (date(2026, 10, 30), date(2026, 11, 20)),
+        ],
+        "b": [(FIRST, date(2026, 11, 10))],
+    }
+
+    assert harvest_ranges(windows, ["a"], FIRST) == [(date(2026, 11, 18), None)]
+    # The topic furthest behind decides.
+    assert harvest_ranges(windows, ["a", "b"], FIRST) == [(date(2026, 11, 8), None)]
+
+
+def test_a_harvest_reads_the_gaps_again_and_everything_without_windows() -> None:
+    windows = {
+        "gap": [(FIRST, date(2015, 2, 28)), (date(2015, 4, 1), date(2026, 11, 20))],
+        "late": [(date(2026, 1, 1), date(2026, 11, 20))],
+        # A gap that reaches into the last two days becomes part of the rest.
+        "recent": [(FIRST, date(2026, 11, 10)), (date(2026, 11, 19), date(2026, 11, 20))],
+        "new": [],
+    }
+
+    assert harvest_ranges(windows, ["gap"], FIRST) == [
+        (date(2015, 3, 1), date(2015, 3, 31)),
+        (date(2026, 11, 18), None),
+    ]
+    assert harvest_ranges(windows, ["late"], FIRST) == [
+        (FIRST, date(2025, 12, 31)),
+        (date(2026, 11, 18), None),
+    ]
+    assert harvest_ranges(windows, ["recent"], FIRST) == [
+        (date(2026, 11, 11), date(2026, 11, 17)),
+        (date(2026, 11, 18), None),
+    ]
+    # The days that one topic misses are read for all of them.
+    assert harvest_ranges(windows, ["gap", "late"], FIRST) == [
+        (FIRST, date(2025, 12, 31)),
+        (date(2026, 11, 18), None),
+    ]
+    assert harvest_ranges(windows, ["gap", "new"], FIRST) == [(FIRST, None)]
+    assert harvest_ranges(windows, ["missing"], FIRST) == [(FIRST, None)]
+    assert harvest_ranges(windows, [], FIRST) == [(FIRST, None)]
+    # Never before the first datestamp.
+    assert harvest_ranges({"a": [(FIRST, FIRST)]}, ["a"], FIRST) == [(FIRST, None)]

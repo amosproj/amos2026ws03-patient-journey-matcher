@@ -1,0 +1,57 @@
+# Seeds for one disease area. Schema: crawler/README.md#topic-files
+id: myasthenia_gravis
+label: Myasthenia gravis
+
+# A cited paper is kept only if one of these terms is in its title, abstract or keywords.
+terms:
+  - myasthenia gravis
+  - ocular myasthenia
+  - myasthenic crisis
+  - Lambert-Eaton myasthenic syndrome
+  - Lambert-Eaton syndrome
+
+# PubMed, arXiv and Zenodo search queries.
+queries:
+  # Disease
+  - myasthenia gravis
+  - generalized myasthenia gravis
+  - ocular myasthenia gravis
+  - seronegative myasthenia gravis
+  - MuSK myasthenia gravis
+  - myasthenic crisis
+  - Lambert-Eaton myasthenic syndrome
+  - myasthenia gravis thymoma
+  - immune checkpoint inhibitor myasthenia gravis
+  - myasthenia gravis older adults
+  # Diagnosis and screening
+  - myasthenia gravis diagnosis
+  - myasthenia gravis acetylcholine receptor antibodies
+  - myasthenia gravis single-fiber electromyography
+  # Treatment
+  - myasthenia gravis thymectomy
+  - myasthenia gravis pyridostigmine
+  - myasthenia gravis corticosteroids
+  - myasthenia gravis efgartigimod
+  - myasthenia gravis rozanolixizumab
+  - myasthenia gravis nipocalimab
+  - myasthenia gravis complement inhibitors
+  - myasthenia gravis rituximab
+  - myasthenia gravis intravenous immunoglobulin
+  - myasthenia gravis plasma exchange
+  - myasthenia gravis inebilizumab
+  # Living with
+  - myasthenia gravis quality of life
+  - myasthenia gravis pregnancy
+  - myasthenia gravis fatigue
+  - myasthenia gravis exercise
+  - myasthenia gravis employment
+  - myasthenia gravis medications to avoid
+
+# YouTube channels.
+channels:
+  - name: Myasthenia Gravis Foundation of America (MGFA)
+    url: https://www.youtube.com/channel/UCeOJeKWofRZeocwzEpoNXJw
+  - name: Myaware
+    url: https://www.youtube.com/channel/UCB2mhh7LqvXY-gTXyc44o-g
+  - name: Conquer Myasthenia Gravis
+    url: https://www.youtube.com/channel/UCXbo3g8tJ_vFCY3QO9W1Ggg

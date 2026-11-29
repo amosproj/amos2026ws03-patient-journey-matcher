@@ -1,0 +1,96 @@
+# Seeds for one disease area. Schema: crawler/README.md#topic-files
+id: cardiac_arrhythmias
+label: Cardiac arrhythmias other than atrial fibrillation
+
+# A cited paper is kept only if one of these terms is in its title, abstract or keywords.
+terms:
+  - cardiac arrhythmia
+  - Arrhythmias, Cardiac
+  - arrhythmia
+  - supraventricular tachycardia
+  - atrioventricular nodal reentrant tachycardia
+  - Wolff-Parkinson-White syndrome
+  - ventricular tachycardia
+  - ventricular fibrillation
+  - ventricular arrhythmia
+  - premature ventricular contraction
+  - bradycardia
+  - sick sinus syndrome
+  - atrioventricular block
+  - heart block
+  - long QT syndrome
+  - Brugada syndrome
+  - sudden cardiac arrest
+  - sudden cardiac death
+  - out-of-hospital cardiac arrest
+  - in-hospital cardiac arrest
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - MIT-BIH
+
+# PubMed, arXiv and Zenodo search queries.
+queries:
+  # Disease
+  - cardiac arrhythmias
+  - supraventricular tachycardia
+  - Wolff-Parkinson-White syndrome
+  - ventricular tachycardia
+  - premature ventricular contractions
+  - bradycardia
+  - sick sinus syndrome
+  - atrioventricular block
+  - long QT syndrome
+  - Brugada syndrome
+  - inherited arrhythmia syndromes
+  - sudden cardiac arrest
+  - pediatric arrhythmias
+  # Diagnosis and screening
+  - arrhythmia electrocardiogram diagnosis
+  - Holter monitoring arrhythmia
+  - wearable ECG arrhythmia detection
+  - cardiac electrophysiology study
+  - syncope evaluation
+  - long QT syndrome genetic testing
+  # Treatment
+  - supraventricular tachycardia catheter ablation
+  - supraventricular tachycardia etripamil
+  - ventricular tachycardia catheter ablation
+  - ventricular arrhythmias antiarrhythmic drugs
+  - implantable cardioverter defibrillator
+  - subcutaneous implantable cardioverter defibrillator
+  - pacemaker implantation
+  - leadless pacemaker
+  - conduction system pacing
+  - out-of-hospital cardiac arrest bystander CPR
+  - wearable cardioverter defibrillator
+  # Living with
+  - implantable cardioverter defibrillator shocks quality of life
+  - living with a pacemaker
+  - implantable cardioverter defibrillator driving
+  - cardiac arrest survivors
+  - arrhythmia anxiety
+  - inherited arrhythmia cascade screening
+  - athletes arrhythmias
+
+# YouTube channels.
+channels:
+  - name: Heart Rhythm Society (HRS)
+    url: https://www.youtube.com/channel/UC1TZ8Vgp5HXWerwSunoEFYg
+  - name: Foundation for Inherited Arrhythmias (FIA)
+    url: https://www.youtube.com/channel/UCDdzkHfcvspDCzyGw6UGKUw
+  - name: Sudden Cardiac Arrest Foundation
+    url: https://www.youtube.com/channel/UClPBj2mHfmpvfbbe_NaD-Pg
+  - name: Cardiac Risk in the Young (CRY)
+    url: https://www.youtube.com/channel/UC1CaRWqEqTyYqAc-kMujuJw
+
+# Podcast feeds. `key` is part of every episode ID: keep it stable, never reuse it.
+podcasts:
+  - key: canadian_sads_lets_talk_sads_live
+    name: Let's Talk SADS Live
+    url: https://anchor.fm/s/102edf708/podcast/rss
+    publisher: Canadian SADS Foundation
+    audience: patients
+    language: en
+    trusted_because: Official podcast of the Canadian SADS Foundation, a patient charity, with clinicians and families on inherited arrhythmias such as long QT and Brugada syndrome.

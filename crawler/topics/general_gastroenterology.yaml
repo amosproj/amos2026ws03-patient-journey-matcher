@@ -25,6 +25,16 @@ channels:
     url: https://www.youtube.com/channel/UCud06U6_6M0ilG7VqOAnL7g
   - name: United Ostomy Associations of America (UOAA)
     url: https://www.youtube.com/channel/UCA6Dl3eEdpl0_Y8UDgkh6kA
+  - name: North American Society for Pediatric Gastroenterology, Hepatology and Nutrition (NASPGHAN)
+    url: https://www.youtube.com/channel/UC7CBqIuJBZ3eoKJQZU7ymnA
+  - name: European Society for Paediatric Gastroenterology, Hepatology and Nutrition (ESPGHAN)
+    url: https://www.youtube.com/channel/UCBUDCX3SL8qL2R6WHhOFHAw
+  - name: American Neurogastroenterology and Motility Society (ANMS)
+    url: https://www.youtube.com/channel/UCaHzY47rpiVyUamFAbkhZlQ
+  - name: American Society of Colon and Rectal Surgeons (ASCRS)
+    url: https://www.youtube.com/channel/UCllGdg4LvzOxs4lFq3esCWA
+  - name: European Society of Coloproctology (ESCP)
+    url: https://www.youtube.com/channel/UCjSeD2tL3bSrwJlYe3Mcuxw
 
 # Podcast feeds. `key` is part of every episode ID: keep it stable, never reuse it.
 podcasts:
@@ -91,3 +101,10 @@ podcasts:
     audience: clinicians
     language: en
     trusted_because: Monthly interviews with authors of the peer-reviewed journal The Lancet Gastroenterology & Hepatology.
+  - key: naspghan_bowel_sounds
+    name: "Bowel Sounds: The Pediatric GI Podcast"
+    url: https://rss.buzzsprout.com/581062.rss
+    publisher: North American Society for Pediatric Gastroenterology, Hepatology and Nutrition (NASPGHAN)
+    audience: clinicians
+    language: en
+    trusted_because: Official podcast of NASPGHAN, the North American society for paediatric gastroenterology, on digestive, liver and nutrition problems in children.

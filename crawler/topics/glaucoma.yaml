@@ -15,6 +15,17 @@ terms:
   - Exfoliation Syndrome
   - angle closure
   - POAG
+  - pseudoexfoliation
+  - pigment dispersion syndrome
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - optic disc and cup
+  - Drishti-GS
+  - trabeculectomy
+  - trabeculoplasty
+  - gonioscopy
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -30,6 +41,7 @@ queries:
   - neovascular glaucoma
   - congenital glaucoma
   - glaucoma progression
+  - glaucoma pregnancy
   # Diagnosis and screening
   - glaucoma screening
   - glaucoma optical coherence tomography
@@ -61,6 +73,7 @@ queries:
   - glaucoma follow-up
   - glaucoma patient education
   - glaucoma depression
+  - glaucoma driving
 
 # YouTube channels.
 channels:

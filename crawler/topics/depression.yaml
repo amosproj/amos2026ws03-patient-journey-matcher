@@ -8,7 +8,6 @@ terms:
   - depressive disorder
   - major depressive disorder
   - Depressive Disorder, Major
-  - MDD
   - treatment-resistant depression
   - Depressive Disorder, Treatment-Resistant
   - persistent depressive disorder
@@ -19,6 +18,20 @@ terms:
   - postnatal depression
   - seasonal affective disorder
   - depressive symptoms
+  - major depression
+  - unipolar depression
+  - clinical depression
+  - late-life depression
+  - perinatal depression
+  - antenatal depression
+  - psychotic depression
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - depression detection
+  - Distress Analysis Interview Corpus
+  - MADRS
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -33,6 +46,7 @@ queries:
   - adolescent depression
   - seasonal affective disorder
   - psychotic depression
+  - depression in children
   # Diagnosis and screening
   - depression screening
   - depression PHQ-9
@@ -59,6 +73,8 @@ queries:
   - depression collaborative care
   - postpartum depression zuranolone
   - seasonal affective disorder light therapy
+  - depression lumateperone
+  - depression transcranial direct current stimulation
   # Living with
   - depression relapse prevention
   - depression self-management
@@ -66,6 +82,7 @@ queries:
   - depression family caregivers
   - depression antidepressant discontinuation
   - depression suicide prevention
+  - depression sexual dysfunction
 
 # Podcast feeds. `key` is part of every episode ID: keep it stable, never reuse it.
 podcasts:

@@ -58,8 +58,9 @@ export async function indexFullTexts(
     AND (f.status <> 'skipped' OR f.detail IS DISTINCT FROM 'non-English metadata')
     AND ${NON_ENGLISH_METADATA}`);
   // A failed download (a server error, or PMC's 404 before an article is in its bucket) is tried
-  // again in every run; a skipped one only when the document changes. Audio without a transcript
-  // is skipped too, until the transcription job stored one: the downloader gives it like a text.
+  // again in every run; a skipped one, such as a refused download, only when the document changes.
+  // Audio without a transcript is skipped too, until the transcription job stored one: the
+  // downloader gives it like a text.
   await db.query("DELETE FROM keyword.full_texts WHERE status = 'failed'");
   const toRead = () =>
     createDocumentStore(db).countToIndex("keyword.full_texts");

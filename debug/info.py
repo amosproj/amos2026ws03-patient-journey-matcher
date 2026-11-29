@@ -42,6 +42,7 @@ SOURCE_NAMES = {
     "podcast": "Podcast",
 }
 JOB_LABELS = {
+    "crawler-pubmed-refresh": "PubMed refresh",
     "matcher-index": "Index update",
     "matcher-backup": "Database backup",
     "matcher-prune": "Docker cleanup",

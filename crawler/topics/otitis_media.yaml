@@ -1,0 +1,51 @@
+# Seeds for one disease area. Schema: crawler/README.md#topic-files
+id: otitis_media
+label: Otitis media (middle ear infection)
+
+# A cited paper is kept only if one of these terms is in its title, abstract or keywords.
+terms:
+  - otitis media
+  - acute otitis media
+  - otitis media with effusion
+  - Otitis Media, Suppurative
+  - chronic suppurative otitis media
+  - glue ear
+  - middle ear infection
+  - middle ear effusion
+  - tympanostomy tube
+
+# PubMed, arXiv and Zenodo search queries.
+queries:
+  # Disease
+  - otitis media
+  - acute otitis media
+  - otitis media with effusion
+  - recurrent acute otitis media
+  - chronic suppurative otitis media
+  - acute mastoiditis
+  - otitis media hearing loss
+  - otitis media infants
+  - otitis media adults
+  - otitis media risk factors
+  # Diagnosis and screening
+  - acute otitis media diagnosis
+  - otitis media tympanometry
+  - otitis media otoscopy
+  # Treatment
+  - acute otitis media antibiotics
+  - acute otitis media watchful waiting
+  - acute otitis media amoxicillin
+  - acute otitis media antibiotic duration
+  - tympanostomy tubes
+  - otitis media adenoidectomy
+  - acute otitis media pain management
+  - otitis media pneumococcal conjugate vaccine
+  - otitis media with effusion autoinflation
+  - chronic suppurative otitis media tympanoplasty
+  # Living with
+  - otitis media language development
+  - otitis media quality of life
+  - otitis media daycare
+  - otitis media parents
+  - otitis media breastfeeding
+  - otitis media antibiotic stewardship

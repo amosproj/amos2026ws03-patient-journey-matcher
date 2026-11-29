@@ -112,3 +112,10 @@ podcasts:
     audience: patients
     language: en
     trusted_because: Roswell Park clinicians and scientists answer common questions about cancer and its treatment.
+  - key: jama_oncology_author_interviews
+    name: JAMA Oncology Author Interviews
+    url: https://jamaoncologyauthorinterviews.libsyn.com/rss
+    publisher: JAMA Network
+    audience: clinicians
+    language: en
+    trusted_because: Interviews with authors of the peer-reviewed journal JAMA Oncology on new cancer research.

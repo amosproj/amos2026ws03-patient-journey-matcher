@@ -19,6 +19,16 @@ terms:
   - acute limb ischemia
   - acute limb ischaemia
   - ankle brachial index
+  - limb ischemia
+  - limb ischaemia
+  - aortoiliac occlusive disease
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - toe brachial index
+  - lower extremity revascularization
+  - Rutherford classification
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -32,6 +42,8 @@ queries:
   - peripheral artery disease diabetes
   - peripheral artery disease femoropopliteal
   - peripheral artery disease infrapopliteal
+  - peripheral artery disease older adults
+  - peripheral artery disease women
   # Diagnosis and screening
   - intermittent claudication ankle brachial index
   - peripheral artery disease toe pressure
@@ -55,6 +67,7 @@ queries:
   - chronic limb-threatening ischemia limb salvage
   - peripheral artery disease major amputation
   - acute limb ischemia thrombolysis
+  - peripheral artery disease semaglutide
   # Living with
   - peripheral artery disease supervised exercise
   - peripheral artery disease home-based exercise

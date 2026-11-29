@@ -1,0 +1,91 @@
+# Seeds for one disease area. Schema: crawler/README.md#topic-files
+id: sinusitis
+label: Sinusitis (rhinosinusitis)
+
+# A cited paper is kept only if one of these terms is in its title, abstract or keywords.
+terms:
+  - sinusitis
+  - rhinosinusitis
+  - acute sinusitis
+  - chronic sinusitis
+  - acute rhinosinusitis
+  - chronic rhinosinusitis
+  - nasal polyp
+  - nasal polyposis
+  - CRSwNP
+  - CRSsNP
+
+# PubMed, arXiv and Zenodo search queries.
+queries:
+  # Disease
+  - sinusitis
+  - acute rhinosinusitis
+  - acute bacterial rhinosinusitis
+  - recurrent acute rhinosinusitis
+  - chronic rhinosinusitis
+  - chronic rhinosinusitis with nasal polyps
+  - chronic rhinosinusitis CRSsNP
+  - pediatric rhinosinusitis
+  - allergic fungal rhinosinusitis
+  - odontogenic sinusitis
+  - aspirin-exacerbated respiratory disease
+  - chronic rhinosinusitis asthma
+  - acute rhinosinusitis complications
+  # Diagnosis and screening
+  - sinusitis diagnosis
+  - chronic rhinosinusitis computed tomography
+  - chronic rhinosinusitis nasal endoscopy
+  - chronic rhinosinusitis endotypes
+  - chronic rhinosinusitis SNOT-22
+  - chronic rhinosinusitis olfactory testing
+  # Treatment
+  - acute sinusitis management
+  - acute rhinosinusitis antibiotics
+  - sinusitis antibiotic prescribing
+  - sinusitis saline irrigation
+  - chronic rhinosinusitis intranasal corticosteroids
+  - chronic rhinosinusitis oral corticosteroids
+  - chronic rhinosinusitis endoscopic sinus surgery
+  - chronic rhinosinusitis revision surgery
+  - chronic rhinosinusitis biologics
+  - nasal polyps dupilumab
+  - nasal polyps mepolizumab
+  - nasal polyps omalizumab
+  - nasal polyps tezepelumab
+  - chronic rhinosinusitis budesonide irrigation
+  - chronic rhinosinusitis macrolides
+  # Living with
+  - chronic rhinosinusitis quality of life
+  - chronic rhinosinusitis smell loss
+  - chronic rhinosinusitis sleep
+  - chronic rhinosinusitis depression
+  - nasal polyps recurrence
+
+# YouTube channels.
+channels:
+  - name: European Rhinologic Society (ERS)
+    url: https://www.youtube.com/channel/UCBGXYGb0ZBamyA33lUTrJpg
+
+# Podcast feeds. `key` is part of every episode ID: keep it stable, never reuse it.
+podcasts:
+  - key: ars_rhinology_roundtable
+    name: Rhinology Roundtable
+    url: https://api.riverside.com/hosting/XFiLVoQh.rss
+    publisher: American Rhinologic Society (ARS)
+    audience: clinicians
+    language: en
+    trusted_because: Podcast of the American Rhinologic Society, the US society for nose and sinus disease, on sinusitis, nasal polyps and their care.
+  - key: ifar_scope_it_out
+    name: Scope It Out
+    url: https://feeds.feedburner.com/scopeitoutpodcast/wFaU
+    publisher: International Forum of Allergy & Rhinology (IFAR)
+    audience: clinicians
+    language: en
+    trusted_because: Podcast of the peer-reviewed journal International Forum of Allergy & Rhinology on new rhinology and allergy research, such as biologics for nasal polyps.
+  - key: irish_rhinologic_society_follow_your_nose
+    name: Follow Your Nose
+    url: https://feeds.acast.com/public/shows/6634ff7f5c72f300125d0146
+    publisher: Irish Rhinologic Society
+    audience: patients
+    language: en
+    trusted_because: Patient podcast of the Irish Rhinologic Society on chronic sinusitis, nasal polyps and other nose and sinus problems.

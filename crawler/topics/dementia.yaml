@@ -12,6 +12,14 @@ terms:
   - primary progressive aphasia
   - mild cognitive impairment
   - major neurocognitive disorder
+  - neurofibrillary tangle
+  - posterior cortical atrophy
+  - neurocognitive disorder
+  - vascular cognitive impairment
+  - Alzheimers disease
+  - limbic-predominant age-related TDP-43 encephalopathy
+  - LATE-NC
+  - amyloid-related imaging abnormalities
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -39,6 +47,7 @@ queries:
   - Alzheimer's disease APOE genotype
   - Lewy body dementia dopamine transporter imaging
   - frontotemporal dementia genetics
+  - Alzheimer's disease plasma p-tau181
   # Treatment
   - Alzheimer's disease lecanemab
   - Alzheimer's disease donanemab
@@ -49,6 +58,7 @@ queries:
   - Alzheimer's disease memantine
   - dementia agitation
   - dementia antipsychotics
+  - Lewy body dementia treatment
   # Living with
   - dementia caregivers
   - dementia quality of life
@@ -59,6 +69,7 @@ queries:
   - dementia nursing home
   - dementia sleep disturbances
   - dementia post-diagnostic support
+  - dementia driving
 
 # YouTube channels.
 channels:

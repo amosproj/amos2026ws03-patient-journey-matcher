@@ -17,6 +17,20 @@ terms:
   - DLBCL
   - Lymphoma, Non-Hodgkin
   - Lymphoma, Large B-Cell, Diffuse
+  - B-cell lymphoma
+  - T-cell lymphoma
+  - Burkitt lymphoma
+  - anaplastic large cell lymphoma
+  - primary central nervous system lymphoma
+  - PCNSL
+  - CTCL
+  - Hodgkins lymphoma
+  - non-Hodgkins lymphoma
+  - Hodgkin's disease
+  - Hodgkins disease
+  - mycosis fungoides
+  - Sezary syndrome
+  - Waldenstrom macroglobulinemia
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -31,6 +45,7 @@ queries:
   - peripheral T-cell lymphoma
   - primary central nervous system lymphoma
   - cutaneous T-cell lymphoma
+  - lymphoma older adults
   # Diagnosis and screening
   - lymphoma diagnosis
   - lymphoma lymph node biopsy
@@ -55,6 +70,7 @@ queries:
   - lymphoma autologous stem cell transplantation
   - lymphoma radiation therapy
   - MALT lymphoma Helicobacter pylori
+  - follicular lymphoma tafasitamab
   # Living with
   - lymphoma survivors
   - lymphoma quality of life
@@ -64,6 +80,8 @@ queries:
   - lymphoma caregivers
   - lymphoma exercise
   - lymphoma follow-up imaging
+  - lymphoma cytokine release syndrome
+  - lymphoma palliative care
 
 # YouTube channels.
 channels:

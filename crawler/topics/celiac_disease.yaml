@@ -11,6 +11,13 @@ terms:
   - gluten enteropathy
   - gluten sensitive enteropathy
   - nontropical sprue
+  - dermatitis herpetiformis
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - deamidated gliadin peptide
+  - Marsh classification
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -24,6 +31,7 @@ queries:
   - celiac disease complications
   - celiac disease type 1 diabetes
   - celiac disease dermatitis herpetiformis
+  - celiac disease older adults
   # Diagnosis and screening
   - celiac disease serology
   - celiac disease tissue transglutaminase

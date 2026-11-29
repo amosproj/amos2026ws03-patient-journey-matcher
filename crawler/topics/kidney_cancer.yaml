@@ -13,9 +13,25 @@ terms:
   - Carcinoma, Renal Cell
   - Kidney Neoplasms
   - renal mass
-  - RCC
   - ccRCC
   - mRCC
+  - kidney tumor
+  - kidney tumour
+  - renal tumor
+  - renal tumour
+  - renal neoplasm
+  - Wilms tumor
+  - Wilms tumour
+  - KIRC
+  - renal oncocytoma
+  - nephroblastoma
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - KiTS19
+  - KiTS21
+  - KiTS23
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -34,6 +50,7 @@ queries:
   - renal cell carcinoma IMDC risk
   - renal cell carcinoma biomarkers
   - renal cell carcinoma von Hippel-Lindau
+  - kidney cancer staging
   # Treatment
   - kidney cancer partial nephrectomy
   - kidney cancer radical nephrectomy
@@ -53,6 +70,7 @@ queries:
   - renal cell carcinoma pazopanib
   - renal cell carcinoma tivozanib
   - renal cell carcinoma belzutifan
+  - Wilms tumor treatment
   # Living with
   - kidney cancer survivorship
   - kidney cancer quality of life
@@ -60,6 +78,7 @@ queries:
   - kidney cancer follow-up
   - renal cell carcinoma adverse events
   - kidney cancer caregivers
+  - kidney cancer palliative care
 
 # YouTube channels.
 channels:
