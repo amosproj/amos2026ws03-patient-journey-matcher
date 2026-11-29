@@ -1,0 +1,192 @@
+{
+  "patient_id": "Bench-Lung-Cancer-COPD",
+  "start_date": "2026-05-11",
+  "events": [
+    {
+      "id": "e01",
+      "type": "consultation",
+      "label": "Pneumologische Kontrolle bei schwerer COPD (GOLD 3): neuer Rundherd rechter Oberlappen und Hämoptysen",
+      "date": "2026-05-11",
+      "specialist": "pneumologie",
+      "parameters": {
+        "age": 68,
+        "sex": "männlich",
+        "comorbidity": "Schwere COPD GOLD 3 (Ex-Raucher, 45 pack years, Rauchstopp 2024; 1 Exazerbation im Vorjahr)",
+        "icd_code": "J44.91",
+        "spirometry": "FEV1 41 % Soll (1,28 l), FEV1/FVC 48 %, Überblähung (RV 165 % Soll), SpO2 94 % bei Raumluft, mMRC 2",
+        "copd_medication": [
+          "Beclometason/Formoterol/Glycopyrronium 87/5/9 µg 2-0-2 Hübe",
+          "Salbutamol DA bei Bedarf"
+        ],
+        "new_symptoms": "seit 3 Monaten ungewollter Gewichtsverlust 5 kg, seit 1 Woche erstmals geringe Hämoptysen",
+        "chest_xray": "neu abgrenzbare Raumforderung im rechten Oberlappen (ca. 4,5 cm) vor emphysematösem Lungenparenchym",
+        "plan": "Dringendes Staging-CT Thorax/Abdomen mit Kontrastmittel und Bronchoskopie"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "imaging",
+      "label": "CT Thorax und Abdomen mit Kontrastmittel: V. a. metastasiertes Bronchialkarzinom",
+      "date": "2026-05-20",
+      "specialist": "radiologie",
+      "parameters": {
+        "modality": "CT Thorax/Abdomen mit KM",
+        "primary_tumor": "5,2 cm große spikulierte Raumforderung rechter Oberlappen (cT3)",
+        "lymph_nodes": "pathologisch vergrößerte ipsilaterale mediastinale Lymphknoten Station 4R und 7 (cN2)",
+        "metastases": "2,4 cm große Raumforderung linke Nebenniere sowie multiple osteolytische Läsionen (BWK 10, LWK 2, Os ilium rechts), V. a. Fernmetastasen, cM1c2",
+        "lung_parenchyma": "ausgeprägtes zentrilobuläres Lungenemphysem bds. passend zur bekannten COPD"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "biopsy",
+      "label": "Bronchoskopie mit transbronchialer Biopsie und EBUS-TBNA",
+      "date": "2026-05-29",
+      "specialist": "pneumologie",
+      "parameters": {
+        "procedure": "Flexible Bronchoskopie mit transbronchialer Biopsie rechter Oberlappen und EBUS-TBNA Station 4R",
+        "complications": "keine Blutung, kein Pneumothorax, postinterventionell SpO2 94 % bei Raumluft"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "pathology",
+      "label": "Histologie und Molekularpathologie: Adenokarzinom der Lunge, PD-L1 TPS 80 %",
+      "date": "2026-06-09",
+      "specialist": "pathologie",
+      "parameters": {
+        "histology": "Mäßig differenziertes Adenokarzinom der Lunge (TTF-1 positiv, p40 negativ), Nachweis auch in Lymphknotenstation 4R",
+        "pdl1_tps_percent": 80,
+        "ngs_panel": "EGFR Wildtyp, ALK negativ, ROS1 negativ, BRAF V600E negativ, RET negativ, MET-Exon-14-Skipping negativ, NTRK negativ, KRAS G12C negativ, HER2 (ERBB2)-Mutation negativ",
+        "conclusion": "NSCLC Adenokarzinom ohne zielgerichtet behandelbare Treibermutation, hohe PD-L1-Expression"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "imaging",
+      "label": "Schädel-MRT zum Komplettierungsstaging: kein Hinweis auf Hirnmetastasen",
+      "date": "2026-06-15",
+      "specialist": "radiologie",
+      "parameters": {
+        "modality": "cMRT mit Kontrastmittel",
+        "finding": "Kein Nachweis intrakranieller Metastasen; altersentsprechende mikroangiopathische Marklagerveränderungen"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "tumor_board",
+      "label": "Thoraxonkologische Tumorkonferenz: Erstlinien-Pembrolizumab bei NSCLC Stadium IVB und COPD GOLD 3",
+      "date": "2026-06-22",
+      "specialist": "onkologie",
+      "parameters": {
+        "diagnosis": "Adenokarzinom der Lunge Stadium IVB (cT3 cN2 cM1c2 [ADR, OSS]), PD-L1 TPS 80 %, keine Treibermutation; Begleiterkrankung schwere COPD GOLD 3",
+        "icd_code": "C34.1",
+        "secondary_icd_codes": [
+          "C77.1",
+          "C79.5",
+          "C79.7",
+          "J44.91"
+        ],
+        "ecog": 1,
+        "participants": [
+          "onkologie",
+          "pneumologie",
+          "strahlentherapie",
+          "radiologie",
+          "pathologie"
+        ],
+        "decision": "Erstlinien-Immunmonotherapie mit Pembrolizumab 200 mg i.v. alle 3 Wochen; Verzicht auf platinbasierte Chemoimmuntherapie bei PD-L1 ≥ 50 % und schwerer COPD; knochenprotektive Therapie mit Denosumab 120 mg s.c. q4w nach zahnärztlicher Kontrolle (Kieferosteonekrose-Prophylaxe); konsequente Fortführung der COPD-Triple-Inhalationstherapie und engmaschige Überwachung auf immunvermittelte Pneumonitis"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "therapy_start",
+      "label": "Beginn Erstlinientherapie mit Pembrolizumab 200 mg i.v. (Zyklus 1)",
+      "date": "2026-07-02",
+      "specialist": "onkologie",
+      "parameters": {
+        "diagnosis": "Metastasiertes Lungenadenokarzinom Stadium IVB (PD-L1 TPS 80 %) bei schwerer COPD GOLD 3",
+        "icd_code": "C34.1",
+        "secondary_icd_code": "J44.91",
+        "drug": "Pembrolizumab 200 mg i.v. q3w (Zyklus 1 ohne Infusionsreaktion verabreicht)",
+        "supportive_therapy": "Denosumab 120 mg s.c. q4w, Kalzium 1000 mg/Vitamin D3 1000 IE täglich",
+        "copd_medication": "Beclometason/Formoterol/Glycopyrronium 87/5/9 µg 2-0-2 Hübe unverändert fortgeführt",
+        "baseline_lab": "TSH 1,9 mU/l, Morgen-Kortisol normal, GOT/GPT/Bilirubin/Kreatinin o. B., SpO2 94 % bei Raumluft"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "imaging",
+      "label": "Re-Staging CT Thorax/Abdomen nach 3 Zyklen Pembrolizumab: partielle Remission (PR)",
+      "date": "2026-09-10",
+      "specialist": "radiologie",
+      "parameters": {
+        "modality": "CT Thorax/Abdomen mit KM",
+        "tumor_response": "Partielle Remission (RECIST): Primärtumor rechter Oberlappen von 5,2 auf 3,1 cm geschrumpft, mediastinale Lymphknoten und Nebennierenmetastase deutlich regredient, ossäre Läsionen sklerosierend",
+        "lung_parenchyma": "bekanntes Emphysem unverändert, keine interstitiellen Infiltrate",
+        "plan": "Fortführung Pembrolizumab (Zyklen 4 und 5)"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "consultation",
+      "label": "Akutvorstellung bei zunehmender Dyspnoe und trockenem Husten unter Pembrolizumab (nach Zyklus 5)",
+      "date": "2026-10-22",
+      "specialist": "onkologie",
+      "parameters": {
+        "symptoms": "seit 10 Tagen zunehmende Belastungsdyspnoe deutlich über dem COPD-Ausgangsniveau, neuer trockener Reizhusten ohne purulentes Sputum, kein Fieber (37,1 °C)",
+        "vitals": "SpO2 90 % bei Raumluft (Ausgangswert 94 %), AF 22/min, HF 88/min",
+        "auscultation": "vereinzeltes feinblasiges Knisterrasseln bds. basal, kein ausgeprägtes Giemen",
+        "lab": "CRP 28 mg/l, Procalcitonin < 0,1 ng/ml, Leukozyten 8,4/nl, D-Dimere nicht erhöht",
+        "differential_diagnosis": "DD immunvermittelte Pneumonitis unter Pembrolizumab vs. akute COPD-Exazerbation vs. atypische Pneumonie / Infekt",
+        "plan": "Geplanter Zyklus 6 Pembrolizumab verschoben; dringende HRCT Thorax und pneumologisches Konsil inkl. Bronchoskopie/BAL veranlasst"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "diagnosis",
+      "label": "Diagnose immunvermittelte Pneumonitis Grad 2 unter Pembrolizumab nach Ausschluss Infekt und COPD-Exazerbation",
+      "date": "2026-10-27",
+      "specialist": "pneumologie",
+      "parameters": {
+        "diagnosis": "Immunvermittelte Pneumonitis CTCAE Grad 2 unter Pembrolizumab (bei NSCLC Stadium IVB und COPD GOLD 3)",
+        "icd_code": "J70.2",
+        "secondary_icd_codes": [
+          "Y57.9!",
+          "C34.1",
+          "J44.91"
+        ],
+        "hrct_finding": "Neu aufgetretene bilaterale fleckige Milchglastrübungen und subpleurale Konsolidierungen (Muster einer organisierenden Pneumonie) in beiden Unterlappen bei vorbestehendem Emphysem; Tumorläsionen weiterhin in partieller Remission",
+        "bal_finding": "Lymphozytäre Alveolitis (Lymphozyten 38 %), keine malignen Zellen; Mikrobiologie, Pilzkultur, Pneumocystis-PCR und Multiplex-Atemwegsviren-PCR negativ",
+        "differential_diagnosis": "Infektiöse Pneumonie (BAL negativ, PCT < 0,1 ng/ml, afebril) und akute COPD-Exazerbation (kein purulentes Sputum, keine führende Bronchospastik, typisches interstitielles HRCT-Muster) differenzialdiagnostisch abgegrenzt; Lungenembolie bei nicht erhöhten D-Dimeren unwahrscheinlich",
+        "therapy_change": "Pembrolizumab pausiert; Beginn Prednisolon 80 mg p.o. 1-0-0 (1 mg/kg KG/d bei 78 kg) mit Pantoprazol 40 mg 1-0-0; PjP-Prophylaxe mit Cotrimoxazol 960 mg Mo/Mi/Fr bis Prednisolon < 20 mg/d; COPD-Triple-Inhalationstherapie unverändert fortgeführt; klinische Kontrolle in 7 Tagen"
+      }
+    },
+    {
+      "id": "e11",
+      "type": "follow_up",
+      "label": "Pneumologische Verlaufskontrolle nach 2 Wochen Prednisolon: deutliche Besserung der ir-Pneumonitis",
+      "date": "2026-11-12",
+      "specialist": "pneumologie",
+      "parameters": {
+        "symptoms": "Dyspnoe zurück auf COPD-Ausgangsniveau (mMRC 2), trockener Husten abgeklungen",
+        "spo2_percent": 94,
+        "therapy_change": "Beginn schrittweises Steroid-Tapering (Reduktion um 10 mg pro Woche, 80 → 0 mg über 8 Wochen); Pembrolizumab bleibt pausiert",
+        "copd_status": "COPD stabil unter Triple-Inhalationstherapie"
+      }
+    },
+    {
+      "id": "e12",
+      "type": "imaging",
+      "label": "Verlaufs-CT Thorax/Abdomen unter laufendem Steroid-Tapering (Prednisolon aktuell 20 mg/d): Rückbildung der Pneumonitis, anhaltende Tumorremission",
+      "date": "2026-12-17",
+      "specialist": "radiologie",
+      "parameters": {
+        "modality": "CT Thorax/Abdomen mit KM",
+        "pneumonitis_course": "nahezu vollständige Rückbildung der bilateralen Milchglastrübungen und Konsolidierungen, klinisch asymptomatisch (ir-Pneumonitis CTCAE Grad ≤ 1)",
+        "tumor_response": "anhaltende partielle Remission (PR) des Lungenadenokarzinoms ohne Progress unter Therapiepause",
+        "plan": "Erneute Vorstellung in Tumorkonferenz zur Abwägung weiterer Therapiepause (Watch-and-Wait) vs. Re-Exposition angesichts der schweren COPD"
+      }
+    }
+  ]
+}

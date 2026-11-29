@@ -1,0 +1,178 @@
+{
+  "patient_id": "Bench-Anxiety-Disorder",
+  "start_date": "2026-04-14",
+  "events": [
+    {
+      "id": "e01",
+      "type": "consultation",
+      "label": "Hausärztliche Abklärung bei anhaltender innerer Unruhe und Sorgen: somatische Diagnostik o. B.",
+      "date": "2026-04-14",
+      "specialist": "hausarzt",
+      "parameters": {
+        "age": 34,
+        "sex": "weiblich",
+        "symptoms": "seit ca. 9 Monaten tägliche schwer kontrollierbare Sorgen um Arbeit, Familie und Gesundheit, Nackenverspannungen, Erschöpfung, Einschlafstörungen; keine Panikattacken, keine Suizidalität",
+        "tsh_mu_l": 1.8,
+        "ft4_ng_dl": 1.2,
+        "hb_g_dl": 13.5,
+        "ferritin_ug_l": 58,
+        "vitamin_b12_pg_ml": 410,
+        "ecg": "Sinusrhythmus 74/min, normofrequent, QTc 408 ms, o. B.",
+        "blood_pressure": "118/74 mmHg",
+        "assessment": "Keine Hyperthyreose, keine Anämie, kein Hinweis auf kardiale Ursache; V. a. generalisierte Angststörung"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "referral",
+      "label": "Überweisung zur Psychiatrie bei V. a. generalisierte Angststörung",
+      "date": "2026-04-28",
+      "specialist": "hausarzt",
+      "parameters": {
+        "reason": "Anhaltende generalisierte Angstsymptomatik seit über 9 Monaten mit deutlicher Alltagsbeeinträchtigung nach unauffälliger somatischer Ausschlussdiagnostik",
+        "negations": "keine Panikattacken, noch nie manisch, keine Suizidalität, kein Substanzabusus",
+        "question": "Fachärztliche Diagnosesicherung und Therapieeinleitung"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "diagnosis",
+      "label": "Psychiatrische Erstdiagnose: Generalisierte Angststörung (F41.1)",
+      "date": "2026-05-19",
+      "specialist": "psychiatrie",
+      "parameters": {
+        "diagnosis": "Generalisierte Angststörung",
+        "icd_code": "F41.1",
+        "gad7_score": 16,
+        "phq9_score": 7,
+        "psychopathology": "wach, voll orientiert, formales Denken geordnet mit ausgeprägten Sorgenketten und Katastrophisieren, vegetative Anspannung, Einschlafstörung",
+        "explicit_negations": "noch nie manisch, keine hypomanen Episoden, keine Panikattacken, keine Agoraphobie, keine Zwangsgedanken, keine psychotischen Symptome, keine Suizidalität, kein Alkohol- oder Medikamentenmissbrauch",
+        "differential_diagnosis": "Depressive Episode ausgeschlossen (PHQ-9 7, leichte depressive Begleitsymptomatik ohne Kriterien einer Episode), Panikstörung und bipolare Störung klinisch ausgeschlossen",
+        "plan": "Aufklärung über medikamentöse Erstlinientherapie (SSRI) und kognitive Verhaltenstherapie; kurzfristiger Termin zum Therapiebeginn"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "therapy_start",
+      "label": "Beginn Erstlinientherapie mit Escitalopram und Empfehlung zur KVT bei generalisierter Angststörung",
+      "date": "2026-05-26",
+      "specialist": "psychiatrie",
+      "parameters": {
+        "diagnosis": "Generalisierte Angststörung",
+        "icd_code": "F41.1",
+        "drug": "Escitalopram",
+        "dose": "5 mg 1-0-0 für 7 Tage, anschließend 10 mg 1-0-0",
+        "ecg_baseline": "QTc 408 ms (Vorwert 04/2026)",
+        "psychotherapy": "Überweisung zur psychotherapeutischen Sprechstunde für ambulante kognitive Verhaltenstherapie (KVT)",
+        "safety": "keine Suizidalität, keine Panikattacken, noch nie manisch; über verzögerten Wirkeintritt (2–4 Wochen) und mögliche initiale Nebenwirkungen aufgeklärt"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "follow_up",
+      "label": "Psychiatrische Verlaufskontrolle nach 4 Wochen Escitalopram",
+      "date": "2026-06-23",
+      "specialist": "psychiatrie",
+      "parameters": {
+        "medication": "Escitalopram 10 mg 1-0-0",
+        "gad7_score": 15,
+        "tolerability": "anfängliche leichte Übelkeit vollständig abgeklungen; keine vermehrte Unruhe, keine manische Aktivierung",
+        "ecg": "QTc 414 ms, unauffällig",
+        "safety": "keine Suizidalität, keine Panikattacken",
+        "assessment": "Bisher nur minimale Besserung; Fortführung Escitalopram 10 mg und Reevaluation in 4–5 Wochen"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "consultation",
+      "label": "Psychotherapeutische Sprechstunde und Probatorik: Indikation zur ambulanten KVT",
+      "date": "2026-07-14",
+      "specialist": "psychotherapie",
+      "parameters": {
+        "diagnosis": "Generalisierte Angststörung",
+        "icd_code": "F41.1",
+        "therapy_modality": "Kognitive Verhaltenstherapie (KVT)",
+        "scope": "Antrag auf Kurzzeittherapie KZT 1 (12 Sitzungen, wöchentlich), Fortführung als KZT 2 (weitere 12 Sitzungen) geplant",
+        "focus_areas": "Psychoedukation zum Sorgenmodell, Abbau von Sicherheitsverhalten, kognitive Umstrukturierung, Sorgenkonfrontation",
+        "safety": "keine Panikattacken, keine Suizidalität"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "therapy_change",
+      "label": "Dosissteigerung Escitalopram auf 20 mg bei unzureichendem Ansprechen",
+      "date": "2026-07-28",
+      "specialist": "psychiatrie",
+      "parameters": {
+        "gad7_score": 14,
+        "reason": "Nach 9 Wochen Escitalopram (davon 8 Wochen 10 mg) weiterhin ausgeprägte tägliche Sorgen, Muskelverspannung und Einschlafstörung",
+        "medication_change": "Steigerung Escitalopram von 10 mg auf 20 mg 1-0-0",
+        "ecg": "QTc 418 ms, im Normbereich",
+        "safety": "keine Suizidalität, noch nie manisch, keine Panikattacken",
+        "plan": "Erneute Wirksamkeitsprüfung in 6–7 Wochen; bei fehlendem Ansprechen Präparatewechsel auf SNRI"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "therapy_change",
+      "label": "Therapieumstellung von Escitalopram auf Venlafaxin retard bei Non-Response",
+      "date": "2026-09-15",
+      "specialist": "psychiatrie",
+      "parameters": {
+        "diagnosis": "Generalisierte Angststörung mit unzureichendem Ansprechen auf SSRI",
+        "icd_code": "F41.1",
+        "gad7_score": 14,
+        "reason": "Nach insgesamt 16 Wochen Escitalopram (davon 7 Wochen in Maximaldosis 20 mg) weiterhin starke generalisierte Angstsymptomatik ohne klinisch relevante Besserung",
+        "medication_stop": "Escitalopram 20 mg schrittweise über 10 Tage abdosieren (10 mg für 5 Tage, dann 5 mg für 5 Tage, dann absetzen)",
+        "medication_start": "Venlafaxin retard 37,5 mg 1-0-0 parallel ab Tag 6, nach 7 Tagen Steigerung auf 75 mg 1-0-0",
+        "blood_pressure": "116/72 mmHg (Kontrollen unter SNRI vereinbart)",
+        "psychotherapy": "Ambulante KVT seit Anfang 09/2026 wöchentlich laufend",
+        "explicit_negations": "weiterhin keine Panikattacken, noch nie manisch, keine Suizidalität"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "follow_up",
+      "label": "Verlaufskontrolle unter Venlafaxin retard 75 mg und KVT: Dosisanpassung auf 150 mg",
+      "date": "2026-10-20",
+      "specialist": "psychiatrie",
+      "parameters": {
+        "gad7_score": 11,
+        "response": "Erste spürbare Abnahme der vegetativen Anspannung und verbesserte Einschlafzeit",
+        "tolerability": "leichte Mundtrockenheit, RR 122/78 mmHg",
+        "medication_change": "Steigerung Venlafaxin retard von 75 mg auf 150 mg 1-0-0 zur weiteren Angstreduktion",
+        "safety": "keine Suizidalität, keine manische Symptomatik"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "consultation",
+      "label": "Zwischenbericht ambulante KVT nach 14 Sitzungen",
+      "date": "2026-12-15",
+      "specialist": "psychotherapie",
+      "parameters": {
+        "sessions_completed": 14,
+        "gad7_score": 7,
+        "progress": "Sorgenkonfrontation und progressive Muskelrelaxation gut in den Alltag integriert, deutliche Reduktion der täglichen Grübelzeit und des Rückversicherungsverhaltens",
+        "plan": "Fortführung der verbleibenden 10 Sitzungen mit Fokus auf Rückfallprophylaxe"
+      }
+    },
+    {
+      "id": "e11",
+      "type": "follow_up",
+      "label": "Psychiatrische Verlaufskontrolle: weitgehende Remission unter Venlafaxin retard und KVT",
+      "date": "2027-03-16",
+      "specialist": "psychiatrie",
+      "parameters": {
+        "diagnosis": "Generalisierte Angststörung, weitgehend remittiert",
+        "icd_code": "F41.1",
+        "gad7_score": 5,
+        "medication": "Venlafaxin retard 150 mg 1-0-0",
+        "blood_pressure": "124/76 mmHg",
+        "functioning": "erholsamer Schlaf, volle berufliche und private Belastbarkeit",
+        "safety": "keine Panikattacken, keine Suizidalität, noch nie manisch",
+        "plan": "Erhaltungstherapie mit Venlafaxin retard 150 mg für mindestens 12 Monate nach Remission empfohlen; geplanter Abschluss der KVT-Kurzzeittherapie"
+      }
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "patient_id": "Bench-AFib-Diabetes-Kidney",
+  "start_date": "2026-01-15",
+  "events": [
+    {
+      "id": "e01",
+      "type": "diagnosis",
+      "label": "Diabetes mellitus Typ 2 mit bekannter albuminurischer Nierenkrankheit im Stadium G3a.",
+      "date": "2026-01-15",
+      "specialist": "diabetologie",
+      "parameters": {
+        "alter_jahre": 74,
+        "geschlecht": "männlich",
+        "gewicht_kg": 82,
+        "icd_codes": [
+          "E11.20",
+          "N08.3",
+          "N18.3",
+          "I10.00"
+        ],
+        "anamnese": "Diabetes seit 12 Jahren, eGFR seit über 1 Jahr zwischen 49 und 56 ml/min/1,73 m²",
+        "hba1c_prozent": 7.7,
+        "kreatinin_mg_dl": 1.4,
+        "egfr_ml_min_1_73_m2": 52,
+        "uacr_mg_g": 180,
+        "medikation": [
+          "Metformin 1000 mg 1-0-1",
+          "Ramipril 10 mg 1-0-0",
+          "Atorvastatin 40 mg 0-0-1"
+        ]
+      }
+    },
+    {
+      "id": "e02",
+      "type": "referral",
+      "label": "Dringliche kardiologische Vorstellung wegen neuem Herzstolpern und Leistungsknick.",
+      "date": "2026-03-03",
+      "specialist": "hausarzt",
+      "parameters": {
+        "beschwerden": "Seit etwa 1 Woche intermittierende Palpitationen und rasche Ermüdbarkeit",
+        "puls": "Unregelmäßig, etwa 120/min",
+        "blutdruck": "132/78 mmHg",
+        "befund": "Keine Ruhedyspnoe, kein Thoraxschmerz, keine Beinödeme"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "diagnosis",
+      "label": "Erstdiagnose Vorhofflimmern mit tachykarder Überleitung.",
+      "date": "2026-03-04",
+      "specialist": "kardiologie",
+      "parameters": {
+        "icd_code": "I48.9",
+        "ekg": "Vorhofflimmern, Kammerfrequenz 122/min",
+        "tsh_miu_l": 1.6,
+        "kalium_mmol_l": 4.5,
+        "hb_g_dl": 13.6,
+        "kreatinin_mg_dl": 1.4,
+        "egfr_ml_min_1_73_m2": 52,
+        "anamnese": "Keine frühere Embolie, keine relevante Blutung"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "therapy_start",
+      "label": "Beginn einer oralen Antikoagulation (volle Dosis nach Prüfung der Nierenfunktion) und Frequenzkontrolle.",
+      "date": "2026-03-05",
+      "specialist": "kardiologie",
+      "parameters": {
+        "echokardiographie": "LVEF 58 %, linker Vorhof leicht vergrößert; keine relevante Mitralstenose, keine mechanische Herzklappe",
+        "cha2ds2_va": 3,
+        "gewicht_kg": 82,
+        "kreatinin_mg_dl": 1.4,
+        "kreatinin_clearance_cockcroft_gault_ml_min": 54,
+        "antikoagulation": "Rivaroxaban 20 mg 0-0-1 zu einer Mahlzeit; bei aktueller Kreatinin-Clearance über 50 ml/min noch keine Dosisreduktion",
+        "frequenzkontrolle": "Bisoprolol 2,5 mg 1-0-0",
+        "beratung": "Blutungszeichen, Vermeidung von NSAR und regelmäßige Nierenfunktionskontrollen besprochen"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "follow_up",
+      "label": "Spontane Konversion in den Sinusrhythmus, Antikoagulation bleibt indiziert.",
+      "date": "2026-03-19",
+      "specialist": "kardiologie",
+      "parameters": {
+        "ekg": "Sinusrhythmus 68/min",
+        "beschwerden": "Palpitationen sistiert, Belastbarkeit gebessert",
+        "beurteilung": "Paroxysmales Vorhofflimmern",
+        "entscheidung": "Rivaroxaban und Bisoprolol fortführen; Schlaganfallrisiko besteht unabhängig vom aktuellen Rhythmus"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "therapy_start",
+      "label": "Empagliflozin zur kardiorenalen Protektion bei persistierender Albuminurie ergänzt.",
+      "date": "2026-04-02",
+      "specialist": "diabetologie",
+      "parameters": {
+        "egfr_ml_min_1_73_m2": 51,
+        "uacr_mg_g": 165,
+        "hba1c_prozent": 7.6,
+        "medikation": "Empagliflozin 10 mg 1-0-0 zusätzlich zu Metformin und Ramipril",
+        "beratung": "Pausieren bei akuter Erkrankung (Infekt, Erbrechen, Durchfall), Genitalinfektionen und Zeichen einer Ketoazidose besprochen",
+        "volumenstatus": "Euvoläm, keine orthostatischen Beschwerden"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "lab_test",
+      "label": "Geringer initialer eGFR-Abfall nach Beginn von Empagliflozin.",
+      "date": "2026-04-30",
+      "specialist": "diabetologie",
+      "parameters": {
+        "kreatinin_mg_dl": 1.48,
+        "egfr_ml_min_1_73_m2": 49,
+        "kreatinin_clearance_cockcroft_gault_ml_min": 51,
+        "kalium_mmol_l": 4.7,
+        "blutdruck": "126/74 mmHg",
+        "entscheidung": "Bei stabilem Volumenstatus Empagliflozin fortführen; engmaschige Verlaufskontrolle"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "follow_up",
+      "label": "HbA1c und Albuminurie gebessert, Nierenfunktion zunächst stabilisiert.",
+      "date": "2026-11-04",
+      "specialist": "diabetologie",
+      "parameters": {
+        "hba1c_prozent": 7.0,
+        "kreatinin_mg_dl": 1.45,
+        "egfr_ml_min_1_73_m2": 50,
+        "kreatinin_clearance_cockcroft_gault_ml_min": 52,
+        "uacr_mg_g": 120,
+        "blutdruck": "128/76 mmHg",
+        "blutungen": "Keine",
+        "medikation": "Metformin 1000 mg 1-0-1, Empagliflozin 10 mg, Ramipril 10 mg und Rivaroxaban 20 mg täglich unverändert"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "lab_test",
+      "label": "Deutlicher Nierenfunktionsverlust und erneute Zunahme der Albuminurie.",
+      "date": "2027-05-05",
+      "specialist": "hausarzt",
+      "parameters": {
+        "alter_jahre": 75,
+        "gewicht_kg": 81,
+        "kreatinin_mg_dl": 2.05,
+        "egfr_ml_min_1_73_m2": 33,
+        "kreatinin_clearance_cockcroft_gault_ml_min": 36,
+        "uacr_mg_g": 286,
+        "kalium_mmol_l": 4.8,
+        "hba1c_prozent": 7.2,
+        "anamnese": "Kein Erbrechen, kein Durchfall, keine NSAR-Einnahme; keine akute Infektion",
+        "plan": "Zeitnahe Kontrollmessung und Medikamentenprüfung"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "therapy_change",
+      "label": "Bei bestätigtem eGFR-Abfall Rivaroxaban und Metformin reduziert; nephrologische Abklärung veranlasst.",
+      "date": "2027-05-07",
+      "specialist": "hausarzt",
+      "parameters": {
+        "kreatinin_mg_dl": 2.02,
+        "egfr_ml_min_1_73_m2": 34,
+        "kreatinin_clearance_cockcroft_gault_ml_min": 36,
+        "cha2ds2_va": 4,
+        "antikoagulation": "Rivaroxaban von 20 auf 15 mg 0-0-1 zu einer Mahlzeit reduziert",
+        "diabetestherapie": "Metformin von 1000 mg 1-0-1 auf 500 mg 1-0-1 reduziert; Empagliflozin 10 mg täglich fortgeführt",
+        "weitere_medikation": "Ramipril bei stabilem Kalium und Blutdruck zunächst fortgeführt",
+        "massnahmen": "Nephrologische Vorstellung und Sonographie veranlasst; Verlaufskontrolle innerhalb von 2 Wochen"
+      }
+    },
+    {
+      "id": "e11",
+      "type": "consultation",
+      "label": "Nephrologisch kein Hinweis auf Abflussstörung oder aktive Glomerulonephritis.",
+      "date": "2027-05-21",
+      "specialist": "nephrologie",
+      "parameters": {
+        "egfr_ml_min_1_73_m2": 33,
+        "sonographie": "Keine Harnstauung, bds. erhöhte Parenchymechogenität",
+        "urinsediment": "Keine Hämaturie, keine Erythrozytenzylinder",
+        "beurteilung": "Nierenfunktionsverlust bei bekannter diabetisch-hypertensiver CKD; aktuell Funktion im Bereich G3b",
+        "plan": "Angepasste Dosierungen und kardiorenale Basistherapie fortführen; engmaschige Laborkontrollen"
+      }
+    },
+    {
+      "id": "e12",
+      "type": "follow_up",
+      "label": "Nierenfunktion nach Dosisanpassung im Bereich G3b stabil.",
+      "date": "2027-08-20",
+      "specialist": "nephrologie",
+      "parameters": {
+        "egfr_ml_min_1_73_m2": 34,
+        "kreatinin_mg_dl": 2.0,
+        "kreatinin_clearance_cockcroft_gault_ml_min": 37,
+        "uacr_mg_g": 230,
+        "hba1c_prozent": 7.4,
+        "kalium_mmol_l": 4.7,
+        "blutungen": "Keine klinisch relevanten Blutungen",
+        "medikation": "Rivaroxaban 15 mg täglich, Metformin 500 mg 1-0-1 und Empagliflozin 10 mg täglich fortgeführt"
+      }
+    }
+  ]
+}

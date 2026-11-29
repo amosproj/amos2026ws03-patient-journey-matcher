@@ -1,0 +1,272 @@
+{
+  "patient_id": "Bench-Pulmonary-Fibrosis",
+  "start_date": "2027-02-08",
+  "events": [
+    {
+      "id": "e01",
+      "type": "referral",
+      "label": "Überweisung zur Pneumologie: progrediente Belastungsdyspnoe und trockener Reizhusten",
+      "date": "2027-02-08",
+      "specialist": "hausarzt",
+      "parameters": {
+        "age": 71,
+        "sex": "männlich",
+        "symptoms": "Seit ca. 10 Monaten zunehmende Belastungsdyspnoe (Pause nach 2 Stockwerken bzw. 300 m zügigem Gehen), trockener Reizhusten; kein Fieber, kein Gewichtsverlust",
+        "mmrc_grade": 2,
+        "auscultation": "Feinblasiges endinspiratorisches Knisterrasseln basal bds. (Sklerosiphonie, Velcro-Rasseln)",
+        "clubbing": "Angedeutete Trommelschlegelfinger",
+        "spo2_rest_percent": 94,
+        "chest_xray": "Retikuläre Zeichnungsvermehrung basal und peripher bds., keine Infiltrate, keine kardiale Stauung",
+        "smoking": "Ex-Raucher, 35 pack years, Rauchstopp 2015",
+        "occupation": "Bürokaufmann im Ruhestand",
+        "comorbidities": [
+          "Arterielle Hypertonie (I10.00)",
+          "Gastroösophageale Refluxkrankheit (K21.9)"
+        ],
+        "medication": [
+          "Candesartan 8 mg 1-0-0",
+          "Pantoprazol 20 mg 1-0-0"
+        ],
+        "question": "Abklärung interstitielle Lungenerkrankung"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "pulmonary_function_test",
+      "label": "Lungenfunktion mit Bodyplethysmographie, Diffusionsmessung und 6-Minuten-Gehtest",
+      "date": "2027-02-22",
+      "specialist": "pneumologie",
+      "parameters": {
+        "height_cm": 176,
+        "fvc_l": 2.62,
+        "fvc_percent_pred": 68,
+        "fev1_l": 2.21,
+        "fev1_fvc_percent": 84,
+        "tlc_percent_pred": 66,
+        "dlco_percent_pred": 46,
+        "six_mwt_m": 382,
+        "spo2_6mwt": "95 % in Ruhe, Nadir 88 % unter Belastung",
+        "blood_gas_rest": "pO2 71 mmHg, pCO2 37 mmHg",
+        "assessment": "Leicht- bis mittelgradige restriktive Ventilationsstörung, deutlich eingeschränkte Diffusionskapazität, Belastungsdesaturation; keine Obstruktion"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "imaging",
+      "label": "HRCT des Thorax: typisches UIP-Muster",
+      "date": "2027-03-03",
+      "specialist": "radiologie",
+      "parameters": {
+        "technique": "Dünnschicht-CT in In- und Exspiration mit Zusatzserie in Bauchlage",
+        "findings": "Subpleural und basal betonte retikuläre Veränderungen mit Honeycombing in beiden Unterlappen, Traktionsbronchiektasen, apikobasaler Gradient; Milchglas nur innerhalb der Fibroseareale",
+        "negative_findings": "Keine Konsolidierungen, keine Mosaikattenuation, kein Air-Trapping in Exspiration, keine Mikronoduli, keine Pleuraplaques",
+        "emphysema": "Geringes paraseptales Emphysem in beiden Oberlappen",
+        "lymph_nodes": "Mediastinale Lymphknoten bis 12 mm, a. e. reaktiv",
+        "conclusion": "Typisches UIP-Muster"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "consultation",
+      "label": "Rheumatologisches Konsil: keine Hinweise auf Kollagenose",
+      "date": "2027-03-12",
+      "specialist": "rheumatologie",
+      "parameters": {
+        "serology": "ANA (HEp-2) < 1:80, ENA-Screen negativ, Anti-CCP und Rheumafaktor negativ, Myositis-Blot (u. a. Jo-1, PL-7, PL-12, MDA5) negativ, ANCA negativ",
+        "lab": "CK 92 U/l, CRP 4 mg/l, BSG 12 mm/h",
+        "clinical_findings": "Kein Raynaud-Phänomen, keine Synovitis, keine Mechanikerhände, keine Hautsklerose, keine Sicca-Symptomatik",
+        "assessment": "Keine Hinweise auf Kollagenose, Myositis oder Vaskulitis; keine rheumatologische Therapieindikation"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "multidisciplinary_board",
+      "label": "Interdisziplinäre ILD-Konferenz: Diagnose idiopathische Lungenfibrose",
+      "date": "2027-03-25",
+      "specialist": "pneumologie",
+      "parameters": {
+        "participants": [
+          "pneumologie",
+          "radiologie",
+          "pathologie",
+          "rheumatologie"
+        ],
+        "exposure_history": "Keine Vogelhaltung, kein Schimmelbefall, keine Asbest- oder Quarzstaubexposition, keine pneumotoxischen Medikamente; Präzipitine gegen Vogel- und Schimmelantigene negativ",
+        "diagnosis": "Idiopathische Lungenfibrose (IPF) bei typischem UIP-Muster im HRCT; Kollagenose, exogen-allergische Alveolitis und medikamentöse Genese ausgeschlossen",
+        "icd_code": "J84.10",
+        "secondary_icd_codes": [
+          "I10.00",
+          "K21.9"
+        ],
+        "biopsy": "Bei typischem UIP-Muster und passendem klinischem Kontext keine BAL oder Lungenbiopsie erforderlich",
+        "gap_index": "GAP 5 Punkte, Stadium II",
+        "decision": "Antifibrotische Therapie mit Nintedanib empfohlen; keine Indikation für systemische Kortikosteroide; Transplantationseignung bei Alter über 70 Jahren kritisch und individuell mit einem Transplantationszentrum zu prüfen",
+        "plan": "Impfungen auffrischen (Influenza, Pneumokokken, COVID-19, RSV), Lungensport, Echokardiographie, Lungenfunktion alle 3–6 Monate"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "therapy_start",
+      "label": "Beginn der antifibrotischen Therapie mit Nintedanib",
+      "date": "2027-04-01",
+      "specialist": "pneumologie",
+      "parameters": {
+        "drug": "Nintedanib 150 mg 1-0-1 zu den Mahlzeiten",
+        "weight_kg": 81,
+        "baseline_lab": "ALT 24 U/l, AST 22 U/l, Bilirubin 0,6 mg/dl, Kreatinin 0,98 mg/dl, eGFR 76 ml/min",
+        "echocardiography": "LVEF 60 %, sPAP 31 mmHg, kein Anhalt für pulmonale Hypertonie",
+        "patient_information": "Aufklärung über Diarrhoe (Loperamid 2 mg als Bedarfsmedikation), Übelkeit, Leberwerterhöhung und erhöhtes Blutungsrisiko",
+        "monitoring": "Leberwerte monatlich in den ersten 3 Monaten, danach alle 3 Monate",
+        "medication": [
+          "Nintedanib 150 mg 1-0-1 (neu)",
+          "Candesartan 8 mg 1-0-0",
+          "Pantoprazol 20 mg 1-0-0"
+        ]
+      }
+    },
+    {
+      "id": "e07",
+      "type": "adverse_event",
+      "label": "Diarrhoe und Transaminasenanstieg unter Nintedanib: Therapiepause",
+      "date": "2027-05-06",
+      "specialist": "pneumologie",
+      "parameters": {
+        "symptoms": "Seit 3 Wochen wässrige Diarrhoe bis 6×/Tag trotz Loperamid bis 4×/Tag, Appetitminderung, Gewichtsverlust 3 kg",
+        "ctcae": "Diarrhoe Grad 2",
+        "lab": "ALT 172 U/l (3,4-fach ULN), AST 128 U/l, GGT 96 U/l, Bilirubin 0,8 mg/dl, Kreatinin 1,12 mg/dl, Kalium 3,4 mmol/l",
+        "assessment": "Gastrointestinale Unverträglichkeit und Transaminasenanstieg > 3-fach ULN ohne Bilirubinanstieg unter Nintedanib",
+        "icd_codes": [
+          "R74.0",
+          "K52.1",
+          "Y57.9!"
+        ],
+        "action": "Nintedanib pausiert; Leberwerte wöchentlich; orale Flüssigkeits- und Kaliumsubstitution"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "therapy_change",
+      "label": "Wiederbeginn Nintedanib in reduzierter Dosis nach Normalisierung der Leberwerte",
+      "date": "2027-05-27",
+      "specialist": "pneumologie",
+      "parameters": {
+        "lab": "ALT 41 U/l, AST 30 U/l, Bilirubin 0,6 mg/dl, Kalium 4,1 mmol/l",
+        "symptoms": "Diarrhoe in der Therapiepause sistiert",
+        "drug": "Nintedanib 100 mg 1-0-1",
+        "monitoring": "Leberwerte alle 2 Wochen, Loperamid bei Bedarf"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "therapy_change",
+      "label": "Umstellung von Nintedanib auf Pirfenidon bei anhaltender Unverträglichkeit",
+      "date": "2027-07-08",
+      "specialist": "pneumologie",
+      "parameters": {
+        "symptoms": "Unter 100 mg 1-0-1 erneut Diarrhoe 4–5×/Tag, Gewichtsverlust insgesamt 5 kg seit Therapiebeginn (81 auf 76 kg)",
+        "lab": "ALT 66 U/l (1,3-fach ULN), AST 49 U/l, Bilirubin 0,7 mg/dl",
+        "lung_function": "FVC 2,55 l (66 % Soll), DLCO 44 % Soll",
+        "reason": "Rezidivierende Diarrhoe Grad 2 mit Gewichtsverlust und erneuter Transaminasenanstieg trotz Dosisreduktion",
+        "drug_stop": "Nintedanib 100 mg 1-0-1 beendet",
+        "drug_start": "Pirfenidon 267 mg 1-1-1 (Woche 1), 534 mg 1-1-1 (Woche 2), ab Woche 3 801 mg 1-1-1 zu den Mahlzeiten",
+        "patient_information": "Einnahme zu den Mahlzeiten, konsequenter Lichtschutz (LSF 50+) wegen Photosensibilisierung, Übelkeit und Appetitminderung möglich; kein Fluvoxamin",
+        "monitoring": "Leberwerte monatlich in den ersten 6 Monaten"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "follow_up",
+      "label": "Pneumologische Verlaufskontrolle unter Pirfenidon",
+      "date": "2027-10-14",
+      "specialist": "pneumologie",
+      "parameters": {
+        "drug": "Pirfenidon 801 mg 1-1-1",
+        "tolerability": "Leichte Übelkeit in der Titrationsphase, inzwischen rückläufig; keine Hautreaktion unter Lichtschutz; Diarrhoe sistiert",
+        "weight_kg": 77.5,
+        "lab": "ALT 34 U/l, AST 29 U/l",
+        "fvc_l": 2.49,
+        "fvc_percent_pred": 65,
+        "dlco_percent_pred": 43,
+        "six_mwt_m": 365,
+        "transplant_evaluation": "Vorstellung im Lungentransplantationszentrum 09/2027: bei Alter über 70 Jahren und Gesamtkonstellation keine Listung",
+        "assessment": "Gute Verträglichkeit, Lungenfunktion leicht rückläufig"
+      }
+    },
+    {
+      "id": "e11",
+      "type": "follow_up",
+      "label": "Progression der Lungenfibrose unter Pirfenidon mit Ruhe- und Belastungshypoxämie",
+      "date": "2028-04-13",
+      "specialist": "pneumologie",
+      "parameters": {
+        "symptoms": "Zunehmende Belastungsdyspnoe (mMRC 3), kein Infekt, keine akute Verschlechterung",
+        "fvc_l": 2.29,
+        "fvc_percent_pred": 60,
+        "fvc_decline": "Relativer FVC-Abfall 12,6 % gegenüber 02/2027",
+        "dlco_percent_pred": 36,
+        "six_mwt": "296 m, SpO2 89 % in Ruhe, Nadir 83 %",
+        "bga_rest": "Raumluft in Ruhe: pO2 55 mmHg, pCO2 37 mmHg, pH 7,43",
+        "hrct": "Zunahme der retikulären Veränderungen und des Honeycombing basal; keine neuen Milchglasareale, kein Anhalt für akute Exazerbation, kein Rundherd",
+        "echocardiography": "sPAP 38 mmHg",
+        "assessment": "Progrediente idiopathische Lungenfibrose, weiter GAP-Stadium II",
+        "plan": "Pirfenidon fortführen; Kontroll-BGA und Sauerstofftitration zur Bestätigung der LTOT-Indikation"
+      }
+    },
+    {
+      "id": "e12",
+      "type": "blood_gas_analysis",
+      "label": "Kontroll-Blutgasanalyse in Ruhe und unter Belastung: Indikation zur Langzeit-Sauerstofftherapie bestätigt",
+      "date": "2028-05-04",
+      "specialist": "pneumologie",
+      "parameters": {
+        "bga_rest": "Raumluft in Ruhe: pO2 54 mmHg, pCO2 36 mmHg, pH 7,44, SaO2 88 % im stabilen Zustand ohne Infekt (Vorbefund 13.04.2028: pO2 55 mmHg)",
+        "exercise": "Unter Belastung SpO2-Abfall auf 82 %",
+        "o2_titration": "Unter 2 l/min in Ruhe pO2 67 mmHg; unter Belastung 4 l/min für SpO2 ≥ 90 %",
+        "hb_g_dl": 14.6,
+        "assessment": "Chronische hypoxämische respiratorische Insuffizienz; Indikation zur Langzeit-Sauerstofftherapie gegeben"
+      }
+    },
+    {
+      "id": "e13",
+      "type": "therapy_start",
+      "label": "Einleitung der Langzeit-Sauerstofftherapie",
+      "date": "2028-05-09",
+      "specialist": "pneumologie",
+      "parameters": {
+        "diagnosis": "Chronische respiratorische Insuffizienz Typ I bei idiopathischer Lungenfibrose",
+        "icd_code": "J96.10",
+        "secondary_icd_codes": [
+          "J84.10"
+        ],
+        "oxygen": "Ruhe 2 l/min, Belastung 4 l/min, mindestens 16 h/Tag; stationärer Konzentrator und mobiles Flüssigsauerstoffsystem",
+        "safety": "Kein offenes Feuer, kein Rauchen im Haushalt",
+        "medication": [
+          "Pirfenidon 801 mg 1-1-1",
+          "Candesartan 8 mg 1-0-0",
+          "Pantoprazol 20 mg 1-0-0"
+        ],
+        "plan": "Stationäre pneumologische Rehabilitation beantragt"
+      }
+    },
+    {
+      "id": "e14",
+      "type": "discharge",
+      "label": "Entlassung aus der stationären pneumologischen Rehabilitation",
+      "date": "2028-07-21",
+      "specialist": "pneumologie",
+      "parameters": {
+        "duration": "3 Wochen (30.06.–21.07.2028)",
+        "program": "Ausdauer- und Krafttraining mit Sauerstoff, Atemphysiotherapie, Schulung zum Umgang mit dem Sauerstoffsystem",
+        "six_mwt": "325 m unter 4 l/min O2 (bei Aufnahme 280 m)",
+        "diagnosis": "Idiopathische Lungenfibrose mit chronischer respiratorischer Insuffizienz Typ I",
+        "icd_code": "J84.10",
+        "secondary_icd_codes": [
+          "J96.10",
+          "I10.00",
+          "K21.9"
+        ],
+        "recommendation": "Pirfenidon und Langzeit-Sauerstofftherapie fortführen, wohnortnaher Lungensport, pneumologische Kontrolle mit Lungenfunktion in 3 Monaten"
+      }
+    }
+  ]
+}

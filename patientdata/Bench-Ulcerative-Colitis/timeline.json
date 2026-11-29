@@ -1,0 +1,186 @@
+{
+  "patient_id": "Bench-Ulcerative-Colitis",
+  "start_date": "2026-02-03",
+  "events": [
+    {
+      "id": "e01",
+      "type": "diagnosis",
+      "label": "Erneuter Schub bei bekannter Colitis ulcerosa mit Pancolitis.",
+      "date": "2026-02-03",
+      "specialist": "gastroenterologie",
+      "parameters": {
+        "alter_jahre": 44,
+        "geschlecht": "weiblich",
+        "icd_code": "K51.0",
+        "anamnese": "Pancolitis seit 2017; zuletzt Mesalazin 2,4 g täglich",
+        "beschwerden": "Seit 3 Wochen 6–7 Stühle täglich, davon 3–4 blutig, imperativer Stuhldrang",
+        "calprotectin_mikrogramm_g": 1180,
+        "crp_mg_l": 19,
+        "hb_g_dl": 11.4,
+        "stuhldiagnostik": "Bakterielle Erreger-PCR und Clostridioides-difficile-Diagnostik negativ"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "colonoscopy",
+      "label": "Koloskopisch mäßig aktive durchgehende Pancolitis.",
+      "date": "2026-02-10",
+      "specialist": "gastroenterologie",
+      "parameters": {
+        "ausdehnung": "Kontinuierliche Entzündung vom Rektum bis zum Zökum",
+        "befund": "Ausgeprägtes Erythem, aufgehobenes Gefäßmuster, Kontaktvulnerabilität und Erosionen; endoskopischer Mayo-Subscore 2",
+        "terminales_ileum": "O. B.",
+        "biopsien": "Stufenbiopsien zur Aktivitätsbeurteilung und zum Dysplasieausschluss entnommen"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "therapy_change",
+      "label": "Mesalazin oral und rektal intensiviert.",
+      "date": "2026-02-13",
+      "specialist": "gastroenterologie",
+      "parameters": {
+        "histologie": "Chronisch aktive Colitis, keine Dysplasie; CMV-Immunhistochemie negativ",
+        "medikation": [
+          "Mesalazin 4,8 g p.o. 1-0-0",
+          "Mesalazin-Klysma 1 g abends"
+        ],
+        "adhaerenz": "Regelmäßige Anwendung besprochen und bestätigt",
+        "plan": "Klinische und laborchemische Kontrolle nach 4 Wochen"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "therapy_start",
+      "label": "Bei unzureichendem Ansprechen auf Mesalazin Beginn Prednisolon.",
+      "date": "2026-03-12",
+      "specialist": "gastroenterologie",
+      "parameters": {
+        "stuehle_pro_tag": 6,
+        "blutbeimengung": "Bei etwa der Hälfte der Stuhlgänge",
+        "calprotectin_mikrogramm_g": 1340,
+        "crp_mg_l": 24,
+        "medikation": "Prednisolon 40 mg 1-0-0, nach Ansprechen schrittweise ausschleichen; Mesalazin fortführen",
+        "allgemeinzustand": "Kreislaufstabil, afebril, ambulante Behandlung mit engmaschiger Kontrolle"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "follow_up",
+      "label": "Unter Reduktion auf Prednisolon 10 mg erneute blutige Diarrhö.",
+      "date": "2026-04-30",
+      "specialist": "gastroenterologie",
+      "parameters": {
+        "verlauf": "Unter 40 mg zunächst 2 geformte Stühle täglich; seit 5 Tagen wieder Blut und Drang",
+        "stuehle_pro_tag": 5,
+        "calprotectin_mikrogramm_g": 1260,
+        "beurteilung": "Steroidabhängiger Verlauf",
+        "therapie": "Prednisolon vorübergehend wieder auf 40 mg täglich; Vorbereitung einer steroidsparenden Therapie"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "consultation",
+      "label": "Trotz erneuter Steroidgabe weiter aktive Colitis; Entscheidung für Vedolizumab.",
+      "date": "2026-05-19",
+      "specialist": "gastroenterologie",
+      "parameters": {
+        "stuehle_pro_tag": 6,
+        "blutbeimengung": "Weiterhin bei mehreren Stuhlgängen",
+        "calprotectin_mikrogramm_g": 1620,
+        "crp_mg_l": 22,
+        "hb_g_dl": 11.1,
+        "befund": "Afebril, Puls 84/min, kein geblähtes Abdomen",
+        "infektionsausschluss": "Erneute Stuhldiagnostik einschließlich C. difficile negativ",
+        "screening": "IGRA, HBsAg und Anti-HBc negativ; Impfstatus geprüft",
+        "entscheidung": "Bei Steroidabhängigkeit und unzureichendem erneutem Steroidansprechen Beginn Vedolizumab"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "therapy_start",
+      "label": "Beginn Vedolizumab zur Remissionsinduktion.",
+      "date": "2026-05-20",
+      "specialist": "gastroenterologie",
+      "parameters": {
+        "medikation": "Vedolizumab 300 mg i.v.; weitere Gaben in Woche 2 und 6, danach alle 8 Wochen",
+        "begleittherapie": "Mesalazin fortführen; Prednisolon bei klinischem Ansprechen ausschleichen",
+        "ziel": "Steroidfreie klinische und endoskopische Remission",
+        "vertraeglichkeit": "Erste Infusion ohne Reaktion"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "follow_up",
+      "label": "Zweite Vedolizumab-Gabe bei beginnender klinischer Besserung.",
+      "date": "2026-06-03",
+      "specialist": "gastroenterologie",
+      "parameters": {
+        "medikation": "Vedolizumab 300 mg i.v., Woche 2",
+        "stuehle_pro_tag": 4,
+        "blutbeimengung": "Nur noch vereinzelt",
+        "prednisolon_mg_tag": 30,
+        "calprotectin_mikrogramm_g": 740
+      }
+    },
+    {
+      "id": "e09",
+      "type": "follow_up",
+      "label": "Dritte Vedolizumab-Gabe mit deutlichem klinischem und biochemischem Ansprechen.",
+      "date": "2026-07-01",
+      "specialist": "gastroenterologie",
+      "parameters": {
+        "medikation": "Vedolizumab 300 mg i.v., Woche 6; Erhaltung alle 8 Wochen",
+        "stuehle_pro_tag": 2,
+        "blutbeimengung": "Keine",
+        "prednisolon_mg_tag": 10,
+        "calprotectin_mikrogramm_g": 210,
+        "crp_mg_l": 4,
+        "plan": "Prednisolon vollständig ausschleichen"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "follow_up",
+      "label": "Steroidfreie klinische Remission unter Vedolizumab-Erhaltung.",
+      "date": "2026-09-23",
+      "specialist": "gastroenterologie",
+      "parameters": {
+        "stuehle_pro_tag": 1,
+        "befund": "Geformter Stuhl ohne Blut oder Drang",
+        "prednisolon": "Seit August abgesetzt",
+        "calprotectin_mikrogramm_g": 88,
+        "crp_mg_l": 2,
+        "medikation": "Vedolizumab 300 mg i.v. alle 8 Wochen; Mesalazin-Klysmen beendet, Mesalazin oral von 4,8 g auf 2,4 g täglich reduziert"
+      }
+    },
+    {
+      "id": "e11",
+      "type": "colonoscopy",
+      "label": "Überwachungskoloskopie bei langjähriger Pancolitis mit erstmals dokumentierter Mukosaheilung.",
+      "date": "2027-05-18",
+      "specialist": "gastroenterologie",
+      "parameters": {
+        "verfahren": "Hochauflösende Chromoendoskopie bei seit 10 Jahren bekannter Pancolitis",
+        "befund": "Endoskopischer Mayo-Subscore 0 in allen Abschnitten; keine suspekten Läsionen",
+        "biopsien": "Stufenbiopsien entnommen",
+        "calprotectin_mikrogramm_g": 54,
+        "klinischer_befund": "Weiterhin 1–2 geformte Stühle täglich ohne Blut"
+      }
+    },
+    {
+      "id": "e12",
+      "type": "consultation",
+      "label": "Nach bestätigter Mukosaheilung Fortführung der Vedolizumab-Erhaltung ohne Intervallverlängerung.",
+      "date": "2027-05-25",
+      "specialist": "gastroenterologie",
+      "parameters": {
+        "histologie": "Chronische Architekturveränderungen ohne aktive Entzündung, keine Dysplasie",
+        "entscheidung": "Vedolizumab 300 mg i.v. alle 8 Wochen fortführen; keine Therapiepause oder Intervallverlängerung",
+        "begruendung": "Erste endoskopisch und histologisch bestätigte Remission nach steroidabhängigem, zuletzt unzureichend steroidkontrolliertem Schub",
+        "mesalazin": "2,4 g täglich fortführen",
+        "plan": "Calprotectin im Verlauf; nächste Überwachungskoloskopie bei endoskopischer und histologischer Remission ohne zusätzliche Risikofaktoren in 4 Jahren"
+      }
+    }
+  ]
+}

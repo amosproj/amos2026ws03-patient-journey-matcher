@@ -1,0 +1,272 @@
+{
+  "patient_id": "Bench-Lupus-Nephritis",
+  "start_date": "2026-03-03",
+  "events": [
+    {
+      "id": "e01",
+      "type": "referral",
+      "label": "Überweisung zur Rheumatologie bei Polyarthritis, Photosensibilität und positivem ANA-Titer",
+      "date": "2026-03-03",
+      "specialist": "hausarzt",
+      "parameters": {
+        "age": 24,
+        "sex": "weiblich",
+        "weight_kg": 62,
+        "symptoms": "Seit 3 Monaten symmetrische Schmerzen und Schwellungen der Fingergrund- und -mittelgelenke, Morgensteifigkeit ca. 60 min; Gesichtserythem nach Sonnenexposition; schmerzlose Aphthen am Gaumen; Abgeschlagenheit, Temperaturen bis 38,2 °C; atemabhängige Thoraxschmerzen",
+        "lab": "BSG 48 mm/h, CRP 6 mg/l, Leukozyten 3,1 /nl, Lymphozyten 0,8 /nl, Hb 11,9 g/dl, Thrombozyten 168 /nl, Kreatinin 0,72 mg/dl",
+        "ana": "ANA 1:1280, homogenes Muster",
+        "urine": "Urinstix ohne Protein und Blut",
+        "medication": "Ibuprofen 400 mg bei Bedarf",
+        "question": "V. a. Kollagenose, Abklärung SLE"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "diagnosis",
+      "label": "Erstdiagnose systemischer Lupus erythematodes, Beginn Hydroxychloroquin",
+      "date": "2026-03-24",
+      "specialist": "rheumatologie",
+      "parameters": {
+        "findings": "Synovitis MCP II–III und PIP II–III bds., Schmetterlingserythem, orale Ulzera; Sonographie: schmaler Pleuraerguss bds., kein Perikarderguss",
+        "serology": "Anti-dsDNA 186 IE/ml (Norm < 20), Anti-Sm positiv, Anti-Ro/SSA positiv, C3 0,62 g/l (Norm 0,9–1,8), C4 0,07 g/l (Norm 0,1–0,4)",
+        "antiphospholipid": "Lupusantikoagulans, Anticardiolipin-IgG/-IgM und Anti-β2-Glykoprotein-I negativ",
+        "urine": "UPCR 110 mg/g, Sediment unauffällig",
+        "classification": "EULAR/ACR-Klassifikationskriterien 2019: 30 Punkte",
+        "activity": "SLEDAI-2K 14",
+        "diagnosis": "Systemischer Lupus erythematodes mit Haut-, Gelenk-, Blutbild- und Pleurabeteiligung",
+        "icd_code": "M32.1",
+        "therapy": [
+          "Hydroxychloroquin 200 mg und 400 mg im täglichen Wechsel (Ø 300 mg/d, 4,8 mg/kg KG)",
+          "Prednisolon 20 mg 1-0-0 für 2 Wochen, dann Reduktion um 2,5 mg pro Woche bis 5 mg",
+          "Colecalciferol 1000 IE 1-0-0"
+        ],
+        "counseling": "Konsequenter Lichtschutz (LSF 50+), Nikotinkarenz, Familienplanung nur nach Rücksprache",
+        "plan": "Augenärztliche Basisuntersuchung vor bzw. kurz nach Beginn von Hydroxychloroquin; Kontrolle mit Urinstatus und UPCR alle 3 Monate"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "consultation",
+      "label": "Augenärztliche Basisuntersuchung unter Hydroxychloroquin",
+      "date": "2026-05-12",
+      "specialist": "augenheilkunde",
+      "parameters": {
+        "visual_acuity": "Visus bds. 1,0 cc",
+        "fundus": "Fundus bds. o. B.",
+        "sd_oct": "Regelrechte Schichtung der Makula bds., Ellipsoidzone durchgehend intakt",
+        "faf": "Fundusautofluoreszenz unauffällig",
+        "visual_field": "Gesichtsfeld 10-2 bds. ohne Ausfälle",
+        "recommendation": "Ohne Risikofaktoren jährliche Kontrollen ab dem 5. Therapiejahr; bei eingeschränkter Nierenfunktion oder Dosis über 5 mg/kg KG früher und jährlich"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "follow_up",
+      "label": "Rheumatologische Verlaufskontrolle: klinische Remission unter Hydroxychloroquin",
+      "date": "2026-09-15",
+      "specialist": "rheumatologie",
+      "parameters": {
+        "findings": "Keine Synovitis, Exanthem abgeheilt, Pleuraerguss sonographisch nicht mehr nachweisbar",
+        "serology": "Anti-dsDNA 64 IE/ml, C3 0,84 g/l, C4 0,11 g/l",
+        "lab": "Leukozyten 4,2 /nl, Kreatinin 0,70 mg/dl",
+        "urine": "UPCR 90 mg/g, Sediment unauffällig",
+        "activity": "SLEDAI-2K 4 (nur serologisch aktiv)",
+        "medication": "Hydroxychloroquin Ø 300 mg/d; Prednisolon seit 08/2026 beendet"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "lab_test",
+      "label": "Neu aufgetretene Proteinurie und glomeruläre Hämaturie: V. a. Lupusnephritis",
+      "date": "2027-04-13",
+      "specialist": "rheumatologie",
+      "parameters": {
+        "symptoms": "Beinödeme und schäumender Urin seit ca. 3 Wochen",
+        "blood_pressure": "148/94 mmHg",
+        "weight_kg": 63,
+        "urine": "UPCR 2400 mg/g; Sediment mit 18 % Akanthozyten und Erythrozytenzylindern",
+        "creatinine_mg_dl": 1.08,
+        "egfr_ml_min": 71,
+        "albumin_g_dl": 2.9,
+        "serology": "Anti-dsDNA 420 IE/ml, C3 0,46 g/l, C4 0,05 g/l",
+        "lab": "Leukozyten 3,4 /nl, Hb 11,2 g/dl",
+        "activity": "SLEDAI-2K 16",
+        "plan": "Dringliche Vorstellung in der Nephrologie zur Nierenbiopsie"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "biopsy",
+      "label": "Sonographisch gesteuerte Nierenbiopsie links",
+      "date": "2027-04-22",
+      "specialist": "nephrologie",
+      "parameters": {
+        "light_microscopy": "26 Glomeruli, davon 16 (62 %) mit endokapillärer Proliferation, Drahtschlingenläsionen, 3 zelluläre Halbmonde; interstitielle Fibrose und Tubulusatrophie < 10 %",
+        "immunofluorescence": "Full-house-Muster mit IgG, IgA, IgM, C3 und C1q",
+        "electron_microscopy": "Subendotheliale und mesangiale Immunkomplexdepots",
+        "classification": "Lupusnephritis Klasse IV nach ISN/RPS (Revision 2018)",
+        "activity_index": "11/24",
+        "chronicity_index": "2/12",
+        "tma": "Keine thrombotische Mikroangiopathie",
+        "complications": "Kleines perirenales Hämatom ohne Hb-Relevanz"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "diagnosis",
+      "label": "Diagnose Lupusnephritis Klasse IV, Beginn der Induktionstherapie mit Mycophenolat und Glukokortikoiden",
+      "date": "2027-04-29",
+      "specialist": "nephrologie",
+      "parameters": {
+        "diagnosis": "Systemischer Lupus erythematodes mit proliferativer Lupusnephritis Klasse IV (Aktivitätsindex 11, Chronizitätsindex 2), nicht-nephrotische Proteinurie 2,4 g/g, eGFR 71 ml/min/1,73 m²",
+        "icd_code": "M32.1",
+        "secondary_icd_code": "N08.5",
+        "steroids": "Methylprednisolon 500 mg i.v. an 3 aufeinanderfolgenden Tagen, danach Prednisolon 30 mg 1-0-0 (0,5 mg/kg KG) mit Reduktion auf ≤ 5 mg/d bis Monat 6",
+        "immunosuppression": "Mycophenolatmofetil 500 mg 1-0-1, Steigerung über 2 Wochen auf 1500 mg 1-0-1 (3 g/d)",
+        "continued": "Hydroxychloroquin Ø 300 mg/d fortgeführt",
+        "antiproteinuric": "Ramipril 2,5 mg 1-0-0, Steigerung nach Blutdruck und Kalium",
+        "prophylaxis": "Cotrimoxazol 960 mg 3× pro Woche während der hochdosierten Steroidtherapie; Calcium 500 mg und Colecalciferol 1000 IE 1-0-0",
+        "screening_before_therapy": "HBV-, HCV-, HIV-Serologie und Interferon-Gamma-Test negativ; Impfungen gegen Pneumokokken und Influenza aufgefrischt",
+        "contraception": "Sichere Kontrazeption wegen Teratogenität von Mycophenolat: Levonorgestrel-Intrauterinpessar eingelegt",
+        "options": "Ergänzung von Belimumab oder einem Calcineurininhibitor bei unzureichendem Ansprechen besprochen",
+        "targets": "Proteinurie-Reduktion ≥ 25 % nach 3 Monaten, ≥ 50 % nach 6 Monaten, UPCR < 500 mg/g nach 12 Monaten"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "follow_up",
+      "label": "Nephrologische Verlaufskontrolle 3 Monate nach Induktionsbeginn: partielles renales Ansprechen",
+      "date": "2027-07-27",
+      "specialist": "nephrologie",
+      "parameters": {
+        "urine": "UPCR 980 mg/g, Akanthozyten 4 %, keine Zylinder",
+        "egfr_ml_min": 76,
+        "serology": "Anti-dsDNA 110 IE/ml, C3 0,74 g/l",
+        "blood_pressure": "128/80 mmHg",
+        "tolerance": "Mycophenolat mit weichen Stühlen vertragen, keine Infekte",
+        "medication": "Mycophenolatmofetil 1500 mg 1-0-1, Prednisolon 10 mg 1-0-0, Hydroxychloroquin Ø 300 mg/d, Ramipril 5 mg 1-0-0, Cotrimoxazol 960 mg 3× pro Woche"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "follow_up",
+      "label": "Vollständige renale Remission nach 12 Monaten, Übergang in die Erhaltungstherapie",
+      "date": "2028-05-09",
+      "specialist": "nephrologie",
+      "parameters": {
+        "urine": "UPCR 290 mg/g, Sediment unauffällig",
+        "creatinine_mg_dl": 1.18,
+        "egfr_ml_min": 63,
+        "serology": "Anti-dsDNA 58 IE/ml, C3 0,88 g/l, C4 0,12 g/l",
+        "weight_kg": 60,
+        "assessment": "Vollständige renale Remission",
+        "therapy_change": "Mycophenolatmofetil auf 1000 mg 1-0-1 reduziert; Prednisolon 2,5 mg 1-0-0; Cotrimoxazol beendet; Hydroxychloroquin Ø 300 mg/d unverändert",
+        "plan": "Erhaltungstherapie für mindestens 3 Jahre; augenärztliche Kontrollen ab jetzt jährlich"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "consultation",
+      "label": "Augenärztliche Kontrolle unter Hydroxychloroquin: kein Hinweis auf Retinopathie",
+      "date": "2029-05-15",
+      "specialist": "augenheilkunde",
+      "parameters": {
+        "therapy_duration": "Hydroxychloroquin seit 03/2026",
+        "visual_acuity": "Visus bds. 1,0 cc",
+        "sd_oct": "Ellipsoidzone bds. intakt, keine parafoveale Verschmälerung der äußeren Netzhaut",
+        "faf": "unauffällig",
+        "visual_field": "Gesichtsfeld 10-2 bds. ohne Ausfälle",
+        "assessment": "Kein Hinweis auf Hydroxychloroquin-Retinopathie",
+        "recommendation": "Kontrolle in 12 Monaten"
+      }
+    },
+    {
+      "id": "e11",
+      "type": "follow_up",
+      "label": "Extrarenaler Lupusschub mit Arthritis und subakut-kutanem Exanthem",
+      "date": "2030-06-10",
+      "specialist": "rheumatologie",
+      "parameters": {
+        "findings": "Synovitis der Handgelenke und MCP II–III bds.; anuläre erythematosquamöse Plaques an Dekolleté und Streckseiten der Arme nach Sonnenexposition",
+        "serology": "Anti-dsDNA 236 IE/ml, C3 0,66 g/l, C4 0,08 g/l",
+        "urine": "UPCR 210 mg/g, UACR 130 mg/g, Sediment unauffällig, kein Anhalt für renales Rezidiv",
+        "creatinine_mg_dl": 1.34,
+        "egfr_ml_min": 54,
+        "egfr_course": "eGFR 63 (05/2028) → 58 (01/2030) → 54 ml/min/1,73 m² (06/2030), seit über 3 Monaten < 60",
+        "ckd_stage": "G3a A2",
+        "weight_kg": 55,
+        "hcq_level": "Hydroxychloroquin-Vollblutspiegel 980 ng/ml (adhärent)",
+        "activity": "SLEDAI-2K 10",
+        "therapy": "Prednisolon 15 mg 1-0-0, Reduktion auf 2,5 mg über 6 Wochen; Mycophenolatmofetil 1000 mg 1-0-1 und Hydroxychloroquin Ø 300 mg/d unverändert; Lichtschutz",
+        "plan": "Bei erneutem Schub Ergänzung von Belimumab erwägen"
+      }
+    },
+    {
+      "id": "e12",
+      "type": "consultation",
+      "label": "Augenärztliches Screening: beginnende Hydroxychloroquin-Retinopathie bds.",
+      "date": "2031-01-21",
+      "specialist": "augenheilkunde",
+      "parameters": {
+        "history": "Hydroxychloroquin seit 03/2026 (4 Jahre 10 Monate), Ø 300 mg/d, entspricht aktuell 5,5 mg/kg KG; kumulative Dosis ca. 530 g; CKD G3a; letzte Kontrolle 05/2029 unauffällig, Kontrolltermin 2030 nicht wahrgenommen",
+        "symptoms": "keine subjektiven Sehstörungen",
+        "visual_acuity": "Visus bds. 1,0 cc",
+        "fundus": "Makula ophthalmoskopisch unauffällig, keine Schießscheibenmakulopathie",
+        "sd_oct": "Parafoveale Verschmälerung der äußeren Netzhautschichten mit fokalem Verlust der Ellipsoidzone inferior und temporal bds., retinales Pigmentepithel intakt",
+        "faf": "Diskreter parafovealer hyperautofluoreszenter Ring bds.",
+        "visual_field": "Gesichtsfeld 10-2: reproduzierbare parafoveale Skotome bds., superior betont und topographisch mit den inferioren OCT-Veränderungen vereinbar",
+        "mferg": "Amplitudenreduktion im 2. Ring bds.",
+        "diagnosis": "Hydroxychloroquin-Retinopathie bds., frühes Stadium ohne Beteiligung des retinalen Pigmentepithels",
+        "icd_code": "H35.38",
+        "secondary_icd_code": "Y57.9!",
+        "recommendation": "Hydroxychloroquin absetzen (Rücksprache mit Rheumatologie), kein Ersatz durch Chloroquin; Kontrolle mit SD-OCT und Gesichtsfeld in 3 Monaten, da Progression auch nach Absetzen möglich"
+      }
+    },
+    {
+      "id": "e13",
+      "type": "therapy_change",
+      "label": "Absetzen von Hydroxychloroquin wegen Retinopathie, Beginn Belimumab",
+      "date": "2031-02-04",
+      "specialist": "rheumatologie",
+      "parameters": {
+        "reason": "Hydroxychloroquin-Retinopathie bds. (augenärztlicher Befund vom 21.01.2031); Hydroxychloroquin am 22.01.2031 dauerhaft abgesetzt",
+        "disease_activity": "Seit dem Schub 06/2030 steroidabhängig: Reduktion von Prednisolon unter 7,5 mg/d zweimal mit erneuter Arthritis gescheitert (09/2030, 12/2030); aktuell unter Prednisolon 7,5 mg/d Synovitis beider Handgelenke, kein Exanthem; Anti-dsDNA 168 IE/ml, C3 0,71 g/l, C4 0,09 g/l; SLEDAI-2K 8",
+        "kidney": "Kreatinin 1,38 mg/dl, eGFR 53 ml/min/1,73 m², UPCR 230 mg/g, Sediment unauffällig",
+        "indication": "Aktiver, autoantikörperpositiver SLE mit hoher serologischer Aktivität und Steroidabhängigkeit trotz Mycophenolat; Z. n. Lupusnephritis Klasse IV und extrarenalem Schub 06/2030; zusätzlich Wegfall der Antimalariamittel-Basistherapie",
+        "drug": "Belimumab 200 mg s.c. 1× wöchentlich als Fertigpen, Selbstinjektion nach Schulung (neu)",
+        "screening_before_therapy": "IgG 9,6 g/l, Hepatitis-B-Serologie negativ, Impfstatus aktuell; Aufklärung über Infektionsrisiko und depressive Verstimmungen",
+        "not_used": "Chloroquin wegen gleicher Retinotoxizität nicht als Ersatz",
+        "diagnosis": "Systemischer Lupus erythematodes mit Z. n. Lupusnephritis Klasse IV (renale Remission), CKD G3a A2; Hydroxychloroquin-Retinopathie bds.",
+        "icd_code": "M32.1",
+        "secondary_icd_codes": [
+          "N08.5",
+          "N18.3",
+          "H35.38"
+        ],
+        "medication": [
+          "Belimumab 200 mg s.c. 1× pro Woche (neu)",
+          "Mycophenolatmofetil 1000 mg 1-0-1",
+          "Prednisolon 7,5 mg 1-0-0",
+          "Ramipril 5 mg 1-0-0",
+          "Colecalciferol 1000 IE 1-0-0",
+          "Hydroxychloroquin abgesetzt"
+        ]
+      }
+    },
+    {
+      "id": "e14",
+      "type": "follow_up",
+      "label": "Rheumatologische Verlaufskontrolle 4 Monate nach Beginn von Belimumab",
+      "date": "2031-06-17",
+      "specialist": "rheumatologie",
+      "parameters": {
+        "findings": "Keine Synovitis, keine Hautveränderungen, kein Schub seit Absetzen von Hydroxychloroquin",
+        "serology": "Anti-dsDNA 94 IE/ml, C3 0,84 g/l, C4 0,12 g/l",
+        "kidney": "eGFR 54 ml/min/1,73 m², UPCR 170 mg/g",
+        "side_effects": "Lokalreaktion an der Injektionsstelle Grad 1; unkomplizierter Harnwegsinfekt 04/2031, mit Fosfomycin 3 g einmalig behandelt; PHQ-9 3 Punkte",
+        "eye_exam": "Augenärztliche Kontrolle 04/2031: Befund stabil, keine Progression",
+        "plan": "Belimumab fortführen, Prednisolon von 7,5 mg auf 5 mg reduziert und weiter ausschleichen, Reduktion von Mycophenolat nach 12 Monaten stabiler Remission prüfen"
+      }
+    }
+  ]
+}

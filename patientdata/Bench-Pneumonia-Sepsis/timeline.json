@@ -1,0 +1,166 @@
+{
+  "patient_id": "Bench-Pneumonia-Sepsis",
+  "start_date": "2026-01-10",
+  "events": [
+    {
+      "id": "e01",
+      "type": "diagnosis",
+      "label": "Ambulant erworbene rechtsbasale Pneumonie; Beginn Amoxicillin.",
+      "date": "2026-01-10",
+      "specialist": "hausarzt",
+      "parameters": {
+        "alter_jahre": 78,
+        "geschlecht": "männlich",
+        "beschwerden": "Seit 3 Tagen Husten mit gelblichem Auswurf, Fieber und Abgeschlagenheit",
+        "roentgen_thorax": "Rechtsbasales Infiltrat, kein Pleuraerguss",
+        "temperatur_c": 38.3,
+        "atemfrequenz_pro_min": 20,
+        "blutdruck": "128/74 mmHg",
+        "spo2_raumluft_prozent": 95,
+        "icd_code": "J18.9",
+        "therapie": "Amoxicillin 1000 mg 1-1-1 p.o.; Wiedervorstellung bei Verschlechterung, Kontrolle nach 48–72 Stunden"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "hospital_admission",
+      "label": "Stationäre Aufnahme bei zunehmender Dyspnoe trotz Amoxicillin.",
+      "date": "2026-01-13",
+      "specialist": "innere_medizin",
+      "parameters": {
+        "befund": "Fieber anhaltend, kaum Nahrungsaufnahme; rechtsbasales Infiltrat ausgedehnt",
+        "spo2_raumluft_prozent": 88,
+        "atemfrequenz_pro_min": 30,
+        "blutdruck": "104/62 mmHg",
+        "crp_mg_l": 268,
+        "laktat_mmol_l": 2.1,
+        "massnahmen": "Blutkulturen vor Antibiotikagabe, Sauerstoff 4 l/min, balancierte Kristalloide",
+        "antibiotika": "Amoxicillin beendet; Ceftriaxon 2 g i.v. alle 24 Stunden und Clarithromycin 500 mg i.v. alle 12 Stunden"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "therapy_change",
+      "label": "Sepsis mit septischem Schock bei Pneumonie; Verlegung auf die Intensivstation.",
+      "date": "2026-01-14",
+      "specialist": "intensivmedizin",
+      "parameters": {
+        "diagnose": "Sepsis bei Pneumonie, Erreger noch nicht identifiziert; akute hypoxämische respiratorische Insuffizienz",
+        "icd_codes": [
+          "A41.9",
+          "R57.2",
+          "J18.9"
+        ],
+        "blutdruck_nach_volumengabe": "78/44 mmHg",
+        "laktat_mmol_l": 4.8,
+        "bewusstsein": "Neu aufgetretene Verwirrtheit",
+        "kreislauftherapie": "Noradrenalin 0,12 µg/kg/min nach wiederholter Volumen- und Perfusionsbeurteilung",
+        "atemunterstuetzung": "High-Flow-Sauerstoff, 50 l/min, FiO2 0,50",
+        "antibiotika": "Ceftriaxon ersetzt durch Piperacillin/Tazobactam 4,5 g i.v. alle 6 Stunden; Clarithromycin zunächst fortgeführt"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "lab_test",
+      "label": "Blutkulturen mit Nachweis von Streptococcus pneumoniae.",
+      "date": "2026-01-15",
+      "specialist": "mikrobiologie",
+      "parameters": {
+        "material": "Zwei Blutkulturpaare von der Aufnahme",
+        "erreger": "Streptococcus pneumoniae",
+        "resistenzbefund": "Penicillin und Ceftriaxon sensibel"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "therapy_change",
+      "label": "Antibiotische Deeskalation bei gesicherter Pneumokokkensepsis.",
+      "date": "2026-01-16",
+      "specialist": "intensivmedizin",
+      "parameters": {
+        "antibiotika_beendet": [
+          "Piperacillin/Tazobactam",
+          "Clarithromycin"
+        ],
+        "antibiotikum": "Penicillin G 5 Mio. I.E. i.v. alle 6 Stunden",
+        "laktat_mmol_l": 1.6,
+        "kreislauf": "Noradrenalin seit dem Morgen nicht mehr erforderlich",
+        "nierenfunktion": "Kreatinin 1,0 mg/dl",
+        "klinischer_befund": "Kein Meningismus, kein Hinweis auf einen weiteren Infektionsherd"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "follow_up",
+      "label": "Verlegung auf Normalstation nach Stabilisierung von Atmung und Kreislauf.",
+      "date": "2026-01-18",
+      "specialist": "innere_medizin",
+      "parameters": {
+        "blutdruck": "126/70 mmHg",
+        "spo2_prozent": 95,
+        "sauerstoff": "2 l/min über Nasenbrille",
+        "bewusstsein": "Wach und vollständig orientiert",
+        "crp_mg_l": 82,
+        "mobilitaet": "Kurze Gehstrecken mit Unterstützung; Atemphysiotherapie begonnen"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "discharge",
+      "label": "Entlassung nach ausgeheilter Pneumokokkensepsis bei rechtsbasaler Pneumonie.",
+      "date": "2026-01-23",
+      "specialist": "innere_medizin",
+      "parameters": {
+        "icd_codes": [
+          "J13",
+          "A40.3"
+        ],
+        "antibiotika": "Penicillin G nach insgesamt 10 Tagen wirksamer i.v.-Antibiotikatherapie beendet",
+        "spo2_raumluft_prozent": 96,
+        "crp_mg_l": 19,
+        "befund": "Afebril, selbstständig mobil, bei Belastung noch rasch erschöpft",
+        "plan": "Hausärztliche Kontrolle und Röntgen-Thorax nach etwa 6 Wochen"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "follow_up",
+      "label": "Nach Entlassung weiterhin ausgeprägte Belastungsminderung ohne erneute Infektzeichen.",
+      "date": "2026-02-03",
+      "specialist": "hausarzt",
+      "parameters": {
+        "beschwerden": "Nach etwa 200 m Gehen Pause nötig; vor der Erkrankung täglich 2 km",
+        "temperatur_c": 36.7,
+        "spo2_raumluft_prozent": 97,
+        "crp_mg_l": 5,
+        "plan": "Gradueller Belastungsaufbau, Physiotherapie; derzeit keine erneute Antibiotikagabe"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "imaging",
+      "label": "Röntgen-Thorax mit vollständiger Rückbildung des Infiltrats; weitere Behandlung der Dekonditionierung.",
+      "date": "2026-03-06",
+      "specialist": "pneumologie",
+      "parameters": {
+        "roentgen_thorax": "Kein residuelles Infiltrat, kein Pleuraerguss, kein suspekter Rundherd",
+        "beschwerden": "Kein Husten oder Fieber mehr; Treppensteigen weiterhin eingeschränkt",
+        "spo2_raumluft_prozent": 97,
+        "entscheidung": "Infektiologische Behandlung abgeschlossen; ambulantes Ausdauer- und Krafttraining unter physiotherapeutischer Anleitung"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "follow_up",
+      "label": "Belastbarkeit unter Training gebessert, keine erneute Atemwegsinfektion.",
+      "date": "2026-04-17",
+      "specialist": "hausarzt",
+      "parameters": {
+        "gehstrecke": "Etwa 1,5 km ohne Pause",
+        "alltag": "Wieder selbstständig beim Einkaufen und im Haushalt",
+        "atemnot": "Nur bei zügigem Treppensteigen",
+        "plan": "Eigenständiges Training fortführen"
+      }
+    }
+  ]
+}

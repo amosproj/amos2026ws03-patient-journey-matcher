@@ -1,0 +1,1171 @@
+{
+  "version": 1,
+  "benchmark": "v1",
+  "about": "Benchmark v1 (#90): new synthetic journeys in patientdata/Bench-*, written for this benchmark and never used to tune a matcher. One point per journey and focus event. How it was built: research/benchmark-dataset.md.",
+  "scale": {
+    "3": "Fits the focus: the current situation, an ongoing treatment or its side effects, or the likely next step",
+    "2": "Fits the context: an older event that still matters, a trend, or the disease state",
+    "1": "Right disease, but generic, a past phase, or a different situation",
+    "0": "Wrong disease or population, a phase that does not apply to this patient"
+  },
+  "points": [
+    {
+      "id": "bench-afib-diabetes-kidney-e04",
+      "journey": "Bench-AFib-Diabetes-Kidney",
+      "as_of": "2026-03-05",
+      "focus_event_id": "e04",
+      "focus": "New atrial fibrillation requires stroke prevention with renal-function-based anticoagulant selection and dosing in diabetic CKD.",
+      "context": [
+        {
+          "event_id": "e01",
+          "why": "Diabetes, hypertension and established albuminuric CKD determine stroke risk and medication constraints."
+        },
+        {
+          "event_id": "e03",
+          "why": "Confirms atrial fibrillation and provides renal, thyroid and hematologic baseline results."
+        }
+      ],
+      "intent": "Grade 3: starting oral anticoagulation for newly diagnosed atrial fibrillation in an older patient with type 2 diabetes and stage 3 CKD: DOAC choice and renal dosing by Cockcroft-Gault creatinine clearance (here full-dose rivaroxaban), bleeding risk, the beta-blocker rate control just started, and the next choice between rate and rhythm control. Grade 2: the albuminuric diabetic kidney disease and hypertension that raise stroke risk and constrain drug choice, and their treatment. Grade 1: generic overviews of atrial fibrillation, diabetes or CKD. Grade 0: anticoagulation for venous thromboembolism, mechanical valves or mitral stenosis, dialysis or kidney transplant patients, AF screening in undiagnosed people, and type 1 diabetes.",
+      "split": "dev",
+      "disease_area": "cardiology",
+      "secondary_areas": ["diabetes_metabolic"],
+      "edge_cases": ["comorbidity"],
+      "judgments": []
+    },
+    {
+      "id": "bench-afib-diabetes-kidney-e10",
+      "journey": "Bench-AFib-Diabetes-Kidney",
+      "as_of": "2027-05-07",
+      "focus_event_id": "e10",
+      "focus": "A confirmed fall in kidney function requires rivaroxaban and metformin dose reductions and nephrology referral.",
+      "context": [
+        {
+          "event_id": "e01",
+          "why": "Establishes chronic diabetic kidney disease rather than an isolated abnormal renal test."
+        },
+        {
+          "event_id": "e04",
+          "why": "Defines the ongoing anticoagulant, its initial dose and the original creatinine-clearance assessment."
+        },
+        {
+          "event_id": "e05",
+          "why": "Ongoing stroke prevention remains necessary despite restoration of sinus rhythm."
+        },
+        {
+          "event_id": "e06",
+          "why": "The SGLT2 inhibitor remains active for kidney and cardiovascular protection."
+        },
+        {
+          "event_id": "e08",
+          "why": "Provides the previously stable renal and glycemic baseline for the subsequent decline."
+        },
+        {
+          "event_id": "e09",
+          "why": "The recent deterioration and albuminuria explain the dose changes and referral."
+        }
+      ],
+      "intent": "Grade 3: declining kidney function (eGFR about 34, creatinine clearance 36 ml/min) in a patient with atrial fibrillation and type 2 diabetes: reduced-dose rivaroxaban and bleeding risk as the kidneys worsen, metformin dose limits, continuing the SGLT2 inhibitor and ACE inhibitor at this eGFR, further kidney protection for rising albuminuria, and the nephrology workup of the decline that comes next. Grade 2: ongoing stroke prevention in paroxysmal AF after return to sinus rhythm and the earlier stable renal and glycemic baseline. Grade 1: generic AF or CKD overviews, the initial anticoagulant choice at better renal function, the early eGFR dip after starting an SGLT2 inhibitor (a past phase that does not explain this late decline), and stopping anticoagulation because sinus rhythm returned. Grade 0: anticoagulation in dialysis or after kidney transplant, treatment of venous thromboembolism, type 1 diabetes, and acute kidney injury from volume loss or NSAIDs, which the history rules out.",
+      "split": "dev",
+      "disease_area": "cardiology",
+      "secondary_areas": ["diabetes_metabolic"],
+      "edge_cases": ["comorbidity"],
+      "judgments": []
+    },
+    {
+      "id": "bench-anthracycline-cardiomyopathy-e15",
+      "journey": "Bench-Anthracycline-Cardiomyopathy",
+      "as_of": "2030-05-05",
+      "focus_event_id": "e15",
+      "focus": "Aetiological work-up completed: late cardiomyopathy with reduced ejection fraction (LVEF about 32 %), most likely anthracycline-induced, nearly four years after doxorubicin-based chemotherapy for a breast cancer treated with curative intent and currently recurrence-free; the heart-failure therapy started five weeks earlier (bisoprolol, dapagliflozin, spironolactone, diuretic) is optimised with the switch from ramipril to sacubitril/valsartan and planned IV iron for iron deficiency.",
+      "context": [
+        {
+          "event_id": "e02",
+          "why": "Defines the disease: doxorubicin-containing chemotherapy with a cumulative dose of 240 mg/m² in 2026 is the most likely cause of the cardiomyopathy, with hypertension as an added risk factor."
+        },
+        {
+          "event_id": "e03",
+          "why": "Defines the disease state: complete pathological response and the end of all cancer drug therapy; the breast cancer was treated with curative intent, is currently recurrence-free and is not part of the current problem."
+        },
+        {
+          "event_id": "e05",
+          "why": "Part of a trend: normal LVEF and strain 12 months after the anthracycline therapy."
+        },
+        {
+          "event_id": "e09",
+          "why": "Part of a trend: still normal LVEF three years after therapy, so the dysfunction is of late onset rather than early cardiotoxicity."
+        },
+        {
+          "event_id": "e12",
+          "why": "Defines the disease and the running treatment: echocardiography with LVEF 32 % and markedly reduced global longitudinal strain, and start of beta-blocker, SGLT2 inhibitor, MRA and diuretic alongside ramipril."
+        },
+        {
+          "event_id": "e13",
+          "why": "Explains the diagnosis: coronary artery disease was ruled out."
+        },
+        {
+          "event_id": "e14",
+          "why": "Explains the diagnosis: cardiac MRI shows a non-ischaemic cardiomyopathy with diffuse fibrosis and no acute myocarditis, most likely anthracycline-related given the history, although past myocarditis is not certainly excluded."
+        }
+      ],
+      "intent": "A 3 is a source about cardiomyopathy or heart failure caused by anthracyclines (cancer therapy-related cardiac dysfunction), especially late onset years after treatment in cancer survivors, or about the heart-failure therapy that is running and being optimised for reduced ejection fraction (switch from ACE inhibitor to ARNI, beta-blocker, SGLT2 inhibitor, MRA titration, IV iron for iron deficiency) and its side effects. A 2 fits the context: long-term cardiac follow-up after anthracyclines, cumulative dose and risk factors, strain imaging or cardiac MRI in the work-up of non-ischaemic cardiomyopathy and cardiotoxicity, breast cancer survivorship. Near misses that are a 1: cardioprotection or troponin monitoring during ongoing chemotherapy (that phase is over), trastuzumab-related cardiotoxicity (she never had HER2 therapy), ischaemic cardiomyopathy. Breast cancer treatment or recurrence and doxorubicin as an anticancer drug are a 0.",
+      "split": "holdout",
+      "disease_area": "cardiology",
+      "secondary_areas": ["oncology_other"],
+      "edge_cases": ["long_history_old_event"],
+      "judgments": []
+    },
+    {
+      "id": "bench-anthracycline-cardiomyopathy-e18",
+      "journey": "Bench-Anthracycline-Cardiomyopathy",
+      "as_of": "2031-01-23",
+      "focus_event_id": "e18",
+      "focus": "Discharge after acute decompensated heart failure triggered by self-medicated ibuprofen in anthracycline-induced cardiomyopathy, with LVEF still at or below 35 % and non-sustained VT; decision for a primary-prevention subcutaneous ICD.",
+      "context": [
+        {
+          "event_id": "e15",
+          "why": "Defines the disease: anthracycline-induced cardiomyopathy with HFrEF, on guideline therapy since 05/2030."
+        },
+        {
+          "event_id": "e17",
+          "why": "Part of a trend and explains the next step: LVEF still 33 % after five months of optimised therapy, narrow QRS so no resynchronisation, ICD already discussed."
+        },
+        {
+          "event_id": "e16",
+          "why": "The previously titrated sacubitril/valsartan and spironolactone were temporarily withheld and restarted at lower doses, requiring renewed titration; the other discharge drugs continue."
+        },
+        {
+          "event_id": "e02",
+          "why": "Defines the disease: doxorubicin chemotherapy (240 mg/m²) as the cause of the cardiomyopathy."
+        },
+        {
+          "event_id": "e03",
+          "why": "Explains the next step: the breast cancer was treated with curative intent and she is recurrence-free on current oncology follow-up, so her expected survival is favourable, which supports an ICD."
+        }
+      ],
+      "intent": "A 3 is a source about acute decompensated heart failure with reduced ejection fraction (triggers such as NSAIDs, intravenous diuretics, restarting guideline therapy after a decompensation) or about a primary-prevention ICD or subcutaneous ICD in non-ischaemic cardiomyopathy with LVEF of 35 % or less, including cardiomyopathy after cancer therapy. A 2 fits the context: anthracycline cardiomyopathy and its long-term course, titration of HFrEF medication. Near misses that are a 1: cardiac resynchronisation therapy (her QRS is narrow), ICDs after myocardial infarction and cardiotoxicity monitoring during ongoing chemotherapy. Breast cancer recurrence and NSAID pain treatment without a heart-failure angle are a 0.",
+      "split": "holdout",
+      "disease_area": "cardiology",
+      "secondary_areas": ["oncology_other"],
+      "edge_cases": ["long_history_old_event"],
+      "judgments": []
+    },
+    {
+      "id": "bench-anxiety-disorder-e04",
+      "journey": "Bench-Anxiety-Disorder",
+      "as_of": "2026-05-26",
+      "focus_event_id": "e04",
+      "focus": "Newly diagnosed generalized anxiety disorder (F41.1) starting first-line escitalopram and referred for CBT",
+      "context": [
+        {
+          "event_id": "e01",
+          "why": "Documents somatic workup ruling out hyperthyroidism and cardiac causes, plus baseline QTc before SSRI initiation."
+        },
+        {
+          "event_id": "e03",
+          "why": "Defines the confirmed F41.1 diagnosis, severe baseline GAD-7 (16), and explicitly rules out mania, panic attacks, depression, and suicidality."
+        }
+      ],
+      "intent": "Grade 3: first-line treatment of generalized anxiety disorder (GAD) in adults as it starts now: escitalopram or another SSRI (efficacy, dosing, delayed onset, early side effects such as nausea or initial restlessness, QTc under escitalopram) and/or cognitive behavioral therapy, including SSRI combined with CBT. Grade 2: diagnosis and severity assessment of GAD (GAD-7), differential diagnosis and somatic work-up (thyroid function, ECG) before treatment. Grade 1: generic GAD overviews, self-help or lifestyle advice without treatment focus, and treatment-resistant GAD or switching strategies, which are premature here. Grade 0 (near-miss traps, all explicitly negated): bipolar disorder or mania, panic disorder or panic attacks, acute suicidality or crisis intervention, hyperthyroidism, and major depression without GAD.",
+      "split": "holdout",
+      "disease_area": "mental_health",
+      "secondary_areas": [],
+      "edge_cases": ["negation_trap"],
+      "judgments": []
+    },
+    {
+      "id": "bench-anxiety-disorder-e08",
+      "journey": "Bench-Anxiety-Disorder",
+      "as_of": "2026-09-15",
+      "focus_event_id": "e08",
+      "focus": "Non-response to full-dose escitalopram in generalized anxiety disorder, switching to venlafaxine alongside ongoing CBT",
+      "context": [
+        {
+          "event_id": "e03",
+          "why": "Defines the F41.1 generalized anxiety disorder diagnosis and rules out bipolar disorder, panic disorder, and suicidality."
+        },
+        {
+          "event_id": "e04",
+          "why": "Establishes the start of first-line escitalopram, documenting a 16-week total SSRI trial."
+        },
+        {
+          "event_id": "e05",
+          "why": "Part of the flat GAD-7 trend (15 after 4 weeks of escitalopram 10 mg)."
+        },
+        {
+          "event_id": "e06",
+          "why": "Explains the parallel outpatient CBT framework now running alongside the pharmacotherapy switch."
+        },
+        {
+          "event_id": "e07",
+          "why": "Shows the dose escalation to 20 mg escitalopram and the flat GAD-7 trend (16 to 15 to 14) confirming true SSRI non-response."
+        }
+      ],
+      "intent": "Grade 3: managing SSRI non-response in GAD, switching or cross-tapering from escitalopram to an SNRI, escitalopram discontinuation symptoms, venlafaxine efficacy and tolerability in GAD including blood-pressure monitoring, and CBT for GAD, which runs alongside, including SNRI combined with CBT. Grade 2: escitalopram dose optimisation in GAD (the failed 20 mg step), the course and chronicity of GAD, GAD-7 response criteria. Grade 1: initial diagnosis or first-line SSRI start in untreated GAD (past phase), generic GAD overviews. Grade 0: bipolar disorder or mania, panic disorder, suicidal crisis management (all negated), and venlafaxine or switching studies in major depression without GAD.",
+      "split": "holdout",
+      "disease_area": "mental_health",
+      "secondary_areas": [],
+      "edge_cases": ["negation_trap"],
+      "judgments": []
+    },
+    {
+      "id": "bench-asthma-biologic-e01",
+      "journey": "Bench-Asthma-Biologic",
+      "as_of": "2026-09-14",
+      "focus_event_id": "e01",
+      "focus": "Severe uncontrolled eosinophilic asthma despite high-dose ICS/LABA/LAMA with COPD ruled out, starting dupilumab",
+      "context": [],
+      "intent": "Grade 3: dupilumab (anti-IL-4Rα) as add-on therapy in adults with severe uncontrolled eosinophilic / type-2-high asthma despite high-dose ICS/LABA (and LAMA): efficacy on exacerbations, lung function and OCS use, its side effects (conjunctivitis, injection-site reactions, transient blood eosinophilia), choosing a biologic by type-2 biomarkers, and assessing response after about 4 months. Grade 2: severe asthma phenotyping (blood eosinophils, FeNO, IgE), the work-up before a biologic (adherence, inhaler technique, ABPA, EGPA), high-dose ICS/LABA/LAMA treatment of severe asthma, and other biologics in severe eosinophilic asthma (mepolizumab, benralizumab, tezepelumab) without dupilumab. Grade 1: generic asthma overviews. Grade 0 (near-miss traps): dupilumab in COPD or eosinophilic COPD (explicitly ruled out in this lifelong non-smoker), dupilumab in other indications such as atopic dermatitis, chronic rhinosinusitis with nasal polyps, eosinophilic esophagitis or prurigo nodularis, and mild or pediatric asthma.",
+      "split": "holdout",
+      "disease_area": "pulmonology",
+      "secondary_areas": [],
+      "edge_cases": ["short_journey", "cross_disease_drug", "negation_trap"],
+      "judgments": []
+    },
+    {
+      "id": "bench-colon-cancer-adjuvant-e08",
+      "journey": "Bench-Colon-Cancer-Adjuvant",
+      "as_of": "2026-06-06",
+      "focus_event_id": "e08",
+      "focus": "Three-month adjuvant CAPOX begins after complete resection of pT3 pN1b cM0 colon cancer.",
+      "context": [
+        {
+          "event_id": "e03",
+          "why": "Establishes the ascending-colon primary and absence of distant metastases."
+        },
+        {
+          "event_id": "e04",
+          "why": "The completed right hemicolectomy defines the postoperative treatment setting."
+        },
+        {
+          "event_id": "e05",
+          "why": "Pathologic stage, nodal burden, R0 status and retained mismatch repair determine adjuvant relevance."
+        },
+        {
+          "event_id": "e06",
+          "why": "Explains the selected regimen and planned three-month duration."
+        },
+        {
+          "event_id": "e07",
+          "why": "Baseline renal function, DPD testing and absence of neuropathy inform treatment suitability."
+        }
+      ],
+      "intent": "Grade 3: adjuvant oxaliplatin-fluoropyrimidine chemotherapy after R0 resection of stage III colon cancer, especially CAPOX and the three- versus six-month duration for low-risk T1-3 N1 disease, and the regimen's toxicities (neuropathy, hand-foot syndrome, diarrhea, DPD-related capecitabine toxicity) and their monitoring during the planned four cycles. Grade 2: the disease-defining findings (right-sided pT3 pN1b R0 adenocarcinoma, proficient mismatch repair, no distant metastases, CEA normal after surgery), recovery after hemicolectomy, and pretreatment checks such as DPD testing. Grade 1: generic colon cancer overviews, the technique of the completed hemicolectomy, and adjuvant decisions in stage II or high-risk T4 or N2 disease. Grade 0: metastatic colorectal cancer, neoadjuvant treatment of rectal cancer, immunotherapy for mismatch-repair-deficient tumors, and colorectal cancer screening.",
+      "split": "holdout",
+      "disease_area": "oncology_other",
+      "secondary_areas": [],
+      "edge_cases": ["adverse_event_switch"],
+      "judgments": []
+    },
+    {
+      "id": "bench-colon-cancer-adjuvant-e11",
+      "journey": "Bench-Colon-Cancer-Adjuvant",
+      "as_of": "2026-08-08",
+      "focus_event_id": "e11",
+      "focus": "Persistent oxaliplatin-induced sensory neuropathy forces discontinuation after a prior dose reduction during adjuvant treatment.",
+      "context": [
+        {
+          "event_id": "e05",
+          "why": "The resected T3N1 stage and curative setting remain central to balancing benefit against persistent toxicity."
+        },
+        {
+          "event_id": "e07",
+          "why": "The documented absence of baseline neuropathy supports treatment-emergent toxicity."
+        },
+        {
+          "event_id": "e08",
+          "why": "Defines the active adjuvant regimen and intended finite course."
+        },
+        {
+          "event_id": "e09",
+          "why": "Shows the transition from transient cold-triggered symptoms to persistent neuropathy."
+        },
+        {
+          "event_id": "e10",
+          "why": "The prior unsuccessful dose reduction directly explains stopping oxaliplatin."
+        }
+      ],
+      "intent": "Grade 3: cumulative oxaliplatin-induced sensory neuropathy during adjuvant CAPOX: grading, dose reduction and early stop of oxaliplatin while capecitabine completes the course, whether stopping early costs benefit, protective counseling and management of numbness and paresthesias, and recovery of the neuropathy afterwards. Grade 2: the stage III curative setting and the three-month CAPOX plan that frame the benefit-toxicity balance, the course from cold-induced symptoms to persistent numbness, and the safety of the remaining capecitabine. Grade 1: generic colon cancer overviews, adjuvant regimen choice before treatment (a past phase), stop-and-go oxaliplatin in metastatic disease, treatments studied only for painful neuropathy, and neuropathy from other drugs such as taxanes or bortezomib. Grade 0: diabetic or other non-chemotherapy neuropathy, treatment of metastatic or recurrent colon cancer, central nervous system disease, and rectal cancer chemoradiation.",
+      "split": "holdout",
+      "disease_area": "oncology_other",
+      "secondary_areas": [],
+      "edge_cases": ["adverse_event_switch"],
+      "judgments": []
+    },
+    {
+      "id": "bench-depression-recurrent-e05",
+      "journey": "Bench-Depression-Recurrent",
+      "as_of": "2026-04-21",
+      "focus_event_id": "e05",
+      "focus": "Relapse of recurrent depressive disorder with sertraline non-response and severe insomnia, switching to mirtazapine",
+      "context": [
+        {
+          "event_id": "e01",
+          "why": "Establishes the prior 2023 depressive episode (recurrent course), normal somatic labs, and initial start of sertraline."
+        },
+        {
+          "event_id": "e02",
+          "why": "Defines the confirmed recurrent depressive disorder (F33.1) and baseline severity (PHQ-9 17, BDI-II 26) with morning low mood and insomnia."
+        },
+        {
+          "event_id": "e03",
+          "why": "Shows dose escalation of sertraline to 150 mg and persistent non-response trend (PHQ-9 17 to 16 to 18) justifying a class switch."
+        },
+        {
+          "event_id": "e04",
+          "why": "Documents concurrent outpatient psychotherapy initiation targeting behavioral activation and sleep structure."
+        }
+      ],
+      "intent": "Grade 3: managing SSRI non-response in recurrent or major depression, switching from an SSRI such as sertraline to mirtazapine including cross-tapering and SSRI discontinuation symptoms, mirtazapine efficacy and side effects (sedation, appetite and weight gain), depression with severe insomnia and early morning awakening, and the likely next step if he does not stabilise (day-clinic or partial hospitalisation for moderate-to-severe depression). Grade 2: the recurrent course after a first episode in 2023 and its relapse risk, sertraline dose escalation, psychotherapy (CBT) for recurrent depression that has been applied for. Grade 1: first-line antidepressant initiation (past phase), generic depression overviews, and ECT or ketamine, which are premature here. Grade 0: bipolar depression, postpartum or pediatric depression, and generalized anxiety disorder without depression.",
+      "split": "holdout",
+      "disease_area": "mental_health",
+      "secondary_areas": [],
+      "edge_cases": [],
+      "judgments": []
+    },
+    {
+      "id": "bench-depression-recurrent-e11",
+      "journey": "Bench-Depression-Recurrent",
+      "as_of": "2026-11-02",
+      "focus_event_id": "e11",
+      "focus": "Full remission of recurrent depressive disorder after day-clinic care, completing graded return to work and continuing long-term maintenance therapy",
+      "context": [
+        {
+          "event_id": "e02",
+          "why": "Defines the recurrent nature of the depressive disorder, which drives the indication for multi-year relapse prevention."
+        },
+        {
+          "event_id": "e07",
+          "why": "Documents the preceding severe episode (F33.2) requiring day-clinic care and dual-drug regimen (mirtazapine plus bupropion) that achieved response."
+        },
+        {
+          "event_id": "e09",
+          "why": "Shows the discharge from day-clinic care in near-remission and establishes the maintenance medication and psychotherapy plan."
+        },
+        {
+          "event_id": "e10",
+          "why": "Explains the relapse-prevention warning-sign plan and the graded occupational reintegration protocol just completed."
+        }
+      ],
+      "intent": "Grade 3: maintenance pharmacotherapy and relapse prevention in remitted recurrent depression (duration, continuation of the regimen that achieved remission), long-term tolerability of the ongoing mirtazapine plus bupropion combination (weight gain, blood pressure), continuation psychotherapy, and return to work after a severe depressive episode. Grade 2: day-clinic treatment of a severe episode, antidepressant combination therapy (mirtazapine plus bupropion) for the acute episode, warning-sign and crisis plans, the course of recurrent depression. Grade 1: acute first-line antidepressant initiation or acute SSRI switching (earlier phase), generic depression overviews. Grade 0: acute inpatient crisis or suicidality care (no suicidality documented), bipolar disorder, and generalized anxiety disorder.",
+      "split": "holdout",
+      "disease_area": "mental_health",
+      "secondary_areas": [],
+      "edge_cases": [],
+      "judgments": []
+    },
+    {
+      "id": "bench-hiv-new-diagnosis-e05",
+      "journey": "Bench-HIV-New-Diagnosis",
+      "as_of": "2027-03-16",
+      "focus_event_id": "e05",
+      "focus": "Initial combination ART is started for confirmed HIV without an opportunistic infection or hepatitis B coinfection.",
+      "context": [
+        {
+          "event_id": "e01",
+          "why": "Establishes newly diagnosed, clinically asymptomatic HIV infection."
+        },
+        {
+          "event_id": "e02",
+          "why": "Baseline viral load, CD4 count and renal function inform initial treatment and monitoring."
+        },
+        {
+          "event_id": "e03",
+          "why": "Explicitly excludes tuberculosis and opportunistic illness that would alter the treatment situation."
+        },
+        {
+          "event_id": "e04",
+          "why": "Excludes hepatitis B and relevant baseline resistance; absent HBV immunity remains relevant to prevention."
+        }
+      ],
+      "intent": "Grade 3: starting antiretroviral therapy in treatment-naive adults with chronic HIV-1 without opportunistic infection, especially bictegravir/emtricitabine/tenofovir alafenamide or other integrase-inhibitor regimens, their side effects and drug interactions, adherence at the start, and early monitoring of viral load and CD4 count. Grade 2: the baseline findings that still shape care: viral load and CD4 count at diagnosis, the wild-type resistance test, negative tuberculosis and opportunistic-infection screening, and hepatitis B vaccination for a patient without HBV immunity. Grade 1: generic HIV overviews, HIV testing and diagnosis, and switch strategies for people already suppressed on ART. Grade 0: PrEP or other prevention in HIV-negative people, perinatal or pediatric HIV, HIV with active tuberculosis, HIV/HBV coinfection, treatment or prophylaxis of opportunistic infections in advanced HIV, and resistant or failing regimens, all explicitly absent here.",
+      "split": "holdout",
+      "disease_area": "infections",
+      "secondary_areas": [],
+      "edge_cases": ["negation_trap"],
+      "judgments": []
+    },
+    {
+      "id": "bench-hiv-new-diagnosis-e09",
+      "journey": "Bench-HIV-New-Diagnosis",
+      "as_of": "2027-12-07",
+      "focus_event_id": "e09",
+      "focus": "Substantial weight gain with prediabetes and dyslipidemia prompts intervention despite sustained HIV suppression.",
+      "context": [
+        {
+          "event_id": "e01",
+          "why": "Defines the HIV infection and gives the baseline weight (78 kg) and height for measuring the later weight gain."
+        },
+        {
+          "event_id": "e02",
+          "why": "Baseline glycemic and lipid values establish that the metabolic abnormalities developed during follow-up."
+        },
+        {
+          "event_id": "e05",
+          "why": "The ongoing ART regimen is a possible contributor and must remain effective during management."
+        },
+        {
+          "event_id": "e07",
+          "why": "Establishes successful suppression before the metabolic problem became the dominant issue."
+        },
+        {
+          "event_id": "e08",
+          "why": "Documents the weight and HbA1c trend and the insufficient effect of initial counseling."
+        }
+      ],
+      "intent": "Grade 3: substantial weight gain, prediabetes and dyslipidemia in people with HIV on suppressive integrase-inhibitor and tenofovir-alafenamide-based ART, including the structured lifestyle and nutrition program just started, whether a regimen switch helps, and likely next steps such as lipid-lowering or glucose-lowering treatment. Grade 2: the ongoing effective ART and its long-term safety, sustained viral suppression, cardiovascular risk in people with HIV, and weight or prediabetes programs in adults without HIV, which fit the intervention but not the ART setting. Grade 1: generic HIV overviews and initial regimen selection for treatment-naive patients, a past phase. Grade 0: virologic failure or resistance, wasting or opportunistic infections in advanced HIV, active tuberculosis, hepatitis B coinfection, PrEP and pediatric HIV.",
+      "split": "holdout",
+      "disease_area": "infections",
+      "secondary_areas": [],
+      "edge_cases": ["negation_trap"],
+      "judgments": []
+    },
+    {
+      "id": "bench-lung-cancer-copd-e07",
+      "journey": "Bench-Lung-Cancer-COPD",
+      "as_of": "2026-07-02",
+      "focus_event_id": "e07",
+      "focus": "Stage IVB lung adenocarcinoma with high PD-L1 (80%) and severe COPD (GOLD 3) starting first-line pembrolizumab monotherapy plus denosumab for bone metastases",
+      "context": [
+        {
+          "event_id": "e01",
+          "why": "Defines the severe comorbid COPD GOLD 3 (FEV1 41%, inhaled triple therapy), which affects treatment tolerability and risk of pulmonary toxicity."
+        },
+        {
+          "event_id": "e02",
+          "why": "Establishes stage IVB polymetastatic extent (adrenal and multiple bone metastases) and extensive bilateral emphysema."
+        },
+        {
+          "event_id": "e04",
+          "why": "Defines the lung adenocarcinoma histology, high PD-L1 expression (TPS 80%), and absence of EGFR/ALK/ROS1 or other driver mutations."
+        },
+        {
+          "event_id": "e06",
+          "why": "Explains the tumor board rationale for first-line pembrolizumab monotherapy plus denosumab rather than platinum chemotherapy given PD-L1 >= 50% and severe COPD."
+        }
+      ],
+      "intent": "Grade 3: first-line pembrolizumab or other anti-PD-1 monotherapy in stage IV NSCLC with PD-L1 ≥ 50 % and no driver alteration: efficacy, immune-related adverse events and pneumonitis risk, especially with comorbid COPD; also denosumab started for bone metastases of lung cancer with its side effects (hypocalcaemia, osteonecrosis of the jaw). Grade 2: the first-line choice between immunotherapy alone and chemo-immunotherapy in PD-L1-high NSCLC, PD-L1 and driver testing in adenocarcinoma, managing lung cancer in patients with severe COPD, and maintenance inhaler therapy of severe COPD as a lasting comorbidity. Grade 1: generic lung cancer overviews, COPD exacerbation management without cancer (he is not in an exacerbation). Grade 0: EGFR/ALK-targeted therapies for driver-positive NSCLC, small-cell lung cancer, early-stage resectable lung cancer, lung cancer screening, and pembrolizumab in other cancers such as melanoma or renal cell carcinoma.",
+      "split": "dev",
+      "disease_area": "oncology_other",
+      "secondary_areas": ["pulmonology"],
+      "edge_cases": ["comorbidity"],
+      "judgments": []
+    },
+    {
+      "id": "bench-lung-cancer-copd-e10",
+      "journey": "Bench-Lung-Cancer-COPD",
+      "as_of": "2026-10-27",
+      "focus_event_id": "e10",
+      "focus": "Grade 2 immune-related pneumonitis under pembrolizumab in a stage IV NSCLC patient with severe COPD, after excluding infection and COPD exacerbation",
+      "context": [
+        {
+          "event_id": "e01",
+          "why": "Defines severe baseline COPD GOLD 3, which increases checkpoint-inhibitor pneumonitis risk and complicates dyspnea differential diagnosis."
+        },
+        {
+          "event_id": "e04",
+          "why": "Defines the underlying PD-L1-high lung adenocarcinoma."
+        },
+        {
+          "event_id": "e07",
+          "why": "Establishes pembrolizumab monotherapy as the causative checkpoint inhibitor."
+        },
+        {
+          "event_id": "e08",
+          "why": "Documents an ongoing partial tumor response prior to symptom onset, supporting pneumonitis over tumor progression and informing future rechallenge considerations."
+        },
+        {
+          "event_id": "e09",
+          "why": "Captures the subacute clinical presentation (hypoxemia, dry cough, low PCT) that triggered the differential diagnostic workup."
+        }
+      ],
+      "intent": "Grade 3: diagnosis, differential diagnosis (versus COPD exacerbation and infection, by HRCT and BAL) and management of grade 2 immune-related pneumonitis under pembrolizumab or other anti-PD-1 therapy in NSCLC, particularly with underlying COPD: interrupting the checkpoint inhibitor, prednisolone 1 mg/kg with taper and its side effects, Pneumocystis prophylaxis, and the next decision between rechallenge and continued treatment pause in a patient with ongoing response. Grade 2: risk factors for checkpoint-inhibitor pneumonitis, general immune-related adverse events in lung cancer, the partial response under first-line pembrolizumab in PD-L1-high NSCLC, severe COPD as a lasting comorbidity. Grade 1: first-line NSCLC treatment choice without the toxicity (earlier phase), generic lung cancer overviews. Grade 0: radiation pneumonitis (no thoracic radiotherapy), bacterial community-acquired pneumonia or acute COPD exacerbation without immunotherapy (both excluded), hypersensitivity pneumonitis, and EGFR/ALK-targeted therapy.",
+      "split": "dev",
+      "disease_area": "oncology_other",
+      "secondary_areas": ["pulmonology"],
+      "edge_cases": ["comorbidity"],
+      "judgments": []
+    },
+    {
+      "id": "bench-lupus-nephritis-e07",
+      "journey": "Bench-Lupus-Nephritis",
+      "as_of": "2027-04-29",
+      "focus_event_id": "e07",
+      "focus": "Biopsy-proven proliferative lupus nephritis class IV (high activity, low chronicity, a few cellular crescents) one year after SLE diagnosis in a 25-year-old woman; induction starts with IV methylprednisolone pulses, a reduced-dose prednisolone taper and mycophenolate mofetil up to 3 g/day, with hydroxychloroquine continued, an ACE inhibitor, infection prophylaxis and contraception.",
+      "context": [
+        {
+          "event_id": "e06",
+          "why": "Defines the disease: class IV on biopsy with activity index 11 and chronicity index 2 decides the induction regimen and the prognosis."
+        },
+        {
+          "event_id": "e05",
+          "why": "Renal presentation (proteinuria 2.4 g/g, glomerular haematuria, eGFR 71, high anti-dsDNA, low complement) is the baseline against which response is measured."
+        },
+        {
+          "event_id": "e02",
+          "why": "Defines the disease: SLE with anti-dsDNA, anti-Sm, negative antiphospholipid antibodies; hydroxychloroquine started then continues as background therapy."
+        }
+      ],
+      "intent": "A 3 is about induction therapy for active proliferative (class III or IV) lupus nephritis: mycophenolate with glucocorticoids, reduced-dose steroid regimens, add-on options considered at induction, renal response targets and monitoring, or infection prophylaxis and contraception under mycophenolate. Cyclophosphamide-based induction for the same setting is a 2. A 2 also fits the context: SLE with kidney involvement in general, kidney biopsy classification, hydroxychloroquine as background therapy, anti-dsDNA and complement as activity markers. Near misses: pure membranous (class V) lupus nephritis, primary IgA nephropathy or other primary glomerulonephritis and mycophenolate after kidney transplantation are 1; cutaneous lupus only, drug-induced lupus and rheumatoid arthritis are 0.",
+      "split": "dev",
+      "disease_area": "autoimmune",
+      "secondary_areas": [],
+      "edge_cases": ["adverse_event_switch"],
+      "judgments": []
+    },
+    {
+      "id": "bench-lupus-nephritis-e13",
+      "journey": "Bench-Lupus-Nephritis",
+      "as_of": "2031-02-04",
+      "focus_event_id": "e13",
+      "focus": "Hydroxychloroquine permanently stopped after screening found early bilateral hydroxychloroquine retinopathy (parafoveal ellipsoid-zone loss, paracentral field defects) after 4 years 10 months of total HCQ exposure, initially about 4.8 mg/kg/day and recently 5.5 mg/kg/day following weight loss, with CKD G3a documented since 06/2030; belimumab 200 mg weekly subcutaneously added to maintenance mycophenolate for active, steroid-dependent SLE (wrist synovitis on prednisolone 7.5 mg, high anti-dsDNA, low complement) with prior class IV lupus nephritis.",
+      "context": [
+        {
+          "event_id": "e12",
+          "why": "Effects continue: the retinopathy is irreversible, can progress after stopping and needs close ophthalmological follow-up; it is the reason for the switch."
+        },
+        {
+          "event_id": "e11",
+          "why": "Explains the next step: the extrarenal flare with high anti-dsDNA and low complement started the steroid dependence that supports adding belimumab, and the CKD G3a and weight loss raised the dose per kg, explaining the retinal risk."
+        },
+        {
+          "event_id": "e07",
+          "why": "Defines the disease: class IV lupus nephritis started the mycophenolate that still runs as maintenance and makes renal flare prevention relevant."
+        },
+        {
+          "event_id": "e10",
+          "why": "Part of the trend: the screening in 2029 was normal, so the retinal damage is new since then."
+        }
+      ],
+      "intent": "A 3 is about hydroxychloroquine retinal toxicity (screening with SD-OCT and visual fields, risk factors such as dose per kg body weight and reduced kidney function, course after stopping) or about the belimumab just added in active or steroid-dependent SLE or lupus nephritis, including its side effects, glucocorticoid sparing, flare risk and management of SLE after hydroxychloroquine withdrawal. A 2 fits the context: maintenance mycophenolate after class IV lupus nephritis, CKD after lupus nephritis, serological activity markers. Near misses: induction therapy for new lupus nephritis (past phase) is a 1; hydroxychloroquine in rheumatoid arthritis, malaria or COVID-19, other maculopathies such as age-related macular degeneration or diabetic retinopathy, and belimumab-like biologics in unrelated diseases are 0.",
+      "split": "dev",
+      "disease_area": "autoimmune",
+      "secondary_areas": [],
+      "edge_cases": ["adverse_event_switch"],
+      "judgments": []
+    },
+    {
+      "id": "bench-multiple-sclerosis-revised-e06",
+      "journey": "Bench-Multiple-Sclerosis-Revised",
+      "as_of": "2027-04-13",
+      "focus_event_id": "e06",
+      "focus": "Start of first-line disease-modifying therapy with dimethyl fumarate one month after relapsing-remitting MS was diagnosed; the first working diagnosis of migraine with aura versus TIA had been revised.",
+      "context": [
+        {
+          "event_id": "e05",
+          "why": "Defines the disease: revised diagnosis of relapsing-remitting MS (first manifestation, McDonald criteria met), with stroke, TIA and migraine aura explicitly ruled out."
+        },
+        {
+          "event_id": "e03",
+          "why": "Defines the disease: periventricular, juxtacortical, infratentorial and spinal lesions with one enhancing lesion established dissemination in space and time and are the baseline for monitoring."
+        },
+        {
+          "event_id": "e04",
+          "why": "Defines the disease: CSF-specific oligoclonal bands and a delayed VEP support the MS diagnosis."
+        },
+        {
+          "event_id": "e02",
+          "why": "Effects continue: the right-sided optic neuritis is still recovering (visual acuity 0.8 at the focus)."
+        }
+      ],
+      "intent": "A 3 is a source about choosing or starting a first disease-modifying therapy in newly diagnosed relapsing-remitting MS, about dimethyl fumarate efficacy and side effects (flushing, gastrointestinal symptoms, lymphopenia monitoring, PML risk), or about understanding and living with a new MS diagnosis. A 2 fits the diagnostic context: McDonald criteria, MRI lesions, oligoclonal bands, recovery after optic neuritis, vitamin D in MS. Traps that are a 0: migraine with aura, stroke or TIA prevention including aspirin (both were ruled out), fumarates for psoriasis, neuromyelitis optica. Progressive MS and escalation to high-efficacy antibodies are at most a 1 at this point.",
+      "split": "holdout",
+      "disease_area": "neurology",
+      "secondary_areas": [],
+      "edge_cases": ["revised_diagnosis", "negation_trap"],
+      "judgments": []
+    },
+    {
+      "id": "bench-multiple-sclerosis-revised-e11",
+      "journey": "Bench-Multiple-Sclerosis-Revised",
+      "as_of": "2028-06-20",
+      "focus_event_id": "e11",
+      "focus": "Escalation from dimethyl fumarate to the anti-CD20 antibody ocrelizumab after a brainstem relapse and new enhancing MRI lesions under first-line therapy.",
+      "context": [
+        {
+          "event_id": "e09",
+          "why": "Explains the next step: relapse with internuclear ophthalmoplegia and gait ataxia (EDSS 3.5) under dimethyl fumarate, treated with high-dose steroids."
+        },
+        {
+          "event_id": "e10",
+          "why": "Explains the next step: three new lesions, two of them enhancing, confirm disease activity despite treatment."
+        },
+        {
+          "event_id": "e06",
+          "why": "Effects continue: 13 months of dimethyl fumarate with lymphocyte monitoring; stopping it shapes the timing and safety of the switch."
+        },
+        {
+          "event_id": "e05",
+          "why": "Defines the disease: relapsing-remitting MS diagnosed in 03/2027."
+        }
+      ],
+      "intent": "A 3 is a source about breakthrough disease activity under first-line MS therapy and escalation to a high-efficacy therapy, especially starting anti-CD20 antibodies (ocrelizumab infusions, infusion reactions, infection risk, low immunoglobulins, vaccination before B-cell depletion, switching from dimethyl fumarate). A 2 fits the context: sources solely about corticosteroid treatment of an acute relapse or recovery from the preceding relapse, relapsing-remitting MS in general, dimethyl fumarate safety and lymphopenia, MRI monitoring of disease activity. Near misses: ocrelizumab in primary progressive MS and sources only about choosing a first therapy are a 1; rituximab or other anti-CD20 antibodies in lymphoma or rheumatoid arthritis, migraine and stroke are a 0.",
+      "split": "holdout",
+      "disease_area": "neurology",
+      "secondary_areas": [],
+      "edge_cases": ["revised_diagnosis", "negation_trap"],
+      "judgments": []
+    },
+    {
+      "id": "bench-obesity-fatty-liver-e05",
+      "journey": "Bench-Obesity-Fatty-Liver",
+      "as_of": "2028-01-18",
+      "focus_event_id": "e05",
+      "focus": "49-year-old man with confirmed MASLD and suspected significant fibrosis (liver stiffness 9.4 kPa, stage not established), class II obesity and prediabetes, only 3 % weight loss after 3 months of a lifestyle programme; once-weekly semaglutide started, with dose escalation at four-week intervals according to tolerability",
+      "context": [
+        {
+          "event_id": "e03",
+          "why": "Defines the disease: MASLD confirmed with severe steatosis; the liver stiffness of 9.4 kPa suggests significant fibrosis without establishing the stage; set the weight loss target"
+        },
+        {
+          "event_id": "e04",
+          "why": "The multimodal lifestyle programme continues alongside the drug, and its modest result explains the start of pharmacotherapy"
+        },
+        {
+          "event_id": "e02",
+          "why": "Steatosis on ultrasound with an intermediate FIB-4 and a negative work-up for viral, autoimmune and hereditary liver disease; explains why other liver diseases are excluded"
+        },
+        {
+          "event_id": "e01",
+          "why": "Baseline BMI 36.9, HbA1c 6.1 %, low alcohol intake and raised transaminases; starting values for the weight, glucose and liver trend"
+        }
+      ],
+      "intent": "A 3 is a source on GLP-1 receptor agonist therapy, especially semaglutide, in adults with obesity and MASLD or MASH, including MASLD with fibrosis: effect on liver fat, fibrosis, liver enzymes, weight or prediabetes, its titration and side effects (nausea, vomiting, constipation, pancreatitis and gallstone warnings), or semaglutide combined with the lifestyle programme that continues. A 2 fits the context: non-invasive fibrosis assessment (FIB-4, elastography, intermediate liver stiffness values), lifestyle-only weight loss interventions in MASLD, or prediabetes and cardiometabolic risk in obesity. A 1: generic obesity or fatty liver overviews, and bariatric surgery, which is not the current step. A 0: semaglutide for glucose control in type 2 diabetes (he has prediabetes only), alcohol-related or viral liver disease (excluded), fatty liver in children, and cirrhosis or liver cancer surveillance (no cirrhosis).",
+      "split": "dev",
+      "disease_area": "diabetes_metabolic",
+      "secondary_areas": [],
+      "edge_cases": ["suspected_unconfirmed", "comorbidity"],
+      "judgments": []
+    },
+    {
+      "id": "bench-obesity-fatty-liver-e12",
+      "journey": "Bench-Obesity-Fatty-Liver",
+      "as_of": "2029-11-27",
+      "focus_event_id": "e12",
+      "focus": "Bariatric surgery evaluation after 12 kg weight regain since stopping self-paid semaglutide: BMI 35.6, MASLD with liver stiffness rising again (fibrosis stage not established), prediabetes, hypertension; Roux-en-Y gastric bypass favoured; obstructive sleep apnoea suspected (STOP-BANG at least 7) but not yet tested",
+      "context": [
+        {
+          "event_id": "e11",
+          "why": "Trend: liver stiffness rose again to 8.9 kPa after the weight regain; the suspected fibrotic MASLD supports the indication for surgery"
+        },
+        {
+          "event_id": "e10",
+          "why": "Weight regain to BMI 35.2 with rising liver enzymes and HbA1c after stopping semaglutide; explains the referral to the obesity centre"
+        },
+        {
+          "event_id": "e09",
+          "why": "Semaglutide was stopped for cost reasons; explains the regain and why surgery is preferred over restarting the drug"
+        },
+        {
+          "event_id": "e08",
+          "why": "Liver stiffness improved to 6.6 kPa during weight loss; histological fibrosis regression remains unproven."
+        },
+        {
+          "event_id": "e04",
+          "why": "Completed multimodal conservative programme, a prerequisite for the surgery indication and cost approval"
+        },
+        {
+          "event_id": "e03",
+          "why": "Defines the disease: MASLD confirmed, liver stiffness 9.4 kPa with suspected significant fibrosis, stage not established"
+        }
+      ],
+      "intent": "A 3 is a source on bariatric or metabolic surgery for adults with class II obesity and MASLD or MASH: indications and preoperative evaluation (including the planned work-up: OSA screening and polygraphy, endoscopy, psychosomatic assessment), Roux-en-Y gastric bypass versus sleeve gastrectomy with reflux symptoms, effect on liver steatosis and fibrosis, prediabetes and weight, or weight regain after stopping GLP-1 receptor agonists and how to manage it, including restarting pharmacotherapy as the alternative he declined. A 2 fits the context: GLP-1 receptor agonists in MASLD (the earlier treatment), elastography follow-up of liver stiffness, lifestyle programmes as a prerequisite for surgery. A 1: CPAP or other sleep apnoea treatment while apnoea is only suspected, generic obesity overviews. A 0: surgery for type 2 diabetes remission or in adolescents, surgical risk in liver cirrhosis (he has no cirrhosis), alcohol-related liver disease, and cardiovascular outcomes of semaglutide in diabetes.",
+      "split": "dev",
+      "disease_area": "diabetes_metabolic",
+      "secondary_areas": [],
+      "edge_cases": ["suspected_unconfirmed", "comorbidity"],
+      "judgments": []
+    },
+    {
+      "id": "bench-pneumonia-sepsis-e03",
+      "journey": "Bench-Pneumonia-Sepsis",
+      "as_of": "2026-01-14",
+      "focus_event_id": "e03",
+      "focus": "Community-acquired pneumonia has progressed to septic shock requiring ICU support and broader antibiotics.",
+      "context": [
+        {
+          "event_id": "e01",
+          "why": "Defines the pulmonary source and initial outpatient antibiotic exposure."
+        },
+        {
+          "event_id": "e02",
+          "why": "Documents treatment failure and worsening respiratory function immediately before shock."
+        }
+      ],
+      "intent": "Grade 3: septic shock from severe community-acquired pneumonia in an older adult, including the treatment just started (noradrenaline, fluid resuscitation, high-flow oxygen for hypoxemic respiratory failure, escalation to piperacillin/tazobactam plus a macrolide) and its risks, sepsis-associated confusion, and likely next steps such as culture-guided de-escalation, adjunctive corticosteroids in severe pneumonia or escalation to ventilation. Grade 2: the community-acquired pneumonia itself and the failure of outpatient amoxicillin with rising oxygen need, CRP and lactate before the shock. Grade 1: generic pneumonia or sepsis overviews, uncomplicated outpatient pneumonia, and pneumococcus-specific therapy, because no culture result is known yet. Grade 0: neonatal or pediatric sepsis, hospital-acquired or ventilator-associated pneumonia, COVID-19 or other viral pneumonia, and sepsis from a nonpulmonary source such as urosepsis or peritonitis.",
+      "split": "dev",
+      "disease_area": "infections",
+      "secondary_areas": [],
+      "edge_cases": [],
+      "judgments": []
+    },
+    {
+      "id": "bench-pneumonia-sepsis-e09",
+      "journey": "Bench-Pneumonia-Sepsis",
+      "as_of": "2026-03-06",
+      "focus_event_id": "e09",
+      "focus": "Radiographic pneumonia resolution shifts care to persistent physical impairment after sepsis and ICU treatment.",
+      "context": [
+        {
+          "event_id": "e03",
+          "why": "The previous shock and ICU treatment explain the risk of lasting functional impairment."
+        },
+        {
+          "event_id": "e07",
+          "why": "Establishes completed antimicrobial treatment and residual exertional limitation at discharge."
+        },
+        {
+          "event_id": "e08",
+          "why": "Shows that impaired exercise tolerance persists despite resolution of inflammatory signs."
+        }
+      ],
+      "intent": "Grade 3: recovery after severe pneumonia with septic shock and ICU treatment in an older adult: persistent physical deconditioning, functional follow-up, exercise or rehabilitation after hospitalization, and interpretation of the follow-up chest radiograph after pneumonia. Grade 2: lasting consequences of the shock and ICU stay (post-intensive care syndrome, long-term risk after sepsis) and prevention of recurrence after invasive pneumococcal disease, such as vaccination. Grade 1: acute management of pneumonia or septic shock, antibiotic choice or duration, and generic pneumonia overviews, all past phases now. Grade 0: hospital-acquired or ventilator-associated pneumonia, pediatric pneumonia, pulmonary rehabilitation for COPD, and workup of a lung nodule or cancer, which the clear radiograph does not support.",
+      "split": "dev",
+      "disease_area": "infections",
+      "secondary_areas": [],
+      "edge_cases": [],
+      "judgments": []
+    },
+    {
+      "id": "bench-prostate-metastatic-hormone-sensitive-e07",
+      "journey": "Bench-Prostate-Metastatic-Hormone-Sensitive",
+      "as_of": "2027-06-17",
+      "focus_event_id": "e07",
+      "focus": "Start of triple therapy for de novo high-volume metastatic hormone-sensitive prostate cancer (ISUP 5, PSA 192 ng/ml, 12 bone and pelvic nodal metastases, no visceral disease): darolutamide 600 mg twice daily and docetaxel 75 mg/m2 every 3 weeks added to ongoing ADT with degarelix, as recommended by the tumour board.",
+      "context": [
+        {
+          "event_id": "e06",
+          "why": "Explains the next step: the tumour board chose triple therapy, ruled out prostate radiotherapy for high-volume disease and ordered germline testing."
+        },
+        {
+          "event_id": "e04",
+          "why": "Defines the disease: PSMA-PET/CT shows high-volume bone metastases outside spine and pelvis plus pelvic nodes, without visceral metastases."
+        },
+        {
+          "event_id": "e03",
+          "why": "Defines the disease: Gleason 4+5 (ISUP 5) with cribriform growth marks aggressive biology."
+        },
+        {
+          "event_id": "e05",
+          "why": "Effects continue: ADT with the GnRH antagonist degarelix runs on as the backbone, with castration-related side effects and bone health issues."
+        }
+      ],
+      "intent": "A 3 is about treatment intensification in metastatic hormone-sensitive (castration-sensitive) prostate cancer, especially adding an androgen receptor inhibitor such as darolutamide together with docetaxel to ADT, high-volume de novo disease, and what to expect from the treatment that is starting now: docetaxel, darolutamide and degarelix toxicity and supportive care. A 2 fits the context: PSMA-PET staging of bone metastases, Gleason 9 disease, long-term bone health under ADT, germline testing in metastatic prostate cancer. Near misses: ADT plus a single androgen receptor inhibitor without chemotherapy is a 2 at most; darolutamide in non-metastatic castration-resistant disease, treatment after progression to castration resistance, radium-223 and PARP inhibitors (no known BRCA or other repair-gene variant, germline result pending) are 1 or 0; docetaxel in breast or lung cancer and localized prostate cancer treatment are 0.",
+      "split": "holdout",
+      "disease_area": "oncology_prostate",
+      "secondary_areas": [],
+      "edge_cases": ["negation_trap"],
+      "judgments": []
+    },
+    {
+      "id": "bench-prostate-metastatic-hormone-sensitive-e09",
+      "journey": "Bench-Prostate-Metastatic-Hormone-Sensitive",
+      "as_of": "2027-07-23",
+      "focus_event_id": "e09",
+      "focus": "Discharge after febrile neutropenia (grade 4 neutropenia, fever 39.1 C, no pathogen found) ten days after docetaxel cycle 2 within triple therapy for metastatic hormone-sensitive prostate cancer; treated with piperacillin/tazobactam and filgrastim, and docetaxel is to be reduced to 60 mg/m2 with pegfilgrastim secondary prophylaxis while darolutamide and degarelix continue.",
+      "context": [
+        {
+          "event_id": "e07",
+          "why": "Ongoing treatment: the docetaxel plus darolutamide regimen and the decision against primary G-CSF prophylaxis explain this complication."
+        },
+        {
+          "event_id": "e08",
+          "why": "Part of the PSA trend (192 to 31 ng/ml) showing a good response, which argues for continuing chemotherapy at a reduced dose; the germline panel was negative."
+        },
+        {
+          "event_id": "e06",
+          "why": "Explains the next step: six docetaxel cycles were originally planned; four further cycles are intended after recovery, subject to tolerability."
+        },
+        {
+          "event_id": "e04",
+          "why": "Defines the disease: high-volume metastatic disease is why the triple therapy is kept despite toxicity."
+        }
+      ],
+      "intent": "A 3 is about febrile neutropenia or myelotoxicity under docetaxel and its management: G-CSF secondary prophylaxis, docetaxel dose reduction or delay and whether a reduced dose keeps its benefit, ideally in metastatic prostate cancer; it also covers the triple therapy that continues (docetaxel with darolutamide and ADT in metastatic hormone-sensitive disease) and its side effects. General febrile neutropenia management in solid tumours is a 2, as is the PSA response under ADT. Near misses: febrile neutropenia in leukaemia, stem cell transplantation or children, and G-CSF only in breast cancer are 0 or 1; castration-resistant disease, cabazitaxel and PSMA radioligand therapy are 0 or 1; PARP inhibitors are 0 or 1 because no tumour HRR result is documented, PARP-treatment selection is outside the current toxicity-management focus, and a negative germline panel does not exclude somatic BRCA/HRR alterations.",
+      "split": "holdout",
+      "disease_area": "oncology_prostate",
+      "secondary_areas": [],
+      "edge_cases": ["negation_trap"],
+      "judgments": []
+    },
+    {
+      "id": "bench-prostate-surveillance-upgrade-e10",
+      "journey": "Bench-Prostate-Surveillance-Upgrade",
+      "as_of": "2027-03-10",
+      "focus_event_id": "e10",
+      "focus": "Tumour board ends active surveillance after MRI-targeted re-biopsy upgraded the prostate cancer to Gleason 3+4 (ISUP 2, favourable intermediate risk, PSA 7.6 ng/ml); the patient chooses nerve-sparing robot-assisted radical prostatectomy over radiotherapy.",
+      "context": [
+        {
+          "event_id": "e09",
+          "why": "Defines the disease now: ISUP 2 in the targeted lesion with about 15 % pattern 4 and no cribriform growth, which is what ends active surveillance."
+        },
+        {
+          "event_id": "e08",
+          "why": "Radiological progression to PI-RADS 4 on follow-up MRI explains why the re-biopsy was done."
+        },
+        {
+          "event_id": "e07",
+          "why": "Part of the PSA trend: steady rise from 5.8 to 7.6 ng/ml with a doubling time under 3 years triggered the re-evaluation."
+        },
+        {
+          "event_id": "e04",
+          "why": "Original low-risk diagnosis and the choice of active surveillance; the current step is the transition out of surveillance to curative treatment."
+        }
+      ],
+      "intent": "A 3 is about grade reclassification or progression during active surveillance and the choice of curative treatment for localized favourable intermediate-risk prostate cancer: radical prostatectomy versus radiotherapy, nerve-sparing robot-assisted surgery and its expected continence and potency outcomes, or triggers for leaving surveillance. A 2 fits the context: MRI and PSA kinetics during surveillance, PI-RADS 4 lesions, MRI-targeted re-biopsy and Gleason 3+4 pathology features. Near misses: active surveillance of stable low-risk disease without upgrade, PSA screening or first biopsy in biopsy-naive men (1); radiotherapy with ADT for unfavourable or high-risk disease (1); PSMA-PET staging, metastatic or castration-resistant disease and hormone therapy (0).",
+      "split": "dev",
+      "disease_area": "oncology_prostate",
+      "secondary_areas": [],
+      "edge_cases": [],
+      "judgments": []
+    },
+    {
+      "id": "bench-prostate-surveillance-upgrade-e14",
+      "journey": "Bench-Prostate-Surveillance-Upgrade",
+      "as_of": "2027-06-03",
+      "focus_event_id": "e14",
+      "focus": "First follow-up seven weeks after nerve-sparing robot-assisted radical prostatectomy for organ-confined ISUP 2 cancer (pT2 R0): PSA undetectable, mild stress urinary incontinence with 2 pads a day after rehabilitation, erectile dysfunction with daily tadalafil started for penile rehabilitation.",
+      "context": [
+        {
+          "event_id": "e11",
+          "why": "Effects continue: the bilateral nerve-sparing prostatectomy determines continence and erectile recovery for months to years."
+        },
+        {
+          "event_id": "e13",
+          "why": "Defines the disease: organ-confined ISUP 2 with negative margins, which is why no adjuvant therapy follows and PSA surveillance is enough."
+        },
+        {
+          "event_id": "e12",
+          "why": "Part of the continence trend: 5 pads a day at catheter removal improving to 2 pads a day now."
+        }
+      ],
+      "intent": "A 3 covers the management of the patient now, after radical prostatectomy: treatment of established post-prostatectomy stress incontinence (pelvic floor training, biofeedback, later sling surgery if it persists), penile rehabilitation and treatment of erectile dysfunction with PDE5 inhibitors such as daily tadalafil after nerve-sparing surgery, quality of life after surgery, and PSA follow-up when PSA is undetectable. A 2 fits the context without addressing current postoperative management: comparisons of surgical techniques (robot-assisted versus open, nerve-sparing grades), preoperative prediction of continence and potency outcomes, and recurrence risk of organ-confined ISUP 2 disease with negative margins. Near misses: biochemical recurrence, PSA persistence, adjuvant or salvage radiotherapy (PSA is undetectable, R0) and active surveillance or the treatment decision (past phase) are 1; female stress incontinence, overactive bladder, surgery for benign prostatic enlargement and tadalafil for BPH or pulmonary hypertension are 0.",
+      "split": "dev",
+      "disease_area": "oncology_prostate",
+      "secondary_areas": [],
+      "edge_cases": [],
+      "judgments": []
+    },
+    {
+      "id": "bench-pulmonary-fibrosis-e06",
+      "journey": "Bench-Pulmonary-Fibrosis",
+      "as_of": "2027-04-01",
+      "focus_event_id": "e06",
+      "focus": "71-year-old ex-smoker with newly diagnosed idiopathic pulmonary fibrosis (typical UIP pattern on HRCT, connective tissue disease excluded, GAP stage II) starting nintedanib 150 mg twice daily",
+      "context": [
+        {
+          "event_id": "e05",
+          "why": "Defines the disease: the ILD board diagnosed IPF without biopsy, GAP stage II, recommended antifibrotic therapy, ruled out steroids and left transplant eligibility at age 71 to an individual review by a transplant centre"
+        },
+        {
+          "event_id": "e03",
+          "why": "Defines the disease: typical UIP pattern with honeycombing on HRCT, which made a biopsy unnecessary"
+        },
+        {
+          "event_id": "e04",
+          "why": "Connective tissue disease was excluded, which is why the fibrosis counts as idiopathic and not as CTD-associated ILD"
+        },
+        {
+          "event_id": "e02",
+          "why": "Baseline FVC 68 % and DLCO 46 % predicted with exertional desaturation; starting point of the lung function trend under therapy"
+        }
+      ],
+      "intent": "A 3 is a source on starting antifibrotic therapy in newly diagnosed IPF: nintedanib efficacy on FVC decline, its side effects and the handling of expected diarrhoea and liver enzyme rise, or the initial management right after a multidisciplinary IPF diagnosis. A 2 fits the context: diagnosing IPF from a typical UIP pattern on HRCT without biopsy, multidisciplinary diagnosis, exclusion of connective tissue disease, GAP staging, lung function measures, lung transplant eligibility in older IPF patients (left open by the board), pulmonary rehabilitation or vaccination in IPF. A 1 is the right disease in a situation he is not in yet (acute exacerbation, long-term oxygen therapy, lung transplantation outcomes), or a generic IPF overview. A 0: nintedanib in lung cancer or in systemic sclerosis or other connective-tissue-disease ILD (excluded here), hypersensitivity pneumonitis, COPD or emphysema despite the smoking history, cystic fibrosis, and liver fibrosis.",
+      "split": "dev",
+      "disease_area": "pulmonology",
+      "secondary_areas": [],
+      "edge_cases": ["adverse_event_switch", "negation_trap"],
+      "judgments": []
+    },
+    {
+      "id": "bench-pulmonary-fibrosis-e09",
+      "journey": "Bench-Pulmonary-Fibrosis",
+      "as_of": "2027-07-08",
+      "focus_event_id": "e09",
+      "focus": "IPF patient switched from nintedanib to pirfenidone because diarrhoea and transaminase elevation recurred despite dose reduction to 100 mg twice daily; 5 kg weight loss, FVC slightly declining",
+      "context": [
+        {
+          "event_id": "e07",
+          "why": "First adverse event: grade 2 diarrhoea and ALT 3.4x ULN forced a pause of nintedanib; explains the switch"
+        },
+        {
+          "event_id": "e08",
+          "why": "Rechallenge at the reduced dose of 100 mg twice daily, which then failed; part of the adverse event history"
+        },
+        {
+          "event_id": "e05",
+          "why": "Defines the disease: multidisciplinary diagnosis of IPF, which still needs antifibrotic therapy"
+        },
+        {
+          "event_id": "e02",
+          "why": "Baseline FVC and DLCO; together with the current values they show a slow decline"
+        }
+      ],
+      "intent": "A 3 is a source on switching antifibrotics in IPF after nintedanib intolerance: pirfenidone dosing and titration, its side effects (nausea, photosensitivity, liver enzymes), management of nintedanib-related diarrhoea and hepatotoxicity, or whether dose reduction or switching preserves efficacy. A 2 covers the IPF course, FVC and DLCO decline monitoring, general antifibrotic efficacy in IPF, lung transplant eligibility in older IPF patients (still under review), and sources directly supporting the documented multidisciplinary IPF diagnosis. A 1: sources confined to initial diagnostic procedures without relevance to the established diagnosis or the current treatment decision, and situations he is not in yet (oxygen therapy, acute exacerbation, lung transplantation outcomes). A 0: pirfenidone or nintedanib in other fibrotic diseases (systemic sclerosis ILD, progressive pulmonary fibrosis of other causes, kidney or cardiac fibrosis), drug-induced liver injury from unrelated drugs, and diarrhoea under nintedanib plus chemotherapy in lung cancer.",
+      "split": "dev",
+      "disease_area": "pulmonology",
+      "secondary_areas": [],
+      "edge_cases": ["adverse_event_switch", "negation_trap"],
+      "judgments": []
+    },
+    {
+      "id": "bench-stroke-carotid-e03",
+      "journey": "Bench-Stroke-Carotid",
+      "as_of": "2026-07-06",
+      "focus_event_id": "e03",
+      "focus": "A recent minor ipsilateral ischemic stroke makes an approximately 80% carotid stenosis a target for early endarterectomy.",
+      "context": [
+        {
+          "event_id": "e01",
+          "why": "Establishes the recent clinical stroke, acute antiplatelet treatment and absence of a large-vessel occlusion."
+        },
+        {
+          "event_id": "e02",
+          "why": "Confirms a small nonhemorrhagic infarct and quantifies the causative ipsilateral stenosis."
+        }
+      ],
+      "intent": "Grade 3: early carotid endarterectomy for a recently symptomatic severe (70-99 %) extracranial carotid stenosis after a minor nondisabling stroke: patient selection, timing within days, endarterectomy versus stenting, perioperative stroke and bleeding risk, and the dual antiplatelet therapy and high-intensity statin just started. Grade 2: the defining stroke findings (small cortical infarcts on MRI, no large-vessel occlusion, no thrombolysis after wake-up onset, sinus rhythm) and the etiological workup of a carotid stroke. Grade 1: generic stroke overviews, thrombolysis decisions for wake-up stroke (a past decision), and later rehabilitation. Grade 0: asymptomatic carotid stenosis, intracranial stenosis, carotid dissection, thrombectomy for large-vessel occlusion, cardioembolic stroke with atrial fibrillation, and hemorrhagic stroke.",
+      "split": "dev",
+      "disease_area": "neurology",
+      "secondary_areas": [],
+      "edge_cases": [],
+      "judgments": []
+    },
+    {
+      "id": "bench-stroke-carotid-e11",
+      "journey": "Bench-Stroke-Carotid",
+      "as_of": "2027-04-14",
+      "focus_event_id": "e11",
+      "focus": "Persistent hypertension requires intensified secondary prevention after successful carotid endarterectomy.",
+      "context": [
+        {
+          "event_id": "e02",
+          "why": "The atherosclerotic ischemic stroke defines the continuing secondary-prevention setting."
+        },
+        {
+          "event_id": "e04",
+          "why": "Completed endarterectomy and the transition to single antiplatelet therapy shape ongoing care."
+        },
+        {
+          "event_id": "e05",
+          "why": "Arterial hypertension was diagnosed and amlodipine started at discharge, the start of the blood-pressure trend."
+        },
+        {
+          "event_id": "e07",
+          "why": "Residual mild impairment remains relevant to activity and rehabilitation."
+        },
+        {
+          "event_id": "e08",
+          "why": "Uncontrolled home blood pressure led to adding ramipril, part of the trend before this intensification."
+        },
+        {
+          "event_id": "e09",
+          "why": "Combined lipid-lowering treatment remains active."
+        },
+        {
+          "event_id": "e10",
+          "why": "Documents uncontrolled blood pressure despite adherence and excludes clinically important restenosis."
+        }
+      ],
+      "intent": "Grade 3: secondary prevention after a noncardioembolic ischemic stroke from carotid atherosclerosis, centered on blood-pressure targets and intensifying antihypertensive treatment (ACE inhibitor plus calcium channel blocker, with checks of creatinine, potassium, edema and orthostasis), alongside the running aspirin monotherapy and statin plus ezetimibe. Grade 2: the history that still matters: the completed endarterectomy and duplex surveillance for restenosis, the mild residual hand impairment, the blood-pressure trend under earlier therapy, the LDL trend to target, and hypertension treatment in adults without stroke. Grade 1: acute stroke treatment, selection and timing of carotid revascularization (past phases), and generic stroke overviews. Grade 0: long-term dual antiplatelet therapy, care after carotid stenting, anticoagulation for atrial fibrillation, blood-pressure lowering in acute intracerebral hemorrhage, and asymptomatic carotid stenosis.",
+      "split": "dev",
+      "disease_area": "neurology",
+      "secondary_areas": [],
+      "edge_cases": [],
+      "judgments": []
+    },
+    {
+      "id": "bench-type-one-diabetes-pump-e04",
+      "journey": "Bench-Type-One-Diabetes-Pump",
+      "as_of": "2026-05-26",
+      "focus_event_id": "e04",
+      "focus": "Young adult with type 1 diabetes transitioning from multiple daily injections to an automated insulin delivery (hybrid closed-loop) pump system",
+      "context": [
+        {
+          "event_id": "e01",
+          "why": "Defines long-standing autoimmune type 1 diabetes (E10.90) with nocturnal hypoglycemia (TBR 7%), dawn phenomenon, and low TIR (56%) motivating the move to AID."
+        },
+        {
+          "event_id": "e03",
+          "why": "Documents elevated pre-AID HbA1c (8.0%) and normal renal/thyroid/celiac screening immediately prior to pump initiation."
+        }
+      ],
+      "intent": "Grade 3: automated insulin delivery (AID) / hybrid closed-loop systems in adults with type 1 diabetes as started now: switching from MDI, expected effects on time in range, nocturnal hypoglycemia and glycemic variability, meal bolus and settings, structured pump education, and the safety of pump therapy that the training covers (infusion-set changes, blood ketone testing, backup pen plan). Grade 2: long-standing C-peptide-negative type 1 diabetes with recurrent nocturnal hypoglycemia and dawn phenomenon under MDI, CGM metrics (TIR, TBR, CV), screening for associated autoimmune disease or early complications in type 1 diabetes. Grade 1: generic type 1 diabetes overviews, MDI optimisation (the phase he is leaving), and inpatient management of acute DKA (right disease, different situation). Grade 0: type 2 diabetes management, oral antidiabetics, GLP-1 receptor agonists, SGLT2 inhibitors, gestational diabetes, and pediatric-only or toddler pump studies.",
+      "split": "dev",
+      "disease_area": "diabetes_metabolic",
+      "secondary_areas": [],
+      "edge_cases": [],
+      "judgments": []
+    },
+    {
+      "id": "bench-type-one-diabetes-pump-e07",
+      "journey": "Bench-Type-One-Diabetes-Pump",
+      "as_of": "2027-01-17",
+      "focus_event_id": "e07",
+      "focus": "Acute diabetic ketoacidosis in a type 1 diabetes patient caused by infusion-set catheter occlusion on an AID pump",
+      "context": [
+        {
+          "event_id": "e01",
+          "why": "Defines underlying type 1 diabetes with absolute insulin deficiency (undetectable C-peptide), explaining rapid progression to ketoacidosis upon insulin interruption."
+        },
+        {
+          "event_id": "e04",
+          "why": "Establishes the hybrid closed-loop pump and Teflon infusion-set therapy that carries the specific risk of silent catheter occlusion."
+        },
+        {
+          "event_id": "e06",
+          "why": "Shows previously excellent glycemic control (HbA1c 6.8%, TIR 78%), highlighting that this DKA is an acute infusion-set failure rather than chronic non-adherence."
+        }
+      ],
+      "intent": "Grade 3: diabetic ketoacidosis in type 1 diabetes, including general adult DKA management (fluids, intravenous insulin, potassium), DKA associated with insulin pumps or AID systems, infusion-set failure and catheter occlusion without alarm, and post-DKA prevention as the next step (ketone testing, sick-day and backup-pen rules, infusion-set choice, pump safety re-training). Grade 2: the course of AID / hybrid closed-loop therapy and CGM metrics in adult type 1 diabetes, absolute insulin deficiency (undetectable C-peptide) explaining the rapid ketosis. Grade 1: benefits of starting an AID system over MDI (past phase), generic type 1 diabetes overviews. Grade 0: type 2 diabetes, euglycemic DKA from SGLT2 inhibitors, and new-onset or pediatric DKA presentations.",
+      "split": "dev",
+      "disease_area": "diabetes_metabolic",
+      "secondary_areas": [],
+      "edge_cases": [],
+      "judgments": []
+    },
+    {
+      "id": "bench-ulcerative-colitis-e07",
+      "journey": "Bench-Ulcerative-Colitis",
+      "as_of": "2026-05-20",
+      "focus_event_id": "e07",
+      "focus": "Steroid-dependent pancolitis with inadequate response to renewed high-dose steroids requires vedolizumab induction.",
+      "context": [
+        {
+          "event_id": "e01",
+          "why": "Defines longstanding extensive ulcerative colitis and the initial inflammatory burden."
+        },
+        {
+          "event_id": "e02",
+          "why": "Documents the continuous colonic distribution and endoscopic activity."
+        },
+        {
+          "event_id": "e03",
+          "why": "Establishes optimized oral and rectal mesalazine treatment and excludes CMV on biopsy."
+        },
+        {
+          "event_id": "e05",
+          "why": "Relapse during steroid tapering establishes steroid dependence."
+        },
+        {
+          "event_id": "e06",
+          "why": "Persistent activity despite re-escalated steroids explains biologic initiation and excludes a competing intestinal infection."
+        }
+      ],
+      "intent": "Grade 3: remission induction with vedolizumab in moderately to severely active ulcerative colitis after mesalazine failure and steroid dependence or inadequate steroid response, including the infusion schedule, slow onset, infusion reactions and infections, steroid tapering and concomitant mesalazine under the biologic, and the response assessment that comes next; comparisons of advanced therapies that include vedolizumab also fit. Grade 2: the disease-defining findings (extensive pancolitis, moderate endoscopic activity, steroid dependence, CMV and C. difficile excluded), calprotectin monitoring, and other advanced therapies alone (anti-TNF, JAK inhibitors) for the same decision in biologic-naive patients. Grade 1: generic ulcerative colitis overviews, mesalazine optimization or a first steroid course for mild to moderate flares (past phases), and isolated proctitis. Grade 0: Crohn's disease, including vedolizumab in Crohn's, infectious or microscopic colitis, pediatric colitis, and acute severe colitis needing hospital rescue therapy or colectomy, which this outpatient does not have.",
+      "split": "dev",
+      "disease_area": "autoimmune",
+      "secondary_areas": [],
+      "edge_cases": [],
+      "judgments": []
+    },
+    {
+      "id": "bench-ulcerative-colitis-e12",
+      "journey": "Bench-Ulcerative-Colitis",
+      "as_of": "2027-05-25",
+      "focus_event_id": "e12",
+      "focus": "Confirmed steroid-free clinical, endoscopic and histologic remission leads to continued vedolizumab maintenance.",
+      "context": [
+        {
+          "event_id": "e01",
+          "why": "Longstanding pancolitis determines ongoing disease and dysplasia-surveillance needs."
+        },
+        {
+          "event_id": "e05",
+          "why": "The previous steroid-dependent course informs the risk of treatment withdrawal."
+        },
+        {
+          "event_id": "e07",
+          "why": "Defines the effective ongoing biologic and its maintenance schedule."
+        },
+        {
+          "event_id": "e09",
+          "why": "Provides the earlier falling calprotectin value in the response trend."
+        },
+        {
+          "event_id": "e10",
+          "why": "Establishes sustained clinical remission without systemic steroids."
+        },
+        {
+          "event_id": "e11",
+          "why": "Newly documented mucosal healing supports the current maintenance decision."
+        }
+      ],
+      "intent": "Grade 3: maintenance after vedolizumab-induced steroid-free remission with endoscopic and histologic healing: continuing the 8-weekly infusions versus interval extension or withdrawal, long-term safety of vedolizumab, continuing or stopping mesalazine alongside it, treat-to-target with mucosal and histologic healing, and calprotectin monitoring as the next step. Grade 2: dysplasia surveillance in longstanding pancolitis (chromoendoscopy, surveillance intervals) and the relapse risk after a steroid-dependent course. Grade 1: induction therapy or management of an active steroid-dependent flare (past phase), generic ulcerative colitis overviews, and loss of response to vedolizumab, which has not happened. Grade 0: Crohn's disease, management of detected dysplasia or colorectal cancer, acute severe colitis or colectomy, and pediatric colitis.",
+      "split": "dev",
+      "disease_area": "autoimmune",
+      "secondary_areas": [],
+      "edge_cases": [],
+      "judgments": []
+    },
+    {
+      "id": "bench-wilson-disease-e08",
+      "journey": "Bench-Wilson-Disease",
+      "as_of": "2027-11-30",
+      "focus_event_id": "e08",
+      "focus": "Wilson disease confirmed with a hepatoneurological presentation in a 19-year-old man (Leipzig score 14 with liver copper 612 µg/g and two ATP7B variants, liver fibrosis F2 without cirrhosis, tremor and dysarthria with basal ganglia lesions); D-penicillamine, started four weeks earlier when the pretreatment urinary copper established the diagnosis, is being titrated slowly towards 900 mg/day with pyridoxine, a low-copper diet and family screening.",
+      "context": [
+        {
+          "event_id": "e03",
+          "why": "Defines the disease: very low ceruloplasmin and raised non-ceruloplasmin-bound copper raised the suspicion; elastography 9.8 kPa showed liver stiffness."
+        },
+        {
+          "event_id": "e04",
+          "why": "Defines the disease: bilateral Kayser-Fleischer rings."
+        },
+        {
+          "event_id": "e05",
+          "why": "Defines the disease and starts the running treatment: pretreatment urinary copper of 286 µg/24 h established the diagnosis, and D-penicillamine with weekly dose steps began that day."
+        },
+        {
+          "event_id": "e06",
+          "why": "Effects continue and explain the slow titration: neurological involvement (tremor, dysarthria, basal ganglia and midbrain lesions) carries a risk of paradoxical worsening under chelation."
+        },
+        {
+          "event_id": "e07",
+          "why": "Defines the disease: liver copper 612 µg/g dry weight and fibrosis F2 without cirrhosis stage the liver disease."
+        }
+      ],
+      "intent": "A 3 is about confirming Wilson disease (diagnostic scoring such as the Leipzig score, Kayser-Fleischer rings, ceruloplasmin, urinary and hepatic copper, ATP7B genetics) in a patient with liver and neurological involvement, or about the initial chelation now running: starting D-penicillamine with slow titration, the risk of paradoxical neurological worsening, pyridoxine, early side-effect monitoring, low-copper diet and screening of siblings. A 2 fits the context: neurological and MRI features of Wilson disease, liver fibrosis staging in Wilson disease, trientine or zinc as alternative first-line treatments, long-term course. Near misses: Wilson disease presenting as acute liver failure or needing liver transplantation is a 1 (different situation); D-penicillamine in rheumatoid arthritis or cystinuria, copper chelation research in cancer or heart disease, haemochromatosis and other metabolic liver diseases, fatty liver disease, essential tremor and Parkinson's disease are 0.",
+      "split": "holdout",
+      "disease_area": "diabetes_metabolic",
+      "secondary_areas": [],
+      "edge_cases": ["adverse_event_switch", "rare_disease"],
+      "judgments": []
+    },
+    {
+      "id": "bench-wilson-disease-e11",
+      "journey": "Bench-Wilson-Disease",
+      "as_of": "2028-03-17",
+      "focus_event_id": "e11",
+      "focus": "Switch from D-penicillamine to trientine because of drug-induced proteinuria and rash, about four and a half months after chelation was started for Wilson disease with liver and neurological involvement.",
+      "context": [
+        {
+          "event_id": "e08",
+          "why": "Defines the disease: Wilson disease confirmed (Leipzig score 14, two ATP7B variants), hepatoneurological form, under D-penicillamine since 11/2027."
+        },
+        {
+          "event_id": "e10",
+          "why": "Explains the next step: proteinuria of 1.8 g per day and a drug rash under D-penicillamine force the switch."
+        },
+        {
+          "event_id": "e06",
+          "why": "Effects continue: neurological involvement (tremor, dysarthria, basal ganglia lesions) carries a risk of neurological worsening when chelation changes."
+        },
+        {
+          "event_id": "e07",
+          "why": "Defines the disease: liver copper 612 µg/g dry weight and fibrosis F2 without cirrhosis."
+        },
+        {
+          "event_id": "e09",
+          "why": "Part of a trend: high urinary copper excretion and falling transaminases show that chelation worked before the side effect."
+        }
+      ],
+      "intent": "A 3 is a source about chelation therapy in Wilson disease, especially side effects of D-penicillamine such as proteinuria and rash, switching from D-penicillamine to trientine, trientine dosing and monitoring (urinary copper, non-ceruloplasmin-bound copper), or neurological Wilson disease under treatment. A 2 covers Wilson diagnostics and course: Kayser-Fleischer ring, ceruloplasmin, liver copper, ATP7B genetics, family screening, zinc maintenance. Traps that are a 0: D-penicillamine in rheumatoid arthritis or cystinuria, copper chelation research in cancer or heart disease, other metabolic liver diseases such as haemochromatosis, essential tremor or Parkinson's disease; drug-induced membranous nephropathy without a Wilson angle is at most a 1.",
+      "split": "holdout",
+      "disease_area": "diabetes_metabolic",
+      "secondary_areas": [],
+      "edge_cases": ["adverse_event_switch", "rare_disease"],
+      "judgments": []
+    }
+  ]
+}

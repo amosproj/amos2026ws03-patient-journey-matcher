@@ -1,0 +1,281 @@
+{
+  "patient_id": "Bench-Obesity-Fatty-Liver",
+  "start_date": "2027-09-06",
+  "events": [
+    {
+      "id": "e01",
+      "type": "lab_test",
+      "label": "Gesundheitsuntersuchung: Adipositas, erhöhte Leberwerte und grenzwertiges HbA1c",
+      "date": "2027-09-06",
+      "specialist": "hausarzt",
+      "parameters": {
+        "age": 49,
+        "sex": "männlich",
+        "occasion": "Check-up (Gesundheitsuntersuchung)",
+        "symptoms": "Keine Beschwerden, gelegentlich Müdigkeit am Tag",
+        "height_cm": 178,
+        "weight_kg": 117.0,
+        "bmi": 36.9,
+        "waist_cm": 121,
+        "blood_pressure": "142/90 mmHg unter Ramipril 5 mg",
+        "hba1c_percent": 6.1,
+        "hba1c_mmol_mol": 43,
+        "fasting_glucose_mg_dl": 112,
+        "alt_u_l": 78,
+        "ast_u_l": 58,
+        "ggt_u_l": 96,
+        "platelets_g_l": 214,
+        "triglycerides_mg_dl": 238,
+        "hdl_mg_dl": 36,
+        "ldl_mg_dl": 142,
+        "alcohol": "Ca. 3 Bier pro Woche (ca. 40 g Alkohol/Woche)",
+        "occupation": "Außendienstmitarbeiter, überwiegend sitzend",
+        "known_conditions": [
+          "Arterielle Hypertonie seit 2024 (I10.00)"
+        ],
+        "assessment": "Adipositas Grad II, Prädiabetes, Transaminasenerhöhung unklarer Genese; Oberbauchsonographie und Leberserologie"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "imaging",
+      "label": "Oberbauchsonographie: Steatosis hepatis, V. a. metabolisch assoziierte Fettlebererkrankung (MASLD)",
+      "date": "2027-09-20",
+      "specialist": "hausarzt",
+      "parameters": {
+        "ultrasound": "Leber vergrößert (18 cm MCL), deutlich hyperechogen mit dorsaler Schallabschwächung, glatte Kontur, keine fokalen Läsionen; Milz 11 cm; Gallenblase o. B.; kein Aszites",
+        "steatosis_grade_us": "Steatose Grad II–III",
+        "serology": "HBsAg, Anti-HBc und Anti-HCV negativ; ANA und AMA negativ; IgG normal",
+        "lab": "Ferritin 342 µg/l, Transferrinsättigung 29 %, Alpha-1-Antitrypsin normal, TSH 1,8 mU/l",
+        "fib4": 1.5,
+        "fib4_interpretation": "Intermediär (1,3–2,67)",
+        "suspected_diagnosis": "V. a. metabolisch assoziierte Fettlebererkrankung (MASLD), Fibrosegrad unklar (K76.0 V)",
+        "plan": "Überweisung zur Gastroenterologie zur Elastographie"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "diagnosis",
+      "label": "Gastroenterologische Abklärung mit transienter Elastographie: MASLD klinisch bestätigt, V. a. relevante Fibrose (Stadium nicht gesichert)",
+      "date": "2027-10-12",
+      "specialist": "gastroenterologie",
+      "parameters": {
+        "elastography": "Transiente Elastographie (XL-Sonde): Lebersteifigkeit 9,4 kPa (IQR/Median 13 %), CAP 338 dB/m",
+        "fibrosis_stage": "Nicht sicher bestimmbar (Lebersteifigkeit 9,4 kPa im Graubereich 8–12 kPa)",
+        "steatosis_grade": "S3",
+        "diagnostic_criteria": "Steatose plus kardiometabolische Kriterien (BMI 36,9, HbA1c 6,1 %, Hypertonie, Triglyzeride 238 mg/dl, HDL 36 mg/dl); Alkoholkonsum unter 210 g/Woche; virale, autoimmune und hereditäre Ursachen ausgeschlossen",
+        "diagnosis": "Metabolische Dysfunktion-assoziierte steatotische Lebererkrankung (MASLD), Verdachtsdiagnose bestätigt; bei Lebersteifigkeit 9,4 kPa Verdacht auf relevante Fibrose, Stadium nicht gesichert",
+        "icd_code": "K76.0",
+        "secondary_icd_codes": [
+          "E66.01",
+          "R73.08",
+          "I10.00",
+          "E78.2"
+        ],
+        "biopsy": "Leberbiopsie derzeit nicht erforderlich",
+        "plan": "Gewichtsreduktion um mindestens 10 %, mediterrane Kost, 150–300 min Bewegung pro Woche, Alkoholkarenz; multimodales Lebensstilprogramm; bei unzureichendem Effekt nach 3 Monaten GLP-1-Rezeptoragonist; Elastographie-Kontrolle in 12 Monaten"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "therapy_start",
+      "label": "Beginn eines multimodalen Lebensstilprogramms zur Gewichtsreduktion",
+      "date": "2027-10-28",
+      "specialist": "ernaehrungsmedizin",
+      "parameters": {
+        "program": "12-monatiges Gruppenprogramm mit Ernährungs-, Bewegungs- und Verhaltenstherapie, in den ersten 3 Monaten wöchentlich",
+        "diet": "Energiedefizit ca. 500–600 kcal/Tag, mediterrane Kost, Verzicht auf zuckerhaltige Getränke",
+        "exercise": "150 min Ausdauertraining pro Woche plus 2× Krafttraining",
+        "weight_kg": 116.8,
+        "bmi": 36.9,
+        "goal": "Gewichtsreduktion um mindestens 10 % in 12 Monaten"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "therapy_start",
+      "label": "Diabetologische Vorstellung: Beginn Semaglutid bei MASLD mit V. a. relevante Fibrose und unzureichender Gewichtsabnahme",
+      "date": "2028-01-18",
+      "specialist": "diabetologie",
+      "parameters": {
+        "weight_kg": 113.6,
+        "bmi": 35.9,
+        "weight_change": "−3,4 kg (−2,9 %) nach 3 Monaten Lebensstilprogramm",
+        "hba1c_percent": 6.0,
+        "hba1c_mmol_mol": 42,
+        "fasting_glucose_mg_dl": 108,
+        "alt_u_l": 69,
+        "ast_u_l": 51,
+        "ggt_u_l": 84,
+        "blood_pressure": "136/86 mmHg",
+        "drug": "Semaglutid 0,25 mg s.c. 1× wöchentlich, Steigerung alle 4 Wochen über 0,5 mg, 1,0 mg und 1,7 mg auf 2,4 mg",
+        "safety_check": "Keine Pankreatitis in der Vorgeschichte, kein medulläres Schilddrüsenkarzinom oder MEN 2 in der Familie, Lipase 31 U/l",
+        "costs": "Privatrezept, Kosten trägt der Patient selbst",
+        "patient_information": "Kleine Mahlzeiten, langsam essen, fettreiche Speisen meiden; Übelkeit in der Titrationsphase häufig; Warnzeichen für Pankreatitis und Gallenkolik",
+        "medication": [
+          "Semaglutid 0,25 mg s.c. 1× wöchentlich (neu)",
+          "Ramipril 5 mg 1-0-0"
+        ]
+      }
+    },
+    {
+      "id": "e06",
+      "type": "follow_up",
+      "label": "Übelkeit und Erbrechen nach Dosissteigerung von Semaglutid: Titration verlängert",
+      "date": "2028-02-29",
+      "specialist": "hausarzt",
+      "parameters": {
+        "dose": "Semaglutid 0,5 mg 1× wöchentlich seit 15.02.2028",
+        "symptoms": "Übelkeit an 3–4 Tagen pro Woche, zweimal Erbrechen, Völlegefühl, Obstipation; keine Oberbauchschmerzen",
+        "lab": "Lipase 38 U/l, Kreatinin 0,94 mg/dl, Kalium 4,2 mmol/l",
+        "weight_kg": 110.9,
+        "action": "0,5 mg für weitere 4 Wochen beibehalten, Dosissteigerung erst nach Besserung; Ernährungsberatung; Macrogol bei Bedarf"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "follow_up",
+      "label": "Verlaufskontrolle unter Semaglutid 2,4 mg: Gewichtsabnahme und Besserung der Leberwerte",
+      "date": "2028-07-11",
+      "specialist": "hausarzt",
+      "parameters": {
+        "dose": "Semaglutid 2,4 mg 1× wöchentlich seit 06.06.2028",
+        "weight_kg": 103.4,
+        "bmi": 32.6,
+        "weight_change": "−13,6 kg (−11,6 %) seit 09/2027",
+        "hba1c_percent": 5.6,
+        "hba1c_mmol_mol": 38,
+        "alt_u_l": 38,
+        "ast_u_l": 29,
+        "ggt_u_l": 47,
+        "triglycerides_mg_dl": 156,
+        "blood_pressure": "126/80 mmHg",
+        "tolerability": "Übelkeit seit Erreichen der Erhaltungsdosis nur noch gelegentlich"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "imaging",
+      "label": "Kontroll-Elastographie: Rückgang von Lebersteifigkeit und Steatose",
+      "date": "2028-10-24",
+      "specialist": "gastroenterologie",
+      "parameters": {
+        "elastography": "Lebersteifigkeit 6,6 kPa, CAP 268 dB/m",
+        "weight_kg": 100.9,
+        "bmi": 31.8,
+        "weight_change": "−16,1 kg (−13,8 %) seit 09/2027",
+        "alt_u_l": 31,
+        "assessment": "Lebersteifigkeit und Steatoseparameter rückläufig (Steatose S1–S2); fortgeschrittene Fibrose derzeit unwahrscheinlich, histologische Fibroseregression nicht belegt; deutliche Besserung unter Gewichtsreduktion",
+        "plan": "Semaglutid und Lebensstilmaßnahmen fortführen, Elastographie in 12 Monaten"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "therapy_change",
+      "label": "Absetzen von Semaglutid aus Kostengründen nach 14 Monaten",
+      "date": "2029-03-20",
+      "specialist": "hausarzt",
+      "parameters": {
+        "weight_kg": 100.4,
+        "bmi": 31.7,
+        "weight_course": "Gewicht seit 10/2028 stabil (Plateau)",
+        "reason": "Selbstzahlung (ca. 300 € pro Monat) nicht weiter möglich, Kostenübernahme durch die Krankenkasse abgelehnt",
+        "drug_stop": "Semaglutid 2,4 mg 1× wöchentlich beendet",
+        "plan": "Ernährung und Bewegung fortsetzen, monatliche Gewichtskontrolle, Wiedervorstellung in 6 Monaten"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "follow_up",
+      "label": "Gewichtszunahme nach Absetzen von Semaglutid: erneut Adipositas Grad II",
+      "date": "2029-09-11",
+      "specialist": "hausarzt",
+      "parameters": {
+        "weight_kg": 111.6,
+        "bmi": 35.2,
+        "weight_change": "+11,2 kg in 6 Monaten seit Absetzen",
+        "hba1c_percent": 6.3,
+        "hba1c_mmol_mol": 45,
+        "alt_u_l": 61,
+        "ast_u_l": 45,
+        "ggt_u_l": 82,
+        "blood_pressure": "144/90 mmHg",
+        "diagnosis": "Adipositas Grad II mit MASLD, Prädiabetes und arterieller Hypertonie",
+        "icd_code": "E66.01",
+        "medication_change": "Ramipril von 5 auf 10 mg 1-0-0 gesteigert",
+        "plan": "Kontroll-Elastographie; Überweisung an ein Adipositaszentrum zur Evaluation einer bariatrischen Operation"
+      }
+    },
+    {
+      "id": "e11",
+      "type": "imaging",
+      "label": "Kontroll-Elastographie: erneuter Anstieg der Lebersteifigkeit",
+      "date": "2029-10-23",
+      "specialist": "gastroenterologie",
+      "parameters": {
+        "elastography": "Lebersteifigkeit 8,9 kPa (IQR/Median 15 %), CAP 324 dB/m",
+        "comparison": "10/2028: 6,6 kPa, CAP 268 dB/m",
+        "assessment": "Lebersteifigkeit erneut erhöht; Fibrosestadium nicht gesichert; Steatose S3; kein Anhalt für Zirrhose oder portale Hypertension",
+        "recommendation": "Nachhaltige Gewichtsreduktion erforderlich; Evaluation einer bariatrischen Operation aus hepatologischer Sicht befürwortet"
+      }
+    },
+    {
+      "id": "e12",
+      "type": "consultation",
+      "label": "Vorstellung im Adipositaszentrum: Evaluation zur bariatrischen Operation",
+      "date": "2029-11-27",
+      "specialist": "viszeralchirurgie",
+      "parameters": {
+        "weight_kg": 112.9,
+        "bmi": 35.6,
+        "waist_cm": 118,
+        "diagnosis": "Adipositas Grad II mit adipositasassoziierten Begleiterkrankungen",
+        "icd_code": "E66.01",
+        "comorbidities": [
+          "MASLD mit V. a. relevante Fibrose, Stadium nicht gesichert (K76.0)",
+          "Prädiabetes (R73.08)",
+          "Arterielle Hypertonie (I10.00)",
+          "Gemischte Hyperlipidämie (E78.2)",
+          "V. a. obstruktives Schlafapnoe-Syndrom, bisher nicht abgeklärt"
+        ],
+        "osa_screening": "STOP-BANG mindestens 7 Punkte (Schnarchen, Tagesmüdigkeit, beobachtete Atempausen, Hypertonie, BMI > 35 kg/m², Alter > 50 Jahre, männlich; Halsumfang nicht erhoben), Epworth Sleepiness Scale 12, fremdanamnestisch lautes Schnarchen und Atempausen",
+        "symptoms": "Gelegentlich Sodbrennen nach dem Essen",
+        "conservative_therapy": "Multimodales Programm 10/2027–10/2028 dokumentiert; unter Semaglutid 01/2028–03/2029 Gewichtsabnahme von 113,6 auf 100,4 kg (−11,6 %), insgesamt seit 09/2027 von 117,0 auf 100,4 kg (−14,2 %), danach Wiederzunahme",
+        "indication": "Indikation zur bariatrischen Operation gegeben (BMI ≥ 35 kg/m² mit Begleiterkrankungen, konservative Therapie ausgeschöpft)",
+        "procedure": "Laparoskopischer Roux-en-Y-Magenbypass favorisiert (metabolische Begleiterkrankungen, Refluxsymptomatik); Schlauchmagen als Alternative besprochen",
+        "alternatives": "Wiederaufnahme einer GLP-1-basierten Pharmakotherapie besprochen, vom Patienten wegen der Selbstkosten nicht gewünscht",
+        "workup": "Gastroskopie mit H.-pylori-Diagnostik, kardiorespiratorische Polygraphie, psychosomatische Evaluation, ernährungsmedizinische Stellungnahme; Antrag auf Kostenübernahme bei der Krankenkasse"
+      }
+    },
+    {
+      "id": "e13",
+      "type": "sleep_study",
+      "label": "Kardiorespiratorische Polygraphie: mittelgradiges obstruktives Schlafapnoe-Syndrom",
+      "date": "2030-01-14",
+      "specialist": "pneumologie",
+      "parameters": {
+        "ahi_per_h": 23,
+        "odi_per_h": 21,
+        "spo2_min_percent": 81,
+        "t90_percent": 9,
+        "diagnosis": "Mittelgradiges obstruktives Schlafapnoe-Syndrom",
+        "icd_code": "G47.31",
+        "plan": "CPAP-Einleitung mit Titration im Schlaflabor vor der Operation"
+      }
+    },
+    {
+      "id": "e14",
+      "type": "consultation",
+      "label": "Kostenzusage der Krankenkasse und OP-Planung: laparoskopischer Roux-en-Y-Magenbypass",
+      "date": "2030-03-12",
+      "specialist": "viszeralchirurgie",
+      "parameters": {
+        "preoperative_findings": "Gastroskopie: kleine axiale Hiatushernie, Refluxösophagitis LA A, H. pylori negativ; psychosomatische Evaluation ohne Kontraindikation; CPAP seit 02/2030 gut toleriert",
+        "weight_kg": 112.2,
+        "bmi": 35.4,
+        "decision": "Laparoskopischer Roux-en-Y-Magenbypass, OP-Termin im April 2030",
+        "preparation": "Präoperative niedrigkalorische Flüssigdiät über 2 Wochen zur Reduktion des Lebervolumens; lebenslange Supplementation (Multivitamin, Vitamin B12, Vitamin D, Kalzium, Eisen) nach der Operation besprochen"
+      }
+    }
+  ]
+}
