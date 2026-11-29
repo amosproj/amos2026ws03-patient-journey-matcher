@@ -178,10 +178,10 @@ const VERSION = `date_trunc('milliseconds', greatest(d.changed_at,
   (SELECT r.read_at FROM transcripts r WHERE r.document_id = d.id AND r.status <> 'failed')))`;
 
 // Copies the documents of corpus.tsv into the empty database TARGET (db/init
-// applied), with their transcripts and the full texts the keyword index has read
-// of their current version; any other document gets a skipped row, so no indexer
-// downloads anything for it. `make index` and `make index-ai` with
-// DATABASE_URL=TARGET then build the indexes.
+// applied), with their transcripts, and the full texts and embeddings the
+// indexes hold of their current version; any other document gets a skipped full
+// text row, so no indexer downloads anything for it. `make index` and
+// `make index-ai` with DATABASE_URL=TARGET then build the rest of the indexes.
 async function copy(target) {
   const expected = (await readFile(corpusFile, "utf8"))
     .trim()
@@ -192,15 +192,32 @@ async function copy(target) {
   try {
     const { createSchema } = await source("algorithms/keyword/src/schema.ts");
     await createSchema(into);
+    const current = `document_changed_at = (SELECT ${VERSION} FROM documents d WHERE d.id = t.document_id)`;
     const tables = [
       ["documents", "id = ANY($1)"],
       ["transcripts", "document_id = ANY($1) AND status <> 'failed'"],
       [
         "keyword.full_texts",
-        `document_id = ANY($1) AND status <> 'failed'
-         AND document_changed_at = (SELECT ${VERSION} FROM documents d WHERE d.id = t.document_id)`,
+        `document_id = ANY($1) AND status <> 'failed' AND ${current}`,
       ],
     ];
+    // The embeddings of the AI summary approach, so that only documents
+    // without one are encoded again; the table as its indexer creates it.
+    const { rows: models } = await db.query(
+      `SELECT 'ai_summary.' || table_name AS name FROM information_schema.tables
+        WHERE table_schema = 'ai_summary' AND table_name <> 'ready'`,
+    );
+    for (const { name } of models) {
+      await into.query(`
+        CREATE SCHEMA IF NOT EXISTS ai_summary;
+        CREATE TABLE IF NOT EXISTS ai_summary.ready (index_table text PRIMARY KEY);
+        CREATE TABLE IF NOT EXISTS ${name} (
+          document_id text PRIMARY KEY REFERENCES public.documents(id) ON DELETE CASCADE,
+          document_changed_at timestamptz NOT NULL,
+          embedding vector(1024)
+        )`);
+      tables.push([name, `document_id = ANY($1) AND ${current}`]);
+    }
     for (const [table, where] of tables) {
       const { rows } = await into.query(
         `SELECT string_agg(quote_ident(attname), ', ' ORDER BY attnum) AS columns
