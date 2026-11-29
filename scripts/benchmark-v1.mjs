@@ -108,8 +108,9 @@ async function diagnoses(point) {
 
 // The snapshot: the pooled documents, the newest PubMed papers indexed with
 // the diagnoses of each point (the graph approach has no index of the whole
-// corpus), and a fixed random sample of the rest, up to SIZE documents. No
-// YouTube videos: their data must be deleted within 30 days.
+// corpus), the best BM25 matches of each point's English focus and intent,
+// and a fixed random sample of the rest, up to SIZE documents. No YouTube
+// videos: their data must be deleted within 30 days.
 async function select(size) {
   const chosen = new Set();
   for (const algorithm of await readdir(out, { withFileTypes: true })) {
@@ -132,6 +133,16 @@ async function select(size) {
       );
       for (const { id } of rows) chosen.add(id);
     }
+    // The English description of the point finds what the German journey
+    // misses, and the near misses that it names.
+    const { rows } = await db.query(
+      `SELECT k.document_id AS id FROM keyword.documents k
+        WHERE k.document_id NOT LIKE 'youtube:%'
+        ORDER BY k.content <@> to_bm25query($1, 'keyword.documents_content_idx')
+        LIMIT 30`,
+      [`${point.focus} ${point.intent}`],
+    );
+    for (const { id } of rows) chosen.add(id);
   }
   const pooled = [...chosen].filter((id) => !id.startsWith("youtube:"));
   const { rows: sample } = await db.query(
