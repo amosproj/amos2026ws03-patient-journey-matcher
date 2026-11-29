@@ -19,7 +19,7 @@
         "blood_pressure": "124/78 mmHg",
         "ecg": "Sinusrhythmus 76/min, o. B.",
         "imaging": "CCT nativ o. B., CT-Angiographie der hirnversorgenden Gefäße ohne Stenose oder Dissektion",
-        "assessment": "V. a. Migräne mit Aura (G43.1), DD TIA (G45.9)",
+        "assessment": "V. a. Migräne mit Aura (G43.1), DD TIA (G45.99)",
         "plan": "Stationäre Aufnahme auf die Stroke Unit, ASS 100 mg 1-0-0, MRT Schädel, augenärztliches Konsil"
       }
     },

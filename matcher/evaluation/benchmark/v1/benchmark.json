@@ -123,7 +123,7 @@
       "context": [
         {
           "event_id": "e15",
-          "why": "Defines the disease: anthracycline-induced cardiomyopathy with HFrEF, on guideline therapy since 05/2030."
+          "why": "Defines the disease: anthracycline-induced cardiomyopathy with HFrEF, with guideline therapy started in 03/2030 and optimised by switching to sacubitril/valsartan in 05/2030."
         },
         {
           "event_id": "e17",
@@ -284,7 +284,7 @@
           "why": "The prior unsuccessful dose reduction directly explains stopping oxaliplatin."
         }
       ],
-      "intent": "Grade 3: cumulative oxaliplatin-induced sensory neuropathy during adjuvant CAPOX: grading, dose reduction and early stop of oxaliplatin while capecitabine completes the course, whether stopping early costs benefit, protective counseling and management of numbness and paresthesias, and recovery of the neuropathy afterwards. Grade 2: the stage III curative setting and the three-month CAPOX plan that frame the benefit-toxicity balance, the course from cold-induced symptoms to persistent numbness, and the safety of the remaining capecitabine. Grade 1: generic colon cancer overviews, adjuvant regimen choice before treatment (a past phase), stop-and-go oxaliplatin in metastatic disease, treatments studied only for painful neuropathy, and neuropathy from other drugs such as taxanes or bortezomib. Grade 0: diabetic or other non-chemotherapy neuropathy, treatment of metastatic or recurrent colon cancer, central nervous system disease, and rectal cancer chemoradiation.",
+      "intent": "Grade 3: cumulative oxaliplatin-induced sensory neuropathy during adjuvant CAPOX: grading, dose reduction and early stop of oxaliplatin while capecitabine completes the course, the safety and side effects of the continuing capecitabine cycle, whether stopping early costs benefit, protective counseling and management of numbness and paresthesias, and recovery of the neuropathy afterwards. Grade 2: the stage III curative setting and the three-month CAPOX plan that frame the benefit-toxicity balance, and the course from cold-induced symptoms to persistent numbness. Grade 1: generic colon cancer overviews, adjuvant regimen choice before treatment (a past phase), stop-and-go oxaliplatin in metastatic disease, treatments studied only for painful neuropathy, and neuropathy from other drugs such as taxanes or bortezomib. Grade 0: diabetic or other non-chemotherapy neuropathy, treatment of metastatic or recurrent colon cancer, central nervous system disease, and rectal cancer chemoradiation.",
       "split": "holdout",
       "disease_area": "oncology_other",
       "secondary_areas": [],
@@ -412,7 +412,7 @@
           "why": "Documents the weight and HbA1c trend and the insufficient effect of initial counseling."
         }
       ],
-      "intent": "Grade 3: substantial weight gain, prediabetes and dyslipidemia in people with HIV on suppressive integrase-inhibitor and tenofovir-alafenamide-based ART, including the structured lifestyle and nutrition program just started, whether a regimen switch helps, and likely next steps such as lipid-lowering or glucose-lowering treatment. Grade 2: the ongoing effective ART and its long-term safety, sustained viral suppression, cardiovascular risk in people with HIV, and weight or prediabetes programs in adults without HIV, which fit the intervention but not the ART setting. Grade 1: generic HIV overviews and initial regimen selection for treatment-naive patients, a past phase. Grade 0: virologic failure or resistance, wasting or opportunistic infections in advanced HIV, active tuberculosis, hepatitis B coinfection, PrEP and pediatric HIV.",
+      "intent": "Grade 3: substantial weight gain, prediabetes and dyslipidemia in people with HIV on suppressive integrase-inhibitor and tenofovir-alafenamide-based ART, the ongoing effective ART (bictegravir/emtricitabine/tenofovir alafenamide) and its long-term safety, the structured lifestyle and nutrition program just started, whether a regimen switch helps, and likely next steps such as lipid-lowering or glucose-lowering treatment. Grade 2: sustained viral suppression, cardiovascular risk in people with HIV, and weight or prediabetes programs in adults without HIV, which fit the intervention but not the ART setting. Grade 1: generic HIV overviews and initial regimen selection for treatment-naive patients, a past phase. Grade 0: virologic failure or resistance, wasting or opportunistic infections in advanced HIV, active tuberculosis, hepatitis B coinfection, PrEP and pediatric HIV.",
       "split": "holdout",
       "disease_area": "infections",
       "secondary_areas": [],

@@ -12,7 +12,7 @@
         "age": 42,
         "sex": "weiblich",
         "diagnosis": "Schweres unkontrolliertes nichtallergisches eosinophiles Asthma bronchiale (Typ-2-hoch)",
-        "icd_code": "J45.12",
+        "icd_code": "J45.15",
         "smoking_status": "lebenslange Nichtraucherin (0 Packungsjahre), keine COPD, DD COPD ausgeschlossen",
         "symptoms": "anhaltende Belastungsdyspnoe, nächtliches Giemen 3–4×/Woche, häufiger Bedarf an Reliever; 3 Exazerbationen in den letzten 12 Monaten mit oralem Prednisolon-Stoß",
         "act_score": 13,

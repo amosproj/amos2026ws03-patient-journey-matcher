@@ -32,7 +32,7 @@
       "parameters": {
         "modality": "CT Thorax/Abdomen mit KM",
         "primary_tumor": "5,2 cm große spikulierte Raumforderung rechter Oberlappen (cT3)",
-        "lymph_nodes": "pathologisch vergrößerte ipsilaterale mediastinale Lymphknoten Station 4R und 7 (cN2)",
+        "lymph_nodes": "pathologisch vergrößerte ipsilaterale mediastinale Lymphknoten Station 4R und 7 (cN2b)",
         "metastases": "2,4 cm große Raumforderung linke Nebenniere sowie multiple osteolytische Läsionen (BWK 10, LWK 2, Os ilium rechts), V. a. Fernmetastasen, cM1c2",
         "lung_parenchyma": "ausgeprägtes zentrilobuläres Lungenemphysem bds. passend zur bekannten COPD"
       }
@@ -79,7 +79,7 @@
       "date": "2026-06-22",
       "specialist": "onkologie",
       "parameters": {
-        "diagnosis": "Adenokarzinom der Lunge Stadium IVB (cT3 cN2 cM1c2 [ADR, OSS]), PD-L1 TPS 80 %, keine Treibermutation; Begleiterkrankung schwere COPD GOLD 3",
+        "diagnosis": "Adenokarzinom der Lunge Stadium IVB (cT3 cN2b cM1c2 [ADR, OSS]), PD-L1 TPS 80 %, keine Treibermutation; Begleiterkrankung schwere COPD GOLD 3",
         "icd_code": "C34.1",
         "secondary_icd_codes": [
           "C77.1",
