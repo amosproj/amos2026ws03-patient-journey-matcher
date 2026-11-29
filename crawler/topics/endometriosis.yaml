@@ -10,6 +10,14 @@ terms:
   - adenomyosis
   - adenomyotic
   - adenomyoma
+  - chocolate cyst
+  - ectopic endometrium
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - rASRM
+  - Enzian classification
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

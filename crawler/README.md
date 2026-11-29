@@ -70,12 +70,15 @@ One YAML file per disease (`lung_cancer`) or field (`general_cardiology`: channe
 only) in `topics/`; the file name is the ID. Channels and feeds come from institutions only
 (societies, journals, health agencies, hospitals, patient organisations), in English and active
 in the last two years; channels as `/channel/<ID>` URLs. A topic with `queries` needs `terms`.
-A feed may also set `language` and `trusted_because`.
+`harvest_terms` are what arXiv papers name instead of the disease, such as an examination or a
+data set; too broad for cited papers, so only `arxiv-harvest` uses them. A feed may also set
+`language` and `trusted_because`.
 
 ```yaml
 id: prostate_cancer
 label: Prostate cancer
 terms: [prostate cancer, prostatic neoplasm]        # cited papers, arxiv-harvest
+harvest_terms: [Gleason grading, PROSTATEx]         # arxiv-harvest only
 queries: [prostate cancer, prostate cancer biopsy]  # PubMed, arXiv, Zenodo
 channels:                                           # YouTube
   - name: ZERO Prostate Cancer

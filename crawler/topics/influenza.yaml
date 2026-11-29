@@ -13,6 +13,23 @@ terms:
   - H1N1
   - H3N2
   - H5N1
+  - H7N9
+  - H9N2
+  - H1N1pdm09
+  - Spanish flu
+  - flu vaccine
+  - flu season
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - Google Flu Trends
+  - FluSight
+  - ILINet
+  - FluView
+  - FluNet
+  - oseltamivir
+  - neuraminidase inhibitor
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

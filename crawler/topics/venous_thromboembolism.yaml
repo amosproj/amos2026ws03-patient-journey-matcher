@@ -18,6 +18,16 @@ terms:
   - post-thrombotic syndrome
   - chronic thromboembolic pulmonary hypertension
   - CTEPH
+  - pulmonary emboli
+  - pulmonary embolus
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - thromboprophylaxis
+  - Wells score
+  - inferior vena cava filter
+  - RSPECT
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

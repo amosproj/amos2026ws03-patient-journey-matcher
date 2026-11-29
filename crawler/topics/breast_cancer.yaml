@@ -14,6 +14,25 @@ terms:
   - ductal carcinoma in situ
   - Carcinoma, Intraductal, Noninfiltrating
   - hereditary breast and ovarian cancer
+  - invasive ductal carcinoma
+  - invasive lobular carcinoma
+  - lobular carcinoma in situ
+  - mammary carcinoma
+  - breast malignancy
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - mammography
+  - mammogram
+  - mammographic
+  - digital breast tomosynthesis
+  - breast ultrasound
+  - breast MRI
+  - BI-RADS
+  - CBIS-DDSM
+  - INbreast
+  - VinDr-Mammo
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

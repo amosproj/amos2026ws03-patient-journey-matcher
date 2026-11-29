@@ -19,6 +19,17 @@ terms:
   - nephrolithotomy
   - lithotripsy
   - ureteroscopy
+  - kidney calculus
+  - renal calculus
+  - urinary calculus
+  - ureteral calculus
+  - ureterolithiasis
+  - urinary tract stone
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - stone free rate
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

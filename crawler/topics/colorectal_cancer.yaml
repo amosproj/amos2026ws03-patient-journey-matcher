@@ -19,6 +19,23 @@ terms:
   - CRC
   - mCRC
   - Lynch syndrome
+  - colorectal tumor
+  - colorectal tumour
+  - colorectal adenoma
+  - colorectal polyp
+  - colorectal liver metastasis
+  - colorectal liver metastases
+  - rectal adenocarcinoma
+  - familial adenomatous polyposis
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - colonoscopy
+  - polyp segmentation
+  - polyp detection
+  - colon polyp
+  - CVC-ClinicDB
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

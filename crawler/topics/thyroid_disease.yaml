@@ -18,6 +18,14 @@ terms:
   - thyroid nodule
   - goiter
   - goitre
+  - myxedema
+  - thyroid autoimmunity
+  - thyroid disorder
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - levothyroxine
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

@@ -14,6 +14,21 @@ terms:
   - rifampicin-resistant tuberculosis
   - MDR-TB
   - XDR-TB
+  - M. tuberculosis
+  - Mtb
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - Montgomery County X-ray
+  - Shenzhen Hospital X-ray
+  - Montgomery and Shenzhen
+  - TBX11K
+  - TB Portals
+  - isoniazid
+  - bedaquiline
+  - tuberculin
+  - Xpert MTB/RIF
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

@@ -16,6 +16,22 @@ terms:
   - RCC
   - ccRCC
   - mRCC
+  - kidney tumor
+  - kidney tumour
+  - renal tumor
+  - renal tumour
+  - renal neoplasm
+  - Wilms tumor
+  - Wilms tumour
+  - KIRC
+  - renal oncocytoma
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - KiTS19
+  - KiTS21
+  - KiTS23
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

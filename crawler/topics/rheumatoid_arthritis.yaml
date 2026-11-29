@@ -12,6 +12,17 @@ terms:
   - Felty's syndrome
   - Caplan syndrome
   - Caplan's syndrome
+  - rheumatoid
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - RA2-DREAM
+  - anti-CCP
+  - ACPA
+  - anti-citrullinated protein antibody
+  - anticitrullinated protein antibody
+  - DAS28
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

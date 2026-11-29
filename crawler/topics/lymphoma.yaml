@@ -17,6 +17,13 @@ terms:
   - DLBCL
   - Lymphoma, Non-Hodgkin
   - Lymphoma, Large B-Cell, Diffuse
+  - B-cell lymphoma
+  - T-cell lymphoma
+  - Burkitt lymphoma
+  - anaplastic large cell lymphoma
+  - primary central nervous system lymphoma
+  - PCNSL
+  - CTCL
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

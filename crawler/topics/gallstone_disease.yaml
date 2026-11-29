@@ -18,6 +18,22 @@ terms:
   - gallbladder stone
   - gall bladder stone
   - cholecystectomy
+  - acute cholangitis
+  - gallbladder disease
+  - Mirizzi syndrome
+  - biliary sludge
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - Cholec80
+  - CholecT50
+  - CholecT45
+  - CholecSeg8k
+  - Endoscapes
+  - m2cai16
+  - critical view of safety
+  - cholecystostomy
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

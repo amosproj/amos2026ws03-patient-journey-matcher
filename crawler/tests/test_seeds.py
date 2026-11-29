@@ -56,6 +56,23 @@ def test_load_topic_reads_a_topic_file(tmp_path: Path) -> None:
         ("demo_topic", "id: [unclosed\n", "invalid YAML"),
         (
             "demo_topic",
+            "id: demo_topic\nlabel: Demo\nharvest_terms: [mammography]\nchannels:\n"
+            "  - {name: A, url: https://youtube.com/channel/UCdemo0000000000000000ab}\n",
+            "harvest_terms needs terms",
+        ),
+        (
+            "demo_topic",
+            "id: demo_topic\nlabel: Demo\nterms: [a]\nharvest_terms: [b, b]\nqueries: [a]\n",
+            "duplicates",
+        ),
+        (
+            "demo_topic",
+            "id: demo_topic\nlabel: Demo\nterms: [Breast cancer]\n"
+            "harvest_terms: [breast cancer]\nqueries: [a]\n",
+            "harvest_terms repeat terms: breast cancer",
+        ),
+        (
+            "demo_topic",
             "id: demo_topic\nlabel: Demo\nchannels:\n"
             "  - {name: A, url: https://youtube.com/channel/UCdemo0000000000000000ab}\n"
             "  - {name: B, url: https://youtube.com/channel/UCdemo0000000000000000ab}\n",

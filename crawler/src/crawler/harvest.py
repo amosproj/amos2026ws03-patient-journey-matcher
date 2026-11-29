@@ -34,7 +34,7 @@ from crawler.models import (
     SourceDocument,
     SourceName,
 )
-from crawler.runner import describe_error, is_retryable_error
+from crawler.runner import describe_error, is_retryable_error, summarize_ids
 from crawler.seeds import Topic
 from crawler.sources.arxiv import (
     LOOKUP_BATCH_SIZE,
@@ -70,10 +70,10 @@ MAX_RETRY_AFTER = 600.0
 BAD_TOKEN_RESTARTS = 2
 """How often a window starts again when arXiv no longer accepts its resumption token. Tokens
 expire at midnight UTC, so a window read across it needs one restart."""
-MISSING_TOLERATED = 10
-"""Papers of the feed that the search API may leave out of a window after a second try: more
-than this, and more than a tenth of the window's papers, look like a glitch of the API, so the
-window fails and is read again."""
+MISSING_TOLERATED = 2
+"""Papers of the feed that the search API may still leave out of a window after it was asked
+again, plus one in 200 of the window's papers; such papers are withdrawn or not in the API yet.
+More look like a glitch of the API, so the window fails and is read again."""
 
 CLINICAL_WORDS = frozenset((
     "patient", "patients", "clinical", "clinically", "clinician", "clinicians", "clinic",
@@ -82,15 +82,16 @@ CLINICAL_WORDS = frozenset((
     "therapeutic", "medical", "medicine", "hospital", "hospitals", "hospitalization",
     "hospitalized", "symptom", "symptoms", "symptomatic", "cohort", "cohorts", "infection",
     "infections", "infected", "mortality", "morbidity", "prognosis", "prognostic",
-    "epidemiology", "epidemiological", "epidemic", "pandemic", "outbreak", "virus", "viral",
+    "epidemiology", "epidemiological", "virus", "viral",
     "pathology", "pathological", "tumor", "tumors", "tumour", "tumours", "cancer", "cancers",
     "surgery", "surgical", "physician", "physicians", "psychiatric", "psychiatry", "mental",
     "neurological", "icu", "vaccine", "vaccines", "vaccination", "healthcare", "health",
-    "prevention", "preventive", "prophylaxis", "transmission", "incidence", "prevalence",
-    "intervention", "interventions", "biomarker", "biomarkers", "drug", "drugs", "medication",
-    "medications", "trial", "trials", "mri",
+    "prevention", "preventive", "prophylaxis", "biomarker", "biomarkers", "drug", "drugs",
+    "medication", "medications", "mri",
 ))  # fmt: skip
-"""A term of one word counts only if the title or abstract also has one of these words."""
+"""A term of one word, or one only in the abstract, counts only next to one of these words.
+Words that technical papers use otherwise are left out: transmission and trial (of a signal),
+incidence (of light), intervention (in causal inference), pandemic (mentioned in passing)."""
 
 _OAI = "{http://www.openarchives.org/OAI/2.0/}"
 _RAW = "{http://arxiv.org/OAI/arXivRaw/}"
@@ -240,14 +241,18 @@ class _Term:
 
 
 class TopicMatcher:
-    """Finds the topics of a paper by their terms in its title or abstract.
+    """Finds the topics of a paper by their terms and harvest terms in its title or abstract; a
+    topic's terms come first, so a paper that names the disease is found by its name.
 
     Like the topic filter of cited papers it ignores case and punctuation, needs whole words and
     accepts a plural `s` or `es` on the last word. A harvest reads all of arXiv, though, where
-    many single words mean something else, so the matcher is stricter:
+    many single words mean something else and many papers name a disease in passing, so the
+    matcher is stricter:
 
     - A term of one word counts only if the text also has a clinical word such as `patients` or
       `diagnosis`: `depression` in a paper on black holes does not count.
+    - A term only in the abstract, not in the title, needs a clinical word too: a paper on
+      remote teaching "during the COVID-19 pandemic" does not count.
     - An abbreviation counts only in capitals: `NASH`, not the `Nash` of game theory.
     """
 
@@ -255,7 +260,7 @@ class TopicMatcher:
         self._by_first_word: dict[str, list[_Term]] = {}
         order = 0
         for topic in topics:
-            for text in topic.terms:
+            for text in [*topic.terms, *topic.harvest_terms]:
                 normalized = normalize_text(text)
                 if not normalized:
                     continue
@@ -285,15 +290,14 @@ class TopicMatcher:
         if not candidates:
             return {}
         padded = f" {normalized} "
+        in_title = f" {normalize_text(title)} "
         clinical = not words.isdisjoint(CLINICAL_WORDS)
         found: dict[str, _Term] = {}
         for term in candidates:
-            phrase = term.normalized
-            if not (
-                f" {phrase} " in padded or f" {phrase}s " in padded or f" {phrase}es " in padded
-            ):
+            forms = (f" {term.normalized} ", f" {term.normalized}s ", f" {term.normalized}es ")
+            if not any(form in padded for form in forms):
                 continue
-            if term.one_word and not clinical:
+            if not clinical and (term.one_word or not any(form in in_title for form in forms)):
                 continue
             if term.capitals is not None and not term.capitals.search(text):
                 continue
@@ -414,15 +418,12 @@ def _status(error: Exception) -> int | None:
     return None
 
 
-def _ids(ids: Sequence[str]) -> str:
-    shown = ", ".join(ids[:3])
-    return f"{len(ids)} ID(s): {shown}{', ...' if len(ids) > 3 else ''}"
-
-
 class Harvester:
     """Reads windows of arXiv's OAI-PMH feed and turns the papers of the topics into documents.
 
     One scraper makes all requests, so the feed and the lookups share arXiv's three seconds.
+    arXiv answers a URL it has seen before from its cache, for days and an empty page too, so a
+    request that must be answered fresh never repeats an earlier URL.
     """
 
     def __init__(
@@ -431,16 +432,12 @@ class Harvester:
         *,
         scraper: ArxivScraper | None = None,
         sleep: Callable[[float], None] = time.sleep,
-        max_attempts: int = MAX_ATTEMPTS,
-        retry_base_delay: float = RETRY_BASE_DELAY,
-        rate_limit_pause: float = RATE_LIMIT_PAUSE_SECONDS,
+        today: Callable[[], date] = lambda: datetime.now(UTC).date(),
     ) -> None:
         self._matcher = TopicMatcher(topics)
         self._scraper = scraper or ArxivScraper(licences=False)
         self._sleep = sleep
-        self._max_attempts = max_attempts
-        self._retry_base_delay = retry_base_delay
-        self._rate_limit_pause = rate_limit_pause
+        self._today = today
 
     def window(
         self, start: date, until: date | None, *, budget: int | None = None
@@ -463,13 +460,14 @@ class Harvester:
         return window.result()
 
     def _read_feed(self, window: _Window) -> None:
+        today = self._today()
         first: dict[str, str] = {
             "verb": "ListRecords",
             "metadataPrefix": METADATA_PREFIX,
             "from": window.start.isoformat(),
+            # Today for the open window too: with a URL of its own each day, the answer is fresh.
+            "until": (window.until or today).isoformat(),
         }
-        if window.until is not None:
-            first["until"] = window.until.isoformat()
         parameters = first
         restarts = 0
         while window.take_request():
@@ -499,7 +497,9 @@ class Harvester:
                 if topics:
                     window.matched[record.arxiv_id] = (topics, record.licence)
             if page.token is None:
-                window.harvest.until = window.until or page.responded - timedelta(days=1)
+                # Records of today may still come, so the open window is complete up to yesterday.
+                last_day = window.until or min(page.responded, today) - timedelta(days=1)
+                window.harvest.until = last_day
                 return
             parameters = {"verb": "ListRecords", "resumptionToken": page.token}
 
@@ -509,28 +509,35 @@ class Harvester:
     def _look_up(self, window: _Window) -> None:
         """Look up the matched papers; those the search API leaves out are asked for again.
 
-        The API answers an empty page with HTTP 200 now and then. A few papers that are still
-        missing after the second try are accepted; more mean that the API failed, and the window
-        is read again by the next run.
+        The API answers an empty page with HTTP 200 now and then, and the same request again
+        from its cache, so the second try asks in reverse order. A few papers still missing are
+        accepted (`MISSING_TOLERATED`); more mean that the API failed, and the next run reads
+        the window again.
         """
         missing = self._look_up_batches(window, list(window.matched))
         if missing and not window.stopped and window.run_error is None:
-            missing = self._look_up_batches(window, missing)
+            missing = self._look_up_batches(window, missing[::-1])
         window.stats.lookups_missing += len(missing)
-        if window.stopped or window.run_error is not None:
-            return  # the window fails anyway
-        if len(missing) > MISSING_TOLERATED and len(missing) > len(window.matched) // 10:
-            window.failures.append(
-                RequestFailure(
-                    kind="lookup",
-                    source=SourceName.ARXIV,
-                    detail=f"{len(missing)} of {len(window.matched)} papers: {_ids(missing)}",
-                    depth=0,
-                    error="arXiv's search API did not return papers that its feed lists",
-                    retries=1,
-                    retryable=True,
-                )
+        if window.stopped or window.run_error is not None or not missing:
+            return  # the window fails anyway, or nothing is missing
+        detail = f"{len(missing)} of {len(window.matched)} papers: {summarize_ids(missing)}"
+        tolerated = max(MISSING_TOLERATED, len(window.matched) // 200)
+        # None returned at all is a glitch, however small the window: one ID asked again has
+        # the same URL and gets the cached answer.
+        if len(missing) <= tolerated and len(missing) < len(window.matched):
+            logger.warning("arXiv's search API did not return %s", detail)
+            return
+        window.failures.append(
+            RequestFailure(
+                kind="lookup",
+                source=SourceName.ARXIV,
+                detail=detail,
+                depth=0,
+                error="arXiv's search API did not return papers that its feed lists",
+                retries=1,
+                retryable=True,
             )
+        )
 
     def _look_up_batches(self, window: _Window, ids: list[str]) -> list[str]:
         """Look up the papers 100 at a time; returns those that arXiv did not return. The papers
@@ -543,10 +550,10 @@ class Harvester:
             request = ScrapeRequest(source=SourceName.ARXIV, ids=batch)
             try:
                 documents = self._call(
-                    partial(self._scraper.scrape, request), f"lookup arxiv {_ids(batch)}"
+                    partial(self._scraper.scrape, request), f"lookup arxiv {summarize_ids(batch)}"
                 )
             except _Failed as failed:
-                window.fail("lookup", _ids(batch), failed)
+                window.fail("lookup", summarize_ids(batch), failed)
                 continue
             window.stats.finished_requests += 1
             returned = {document.source_id for document in documents}
@@ -568,17 +575,17 @@ class Harvester:
 
     def _call[T](self, call: Callable[[], T], what: str) -> T:
         """`call`, tried again after errors that a retry can fix; `_Failed` once it gives up."""
-        for attempt in range(1, self._max_attempts + 1):
+        for attempt in range(1, MAX_ATTEMPTS + 1):
             try:
                 return call()
             except Exception as error:
-                if attempt == self._max_attempts or not _retryable(error):
+                if attempt == MAX_ATTEMPTS or not _retryable(error):
                     raise _Failed(error, attempt - 1) from error
                 delay = self._delay(error, attempt)
                 logger.warning(
                     "retry %d of %d in %.0f s: %s: %s",
                     attempt,
-                    self._max_attempts - 1,
+                    MAX_ATTEMPTS - 1,
                     delay,
                     what,
                     describe_error(error),
@@ -595,5 +602,5 @@ class Harvester:
             if retry_after.isdigit():
                 return min(float(retry_after), MAX_RETRY_AFTER)
         if status in {429, 503}:
-            return self._rate_limit_pause
-        return self._retry_base_delay * 2.0 ** (attempt - 1)
+            return RATE_LIMIT_PAUSE_SECONDS
+        return RETRY_BASE_DELAY * 2.0 ** (attempt - 1)

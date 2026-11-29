@@ -19,6 +19,21 @@ terms:
   - Carcinoma, Non-Small-Cell Lung
   - Small Cell Lung Carcinoma
   - Carcinoma, Bronchogenic
+  - lung tumor
+  - lung tumour
+  - pulmonary adenocarcinoma
+  - bronchogenic carcinoma
+  - LUAD
+  - LUSC
+  - lung malignancy
+  - pulmonary malignancy
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - lung nodule
+  - pulmonary nodule
+  - LUNA16
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

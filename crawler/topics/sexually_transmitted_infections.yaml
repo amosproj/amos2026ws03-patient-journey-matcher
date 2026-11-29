@@ -19,6 +19,14 @@ terms:
   - monkeypox
   - Mycoplasma genitalium
   - genital warts
+  - HPV
+  - Treponema pallidum
+  - Neisseria gonorrhoeae
+  - Trichomonas vaginalis
+  - lymphogranuloma venereum
+  - HSV-2
+  - Chlamydia trachomatis
+  - chancroid
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

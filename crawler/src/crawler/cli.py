@@ -795,6 +795,7 @@ def _harvest(
     if since_auto and not arguments.store:
         _usage_error(command, arguments, "--since auto needs --store, whose runs it continues")
     try:
+        # A topic with harvest terms always has terms too.
         topics = [topic for topic in topics_from_args(arguments) if topic.terms]
         if not topics:
             _usage_error(command, arguments, "no topic with terms to look for")
@@ -811,6 +812,8 @@ def _harvest(
             print(_since_auto_harvest_line(ranges), file=sys.stderr)
         today = datetime.now(UTC).date()
         windows = [window for start, end in ranges for window in months(start, today, end)]
+        # The new papers first, so months that keep failing cannot hold them up.
+        windows.sort(key=lambda window: window[1] is not None)
         return _harvest_windows(
             Harvester(topics), windows, topic_ids, url, run_arguments, arguments.max_requests
         )
@@ -843,8 +846,8 @@ def _harvest_windows(
     """Read the windows in order, each printed and (with `url`) stored as a run when it is done.
 
     A window that fails leaves a gap that `--since auto` reads again, so the harvest goes on with
-    the next one: a month that always fails must not hold up the new papers. It stops when arXiv
-    is busy or out of reach, or after `MAX_FAILED_WINDOWS` failed windows in a row.
+    the next one. It stops when arXiv is busy or out of reach, or after `MAX_FAILED_WINDOWS`
+    failed windows in a row.
     """
     if isinstance(sys.stdout, io.TextIOWrapper):
         sys.stdout.reconfigure(encoding="utf-8")

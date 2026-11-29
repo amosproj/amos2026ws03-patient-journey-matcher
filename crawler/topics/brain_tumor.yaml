@@ -15,6 +15,15 @@ terms:
   - meningioma
   - brain metastasis
   - brain metastases
+  - glioblastoma multiforme
+  - high-grade glioma
+  - low-grade glioma
+  - diffuse intrinsic pontine glioma
+  - medulloblastoma
+  - ependymoma
+  - intracranial tumor
+  - central nervous system tumor
+  - vestibular schwannoma
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

@@ -171,11 +171,23 @@ def test_terms_of_several_words_count_as_whole_words_with_a_plural() -> None:
     assert matcher.match("Breastfeeding and cancer", "") == {}
 
 
-def test_terms_of_several_words_need_no_clinical_word() -> None:
+def test_a_term_of_several_words_in_the_title_needs_no_clinical_word() -> None:
     rhythm = topic("atrial_fibrillation", "atrial fibrillation", "AF")
 
     assert TopicMatcher([rhythm]).match("Atrial fibrillation detection on smartwatches", "") == {
         "atrial_fibrillation": "atrial fibrillation"
+    }
+
+
+def test_a_term_only_in_the_abstract_needs_a_clinical_word() -> None:
+    matcher = TopicMatcher([topic("covid_19", "COVID-19", "SARS-CoV-2")])
+
+    assert matcher.match("Remote teaching", "Classes moved online in the COVID-19 pandemic.") == {}
+    assert matcher.match("Chest CT", "We triage COVID-19 patients from CT scans.") == {
+        "covid_19": "COVID-19"
+    }
+    assert matcher.match("COVID-19 and remote teaching", "Classes moved online.") == {
+        "covid_19": "COVID-19"
     }
 
 
@@ -202,6 +214,30 @@ def test_an_abbreviation_counts_only_in_capitals() -> None:
     assert matcher.match("Look-up tables (LUTs) and UTI-like errors in clinical logs", "") == {
         "urinary_tract_infection": "UTI"
     }
+
+
+def test_harvest_terms_find_papers_that_do_not_name_the_disease() -> None:
+    breast = Topic(
+        id="breast_cancer",
+        label="Breast cancer",
+        terms=["breast cancer"],
+        harvest_terms=["mammography", "CBIS-DDSM"],
+        queries=["breast cancer"],
+    )
+    matcher = TopicMatcher([breast])
+
+    assert matcher.match("Mass detection in mammography", "Screening of patients.") == {
+        "breast_cancer": "mammography"
+    }
+    assert matcher.match("A transformer evaluated on CBIS-DDSM", "") == {
+        "breast_cancer": "CBIS-DDSM"
+    }
+    # The disease's own name comes first.
+    assert matcher.match("Breast cancer screening with mammography", "") == {
+        "breast_cancer": "breast cancer"
+    }
+    # Harvest terms follow the same rules: one word needs a clinical word.
+    assert matcher.match("Mammography of rocks", "") == {}
 
 
 def test_each_topic_gets_its_first_term_and_the_topics_keep_their_order() -> None:
@@ -231,7 +267,10 @@ def arxiv_paper(arxiv_id: str, title: str = "Breast cancer screening") -> Source
 
 
 class FakeArxiv:
-    """Stands in for the scraper: queued OAI-PMH answers, lookups of the known papers."""
+    """Stands in for the scraper: queued OAI-PMH answers, lookups of the known papers.
+
+    With `cache`, a request that was made before gets the earlier answer, as from arXiv's cache.
+    """
 
     def __init__(
         self,
@@ -240,34 +279,59 @@ class FakeArxiv:
         missing: frozenset[str] = frozenset(),
         lookup_errors: list[BaseException] | None = None,
         empty_lookups: int = 0,
+        cache: bool = False,
     ) -> None:
         self.answers = answers
         self.missing = missing
         self.lookup_errors = lookup_errors or []
         self.empty_lookups = empty_lookups
         """How many lookups get an empty answer first, as the search API sends now and then."""
+        self.cache = cache
+        self.cached: dict[object, object] = {}
         self.requests: list[dict[str, str]] = []
         self.lookups: list[list[str]] = []
 
     def oai_request(self, parameters: dict[str, str]) -> bytes:
         self.requests.append(dict(parameters))
+        key = tuple(sorted(parameters.items()))
+        if self.cache and key in self.cached:
+            return self.cached[key]  # type: ignore[return-value]
         answer = self.answers.pop(0)
         if isinstance(answer, Exception):
             raise answer
+        self.cached[key] = answer
         return answer
 
     def scrape(self, request: ScrapeRequest) -> list[SourceDocument]:
         self.lookups.append(list(request.ids))
+        key = tuple(request.ids)
+        if self.cache and key in self.cached:
+            return self.cached[key]  # type: ignore[return-value]
         if self.lookup_errors:
             raise self.lookup_errors.pop(0)
+        documents: list[SourceDocument] = []
         if self.empty_lookups:
             self.empty_lookups -= 1
-            return []
-        return [arxiv_paper(arxiv_id) for arxiv_id in request.ids if arxiv_id not in self.missing]
+        else:
+            documents = [
+                arxiv_paper(arxiv_id) for arxiv_id in request.ids if arxiv_id not in self.missing
+            ]
+        self.cached[key] = documents
+        return documents
 
 
-def harvester(fake: FakeArxiv, sleeps: list[float], *topics: Topic) -> Harvester:
-    return Harvester(list(topics) or [BREAST], scraper=fake, sleep=sleeps.append)  # type: ignore[arg-type]
+TODAY = date(2026, 11, 28)
+
+
+def harvester(
+    fake: FakeArxiv, sleeps: list[float], *topics: Topic, today: date = TODAY
+) -> Harvester:
+    return Harvester(
+        list(topics) or [BREAST],
+        scraper=fake,  # type: ignore[arg-type]
+        sleep=sleeps.append,
+        today=lambda: today,
+    )
 
 
 def test_a_window_reads_every_page_and_looks_up_the_papers_of_the_topics() -> None:
@@ -290,7 +354,12 @@ def test_a_window_reads_every_page_and_looks_up_the_papers_of_the_topics() -> No
     result = harvester(fake, sleeps, BREAST, LIVER).window(date(2026, 11, 26), None)
 
     assert fake.requests == [
-        {"verb": "ListRecords", "metadataPrefix": "arXivRaw", "from": "2026-11-26"},
+        {
+            "verb": "ListRecords",
+            "metadataPrefix": "arXivRaw",
+            "from": "2026-11-26",
+            "until": "2026-11-28",
+        },
         {"verb": "ListRecords", "resumptionToken": "next-page"},
     ]
     assert fake.lookups == [["2611.00001", "2611.00003"]]
@@ -347,11 +416,22 @@ def test_papers_are_looked_up_100_at_a_time_and_missing_ones_are_asked_for_again
     result = harvester(fake, []).window(date(2026, 11, 1), None)
 
     assert [len(batch) for batch in fake.lookups] == [100, 50, 2]
-    assert fake.lookups[2] == ["2611.00007", "2611.00120"]
+    # In reverse order, so the second try is no request that arXiv answers from its cache.
+    assert fake.lookups[2] == ["2611.00120", "2611.00007"]
     assert result.stats.lookups_queued == 150
     assert result.stats.lookups_missing == 2
     assert len(result.documents) == 148
-    # A few papers that the search API does not have do not hold up the window.
+    # Two papers that the search API does not have do not hold up the window.
+    assert result.ok
+
+
+def test_a_cached_empty_answer_does_not_come_back_on_the_second_try() -> None:
+    records = [raw_record(f"2611.{number:05d}", "Breast cancer") for number in range(8)]
+    fake = FakeArxiv([list_records(*records)], empty_lookups=1, cache=True)
+
+    result = harvester(fake, []).window(date(2026, 11, 1), None)
+
+    assert len(result.documents) == 8
     assert result.ok
 
 
@@ -367,8 +447,8 @@ def test_an_empty_answer_of_the_search_api_is_asked_for_again() -> None:
     assert result.ok
 
 
-def test_many_papers_missing_after_the_second_try_fail_the_window() -> None:
-    records = [raw_record(f"2611.{number:05d}", "Breast cancer") for number in range(50)]
+def test_papers_still_missing_after_the_second_try_fail_a_small_window_too() -> None:
+    records = [raw_record(f"2611.{number:05d}", "Breast cancer") for number in range(8)]
     fake = FakeArxiv([list_records(*records)], empty_lookups=2)
 
     result = harvester(fake, []).window(date(2026, 11, 1), None)
@@ -377,8 +457,49 @@ def test_many_papers_missing_after_the_second_try_fail_the_window() -> None:
     assert result.run_error is None
     [failure] = result.failures
     assert failure.kind == "lookup"
-    assert failure.detail.startswith("50 of 50 papers: 50 ID(s): 2611.00000")
+    assert failure.detail.startswith("8 of 8 papers: 8 ID(s): 2611.00007, 2611.00006")
     assert failure.retryable
+
+
+def test_a_window_whose_only_paper_stays_missing_fails() -> None:
+    # One ID asked again has the same URL, so a cached empty answer comes back.
+    fake = FakeArxiv(
+        [list_records(raw_record("2611.00001", "Breast cancer"))], empty_lookups=1, cache=True
+    )
+
+    result = harvester(fake, []).window(date(2026, 11, 1), None)
+
+    assert fake.lookups == [["2611.00001"], ["2611.00001"]]
+    assert not result.ok
+    [failure] = result.failures
+    assert failure.detail.startswith("1 of 1 papers")
+
+
+def test_the_open_window_names_today_so_each_day_gets_a_fresh_answer() -> None:
+    fake = FakeArxiv(
+        [
+            list_records(
+                raw_record("2611.00001", "Breast cancer"), responded="2026-11-28T04:00:00Z"
+            ),
+            list_records(
+                raw_record("2611.00001", "Breast cancer"),
+                raw_record("2611.00002", "Breast cancer"),
+                responded="2026-11-29T04:00:00Z",
+            ),
+        ],
+        cache=True,
+    )
+
+    first = harvester(fake, [], today=date(2026, 11, 28)).window(date(2026, 11, 26), None)
+    second = harvester(fake, [], today=date(2026, 11, 29)).window(date(2026, 11, 26), None)
+
+    assert [request["until"] for request in fake.requests] == ["2026-11-28", "2026-11-29"]
+    assert [document.source_id for document in second.documents] == ["2611.00001", "2611.00002"]
+    assert first.stats.harvest is not None and second.stats.harvest is not None
+    assert (first.stats.harvest.until, second.stats.harvest.until) == (
+        date(2026, 11, 27),
+        date(2026, 11, 28),
+    )
 
 
 def test_busy_answers_wait_for_retry_after_and_rate_limits_pause_five_minutes() -> None:

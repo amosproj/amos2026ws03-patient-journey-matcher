@@ -19,6 +19,16 @@ terms:
   - hepatorenal syndrome
   - transjugular intrahepatic portosystemic shunt
   - liver transplantation
+  - esophageal varices
+  - oesophageal varices
+  - variceal bleeding
+  - acute-on-chronic liver failure
+  - spontaneous bacterial peritonitis
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - MELD score
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

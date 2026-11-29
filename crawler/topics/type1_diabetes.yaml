@@ -16,6 +16,19 @@ terms:
   - juvenile onset diabetes
   - autoimmune diabetes
   - latent autoimmune diabetes in adults
+  - insulin dependent diabetes
+  - islet autoimmunity
+  - diabetic retinopathy
+  - diabetic foot
+  - diabetic neuropathy
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - insulin pump
+  - islet autoantibody
+  - artificial pancreas
+  - Ohio T1DM
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

@@ -49,6 +49,7 @@ __all__ = [
     "link_extractor_from_env",
     "run_requests",
     "source_from_env",
+    "summarize_ids",
 ]
 
 ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
@@ -84,9 +85,6 @@ class CollectionOptions(BaseModel):
     max_retries: int = Field(default=3, ge=0)
     retry_base_delay: float = Field(default=2.0, ge=0)
     retry_max_delay: float = Field(default=60.0, ge=0)
-    rate_limit_pause: float = Field(default=RATE_LIMIT_PAUSE_SECONDS, ge=0)
-    """The wait before retrying a request that arXiv refused with HTTP 429; not capped by
-    `retry_max_delay`."""
     handler_timeout: timedelta = timedelta(minutes=10)
     """Time limit of one request, before `item_timeout` is added for each item."""
     item_timeout: timedelta = timedelta(seconds=10)
@@ -184,16 +182,16 @@ def _queue_request(task: CrawlTask) -> Request:
     )
 
 
-def _summarize_ids(ids: Sequence[str]) -> str:
+def summarize_ids(ids: Sequence[str]) -> str:
     shown = ", ".join(ids[:3])
     return f"{len(ids)} ID(s): {shown}{', ...' if len(ids) > 3 else ''}"
 
 
 def _describe(task: CrawlTask) -> str:
     if task.request is None:
-        return _summarize_ids(task.ids)
+        return summarize_ids(task.ids)
     if task.request.is_lookup:
-        return _summarize_ids(task.request.ids)
+        return summarize_ids(task.request.ids)
     return task.request.seed_label
 
 
@@ -356,7 +354,7 @@ async def run_requests(
         delay = min(delay, settings.retry_max_delay)
         if isinstance(error, ArxivHttpError) and int(error.status) == 429:
             # arXiv's rate limit holds all its users at once; a few seconds do not help.
-            delay = settings.rate_limit_pause
+            delay = RATE_LIMIT_PAUSE_SECONDS
         task = CrawlTask.model_validate(context.request.user_data["task"])
         logger.warning(
             "retry %d of %d in %.0f s: %s %s %s: %s",

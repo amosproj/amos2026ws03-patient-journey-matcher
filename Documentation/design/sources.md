@@ -35,7 +35,7 @@ How the full texts are read: [keyword matching](keyword-matching.md#full-texts).
 - Errors only warn; the record is stored without the link.
 
 **arXiv**
-- The scheduled run (`arxiv-harvest`) reads arXiv's OAI-PMH feed: every record added or changed since a day, new versions included, 1,300 per request. It keeps a paper if its title or abstract has a term of a topic. A term of one word counts only next to a clinical word such as `patients`, an abbreviation only in capitals, so that `depression` in astrophysics and the `Nash` of game theory are left out. The metadata then comes from the search API, 100 papers per request, the licence from the feed.
+- The scheduled run (`arxiv-harvest`) reads arXiv's OAI-PMH feed: every record added or changed since a day, new versions included, 1,300 per request. It keeps a paper if its title or abstract has a term of a topic, or one of its `harvest_terms` such as an examination or a data set ([topic files](../../crawler/README.md#topic-files)). A term of one word, or one named only in the abstract, counts only next to a clinical word such as `patients`, an abbreviation only in capitals, so that `depression` in astrophysics, the `Nash` of game theory and remote teaching "during the COVID-19 pandemic" are left out. The metadata then comes from the search API, 100 papers per request, the licence from the feed.
 - A search (`arxiv`) filters `--since` by the submission date, so new versions of older papers are missed.
 - arXiv answers HTTP 429 to all its clients when it is busy; the crawler waits five minutes before it tries again.
 - References come from Semantic Scholar.

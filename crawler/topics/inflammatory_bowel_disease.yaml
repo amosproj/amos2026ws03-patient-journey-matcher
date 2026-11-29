@@ -13,6 +13,18 @@ terms:
   - Colitis, Ulcerative
   - pouchitis
   - regional enteritis
+  - Crohn
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - fecal calprotectin
+  - faecal calprotectin
+  - vedolizumab
+  - mesalamine
+  - mesalazine
+  - Mayo endoscopic score
+  - UCEIS
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

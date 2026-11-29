@@ -11,6 +11,16 @@ terms:
   - septicaemia
   - blood poisoning
   - post-sepsis syndrome
+  - bacteremia
+  - bacteraemia
+  - bloodstream infection
+  - septic patient
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - PhysioNet Challenge 2019
+  - qSOFA
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

@@ -19,6 +19,14 @@ terms:
   - fundoplication
   - anti-reflux surgery
   - antireflux surgery
+  - heartburn
+  - reflux disease
+  - laryngopharyngeal reflux
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - magnetic sphincter augmentation
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

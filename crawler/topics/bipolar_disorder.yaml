@@ -15,6 +15,16 @@ terms:
   - mania
   - hypomania
   - manic episode
+  - bipolar affective disorder
+  - bipolar illness
+  - bipolar spectrum
+  - manic depressive
+  - cyclothymia
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - mood stabilizer
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

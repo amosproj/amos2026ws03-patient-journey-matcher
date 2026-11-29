@@ -19,6 +19,19 @@ terms:
   - postnatal depression
   - seasonal affective disorder
   - depressive symptoms
+  - major depression
+  - unipolar depression
+  - clinical depression
+  - late-life depression
+  - perinatal depression
+  - antenatal depression
+  - psychotic depression
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - depression detection
+  - Distress Analysis Interview Corpus
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

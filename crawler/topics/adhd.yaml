@@ -10,6 +10,14 @@ terms:
   - Attention Deficit Disorder with Hyperactivity
   - attention deficit disorder
   - hyperkinetic disorder
+  - minimal brain dysfunction
+  - hyperactive child
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - Conners rating scale
+  - atomoxetine
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

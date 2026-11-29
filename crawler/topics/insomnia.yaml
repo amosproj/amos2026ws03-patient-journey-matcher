@@ -10,6 +10,16 @@ terms:
   - Sleep Initiation and Maintenance Disorders
   - CBT-I
   - CBTi
+  - insomnia disorder
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - daridorexant
+  - lemborexant
+  - suvorexant
+  - dual orexin receptor antagonist
+  - sleep restriction therapy
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

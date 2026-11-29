@@ -16,6 +16,19 @@ terms:
   - post-COVID condition
   - post-COVID syndrome
   - post-acute sequelae of SARS-CoV-2
+  - 2019-nCoV
+  - novel coronavirus
+  - Omicron variant
+  - multisystem inflammatory syndrome in children
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - COVIDx
+  - COVID-CT
+  - Paxlovid
+  - nirmatrelvir
+  - BNT162b2
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

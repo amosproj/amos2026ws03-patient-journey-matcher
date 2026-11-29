@@ -15,6 +15,11 @@ terms:
   - MIBC
   - NMIBC
   - UTUC
+  - bladder tumor
+  - bladder tumour
+  - bladder malignancy
+  - urothelial neoplasm
+  - BLCA
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

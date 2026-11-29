@@ -19,6 +19,14 @@ terms:
   - haemodialysis
   - kidney transplantation
   - kidney transplant
+  - ESRD
+  - ESKD
+  - polycystic kidney disease
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - total kidney volume
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

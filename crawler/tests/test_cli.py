@@ -1402,8 +1402,8 @@ def test_arxiv_harvest_stores_each_month_as_a_run_of_the_topics_with_terms(
 ) -> None:
     fake = FakeHarvest(
         [
-            harvested(*OCTOBER, documents=[preprint()]),
             harvested(date(2026, 11, 1), date(2026, 11, 27)),
+            harvested(*OCTOBER, documents=[preprint()]),
         ]
     )
     fake.install(monkeypatch)
@@ -1415,21 +1415,22 @@ def test_arxiv_harvest_stores_each_month_as_a_run_of_the_topics_with_terms(
     assert fake.calls == ["prepare", "window", "save", "window", "save"]
     assert fake.topics == ["demo_topic"]
     assert fake.start == date(2005, 9, 16)
-    assert [(start, until) for start, until, _budget in fake.read] == [OCTOBER, NOVEMBER]
+    # The current month first: months that keep failing cannot hold up the new papers.
+    assert [(start, until) for start, until, _budget in fake.read] == [NOVEMBER, OCTOBER]
     assert [(run.source, run.topics, run.arguments) for run in fake.runs] == [
         (SourceName.ARXIV, ["demo_topic"], argv),
         (SourceName.ARXIV, ["demo_topic"], argv),
     ]
     assert fake.expire == [False, True]
     assert [json.loads(line)["id"] for line in output.out.splitlines()] == ["arxiv:2611.00001"]
-    assert "window 1 of 2: 2026-10-01 to 2026-10-31" in output.err
-    assert "window 2 of 2: 2026-11-01 to today" in output.err
+    assert "window 1 of 2: 2026-11-01 to today" in output.err
+    assert "window 2 of 2: 2026-10-01 to 2026-10-31" in output.err
     assert (
         "1300 record(s) read (0 deleted), 1 with a topic term; complete up to 2026-10-31"
         in output.err
     )
     assert "looked up 1 paper(s): 1 returned, 0 not returned by arXiv" in output.err
-    assert "stored (run 1): 1 new, 0 changed, 0 unchanged" in output.err
+    assert "stored (run 2): 1 new, 0 changed, 0 unchanged" in output.err
 
 
 def test_arxiv_harvest_since_auto_goes_on_two_days_before_the_complete_months_end(
@@ -1458,7 +1459,7 @@ def test_arxiv_harvest_since_auto_reads_the_gaps_again(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     fake = FakeHarvest(
-        [harvested(*SEPTEMBER), harvested(date(2026, 11, 18), date(2026, 11, 27))],
+        [harvested(date(2026, 11, 18), date(2026, 11, 27)), harvested(*SEPTEMBER)],
         windows=[[SEPTEMBER], [(date(2026, 11, 18), None)]],
         complete={
             "demo_topic": [
@@ -1472,6 +1473,10 @@ def test_arxiv_harvest_since_auto_reads_the_gaps_again(
     assert main(["arxiv-harvest", *topic_files(tmp_path), "--since", "auto", "--store"]) == 0
 
     assert fake.ranges == [SEPTEMBER, (date(2026, 11, 18), None)]
+    assert [(start, until) for start, until, _budget in fake.read] == [
+        (date(2026, 11, 18), None),
+        SEPTEMBER,
+    ]
     assert (
         "since auto: 2026-11-18; 1 gap(s) read again: 2026-09-01 to 2026-09-30"
         in capsys.readouterr().err
@@ -1495,8 +1500,8 @@ def test_a_failed_month_does_not_hold_up_the_later_ones(
 ) -> None:
     fake = FakeHarvest(
         [
-            harvested(*OCTOBER, failures=[lookup_failure()]),
-            harvested(date(2026, 11, 1), date(2026, 11, 27)),
+            harvested(date(2026, 11, 1), date(2026, 11, 27), failures=[lookup_failure()]),
+            harvested(*OCTOBER),
         ]
     )
     fake.install(monkeypatch)

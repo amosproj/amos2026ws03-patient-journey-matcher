@@ -17,6 +17,16 @@ terms:
   - uropathogenic Escherichia coli
   - uropathogenic E. coli
   - UPEC
+  - rUTI
+  - uropathogenic
+  - uropathogen
+  - kidney infection
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - pivmecillinam
+  - methenamine hippurate
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

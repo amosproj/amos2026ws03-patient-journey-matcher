@@ -13,6 +13,20 @@ terms:
   - Asperger's syndrome
   - Child Development Disorders, Pervasive
   - pervasive developmental disorder
+  - autism spectrum
+  - autistic child
+  - autistic adult
+  - autistic people
+  - autistic person
+  - autistic individual
+  - autistic user
+  - children with autism
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - Saliency4ASD
+  - Simons Simplex Collection
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

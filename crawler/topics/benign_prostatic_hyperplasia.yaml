@@ -19,6 +19,15 @@ terms:
   - HoLEP
   - prostatic artery embolization
   - prostatic artery embolisation
+  - prostate enlargement
+  - prostatic hypertrophy
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - aquablation
+  - holmium laser enucleation
+  - prostatic urethral lift
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

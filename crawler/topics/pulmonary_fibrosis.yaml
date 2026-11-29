@@ -17,6 +17,16 @@ terms:
   - non-specific interstitial pneumonia
   - hypersensitivity pneumonitis
   - Alveolitis, Extrinsic Allergic
+  - fibrotic lung disease
+  - diffuse parenchymal lung disease
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - pirfenidone
+  - traction bronchiectasis
+  - interstitial lung abnormality
+  - interstitial lung abnormalities
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

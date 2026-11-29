@@ -11,6 +11,17 @@ terms:
   - left atrial appendage
   - pulmonary vein isolation
 
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - CHA2DS2-VASc
+  - atrial remodeling
+  - atrial remodelling
+  - Cox maze
+  - CinC Challenge 2017
+  - PhysioNet Challenge 2017
+  - Computing in Cardiology Challenge 2017
+
 # PubMed, arXiv and Zenodo search queries.
 queries:
   # Disease

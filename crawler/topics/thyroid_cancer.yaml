@@ -10,6 +10,20 @@ terms:
   - thyroid microcarcinoma
   - cancer of the thyroid
   - carcinoma of the thyroid
+  - thyroid tumor
+  - thyroid tumour
+  - thyroid malignancy
+  - papillary thyroid
+  - radioiodine-refractory
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - thyroid nodule
+  - TI-RADS
+  - thyroid ultrasound
+  - TN5000
+  - TN-SCUI
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

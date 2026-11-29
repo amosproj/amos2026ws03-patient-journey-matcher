@@ -16,6 +16,15 @@ terms:
   - other specified feeding or eating disorder
   - OSFED
   - disordered eating
+  - anorexic
+  - bulimic
+  - orthorexia
+  - night eating syndrome
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - SCOFF
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

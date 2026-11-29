@@ -9,6 +9,15 @@ terms:
   - atopic eczema
   - atopic neurodermatitis
   - eczema
+  - atopic march
+  - eczematous
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - SCORAD
+  - tralokinumab
+  - lebrikizumab
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

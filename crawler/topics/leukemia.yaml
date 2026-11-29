@@ -17,6 +17,19 @@ terms:
   - Precursor Cell Lymphoblastic Leukemia-Lymphoma
   - Leukemia, Lymphocytic, Chronic, B-Cell
   - Leukemia, Myelogenous, Chronic, BCR-ABL Positive
+  - myeloid leukemia
+  - myeloid leukaemia
+  - lymphoblastic leukemia
+  - lymphoblastic leukaemia
+  - lymphocytic leukemia
+  - lymphocytic leukaemia
+  - promyelocytic leukemia
+  - acute leukemia
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - ALL-IDB
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

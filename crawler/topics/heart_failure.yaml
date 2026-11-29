@@ -17,6 +17,13 @@ terms:
   - left ventricular assist device
   - LVAD
   - heart-assist device
+  - reduced ejection fraction
+  - preserved ejection fraction
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - ventricular assist device
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

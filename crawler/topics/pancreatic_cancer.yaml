@@ -15,6 +15,13 @@ terms:
   - pancreatic neuroendocrine tumor
   - pancreatic neuroendocrine tumour
   - pancreatic neuroendocrine neoplasm
+  - pancreatic tumor
+  - pancreatic tumour
+  - pancreatic malignancy
+  - pancreatic ductal carcinoma
+  - intraductal papillary mucinous neoplasm
+  - IPMN
+  - pancreatic intraepithelial neoplasia
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

@@ -19,6 +19,25 @@ terms:
   - hypopharyngeal cancer
   - nasopharyngeal carcinoma
   - salivary gland cancer
+  - oral squamous cell carcinoma
+  - OSCC
+  - head and neck tumor
+  - head and neck tumour
+  - tongue cancer
+  - laryngeal carcinoma
+  - oropharyngeal carcinoma
+  - nasopharyngeal cancer
+  - oral leukoplakia
+  - oral potentially malignant disorder
+  - OPMD
+  - oral submucous fibrosis
+  - HNSC
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - RADCURE
+  - NDB-UFES
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

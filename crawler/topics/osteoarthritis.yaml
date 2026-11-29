@@ -20,6 +20,12 @@ terms:
   - Arthroplasty, Replacement, Knee
   - Arthroplasty, Replacement, Hip
 
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - OAI-ZIB
+  - Heberden's node
+
 # PubMed, arXiv and Zenodo search queries.
 queries:
   # Disease
