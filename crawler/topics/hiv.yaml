@@ -12,11 +12,11 @@ terms:
   - acquired immunodeficiency syndrome
   - AIDS-related opportunistic infection
   - antiretroviral therapy
-  - AIDS
 
 # arXiv harvest only: what papers name instead of the disease, such as an examination or a
 # data set; too broad for the filter of cited papers.
 harvest_terms:
+  - AIDS
   - antiretroviral
   - dolutegravir
   - integrase inhibitor

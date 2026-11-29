@@ -153,9 +153,10 @@ StandardOutput=null
 StandardError=journal
 UNIT
 # Daily in UTC, a few minutes apart; PubMed in NCBI's off-peak hours (21:00-05:00 US Eastern);
-# arXiv after its nightly update, which follows the announcements at 20:00 US Eastern: records
-# that change while the feed is read can shift its pages.
-for entry in pubmed=03:00 arxiv=04:00 zenodo=00:10 youtube=00:30 podcast=00:20; do
+# arXiv after its nightly update, which follows the announcements at 20:00 US Eastern (records
+# that change while the feed is read can shift its pages), and after midnight US Eastern, when
+# its manual says the search API gets the new papers.
+for entry in pubmed=03:00 arxiv=05:30 zenodo=00:10 youtube=00:30 podcast=00:20; do
   name=${entry%%=*}
   timer "crawler-$name" "*-*-* ${entry#*=}:00 UTC" "crawler@$name.service" "Daily $name crawl"
 done

@@ -79,7 +79,7 @@ arXiv is harvested instead (`arxiv-harvest`): each run reads the papers that arX
 | Source | Starts (UTC) | Results per run | Bound by |
 |---|---|---|---|
 | PubMed | 03:00 | 50 per query | NCBI: 3 requests/s, 5 with our key; large jobs between 21:00 and 05:00 US Eastern |
-| arXiv | 04:00 | Every paper added or changed since the last run that has a term of a topic | 1 request every 3 s; the first run reads all of arXiv (3.3 million records) in about four hours. After arXiv's nightly update, so no record changes while the feed is read |
+| arXiv | 05:30 | Every paper added or changed since the last run that has a term of a topic | 1 request every 3 s; the first run reads all of arXiv (3.3 million records) in about four hours. After arXiv's nightly update of the feed and after midnight US Eastern, when the search API gets the new papers according to its manual |
 | Zenodo | 00:10 | 25 per query (one page) | 30 searches a minute |
 | YouTube | 00:30 | 50 per channel | 10,000 quota units a day. Stored videos expire after 30 days unless a run refreshes them, so it must run at least every 14 days |
 | Podcasts | 00:20 | 100 per feed | One request per feed and day |

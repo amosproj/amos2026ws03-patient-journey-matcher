@@ -246,8 +246,8 @@ class HarvestStats(BaseModel):
     start: date
     """The first datestamp (day of the last change) of the window."""
     until: date | None = None
-    """The last day the window read completely; None if it did not get through. `--since auto`
-    continues from the gap-free run of such windows that starts with arXiv's first datestamp."""
+    """The last day the window read completely; None if it did not get through. From these days
+    `--since auto` works out what is left to read (`store.harvest_ranges`)."""
     records: int = 0
     deleted: int = 0
     matched: int = 0

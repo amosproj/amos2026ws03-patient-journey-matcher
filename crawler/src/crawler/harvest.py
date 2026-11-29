@@ -67,9 +67,6 @@ RETRY_BASE_DELAY = 30.0
 """The wait before the first retry after a network or server error; it doubles each time."""
 MAX_RETRY_AFTER = 600.0
 """The longest `Retry-After` that is waited for; OAI-PMH sends it with HTTP 503 when busy."""
-BAD_TOKEN_RESTARTS = 2
-"""How often a window starts again when arXiv no longer accepts its resumption token. Tokens
-expire at midnight UTC, so a window read across it needs one restart."""
 MISSING_TOLERATED = 2
 """Papers of the feed that the search API may still leave out of a window after it was asked
 again, plus one in 200 of the window's papers; such papers are withdrawn or not in the API yet.
@@ -266,11 +263,12 @@ class TopicMatcher:
                     continue
                 words = normalized.split()
                 written = text.strip()
-                capitals = (
-                    re.compile(rf"(?<![A-Za-z0-9]){re.escape(written)}s?(?![A-Za-z0-9])")
-                    if _is_abbreviation(written)
-                    else None
-                )
+                capitals: re.Pattern[str] | None = None
+                if _is_abbreviation(written):
+                    # Between its parts whatever the word check reads as a space: `MDR-TB` is
+                    # also written `MDR TB` or with another dash.
+                    parts = r"[\W_]+".join(map(re.escape, written.replace("-", " ").split()))
+                    capitals = re.compile(rf"(?<![A-Za-z0-9]){parts}s?(?![A-Za-z0-9])")
                 term = _Term(topic.id, text, normalized, order, len(words) == 1, capitals)
                 order += 1
                 keys = [words[0], f"{words[0]}s", f"{words[0]}es"] if len(words) == 1 else words[:1]
@@ -461,32 +459,17 @@ class Harvester:
 
     def _read_feed(self, window: _Window) -> None:
         today = self._today()
-        first: dict[str, str] = {
+        parameters: dict[str, str] = {
             "verb": "ListRecords",
             "metadataPrefix": METADATA_PREFIX,
             "from": window.start.isoformat(),
             # Today for the open window too: with a URL of its own each day, the answer is fresh.
             "until": (window.until or today).isoformat(),
         }
-        parameters = first
-        restarts = 0
         while window.take_request():
             try:
                 page = self._call(partial(self._page, parameters), f"harvest arxiv {window.label}")
             except _Failed as failed:
-                if (
-                    isinstance(failed.error, OaiError)
-                    and failed.error.code == "badResumptionToken"
-                    and restarts < BAD_TOKEN_RESTARTS
-                ):
-                    restarts += 1
-                    logger.warning(
-                        "arXiv refused the resumption token: reading %s again", window.label
-                    )
-                    window.stats.finished_requests += 1
-                    window.harvest = HarvestStats(start=window.start)
-                    parameters = first
-                    continue
                 window.fail("harvest", window.label, failed)
                 return
             window.stats.finished_requests += 1

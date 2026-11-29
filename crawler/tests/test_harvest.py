@@ -216,6 +216,14 @@ def test_an_abbreviation_counts_only_in_capitals() -> None:
     }
 
 
+def test_an_abbreviation_with_a_hyphen_counts_with_a_space_or_another_dash_too() -> None:
+    matcher = TopicMatcher([topic("tuberculosis", "tuberculosis", "MDR-TB")])
+
+    for title in ("MDR-TB outcomes", "MDR TB outcomes", "MDR\u2011TB outcomes"):
+        assert matcher.match(title, "") == {"tuberculosis": "MDR-TB"}
+    assert matcher.match("Mdr-tb outcomes", "") == {}
+
+
 def test_harvest_terms_find_papers_that_do_not_name_the_disease() -> None:
     breast = Topic(
         id="breast_cancer",
@@ -601,28 +609,6 @@ def test_characters_that_xml_forbids_are_dropped_instead_of_breaking_the_page() 
     [record] = parse_page(page).records
 
     assert record.abstract == "Formfeed and A"
-
-
-def test_a_rejected_resumption_token_reads_the_window_again() -> None:
-    first_page = list_records(raw_record("2611.00001", "Breast cancer"), token="expired")
-    fake = FakeArxiv(
-        [
-            first_page,
-            oai_error("badResumptionToken"),
-            first_page,
-            list_records(raw_record("2611.00002", "Breast cancer")),
-        ]
-    )
-
-    result = harvester(fake, []).window(date(2026, 11, 1), None)
-
-    assert result.ok
-    assert fake.requests[2] == fake.requests[0]
-    assert result.stats.harvest is not None
-    assert result.stats.harvest.records == 2
-    # The refused token counts as a request too: three pages, the refusal, one lookup.
-    assert result.stats.harvest.requests == result.stats.finished_requests == 5
-    assert fake.lookups == [["2611.00001", "2611.00002"]]
 
 
 def test_a_failed_lookup_fails_the_window_but_keeps_the_other_papers() -> None:

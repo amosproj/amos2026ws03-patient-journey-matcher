@@ -9,7 +9,7 @@ Open preprint server, over 3 M articles, metadata CC0. Licence per paper: a thir
 | Endpoint | Auth | Limit |
 |---|---|---|
 | Query API `https://export.arxiv.org/api/query` (Atom) | none | 1 req per 3 s, one connection, shared with OAI-PMH across all machines; 2,000 per page, 30,000 per query |
-| OAI-PMH `https://oaipmh.arxiv.org/oai` (replaced `export.arxiv.org/oai2`, 03.2025) | none | Same budget. Only API with the licence. 1,300 records per `ListRecords` answer; resumption tokens expire at midnight UTC |
+| OAI-PMH `https://oaipmh.arxiv.org/oai` (replaced `export.arxiv.org/oai2`, 03.2025) | none | Same budget. Only API with the licence. 1,300 records per `ListRecords` answer. A resumption token is only the query plus an offset: its `expirationDate` is not enforced (tested 2026-11-29) |
 | `https://arxiv.org/html/{id}v{n}`, `/pdf/{id}v{n}` | none | `Crawl-delay: 15`; `/src`, `/e-print` disallowed |
 | Semantic Scholar `https://api.semanticscholar.org/graph/v1/paper/ARXIV:{id}/references` | `x-api-key` | 1 req/s with a new key |
 
