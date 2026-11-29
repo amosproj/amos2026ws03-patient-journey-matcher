@@ -26,7 +26,6 @@ terms:
 harvest_terms:
   - HBsAg
   - sofosbuvir
-  - direct-acting antiviral
   - entecavir
 
 # PubMed, arXiv and Zenodo search queries.
