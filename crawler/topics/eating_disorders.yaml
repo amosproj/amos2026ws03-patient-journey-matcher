@@ -16,6 +16,17 @@ terms:
   - other specified feeding or eating disorder
   - OSFED
   - disordered eating
+  - anorexic
+  - bulimic
+  - orthorexia
+  - night eating syndrome
+  - rumination disorder
+  - diabulimia
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - SCOFF
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -32,6 +43,7 @@ queries:
   - eating disorders in men
   - eating disorders type 1 diabetes
   - eating disorders pregnancy
+  - eating disorders in children
   # Diagnosis and screening
   - eating disorder screening
   - eating disorder diagnosis
@@ -62,6 +74,7 @@ queries:
   - eating disorder peer support
   - anorexia nervosa long-term outcomes
   - eating disorder transition adult services
+  - eating disorders bone health
 
 # YouTube channels.
 channels:

@@ -1,0 +1,104 @@
+# Seeds for one disease area. Schema: crawler/README.md#topic-files
+id: menopause
+label: Menopause
+
+# A cited paper is kept only if one of these terms is in its title, abstract or keywords.
+terms:
+  - menopause
+  - perimenopause
+  - menopausal transition
+  - menopausal symptoms
+  - menopausal hormone therapy
+  - vasomotor symptoms
+  - hot flash
+  - hot flush
+  - genitourinary syndrome of menopause
+  - vulvovaginal atrophy
+  - premature ovarian insufficiency
+  - primary ovarian insufficiency
+  - premature menopause
+  - Menopause, Premature
+  - early menopause
+  - surgical menopause
+  - climacteric syndrome
+
+# PubMed, arXiv and Zenodo search queries.
+queries:
+  # Disease
+  - menopause
+  - perimenopause
+  - menopausal transition
+  - early menopause
+  - premature ovarian insufficiency
+  - surgical menopause
+  - menopausal symptoms
+  - genitourinary syndrome of menopause
+  - menopause cardiovascular risk
+  - menopause bone loss
+  - menopause sleep disturbance
+  - menopause depression
+  - menopause cognition
+  - menopause weight gain
+  - menopause cancer survivors
+  # Diagnosis and screening
+  - menopause diagnosis
+  - menopause follicle-stimulating hormone
+  - menopause anti-Mullerian hormone
+  - menopause symptom assessment
+  # Treatment
+  - menopausal hormone therapy
+  - menopausal hormone therapy breast cancer risk
+  - menopausal hormone therapy cardiovascular disease
+  - menopause transdermal estradiol
+  - menopause vaginal estrogen
+  - vasomotor symptoms fezolinetant
+  - vasomotor symptoms elinzanetant
+  - vasomotor symptoms non-hormonal treatment
+  - menopause cognitive behavioral therapy
+  - menopause testosterone therapy
+  - premature ovarian insufficiency hormone replacement therapy
+  # Living with
+  - menopause quality of life
+  - menopause workplace
+  - menopause physical activity
+  - menopause diet
+  - menopause sexual function
+  - menopause self-management
+  - menopause patient education
+
+# YouTube channels.
+channels:
+  - name: The Menopause Society
+    url: https://www.youtube.com/channel/UCRMvu8ucdVpLhaFQ6HRAVBg
+  - name: British Menopause Society (BMS)
+    url: https://www.youtube.com/channel/UCz9m2gNQgI-2QCawAzgWC7w
+  - name: International Menopause Society (IMS)
+    url: https://www.youtube.com/channel/UC-4OHO-C2exmMFhKwVFgX6A
+  - name: European Menopause and Andropause Society (EMAS)
+    url: https://www.youtube.com/channel/UCOQj115TKWCORe6-wdu4brg
+  - name: National Menopause Foundation (NMF)
+    url: https://www.youtube.com/channel/UCnupevtolZd4rax5wgrA1FA
+
+# Podcast feeds. `key` is part of every episode ID: keep it stable, never reuse it.
+podcasts:
+  - key: ims_podcast
+    name: International Menopause Society Podcast
+    url: https://feed.podbean.com/internationalmenopausesociety/feed.xml
+    publisher: International Menopause Society (IMS)
+    audience: clinicians
+    language: en
+    trusted_because: Interviews with menopause experts from the IMS, the international professional society for menopause and midlife health; many episodes come in a version for women.
+  - key: emas_podcast_series
+    name: EMAS Podcast Series
+    url: https://rss.buzzsprout.com/2006490.rss
+    publisher: European Menopause and Andropause Society (EMAS)
+    audience: clinicians
+    language: en
+    trusted_because: Official podcast of EMAS, the European society behind the journal Maturitas, on menopause care; newest episode September 2025.
+  - key: nmf_positive_pause
+    name: The Positive Pause
+    url: https://rss.buzzsprout.com/536251.rss
+    publisher: National Menopause Foundation (NMF)
+    audience: patients
+    language: en
+    trusted_because: Official podcast of the National Menopause Foundation, a US non-profit, on the transition to and through menopause.

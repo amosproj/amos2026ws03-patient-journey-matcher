@@ -16,6 +16,13 @@ terms:
   - pulmonary emphysema
   - chronic bronchitis
   - Bronchitis, Chronic
+  - alpha 1 antitrypsin deficiency
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - lung volume reduction
+  - SPIROMICS
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -28,6 +35,8 @@ queries:
   - alpha-1 antitrypsin deficiency emphysema
   - COPD never smokers
   - early COPD
+  - COPD cardiovascular disease
+  - COPD pulmonary hypertension
   # Diagnosis and screening
   - COPD diagnosis
   - COPD spirometry
@@ -53,6 +62,7 @@ queries:
   - COPD lung transplantation
   - COPD smoking cessation
   - COPD vaccination
+  - COPD RSV vaccination
   # Living with
   - COPD pulmonary rehabilitation
   - COPD self-management

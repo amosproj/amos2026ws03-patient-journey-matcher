@@ -9,6 +9,15 @@ terms:
   - atopic eczema
   - atopic neurodermatitis
   - eczema
+  - atopic march
+  - eczematous
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - SCORAD
+  - tralokinumab
+  - lebrikizumab
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -24,6 +33,7 @@ queries:
   - atopic dermatitis atopic march
   - atopic dermatitis skin infections
   - hand eczema
+  - atopic dermatitis pregnancy
   # Diagnosis and screening
   - atopic dermatitis diagnosis
   - atopic dermatitis severity EASI SCORAD
@@ -48,6 +58,10 @@ queries:
   - atopic dermatitis baricitinib
   - atopic dermatitis ciclosporin
   - atopic dermatitis methotrexate
+  - atopic dermatitis nemolizumab
+  - atopic dermatitis roflumilast cream
+  - atopic dermatitis difamilast
+  - hand eczema delgocitinib
   # Living with
   - atopic dermatitis quality of life
   - atopic dermatitis sleep

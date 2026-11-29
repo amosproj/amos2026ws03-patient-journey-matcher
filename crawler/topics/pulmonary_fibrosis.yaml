@@ -6,7 +6,6 @@ label: Pulmonary fibrosis
 terms:
   - pulmonary fibrosis
   - idiopathic pulmonary fibrosis
-  - IPF
   - lung fibrosis
   - fibrosing alveolitis
   - interstitial lung disease
@@ -17,6 +16,17 @@ terms:
   - non-specific interstitial pneumonia
   - hypersensitivity pneumonitis
   - Alveolitis, Extrinsic Allergic
+  - fibrotic lung disease
+  - diffuse parenchymal lung disease
+  - extrinsic allergic alveolitis
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - pirfenidone
+  - traction bronchiectasis
+  - interstitial lung abnormality
+  - interstitial lung abnormalities
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -33,6 +43,8 @@ queries:
   - idiopathic pulmonary fibrosis acute exacerbation
   - combined pulmonary fibrosis and emphysema
   - post-COVID pulmonary fibrosis
+  - pulmonary fibrosis pulmonary hypertension
+  - pulmonary fibrosis older adults
   # Diagnosis and screening
   - idiopathic pulmonary fibrosis diagnosis
   - interstitial lung disease HRCT
@@ -48,6 +60,7 @@ queries:
   - idiopathic pulmonary fibrosis antifibrotic therapy
   - pulmonary fibrosis nintedanib
   - pulmonary fibrosis pirfenidone
+  - pulmonary fibrosis nerandomilast
   - interstitial lung disease mycophenolate
   - interstitial lung disease rituximab
   - pulmonary fibrosis lung transplantation

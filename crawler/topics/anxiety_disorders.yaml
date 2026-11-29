@@ -17,7 +17,18 @@ terms:
   - separation anxiety
   - panic attack
   - obsessive-compulsive disorder
-  - OCD
+  - social anxiety
+  - obsessive compulsive
+  - health anxiety
+  - body dysmorphic disorder
+  - hoarding disorder
+  - trichotillomania
+  - selective mutism
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - virtual reality exposure therapy
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -33,6 +44,7 @@ queries:
   - anxiety disorders older adults
   - panic attacks
   - obsessive-compulsive disorder
+  - anxiety disorders pregnancy
   # Diagnosis and screening
   - anxiety disorder screening
   - anxiety disorder diagnosis
@@ -58,6 +70,7 @@ queries:
   - OCD exposure response prevention
   - OCD SSRI
   - anxiety disorder physical activity
+  - anxiety disorders benzodiazepines
   # Living with
   - anxiety disorder relapse prevention
   - anxiety disorder self-help

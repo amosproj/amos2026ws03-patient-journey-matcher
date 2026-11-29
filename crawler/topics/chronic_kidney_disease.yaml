@@ -19,6 +19,16 @@ terms:
   - haemodialysis
   - kidney transplantation
   - kidney transplant
+  - ESRD
+  - ESKD
+  - polycystic kidney disease
+  - chronic renal disease
+  - chronic renal insufficiency
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - total kidney volume
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -33,12 +43,16 @@ queries:
   - chronic kidney disease cardiovascular risk
   - chronic kidney disease anemia
   - CKD mineral bone disorder
+  - chronic kidney disease IgA nephropathy
+  - chronic kidney disease children
   # Diagnosis and screening
   - chronic kidney disease screening
   - chronic kidney disease eGFR
   - chronic kidney disease albuminuria
   - chronic kidney disease cystatin C
   - chronic kidney disease risk prediction
+  - chronic kidney disease staging
+  - chronic kidney disease kidney biopsy
   # Treatment
   - chronic kidney disease SGLT2 inhibitors
   - chronic kidney disease finerenone
@@ -56,6 +70,7 @@ queries:
   - kidney transplant immunosuppression
   - kidney transplant rejection
   - living donor kidney transplant
+  - chronic kidney disease conservative management
   # Living with
   - chronic kidney disease diet
   - chronic kidney disease exercise

@@ -19,6 +19,24 @@ terms:
   - hypopharyngeal cancer
   - nasopharyngeal carcinoma
   - salivary gland cancer
+  - oral squamous cell carcinoma
+  - OSCC
+  - head and neck tumor
+  - head and neck tumour
+  - tongue cancer
+  - laryngeal carcinoma
+  - oropharyngeal carcinoma
+  - nasopharyngeal cancer
+  - oral leukoplakia
+  - oral potentially malignant disorder
+  - oral submucous fibrosis
+  - HNSC
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - RADCURE
+  - NDB-UFES
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -56,6 +74,7 @@ queries:
   - laryngeal cancer laryngectomy
   - nasopharyngeal carcinoma toripalimab
   - nasopharyngeal carcinoma induction chemotherapy
+  - salivary gland cancer treatment
   # Living with
   - head and neck cancer dysphagia
   - head and neck cancer rehabilitation
@@ -66,6 +85,10 @@ queries:
   - head and neck cancer trismus
   - head and neck cancer depression
   - head and neck cancer survivorship
+  - head and neck cancer quality of life
+  - head and neck cancer follow-up
+  - head and neck cancer palliative care
+  - head and neck cancer nutrition
 
 # YouTube channels.
 channels:

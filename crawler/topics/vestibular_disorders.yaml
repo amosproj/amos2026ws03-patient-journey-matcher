@@ -1,0 +1,79 @@
+# Seeds for one disease area. Schema: crawler/README.md#topic-files
+id: vestibular_disorders
+label: Vertigo and vestibular disorders
+
+# A cited paper is kept only if one of these terms is in its title, abstract or keywords.
+terms:
+  - vertigo
+  - benign paroxysmal positional vertigo
+  - BPPV
+  - Meniere's disease
+  - Menieres disease
+  - Meniere disease
+  - Ménière's disease
+  - vestibular neuritis
+  - labyrinthitis
+  - persistent postural-perceptual dizziness
+  - vestibular disorder
+  - vestibular dysfunction
+  - bilateral vestibulopathy
+  - vestibular migraine
+
+# PubMed, arXiv and Zenodo search queries.
+queries:
+  # Disease
+  - vertigo
+  - dizziness older adults
+  - benign paroxysmal positional vertigo
+  - Meniere's disease
+  - vestibular neuritis
+  - persistent postural-perceptual dizziness
+  - bilateral vestibulopathy
+  - superior canal dehiscence syndrome
+  - dizziness emergency department
+  - vestibular disorders falls
+  # Diagnosis and screening
+  - vertigo diagnosis
+  - video head impulse test
+  - HINTS examination
+  - Dix-Hallpike test
+  - vestibular evoked myogenic potentials
+  - dizziness stroke misdiagnosis
+  # Treatment
+  - vestibular rehabilitation
+  - benign paroxysmal positional vertigo canalith repositioning
+  - Epley maneuver
+  - Meniere's disease betahistine
+  - Meniere's disease intratympanic steroids
+  - Meniere's disease intratympanic gentamicin
+  - vestibular neuritis corticosteroids
+  - persistent postural-perceptual dizziness treatment
+  - vestibular suppressants
+  # Living with
+  - vertigo quality of life
+  - dizziness anxiety
+  - vestibular disorders work
+  - Meniere's disease hearing loss
+  - dizziness fall prevention
+
+# YouTube channels.
+channels:
+  - name: Vestibular Disorders Association (VeDA)
+    url: https://www.youtube.com/channel/UCn-Qx6uwbpZLmggujp9hHfw
+
+# Podcast feeds. `key` is part of every episode ID: keep it stable, never reuse it.
+podcasts:
+  - key: veda_icu_vestibular_conversations
+    name: ICU - "I See You" - Vestibular Conversations
+    url: https://rss.buzzsprout.com/2043897.rss
+    publisher: Vestibular Disorders Association (VeDA)
+    audience: patients
+    language: en
+    trusted_because: Podcast of VeDA, the US patient organisation for vestibular disorders, in which patients and health professionals talk about dizziness, vertigo and balance care.
+  - key: veda_making_vestibular_visible
+    name: Making Vestibular Visible
+    url: https://rss.buzzsprout.com/2062797.rss
+    publisher: Vestibular Disorders Association (VeDA)
+    audience: patients
+    language: en
+    trusted_because: Podcast of VeDA, the US patient organisation for vestibular disorders, with recordings of its live conversations on vestibular disorders.

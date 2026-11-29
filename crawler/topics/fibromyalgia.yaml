@@ -8,7 +8,14 @@ terms:
   - fibromyalgic
   - fibrositis
   - chronic widespread pain
-  - nociplastic pain
+  - fibromyositis
+  - fibro fog
+  - chronic widespread musculoskeletal pain
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - widespread pain index
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -22,6 +29,8 @@ queries:
   - fibromyalgia pathophysiology
   - fibromyalgia comorbidities
   - fibromyalgia prevalence
+  - fibromyalgia cognitive dysfunction
+  - fibromyalgia older adults
   # Diagnosis and screening
   - fibromyalgia diagnosis
   - fibromyalgia classification criteria
@@ -45,6 +54,7 @@ queries:
   - fibromyalgia milnacipran
   - fibromyalgia cyclobenzaprine
   - fibromyalgia multidisciplinary treatment
+  - fibromyalgia sublingual cyclobenzaprine
   # Living with
   - fibromyalgia self-management
   - fibromyalgia quality of life

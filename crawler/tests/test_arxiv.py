@@ -163,6 +163,21 @@ def test_lookup_keeps_results_when_arxiv_leaves_out_unknown_ids() -> None:
     assert {document.version for document in documents} == {"2"}
 
 
+def test_a_search_asks_for_no_more_results_than_it_keeps() -> None:
+    client = FakeClient(found=set())
+    client.page_size = 100
+    scraper = ArxivScraper(client=client, licences=False)
+
+    scraper.scrape(ScrapeRequest(source=SourceName.ARXIV, query="prostate cancer", max_results=3))
+    assert client.page_size == 3
+
+    scraper.scrape(ScrapeRequest(source=SourceName.ARXIV, ids=["2610.00001"]))
+    assert client.page_size == 100
+
+    scraper.scrape(ScrapeRequest(source=SourceName.ARXIV, query="prostate", max_results=500))
+    assert client.page_size == 100
+
+
 def test_lookup_asks_for_at_most_100_ids_per_query() -> None:
     ids = [f"2610.{number:05d}" for number in range(250)]
     client = FakeClient(found=set(ids))

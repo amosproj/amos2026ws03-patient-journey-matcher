@@ -10,11 +10,22 @@ terms:
   - sleep apnoea
   - Sleep Apnea, Obstructive
   - Sleep Apnea Syndromes
-  - OSA
   - OSAS
   - OSAHS
   - sleep disordered breathing
   - sleep related breathing disorder
+  - apnea hypopnea
+  - apnoea hypopnoea
+  - obstructive apnea
+  - obstructive apnoea
+  - upper airway resistance syndrome
+  - obesity hypoventilation syndrome
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - STOP-Bang
+  - Apnea-ECG
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -29,6 +40,8 @@ queries:
   - obstructive sleep apnea cardiovascular disease
   - obstructive sleep apnea hypertension
   - obstructive sleep apnea atrial fibrillation
+  - sleep apnea older adults
+  - sleep apnea cognitive impairment
   # Diagnosis and screening
   - sleep apnea diagnosis
   - sleep apnea polysomnography

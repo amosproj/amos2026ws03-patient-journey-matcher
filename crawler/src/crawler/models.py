@@ -17,7 +17,7 @@ from crawler.queries import query_words, raw_query_error
 MAX_RESULTS = 10_000
 """Upper bound of `max_results`, the results of one seed request."""
 PublishedPrecision = Literal["day", "month", "year"]
-RequestKind = Literal["search", "channel", "lookup", "references"]
+RequestKind = Literal["search", "channel", "lookup", "references", "harvest"]
 ContentType = Literal[
     "journal_article",
     "preprint",
@@ -80,7 +80,8 @@ class PodcastFeed(BaseModel):
 
 
 class QueryProvenance(BaseModel):
-    """The record was returned by a seed search or channel listing."""
+    """The record was returned by a seed search or channel listing, or an arXiv harvest found
+    this term of the topic in its title or abstract."""
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
@@ -239,6 +240,36 @@ class RequestFailure(BaseModel):
     retryable: bool
 
 
+class HarvestStats(BaseModel):
+    """What one window of an arXiv harvest read from the OAI-PMH feed."""
+
+    start: date
+    """The first datestamp (day of the last change) of the window."""
+    until: date | None = None
+    """The last day the window read completely; None if it did not get through. From these days
+    `--since auto` works out what is left to read (`store.harvest_ranges`)."""
+    records: int = 0
+    deleted: int = 0
+    matched: int = 0
+    """Records with a term of a topic in their title or abstract."""
+    requests: int = 0
+    """Requests of the feed and the lookups, without retries: what `--max-requests` counts."""
+
+
+class RefreshStats(BaseModel):
+    """What one part of a `pubmed-refresh` run fetched again and what the records gained."""
+
+    records: int = 0
+    """Stored records that may have gained MeSH terms or a PMC full text."""
+    not_indexed: int = 0
+    """Of them, those that MEDLINE had not indexed yet, so without MeSH terms."""
+    without_pmcid: int = 0
+    pmc_released: int = 0
+    """Of them, those with a PMCID but no PMC link that PMC released lately."""
+    mesh_added: int = 0
+    pmc_added: int = 0
+
+
 class CollectionStats(BaseModel):
     """Counters for one collection run."""
 
@@ -259,6 +290,10 @@ class CollectionStats(BaseModel):
     max_results_reached: int = 0
     """Seed requests with `since` that returned `max_results` documents. Sources list the newest
     first then, so older documents of the period may be missing."""
+    harvest: HarvestStats | None = None
+    """Only in the runs of an arXiv harvest, one per window."""
+    refresh: RefreshStats | None = None
+    """Only in the runs of `pubmed-refresh`."""
 
 
 class CollectionResult(BaseModel):

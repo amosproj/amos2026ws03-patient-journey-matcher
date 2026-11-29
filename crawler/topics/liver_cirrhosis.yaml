@@ -19,6 +19,19 @@ terms:
   - hepatorenal syndrome
   - transjugular intrahepatic portosystemic shunt
   - liver transplantation
+  - esophageal varices
+  - oesophageal varices
+  - variceal bleeding
+  - acute-on-chronic liver failure
+  - spontaneous bacterial peritonitis
+  - hepatopulmonary syndrome
+  - portopulmonary hypertension
+  - hepatic hydrothorax
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - MELD score
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -35,6 +48,7 @@ queries:
   - cirrhosis hepatorenal syndrome
   - cirrhosis spontaneous bacterial peritonitis
   - cirrhosis acute-on-chronic liver failure
+  - cirrhosis pregnancy
   # Diagnosis and screening
   - cirrhosis transient elastography
   - cirrhosis noninvasive tests
@@ -42,6 +56,7 @@ queries:
   - cirrhosis MELD score
   - cirrhosis hepatic venous pressure gradient
   - cirrhosis hepatocellular carcinoma surveillance
+  - cirrhosis Baveno VII
   # Treatment
   - cirrhosis albumin
   - cirrhosis diuretics

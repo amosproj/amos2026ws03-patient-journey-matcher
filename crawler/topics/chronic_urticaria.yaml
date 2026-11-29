@@ -1,0 +1,78 @@
+# Seeds for one disease area. Schema: crawler/README.md#topic-files
+id: chronic_urticaria
+label: Urticaria and angioedema
+
+# A cited paper is kept only if one of these terms is in its title, abstract or keywords.
+terms:
+  - urticaria
+  - chronic urticaria
+  - chronic spontaneous urticaria
+  - chronic inducible urticaria
+  - angioedema
+  - hereditary angioedema
+
+# PubMed, arXiv and Zenodo search queries.
+queries:
+  # Disease
+  - chronic urticaria
+  - chronic spontaneous urticaria
+  - chronic inducible urticaria
+  - acute urticaria
+  - angioedema
+  - hereditary angioedema
+  - ACE inhibitor angioedema
+  - urticaria children
+  # Diagnosis and screening
+  - chronic urticaria diagnosis
+  - chronic spontaneous urticaria biomarkers
+  - urticaria activity score
+  - hereditary angioedema C1 inhibitor deficiency
+  # Treatment
+  - chronic urticaria antihistamines
+  - chronic spontaneous urticaria omalizumab
+  - chronic spontaneous urticaria dupilumab
+  - chronic spontaneous urticaria remibrutinib
+  - chronic urticaria cyclosporine
+  - hereditary angioedema prophylaxis
+  - hereditary angioedema lanadelumab
+  - hereditary angioedema berotralstat
+  - hereditary angioedema garadacimab
+  - hereditary angioedema sebetralstat
+  - hereditary angioedema donidalorsen
+  - hereditary angioedema on-demand treatment
+  # Living with
+  - chronic urticaria quality of life
+  - chronic urticaria sleep
+  - chronic urticaria anxiety depression
+  - hereditary angioedema quality of life
+  - hereditary angioedema pregnancy
+  - chronic urticaria remission
+
+# YouTube channels.
+channels:
+  - name: US Hereditary Angioedema Association (HAEA)
+    url: https://www.youtube.com/channel/UC2LcCNo8ORaUC-tgUcNKZ2g
+
+# Podcast feeds. `key` is part of every episode ID: keep it stable, never reuse it.
+podcasts:
+  - key: ucare_all_things_urticaria
+    name: All Things Urticaria
+    url: https://anchor.fm/s/10078d72c/podcast/rss
+    publisher: UCARE network of urticaria centres (GA2LEN)
+    audience: clinicians
+    language: en
+    trusted_because: Podcast of UCARE, the GA2LEN network of urticaria reference centres, with expert interviews on the diagnosis and treatment of urticaria.
+  - key: acare_all_things_angioedema
+    name: All Things Angioedema
+    url: https://anchor.fm/s/10078d7f4/podcast/rss
+    publisher: ACARE network of angioedema centres (GA2LEN)
+    audience: clinicians
+    language: en
+    trusted_because: Podcast of ACARE, the GA2LEN network of angioedema reference centres, on hereditary and other angioedema.
+  - key: us_haea_hae_speaks
+    name: HAE Speaks
+    url: https://anchor.fm/s/1f40aca8/podcast/rss
+    publisher: US Hereditary Angioedema Association (HAEA)
+    audience: patients
+    language: en
+    trusted_because: Podcast of the US Hereditary Angioedema Association, the US patient organisation, for people with hereditary angioedema and their families.

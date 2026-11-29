@@ -14,6 +14,17 @@ terms:
   - non insulin dependent diabetes
   - prediabetes
   - Prediabetic State
+  - diabetic retinopathy
+  - diabetic foot
+  - diabetic neuropathy
+  - pre-diabetes
+  - adult-onset diabetes
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - Pima Indian
+  - diabetes prediction
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -28,6 +39,7 @@ queries:
   - type 2 diabetes neuropathy
   - type 2 diabetes foot ulcer
   - type 2 diabetes fatty liver
+  - type 2 diabetes pregnancy
   # Diagnosis and screening
   - type 2 diabetes screening
   - type 2 diabetes diagnosis
@@ -47,8 +59,11 @@ queries:
   - type 2 diabetes DPP-4 inhibitor
   - type 2 diabetes sulfonylurea
   - type 2 diabetes insulin therapy
+  - type 2 diabetes insulin icodec
+  - type 2 diabetes insulin efsitora
   - type 2 diabetes bariatric surgery
   - type 2 diabetes glucose monitoring
+  - type 2 diabetes dapagliflozin
   # Living with
   - type 2 diabetes self-management education
   - type 2 diabetes lifestyle intervention

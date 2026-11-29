@@ -18,6 +18,23 @@ terms:
   - cSCC
   - Merkel cell carcinoma
   - Carcinoma, Merkel Cell
+  - skin tumor
+  - skin tumour
+  - skin carcinoma
+  - malignant melanoma
+  - cutaneous melanoma
+  - actinic keratosis
+  - dysplastic nevus
+  - dysplastic nevi
+  - actinic keratoses
+  - Bowen disease
+  - Bowen's disease
+  - SKCM
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - dermoscopic
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -33,6 +50,8 @@ queries:
   - melanoma in situ
   - metastatic melanoma
   - advanced cutaneous squamous cell carcinoma
+  - uveal melanoma
+  - skin cancer older adults
   # Diagnosis and screening
   - skin cancer screening
   - skin cancer prevention
@@ -65,6 +84,8 @@ queries:
   - melanoma quality of life
   - melanoma fear of recurrence
   - skin cancer psychological distress
+  - skin cancer palliative care
+  - skin cancer caregivers
 
 # YouTube channels.
 channels:

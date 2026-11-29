@@ -46,3 +46,10 @@ podcasts:
     audience: clinicians
     language: en
     trusted_because: Podcast of the peer-reviewed journal BJU International discussing recent papers and clinical guidance.
+  - key: european_urology_podcast
+    name: European Urology Podcast
+    url: https://feeds.buzzsprout.com/2220728.rss
+    publisher: European Urology (EAU)
+    audience: clinicians
+    language: en
+    trusted_because: Podcast of European Urology, the peer-reviewed journal of the European Association of Urology.

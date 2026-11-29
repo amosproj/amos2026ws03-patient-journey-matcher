@@ -1,0 +1,91 @@
+# Seeds for one disease area. Schema: crawler/README.md#topic-files
+id: sickle_cell_disease
+label: Sickle cell disease and thalassemia
+
+# A cited paper is kept only if one of these terms is in its title, abstract or keywords.
+terms:
+  - sickle cell disease
+  - sickle cell anemia
+  - sickle cell anaemia
+  - Anemia, Sickle Cell
+  - sickle cell trait
+  - vaso-occlusive crisis
+  - vasoocclusive crisis
+  - acute chest syndrome
+  - thalassemia
+  - thalassaemia
+  - hemoglobinopathy
+  - haemoglobinopathy
+  - hemoglobinopathies
+  - haemoglobinopathies
+
+# PubMed, arXiv and Zenodo search queries.
+queries:
+  # Disease
+  - sickle cell disease
+  - sickle cell disease children
+  - sickle cell disease adults
+  - sickle cell trait
+  - sickle cell disease pregnancy
+  - beta-thalassemia
+  - alpha-thalassemia
+  - thalassemia major
+  - sickle cell disease stroke
+  - sickle cell disease acute chest syndrome
+  - sickle cell disease vaso-occlusive crisis
+  - sickle cell nephropathy
+  # Diagnosis and screening
+  - sickle cell disease newborn screening
+  - thalassemia carrier screening
+  - sickle cell disease transcranial Doppler
+  - thalassemia cardiac iron overload MRI
+  # Treatment
+  - sickle cell disease hydroxyurea
+  - sickle cell disease gene therapy
+  - exagamglogene autotemcel
+  - lovotibeglogene autotemcel
+  - sickle cell disease hematopoietic stem cell transplantation
+  - sickle cell disease crizanlizumab
+  - sickle cell disease L-glutamine
+  - sickle cell disease pain management
+  - sickle cell disease blood transfusion
+  - thalassemia luspatercept
+  - thalassemia iron chelation
+  - thalassemia mitapivat
+  - sickle cell disease emergency department opioids
+  # Living with
+  - sickle cell disease quality of life
+  - sickle cell disease transition to adult care
+  - sickle cell disease stigma
+  - sickle cell disease school
+  - sickle cell disease mental health
+  - thalassemia quality of life
+  - sickle cell disease self-management
+
+# YouTube channels.
+channels:
+  - name: Sickle Cell Disease Association of America (SCDAA)
+    url: https://www.youtube.com/channel/UChFHJRaIUsSV55Qrntymgjw
+  - name: Sickle Cell Society
+    url: https://www.youtube.com/channel/UC_RAPrafejQCCWoCCQ72cYQ
+  - name: Cooley's Anemia Foundation
+    url: https://www.youtube.com/channel/UCPB9kd5gCHDqj-48-wS61Tw
+  - name: Thalassaemia International Federation (TIF)
+    url: https://www.youtube.com/channel/UC1EXiXZMrQ5U1HjUvezg1IA
+
+# Podcast feeds. `key` is part of every episode ID: keep it stable, never reuse it.
+podcasts:
+  - key: sickle_cell_society_podcast
+    name: Sickle Cell Society Podcast
+    url: https://rss.buzzsprout.com/2375722.rss
+    publisher: Sickle Cell Society
+    audience: patients
+    language: en
+    trusted_because: Official podcast of the Sickle Cell Society, the UK sickle cell charity, on living with sickle cell disorder.
+  - key: tif_thalassaemia_champions
+    name: "Thalassaemia Champions: The Mental Health Sessions"
+    url: https://media.rss.com/thalassaemiachampions/feed.xml
+    publisher: Thalassaemia International Federation (TIF)
+    audience: patients
+    language: en
+    trusted_because: Podcast series of the Thalassaemia International Federation, the international umbrella of thalassaemia patient associations, on mental health with thalassaemia.

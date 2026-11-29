@@ -9,7 +9,7 @@ The six feeds checked:
 | Feed | Publisher | Episodes | Transcripts |
 |---|---|---|---|
 | [JCO Podcast](https://jcopodcast.libsyn.com/rss) | ASCO | 470 | In show notes of 30 of newest 50 |
-| [Cancer.Net Podcast](https://cancernet.libsyn.com/rss) | ASCO (patients) | 175, dormant since 13.03.2024 | In show notes |
+| [Cancer.Net Podcast](https://cancernet.libsyn.com/rss) | ASCO (patients) | 176, newest 04.12.2025 (checked 2026-11-29) | In show notes |
 | [ASCO Daily News](https://ascodailynews.libsyn.com/rss) | ASCO | 100 | In show notes of 26 of newest 50 |
 | [Lancet Oncology in conversation with](https://feed.podbean.com/lancetonc/feed.xml) | The Lancet Group | 82 | `podcast:transcript` on 5 (SRT, "AI-generated") |
 | [NEJM This Week](https://podcast.nejm.org/nejm_audio_summaries.xml) | NEJM Group | 22 (latest only) | none |

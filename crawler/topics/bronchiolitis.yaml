@@ -1,0 +1,66 @@
+# Seeds for one disease area. Schema: crawler/README.md#topic-files
+id: bronchiolitis
+label: Bronchiolitis and RSV infection
+
+# A cited paper is kept only if one of these terms is in its title, abstract or keywords.
+terms:
+  - bronchiolitis
+  - acute bronchiolitis
+  - viral bronchiolitis
+  - respiratory syncytial virus
+  - RSV infection
+  - RSV
+
+# PubMed, arXiv and Zenodo search queries.
+queries:
+  # Disease
+  - bronchiolitis
+  - respiratory syncytial virus infants
+  - RSV infection older adults
+  - RSV infection immunocompromised
+  - bronchiolitis hospitalization
+  - severe bronchiolitis intensive care
+  - bronchiolitis preterm infants
+  - RSV bronchiolitis recurrent wheeze
+  - RSV disease burden adults
+  # Diagnosis and screening
+  - bronchiolitis diagnosis
+  - RSV testing
+  - bronchiolitis lung ultrasound
+  - bronchiolitis pulse oximetry
+  # Treatment
+  - bronchiolitis supportive care
+  - bronchiolitis high-flow nasal cannula
+  - bronchiolitis CPAP
+  - bronchiolitis hypertonic saline
+  - bronchiolitis bronchodilators
+  - nirsevimab
+  - clesrovimab
+  - palivizumab
+  - RSV maternal vaccine
+  - RSV vaccine older adults
+  - RSV antiviral treatment
+  - bronchiolitis low-value care
+  # Living with
+  - bronchiolitis parents experience
+  - bronchiolitis discharge criteria
+  - bronchiolitis follow-up
+  - RSV long-term respiratory outcomes
+  - RSV immunization uptake
+
+# YouTube channels.
+channels:
+  - name: ReSViNET Foundation
+    url: https://www.youtube.com/channel/UChYFFn973oRorvGd3fIHLmg
+  - name: ReSViNET RSV Patient Network
+    url: https://www.youtube.com/channel/UCWGKyH5uiRoHQS9ps17ZtKQ
+
+# Podcast feeds. `key` is part of every episode ID: keep it stable, never reuse it.
+podcasts:
+  - key: resvinet_foundation_podcast
+    name: The ReSViNET Podcast
+    url: https://anchor.fm/s/1124072e4/podcast/rss
+    publisher: ReSViNET Foundation
+    audience: clinicians
+    language: en
+    trusted_because: Official podcast of the ReSViNET Foundation, the global non-profit on respiratory syncytial virus, on RSV research and prevention.

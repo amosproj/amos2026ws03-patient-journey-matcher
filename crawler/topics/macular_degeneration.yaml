@@ -14,6 +14,11 @@ terms:
   - nAMD
   - AREDS
   - AREDS2
+  - polypoidal choroidal vasculopathy
+  - reticular pseudodrusen
+  - subretinal drusenoid deposit
+  - retinal angiomatous proliferation
+  - macular neovascularisation
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -52,6 +57,7 @@ queries:
   - geographic atrophy avacincaptad pegol
   - macular degeneration AREDS supplements
   - macular degeneration clinical trial
+  - macular degeneration photobiomodulation
   # Living with
   - macular degeneration low vision rehabilitation
   - macular degeneration quality of life

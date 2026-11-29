@@ -21,6 +21,10 @@ from crawler.models import FullTextLocator, SourceDocument
 from crawler.sources.base import NETWORK_TIMEOUT_SECONDS, USER_AGENT
 
 BUCKET_URL = "https://pmc-oa-opendata.s3.amazonaws.com"
+LOCATOR_KIND = "jats"
+"""The `kind` of the full-text link that PMC adds."""
+EXTRA_KEYS = ("is_manuscript", "is_retracted", "is_historical_ocr")
+"""The `extra` fields that PMC adds."""
 _S3 = "{http://s3.amazonaws.com/doc/2006-03-01/}"
 _VERSION_PREFIX = re.compile(r"PMC[0-9]+\.(?P<version>[0-9]+)/")
 _LICENCES = {"CC0": "CC0-1.0", "TDM": "pmc-tdm"}
@@ -64,7 +68,7 @@ class PmcClient:
         if metadata.get("mid"):
             external_ids["nihms"] = str(metadata["mid"])
         extra: dict[str, JsonValue] = dict(document.extra)
-        for key in ("is_manuscript", "is_retracted", "is_historical_ocr"):
+        for key in EXTRA_KEYS:
             if key in metadata:
                 extra[key] = bool(metadata[key])
         return document.model_copy(
@@ -109,7 +113,7 @@ class PmcClient:
         md5 = query.removeprefix("md5=") if query.startswith("md5=") else None
         return [
             FullTextLocator(
-                kind="jats",
+                kind=LOCATOR_KIND,
                 url=f"{BUCKET_URL}/{key}",
                 media_type="application/xml",
                 checksum=f"md5:{md5}" if md5 else None,

@@ -50,6 +50,9 @@ class Topic(BaseModel):
     id: str
     label: str = Field(min_length=1)
     terms: list[str] = Field(default_factory=list)
+    harvest_terms: list[str] = Field(default_factory=list)
+    """Only for the arXiv harvest: what papers name instead of the disease, such as an
+    examination or a data set; too broad for the topic filter of cited papers."""
     queries: list[str] = Field(default_factory=list)
     channels: list[Channel] = Field(default_factory=list)
     podcasts: list[PodcastFeed] = Field(default_factory=list)
@@ -62,12 +65,19 @@ class Topic(BaseModel):
             raise ValueError("a topic needs at least one query, channel or podcast")
         if self.queries and not self.terms:
             raise ValueError("a topic with queries needs terms for the topic filter")
-        for field in ("terms", "queries"):
+        if self.harvest_terms and not self.terms:
+            raise ValueError("a topic with harvest_terms needs terms")
+        for field in ("terms", "harvest_terms", "queries"):
             values: list[str] = getattr(self, field)
             if any(not value.strip() for value in values):
                 raise ValueError(f"{field} must not contain blank entries")
             if len(set(values)) != len(values):
                 raise ValueError(f"{field} must not contain duplicates")
+        repeated = {term.casefold() for term in self.terms} & {
+            term.casefold() for term in self.harvest_terms
+        }
+        if repeated:
+            raise ValueError(f"harvest_terms repeat terms: {', '.join(sorted(repeated))}")
         urls = [channel.url for channel in self.channels]
         if len(set(urls)) != len(urls):
             raise ValueError("channels must not contain duplicate URLs")

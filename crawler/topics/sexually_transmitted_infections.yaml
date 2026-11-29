@@ -6,7 +6,6 @@ label: Sexually transmitted infections
 terms:
   - sexually transmitted infection
   - sexually transmitted disease
-  - STI
   - chlamydia
   - gonorrhea
   - gonorrhoea
@@ -19,6 +18,18 @@ terms:
   - monkeypox
   - Mycoplasma genitalium
   - genital warts
+  - HPV
+  - Treponema pallidum
+  - Neisseria gonorrhoeae
+  - Trichomonas vaginalis
+  - lymphogranuloma venereum
+  - HSV-2
+  - Chlamydia trachomatis
+  - chancroid
+  - pelvic inflammatory disease
+  - condyloma acuminata
+  - anogenital warts
+  - herpes simplex virus type 2
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -36,6 +47,7 @@ queries:
   - mpox
   - chlamydia lymphogranuloma venereum
   - chlamydia pelvic inflammatory disease
+  - sexually transmitted infections pregnancy
   # Diagnosis and screening
   - chlamydia screening
   - chlamydia gonorrhea nucleic acid amplification
@@ -60,6 +72,8 @@ queries:
   - mpox tecovirimat
   - sexually transmitted infection doxycycline prophylaxis
   - sexually transmitted infection expedited partner therapy
+  - gonorrhea zoliflodacin
+  - gonorrhea gepotidacin
   # Living with
   - sexually transmitted infection stigma
   - sexually transmitted infections adolescents
