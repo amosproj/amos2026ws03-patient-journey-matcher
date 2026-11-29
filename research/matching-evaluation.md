@@ -31,7 +31,7 @@ The first 10 points use one journey per pathway from the synthetic journeys of #
 
 ## What makes a match relevant
 
-We grade each source for one evaluation point, from its title and abstract (or description for videos and podcasts).
+We grade each source for one evaluation point, from its title and abstract. Videos and podcasts can only be graded from their transcript, which the [transcription job](../Documentation/design/keyword-matching.md#speech-to-text) makes.
 
 | Grade | Meaning | Example |
 |---|---|---|
@@ -90,6 +90,19 @@ On an indexed local database, run `make benchmark-graph` from the repository roo
 4. The runner lists the sources in the first 10 that have no grade yet ("Judge next"). Grade each one with the rules above and add it to `judgments.json`. If you are unsure, ask a second person.
 5. Run the evaluation again for all matchers, then compare the means.
 
+To grade many sources with an LLM, [`scripts/judge.py`](../scripts/judge.py) writes them into batches with the journey and the rules above, and merges the answers. The paths are read from the repository root:
+
+```sh
+cd crawler
+uv run python ../scripts/judge.py make runs/pairs.json runs/judge      # pairs.json: [["patient-7-e16", "pubmed:26598941"], ...]
+uv run python ../scripts/judge.py merge runs/judge runs/grades.json    # after an agent wrote batch-NN.json for every batch-NN.md
+uv run python ../scripts/judge.py export runs/grades.json matcher/evaluation/my-judgments.json "what the grades are for"
+```
+
+One LLM agent reads two batches; we used Sonnet. `--questions` asks for disease, stage, treatment and results in patients before the grade ([judge check](benchmarking-metrics/without-expert-grades.md#signal-3-what-llm-grades-can-carry)). A batch holds the title, subjects and abstract or description of a source and no transcript, so videos and podcasts cannot be graded with it yet; the transcription job keeps a transcript only until every index has read it.
+
+For a check that needs no grades, `node --env-file=.env scripts/controlled-pairs.mjs` matches each journey against a copy with one fact changed ([controlled pairs](benchmarking-metrics/without-expert-grades.md#signal-2-controlled-pairs)).
+
 The test in `matcher/evaluation/src/evaluate.test.ts` checks that `judgments.json` stays valid after each edit.
 
 For the cross-disease comparison, start with a quiet local database containing both indexes. The 29,720-document reference dump is `out/benchmark/vm-slice/graph-benchmark.pgdump` (SHA-256 `400dd3522a93163546a33844e9d46f61ea823f89f0044130a11e0bf390b4f269`). The dump is a local research artifact. A fresh crawl gives different articles and may need additional judgments. To restore the reference dump into a new database on the [local PostgreSQL service](../Documentation/build-deploy/database.md), run the following once from the repository root.
@@ -128,7 +141,3 @@ The [graph judgments for #69](../matcher/evaluation/graph-llm-judgments.json) co
 cd matcher
 pnpm --filter @matcher/evaluation evaluate ../runs/graph evaluation/graph-llm-judgments.json evaluation/keyword-llm-judgments.json
 ```
-
-## Open questions
-
-1. Who judges videos and podcasts, and from what: description or transcript?

@@ -1,0 +1,87 @@
+{
+ "about": "Results of scripts/controlled-pairs.mjs on 2026-11-29: keyword and graph, timeline as input, local database of 9,968 documents. A journey and a copy with one fact changed are matched at the date of the changed event; titles_with_fact and titles_without count the results in the first 10 whose title names the fact. same_other_id and same_reversed: events at which another patient_id, or the events in reverse order, leave the first 10 unchanged. graded: Patient-1 to Patient-10, which have relevance grades; ungraded: Patient-11 to Patient-20, which have none. from_existing_lists: two checks computed from the lists of the baseline run, not by the script.",
+ "graded": {
+  "keyword": {
+   "pairs": 9,
+   "passed": 8,
+   "titles_with_fact": 36,
+   "titles_without": 8,
+   "events": 189,
+   "same_other_id": 189,
+   "same_reversed": 184
+  },
+  "graph": {
+   "pairs": 9,
+   "passed": 9,
+   "titles_with_fact": 67,
+   "titles_without": 0,
+   "events": 189,
+   "same_other_id": 189,
+   "same_reversed": 187
+  },
+  "not_passed": [
+   "Patient-5 e17 negation keyword"
+  ]
+ },
+ "ungraded": {
+  "keyword": {
+   "pairs": 9,
+   "passed": 9,
+   "titles_with_fact": 40,
+   "titles_without": 11,
+   "events": 179,
+   "same_other_id": 179,
+   "same_reversed": 177
+  },
+  "graph": {
+   "pairs": 9,
+   "passed": 9,
+   "titles_with_fact": 71,
+   "titles_without": 0,
+   "events": 179,
+   "same_other_id": 179,
+   "same_reversed": 177
+  },
+  "not_passed": []
+ },
+ "by_kind_all_20": {
+  "negation": {
+   "pairs": 12,
+   "keyword": {
+    "titles_with_fact": 48,
+    "titles_without": 15
+   },
+   "graph": {
+    "titles_with_fact": 92,
+    "titles_without": 0
+   }
+  },
+  "fact": {
+   "pairs": 6,
+   "keyword": {
+    "titles_with_fact": 28,
+    "titles_without": 4
+   },
+   "graph": {
+    "titles_with_fact": 46,
+    "titles_without": 0
+   }
+  }
+ },
+ "from_existing_lists": {
+  "timeline_against_patient_graph_shared_first_10": {
+   "keyword": 0.12,
+   "graph": 0.42
+  },
+  "guideline_papers_on_a_treatment_per_point_first_30": {
+   "keyword": {
+    "before_it_starts": 0.17,
+    "while_current": 0.58
+   },
+   "graph": {
+    "before_it_starts": 0,
+    "while_current": 0.94
+   }
+  }
+ }
+}
