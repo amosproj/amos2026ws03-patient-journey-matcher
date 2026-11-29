@@ -106,7 +106,8 @@ test.each(benchmark.points)(
       const values = Object.values(votes).sort((a, b) => a - b);
       expect(values).toHaveLength(3);
       expect(rank).toBe(index + 1);
-      if (index > 0) expect(grade).toBeLessThanOrEqual(judgments[index - 1].grade);
+      if (index > 0)
+        expect(grade).toBeLessThanOrEqual(judgments[index - 1].grade);
       if (!adjudicated) {
         expect(values[2] - values[0]).toBeLessThanOrEqual(1);
         expect(grade).toBe(values[1]);

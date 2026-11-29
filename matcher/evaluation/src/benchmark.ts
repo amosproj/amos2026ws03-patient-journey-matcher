@@ -70,7 +70,9 @@ const benchmarkSchema = z.object({
       all_three_equal: z.number().min(0).max(1),
       adjudicated: z.number().int(),
       krippendorff_alpha_ordinal: coefficientSchema,
-      weighted_kappa: z.array(z.object({ judges: z.string(), kappa: coefficientSchema })),
+      weighted_kappa: z.array(
+        z.object({ judges: z.string(), kappa: coefficientSchema }),
+      ),
     })
     .optional(),
 });
