@@ -48,7 +48,10 @@ const benchmarkPointSchema = z.object({
       title: z.string().optional(),
       grade: z.number().int().min(0).max(3),
       votes: z.record(z.string(), z.number().int().min(0).max(3)),
+      // Set where the fourth judge decided, with its model and the deciding rule.
       adjudicated: z.literal(true).optional(),
+      adjudicator: z.string().optional(),
+      reason: z.string().optional(),
       rank: z.number().int().min(1),
     }),
   ),

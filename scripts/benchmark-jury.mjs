@@ -164,7 +164,13 @@ async function combine() {
         votes: Object.fromEntries(
           judges.map(({ model }, i) => [model, values[i]]),
         ),
-        ...(agreed ? {} : { adjudicated: true }),
+        ...(agreed
+          ? {}
+          : {
+              adjudicated: true,
+              adjudicator: ruling.adjudicator,
+              reason: ruling.reason,
+            }),
       });
     }
   }

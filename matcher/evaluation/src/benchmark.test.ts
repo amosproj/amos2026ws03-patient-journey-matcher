@@ -102,13 +102,17 @@ test("every disease area has two journeys, so its score means something", () => 
 test.each(benchmark.points)(
   "$id: every grade follows from the votes, in the order of the ranking",
   ({ judgments }) => {
-    judgments.forEach(({ grade, votes, adjudicated, rank }, index) => {
+    judgments.forEach((judgment, index) => {
+      const { grade, votes, adjudicated, rank } = judgment;
       const values = Object.values(votes).sort((a, b) => a - b);
       expect(values).toHaveLength(3);
       expect(rank).toBe(index + 1);
       if (index > 0)
         expect(grade).toBeLessThanOrEqual(judgments[index - 1].grade);
-      if (!adjudicated) {
+      if (adjudicated) {
+        expect(judgment.adjudicator).toBeTruthy();
+        expect(judgment.reason).toBeTruthy();
+      } else {
         expect(values[2] - values[0]).toBeLessThanOrEqual(1);
         expect(grade).toBe(values[1]);
       }
