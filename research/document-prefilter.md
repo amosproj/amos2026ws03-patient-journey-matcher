@@ -2,7 +2,7 @@
 
 Can cheap rules or a small classifier drop documents that help no patient, before they are indexed? We tested both on the VM's `documents` table (612,527 documents, 28 November 2026).
 
-**Result: no.** No approach meets both bars at once. The only safe rule drops 0.04% of the table. Every rule that drops 2% or more also drops many documents that could help a patient. The classifier finds no safe cut-off at all, and a small local LLM is far too slow for the whole table. So we recommend dropping nothing automatically. The `erratum` rule would be the only safe candidate.
+**Result: no.** No approach meets both bars at once. The only safe rule drops 0.04% of the table. Every rule that drops 2% or more also drops many documents that could help a patient. The classifier finds no safe cut-off at all, and a small local LLM, as we ran it, is far too slow for the whole table. Open decision models such as Kev are fast enough, but on a first sample they are not safe either. So we recommend dropping nothing automatically. The `erratum` rule would be the only safe candidate.
 
 ## Question and success criteria
 
@@ -35,7 +35,7 @@ Fixed before measuring:
    - **Training:** 700 documents. 500 were enriched for unhelpful candidates (rule hits, documents the LLM grades of #58 never put above 1, lab-like titles, the rest random). 200 more were the documents the first classifier was surest to drop.
    - **Random test:** 300 documents from the whole table.
    - **Drops:** 300 random rule drops, plus 30 per rule where the 300 held fewer.
-3. **Labels.** An LLM proposed a label for every document. Its label counts unless a person changes it.
+3. **Labels.** An LLM proposed a label for every document: keep, or unhelpful in group 1 or 2. Its label counts unless a person changes it. A drop of a document labeled keep counts as a wrong drop.
    - Claude Opus 5.5 labeled 938 documents, as parallel agents reading 25 documents per batch.
    - Codex (luna 6, medium effort) labeled 377.
    - Qwen3-4B labeled 123 under an earlier definition; 121 of them were relabeled by Claude, 2 were checked by a person.
@@ -82,7 +82,51 @@ In the random sample of 300, 34 documents are unhelpful (11%, 95% interval about
 
 All rules over the whole table take 0.4 seconds in Postgres. Scoring with the classifier is one dot product per document. Neither was the problem.
 
-A small local LLM is too slow to filter the table. Qwen3-4B took about 4 seconds per document on a Mac GPU, measured on a first run of 3 label proposals. At that speed all 612,527 documents take about 28 days, and the bar is one night on the VM's CPU, about 20 documents per second.
+A small local LLM is too slow to filter the table, as we ran it. Qwen3-4B took about 4 seconds per document on a Mac GPU, measured on a first run of 3 label proposals. At that speed all 612,527 documents take about 28 days, and the bar is one night on the VM's CPU, about 20 documents per second.
+
+That run was slow by setup as well as by hardware: an Apple M5 with 16 GB, Hugging Face transformers in bf16 with eager attention, one document at a time, and up to 128 generated tokens for a label and a reason. Most of the time went into generating those tokens.
+
+**Measured: two open decision models on the M5** (29 November 2026). We ran [Kev-0.8B](https://huggingface.co/jaredpalmer/kev-0.8b) and [Kev-4B](https://huggingface.co/jaredpalmer/kev-4b) (Apache-2.0, see [below](#open-decision-models)) through Kev's own server, on MLX in bf16. The input was 40 PubMed documents from the labels, 20 labeled keep and 20 unhelpful: title, publication types and summary, about 380 tokens per request with the question. The question was a short version of the guide: "Could this document help a patient with any disease understand their situation or treatment? In doubt, keep", with the options keep and unhelpful. Speed was measured over all 40 after 3 warm-up documents, with the prefix cache off.
+
+| | Kev-0.8B | Kev-4B |
+|---|---|---|
+| Documents per second, one at a time | 11.9 | 2.5 |
+| Documents per second, 8 requests at once | 12.3 | 2.5 |
+| Time per document, median and 95th percentile | 84 and 180 ms | 396 and 811 ms |
+| Whole table at that speed (estimated) | 14 hours | 2.9 days |
+| Agrees with the labels | 26 of 40 | 28 of 40 |
+| Unhelpful documents caught | 6 of 20 | 10 of 20 |
+| Drops labeled keep | 0 of 6 | 2 of 12 |
+| Range of the probability of unhelpful | 0.28 to 0.63 | 0.13 to 0.92 |
+
+Sending 8 requests at once does not help: on MLX, Kev runs them one after another. The whole-table times assume the same document length as the sample; the table has more documents without a summary, so they may be somewhat shorter. 40 documents cannot show whether a model meets the safety bar of 1 wrong in 100 drops.
+
+**Everything else in the table below is an estimate, not a measurement.** Besides the rules, the logistic regression, Qwen3-4B and the two Kev models, no model was run, and no 24 GB GPU was used. The estimates come from compute per document (about 2 × parameters × 500 prompt tokens), assuming about 3 to 8 TFLOPS usable on the M5 and about 100 on a 24 GB RTX 4090. They may be off by a factor of 2 either way. A 3090 is about half as fast as a 4090.
+
+| Model and setup | M5, documents per second | M5, whole table | 4090, documents per second | 4090, whole table |
+|---|---|---|---|---|
+| Qwen3-4B, generates label and reason (as run) | **0.25, measured** | **28 days, measured** | estimated: 2 one at a time, 15 batched (vLLM) | estimated: 3.5 days, 11 hours |
+| Qwen3-4B, reads the label from the logits | estimated: 1 to 2 | estimated: 4 to 7 days | estimated: 20 to 35 | estimated: 5 to 8 hours |
+| Kev-4B | **2.5, measured** | **2.9 days, from the measured speed** | estimated: 20 to 35 | estimated: 5 to 8 hours |
+| JevK5-4B | estimated: 1 to 2 | estimated: 4 to 7 days | estimated: 20 to 35 | estimated: 5 to 8 hours |
+| Kev-9B or JevK5-9B | estimated: 0.4 to 0.9 (4-bit) | estimated: 8 to 18 days | estimated: 10 to 15 | estimated: 11 to 17 hours |
+| Kev-0.8B | **11.9, measured** | **14 hours, from the measured speed** | estimated: 100 to 200 | estimated: 1 to 2 hours |
+| NanoJev-0.6B | estimated: 5 to 13 | estimated: 13 to 34 hours | estimated: 100 to 200 | estimated: 1 to 2 hours |
+| Laya (421M encoder) | estimated: 7 to 19 | estimated: 9 to 24 hours | estimated: 150 to 300 | estimated: 0.5 to 1 hour |
+
+Both Kev measurements fall inside or just above the estimates. So speed alone does not rule out a decision model: Kev-0.8B fits into one night on the M5, and a 4B model would on a 24 GB GPU (estimated). On the VM's CPU, the bar of the study, only models under 1B would likely be fast enough; this was not measured.
+
+### Open decision models
+
+Jev (TypeSafe) is a closed decision model: it reads the question once and returns a probability for every option, without generating text. That is why it is fast. Open models of the same kind exist, all of them new and mostly preprints or GitHub projects. We ran only Kev-0.8B and Kev-4B ([measured above](#speed-and-cost)); what follows about the others comes from their papers and model cards:
+
+- **Kev** (0.8B, 4B, 9B, on Qwen3.5) and **JevK5** (Qwen3.5-4B or 9B, Apache-2.0): an open LLM with a small head or readout that scores each option.
+- **NanoJev** (0.6B) and **Laya** (421M encoder): small models built only for scoring options.
+- **Reading the option from the logits** of any open LLM, for example Qwen3-4B, without training. [Releasing the Inner Jev](https://arxiv.org/pdf/2610.17205) reports results close to Jev.
+
+The Kev measurements fix the speed, not the [safety](#question-and-success-criteria). Kev-0.8B is never sure: its probability of unhelpful stays between 0.28 and 0.63, and it catches 6 of 20 unhelpful documents. Its model card warns that it is markedly less accurate outside the tasks it was trained on, and medical literature is outside them. Kev-4B separates better but dropped 2 documents labeled keep among its 12 drops. Fine-tuning on our labels might help; that was not tried. The classifier failed because useful and unhelpful documents look alike without a patient, and a decision model has to judge from the same title and summary. Its probabilities also need calibrating before they can set a drop cut-off: of the pairs Jev scored above 0.9 on TREC DL21, only 66% were relevant ([Beyond Ranking](https://arxiv.org/abs/2611.11480)). The 1,317 labels in [`prefilter/labels.json`](prefilter/labels.json) are a ready test set for both questions. Overviews: [awesome-jev-family](https://github.com/notsointresting/awesome-jev-family), [JevK5](https://github.com/allebee/jevk5), [Jev alternatives](https://systemonemodels.org/examples/alternatives/).
+
+Redundant documents fit a decision model better, since "are these two documents the same work?" needs no patient. It cannot compare all pairs, so it would only judge the unclear pairs left after exact IDs (DOI, PMID, PMCID) and title or embedding similarity. Records from different sources are not grouped yet ([identity and duplicates](../Documentation/design/sources.md#identity-and-duplicates)).
 
 ## Limitations
 
@@ -99,3 +143,5 @@ It was not adopted. The only safe rule drops 269 documents (0.04%). That does no
 ## Reproduce
 
 The study's script, the trained classifier, a screen for reading and changing the labels, and the drop list are in commit [`897f092`](https://github.com/amosproj/amos2026ws03-patient-journey-matcher/tree/897f0928d7509b9c7646c6f4d5c35127a8022b04). The measurements only read the VM's database, through the SSH tunnel. The labels and the results are in [`prefilter/`](prefilter/).
+
+The Kev benchmark script is not in the repository. It used the [Kev runtime](https://github.com/jaredpalmer/kev) at commit `556167b`, Kev-0.8B at revision `bf75a6a` (tag `v1.0`) and Kev-4B at revision `6cfce5c`, and took the 40 documents from PubMed's public API, not from the VM.
