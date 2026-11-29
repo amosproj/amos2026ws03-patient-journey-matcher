@@ -105,6 +105,22 @@ test("fails when arXiv refuses, as it does when asked too often, to be tried aga
   ).resolves.toMatchObject({ status: "failed", detail: "HTTP 403" });
 });
 
+test("keeps an earlier failed file for the next run when a later one is refused", async () => {
+  const pmc = "https://pmc-oa-opendata.s3.amazonaws.com/PMC1.1/PMC1.1.xml";
+  const fetch = fakeFetch({
+    [pmc]: [new Response("", { status: 404 })],
+    "https://publisher.org/a.pdf": [new Response("", { status: 403 })],
+  });
+  const { fullText } = createDownloader({ fetch, ...instant });
+
+  await expect(
+    fullText([
+      locator(pmc, "application/xml", "jats"),
+      locator("https://publisher.org/a.pdf", "application/pdf", "pdf"),
+    ]),
+  ).resolves.toMatchObject({ status: "failed", url: pmc, detail: "HTTP 404" });
+});
+
 test("fails when the only file is missing, to be tried again later", async () => {
   const fetch = fakeFetch({
     "https://a.org/t.txt": [new Response("", { status: 404 })],

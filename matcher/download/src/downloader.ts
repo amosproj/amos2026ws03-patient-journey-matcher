@@ -150,7 +150,7 @@ export function createDownloader({
     locator,
     audio,
     text,
-  }: Reader): Promise<{ result: FullText; last: boolean }> {
+  }: Reader): Promise<{ result: FullText; last: boolean; refused?: boolean }> {
     const tried = {
       text: "",
       url: locator.url,
@@ -187,6 +187,7 @@ export function createDownloader({
           detail: `HTTP ${status}`,
         },
         last: false,
+        refused,
       };
     }
     if (bytes === undefined) return { result: tooLarge, last: false };
@@ -241,9 +242,10 @@ export function createDownloader({
           : "no full text";
     }
     for (const reader of readers.slice(0, MAX_LOCATORS)) {
-      const { result: tried, last } = await read(reader);
-      result = tried;
-      if (last) return result;
+      const { result: tried, last, refused } = await read(reader);
+      if (last) return tried;
+      // A refusal leaves an earlier failed file to be tried again in the next run.
+      if (!refused || result.status !== "failed") result = tried;
     }
     if (!unreadAudio || result.status !== "skipped") return result;
     for (const locator of audioLocators(locators)) {
