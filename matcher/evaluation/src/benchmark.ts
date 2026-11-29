@@ -41,15 +41,20 @@ const benchmarkPointSchema = z.object({
   disease_area: diseaseAreaSchema,
   secondary_areas: z.array(diseaseAreaSchema).default([]),
   edge_cases: z.array(edgeCaseSchema).default([]),
+  // Ordered by the expected ranking: grade, then mean vote (scripts/benchmark-jury.mjs).
   judgments: z.array(
     z.object({
       source_id: z.string().min(1),
       title: z.string().optional(),
       grade: z.number().int().min(0).max(3),
-      note: z.string().optional(),
+      votes: z.record(z.string(), z.number().int().min(0).max(3)),
+      adjudicated: z.literal(true).optional(),
+      rank: z.number().int().min(1),
     }),
   ),
 });
+
+const coefficientSchema = z.number().min(-1).max(1);
 
 const benchmarkSchema = z.object({
   version: z.literal(1),
@@ -57,6 +62,17 @@ const benchmarkSchema = z.object({
   about: z.string().min(1),
   scale: z.record(z.enum(["0", "1", "2", "3"]), z.string()),
   points: z.array(benchmarkPointSchema).min(1),
+  // How far the three judges agreed, written with the grades.
+  agreement: z
+    .object({
+      pairs: z.number().int(),
+      judges: z.array(z.string()).length(3),
+      all_three_equal: z.number().min(0).max(1),
+      adjudicated: z.number().int(),
+      krippendorff_alpha_ordinal: coefficientSchema,
+      weighted_kappa: z.array(z.object({ judges: z.string(), kappa: coefficientSchema })),
+    })
+    .optional(),
 });
 
 export type Benchmark = z.output<typeof benchmarkSchema>;

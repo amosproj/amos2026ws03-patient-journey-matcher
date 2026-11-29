@@ -97,6 +97,24 @@ test("every disease area has two journeys, so its score means something", () => 
   }
 });
 
+// The rule of scripts/benchmark-jury.mjs: three votes within one grade give
+// their median; the fourth judge decides the other pairs.
+test.each(benchmark.points)(
+  "$id: every grade follows from the votes, in the order of the ranking",
+  ({ judgments }) => {
+    judgments.forEach(({ grade, votes, adjudicated, rank }, index) => {
+      const values = Object.values(votes).sort((a, b) => a - b);
+      expect(values).toHaveLength(3);
+      expect(rank).toBe(index + 1);
+      if (index > 0) expect(grade).toBeLessThanOrEqual(judgments[index - 1].grade);
+      if (!adjudicated) {
+        expect(values[2] - values[0]).toBeLessThanOrEqual(1);
+        expect(grade).toBe(values[1]);
+      }
+    });
+  },
+);
+
 test("the evaluation runner reads the benchmark without changes", async () => {
   const { points } = await loadGrades(
     new URL("../benchmark/v1/benchmark.json", import.meta.url),
