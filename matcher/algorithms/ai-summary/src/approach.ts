@@ -12,6 +12,7 @@ import {
   indexTable,
   type Model,
   queryText,
+  REQUEST_SIZE,
 } from "./encoder.ts";
 
 export type { Model } from "./encoder.ts";
@@ -27,8 +28,7 @@ class SemanticNotReady extends Error {
   readonly code = "NOT_AVAILABLE";
 }
 
-/** Texts in one request to the encoder: the most its worker takes (scripts/semantic.py). */
-const REQUEST_SIZE = 4;
+export { createAbstractSelector } from "./abstract.ts";
 
 export function createSemanticApproach({
   db,
