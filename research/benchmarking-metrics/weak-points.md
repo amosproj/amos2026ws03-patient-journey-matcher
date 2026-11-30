@@ -68,6 +68,20 @@ For prostate cancer the best order is ten sources of grade 3 at nearly every poi
 
 **Proposal.** Divide by the score of ten sources of grade 3 at every point instead of by the best graded order ([the divisor is fixed](../benchmarking-metrics.md#the-metric-we-use)). The score then needs only the grades of the sources an approach returns, and the 0.82 and 0.63 above come onto one scale. A point with fewer than ten fitting sources cannot reach 1, so means are still reported per disease group: the database holds very different numbers of fitting sources per disease. Compare two approaches only when every source in their first 10 has a grade.
 
+**Does the divisor change which matcher wins?** For the [published cross-disease comparison](../graph-based-matching.md#4-results), the ordering survives in all ten comparisons. The table gives bounds on the mean fixed-divisor score of graph minus keyword. Positive values favour graph. Each of the four non-prostate rows covers three cutoffs of a single synthetic patient.
+
+| Disease | Patient graph input | Timeline input |
+|---|---:|---:|
+| Prostate cancer (129 cutoffs) | +0.028 to +0.034 | +0.077 to +0.083 |
+| Breast cancer | +0.236 to +0.388 | +0.135 to +0.340 |
+| Lung cancer | +0.176 to +0.358 | +0.071 to +0.290 |
+| Rheumatoid arthritis | +0.126 to +0.264 | +0.157 to +0.292 |
+| Crohn disease | −0.267 to −0.199 | −0.315 to −0.256 |
+
+At one cutoff, switching divisors multiplies both scores by the same factor: the ideal DCG of the graded pool divided by the DCG of ten grade-3 sources. The ordering can change across cutoffs because those factors differ. The saved table contains rounded group means. To bound each new mean, we allow each original cutoff score to range from 0 to 1 while preserving the published mean within rounding. Allocating the score to the smallest factors first gives a lower bound, and allocating it to the largest first gives an upper bound. Even the widest allowed differences keep the original sign. These are arithmetic bounds for these runs, not confidence intervals over patients.
+
+Run `python3 scripts/ndcg-sensitivity.py` from the repository root to reproduce the bounds from the table and judgment files at commit `b43891f`. An exact rescore on benchmark v1 needs each matcher's ranked lists and the corresponding grades.
+
 ## 4. The approaches were not measured the same way
 
 The AI-based results come from 120 synthetic resources with draft labels, so its ranking quality of 84.7 says nothing against graph's nDCG@10 of 0.63. Response time was measured as local `match_journey` round trips for graph and keyword, and as warm requests in a separate experiment for the AI-based approaches. With 15 calls each, the p95 of the first four new diseases is close to their slowest call.
