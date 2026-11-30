@@ -220,3 +220,31 @@ def test_the_encoder_of_another_command_shows_but_stays(module, monkeypatch):
         module.start_encoder()
     with pytest.raises(RuntimeError, match="started no encoder"):
         module.stop_encoder()
+
+
+def test_match_summary_threshold_is_passed_as_environment_configuration(module, monkeypatch):
+    matching = part("matching")
+    monkeypatch.setattr(matching, "matcher_environment", lambda: {"PATH": "/bin"})
+    run = Mock(return_value=SimpleNamespace(stdout='{"answer": {}}', returncode=0))
+    monkeypatch.setattr(matching.subprocess, "run", run)
+    request = {"journey": {"patient_id": "demo"}, "algorithm": "keyword"}
+    matching.match({"request": request, "summary_threshold": 3000})
+    assert run.call_args.kwargs["env"]["SUMMARY_THRESHOLD_CHARACTERS"] == "3000"
+    assert run.call_args.kwargs["input"] == matching.json.dumps(request)
+
+
+@pytest.mark.parametrize("threshold", [0, -1, 1.5, True, "2000", 2**53])
+def test_match_rejects_invalid_summary_threshold(module, monkeypatch, threshold):
+    matching = part("matching")
+    monkeypatch.setattr(matching, "matcher_environment", lambda: {})
+    with pytest.raises(ValueError, match="Summary threshold"):
+        matching.match({"request": {"algorithm": "keyword"}, "summary_threshold": threshold})
+
+
+def test_mcp_matches_use_server_configuration(module, monkeypatch):
+    matching = part("matching")
+    call = Mock(return_value={"answer": {}})
+    monkeypatch.setattr(matching, "call_mcp", call)
+    request = {"journey": {"patient_id": "demo"}, "algorithm": "keyword"}
+    matching.match({"request": request, "via": "mcp", "summary_threshold": 3000})
+    call.assert_called_once_with("match_journey", request)

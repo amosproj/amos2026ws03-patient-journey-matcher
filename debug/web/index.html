@@ -394,6 +394,10 @@
     </details>
     <label class="check"><input type="checkbox" id="mt-mcp"> Through the MCP server <i class="info" tabindex="0" data-tip="Off: this screen runs the matcher's code itself with the arguments and shows the steps of the match. On: it sends the same arguments to match_journey of the running MCP server (make start), like a client would; the answer comes without the steps, and the ranking constants are the server's.">i</i></label>
     <small class="muted" id="mt-mcp-state" style="margin-top:-10px"></small>
+    <label class="field">
+      <span>Summarize abstracts longer than (characters) <i class="info" tabindex="0" data-tip="Applies when you press Match using the local encoder. Through MCP, the server uses SUMMARY_THRESHOLD_CHARACTERS from its startup configuration.">i</i></span>
+      <input type="number" id="mt-summary-threshold" min="1" max="9007199254740991" step="1" value="2000" required>
+    </label>
     <div class="buttons"><button type="button" class="primary" id="mt-run">Match</button></div>
     <div class="error" id="mt-error"></div>
   </aside>

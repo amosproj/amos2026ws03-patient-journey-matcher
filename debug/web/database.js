@@ -502,7 +502,9 @@ function renderDbDocument({ document: doc, cited_by: citedBy, cites, index }) {
   if (doc.extra?.thumbnail) parts.push(h("img", { class: "thumb", src: doc.extra.thumbnail, alt: "", loading: "lazy" }));
   if (state.screen === "match") parts.push(...mtDocumentParts(doc.id));
   parts.push(h("dl", {}, ...rows.flatMap(([label, value]) => [h("dt", {}, label), h("dd", {}, value)])));
-  if (doc.summary) parts.push(h("div", { class: "label" }, "Summary"), h("p", { class: "abstract" }, doc.summary.length > 2000 ? `${doc.summary.slice(0, 2000)} …` : doc.summary));
+  const matchResult = state.screen === "match" ? mt.result?.answer?.results.find(result => result.source_id === doc.id) : null;
+  if (matchResult) parts.push(h("div", { class: "label" }, "Summary"), mtAbstract(matchResult, "abstract"));
+  else if (doc.summary) parts.push(h("div", { class: "label" }, "Summary"), h("p", { class: "abstract" }, doc.summary.length > 2000 ? `${doc.summary.slice(0, 2000)} …` : doc.summary));
   parts.push(...indexParts(doc, index));
   const extra = Object.entries(doc.extra || {}).filter(([key]) => key !== "thumbnail");
   if (extra.length) parts.push(h("dl", { class: "extra" }, ...extra.flatMap(([key, value]) => [h("dt", {}, key.replaceAll("_", " ")), h("dd", {}, typeof value === "object" ? JSON.stringify(value) : String(value))])));

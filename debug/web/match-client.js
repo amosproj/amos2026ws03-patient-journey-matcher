@@ -37,7 +37,7 @@ function mtClientCard(result) {
       h("h4", {}, h("a", { href: result.url, target: "_blank", rel: "noopener noreferrer" }, result.title)),
       authors.length ? h("div", { class: "byline" }, authors.length > 3 ? `${authors.slice(0, 3).join(", ")} and ${authors.length - 3} more` : authors.join(", ")) : null,
       result.explanation ? h("p", { class: "muted", style: "margin:4px 0 0;font-size:13px" }, result.explanation) : null,
-      h("p", { class: `summary${result.summary ? "" : " none"}` }, result.summary || "No summary"),
+      mtAbstract(result, `summary${result.summary ? "" : " none"}`),
       h("div", { class: "src-foot" },
         h("button", { type: "button", title: "get_source: the files of this source at its origin", onclick: (event) => mtClientFiles(result.source_id, files, event.currentTarget) }, "Files"),
         long ? h("button", { type: "button", onclick: (event) => { event.currentTarget.textContent = card.classList.toggle("more") ? "Less" : "More"; } }, "More") : null,

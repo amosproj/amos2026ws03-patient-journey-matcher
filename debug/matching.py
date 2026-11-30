@@ -55,6 +55,7 @@ def match_meta() -> dict[str, Any]:
         "journeys": ["demo", *stored_patients("timeline.json")],
         "graphs": stored_patients("graph.json"),
         "missing": matcher_missing(),
+        "summary_threshold": int(os.environ.get("SUMMARY_THRESHOLD_CHARACTERS") or 2000),
         "mcp": {"url": f"http://127.0.0.1:{mcp_port()}/mcp", "running": mcp_running()},
     }
 
@@ -71,11 +72,18 @@ def load_journey(journey_id: str, *, graph: bool = False) -> Any:
 
 
 def run_matcher(
-    command: str, request: dict[str, Any], technique: str | None = None
+    command: str,
+    request: dict[str, Any],
+    technique: str | None = None,
+    summary_threshold: int | None = None,
 ) -> dict[str, Any]:
     """A tool by the matcher's own code: `explain` is `match_journey` with the steps of the
     match, `get_source` is that tool."""
     environment = matcher_environment()
+    if summary_threshold is not None:
+        if type(summary_threshold) is not int or not 1 <= summary_threshold <= 2**53 - 1:
+            raise ValueError("Summary threshold must be a positive safe integer")
+        environment["SUMMARY_THRESHOLD_CHARACTERS"] = str(summary_threshold)
     if technique is not None:
         if technique not in ("qwen", "bge"):
             raise ValueError("Unknown semantic technique")
@@ -180,7 +188,7 @@ def match(body: dict[str, Any]) -> dict[str, Any]:
             raise ValueError("Invalid semantic technique")
         if request.get("algorithm") == "ai_summary" and encoder_state()["status"] != "running":
             raise RuntimeError("The AI approach needs the encoder: start it under Index › AI")
-        result = run_matcher("explain", request, technique)
+        result = run_matcher("explain", request, technique, body.get("summary_threshold"))
     return {**result, "seconds": round(time.monotonic() - started, 2)}
 
 
