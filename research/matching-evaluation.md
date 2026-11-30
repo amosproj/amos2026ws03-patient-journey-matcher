@@ -65,7 +65,7 @@ The runner computes four numbers for every point and their mean over all points.
 
 | Metric | What it tells us |
 |---|---|
-| `ndcg_10` | Main score. Are the best sources at the top of the first 10? Uses the grades 0 to 3, 1 is perfect |
+| `ndcg_10` | Main score. Are the best sources at the top of the first 10? The grades 0, 1, 2, 3 count 0, 1, 3, 7; a score of 1 is perfect |
 | `precision_5` | Share of the first 5 places with grade 2 or 3, from 0 to 1. The "For you" section shows only a few cards |
 | `off_target_10` | Share of the returned first 10 with an explicit grade 0. Should be close to 0, because these confuse patients |
 | `judged_10` | Share of the returned first 10 that have a grade. Unjudged sources count as 0, so a low value means the scores are too low and we need to judge more |

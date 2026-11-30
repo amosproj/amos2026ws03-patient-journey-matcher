@@ -10,7 +10,7 @@ What is weak in the way we evaluate the approaches today, measured on our data, 
 |---|---|
 | Same grade | 66 % |
 | Within one grade | 97 % |
-| Weighted kappa (quadratic) | 0.69. [Keyword tuning](../keyword-tuning.md#method) reports 0.89 between its two LLM judges |
+| Agreement corrected for chance (quadratic weighted kappa, 1 is full agreement) | 0.69. [Keyword tuning](../keyword-tuning.md#method) reports 0.89 between its two LLM judges |
 | Mean grade | 2.49 in the keyword round, 2.16 in the graph round |
 | Grade 3 in the keyword round | 455, of which the graph round gave 143 a 2 and 21 a 1 or 0 |
 | Same side of "grade 2 or more" | 88 % |
@@ -39,7 +39,7 @@ Benchmark v1 (PR #102) grades with three judges of three vendors. All three give
 
 ## 2. The points of one patient are not independent
 
-The 129 points come from 10 journeys, and the bootstrap of the keyword tuning resamples points as if they were 129 separate cases. Measured on the lists of 2026-11-29 (timeline as input; 4 to 12 % of the first 10 have no grade):
+The 129 points come from 10 journeys, and the bootstrap of the keyword tuning, which redraws points at random to estimate the uncertainty, treats them as 129 separate cases. Measured on the lists of 2026-11-29 (timeline as input; 4 to 12 % of the first 10 have no grade):
 
 | Difference in nDCG@10 | Mean | 95 % interval over points | Over patients | Sign-flip test over patients |
 |---|---:|---|---|---:|
@@ -49,11 +49,11 @@ The 129 points come from 10 journeys, and the bootstrap of the keyword tuning re
 
 - The interval over patients is about 1.4 times as wide, so the 129 points count for about 65.
 - It can change the verdict: fused against keyword is beyond chance over points, but not in the test over patients (p = 0.06).
-- The scores of one patient's points hardly resemble each other (intraclass correlation 0.01 to 0.06). The difference between two approaches clusters more (0.08 to 0.11): graph minus keyword is −0.21 for one patient and +0.14 for another.
+- The scores of one patient's points hardly resemble each other (intraclass correlation 0.01 to 0.06, where 1 means identical). The difference between two approaches clusters more (0.08 to 0.11): graph minus keyword is −0.21 for one patient and +0.14 for another.
 
 Both sets of patients were used to check changes, and Patient-11 to Patient-20 have no grades, so no untouched test set is left among them. Benchmark v1 (PR #102) adds one: its `holdout`, 9 journeys that no matcher was tuned on.
 
-**Proposal.** The patient is the unit of every test: the sign-flip test over patients, as in the graph comparison, in the runner. A bootstrap that resamples patients would do as well; both are among the tests that [Smucker, Allan and Carterette](https://doi.org/10.1145/1321440.1321528) found to agree. For the benchmark dataset of #90, more patients count more than more points per patient (test collections usually have [50 to 100 topics](https://doi.org/10.1007/s10791-015-9273-z); [how large a difference must be](../benchmarking-metrics.md#does-the-method-hold)), and the `holdout` of benchmark v1 stays locked.
+**Proposal.** The patient is the unit of every test: the sign-flip test over patients ([how it works](../benchmarking-metrics.md#the-metric-we-use)), as in the graph comparison, in the runner. A bootstrap that resamples patients would do as well; both are among the tests that [Smucker, Allan and Carterette](https://doi.org/10.1145/1321440.1321528) found to agree. For the benchmark dataset of #90, more patients count more than more points per patient (test collections usually have [50 to 100 topics](https://doi.org/10.1007/s10791-015-9273-z); [how large a difference must be](../benchmarking-metrics.md#does-the-method-hold)), and the `holdout` of benchmark v1 stays locked.
 
 ## 3. The runner's nDCG@10 depends on what was graded
 
@@ -92,7 +92,7 @@ The AI-based results come from 120 synthetic resources with draft labels, so its
 
 All grades come from LLMs. The research on LLM judges is split, and both sides ask for grades from people:
 
-- On the TREC 2024 RAG track, LLM grades put 77 runs in nearly the same order as people did ([Upadhyay et al.](https://arxiv.org/abs/2411.08275), Kendall's τ 0.89). Among the 15 best runs the agreement fell to 0.56, and a run built to please the judge scored too high ([Clarke and Dietz](https://arxiv.org/abs/2412.17156)). So an LLM judge tells a good approach from a bad one, and is unreliable between approaches that are close.
+- On the TREC 2024 RAG track, LLM grades put 77 runs in nearly the same order as people did ([Upadhyay et al.](https://arxiv.org/abs/2411.08275), Kendall's τ 0.89, where 1 is the same order). Among the 15 best runs the agreement fell to 0.56, and a run built to please the judge scored too high ([Clarke and Dietz](https://arxiv.org/abs/2412.17156)). So an LLM judge tells a good approach from a bad one, and is unreliable between approaches that are close.
 - [Thomas et al.](https://arxiv.org/abs/2309.10621) at Bing choose the judge's prompt on feedback from real searchers. [Soboroff](https://arxiv.org/abs/2409.15133) at NIST advises against LLM grades for TREC-style test collections.
 
 We cannot grade as experts, and we do not expect an expert to grade for us: AIlixir may have a domain expert, and PR #102 names a sample for that expert as its next step, but we expect an interview at most, which gives no grades. So [evaluating without expert grades](without-expert-grades.md) takes the reference from elsewhere.
@@ -106,4 +106,4 @@ None of these is worth building before AIlixir says it matters.
 - **Understandable.** Our grade says if a source fits the patient's situation, not if a patient can read it. CLEF eHealth grades this separately. A cheap version is a second label per source, "a layperson can follow it", and its share in the first 5.
 - **Varied.** nDCG@10 is as high for ten papers on the same question as for ten on different ones. A count of the source types and data sources in the first 10 shows it without new grades.
 - **Evidence level.** PubMed records carry publication types assigned by NLM (review, randomized controlled trial, practice guideline), stored in `publication_types`. Their share in the first 10 needs no grades and no expert. The graph approach ranks by them, so it describes the results and does not score them.
-- **Stable.** The app asks again when a new report arrives. [Rank-biased overlap](https://doi.org/10.1145/1852102.1852106) between the lists of two events in a row shows how much the section changes, without grades.
+- **Stable.** The app asks again when a new report arrives. How much the lists of two events in a row overlap ([rank-biased overlap](https://doi.org/10.1145/1852102.1852106)) shows how much the section changes, without grades.

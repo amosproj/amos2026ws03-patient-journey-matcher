@@ -36,7 +36,7 @@ PDQ (Physician Data Query) is the cancer information database of the US National
 | Both fused | 1 | 5 | 19 | 74 |
 
 - All three already keep papers of another stage out: 1 or 2 in 1,040 places. The check guards against a change that breaks this; it does not separate these approaches.
-- Graph returns more papers of the patient's stage, but the difference comes from patients 6, 7, 8 and 10, and the sign-flip test over patients gives p = 0.22 for the first 10 and 0.11 for the first 30.
+- Graph returns more papers of the patient's stage, but the difference comes from patients 6, 7, 8 and 10, and the sign-flip test over patients gives p = 0.22 for the first 10 and 0.11 for the first 30, so both can be chance.
 
 What to use:
 
