@@ -1,6 +1,7 @@
 import type { Hit, Matcher } from "@matcher/core";
 import type { DocumentRow, DocumentStore } from "@matcher/db";
 import { expect, test, vi } from "vitest";
+import { matchResultSchema } from "./contract.ts";
 import { createMatchService } from "./match.ts";
 
 const RETRIEVED = new Date("2026-11-01T12:00:00Z");
@@ -292,5 +293,101 @@ test.each([
     } finally {
       log.mockRestore();
     }
+  },
+);
+
+test("selects sentences only for oversized match results and keeps hits when selection fails", async () => {
+  const summaries = [
+    null,
+    "   ",
+    "a".repeat(2000),
+    "b".repeat(2001),
+    "c".repeat(2500),
+    "d".repeat(5001),
+  ];
+  const documents = summaries.map((summary, i) => ({
+    ...document(`pubmed:${i}`),
+    summary,
+  }));
+  const approach = keyword(
+    documents.map((doc) => ({ documentId: doc.id, score: 1 })),
+  );
+  const select = vi
+    .fn()
+    .mockResolvedValueOnce("Selected sentences.")
+    .mockRejectedValueOnce(new Error("encoder offline"));
+  const service = createMatchService(
+    [approach],
+    {
+      ...store([]),
+      getDocuments: async () => documents,
+      getDocument: async () => documents[3],
+    },
+    0,
+    select,
+  );
+  const source = await service.getSource(documents[3].id);
+  expect(source.summary).toEqual(summaries[3]);
+  expect(select).not.toHaveBeenCalled();
+  const answer = await service.matchJourney({
+    journey,
+    algorithm: "keyword",
+    limit: 6,
+  });
+  expect(answer.degraded).toBe(false);
+  expect(matchResultSchema.parse(answer)).toEqual(answer);
+  expect(answer.results.map((item) => item.summary)).toEqual([
+    undefined,
+    undefined,
+    summaries[2],
+    "Abstract AI summarized: Selected sentences.",
+    summaries[4],
+    `${"d".repeat(4999)}…`,
+  ]);
+  expect(answer.results.map((item) => item.source_id)).toEqual(
+    documents.map((doc) => doc.id),
+  );
+  expect(select.mock.calls.map(([abstract]) => abstract)).toEqual(
+    summaries.slice(3, 5),
+  );
+});
+
+test.each([1000, 3000])(
+  "uses the configured summary threshold of %i characters",
+  async (threshold) => {
+    const documents = [
+      { ...document("pubmed:1"), summary: "a".repeat(threshold) },
+      { ...document("pubmed:2"), summary: "b".repeat(threshold + 1) },
+    ];
+    const select = vi.fn().mockResolvedValue("Selected sentences.");
+    const service = createMatchService(
+      [keyword(documents.map((doc) => ({ documentId: doc.id, score: 1 })))],
+      { ...store([]), getDocuments: async () => documents },
+      0,
+      select,
+      threshold,
+    );
+    const answer = await service.matchJourney({
+      journey,
+      algorithm: "keyword",
+      limit: 2,
+    });
+    expect(answer.results.map((item) => item.summary)).toEqual([
+      documents[0].summary,
+      "Abstract AI summarized: Selected sentences.",
+    ]);
+    expect(select).toHaveBeenCalledExactlyOnceWith(
+      documents[1].summary,
+      expect.any(AbortSignal),
+    );
+  },
+);
+
+test.each([0, -1, 1.5, NaN, Infinity, Number.MAX_SAFE_INTEGER + 1])(
+  "rejects invalid summary threshold %s",
+  (threshold) => {
+    expect(() =>
+      createMatchService([], store([]), 0, undefined, threshold),
+    ).toThrow("SUMMARY_THRESHOLD_CHARACTERS");
   },
 );

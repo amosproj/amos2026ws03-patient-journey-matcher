@@ -1,5 +1,9 @@
 import { text } from "node:stream/consumers";
-import { createApproaches, createFusions } from "@matcher/approaches";
+import {
+  createAbstractSelector,
+  createApproaches,
+  createFusions,
+} from "@matcher/approaches";
 import { createDocumentStore, createPool } from "@matcher/db";
 import { createDownloader } from "@matcher/download";
 import { explain, explainSource } from "./explain.ts";
@@ -19,6 +23,9 @@ const approaches = createApproaches({
 const service = createMatchService(
   [...approaches, ...createFusions(approaches)],
   createDocumentStore(pool),
+  undefined,
+  createAbstractSelector(),
+  Number(process.env.SUMMARY_THRESHOLD_CHARACTERS || 2_000),
 );
 
 const command = process.argv[2];

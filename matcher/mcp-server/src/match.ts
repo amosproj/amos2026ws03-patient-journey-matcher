@@ -11,6 +11,11 @@ import { toSourceDownloads, toSourceReference } from "./sources.ts";
 const CACHE_MS = 300_000;
 const CACHE_SIZE = 200;
 
+type AbstractSelector = (
+  abstract: string,
+  signal: AbortSignal,
+) => Promise<string | undefined>;
+
 /** Why `name` found nothing, for `degraded_reason`; SQLSTATE 57014 is the statement timeout. */
 function failure(name: string, error: unknown): string {
   return (error as { code?: unknown } | null | undefined)?.code === "57014"
@@ -27,7 +32,14 @@ export function createMatchService(
   approaches: readonly Pick<Approach, "name" | "matcher">[],
   store: DocumentStore,
   cacheMs = CACHE_MS,
+  selectAbstract?: AbstractSelector,
+  summaryThreshold = 2_000,
 ): MatchService {
+  if (!Number.isSafeInteger(summaryThreshold) || summaryThreshold < 1) {
+    throw new Error(
+      "SUMMARY_THRESHOLD_CHARACTERS must be a positive safe integer",
+    );
+  }
   const byAlgorithm = new Map(
     approaches.map(({ name, matcher }) => [name, matcher]),
   );
@@ -91,7 +103,12 @@ export function createMatchService(
         );
         const result: MatchResult = {
           ...answer,
-          results: results(hits, documents),
+          results: await results(
+            hits,
+            documents,
+            summaryThreshold,
+            selectAbstract,
+          ),
           degraded: missing.length > 0,
           ...(missing.length > 0 && { degraded_reason: missing.join(" ") }),
         };
@@ -130,16 +147,41 @@ export function createMatchService(
 }
 
 /** The hits as tool results, in the order of `documents`: hits whose document is gone drop out. */
-function results(
+async function results(
   hits: readonly Hit[],
   documents: readonly DocumentRow[],
-): MatchResult["results"] {
+  summaryThreshold: number,
+  selectAbstract?: AbstractSelector,
+): Promise<MatchResult["results"]> {
   const byId = new Map(hits.map((hit) => [hit.documentId, hit]));
-  return documents.map((document, index) => ({
-    ...toSourceReference(document),
-    rank: index + 1,
-    score: byId.get(document.id)?.score,
-    matched_terms: byId.get(document.id)?.matchedTerms,
-    explanation: byId.get(document.id)?.explanation,
-  }));
+  const items: MatchResult["results"] = [];
+  // One time budget for all abstracts in this answer.
+  const deadline = AbortSignal.timeout(25_000);
+  for (const document of documents) {
+    const item: MatchResult["results"][number] = {
+      ...toSourceReference(document),
+      rank: items.length + 1,
+      score: byId.get(document.id)?.score,
+      matched_terms: byId.get(document.id)?.matchedTerms,
+      explanation: byId.get(document.id)?.explanation,
+    };
+    const abstract = document.summary;
+    if (!abstract?.trim()) {
+      delete item.summary;
+    } else if (abstract.length > summaryThreshold) {
+      if (selectAbstract && !deadline.aborted) {
+        try {
+          const selected = await selectAbstract(abstract, deadline);
+          if (selected) {
+            item.summary = `Abstract AI summarized: ${selected}`;
+          }
+        } catch {
+          // An unavailable encoder must not cost any hits or delay the remaining ones.
+          selectAbstract = undefined;
+        }
+      }
+    }
+    items.push(item);
+  }
+  return items;
 }

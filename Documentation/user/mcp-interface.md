@@ -121,7 +121,7 @@ Each result holds the source reference and optional relevance information:
 | `source` | string | yes | Where the entry comes from, for example `pubmed`, `arxiv`, `zenodo`, `youtube` |
 | `content_type` | `journal_article`, `preprint`, `conference_paper`, `poster`, `presentation`, `report`, `book`, `video`, `podcast_episode` | yes | As stored, see [storage](../design/storage.md#documents) |
 | `url` | URL | yes | Link to the original |
-| `summary` | string | no | Abstract or description of the source, for the card in the app. Cut after 5,000 characters. Missing only if the source has none |
+| `summary` | string | no | Abstract or description. For text over the configured character threshold (2,000 by default, see [settings](../../.env.example)), the local encoder selects sentences in source order, aiming for about 200 words and prefixed with `Abstract AI summarized: `. If selection is unavailable, the result uses the original text, capped at 5,000 characters. Missing for blank abstracts |
 | `image_url` | URL | no | Picture for the card. So far only YouTube videos have one, their thumbnail |
 | `published_date` | string | no | As precise as the source provides it |
 | `authors` | list of strings | no | |
