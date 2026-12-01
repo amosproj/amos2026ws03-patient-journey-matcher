@@ -192,6 +192,15 @@ def test_the_encoder_starts_on_a_free_port_and_reaches_the_matcher(module, encod
         module.start_encoder()
 
 
+def test_the_encoder_does_not_start_where_it_could_not_be_stopped(module, monkeypatch):
+    started = Mock()
+    monkeypatch.setattr(part("encoder").subprocess, "Popen", started)
+    monkeypatch.delattr(part("encoder").os, "killpg")  # Windows has no process groups
+    with pytest.raises(RuntimeError, match="Linux, macOS or WSL"):
+        module.start_encoder()
+    started.assert_not_called()
+
+
 def test_a_stop_ends_the_process_group_but_not_during_an_ai_index_run(module, encoder):
     part("common").INDEXING = SimpleNamespace(status="running", approach="ai_summary")
     with pytest.raises(RuntimeError, match="stop the indexer first"):

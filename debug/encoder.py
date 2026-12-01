@@ -144,6 +144,8 @@ def start_encoder() -> dict[str, Any]:
     """Starts the encoder like make debug-ai does. It loads both models before it answers and
     downloads the weights that are missing."""
     global ENCODER
+    if not hasattr(os, "killpg"):  # Windows: this server could not stop the encoder again
+        raise RuntimeError("The encoder needs Linux, macOS or WSL")
     with ENCODER_LOCK:
         state = encoder_state()
         if state["status"] in ("starting", "running"):
