@@ -237,3 +237,22 @@ def test_a_signal_or_a_closed_terminal_stops_what_the_command_started(worker, pr
     for handler in programs.signals.values():
         with pytest.raises(KeyboardInterrupt):
             handler(signal.SIGHUP, None)
+
+
+@pytest.mark.parametrize("command", ["start", "debug"])
+def test_a_command_ends_when_its_encoder_ends(worker, programs, monkeypatch, command):
+    def encoder_ends(seconds):  # crashed or killed while the command waits
+        programs.started[0].running = False
+
+    monkeypatch.setattr(worker.time, "sleep", encoder_ends)
+    with pytest.raises(RuntimeError, match="encoder ended"):
+        worker.run_application(command, 8765)
+    others = [program.pid for program in programs.started[1:]]
+    assert sorted(programs.stopped) == others  # the MCP server, and the debug UI
+
+
+def test_windows_gets_a_reason_and_nothing_starts(worker, programs, monkeypatch):
+    monkeypatch.delattr(worker.os, "killpg")  # Windows has no process groups
+    with pytest.raises(RuntimeError, match="Linux, macOS or WSL"):
+        worker.run_application("index", 8765)
+    assert programs.started == []

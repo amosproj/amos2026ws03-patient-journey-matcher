@@ -240,6 +240,9 @@ def interrupt(*_):
 
 
 def run_application(command, ui_port):
+    # Windows has no process groups: the programs started here could not be stopped.
+    if not hasattr(os, "killpg"):
+        raise RuntimeError("The AI commands need Linux, macOS or WSL.")
     root = Path(__file__).resolve().parent.parent
     environment = dict(os.environ)
     environment.pop("VIRTUAL_ENV", None)
@@ -309,10 +312,19 @@ def run_application(command, ui_port):
                 root / "matcher/indexer",
             ).wait()
 
+        def wait(*programs):
+            # Until one of them ends, also the encoder: without it the AI approach answers
+            # degraded, and a service that waited only for the server would never restart.
+            while worker.poll() is None and all(program.poll() is None for program in programs):
+                time.sleep(0.2)
+            if worker.poll() is not None:
+                raise RuntimeError("The local encoder ended. See its output above.")
+            return next((code for code in (p.poll() for p in programs) if code), 0)
+
         environment["MCP_PORT"] = str(available_port(int(environment.get("MCP_PORT") or 3000)))
         server = launch(["node", "src/main.ts"], root / "matcher/mcp-server")
         if command == "start":
-            return server.wait()
+            return wait(server)
         gui_port = available_port(ui_port)
         gui = launch(
             [
@@ -325,9 +337,7 @@ def run_application(command, ui_port):
         )
         print(f"Open http://127.0.0.1:{gui_port} and choose Matcher.", flush=True)
         print("Ctrl+C stops the services started by this command.", flush=True)
-        while gui.poll() is None and server.poll() is None:
-            time.sleep(0.2)
-        return gui.poll() or server.poll() or 0
+        return wait(gui, server)
 
 
 def main():
