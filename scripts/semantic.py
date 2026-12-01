@@ -1,19 +1,28 @@
 # /// script
 # requires-python = ">=3.12"
 # dependencies = [
+#   "huggingface-hub==0.36.2",
+#   "llama-cpp-python==0.3.38",
 #   "torch==2.9.1",
-#   "transformers==5.24.1",
+#   "transformers==4.57.3",
 # ]
 #
 # # The default build for Linux on x86-64 brings NVIDIA's libraries, which are not open source.
+# # PyPI has llama.cpp's bindings only as source; their project's index has built ones.
 # [tool.uv.sources]
 # torch = [
 #   { index = "pytorch-cpu", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" },
 # ]
+# llama-cpp-python = { index = "llama-cpp" }
 #
 # [[tool.uv.index]]
 # name = "pytorch-cpu"
 # url = "https://download.pytorch.org/whl/cpu"
+# explicit = true
+#
+# [[tool.uv.index]]
+# name = "llama-cpp"
+# url = "https://abetlen.github.io/llama-cpp-python/whl/cpu"
 # explicit = true
 # ///
 """Local embedding worker. Run with uv run scripts/semantic.py [--download].

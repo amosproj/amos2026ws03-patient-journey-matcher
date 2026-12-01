@@ -10,24 +10,19 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-test("defaults to Gemma 3 1B on every platform", () => {
+test("defaults to Google's 4-bit build of Gemma 4 E2B", () => {
   vi.stubEnv("SUMMARY_MODEL", "");
   expect(generationConfiguration()).toMatchObject({
-    model: "gemma-3-1b-it",
-    repository: "google/gemma-3-1b-it",
+    model: "gemma-4-E2B-it-qat-q4_0",
+    repository: "google/gemma-4-E2B-it-qat-q4_0-gguf",
+    file: "gemma-4-E2B_q4_0-it.gguf",
   });
 });
 
-test.each([
-  "gemma-3-1b-it",
-  "gemma-3-4b-it",
-  "gemma-3-12b-it",
-  "gemma-3-27b-it",
-])("selects %s through configuration", (model) => {
-  vi.stubEnv("SUMMARY_MODEL", model);
+test("pins the model file, and stored summaries belong to that file", () => {
   const selected = generationConfiguration();
-  expect(selected).toMatchObject({ model, repository: `google/${model}` });
   expect(selected.revision).toMatch(/^[a-f0-9]{40}$/);
+  expect(selected.file).toMatch(/\.gguf$/);
   expect(JSON.parse(createAbstractGenerator().key)).toEqual(selected);
 });
 
@@ -35,13 +30,6 @@ test("rejects unknown summary models", () => {
   expect(() => generationConfiguration("unknown-model")).toThrow(
     "SUMMARY_MODEL",
   );
-});
-
-test("isolates cached summaries by selected model", () => {
-  vi.stubEnv("SUMMARY_MODEL", "gemma-3-1b-it");
-  const small = createAbstractGenerator().key;
-  vi.stubEnv("SUMMARY_MODEL", "gemma-3-4b-it");
-  expect(createAbstractGenerator().key).not.toBe(small);
 });
 
 test("sends source text to the pinned local Gemma generator and returns generated prose", async () => {

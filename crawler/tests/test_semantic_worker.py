@@ -128,7 +128,7 @@ def test_health_reports_the_loaded_summary_model(worker, monkeypatch):
     monkeypatch.delitem(sys.modules, "summarize", raising=False)
     assert worker.worker_configuration()["summary"] is None
     model = SimpleNamespace(
-        MODEL="gemma-3-1b-it",
+        MODEL="gemma-4-E2B-it-qat-q4_0",
         DEVICE="cpu",
         REPOSITORY="pinned-model",
         REVISION="revision",
@@ -138,7 +138,7 @@ def test_health_reports_the_loaded_summary_model(worker, monkeypatch):
     assert worker.worker_configuration()["summary"]["loaded"] is False
     model.LOADED = (object(), object())
     assert worker.worker_configuration()["summary"] == {
-        "model": "gemma-3-1b-it",
+        "model": "gemma-4-E2B-it-qat-q4_0",
         "device": "cpu",
         "repository": "pinned-model",
         "revision": "revision",

@@ -11,7 +11,7 @@ export function generationConfiguration(
     );
   }
   const model = value as SummaryModel;
-  return { model, ...catalog.models[model], template: 4 };
+  return { model, ...catalog.models[model], template: 5 };
 }
 
 export type SummarySource = "abstract" | "full_text";

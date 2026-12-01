@@ -1,6 +1,5 @@
 """Gemma request validation and full-text coverage without loading model weights."""
 
-import contextlib
 import importlib.util
 import json
 import sys
@@ -10,6 +9,7 @@ from types import SimpleNamespace
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
+CATALOG = json.loads((ROOT / "matcher/algorithms/ai-summary/models.json").read_text())
 
 
 @pytest.fixture
@@ -27,6 +27,7 @@ def body(worker, **changes):
     return {
         "repository": worker.REPOSITORY,
         "revision": worker.REVISION,
+        "file": worker.FILE,
         "template": worker.TEMPLATE,
         "model": worker.MODEL,
         "source": "full_text",
@@ -50,6 +51,7 @@ def test_sends_the_source_to_gemma(worker, monkeypatch, source):
     [
         {"repository": "other/model"},
         {"revision": "main"},
+        {"file": "other.gguf"},
         {"template": 999},
         {"model": "other"},
         {"source": "title"},
@@ -65,69 +67,119 @@ def test_invalid_requests_never_reach_the_model(worker, monkeypatch, changes):
 
 
 def test_long_full_text_is_summarized_in_full_then_combined(worker, monkeypatch):
-    # One character per token makes it clear that the ending is also read.
-    tokenizer = SimpleNamespace(
-        encode=lambda text, **_: list(text), decode=lambda tokens: "".join(tokens)
+    # One byte per token makes it clear that the ending is also read.
+    model = SimpleNamespace(
+        tokenize=lambda text, **_: list(text), detokenize=lambda tokens: bytes(tokens)
     )
-    monkeypatch.setattr(worker, "load", lambda: (tokenizer, None))
+    monkeypatch.setattr(worker, "load", lambda: model)
     monkeypatch.setattr(worker, "CHUNK_TOKENS", 10)
     seen = []
 
-    def generate(text, source, deadline=None):
-        seen.append((text, source))
+    def generate(text, source, deadline=None, request=worker.REQUEST):
+        seen.append((text, source, request))
         return "X" if source == "document excerpt" else "Combined summary"
 
     monkeypatch.setattr(worker, "generate_one", generate)
     assert worker.generate("0123456789abcdefghijENDING", "full text") == "Combined summary"
-    assert [text for text, _ in seen[:3]] == ["0123456789", "abcdefghij", "ENDING"]
-    assert seen[-1] == ("X\n\nX\n\nX", "summaries of consecutive document excerpts")
+    assert [text for text, *_ in seen[:3]] == ["0123456789", "abcdefghij", "ENDING"]
+    # The summaries of the chunks are merged, not summarized like one more source.
+    merged = ("X\n\nX\n\nX", "summaries of consecutive document excerpts", worker.MERGE)
+    assert seen[-1] == merged
+    # A text that fits is read as it is.
+    del seen[:]
+    assert worker.generate("Short.", "abstract") == "Combined summary"
+    assert seen == [("Short.", "abstract", worker.REQUEST)]
 
 
 def test_model_catalog_is_shared_with_the_client(worker):
-    catalog = json.loads((ROOT / "matcher/algorithms/ai-summary/models.json").read_text())
-    assert catalog["default"] == "gemma-3-1b-it"
-    assert catalog["models"][worker.MODEL] == {
+    assert CATALOG["default"] == "gemma-4-E2B-it-qat-q4_0"
+    assert CATALOG["models"][worker.MODEL] == {
         "repository": worker.REPOSITORY,
         "revision": worker.REVISION,
+        "file": worker.FILE,
     }
     client = (ROOT / "matcher/algorithms/ai-summary/src/abstract.ts").read_text()
     assert "../models.json" in client
     assert f"template: {worker.TEMPLATE}" in client
 
 
-def test_generation_uses_the_chat_template_and_decodes_only_new_tokens(worker, monkeypatch):
+def test_the_pinned_file_is_loaded_on_the_chosen_device(worker, monkeypatch):
     seen = {}
 
-    class Inputs(dict):
-        def to(self, device):
-            seen["device"] = device
-            return self
+    def download(repository, file, **options):
+        seen["file"] = (repository, file, options)
+        return "/cache/model.gguf"
 
-    def chat(messages, **options):
-        seen["messages"], seen["options"] = messages, options
-        return Inputs(input_ids=SimpleNamespace(shape=[1, 3]))
+    def model(**options):
+        seen["model"] = options
+        return "the model"
 
-    def decode(tokens, **options):
-        assert tokens == [41, 42]  # the first three prompt tokens must not leak into the abstract
-        assert options == {"skip_special_tokens": True}
-        return " Generated abstract. "
-
-    def generate(**options):
-        assert options["max_new_tokens"] == worker.MAX_NEW_TOKENS
-        assert options["do_sample"] is False
-        return [[1, 2, 3, 41, 42]]
-
-    tokenizer = SimpleNamespace(apply_chat_template=chat, decode=decode)
-    monkeypatch.setattr(worker, "load", lambda: (tokenizer, SimpleNamespace(generate=generate)))
+    monkeypatch.setitem(sys.modules, "huggingface_hub", SimpleNamespace(hf_hub_download=download))
     monkeypatch.setitem(
-        sys.modules, "torch", SimpleNamespace(inference_mode=contextlib.nullcontext)
+        sys.modules,
+        "llama_cpp",
+        SimpleNamespace(Llama=model, llama_supports_gpu_offload=lambda: False),
     )
+    assert worker.load() == "the model"
+    assert seen["file"] == (
+        worker.REPOSITORY,
+        worker.FILE,
+        {"revision": worker.REVISION, "local_files_only": True},
+    )
+    assert seen["model"] == {
+        "model_path": "/cache/model.gguf",
+        "n_ctx": worker.CONTEXT_TOKENS,
+        "n_gpu_layers": 0,
+        "verbose": False,
+    }
+    assert worker.CONTEXT_TOKENS > worker.CHUNK_TOKENS + worker.MAX_NEW_TOKENS
+    # Bindings without a GPU say so instead of running on the processor.
+    monkeypatch.setattr(worker, "LOADED", None)
+    monkeypatch.setattr(worker, "DEVICE", "gpu")
+    with pytest.raises(RuntimeError, match="built for a GPU"):
+        worker.load()
+
+
+def pieces(*texts):
+    """What llama.cpp streams: the role, the text in pieces, then the end."""
+    deltas = [{"role": "assistant"}, *({"content": text} for text in texts), {}]
+    return [{"choices": [{"delta": delta}]} for delta in deltas]
+
+
+def test_generation_keeps_instructions_and_source_in_separate_turns(worker, monkeypatch):
+    seen = {}
+
+    def chat(**options):
+        seen.update(options)
+        return iter(pieces(" Generated", " abstract. "))
+
+    monkeypatch.setattr(worker, "load", lambda: SimpleNamespace(create_chat_completion=chat))
     assert worker.generate_one("Source facts.", "full text") == "Generated abstract."
-    assert len(seen["messages"]) == 1
-    assert seen["messages"][0]["role"] == "user"
-    assert worker.SYSTEM in seen["messages"][0]["content"]
-    assert "Source facts." in seen["messages"][0]["content"]
-    assert seen["messages"][0]["content"].endswith("Output only the abstract.")
+    system, user = seen["messages"]
+    assert system == {"role": "system", "content": worker.SYSTEM}
+    assert user["role"] == "user"
+    assert user["content"].startswith("SOURCE (full text)\nSource facts.")
+    assert user["content"].endswith("Output only the abstract.")
+    assert seen["max_tokens"] == worker.MAX_NEW_TOKENS
+    assert seen["temperature"] == 0.0  # no sampling: the same source gives the same abstract
+
+
+def test_the_deadline_ends_an_abstract_that_is_being_written(worker, monkeypatch):
+    # The time before the model starts, after its first piece of text and after its second.
+    clock = iter([0, 0, 1000])
+    monkeypatch.setattr(worker, "time", SimpleNamespace(monotonic=lambda: next(clock)))
+    model = SimpleNamespace(create_chat_completion=lambda **_: iter(pieces("Half", " an abstract")))
+    monkeypatch.setattr(worker, "load", lambda: model)
+    with pytest.raises(TimeoutError):
+        worker.generate_one("Source facts.", "abstract", deadline=10)
+
+
+@pytest.mark.parametrize("words", [0, 251])
+def test_an_empty_or_overlong_answer_is_no_abstract(worker, monkeypatch, words):
+    model = SimpleNamespace(create_chat_completion=lambda **_: iter(pieces("word " * words)))
+    monkeypatch.setattr(worker, "load", lambda: model)
+    with pytest.raises(RuntimeError, match="Invalid generated summary"):
+        worker.generate_one("Source facts.", "abstract")
 
 
 def test_an_expired_queued_request_never_reaches_the_model(worker, monkeypatch):
@@ -136,25 +188,28 @@ def test_an_expired_queued_request_never_reaches_the_model(worker, monkeypatch):
         worker.summarize(body(worker, expires_at=0))
 
 
-@pytest.mark.parametrize(
-    "model", ["gemma-3-1b-it", "gemma-3-4b-it", "gemma-3-12b-it", "gemma-3-27b-it"]
-)
-def test_model_selection_changes_only_configuration(monkeypatch, model):
-    monkeypatch.setenv("SUMMARY_MODEL", model)
+def load_with(monkeypatch, **settings):
+    for name, value in settings.items():
+        monkeypatch.setenv(name, value)
     spec = importlib.util.spec_from_file_location(
         "summary_selection_test", ROOT / "scripts/summarize.py"
     )
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+    return module
+
+
+@pytest.mark.parametrize("model", list(CATALOG["models"]))
+def test_every_model_of_the_catalog_is_pinned_to_one_file(monkeypatch, model):
+    module = load_with(monkeypatch, SUMMARY_MODEL=model)
     assert model == module.MODEL
-    assert f"google/{model}" == module.REPOSITORY
     assert len(module.REVISION) == 40
+    assert module.FILE.endswith(".gguf")
 
 
-def test_unknown_model_is_rejected_before_loading_weights(monkeypatch):
-    monkeypatch.setenv("SUMMARY_MODEL", "unknown-model")
-    spec = importlib.util.spec_from_file_location(
-        "summary_selection_test", ROOT / "scripts/summarize.py"
-    )
-    with pytest.raises(ValueError, match="SUMMARY_MODEL"):
-        spec.loader.exec_module(importlib.util.module_from_spec(spec))
+@pytest.mark.parametrize(
+    "settings", [{"SUMMARY_MODEL": "unknown-model"}, {"SUMMARY_DEVICE": "cuda"}]
+)
+def test_unknown_settings_are_rejected_before_loading_weights(monkeypatch, settings):
+    with pytest.raises(ValueError, match=next(iter(settings))):
+        load_with(monkeypatch, **settings)
