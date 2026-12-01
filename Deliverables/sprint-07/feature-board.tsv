@@ -1,0 +1,48 @@
+Title	URL	Assignees	Status	Estimated size	Real size	Labels
+Evaluate and Compare Matching Approaches	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/70		Product Backlog			sprint 8 candidate
+Explain matching results	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/78		Product Backlog			sprint 8 candidate
+Detect outdated resources	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/79		Product Backlog			sprint 8 candidate
+Filtering options for matching results	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/105		Product Backlog			sprint 8 candidate
+Handle incomplete and invalid patient journey inputs	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/106		Product Backlog			sprint 8 candidate
+Establish automated testing and project documentation	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/12		Product Backlog			
+Improve Temporal Relevance	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/77		Product Backlog			
+Add Medical Synonym & Abbreviation Expansion	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/108		Product Backlog			
+Improve Abstract/Full-Text Scoring	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/109		Product Backlog			
+Deduplicate Near-Identical Resources Across Sources	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/110		Product Backlog			
+Implement Query Result Caching	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/111		Product Backlog			
+Finalize Developer Documentation	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/112		Product Backlog			
+Finalize MCP Documentation	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/113		Product Backlog			
+Remove Unnecessary Functions	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/114		Product Backlog			
+Expand CI Coverage	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/115		Product Backlog			
+Summary Generation for Missing or Overly Long Abstracts	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/91	ZiadMeligy	Sprint Backlog	3		sprint 7
+Implement graph-based matching	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/69	ermancekic, robin38n	Awaiting Review	8		sprint 6, sprint 7
+Investigate additional matching approaches	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/37	nizi0015	Awaiting Review	3		sprint 7
+Expand arXiv Crawler Coverage	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/88	ermancekic	Awaiting Review	2		sprint 7
+Investigate Lightweight Document Pre-Filtering	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/92	erentasken	Awaiting Review	3		sprint 7
+Create Benchmark Dataset	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/90	munirad7s	Awaiting Review	5		sprint 7
+Research Benchmarking Metrics & Evaluation Methods	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/89	robin38n, ZiadMeligy	Awaiting Review	5		sprint 7
+Generate patient graphs for all synthetic patients	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/73	munirad7s	Feature Archive	2	2	sprint 6
+Implement AI-based matching	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/68	ZiadMeligy	Feature Archive	3	3	sprint 6
+Implement entity and relationship normalization for graph matching	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/80	erentasken, munirad7s, nizi0015	Feature Archive	8	8	sprint 6
+Create mid-project release SBOM and Legal Notices	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/82	ermancekic, robin38n	Feature Archive	3	5	sprint 6
+Demonstrate end-to-end patient journey matching	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/50	ermancekic	Feature Archive	2	2	sprint 6
+Clean up and improve project documentation	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/81	robin38n	Feature Archive	3	3	sprint 6
+Improve crawler coverage and data quality	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/57	erentasken, ZiadMeligy	Feature Archive	3	3	sprint 5
+Containerize the crawler and run it on a schedule	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/52	ermancekic, robin38n	Feature Archive	3	3	sprint 5
+Create Build Process Video	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/63	munirad7s	Feature Archive	5	5	sprint 5
+Implement MCP integration tests and error handling	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/55	ZiadMeligy	Feature Archive	3	3	sprint 5
+Integrate Patient Graph Generation and Implement Graph Reader	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/53	munirad7s	Feature Archive	5	5	sprint 5
+Research AI-based matching and summarization	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/9	nizi0015, ZiadMeligy	Feature Archive	3	3	sprint 5
+Implement result assembly and source retrieval	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/54	ermancekic	Feature Archive	2	2	sprint 5
+Research graph-based matching	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/10	erentasken, munirad7s, nizi0015	Feature Archive	5	5	sprint 5
+Improve keyword matching relevance	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/58	robin38n	Feature Archive	3	3	sprint 5
+Implement Crawlee-based collection framework	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/23	ermancekic, robin38n	Feature Archive	1	1	sprint 4
+Extend Crawlee collection framework	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/45	ermancekic, robin38n	Feature Archive	5	5	sprint 4
+Implement resource storage & retrieval	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/41	ermancekic, nizi0015, ZiadMeligy	Feature Archive	5	5	sprint 4
+Design matching evaluation criteria	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/11	erentasken, munirad7s, ZiadMeligy	Feature Archive	3	5	sprint 4
+Create & obtain synthetic patient test journeys	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/14	nizi0015	Feature Archive	2	2	sprint 4
+Implement keyword-based matching baseline	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/8	robin38n	Feature Archive	3	5	sprint 4
+Set up cloud compute environment	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/42	munirad7s	Feature Archive	5	3	sprint 4
+Request data transfer object	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/44	erentasken, munirad7s, ZiadMeligy	Feature Archive	3	3	sprint 4
+Define MCP server inputs and outputs	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/7	munirad7s, ZiadMeligy	Feature Archive	3	3	sprint 3
+Setup Python and TypeScript Package Management	https://github.com/amosproj/amos2026ws03-patient-journey-matcher/issues/24	ermancekic, robin38n	Feature Archive	2	2	sprint 3
