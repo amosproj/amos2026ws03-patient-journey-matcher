@@ -1,44 +1,120 @@
-import { expect, test, vi } from "vitest";
-import { createAbstractSelector } from "./abstract.ts";
+import { afterEach, expect, test, vi } from "vitest";
+import {
+  createAbstractGenerator,
+  generationConfiguration,
+} from "./abstract.ts";
 
-test("selects representative sentences across the source in reading order within an abstract-length budget", async () => {
-  const sentences = Array.from(
-    { length: 60 },
-    (_, i) =>
-      `Sentence ${i} describes the population and its measurements at the follow-up visit.`,
-  );
-  const encode = vi.fn(async (_model, _mode, texts: string[]) =>
-    texts.map((s) => (s === sentences[59] ? [1, 0] : [0.9, 0.1])),
-  );
-  const select = createAbstractSelector("bge", { encode });
-  const result = await select(sentences.join(" "), AbortSignal.timeout(1000));
-  const picked = sentences.filter((sentence) => result?.includes(sentence));
-  expect(result).toBe(picked.join(" "));
-  expect(result?.split(" ").length).toBeGreaterThanOrEqual(150);
-  expect(result?.split(" ").length).toBeLessThanOrEqual(250);
-  expect(picked).toContain(sentences[59]);
-  expect(
-    encode.mock.calls.every(
-      ([model, mode, batch]) =>
-        model === "bge" && mode === "document" && batch.length <= 4,
-    ),
-  ).toBe(true);
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+  vi.unstubAllEnvs();
 });
 
-test("retains the stated objective and conclusion even when their embeddings are atypical", async () => {
-  const middle = Array.from(
-    { length: 35 },
-    (_, i) => `Observation ${i} was recorded during follow-up.`,
-  );
-  const objective = "OBJECTIVE: We compared two recording methods.";
-  const conclusion = "CONCLUSIONS: Missing follow-up limits this comparison.";
-  middle.splice(3, 0, objective);
-  middle.splice(32, 0, conclusion);
-  const select = createAbstractSelector("qwen", {
-    encode: async (_model, _mode, texts) =>
-      texts.map((text) => (text.startsWith("Observation") ? [1, 0] : [0, 1])),
+test("defaults to Gemma 3 1B on every platform", () => {
+  vi.stubEnv("SUMMARY_MODEL", "");
+  expect(generationConfiguration()).toMatchObject({
+    model: "gemma-3-1b-it",
+    repository: "google/gemma-3-1b-it",
   });
-  const summary = await select(middle.join(" "), AbortSignal.timeout(1000));
-  expect(summary).toContain(objective);
-  expect(summary).toContain(conclusion);
+});
+
+test.each([
+  "gemma-3-1b-it",
+  "gemma-3-4b-it",
+  "gemma-3-12b-it",
+  "gemma-3-27b-it",
+])("selects %s through configuration", (model) => {
+  vi.stubEnv("SUMMARY_MODEL", model);
+  const selected = generationConfiguration();
+  expect(selected).toMatchObject({ model, repository: `google/${model}` });
+  expect(selected.revision).toMatch(/^[a-f0-9]{40}$/);
+  expect(JSON.parse(createAbstractGenerator().key)).toEqual(selected);
+});
+
+test("rejects unknown summary models", () => {
+  expect(() => generationConfiguration("unknown-model")).toThrow(
+    "SUMMARY_MODEL",
+  );
+});
+
+test("isolates cached summaries by selected model", () => {
+  vi.stubEnv("SUMMARY_MODEL", "gemma-3-1b-it");
+  const small = createAbstractGenerator().key;
+  vi.stubEnv("SUMMARY_MODEL", "gemma-3-4b-it");
+  expect(createAbstractGenerator().key).not.toBe(small);
+});
+
+test("sends source text to the pinned local Gemma generator and returns generated prose", async () => {
+  vi.spyOn(Date, "now").mockReturnValue(1000);
+  const fetch = vi.fn(async () =>
+    Response.json({ summary: "  Generated abstract.  " }),
+  );
+  vi.stubGlobal("fetch", fetch);
+  const signal = AbortSignal.timeout(1000);
+  const generator = createAbstractGenerator("http://localhost:8766");
+  expect(await generator.generate("Full paper text", "full_text", signal)).toBe(
+    "Generated abstract.",
+  );
+  expect(fetch).toHaveBeenCalledWith(
+    new URL("http://localhost:8766/summarize"),
+    {
+      method: "POST",
+      redirect: "error",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ...generationConfiguration(),
+        text: "Full paper text",
+        source: "full_text",
+        expires_at: 181000,
+      }),
+      signal,
+    },
+  );
+});
+
+test.each([undefined, null, "", "   ", 42, "a".repeat(5001)])(
+  "rejects invalid generated output",
+  async (summary) => {
+    vi.stubGlobal("fetch", async () => Response.json({ summary }));
+    await expect(
+      createAbstractGenerator().generate(
+        "Source",
+        "abstract",
+        AbortSignal.timeout(1000),
+      ),
+    ).rejects.toThrow("Invalid generated summary");
+  },
+);
+
+test("refuses remote generation endpoints", () => {
+  expect(() => createAbstractGenerator("https://example.com")).toThrow(
+    "loopback",
+  );
+});
+
+test("reports an unavailable generator", async () => {
+  vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
+  await expect(
+    createAbstractGenerator().generate(
+      "Source",
+      "abstract",
+      AbortSignal.timeout(1000),
+    ),
+  ).rejects.toThrow("HTTP 503");
+});
+
+test("identifies a stale worker that has no summarization endpoint", async () => {
+  vi.stubGlobal("fetch", async () => new Response(null, { status: 404 }));
+  await expect(
+    createAbstractGenerator("http://localhost:12345").generate(
+      "Source",
+      "abstract",
+      AbortSignal.timeout(1000),
+    ),
+  ).rejects.toMatchObject({
+    code: "SUMMARY_GENERATION_FAILED",
+    message: expect.stringContaining(
+      "does not support Gemma summaries (HTTP 404)",
+    ),
+  });
 });

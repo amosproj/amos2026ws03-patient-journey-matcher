@@ -28,7 +28,7 @@ class SemanticNotReady extends Error {
   readonly code = "NOT_AVAILABLE";
 }
 
-export { createAbstractSelector } from "./abstract.ts";
+export { type AbstractGenerator, createAbstractGenerator } from "./abstract.ts";
 
 export function createSemanticApproach({
   db,

@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:ed238b97-2789-4ee2-a64c-9cfaf78c2513",
+  "serialNumber": "urn:uuid:446f8ec5-8f7c-41e0-9528-0b68d00b367a",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-27T11:44:35Z",
+    "timestamp": "2026-12-01T19:03:51Z",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       "bom-ref": "98b1806d64fda9a2",
       "type": "application",
       "name": "patient-journey-matcher",
-      "version": "mid-project-release-52-g6c7cd64",
+      "version": "mid-project-release-130-g5029986",
       "supplier": {
         "name": "The AMOS Projects"
       },
@@ -121,6 +121,27 @@
       }
     },
     {
+      "bom-ref": "pkg:pypi/annotated-doc@0.0.7?package-id=Package-python-annotated-doc-59ba68dd54e72eab",
+      "type": "library",
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/annotated-doc@0.0.7",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "scripts/semantic.py.lock"
+          }
+        ]
+      }
+    },
+    {
       "bom-ref": "pkg:pypi/annotated-types@0.8.0?package-id=Package-python-annotated-types-bb376b7cbbdaed0a",
       "type": "library",
       "name": "annotated-types",
@@ -137,6 +158,27 @@
         "occurrences": [
           {
             "location": "crawler/uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "pkg:pypi/annotated-types@0.8.0?package-id=Package-python-annotated-types-aa99f48dfa16cfe0",
+      "type": "library",
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/annotated-types@0.8.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "scripts/semantic.py.lock"
           }
         ]
       }
@@ -179,6 +221,27 @@
         "occurrences": [
           {
             "location": "tools/patient-graph/uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "pkg:pypi/anyio@4.16.0?package-id=Package-python-anyio-ebd83c2273c8c11e",
+      "type": "library",
+      "name": "anyio",
+      "version": "4.16.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/anyio@4.16.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "scripts/semantic.py.lock"
           }
         ]
       }
@@ -373,27 +436,6 @@
       }
     },
     {
-      "bom-ref": "pkg:pypi/certifi@2026.11.20?package-id=Package-python-certifi-94c4bc28be6cf124",
-      "type": "library",
-      "name": "certifi",
-      "version": "2026.11.20",
-      "licenses": [
-        {
-          "license": {
-            "id": "MPL-2.0"
-          }
-        }
-      ],
-      "purl": "pkg:pypi/certifi@2026.11.20",
-      "evidence": {
-        "occurrences": [
-          {
-            "location": "scripts/semantic.py.lock"
-          }
-        ]
-      }
-    },
-    {
       "bom-ref": "pkg:pypi/cffi@2.1.1?package-id=Package-python-cffi-b8ba4b65baaa3d01",
       "type": "library",
       "name": "cffi",
@@ -478,27 +520,6 @@
       }
     },
     {
-      "bom-ref": "pkg:pypi/charset-normalizer@3.5.2?package-id=Package-python-charset-normalizer-a1697f34329e63c0",
-      "type": "library",
-      "name": "charset-normalizer",
-      "version": "3.5.2",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:pypi/charset-normalizer@3.5.2",
-      "evidence": {
-        "occurrences": [
-          {
-            "location": "scripts/semantic.py.lock"
-          }
-        ]
-      }
-    },
-    {
       "bom-ref": "pkg:pypi/charset-normalizer@3.5.2?package-id=Package-python-charset-normalizer-8021404b2ed32af1",
       "type": "library",
       "name": "charset-normalizer",
@@ -536,6 +557,27 @@
         "occurrences": [
           {
             "location": "tools/patient-graph/uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "pkg:pypi/click@8.5.1?package-id=Package-python-click-7bd5242ecebeee97",
+      "type": "library",
+      "name": "click",
+      "version": "8.5.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/click@8.5.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "scripts/semantic.py.lock"
           }
         ]
       }
@@ -999,6 +1041,27 @@
       }
     },
     {
+      "bom-ref": "pkg:pypi/h11@0.16.0?package-id=Package-python-h11-efc18a827fdebfbc",
+      "type": "library",
+      "name": "h11",
+      "version": "0.16.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/h11@0.16.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "scripts/semantic.py.lock"
+          }
+        ]
+      }
+    },
+    {
       "bom-ref": "pkg:pypi/h11@0.16.0?package-id=Package-python-h11-0cd212f62782a1ef",
       "type": "library",
       "name": "h11",
@@ -1125,6 +1188,27 @@
       }
     },
     {
+      "bom-ref": "pkg:pypi/httpcore2@2.17.0?package-id=Package-python-httpcore2-bf0f5fda72803058",
+      "type": "library",
+      "name": "httpcore2",
+      "version": "2.17.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/httpcore2@2.17.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "scripts/semantic.py.lock"
+          }
+        ]
+      }
+    },
+    {
       "bom-ref": "pkg:pypi/httplib2@0.32.1?package-id=Package-python-httplib2-4dc733d34996b939",
       "type": "library",
       "name": "httplib2",
@@ -1188,6 +1272,48 @@
       }
     },
     {
+      "bom-ref": "pkg:pypi/httpx2@2.17.0?package-id=Package-python-httpx2-7b1942ac1f5278ba",
+      "type": "library",
+      "name": "httpx2",
+      "version": "2.17.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/httpx2@2.17.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "scripts/semantic.py.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "pkg:pypi/httpx2-jsfetch@1.0?package-id=Package-python-httpx2-jsfetch-840bf61cc152cd41",
+      "type": "library",
+      "name": "httpx2-jsfetch",
+      "version": "1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/httpx2-jsfetch@1.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "scripts/semantic.py.lock"
+          }
+        ]
+      }
+    },
+    {
       "bom-ref": "pkg:pypi/httpx2-jsfetch@1.0?package-id=Package-python-httpx2-jsfetch-ddf6b0b9a6d0e129",
       "type": "library",
       "name": "httpx2-jsfetch",
@@ -1209,10 +1335,10 @@
       }
     },
     {
-      "bom-ref": "pkg:pypi/huggingface-hub@0.36.2?package-id=Package-python-huggingface-hub-e92c497a8e78454c",
+      "bom-ref": "pkg:pypi/huggingface-hub@2.5.0?package-id=Package-python-huggingface-hub-559529e31211153b",
       "type": "library",
       "name": "huggingface-hub",
-      "version": "0.36.2",
+      "version": "2.5.0",
       "licenses": [
         {
           "license": {
@@ -1220,7 +1346,7 @@
           }
         }
       ],
-      "purl": "pkg:pypi/huggingface-hub@0.36.2",
+      "purl": "pkg:pypi/huggingface-hub@2.5.0",
       "evidence": {
         "occurrences": [
           {
@@ -1419,6 +1545,20 @@
       }
     },
     {
+      "bom-ref": "pkg:pypi/markdown-it-py@4.3.0?package-id=Package-python-markdown-it-py-d090bd4d6ad8e61e",
+      "type": "library",
+      "name": "markdown-it-py",
+      "version": "4.3.0",
+      "purl": "pkg:pypi/markdown-it-py@4.3.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "scripts/semantic.py.lock"
+          }
+        ]
+      }
+    },
+    {
       "bom-ref": "pkg:pypi/markupsafe@3.0.4?package-id=Package-python-markupsafe-d67da9e7f0d8d50e",
       "type": "library",
       "name": "markupsafe",
@@ -1431,6 +1571,20 @@
         }
       ],
       "purl": "pkg:pypi/markupsafe@3.0.4",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "scripts/semantic.py.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "pkg:pypi/mdurl@0.1.2?package-id=Package-python-mdurl-1202b98f23ca9db0",
+      "type": "library",
+      "name": "mdurl",
+      "version": "0.1.2",
+      "purl": "pkg:pypi/mdurl@0.1.2",
       "evidence": {
         "occurrences": [
           {
@@ -2394,6 +2548,27 @@
       }
     },
     {
+      "bom-ref": "pkg:pypi/pydantic@2.14.4?package-id=Package-python-pydantic-848891ab03e3a94e",
+      "type": "library",
+      "name": "pydantic",
+      "version": "2.14.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/pydantic@2.14.4",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "scripts/semantic.py.lock"
+          }
+        ]
+      }
+    },
+    {
       "bom-ref": "pkg:pypi/pydantic-core@2.50.2?package-id=Package-python-pydantic-core-85530560c18eb93e",
       "type": "library",
       "name": "pydantic-core",
@@ -2436,6 +2611,27 @@
       }
     },
     {
+      "bom-ref": "pkg:pypi/pydantic-core@2.50.5?package-id=Package-python-pydantic-core-680b2ae4de2ecd64",
+      "type": "library",
+      "name": "pydantic-core",
+      "version": "2.50.5",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/pydantic-core@2.50.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "scripts/semantic.py.lock"
+          }
+        ]
+      }
+    },
+    {
       "bom-ref": "pkg:pypi/pydantic-settings@2.16.2?package-id=Package-python-pydantic-settings-58f11d20f1b1777d",
       "type": "library",
       "name": "pydantic-settings",
@@ -2452,6 +2648,27 @@
         "occurrences": [
           {
             "location": "crawler/uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "pkg:pypi/pygments@2.21.0?package-id=Package-python-pygments-bc22df5bb1c3671a",
+      "type": "library",
+      "name": "pygments",
+      "version": "2.21.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/pygments@2.21.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "scripts/semantic.py.lock"
           }
         ]
       }
@@ -2644,27 +2861,6 @@
       }
     },
     {
-      "bom-ref": "pkg:pypi/requests@2.34.2?package-id=Package-python-requests-5c5ffdd5733d36e1",
-      "type": "library",
-      "name": "requests",
-      "version": "2.34.2",
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0"
-          }
-        }
-      ],
-      "purl": "pkg:pypi/requests@2.34.2",
-      "evidence": {
-        "occurrences": [
-          {
-            "location": "scripts/semantic.py.lock"
-          }
-        ]
-      }
-    },
-    {
       "bom-ref": "pkg:pypi/requests@2.34.2?package-id=Package-python-requests-f8385034d87a29d7",
       "type": "library",
       "name": "requests",
@@ -2707,6 +2903,27 @@
       }
     },
     {
+      "bom-ref": "pkg:pypi/rich@15.0.0?package-id=Package-python-rich-dd3c96a6558c95c9",
+      "type": "library",
+      "name": "rich",
+      "version": "15.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/rich@15.0.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "scripts/semantic.py.lock"
+          }
+        ]
+      }
+    },
+    {
       "bom-ref": "pkg:pypi/safetensors@0.8.0?package-id=Package-python-safetensors-59c1f2672ea53724",
       "type": "library",
       "name": "safetensors",
@@ -2740,6 +2957,27 @@
         }
       ],
       "purl": "pkg:pypi/setuptools@84.2.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "scripts/semantic.py.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "pkg:pypi/shellingham@1.5.4?package-id=Package-python-shellingham-a6cfe4c4d101ab26",
+      "type": "library",
+      "name": "shellingham",
+      "version": "1.5.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "ISC License"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/shellingham@1.5.4",
       "evidence": {
         "occurrences": [
           {
@@ -2829,18 +3067,11 @@
       }
     },
     {
-      "bom-ref": "pkg:pypi/tokenizers@0.22.2?package-id=Package-python-tokenizers-e420c6f8850f7773",
+      "bom-ref": "pkg:pypi/tokenizers@0.23.3?package-id=Package-python-tokenizers-8b3a4cc605e0a0df",
       "type": "library",
       "name": "tokenizers",
-      "version": "0.22.2",
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0"
-          }
-        }
-      ],
-      "purl": "pkg:pypi/tokenizers@0.22.2",
+      "version": "0.23.3",
+      "purl": "pkg:pypi/tokenizers@0.23.3",
       "evidence": {
         "occurrences": [
           {
@@ -2930,10 +3161,10 @@
       }
     },
     {
-      "bom-ref": "pkg:pypi/transformers@4.57.3?package-id=Package-python-transformers-87f64704401fd5d0",
+      "bom-ref": "pkg:pypi/transformers@5.24.1?package-id=Package-python-transformers-0a2aed9dd8759bb2",
       "type": "library",
       "name": "transformers",
-      "version": "4.57.3",
+      "version": "5.24.1",
       "licenses": [
         {
           "license": {
@@ -2941,7 +3172,28 @@
           }
         }
       ],
-      "purl": "pkg:pypi/transformers@4.57.3",
+      "purl": "pkg:pypi/transformers@5.24.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "scripts/semantic.py.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "pkg:pypi/truststore@0.10.5?package-id=Package-python-truststore-86ea1464944ec3eb",
+      "type": "library",
+      "name": "truststore",
+      "version": "0.10.5",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/truststore@0.10.5",
       "evidence": {
         "occurrences": [
           {
@@ -2967,6 +3219,27 @@
         "occurrences": [
           {
             "location": "tools/patient-graph/uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "pkg:pypi/typer@0.29.3?package-id=Package-python-typer-2a1c1f86d2f2f634",
+      "type": "library",
+      "name": "typer",
+      "version": "0.29.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/typer@0.29.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "scripts/semantic.py.lock"
           }
         ]
       }
@@ -3077,6 +3350,27 @@
       }
     },
     {
+      "bom-ref": "pkg:pypi/typing-inspection@0.4.5?package-id=Package-python-typing-inspection-969f40d08a6308ea",
+      "type": "library",
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/typing-inspection@0.4.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "scripts/semantic.py.lock"
+          }
+        ]
+      }
+    },
+    {
       "bom-ref": "pkg:npm/unpdf@2.1.0?package-id=Package-npm-unpdf-aff4a81ba576bff1",
       "type": "library",
       "name": "unpdf",
@@ -3133,27 +3427,6 @@
         "occurrences": [
           {
             "location": "crawler/uv.lock"
-          }
-        ]
-      }
-    },
-    {
-      "bom-ref": "pkg:pypi/urllib3@2.8.0?package-id=Package-python-urllib3-6b11f89e48f6e471",
-      "type": "library",
-      "name": "urllib3",
-      "version": "2.8.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:pypi/urllib3@2.8.0",
-      "evidence": {
-        "occurrences": [
-          {
-            "location": "scripts/semantic.py.lock"
           }
         ]
       }
@@ -3321,11 +3594,11 @@
       "hashes": [
         {
           "alg": "SHA-1",
-          "content": "c0f955b800fd565b9c7e195211b67172cf56fc39"
+          "content": "340b14e5d7c4f2f7c8d411c1d1f4988e60c06f6e"
         },
         {
           "alg": "SHA-256",
-          "content": "4cc28c459cfd305b2085a9115ddb4a54b9f562461edb9b1ca83d72bbc4a549da"
+          "content": "f958846a178ca91c8674ebaac86e1806c9402919859943d4bef48f49c1e89951"
         }
       ]
     },
@@ -3477,6 +3750,13 @@
       ]
     },
     {
+      "ref": "pkg:pypi/anyio@4.16.0?package-id=Package-python-anyio-ebd83c2273c8c11e",
+      "dependsOn": [
+        "pkg:pypi/idna@3.20?package-id=Package-python-idna-87e8a135d83c813e",
+        "pkg:pypi/typing-extensions@4.16.0?package-id=Package-python-typing-extensions-192014c1aa4c470f"
+      ]
+    },
+    {
       "ref": "pkg:pypi/arxiv@4.0.2?package-id=Package-python-arxiv-7b516fcd472dc661",
       "dependsOn": [
         "pkg:pypi/lxml@6.1.3?package-id=Package-python-lxml-6efa2cf3be0e3912",
@@ -3622,6 +3902,13 @@
       ]
     },
     {
+      "ref": "pkg:pypi/httpcore2@2.17.0?package-id=Package-python-httpcore2-bf0f5fda72803058",
+      "dependsOn": [
+        "pkg:pypi/h11@0.16.0?package-id=Package-python-h11-efc18a827fdebfbc",
+        "pkg:pypi/truststore@0.10.5?package-id=Package-python-truststore-86ea1464944ec3eb"
+      ]
+    },
+    {
       "ref": "pkg:pypi/httpcore@1.0.9?package-id=Package-python-httpcore-3eb3cb1877659351",
       "dependsOn": [
         "pkg:pypi/certifi@2026.10.23?package-id=Package-python-certifi-949b4c69a52cf74c",
@@ -3646,6 +3933,17 @@
       ]
     },
     {
+      "ref": "pkg:pypi/httpx2@2.17.0?package-id=Package-python-httpx2-7b1942ac1f5278ba",
+      "dependsOn": [
+        "pkg:pypi/anyio@4.16.0?package-id=Package-python-anyio-ebd83c2273c8c11e",
+        "pkg:pypi/httpcore2@2.17.0?package-id=Package-python-httpcore2-bf0f5fda72803058",
+        "pkg:pypi/httpx2-jsfetch@1.0?package-id=Package-python-httpx2-jsfetch-840bf61cc152cd41",
+        "pkg:pypi/idna@3.20?package-id=Package-python-idna-87e8a135d83c813e",
+        "pkg:pypi/truststore@0.10.5?package-id=Package-python-truststore-86ea1464944ec3eb",
+        "pkg:pypi/typing-extensions@4.16.0?package-id=Package-python-typing-extensions-192014c1aa4c470f"
+      ]
+    },
+    {
       "ref": "pkg:pypi/httpx@0.28.1?package-id=Package-python-httpx-60de1ccbc4d90e40",
       "dependsOn": [
         "pkg:pypi/anyio@4.15.1?package-id=Package-python-anyio-0261f17cce5ccd19",
@@ -3655,14 +3953,15 @@
       ]
     },
     {
-      "ref": "pkg:pypi/huggingface-hub@0.36.2?package-id=Package-python-huggingface-hub-e92c497a8e78454c",
+      "ref": "pkg:pypi/huggingface-hub@2.5.0?package-id=Package-python-huggingface-hub-559529e31211153b",
       "dependsOn": [
+        "pkg:pypi/click@8.5.1?package-id=Package-python-click-7bd5242ecebeee97",
         "pkg:pypi/filelock@4.3.0?package-id=Package-python-filelock-59a7853825c62b5f",
         "pkg:pypi/fsspec@2026.9.0?package-id=Package-python-fsspec-93653caa0986a7c7",
         "pkg:pypi/hf-xet@1.8.0?package-id=Package-python-hf-xet-5ced32458621bbb4",
+        "pkg:pypi/httpx2@2.17.0?package-id=Package-python-httpx2-7b1942ac1f5278ba",
         "pkg:pypi/packaging@26.3?package-id=Package-python-packaging-d1fed217117a278c",
         "pkg:pypi/pyyaml@6.0.4?package-id=Package-python-pyyaml-d1a11e07664d5cee",
-        "pkg:pypi/requests@2.34.2?package-id=Package-python-requests-5c5ffdd5733d36e1",
         "pkg:pypi/tqdm@4.70.1?package-id=Package-python-tqdm-8802570402222699",
         "pkg:pypi/typing-extensions@4.16.0?package-id=Package-python-typing-extensions-192014c1aa4c470f"
       ]
@@ -3671,6 +3970,12 @@
       "ref": "pkg:pypi/jinja2@3.1.6?package-id=Package-python-jinja2-8e49525e602945cd",
       "dependsOn": [
         "pkg:pypi/markupsafe@3.0.4?package-id=Package-python-markupsafe-d67da9e7f0d8d50e"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/markdown-it-py@4.3.0?package-id=Package-python-markdown-it-py-d090bd4d6ad8e61e",
+      "dependsOn": [
+        "pkg:pypi/mdurl@0.1.2?package-id=Package-python-mdurl-1202b98f23ca9db0"
       ]
     },
     {
@@ -3748,6 +4053,12 @@
       ]
     },
     {
+      "ref": "pkg:pypi/pydantic-core@2.50.5?package-id=Package-python-pydantic-core-680b2ae4de2ecd64",
+      "dependsOn": [
+        "pkg:pypi/typing-extensions@4.16.0?package-id=Package-python-typing-extensions-192014c1aa4c470f"
+      ]
+    },
+    {
       "ref": "pkg:pypi/pydantic-settings@2.16.2?package-id=Package-python-pydantic-settings-58f11d20f1b1777d",
       "dependsOn": [
         "pkg:pypi/pydantic@2.14.2?package-id=Package-python-pydantic-45bef6c44de25765",
@@ -3775,21 +4086,21 @@
       ]
     },
     {
+      "ref": "pkg:pypi/pydantic@2.14.4?package-id=Package-python-pydantic-848891ab03e3a94e",
+      "dependsOn": [
+        "pkg:pypi/annotated-types@0.8.0?package-id=Package-python-annotated-types-aa99f48dfa16cfe0",
+        "pkg:pypi/pydantic-core@2.50.5?package-id=Package-python-pydantic-core-680b2ae4de2ecd64",
+        "pkg:pypi/typing-extensions@4.16.0?package-id=Package-python-typing-extensions-192014c1aa4c470f",
+        "pkg:pypi/typing-inspection@0.4.5?package-id=Package-python-typing-inspection-969f40d08a6308ea"
+      ]
+    },
+    {
       "ref": "pkg:pypi/pywhispercpp@1.5.1?package-id=Package-python-pywhispercpp-bd206aa1c7b6ebde",
       "dependsOn": [
         "pkg:pypi/numpy@2.5.4?package-id=Package-python-numpy-2127e87059e339bd",
         "pkg:pypi/platformdirs@4.14.5?package-id=Package-python-platformdirs-3997c8cfa8c40776",
         "pkg:pypi/requests@2.34.2?package-id=Package-python-requests-f8385034d87a29d7",
         "pkg:pypi/tqdm@4.70.1?package-id=Package-python-tqdm-22327c0c49f25453"
-      ]
-    },
-    {
-      "ref": "pkg:pypi/requests@2.34.2?package-id=Package-python-requests-5c5ffdd5733d36e1",
-      "dependsOn": [
-        "pkg:pypi/certifi@2026.11.20?package-id=Package-python-certifi-94c4bc28be6cf124",
-        "pkg:pypi/charset-normalizer@3.5.2?package-id=Package-python-charset-normalizer-a1697f34329e63c0",
-        "pkg:pypi/idna@3.20?package-id=Package-python-idna-87e8a135d83c813e",
-        "pkg:pypi/urllib3@2.8.0?package-id=Package-python-urllib3-6b11f89e48f6e471"
       ]
     },
     {
@@ -3820,15 +4131,22 @@
       ]
     },
     {
+      "ref": "pkg:pypi/rich@15.0.0?package-id=Package-python-rich-dd3c96a6558c95c9",
+      "dependsOn": [
+        "pkg:pypi/markdown-it-py@4.3.0?package-id=Package-python-markdown-it-py-d090bd4d6ad8e61e",
+        "pkg:pypi/pygments@2.21.0?package-id=Package-python-pygments-bc22df5bb1c3671a"
+      ]
+    },
+    {
       "ref": "pkg:pypi/sympy@1.14.0?package-id=Package-python-sympy-ff16ecdccfd59f6a",
       "dependsOn": [
         "pkg:pypi/mpmath@1.3.0?package-id=Package-python-mpmath-67fa2b7b26b32b99"
       ]
     },
     {
-      "ref": "pkg:pypi/tokenizers@0.22.2?package-id=Package-python-tokenizers-e420c6f8850f7773",
+      "ref": "pkg:pypi/tokenizers@0.23.3?package-id=Package-python-tokenizers-8b3a4cc605e0a0df",
       "dependsOn": [
-        "pkg:pypi/huggingface-hub@0.36.2?package-id=Package-python-huggingface-hub-e92c497a8e78454c"
+        "pkg:pypi/huggingface-hub@2.5.0?package-id=Package-python-huggingface-hub-559529e31211153b"
       ]
     },
     {
@@ -3868,18 +4186,27 @@
       ]
     },
     {
-      "ref": "pkg:pypi/transformers@4.57.3?package-id=Package-python-transformers-87f64704401fd5d0",
+      "ref": "pkg:pypi/transformers@5.24.1?package-id=Package-python-transformers-0a2aed9dd8759bb2",
       "dependsOn": [
-        "pkg:pypi/filelock@4.3.0?package-id=Package-python-filelock-59a7853825c62b5f",
-        "pkg:pypi/huggingface-hub@0.36.2?package-id=Package-python-huggingface-hub-e92c497a8e78454c",
+        "pkg:pypi/huggingface-hub@2.5.0?package-id=Package-python-huggingface-hub-559529e31211153b",
         "pkg:pypi/numpy@2.5.5?package-id=Package-python-numpy-36e1a24d8f1fbe03",
         "pkg:pypi/packaging@26.3?package-id=Package-python-packaging-d1fed217117a278c",
         "pkg:pypi/pyyaml@6.0.4?package-id=Package-python-pyyaml-d1a11e07664d5cee",
         "pkg:pypi/regex@2026.11.19?package-id=Package-python-regex-7766e3bb8971ae0f",
-        "pkg:pypi/requests@2.34.2?package-id=Package-python-requests-5c5ffdd5733d36e1",
         "pkg:pypi/safetensors@0.8.0?package-id=Package-python-safetensors-59c1f2672ea53724",
-        "pkg:pypi/tokenizers@0.22.2?package-id=Package-python-tokenizers-e420c6f8850f7773",
-        "pkg:pypi/tqdm@4.70.1?package-id=Package-python-tqdm-8802570402222699"
+        "pkg:pypi/tokenizers@0.23.3?package-id=Package-python-tokenizers-8b3a4cc605e0a0df",
+        "pkg:pypi/tqdm@4.70.1?package-id=Package-python-tqdm-8802570402222699",
+        "pkg:pypi/typer@0.29.3?package-id=Package-python-typer-2a1c1f86d2f2f634"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/typer@0.29.3?package-id=Package-python-typer-2a1c1f86d2f2f634",
+      "dependsOn": [
+        "pkg:pypi/annotated-doc@0.0.7?package-id=Package-python-annotated-doc-59ba68dd54e72eab",
+        "pkg:pypi/colorama@0.4.6?package-id=Package-python-colorama-277cc4a17d24ac50",
+        "pkg:pypi/pydantic@2.14.4?package-id=Package-python-pydantic-848891ab03e3a94e",
+        "pkg:pypi/rich@15.0.0?package-id=Package-python-rich-dd3c96a6558c95c9",
+        "pkg:pypi/shellingham@1.5.4?package-id=Package-python-shellingham-a6cfe4c4d101ab26"
       ]
     },
     {
@@ -3892,6 +4219,12 @@
       "ref": "pkg:pypi/typing-inspection@0.4.4?package-id=Package-python-typing-inspection-bec02a8a5a6ac863",
       "dependsOn": [
         "pkg:pypi/typing-extensions@4.16.0?package-id=Package-python-typing-extensions-75475a836ab5f5e6"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/typing-inspection@0.4.5?package-id=Package-python-typing-inspection-969f40d08a6308ea",
+      "dependsOn": [
+        "pkg:pypi/typing-extensions@4.16.0?package-id=Package-python-typing-extensions-192014c1aa4c470f"
       ]
     },
     {

@@ -1,14 +1,15 @@
 # /// script
 # requires-python = ">=3.12"
 # dependencies = [
-#   "huggingface-hub==0.36.2",
 #   "torch==2.9.1",
-#   "transformers==4.57.3",
+#   "transformers==5.24.1",
 # ]
 #
 # # The default build for Linux on x86-64 brings NVIDIA's libraries, which are not open source.
 # [tool.uv.sources]
-# torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }]
+# torch = [
+#   { index = "pytorch-cpu", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" },
+# ]
 #
 # [[tool.uv.index]]
 # name = "pytorch-cpu"
@@ -28,6 +29,7 @@ import os
 import signal
 import socket
 import subprocess
+import sys
 import threading
 import time
 import urllib.error
@@ -96,13 +98,9 @@ def embed(name, texts):
     with torch.inference_mode():
         # One text at a time: without padding, the last position is the last token.
         for text in texts:
-            tokens = tokenizer(
-                text, truncation=True, max_length=MAX_TOKENS, return_tensors="pt"
-            )
+            tokens = tokenizer(text, truncation=True, max_length=MAX_TOKENS, return_tensors="pt")
             states = model(**tokens.to(DEVICE)).last_hidden_state[0]
-            vectors.append(
-                torch.nn.functional.normalize(states[position], dim=0).tolist()
-            )
+            vectors.append(torch.nn.functional.normalize(states[position], dim=0).tolist())
     return vectors
 
 
@@ -148,23 +146,31 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_POST(self):
-        if self.path != "/encode":
+        if self.path not in ("/encode", "/summarize"):
             self.send_error(404)
             return
         try:
             length = int(self.headers.get("Content-Length", "0"))
-            if not 0 < length <= 4_000_000:
+            if not 0 < length <= (12_000_000 if self.path == "/summarize" else 4_000_000):
                 raise ValueError("Invalid body length")
             body = json.loads(self.rfile.read(length))
-            answer = encode(body)
+            if self.path == "/summarize":
+                import summarize
+
+                answer = summarize.summarize(body)
+            else:
+                answer = encode(body)
         except (KeyError, ValueError, TypeError):
             self.send_error(400, "Invalid encoder request")
+            return
+        except TimeoutError:
+            self.send_error(504, "Local model request timed out")
             return
         except Exception:  # noqa: BLE001 — keep model errors containing patient text private
             # Model errors can contain input text, so return only a fixed message.
             self.send_error(
                 503,
-                "Local encoder unavailable. Check cached models and device configuration.",
+                "Local model unavailable. Check cached models and device configuration.",
             )
             return
         data = json.dumps(answer).encode()
@@ -172,19 +178,27 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
-        try:
+        with contextlib.suppress(BrokenPipeError, ConnectionResetError):
             self.wfile.write(data)
-        except (BrokenPipeError, ConnectionResetError):
-            pass
 
 
 def worker_configuration():
+    summary = sys.modules.get("summarize")
     return {
         "service": "patient-journey-semantic",
         "device": DEVICE,
         "max_tokens": MAX_TOKENS,
         "attention": "sdpa",
         "models": {name: list(value) for name, value in MODELS.items()},
+        "summary": {
+            "model": summary.MODEL,
+            "repository": summary.REPOSITORY,
+            "revision": summary.REVISION,
+            "device": summary.DEVICE,
+            "loaded": summary.LOADED is not None,
+        }
+        if summary
+        else None,
     }
 
 
@@ -268,6 +282,7 @@ def run_application(command, ui_port):
                 "--locked",
                 "scripts/semantic.py",
                 "--prepare",
+                *(["--summaries"] if command != "index" else []),
                 "--device",
                 DEVICE,
                 "--port",
@@ -275,11 +290,16 @@ def run_application(command, ui_port):
             ],
             root,
         )
-        while health(port) != worker_configuration():
+        while True:
+            status = health(port)
+            if status and all(
+                status.get(key) == value
+                for key, value in worker_configuration().items()
+                if key != "summary"
+            ):
+                break
             if worker.poll() is not None:
-                raise RuntimeError(
-                    "The local encoder could not start. See its output above."
-                )
+                raise RuntimeError("The local encoder could not start. See its output above.")
             time.sleep(0.2)
         environment["SEMANTIC_URL"] = f"http://127.0.0.1:{port}"
         print(f"Encoder ready at {environment['SEMANTIC_URL']} ({DEVICE}).", flush=True)
@@ -289,9 +309,7 @@ def run_application(command, ui_port):
                 root / "matcher/indexer",
             ).wait()
 
-        environment["MCP_PORT"] = str(
-            available_port(int(environment.get("MCP_PORT") or 3000))
-        )
+        environment["MCP_PORT"] = str(available_port(int(environment.get("MCP_PORT") or 3000)))
         server = launch(["node", "src/main.ts"], root / "matcher/mcp-server")
         if command == "start":
             return server.wait()
@@ -331,6 +349,9 @@ def main():
     )
     parser.add_argument("--ui-port", type=int, default=8765)
     parser.add_argument("--prepare", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument(
+        "--summaries", action="store_true", help="Prepare Gemma for abstract generation"
+    )
     args = parser.parse_args()
     DEVICE = args.device
     if args.run:
@@ -343,6 +364,17 @@ def main():
                 load(name, download=True)
         if args.download:
             return 0
+    if args.summaries:
+        import summarize
+
+        # Preparing weights must not keep an unused retrieval model beside Gemma in RAM.
+        LOADED.clear()
+        gc.collect()
+        try:
+            summarize.load()
+        except OSError:
+            summarize.load(download=True)
+        print(f"Gemma ready: {summarize.REPOSITORY} ({summarize.DEVICE}).", flush=True)
     ThreadingHTTPServer(("127.0.0.1", args.port), Handler).serve_forever()
     return 0
 

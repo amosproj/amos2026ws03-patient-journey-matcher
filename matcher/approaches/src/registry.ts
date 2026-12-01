@@ -5,7 +5,10 @@ import type { Downloader } from "@matcher/download";
 import { createGraphApproach } from "@matcher/graph";
 import { createKeywordApproach } from "@matcher/keyword";
 
-export { createAbstractSelector } from "@matcher/ai-summary";
+export {
+  type AbstractGenerator,
+  createAbstractGenerator,
+} from "@matcher/ai-summary";
 
 /** What the approaches need from the process that runs them. */
 export interface Dependencies {

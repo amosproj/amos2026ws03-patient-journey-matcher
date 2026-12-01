@@ -3,10 +3,12 @@ reaches the model, that its pins are the matcher's, and how it starts and stops 
 
 import contextlib
 import importlib.util
+import json
 import re
 import signal
 import socket
 import sys
+from io import BytesIO
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -120,6 +122,54 @@ def test_the_pins_are_those_of_the_matcher(worker):
         assert re.search(block, matcher), f"encoder.ts pins {model} otherwise"
     assert f'"{worker.INSTRUCTION}"' in matcher
     assert f"maxTokens: {worker.MAX_TOKENS}," in matcher
+
+
+def test_health_reports_the_loaded_summary_model(worker, monkeypatch):
+    monkeypatch.delitem(sys.modules, "summarize", raising=False)
+    assert worker.worker_configuration()["summary"] is None
+    model = SimpleNamespace(
+        MODEL="gemma-3-1b-it",
+        DEVICE="cpu",
+        REPOSITORY="pinned-model",
+        REVISION="revision",
+        LOADED=None,
+    )
+    monkeypatch.setitem(sys.modules, "summarize", model)
+    assert worker.worker_configuration()["summary"]["loaded"] is False
+    model.LOADED = (object(), object())
+    assert worker.worker_configuration()["summary"] == {
+        "model": "gemma-3-1b-it",
+        "device": "cpu",
+        "repository": "pinned-model",
+        "revision": "revision",
+        "loaded": True,
+    }
+
+
+def test_summary_endpoint_dispatches_to_gemma_without_changing_the_encoder(worker, monkeypatch):
+    seen = []
+    generator = SimpleNamespace(
+        DEVICE=None,
+        summarize=lambda body: seen.append(body) or {"summary": "Generated abstract."},
+    )
+    monkeypatch.setitem(sys.modules, "summarize", generator)
+    data = json.dumps({"text": "Source paper", "source": "full_text"}).encode()
+    statuses, headers = [], {}
+    handler = SimpleNamespace(
+        path="/summarize",
+        headers={"Content-Length": str(len(data))},
+        rfile=BytesIO(data),
+        wfile=BytesIO(),
+        send_response=statuses.append,
+        send_header=headers.__setitem__,
+        end_headers=lambda: None,
+    )
+    worker.Handler.do_POST(handler)
+    assert statuses == [200]
+    assert headers["Content-Type"] == "application/json"
+    assert json.loads(handler.wfile.getvalue()) == {"summary": "Generated abstract."}
+    assert seen == [{"text": "Source paper", "source": "full_text"}]
+    assert generator.DEVICE is None
 
 
 @pytest.fixture

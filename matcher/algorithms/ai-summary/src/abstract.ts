@@ -1,91 +1,90 @@
-import {
-  createEncoder,
-  type Encoder,
-  parseModel,
-  REQUEST_SIZE,
-} from "./encoder.ts";
+import catalog from "../models.json" with { type: "json" };
 
-const sentences = new Intl.Segmenter(undefined, { granularity: "sentence" });
-const MAX_CANDIDATES = 20;
-const sectionHeading =
-  /^(?:objectives?|aims?|methods?|(?:main )?results?|(?:authors?['’]? )?conclusions?)\s*:/iu;
+export type SummaryModel = keyof typeof catalog.models;
 
-export function createAbstractSelector(
-  model = parseModel(process.env.SEMANTIC_MODEL || "qwen"),
-  encoder: Encoder = createEncoder(),
+export function generationConfiguration(
+  value = process.env.SUMMARY_MODEL || catalog.default,
 ) {
-  return async (abstract: string, signal: AbortSignal) => {
-    const distinct = new Set<string>();
-    for (const { segment } of sentences.segment(abstract)) {
-      const text = segment.trim();
-      if (text && text.split(/\s+/u).length <= 250 && text.length <= 2500)
-        distinct.add(text);
-    }
-    const all = [...distinct];
-    // Sample across the entire source so the ending of a long description is represented.
-    const sample = new Set(
-      all.length <= MAX_CANDIDATES
-        ? all
-        : Array.from(
-            { length: MAX_CANDIDATES },
-            (_, i) =>
-              all[Math.round((i * (all.length - 1)) / (MAX_CANDIDATES - 1))],
-          ),
+  if (!Object.hasOwn(catalog.models, value)) {
+    throw new Error(
+      `SUMMARY_MODEL must be one of: ${Object.keys(catalog.models).join(", ")}`,
     );
-    const candidates = all.filter(
-      (text) => sample.has(text) || sectionHeading.test(text),
-    );
-    if (!candidates.length) return undefined;
+  }
+  const model = value as SummaryModel;
+  return { model, ...catalog.models[model], template: 4 };
+}
 
-    const vectors: number[][] = [];
-    for (let i = 0; i < candidates.length; i += REQUEST_SIZE) {
-      signal.throwIfAborted();
-      vectors.push(
-        ...(await encoder.encode(
-          model,
-          "document",
-          candidates.slice(i, i + REQUEST_SIZE),
+export type SummarySource = "abstract" | "full_text";
+
+function unavailable(message: string) {
+  return Object.assign(new Error(message), {
+    code: "SUMMARY_GENERATION_FAILED",
+  });
+}
+
+export interface AbstractGenerator {
+  /** Changes with the model revision or prompt, so older summaries are not reused. */
+  key: string;
+  generate(
+    text: string,
+    source: SummarySource,
+    signal: AbortSignal,
+  ): Promise<string>;
+}
+
+/** Local generative worker; retrieval still uses the separate Qwen/BGE encoder. */
+export function createAbstractGenerator(
+  url = process.env.SUMMARY_URL ||
+    process.env.SEMANTIC_URL ||
+    "http://127.0.0.1:8766",
+): AbstractGenerator {
+  const configuration = generationConfiguration();
+  const endpoint = new URL("/summarize", url);
+  if (!["127.0.0.1", "localhost", "[::1]"].includes(endpoint.hostname)) {
+    throw new Error("SUMMARY_URL must use a loopback host");
+  }
+  return {
+    key: JSON.stringify(configuration),
+    async generate(text, source, signal) {
+      let response: Response;
+      try {
+        response = await fetch(endpoint, {
+          method: "POST",
+          redirect: "error",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ...configuration,
+            text,
+            source,
+            expires_at: Date.now() + 180_000,
+          }),
           signal,
-        )),
-      );
-    }
-    // A sentence close to the average embedding is representative of the abstract.
-    const center = vectors[0].map(
-      (_, i) =>
-        vectors.reduce((sum, vector) => sum + vector[i], 0) / vectors.length,
-    );
-    const ranked = vectors
-      .map((v, index) => ({
-        index,
-        score: v.reduce((sum, value, i) => sum + value * center[i], 0),
-        words: candidates[index].split(/\s+/u).length,
-      }))
-      .sort((a, b) => b.score - a.score);
-    // Include material from the beginning, middle and end, then fill to abstract length.
-    const sections = ranked
-      .filter(({ index }) => sectionHeading.test(candidates[index]))
-      .sort((a, b) => a.index - b.index);
-    const thirds = [0, 1, 2].map((part) =>
-      ranked.find(
-        ({ index }) => Math.floor((3 * index) / candidates.length) === part,
-      ),
-    );
-    const selected = new Set<number>();
-    let words = 0;
-    for (const sentence of [...sections, ...thirds, ...ranked]) {
+        });
+      } catch {
+        throw unavailable(
+          signal.aborted
+            ? "Gemma summarization exceeded the request time limit."
+            : `Cannot reach the Gemma summary worker at ${endpoint.origin}.`,
+        );
+      }
+      if (!response.ok) {
+        throw unavailable(
+          response.status === 404
+            ? `The worker at ${endpoint.origin} does not support Gemma summaries (HTTP 404). Open the URL printed by the latest make debug-ai command.`
+            : response.status === 504
+              ? "Gemma summarization exceeded the worker time limit."
+              : `The Gemma summary worker at ${endpoint.origin} returned HTTP ${response.status}.`,
+        );
+      }
+      const data = (await response.json()) as { summary?: unknown };
       if (
-        !sentence ||
-        selected.has(sentence.index) ||
-        words + sentence.words > 250
-      )
-        continue;
-      selected.add(sentence.index);
-      words += sentence.words;
-      if (words >= 200) break;
-    }
-    return [...selected]
-      .sort((a, b) => a - b)
-      .map((i) => candidates[i])
-      .join(" ");
+        typeof data.summary !== "string" ||
+        !data.summary.trim() ||
+        data.summary.length > 5000
+      ) {
+        throw unavailable("Invalid generated summary from Gemma.");
+      }
+      return data.summary.trim();
+    },
   };
 }
