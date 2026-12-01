@@ -9,10 +9,18 @@
 
 - **What exists:**[`graph_keyword`](../matcher/approaches/src/registry.ts) already combines the two rankings
 - **What do we need in addition:** A local model that reads the current event and relevant history alongside each candidate's title and abstract
-- **Implementation and cost:** Connect a local reranker after fusion. It scores one patient-source pair per candidate and needs no additional document index.
+- **Implementation and cost:** Keep the reranker loaded and score the shortlisted journey–source pairs in batches. This needs no additional document index. The earlier [Qwen3-4B timing](document-prefilter.md#speed-and-cost) was for document pre-filtering.
 - **Example:** After a patient's PSA rises following surgery, both screening and recurrence papers may rank highly. Model should move recurrence papers up and reduce off-target hits
 
-TODO: investigation of possible open-weight models for reranking
+
+
+**Local open-weight rerankers**
+
+| Model | Why test it? |
+|---|---|
+| [Qwen3-Reranker-0.6B](https://huggingface.co/Qwen/Qwen3-Reranker-0.6B) | Start here for comparison with our preliminary study. BM25 plus Qwen reranking of up to 50 candidates took 7.42 s at warm p95 on an Apple M1 with 8 GB. The proposed top-20 graph and keyword pipeline still needs a VM measurement. [Study results](ai-matching-results/performance-report.md) |
+| [mMARCO multilingual MiniLM](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1) | Smaller CPU candidate (about 100M parameters). Check whether it preserves the order of relevant English sources for German journeys while reducing latency. |
+| [BGE-reranker-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3) | Alternative multilingual pair scorer of roughly the same size as Qwen. It uses a separate checkpoint from the BGE-M3 embedding model in our study. |
 
 ### Variant 2: Rank fusion across all three matchers
 
