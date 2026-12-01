@@ -41,21 +41,39 @@ function createGeminiGenerator(): AbstractGenerator {
   return {
     key: JSON.stringify({ provider: "gemini", model, template: 1 }),
     async generate(text, source, signal) {
-      if (!apiKey) throw unavailable("GEMINI_API_KEY is required when SUMMARY_PROVIDER=gemini.");
+      if (!apiKey)
+        throw unavailable(
+          "GEMINI_API_KEY is required when SUMMARY_PROVIDER=gemini.",
+        );
       let response: Response;
       try {
         response = await fetch(endpoint, {
           method: "POST",
-          headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey,
+          },
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: SUMMARY_PROMPT }] },
-            contents: [{ parts: [{ text: `SOURCE (${source})\n${text}\n\nWrite the abstract now. Preserve key findings, numerical results and harms. Output only the abstract.` }] }],
+            contents: [
+              {
+                parts: [
+                  {
+                    text: `SOURCE (${source})\n${text}\n\nWrite the abstract now. Preserve key findings, numerical results and harms. Output only the abstract.`,
+                  },
+                ],
+              },
+            ],
             generationConfig: { maxOutputTokens: 768, temperature: 0.1 },
           }),
           signal,
         });
       } catch {
-        throw unavailable(signal.aborted ? "Gemini summarization exceeded the request time limit." : "Could not reach the Gemini API.");
+        throw unavailable(
+          signal.aborted
+            ? "Gemini summarization exceeded the request time limit."
+            : "Could not reach the Gemini API.",
+        );
       }
       if (!response.ok) {
         throw unavailable(`Gemini API returned HTTP ${response.status}.`);
@@ -63,8 +81,15 @@ function createGeminiGenerator(): AbstractGenerator {
       const data = (await response.json()) as {
         candidates?: { content?: { parts?: { text?: unknown }[] } }[];
       };
-      const summary = data.candidates?.[0]?.content?.parts?.map((part) => typeof part.text === "string" ? part.text : "").join("").trim();
-      if (!summary || summary.length > 5000 || summary.split(/\s+/u).length > 250) {
+      const summary = data.candidates?.[0]?.content?.parts
+        ?.map((part) => (typeof part.text === "string" ? part.text : ""))
+        .join("")
+        .trim();
+      if (
+        !summary ||
+        summary.length > 5000 ||
+        summary.split(/\s+/u).length > 250
+      ) {
         throw unavailable("Invalid generated summary from Gemini.");
       }
       return summary;
