@@ -11,6 +11,9 @@ terms:
   - leiomyoma
   - leiomyomata
   - myomectomy
+  - fibroid
+  - myoma
+  - fibromyoma
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -24,6 +27,7 @@ queries:
   - uterine fibroids anemia
   - uterine fibroids MED12
   - uterine fibroids racial disparities
+  - uterine fibroids adenomyosis
   # Diagnosis and screening
   - uterine fibroids diagnosis
   - uterine fibroids ultrasound

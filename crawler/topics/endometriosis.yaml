@@ -10,6 +10,14 @@ terms:
   - adenomyosis
   - adenomyotic
   - adenomyoma
+  - chocolate cyst
+  - ectopic endometrium
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - rASRM
+  - Enzian classification
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -21,6 +29,7 @@ queries:
   - bowel endometriosis
   - adolescent endometriosis
   - endometriosis classification
+  - endometriosis ovarian cancer risk
   # Diagnosis and screening
   - endometriosis diagnosis
   - endometriosis diagnostic delay
@@ -46,6 +55,7 @@ queries:
   - endometriosis hysterectomy
   - adenomyosis treatment
   - adenomyosis uterine artery embolization
+  - endometriosis linzagolix
   # Living with
   - endometriosis infertility
   - endometriosis IVF
@@ -57,6 +67,7 @@ queries:
   - endometriosis depression anxiety
   - endometriosis partners
   - endometriosis recurrence
+  - endometriosis menopause
 
 # YouTube channels.
 channels:

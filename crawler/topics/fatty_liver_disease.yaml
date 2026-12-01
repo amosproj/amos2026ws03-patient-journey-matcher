@@ -15,6 +15,16 @@ terms:
   - NAFLD
   - NASH
   - MAFLD
+  - liver steatosis
+  - MetALD
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - liver fat
+  - hepatic fat
+  - controlled attenuation parameter
+  - resmetirom
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -31,6 +41,7 @@ queries:
   - fatty liver type 2 diabetes
   - fatty liver disease cirrhosis
   - fatty liver disease hepatocellular carcinoma
+  - MASLD MetALD
   # Diagnosis and screening
   - fatty liver disease screening
   - fatty liver disease FIB-4

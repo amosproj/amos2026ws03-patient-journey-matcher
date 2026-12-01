@@ -1,0 +1,61 @@
+# Seeds for one disease area. Schema: crawler/README.md#topic-files
+id: gestational_diabetes
+label: Gestational diabetes
+
+# A cited paper is kept only if one of these terms is in its title, abstract or keywords.
+terms:
+  - gestational diabetes
+  - Diabetes, Gestational
+  - diabetes in pregnancy
+  - hyperglycemia in pregnancy
+  - hyperglycaemia in pregnancy
+  - pregestational diabetes
+
+# PubMed, arXiv and Zenodo search queries.
+queries:
+  # Disease
+  - gestational diabetes
+  - gestational diabetes risk factors
+  - gestational diabetes prevalence
+  - early gestational diabetes
+  - gestational diabetes obesity
+  - pregestational diabetes pregnancy outcomes
+  - gestational diabetes macrosomia
+  - gestational diabetes neonatal hypoglycemia
+  - gestational diabetes stillbirth
+  # Diagnosis and screening
+  - gestational diabetes screening
+  - gestational diabetes oral glucose tolerance test
+  - gestational diabetes one-step two-step
+  - gestational diabetes diagnostic criteria
+  - gestational diabetes HbA1c
+  - gestational diabetes early pregnancy screening
+  - gestational diabetes continuous glucose monitoring
+  # Treatment
+  - gestational diabetes prevention
+  - gestational diabetes medical nutrition therapy
+  - gestational diabetes physical activity
+  - gestational diabetes self-monitoring of blood glucose
+  - gestational diabetes glycemic targets
+  - gestational diabetes insulin
+  - gestational diabetes metformin
+  - gestational diabetes glyburide
+  - gestational diabetes telemedicine
+  - gestational diabetes timing of delivery
+  - gestational diabetes induction of labor
+  # Living with
+  - gestational diabetes postpartum glucose testing
+  - gestational diabetes type 2 diabetes risk
+  - gestational diabetes breastfeeding
+  - gestational diabetes postpartum lifestyle intervention
+  - gestational diabetes recurrence
+  - gestational diabetes offspring outcomes
+  - gestational diabetes cardiovascular risk
+  - gestational diabetes anxiety depression
+  - gestational diabetes self-management education
+  - gestational diabetes quality of life
+
+# YouTube channels.
+channels:
+  - name: Pregnant With Diabetes (Rigshospitalet, Copenhagen)
+    url: https://www.youtube.com/channel/UCi-Z3aoiZG30Bx4wEXAD1wg

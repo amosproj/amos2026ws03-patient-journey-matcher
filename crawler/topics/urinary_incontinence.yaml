@@ -19,6 +19,15 @@ terms:
   - midurethral sling
   - mid urethral sling
   - artificial urinary sphincter
+  - urine leakage
+  - bladder leakage
+  - urinary leakage
+  - enuresis
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - urethral bulking
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -35,6 +44,8 @@ queries:
   - post-prostatectomy incontinence
   - urinary incontinence older adults
   - postpartum urinary incontinence
+  - nocturnal enuresis children
+  - urinary incontinence pregnancy
   # Diagnosis and screening
   - urinary incontinence assessment
   - urinary incontinence urodynamics

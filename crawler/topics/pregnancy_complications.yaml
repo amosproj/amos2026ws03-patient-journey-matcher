@@ -1,0 +1,100 @@
+# Seeds for one disease area. Schema: crawler/README.md#topic-files
+id: pregnancy_complications
+label: Pregnancy and childbirth complications
+
+# A cited paper is kept only if one of these terms is in its title, abstract or keywords.
+terms:
+  - pregnancy complication
+  - preterm birth
+  - premature birth
+  - preterm labor
+  - preterm labour
+  - preterm premature rupture of membranes
+  - miscarriage
+  - pregnancy loss
+  - Abortion, Spontaneous
+  - stillbirth
+  - ectopic pregnancy
+  - hyperemesis gravidarum
+  - placenta previa
+  - placenta praevia
+  - placenta accreta
+  - placental abruption
+  - postpartum hemorrhage
+  - postpartum haemorrhage
+  - fetal growth restriction
+  - cervical insufficiency
+
+# PubMed, arXiv and Zenodo search queries.
+queries:
+  # Disease
+  - preterm birth
+  - preterm labor
+  - preterm premature rupture of membranes
+  - miscarriage
+  - stillbirth
+  - ectopic pregnancy
+  - hyperemesis gravidarum
+  - placenta previa
+  - placenta accreta spectrum
+  - placental abruption
+  - postpartum hemorrhage
+  - fetal growth restriction
+  - cervical insufficiency
+  - twin pregnancy complications
+  - advanced maternal age pregnancy outcomes
+  # Diagnosis and screening
+  - preterm birth cervical length screening
+  - fetal fibronectin preterm labor
+  - pregnancy of unknown location
+  - fetal growth restriction Doppler
+  - prenatal screening cell-free DNA
+  # Treatment
+  - preterm birth vaginal progesterone
+  - cervical cerclage
+  - antenatal corticosteroids preterm birth
+  - magnesium sulfate fetal neuroprotection
+  - tocolysis
+  - ectopic pregnancy methotrexate
+  - miscarriage mifepristone misoprostol
+  - hyperemesis gravidarum treatment
+  - postpartum hemorrhage tranexamic acid
+  - postpartum hemorrhage uterotonics
+  - induction of labour
+  - cesarean delivery complications
+  - vaginal birth after cesarean
+  # Living with
+  - pregnancy loss grief
+  - stillbirth bereavement care
+  - parents of preterm infants
+  - postpartum recovery
+  - pregnancy after loss
+  - birth trauma
+
+# YouTube channels.
+channels:
+  - name: Tommy's
+    url: https://www.youtube.com/channel/UCfmWomlMgIT1GDuy36yM-Zg
+  - name: Sands
+    url: https://www.youtube.com/channel/UChjoFvQRHY4G0iznNqufL8A
+  - name: Miscarriage UK
+    url: https://www.youtube.com/channel/UCRb7M3iV14QTE1IN1Jh4r3A
+  - name: Pregnancy Sickness Support
+    url: https://www.youtube.com/channel/UCaw1AEfnM0Q_HQkbdxbTWEA
+
+# Podcast feeds. `key` is part of every episode ID: keep it stable, never reuse it.
+podcasts:
+  - key: star_legacy_beyond_the_silent_stars
+    name: Beyond The Silent Stars
+    url: https://starlegacyfoundation.org/feed/podcast/beyond-the-silent-stars/
+    publisher: Star Legacy Foundation
+    audience: patients
+    language: en
+    trusted_because: Official podcast of the Star Legacy Foundation, the US stillbirth charity, with researchers, clinicians and bereaved families on preventing stillbirth and coping with pregnancy loss.
+  - key: placenta_accreta_ireland_accreta_and_me
+    name: Accreta & Me
+    url: https://rss.buzzsprout.com/1984488.rss
+    publisher: Placenta Accreta Ireland
+    audience: patients
+    language: en
+    trusted_because: Podcast of Placenta Accreta Ireland, a patient organisation, with survivors and medical experts on placenta accreta spectrum.

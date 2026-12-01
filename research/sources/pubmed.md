@@ -27,7 +27,8 @@ PMCID: full text via PMC. Otherwise an open-access PDF found by [OpenAlex](opena
 
 - New since last run: `datetype=edat` (with `mindate`, `maxdate`) or `mdat`. `pdat` is the journal date.
 - 10 req/s is per key across all processes; Biopython paces per process, so the crawler has its own limit, `NCBI_REQUESTS_PER_SECOND` (5 with our key).
-- No MeSH yet for `Publisher`/`In-Process` records; never for non-MEDLINE journals.
+- No MeSH yet for `Publisher`/`In-Process` records; never for non-MEDLINE journals. On the VM (29.11.2026), 33 % of the records stored within 3 days of their entry had MeSH terms, 85 % of those stored 2 to 6 months after it.
+- The PMCID often comes later too: of 1,478 indexed records without one that entered PubMed on 14–24.11.2026, 225 had one on 29.11. PMC release dates lie up to a year after the entry.
 - NLM terms: name NLM, keep data current or flag it, no logo or endorsement. Some abstracts are publisher-copyrighted.
 - Send `tool=patient-journey-matcher` and a team `email`. Large jobs at weekends or 21:00–05:00 US Eastern.
 - 2027 baseline (December 2026): `MC/@IndexingMethod` gains `NotIndexed`.

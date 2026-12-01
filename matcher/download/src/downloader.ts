@@ -12,8 +12,8 @@ export interface Locator {
 }
 
 /**
- * The full text of a document. `skipped`: nothing readable, for good. `failed`: the download
- * failed, worth another try later.
+ * The full text of a document. `skipped`: nothing readable, for good, or the server refuses the
+ * download. `failed`: the download failed, worth another try later.
  */
 export interface FullText {
   status: "ok" | "skipped" | "failed";
@@ -83,6 +83,11 @@ const MAX_BYTES = 50_000_000;
 const MAX_AUDIO_BYTES = 150_000_000;
 const TIMEOUT_MS = 120_000;
 const ATTEMPTS = 3;
+// Answers a later run gets again: publisher sites that refuse automated downloads (HTTP 403,
+// Cochrane 412, repositories behind a login 401) and files gone for good. On the VM, 24,200 of
+// the 25,500 failed downloads were HTTP 403, 412 or 401, again in every daily run (29.11.2026).
+// Not from the sources in INTERVAL_MS: there a refusal means too many requests, and passes.
+const REFUSED = new Set([401, 403, 410, 412, 451]);
 // Locators come in fetch order (arXiv: HTML, then the PDF); later ones are supplements.
 const MAX_LOCATORS = 3;
 
@@ -145,7 +150,7 @@ export function createDownloader({
     locator,
     audio,
     text,
-  }: Reader): Promise<{ result: FullText; last: boolean }> {
+  }: Reader): Promise<{ result: FullText; last: boolean; refused?: boolean }> {
     const tried = {
       text: "",
       url: locator.url,
@@ -169,11 +174,20 @@ export function createDownloader({
       };
     }
     const { status, body: bytes } = answer;
-    // A missing file (arXiv has no HTML for PDF-only uploads): read the next one.
+    // A refusal is skipped until the document changes; a missing file (arXiv has no HTML for
+    // PDF-only uploads) is tried again. Either way the next file is read.
     if (status < 200 || status > 299) {
+      const refused =
+        REFUSED.has(status) &&
+        !Object.hasOwn(INTERVAL_MS, new URL(locator.url).host);
       return {
-        result: { ...tried, status: "failed", detail: `HTTP ${status}` },
+        result: {
+          ...tried,
+          status: refused ? "skipped" : "failed",
+          detail: `HTTP ${status}`,
+        },
         last: false,
+        refused,
       };
     }
     if (bytes === undefined) return { result: tooLarge, last: false };
@@ -228,9 +242,10 @@ export function createDownloader({
           : "no full text";
     }
     for (const reader of readers.slice(0, MAX_LOCATORS)) {
-      const { result: tried, last } = await read(reader);
-      result = tried;
-      if (last) return result;
+      const { result: tried, last, refused } = await read(reader);
+      if (last) return tried;
+      // A refusal leaves an earlier failed file to be tried again in the next run.
+      if (!refused || result.status !== "failed") result = tried;
     }
     if (!unreadAudio || result.status !== "skipped") return result;
     for (const locator of audioLocators(locators)) {

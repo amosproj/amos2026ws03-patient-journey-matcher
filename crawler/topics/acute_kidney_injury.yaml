@@ -1,0 +1,72 @@
+# Seeds for one disease area. Schema: crawler/README.md#topic-files
+id: acute_kidney_injury
+label: Acute kidney injury
+
+# A cited paper is kept only if one of these terms is in its title, abstract or keywords.
+terms:
+  - acute kidney injury
+  - AKI
+  - acute renal failure
+  - acute kidney failure
+  - acute renal injury
+  - acute renal insufficiency
+  - acute tubular necrosis
+  - Kidney Tubular Necrosis, Acute
+  - acute tubular injury
+  - acute kidney disease
+  - acute interstitial nephritis
+  - contrast-induced nephropathy
+
+# PubMed, arXiv and Zenodo search queries.
+queries:
+  # Disease
+  - acute kidney injury
+  - acute kidney injury incidence mortality
+  - hospital-acquired acute kidney injury
+  - community-acquired acute kidney injury
+  - acute kidney injury critically ill
+  - cardiac surgery-associated acute kidney injury
+  - perioperative acute kidney injury
+  - contrast-associated acute kidney injury
+  - drug-induced acute kidney injury
+  - rhabdomyolysis acute kidney injury
+  - acute kidney injury cirrhosis
+  - acute kidney injury older adults
+  - pediatric acute kidney injury
+  - acute kidney injury pregnancy
+  - acute interstitial nephritis
+  # Diagnosis and screening
+  - acute kidney injury KDIGO criteria
+  - acute kidney injury serum creatinine
+  - acute kidney injury urine output
+  - acute kidney injury biomarkers
+  - acute kidney injury electronic alert
+  - acute kidney injury risk prediction
+  - acute kidney injury kidney biopsy
+  # Treatment
+  - acute kidney injury fluid management
+  - acute kidney injury nephrotoxic medications
+  - acute kidney injury diuretics
+  - acute kidney injury hyperkalemia
+  - acute kidney injury renal replacement therapy
+  - acute kidney injury dialysis timing
+  - acute kidney injury continuous renal replacement therapy
+  - acute kidney injury prevention
+  - contrast-associated acute kidney injury hydration
+  # Living with
+  - acute kidney injury recovery
+  - acute kidney disease AKD
+  - acute kidney injury chronic kidney disease transition
+  - acute kidney injury follow-up
+  - acute kidney injury long-term outcomes
+  - acute kidney injury dialysis dependence
+  - acute kidney injury quality of life
+  - acute kidney injury survivors
+  - acute kidney injury medication management after discharge
+
+# YouTube channels.
+channels:
+  - name: International Society of Critical Care Nephrology (ISCCN)
+    url: https://www.youtube.com/channel/UCL1BrqJc0nstP5wI_V_785A
+  - name: Kidney Quality Improvement Partnership (KQuIP) and Think Kidneys
+    url: https://www.youtube.com/channel/UC35x8fsUKS67ideubSQ091w

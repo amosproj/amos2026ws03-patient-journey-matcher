@@ -19,6 +19,29 @@ terms:
   - Tobacco Use Disorder
   - smoking cessation
   - harm reduction
+  - drug abuse
+  - alcohol dependence
+  - alcohol abuse
+  - drug addiction
+  - nicotine dependence
+  - opioid addiction
+  - opioid dependence
+  - alcohol addiction
+  - methamphetamine use disorder
+  - cocaine use disorder
+  - fentanyl overdose
+  - alcohol withdrawal
+  - delirium tremens
+  - neonatal opioid withdrawal syndrome
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - opioid epidemic
+  - opioid crisis
+  - drug overdose
+  - overdose death
+  - opioid misuse
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -32,6 +55,9 @@ queries:
   - tobacco use disorder
   - adolescent substance use disorder
   - harm reduction
+  - opioid use disorder fentanyl
+  - substance use disorder older adults
+  - neonatal opioid withdrawal syndrome
   # Diagnosis and screening
   - substance use disorder screening
   - alcohol use disorders identification test
@@ -50,7 +76,7 @@ queries:
   - alcohol use disorder acamprosate
   - alcohol use disorder disulfiram
   - alcohol use disorder gabapentin
-  - alcoholism cognitive behavioral therapy
+  - alcohol use disorder cognitive behavioral therapy
   - substance use disorder motivational interviewing
   - substance use disorder contingency management
   - cannabis use disorder treatment

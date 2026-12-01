@@ -10,6 +10,18 @@ terms:
   - parkinsonian disorder
   - parkinsonian syndrome
   - paralysis agitans
+  - parkinsonian
+  - bradykinesia
+  - Parkinsons disease
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - Hoehn and Yahr
+  - freezing of gait
+  - Daphnet
+  - PC-GITA
+  - HandPD
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -46,6 +58,8 @@ queries:
   - Parkinson's disease psychosis
   - Parkinson's disease orthostatic hypotension
   - Parkinson's disease depression
+  - Parkinson's disease tavapadon
+  - Parkinson's disease pimavanserin
   # Living with
   - Parkinson's disease exercise
   - Parkinson's disease physiotherapy
@@ -57,6 +71,8 @@ queries:
   - Parkinson's disease quality of life
   - Parkinson's disease palliative care
   - Parkinson's disease self-management
+  - Parkinson's disease impulse control disorders
+  - Parkinson's disease constipation
 
 # YouTube channels.
 channels:

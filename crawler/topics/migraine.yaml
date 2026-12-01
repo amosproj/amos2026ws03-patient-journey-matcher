@@ -11,6 +11,20 @@ terms:
   - headache disorder
   - medication overuse headache
   - trigeminal autonomic cephalalgia
+  - migraineur
+  - status migrainosus
+  - hemicrania continua
+  - paroxysmal hemicrania
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - triptan
+  - sumatriptan
+  - erenumab
+  - fremanezumab
+  - galcanezumab
+  - rimegepant
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -26,6 +40,7 @@ queries:
   - tension-type headache
   - medication overuse headache
   - trigeminal autonomic cephalalgia
+  - migraine older adults
   # Diagnosis and screening
   - migraine diagnosis
   - migraine neuroimaging
@@ -52,6 +67,8 @@ queries:
   - migraine pregnancy
   - cluster headache oxygen therapy
   - cluster headache verapamil
+  - tension-type headache treatment
+  - medication overuse headache treatment
   # Living with
   - migraine quality of life
   - migraine self-management

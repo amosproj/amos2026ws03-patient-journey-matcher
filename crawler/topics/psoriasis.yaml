@@ -9,6 +9,17 @@ terms:
   - Arthritis, Psoriatic
   - psoriatic disease
   - psoriatic arthropathy
+  - psoriatic
+  - psoriasiform
+  - palmoplantar pustulosis
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - PASI
+  - calcipotriol
+  - brodalumab
+  - tildrakizumab
 
 # PubMed, arXiv and Zenodo search queries.
 queries:

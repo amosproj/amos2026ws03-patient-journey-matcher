@@ -1,0 +1,62 @@
+# Seeds for one disease area. Schema: crawler/README.md#topic-files
+id: bronchiectasis
+label: Bronchiectasis
+
+# A cited paper is kept only if one of these terms is in its title, abstract or keywords.
+terms:
+  - bronchiectasis
+  - non-cystic fibrosis bronchiectasis
+  - non-CF bronchiectasis
+  - bronchiectatic
+  - primary ciliary dyskinesia
+  - Kartagener syndrome
+
+# PubMed, arXiv and Zenodo search queries.
+queries:
+  # Disease
+  - bronchiectasis
+  - non-cystic fibrosis bronchiectasis
+  - bronchiectasis exacerbations
+  - bronchiectasis Pseudomonas aeruginosa
+  - bronchiectasis nontuberculous mycobacteria
+  - primary ciliary dyskinesia
+  - bronchiectasis COPD overlap
+  - bronchiectasis children
+  - bronchiectasis etiology
+  # Diagnosis and screening
+  - bronchiectasis computed tomography
+  - bronchiectasis severity index
+  - bronchiectasis sputum microbiology
+  - primary ciliary dyskinesia diagnosis
+  # Treatment
+  - bronchiectasis airway clearance
+  - bronchiectasis brensocatib
+  - bronchiectasis long-term macrolide
+  - bronchiectasis inhaled antibiotics
+  - bronchiectasis pulmonary rehabilitation
+  - bronchiectasis hypertonic saline
+  - bronchiectasis exacerbation antibiotics
+  - bronchiectasis eosinophilic inflammation
+  - bronchiectasis vaccination
+  # Living with
+  - bronchiectasis quality of life
+  - bronchiectasis self-management
+  - bronchiectasis exercise
+  - bronchiectasis anxiety depression
+
+# YouTube channels.
+channels:
+  - name: Bronchiectasis and NTM Association (BNA)
+    url: https://www.youtube.com/channel/UCXJhlAtx-OAYQsG3UzGhSBw
+  - name: PCD Foundation
+    url: https://www.youtube.com/channel/UCJ1PW6RXr0uyOjTtJvYAfLg
+
+# Podcast feeds. `key` is part of every episode ID: keep it stable, never reuse it.
+podcasts:
+  - key: bna_bronchiectasis_and_ntm_360
+    name: Bronchiectasis and NTM 360 Podcast
+    url: https://feed.podbean.com/bronchiectasisandntm360/feed.xml
+    publisher: Bronchiectasis and NTM Association (BNA)
+    audience: patients
+    language: en
+    trusted_because: Official podcast of the Bronchiectasis and NTM Association, a US patient organisation, with lung experts and patients on airway clearance and daily life with bronchiectasis.

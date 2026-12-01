@@ -1,0 +1,43 @@
+# Seeds for one disease area. Schema: crawler/README.md#topic-files
+id: appendicitis
+label: Appendicitis
+
+# A cited paper is kept only if one of these terms is in its title, abstract or keywords.
+terms:
+  - appendicitis
+  - acute appendicitis
+  - perforated appendicitis
+  - complicated appendicitis
+  - appendectomy
+  - appendicectomy
+
+# PubMed, arXiv and Zenodo search queries.
+queries:
+  # Disease
+  - acute appendicitis
+  - pediatric appendicitis
+  - perforated appendicitis
+  - complicated appendicitis
+  - appendicitis pregnancy
+  - appendicitis older adults
+  # Diagnosis and screening
+  - appendicitis diagnosis
+  - appendicitis ultrasound
+  - appendicitis computed tomography
+  - Alvarado score
+  - appendicitis scoring systems
+  - appendicitis delayed diagnosis
+  # Treatment
+  - laparoscopic appendectomy
+  - appendicitis non-operative antibiotic treatment
+  - appendicitis antibiotics versus appendectomy
+  - appendectomy timing
+  - perforated appendicitis antibiotic duration
+  - appendiceal abscess interval appendectomy
+  - appendectomy same-day discharge
+  - pediatric appendicitis non-operative management
+  # Living with
+  - appendectomy recovery
+  - appendicitis recurrence after antibiotics
+  - appendectomy complications
+  - appendectomy quality of life

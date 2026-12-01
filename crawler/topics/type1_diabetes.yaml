@@ -16,6 +16,20 @@ terms:
   - juvenile onset diabetes
   - autoimmune diabetes
   - latent autoimmune diabetes in adults
+  - insulin dependent diabetes
+  - islet autoimmunity
+  - diabetic retinopathy
+  - diabetic foot
+  - diabetic neuropathy
+  - diabetic ketoacidosis
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - insulin pump
+  - islet autoantibody
+  - artificial pancreas
+  - Ohio T1DM
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -28,6 +42,7 @@ queries:
   - type 1 diabetes complications
   - type 1 diabetes cardiovascular disease
   - type 1 diabetes kidney disease
+  - type 1 diabetes hypoglycemia
   # Diagnosis and screening
   - type 1 diabetes islet autoantibodies
   - type 1 diabetes screening
@@ -47,6 +62,7 @@ queries:
   - type 1 diabetes glucagon
   - type 1 diabetes carbohydrate counting
   - type 1 diabetes exercise
+  - type 1 diabetes automated insulin delivery
   # Living with
   - type 1 diabetes self-management
   - type 1 diabetes transition care

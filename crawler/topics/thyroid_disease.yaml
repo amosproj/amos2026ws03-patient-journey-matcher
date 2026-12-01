@@ -18,6 +18,22 @@ terms:
   - thyroid nodule
   - goiter
   - goitre
+  - myxedema
+  - thyroid autoimmunity
+  - thyroid disorder
+  - myxoedema
+  - Hashimotos disease
+  - Hashimoto thyroiditis
+  - Hashimoto's thyroiditis
+  - Hashimotos thyroiditis
+  - Graves orbitopathy
+  - thyroid-associated ophthalmopathy
+  - thyroid storm
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - levothyroxine
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -35,6 +51,8 @@ queries:
   - subacute thyroiditis
   - toxic nodular goiter
   - benign thyroid nodule
+  - thyroid storm
+  - pediatric thyroid disease
   # Diagnosis and screening
   - thyroid dysfunction screening
   - hypothyroidism TSH
@@ -54,6 +72,7 @@ queries:
   - thyroid eye disease treatment
   - thyroid nodule radiofrequency ablation
   - goiter thyroidectomy
+  - hyperthyroidism propylthiouracil
   # Living with
   - hypothyroidism quality of life
   - hypothyroidism persistent symptoms

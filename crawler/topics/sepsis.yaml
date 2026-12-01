@@ -11,6 +11,16 @@ terms:
   - septicaemia
   - blood poisoning
   - post-sepsis syndrome
+  - bacteremia
+  - bacteraemia
+  - bloodstream infection
+  - septic patient
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - PhysioNet Challenge 2019
+  - qSOFA
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -24,6 +34,7 @@ queries:
   - maternal sepsis
   - sepsis older adults
   - sepsis acute kidney injury
+  - sepsis-associated encephalopathy
   # Diagnosis and screening
   - sepsis early recognition
   - sepsis screening tools
@@ -33,6 +44,7 @@ queries:
   - sepsis blood cultures
   - sepsis biomarkers
   - sepsis early prediction
+  - pediatric sepsis Phoenix criteria
   # Treatment
   - sepsis care bundle
   - sepsis antibiotic timing

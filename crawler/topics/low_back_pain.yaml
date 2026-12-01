@@ -19,6 +19,17 @@ terms:
   - discectomy
   - diskectomy
   - failed back surgery syndrome
+  - lumbar radiculopathy
+  - lumbago
+  - persistent spinal pain syndrome
+  - cauda equina syndrome
+  - lumbosacral radiculopathy
+  - lumbar spondylolisthesis
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - Modic change
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -33,6 +44,9 @@ queries:
   - lumbar disc herniation cauda equina
   - low back pain disc degeneration
   - low back pain spondylolisthesis
+  - low back pain persistent spinal pain syndrome
+  - low back pain pregnancy
+  - low back pain older adults
   # Diagnosis and screening
   - low back pain diagnosis
   - low back pain red flags

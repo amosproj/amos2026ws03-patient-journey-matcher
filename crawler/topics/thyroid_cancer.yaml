@@ -10,6 +10,22 @@ terms:
   - thyroid microcarcinoma
   - cancer of the thyroid
   - carcinoma of the thyroid
+  - thyroid tumor
+  - thyroid tumour
+  - thyroid malignancy
+  - papillary thyroid
+  - radioiodine-refractory
+  - oncocytic thyroid carcinoma
+  - Hurthle cell carcinoma
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - thyroid nodule
+  - TI-RADS
+  - thyroid ultrasound
+  - TN5000
+  - TN-SCUI
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -23,6 +39,7 @@ queries:
   - papillary thyroid microcarcinoma
   - radioiodine-refractory thyroid cancer
   - pediatric thyroid cancer
+  - thyroid cancer older adults
   # Diagnosis and screening
   - thyroid cancer ultrasound
   - thyroid cancer fine-needle aspiration
@@ -33,6 +50,7 @@ queries:
   - thyroid cancer BRAF mutation
   - thyroid cancer risk stratification
   - thyroid cancer overdiagnosis
+  - thyroid cancer staging
   # Treatment
   - thyroid cancer thyroidectomy
   - thyroid cancer lobectomy
@@ -55,6 +73,9 @@ queries:
   - thyroid cancer hypoparathyroidism
   - thyroid cancer fear of recurrence
   - thyroid cancer pregnancy
+  - thyroid cancer vocal cord paralysis
+  - thyroid cancer palliative care
+  - thyroid cancer caregivers
 
 # YouTube channels.
 channels:

@@ -13,6 +13,14 @@ terms:
   - AIDS-related opportunistic infection
   - antiretroviral therapy
 
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - AIDS
+  - antiretroviral
+  - dolutegravir
+  - integrase inhibitor
+
 # PubMed, arXiv and Zenodo search queries.
 queries:
   # Disease
@@ -24,6 +32,7 @@ queries:
   - HIV opportunistic infections
   - HIV mother-to-child transmission
   - pediatric HIV infection
+  - HIV adolescents
   # Diagnosis and screening
   - HIV testing
   - HIV self-testing
@@ -49,6 +58,7 @@ queries:
   - HIV post-exposure prophylaxis
   - HIV treatment as prevention
   - HIV vaccine
+  - HIV islatravir
   # Living with
   - HIV treatment adherence
   - HIV stigma
@@ -59,6 +69,7 @@ queries:
   - HIV retention in care
   - HIV weight gain
   - HIV pregnancy antiretroviral
+  - HIV breastfeeding
 
 # YouTube channels.
 channels:

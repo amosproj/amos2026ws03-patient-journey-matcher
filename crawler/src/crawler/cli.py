@@ -5,26 +5,29 @@ import json
 import logging
 import sys
 import time
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Coroutine, Sequence
 from contextlib import suppress
 from datetime import UTC, date, datetime
-from functools import cache
+from functools import cache, partial
 from pathlib import Path
-from typing import NamedTuple, NoReturn
+from typing import Any, NamedTuple, NoReturn
 
 from asyncpg import PostgresError
 from pydantic import ValidationError
 
+from crawler.harvest import FIRST_DATESTAMP, Harvester, months
 from crawler.language import with_metadata_language
 from crawler.models import (
     MAX_RESULTS,
     CollectionResult,
+    RefreshStats,
     ScrapeRequest,
     SourceDocument,
     SourceName,
     source_document_id,
     validation_message,
 )
+from crawler.pubmed_refresh import PART_SIZE, lookups, refresh_source, refreshed
 from crawler.queries import query_words
 from crawler.refresh import refresh_documents
 from crawler.runner import (
@@ -45,16 +48,22 @@ from crawler.seeds import (
 )
 from crawler.sources.arxiv import split_version
 from crawler.sources.base import redact_secrets
+from crawler.sources.pubmed import REFRESH_WINDOW, RELEASE_WINDOW
 from crawler.sources.youtube import REFRESH_WITHIN, YouTubeScraper, channel_lookup
 from crawler.store import (
     RESUME_OVERLAP,
+    RefreshCandidate,
     RunInfo,
     StoreError,
     StoreReport,
     database_url,
+    harvest_ranges,
+    harvested_windows,
     last_successful_runs,
     prepare_store,
+    pubmed_to_refresh,
     resume_date,
+    save_refreshed,
     save_result,
     stored_topics,
     videos_to_refresh,
@@ -100,6 +109,34 @@ RESUME_HELP = (
     "skip the topics that a successful run with exactly these arguments has stored, whenever "
     "that was, so a crawl that was stopped continues (needs --store and --topic or "
     "--all-topics; --since auto continues on its own)"
+)
+HARVEST = "arxiv-harvest"
+"""The subcommand that reads arXiv's OAI-PMH feed instead of searching."""
+HARVEST_HELP = "read arXiv's OAI-PMH feed and keep the papers with a term of a topic"
+HARVEST_SINCE_HELP = (
+    "only records added or changed since this date (YYYY-MM-DD); without it all of arXiv; "
+    "auto: the months that earlier harvests with --store did not read completely, and from "
+    f"{RESUME_OVERLAP.days} days before the last one they did (needs --store)"
+)
+HARVEST_STORE_HELP = (
+    "also upsert the documents into PostgreSQL (DATABASE_URL); each month of the feed is "
+    "stored as a run of its own"
+)
+MAX_FAILED_WINDOWS = 3
+"""A harvest stops after this many failed windows in a row: something more than one bad month
+is wrong then."""
+PUBMED_REFRESH = "pubmed-refresh"
+"""The subcommand that fetches stored PubMed records again."""
+PUBMED_REFRESH_HELP = (
+    "fetch stored PubMed records again that may have gained MeSH terms or a PMC full text: those "
+    f"that entered PubMed in the last {REFRESH_WINDOW.days} days and that MEDLINE had not indexed "
+    f"or that had no PMCID, and for {RELEASE_WINDOW.days} days after their PMC release those with "
+    "a PMCID but no PMC link"
+)
+PUBMED_REFRESH_STORE_HELP = (
+    "also write the records whose content changed into PostgreSQL (DATABASE_URL); each part of "
+    f"{PART_SIZE:,} records is stored as a run of its own; found_by and the unchanged records "
+    "stay as they are"
 )
 STORE_RETRY_DELAYS: tuple[float, ...] = (5, 15, 30, 60)
 """Seconds before storing is tried again. The database restarts when an update changes it, and
@@ -223,6 +260,20 @@ def parser() -> argparse.ArgumentParser:
     _add_since_argument(podcast, SourceName.PODCAST)
     _add_max_requests_argument(podcast)
     _add_store_argument(podcast, STORE_HELP)
+
+    harvest = subcommands.add_parser(HARVEST, help=HARVEST_HELP)
+    harvest.set_defaults(subcommand=harvest)
+    seeds = harvest.add_mutually_exclusive_group(required=True)
+    _add_topic_arguments(seeds)
+    harvest.add_argument("--since", type=since_date, help=HARVEST_SINCE_HELP)
+    _add_max_requests_argument(harvest)
+    harvest.add_argument("--store", action="store_true", help=HARVEST_STORE_HELP)
+
+    pubmed_refresh = subcommands.add_parser(PUBMED_REFRESH, help=PUBMED_REFRESH_HELP)
+    pubmed_refresh.set_defaults(subcommand=pubmed_refresh)
+    _add_max_requests_argument(pubmed_refresh)
+    pubmed_refresh.add_argument("--store", action="store_true", help=PUBMED_REFRESH_STORE_HELP)
+
     refresh = subcommands.add_parser(
         "refresh", help="backfill stored language markers and OpenAlex links; no source recrawl"
     )
@@ -495,13 +546,8 @@ def summary(result: CollectionResult) -> str:
         f"{stats.skipped_off_topic} off-topic",
         f"requests: {stats.finished_requests} finished, {stats.failed_requests} failed, "
         f"{stats.unprocessed_requests} not processed",
+        *_failure_lines(result),
     ]
-    for failure in result.failures:
-        outcome = f"after {failure.retries} retries" if failure.retryable else "without retry"
-        lines.append(
-            f"failed {failure.kind} {failure.source.value} (depth {failure.depth}) "
-            f"{failure.detail}: {failure.error} ({outcome})"
-        )
     for seed in result.max_results_reached:
         lines.append(
             f"reached --max-results: {seed}; older results of the --since period may be missing"
@@ -514,6 +560,46 @@ def summary(result: CollectionResult) -> str:
         lines.append(
             f"stopped at --max-requests: {stats.unprocessed_requests} request(s) not processed"
         )
+    return "\n".join(lines)
+
+
+def _failure_lines(result: CollectionResult) -> list[str]:
+    lines = []
+    for failure in result.failures:
+        outcome = f"after {failure.retries} retries" if failure.retryable else "without retry"
+        lines.append(
+            f"failed {failure.kind} {failure.source.value} (depth {failure.depth}) "
+            f"{failure.detail}: {failure.error} ({outcome})"
+        )
+    return lines
+
+
+def harvest_summary(result: CollectionResult) -> str:
+    """What one window of an arXiv harvest read, looked up and missed."""
+    stats = result.stats
+    harvest = stats.harvest
+    if harvest is None:
+        read = "no records read"
+    else:
+        complete = harvest.until is not None and result.ok
+        until = f"complete up to {harvest.until}" if complete else "to be read again"
+        read = (
+            f"{harvest.records} record(s) read ({harvest.deleted} deleted), "
+            f"{harvest.matched} with a topic term; {until}"
+        )
+    lines = [
+        read,
+        f"looked up {stats.lookups_queued} paper(s): {stats.documents} returned, "
+        f"{stats.lookups_missing} not returned by arXiv",
+        f"requests: {stats.finished_requests} finished, {stats.failed_requests} failed",
+        *_failure_lines(result),
+    ]
+    if result.run_error:
+        lines.append(f"window aborted: {result.run_error}")
+    elif result.interrupted:
+        lines.append("interrupted")
+    elif stats.unprocessed_requests:
+        lines.append("stopped at --max-requests")
     return "\n".join(lines)
 
 
@@ -555,6 +641,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             file=sys.stderr,
         )
         return int(bool(refresh_report.conflicts or refresh_report.lookup_failures))
+    if arguments.source == HARVEST:
+        return _harvest(command, arguments, list(sys.argv[1:] if argv is None else argv))
+    if arguments.source == PUBMED_REFRESH:
+        return _refresh_pubmed(command, arguments, list(sys.argv[1:] if argv is None else argv))
     source = SourceName(arguments.source)
     since_auto = arguments.since == AUTO
     topic_run = bool(arguments.topic or arguments.all_topics)
@@ -710,10 +800,15 @@ def _save(
     expire: bool,
 ) -> StoreReport | None:
     """`save_result`, tried again while the database is away; None if it stays away."""
+    return _with_retries(lambda: save_result(url, result, run, refreshed=refreshed, expire=expire))
+
+
+def _with_retries(store: Callable[[], Coroutine[Any, Any, StoreReport]]) -> StoreReport | None:
+    """Run a store call, again after each of `STORE_RETRY_DELAYS`; None if it keeps failing."""
     delays = list(STORE_RETRY_DELAYS)
     while True:
         try:
-            return asyncio.run(save_result(url, result, run, refreshed=refreshed, expire=expire))
+            return asyncio.run(store())
         except StoreError as error:
             if not delays:
                 print(f"storing failed: {error}", file=sys.stderr)
@@ -721,6 +816,259 @@ def _save(
             delay = delays.pop(0)
             print(f"storing failed: {error}; trying again in {delay:g} s", file=sys.stderr)
             time.sleep(delay)
+
+
+def _harvest(
+    command: argparse.ArgumentParser, arguments: argparse.Namespace, run_arguments: list[str]
+) -> int:
+    """`arxiv-harvest`: read arXiv's OAI-PMH feed month by month; returns the exit code."""
+    since_auto = arguments.since == AUTO
+    if since_auto and not arguments.store:
+        _usage_error(command, arguments, "--since auto needs --store, whose runs it continues")
+    try:
+        # A topic with harvest terms always has terms too.
+        topics = [topic for topic in topics_from_args(arguments) if topic.terms]
+        if not topics:
+            _usage_error(command, arguments, "no topic with terms to look for")
+        topic_ids = [topic.id for topic in topics]
+        url: str | None = None
+        if arguments.store:
+            url = database_url()
+            asyncio.run(prepare_store(url, SourceName.ARXIV, load_ids=False))
+        since = arguments.since if isinstance(arguments.since, date) else FIRST_DATESTAMP
+        ranges: list[tuple[date, date | None]] = [(max(since, FIRST_DATESTAMP), None)]
+        if since_auto and url is not None:
+            complete = asyncio.run(harvested_windows(url, topic_ids))
+            ranges = harvest_ranges(complete, topic_ids, FIRST_DATESTAMP)
+            print(_since_auto_harvest_line(ranges), file=sys.stderr)
+        today = datetime.now(UTC).date()
+        windows = [window for start, end in ranges for window in months(start, today, end)]
+        # The new papers first, so months that keep failing cannot hold them up.
+        windows.sort(key=lambda window: window[1] is not None)
+        return _harvest_windows(
+            Harvester(topics), windows, topic_ids, url, run_arguments, arguments.max_requests
+        )
+    except (TopicFileError, StoreError) as error:
+        _usage_error(command, arguments, str(error))
+    except KeyboardInterrupt:
+        print("interrupted", file=sys.stderr)
+        return INTERRUPTED
+
+
+def _since_auto_harvest_line(ranges: Sequence[tuple[date, date | None]]) -> str:
+    """What `--since auto` resolved to for a harvest: where it continues, and the gaps."""
+    if ranges == [(FIRST_DATESTAMP, None)]:
+        return "since auto: no complete harvest yet, so all of arXiv"
+    line = f"since auto: {ranges[-1][0].isoformat()}"
+    gaps = [f"{start.isoformat()} to {end.isoformat()}" for start, end in ranges if end]
+    if gaps:
+        line += f"; {len(gaps)} gap(s) read again: {', '.join(gaps)}"
+    return line
+
+
+def _harvest_windows(
+    harvester: Harvester,
+    windows: Sequence[tuple[date, date | None]],
+    topic_ids: list[str],
+    url: str | None,
+    arguments: list[str],
+    max_requests: int | None,
+) -> int:
+    """Read the windows in order, each printed and (with `url`) stored as a run when it is done.
+
+    A window that fails leaves a gap that `--since auto` reads again, so the harvest goes on with
+    the next one. It stops when arXiv is busy or out of reach, or after `MAX_FAILED_WINDOWS`
+    failed windows in a row.
+    """
+    if isinstance(sys.stdout, io.TextIOWrapper):
+        sys.stdout.reconfigure(encoding="utf-8")
+    budget = max_requests
+    failed = in_a_row = 0
+    for number, (start, until) in enumerate(windows, 1):
+        if budget is not None and budget <= 0:
+            print(
+                f"stopped at --max-requests: {len(windows) - number + 1} window(s) not read",
+                file=sys.stderr,
+            )
+            return 1
+        label = f"{start.isoformat()} to {until.isoformat() if until else 'today'}"
+        print(f"window {number} of {len(windows)}: {label}", file=sys.stderr)
+        started_at = datetime.now(UTC)
+        result = harvester.window(start, until, budget=budget)
+        finished_at = datetime.now(UTC)
+        for document in result.documents:
+            print(json.dumps(document.model_dump(mode="json"), ensure_ascii=False))
+        sys.stdout.flush()
+        print(harvest_summary(result), file=sys.stderr)
+        if url is not None:
+            run = RunInfo(
+                source=SourceName.ARXIV,
+                topics=topic_ids,
+                arguments=arguments,
+                started_at=started_at,
+                finished_at=finished_at,
+            )
+            report = _save(url, result, run, [], expire=number == len(windows))
+            if report is None:
+                return 1
+            print(store_summary(report), file=sys.stderr)
+        if result.interrupted:
+            return INTERRUPTED
+        if budget is not None and result.stats.harvest is not None:
+            budget -= result.stats.harvest.requests
+        if result.ok:
+            in_a_row = 0
+            continue
+        failed += 1
+        in_a_row += 1
+        if result.stats.unprocessed_requests:
+            return 1  # out of --max-requests; the summary says so
+        reason = None
+        if result.run_error:
+            reason = "arXiv is busy or out of reach"
+        elif in_a_row >= MAX_FAILED_WINDOWS:
+            reason = f"{in_a_row} windows in a row failed"
+        if reason and number < len(windows):
+            print(
+                f"stopped after window {number} of {len(windows)}: {reason}; "
+                "the next run reads the failed windows again",
+                file=sys.stderr,
+            )
+            return 1
+    if failed:
+        print(
+            f"{failed} of {len(windows)} window(s) failed; the next run reads them again",
+            file=sys.stderr,
+        )
+    return 1 if failed else 0
+
+
+def _refresh_pubmed(
+    command: argparse.ArgumentParser, arguments: argparse.Namespace, run_arguments: list[str]
+) -> int:
+    """`pubmed-refresh`: fetch the stored PubMed records again that may have gained MeSH terms
+    or a PMC full text; returns the exit code."""
+    try:
+        url = database_url()
+        asyncio.run(prepare_store(url, SourceName.PUBMED, load_ids=False))
+        return _refresh_parts(url, arguments, run_arguments)
+    except (StoreError, CollectionSetupError) as error:
+        _usage_error(command, arguments, str(error))
+    except KeyboardInterrupt:
+        # Ctrl+C outside a part's crawl; during it, the crawl stops and its part is stored.
+        print("interrupted", file=sys.stderr)
+        return INTERRUPTED
+
+
+def _refresh_parts(url: str, arguments: argparse.Namespace, run_arguments: list[str]) -> int:
+    """Fetch the records part by part, each printed and (with `--store`) stored when it is done;
+    returns the exit code."""
+    if isinstance(sys.stdout, io.TextIOWrapper):
+        sys.stdout.reconfigure(encoding="utf-8")
+    today = datetime.now(UTC).date()
+    budget = arguments.max_requests
+    totals = RefreshStats()
+    after = ""
+    parts = failed = 0
+    while True:
+        try:
+            candidates = asyncio.run(pubmed_to_refresh(url, today, after=after, limit=PART_SIZE))
+        except StoreError as error:
+            print(f"reading the stored records failed: {error}", file=sys.stderr)
+            return 1
+        if not candidates:
+            if not parts:
+                print(_candidates_line([]), file=sys.stderr)
+            break
+        parts += 1
+        after = source_document_id(SourceName.PUBMED, candidates[-1].native_id)
+        print(f"part {parts}: {_candidates_line(candidates)}", file=sys.stderr)
+        started_at = datetime.now(UTC)
+        fetched = asyncio.run(
+            run_requests(
+                lookups(candidates),
+                options=CollectionOptions(max_depth=0, max_requests=budget),
+                source_factory=refresh_source(candidates),
+            )
+        )
+        run = RunInfo(
+            source=SourceName.PUBMED,
+            topics=[],
+            arguments=run_arguments,
+            started_at=started_at,
+            finished_at=datetime.now(UTC),
+        )
+        result = refreshed(fetched, candidates)
+        for document in result.documents:
+            print(json.dumps(document.model_dump(mode="json"), ensure_ascii=False))
+        sys.stdout.flush()
+        print(refresh_summary(result), file=sys.stderr)
+        if arguments.store:
+            report = _with_retries(partial(save_refreshed, url, result, run))
+            if report is None:
+                return 1
+            print(
+                f"stored (run {report.run_id}): {report.changed} changed, "
+                f"{report.unchanged} unchanged",
+                file=sys.stderr,
+            )
+        gained = result.stats.refresh or RefreshStats()
+        totals = RefreshStats(
+            records=totals.records + gained.records,
+            mesh_added=totals.mesh_added + gained.mesh_added,
+            pmc_added=totals.pmc_added + gained.pmc_added,
+        )
+        failed += not result.ok
+        if result.interrupted:
+            return INTERRUPTED
+        if len(candidates) < PART_SIZE:
+            break
+        if budget is not None:
+            budget -= result.stats.finished_requests + result.stats.failed_requests
+            if budget <= 0:
+                print(f"stopped at --max-requests after part {parts}", file=sys.stderr)
+                return 1
+    if parts:
+        print(
+            f"{parts} part(s) with {totals.records} record(s), {failed} with failures; gained: "
+            f"{totals.mesh_added} record(s) MeSH terms, {totals.pmc_added} a PMC full text",
+            file=sys.stderr,
+        )
+    return 1 if failed else 0
+
+
+def _candidates_line(candidates: Sequence[RefreshCandidate]) -> str:
+    not_indexed = sum(candidate.not_indexed for candidate in candidates)
+    without_pmcid = sum(candidate.without_pmcid for candidate in candidates)
+    released = sum(candidate.pmc_released for candidate in candidates)
+    return (
+        f"{len(candidates)} stored record(s) to fetch again: {not_indexed} not indexed for "
+        f"MEDLINE yet, {without_pmcid} without a PMCID, {released} released by PMC lately "
+        "but without a PMC link"
+    )
+
+
+def refresh_summary(result: CollectionResult) -> str:
+    """What one part of `pubmed-refresh` fetched and what the records gained."""
+    stats = result.stats
+    refresh = stats.refresh or RefreshStats()
+    lines = [
+        f"fetched {stats.documents} of {refresh.records} record(s) again, "
+        f"{stats.lookups_missing} not returned by PubMed",
+        f"gained: {refresh.mesh_added} record(s) MeSH terms, {refresh.pmc_added} a PMC full text",
+        f"requests: {stats.finished_requests} finished, {stats.failed_requests} failed, "
+        f"{stats.unprocessed_requests} not processed",
+        *_failure_lines(result),
+    ]
+    if result.run_error:
+        lines.append(f"run aborted: {result.run_error}")
+    elif result.interrupted:
+        lines.append(f"interrupted: {stats.unprocessed_requests} request(s) not processed")
+    elif stats.unprocessed_requests:
+        lines.append(
+            f"stopped at --max-requests: {stats.unprocessed_requests} request(s) not processed"
+        )
+    return "\n".join(lines)
 
 
 if __name__ == "__main__":

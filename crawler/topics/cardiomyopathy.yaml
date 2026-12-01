@@ -1,0 +1,90 @@
+# Seeds for one disease area. Schema: crawler/README.md#topic-files
+id: cardiomyopathy
+label: Cardiomyopathy
+
+# A cited paper is kept only if one of these terms is in its title, abstract or keywords.
+terms:
+  - cardiomyopathy
+  - cardiomyopathies
+  - hypertrophic cardiomyopathy
+  - Cardiomyopathy, Hypertrophic
+  - dilated cardiomyopathy
+  - Cardiomyopathy, Dilated
+  - arrhythmogenic right ventricular cardiomyopathy
+  - arrhythmogenic cardiomyopathy
+  - ARVC
+  - restrictive cardiomyopathy
+  - takotsubo syndrome
+  - takotsubo cardiomyopathy
+  - peripartum cardiomyopathy
+  - left ventricular noncompaction
+  - cardiac amyloidosis
+  - ATTR-CM
+
+# PubMed, arXiv and Zenodo search queries.
+queries:
+  # Disease
+  - cardiomyopathy
+  - hypertrophic cardiomyopathy
+  - obstructive hypertrophic cardiomyopathy
+  - dilated cardiomyopathy
+  - arrhythmogenic cardiomyopathy
+  - restrictive cardiomyopathy
+  - takotsubo syndrome
+  - peripartum cardiomyopathy
+  - transthyretin amyloid cardiomyopathy
+  - pediatric cardiomyopathy
+  - cancer therapy-related cardiac dysfunction
+  - alcoholic cardiomyopathy
+  # Diagnosis and screening
+  - cardiomyopathy genetic testing
+  - cardiomyopathy family screening
+  - cardiomyopathy cardiac magnetic resonance
+  - cardiomyopathy echocardiography
+  - hypertrophic cardiomyopathy sudden cardiac death risk
+  - cardiac amyloidosis bone scintigraphy
+  # Treatment
+  - hypertrophic cardiomyopathy mavacamten
+  - hypertrophic cardiomyopathy aficamten
+  - hypertrophic cardiomyopathy septal myectomy
+  - hypertrophic cardiomyopathy alcohol septal ablation
+  - dilated cardiomyopathy guideline-directed medical therapy
+  - cardiomyopathy implantable cardioverter defibrillator
+  - transthyretin amyloid cardiomyopathy tafamidis
+  - transthyretin amyloid cardiomyopathy acoramidis
+  - transthyretin amyloid cardiomyopathy vutrisiran
+  - cardiomyopathy heart transplantation
+  - cardiomyopathy left ventricular assist device
+  # Living with
+  - cardiomyopathy exercise
+  - hypertrophic cardiomyopathy sports participation
+  - cardiomyopathy pregnancy
+  - cardiomyopathy quality of life
+  - cardiomyopathy anxiety depression
+  - cardiomyopathy follow-up
+
+# YouTube channels.
+channels:
+  - name: Cardiomyopathy UK
+    url: https://www.youtube.com/channel/UChjKeE57VOHYeUVLqE-4QzA
+  - name: Hypertrophic Cardiomyopathy Association (HCMA)
+    url: https://www.youtube.com/channel/UCVAUXS2P4BZt0bm6qk3IHYQ
+  - name: Children's Cardiomyopathy Foundation (CCF)
+    url: https://www.youtube.com/channel/UC7c9HvXm2K5nHvqQztWurPA
+
+# Podcast feeds. `key` is part of every episode ID: keep it stable, never reuse it.
+podcasts:
+  - key: hcma_tales_from_the_heart
+    name: Tales from the Heart
+    url: https://feed.podbean.com/hcma/feed.xml
+    publisher: Hypertrophic Cardiomyopathy Association (HCMA)
+    audience: patients
+    language: en
+    trusted_because: Official podcast of the Hypertrophic Cardiomyopathy Association, the US patient organisation, with patients and cardiologists on living with and treating hypertrophic cardiomyopathy.
+  - key: hcms_in_the_thick_of_it
+    name: In the Thick of It
+    url: https://feeds.transistor.fm/in-the-thick-of-it
+    publisher: Hypertrophic Cardiomyopathy Society (HCMS)
+    audience: clinicians
+    language: en
+    trusted_because: Official podcast of the Hypertrophic Cardiomyopathy Society, the society of HCM clinicians and researchers, on new studies, guidelines and genetics.

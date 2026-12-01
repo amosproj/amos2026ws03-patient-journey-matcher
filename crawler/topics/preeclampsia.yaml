@@ -1,0 +1,88 @@
+# Seeds for one disease area. Schema: crawler/README.md#topic-files
+id: preeclampsia
+label: Preeclampsia and high blood pressure in pregnancy
+
+# A cited paper is kept only if one of these terms is in its title, abstract or keywords.
+terms:
+  - preeclampsia
+  - pre-eclampsia
+  - preeclamptic
+  - pre-eclamptic
+  - eclampsia
+  - HELLP syndrome
+  - gestational hypertension
+  - pregnancy-induced hypertension
+  - Hypertension, Pregnancy-Induced
+  - hypertensive disorders of pregnancy
+  - hypertensive disorder of pregnancy
+  - hypertension in pregnancy
+
+# PubMed, arXiv and Zenodo search queries.
+queries:
+  # Disease
+  - preeclampsia
+  - preeclampsia risk factors
+  - early-onset preeclampsia
+  - late-onset preeclampsia
+  - preeclampsia with severe features
+  - superimposed preeclampsia
+  - postpartum preeclampsia
+  - eclampsia
+  - HELLP syndrome
+  - gestational hypertension
+  - preeclampsia fetal growth restriction
+  - preeclampsia maternal mortality
+  # Diagnosis and screening
+  - preeclampsia first trimester screening
+  - preeclampsia sFlt-1 PlGF ratio
+  - preeclampsia placental growth factor
+  - preeclampsia uterine artery Doppler
+  - preeclampsia proteinuria
+  - preeclampsia home blood pressure monitoring
+  - preeclampsia symptoms
+  # Treatment
+  - preeclampsia aspirin prevention
+  - preeclampsia calcium supplementation
+  - preeclampsia antihypertensive treatment
+  - severe hypertension in pregnancy treatment
+  - preeclampsia magnesium sulfate
+  - preeclampsia timing of delivery
+  - preeclampsia expectant management
+  - HELLP syndrome management
+  - preeclampsia antenatal corticosteroids
+  # Living with
+  - preeclampsia postpartum blood pressure
+  - preeclampsia cardiovascular disease risk
+  - preeclampsia long-term kidney disease
+  - preeclampsia recurrence subsequent pregnancy
+  - preeclampsia breastfeeding
+  - preeclampsia postpartum depression
+  - preeclampsia offspring outcomes
+  - preeclampsia follow-up
+  - preeclampsia patient experience
+
+# YouTube channels.
+channels:
+  - name: Preeclampsia Foundation
+    url: https://www.youtube.com/channel/UC-ZizI-cXDiDtHIAAxFhMTQ
+  - name: Action on Pre-eclampsia (APEC)
+    url: https://www.youtube.com/channel/UCpjutRQ-ALSNlGVKrkAcfjQ
+  - name: Australian Action on Pre-eclampsia (AAPEC)
+    url: https://www.youtube.com/channel/UCPI0WS3PfuwFVM21J8VzUzg
+
+# Podcast feeds. `key` is part of every episode ID: keep it stable, never reuse it.
+podcasts:
+  - key: preeclampsia_foundation_power_of_mommas_voices
+    name: Power of MoMMAs Voices
+    url: https://rss.buzzsprout.com/2077921.rss
+    publisher: Preeclampsia Foundation (MoMMA's Voices)
+    audience: patients
+    language: en
+    trusted_because: Podcast of MoMMA's Voices, the patient advocacy programme of the Preeclampsia Foundation, with survivors of preeclampsia and other pregnancy complications.
+  - key: aapec_podcasts
+    name: AAPEC Podcasts
+    url: https://feeds.soundcloud.com/users/soundcloud:users:973939483/sounds.rss
+    publisher: Australian Action on Pre-eclampsia (AAPEC)
+    audience: patients
+    language: en
+    trusted_because: Podcast of Australian Action on Pre-eclampsia, the Australian preeclampsia charity, with researchers, clinicians and families.

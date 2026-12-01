@@ -17,6 +17,16 @@ terms:
   - uropathogenic Escherichia coli
   - uropathogenic E. coli
   - UPEC
+  - rUTI
+  - uropathogenic
+  - uropathogen
+  - kidney infection
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - pivmecillinam
+  - methenamine hippurate
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -50,6 +60,7 @@ queries:
   - urinary tract infection antibiotic resistance
   - urinary tract infection ESBL
   - complicated urinary tract infection carbapenem-resistant
+  - urinary tract infection tebipenem
   - urinary tract infection prophylaxis
   - recurrent urinary tract infection methenamine
   - recurrent urinary tract infection estrogen
@@ -57,6 +68,8 @@ queries:
   - recurrent urinary tract infection vaccine
   - catheter-associated urinary tract infection prevention
   - asymptomatic bacteriuria antibiotic stewardship
+  - urinary tract infection gepotidacin
+  - urinary tract infection phage therapy
   # Living with
   - recurrent UTI quality of life
   - recurrent urinary tract infection hydration

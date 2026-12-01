@@ -61,8 +61,8 @@ Both metadata and full-text indexing skip documents whose `extra.metadata_langua
 
 | Column | Content |
 |---|---|
-| `status` | `indexed`; `skipped` (nothing readable, not English or no keywords; tried again when the document changes); `failed` (tried again in the next `make index`) |
-| `detail` | Why skipped or failed, e.g. `HTTP 404`, `no readable format: audio/x-m4a`, `no text` (a scanned PDF), `not English`; `audio, and speech-to-text is off` waits for the transcription job |
+| `status` | `indexed`; `skipped` (nothing readable, not English, no keywords, or the server refuses the download with HTTP 401, 403, 410, 412 or 451, as many publisher sites do; tried again when the document changes); `failed` (a server or network error, another HTTP error such as 404, or a refusal by arXiv, Zenodo or the PMC bucket, which means too many requests; tried again in the next `make index`) |
+| `detail` | Why skipped or failed, e.g. `HTTP 403`, `HTTP 404`, `no readable format: audio/x-m4a`, `no text` (a scanned PDF), `not English`; `audio, and speech-to-text is off` waits for the transcription job |
 | `terms` | The keywords in alphabetical order, each as often as it occurs: what BM25 ranks. The text cannot be read back from it |
 | `lexemes` | The distinct English stems of `terms`, for `matched_terms` |
 | `words`, `url`, `media_type`, `fetched_at`, `document_changed_at` | Number of keywords (at most 50,000), the file read, when, and the document version it was built from |

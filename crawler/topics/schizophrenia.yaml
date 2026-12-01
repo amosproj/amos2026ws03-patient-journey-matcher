@@ -10,6 +10,16 @@ terms:
   - psychotic disorder
   - schizoaffective disorder
   - schizophreniform disorder
+  - thought disorder
+  - first-episode psychosis
+  - brief psychotic disorder
+  - delusional disorder
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - FBIRN
+  - SchizConnect
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -25,6 +35,8 @@ queries:
   - schizophrenia negative symptoms
   - schizophrenia cognitive impairment
   - early-onset schizophrenia
+  - schizophrenia pregnancy
+  - schizophrenia older adults
   # Diagnosis and screening
   - schizophrenia diagnosis
   - psychosis early detection
@@ -48,6 +60,8 @@ queries:
   - first-episode psychosis coordinated specialty care
   - schizophrenia supported employment
   - schizophrenia electroconvulsive therapy
+  - schizophrenia xanomeline trospium
+  - schizophrenia lumateperone
   # Living with
   - schizophrenia recovery
   - schizophrenia relapse prevention
@@ -56,6 +70,7 @@ queries:
   - schizophrenia medication adherence
   - schizophrenia stigma
   - schizophrenia social functioning
+  - schizophrenia tardive dyskinesia
 
 # YouTube channels.
 channels:

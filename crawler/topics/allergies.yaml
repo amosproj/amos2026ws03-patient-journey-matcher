@@ -19,6 +19,19 @@ terms:
   - Hypersensitivity, Immediate
   - Desensitization, Immunologic
   - venom immunotherapy
+  - IgE-mediated
+  - atopy
+  - alpha-gal syndrome
+  - immediate hypersensitivity
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - oral immunotherapy
+  - sublingual immunotherapy
+  - skin prick test
+  - oral food challenge
+  - epinephrine auto-injector
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -36,6 +49,8 @@ queries:
   - penicillin allergy
   - venom allergy
   - alpha-gal allergy
+  - allergy older adults
+  - allergy pregnancy
   # Diagnosis and screening
   - allergy skin prick test
   - allergy specific IgE

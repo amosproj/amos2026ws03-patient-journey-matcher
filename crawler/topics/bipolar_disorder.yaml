@@ -15,6 +15,16 @@ terms:
   - mania
   - hypomania
   - manic episode
+  - bipolar affective disorder
+  - bipolar illness
+  - bipolar spectrum
+  - manic depressive
+  - cyclothymia
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - mood stabilizer
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -30,6 +40,7 @@ queries:
   - bipolar disorder adolescents
   - bipolar disorder older adults
   - bipolar disorder pregnancy
+  - bipolar disorder postpartum
   # Diagnosis and screening
   - bipolar disorder diagnosis
   - bipolar disorder screening
@@ -52,6 +63,7 @@ queries:
   - bipolar disorder social rhythm therapy
   - bipolar disorder family-focused therapy
   - bipolar disorder electroconvulsive therapy
+  - bipolar disorder lumateperone
   # Living with
   - bipolar disorder relapse prevention
   - bipolar disorder self-management

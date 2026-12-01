@@ -16,6 +16,13 @@ terms:
   - womb cancer
   - uterine serous carcinoma
   - uterine carcinosarcoma
+  - endometrial tumor
+  - endometrial tumour
+  - cancer of the endometrium
+  - carcinoma of the endometrium
+  - cancer of the uterus
+  - UCEC
+  - uterine clear cell carcinoma
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -29,6 +36,7 @@ queries:
   - uterine serous carcinoma
   - uterine carcinosarcoma
   - atypical endometrial hyperplasia
+  - endometrial cancer older adults
   # Diagnosis and screening
   - endometrial cancer postmenopausal bleeding
   - endometrial cancer transvaginal ultrasound
@@ -39,6 +47,7 @@ queries:
   - endometrial cancer Lynch syndrome
   - endometrial cancer FIGO staging
   - endometrial cancer obesity
+  - endometrial cancer p53abn
   # Treatment
   - endometrial cancer hysterectomy
   - endometrial cancer minimally invasive surgery
@@ -61,6 +70,8 @@ queries:
   - endometrial cancer menopause hormone therapy
   - endometrial cancer weight loss
   - endometrial cancer follow-up
+  - endometrial cancer palliative care
+  - endometrial cancer caregivers
 
 # YouTube channels.
 channels:

@@ -11,6 +11,17 @@ terms:
   - left atrial appendage
   - pulmonary vein isolation
 
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - CHA2DS2-VASc
+  - atrial remodeling
+  - atrial remodelling
+  - Cox maze
+  - CinC Challenge 2017
+  - PhysioNet Challenge 2017
+  - Computing in Cardiology Challenge 2017
+
 # PubMed, arXiv and Zenodo search queries.
 queries:
   # Disease
@@ -23,6 +34,7 @@ queries:
   - atrial fibrillation heart failure
   - atrial fibrillation stroke
   - atrial fibrillation in older adults
+  - atrial fibrillation pregnancy
   # Diagnosis and screening
   - atrial fibrillation screening
   - atrial fibrillation electrocardiogram
@@ -31,6 +43,7 @@ queries:
   - atrial fibrillation stroke risk stratification
   - atrial fibrillation bleeding risk
   - atrial fibrillation detection deep learning
+  - atrial fibrillation CHA2DS2-VA
   # Treatment
   - atrial fibrillation anticoagulation
   - atrial fibrillation direct oral anticoagulants
@@ -49,6 +62,8 @@ queries:
   - atrial fibrillation pulsed field ablation
   - atrial fibrillation surgical ablation
   - atrial fibrillation risk factor modification
+  - atrial fibrillation AF-CARE
+  - atrial fibrillation flecainide
   # Living with
   - atrial fibrillation quality of life
   - atrial fibrillation patient education

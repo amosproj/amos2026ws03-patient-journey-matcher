@@ -19,6 +19,14 @@ terms:
   - HBV
   - HCV
   - HDV
+  - hepatitis A
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - HBsAg
+  - sofosbuvir
+  - entecavir
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -33,6 +41,8 @@ queries:
   - hepatitis D
   - hepatitis A virus infection
   - hepatitis E
+  - hepatitis C pregnancy
+  - hepatitis B children
   # Diagnosis and screening
   - hepatitis B screening
   - hepatitis B surface antigen
@@ -56,6 +66,8 @@ queries:
   - hepatitis D bulevirtide
   - hepatitis A virus vaccine
   - hepatitis E ribavirin
+  - hepatitis B bepirovirsen
+  - acute hepatitis C treatment
   # Living with
   - hepatitis B quality of life
   - hepatitis C quality of life

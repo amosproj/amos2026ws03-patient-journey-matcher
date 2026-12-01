@@ -14,6 +14,12 @@ terms:
   - Stein-Leventhal syndrome
   - PCOS
   - PCOD
+  - polycystic ovary
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - Rotterdam criteria
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -27,6 +33,7 @@ queries:
   - polycystic ovary syndrome hyperandrogenism
   - polycystic ovary syndrome insulin resistance
   - polycystic ovary syndrome genetics
+  - PCOS fatty liver
   # Diagnosis and screening
   - polycystic ovary syndrome diagnosis
   - polycystic ovary syndrome Rotterdam criteria
@@ -50,6 +57,7 @@ queries:
   - PCOS anti-androgens
   - PCOS inositol
   - PCOS hirsutism
+  - PCOS GLP-1 receptor agonists
   # Living with
   - polycystic ovary syndrome fertility
   - polycystic ovary syndrome pregnancy

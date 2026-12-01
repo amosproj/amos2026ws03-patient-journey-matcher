@@ -19,6 +19,15 @@ terms:
   - tinnitus
   - otosclerosis
   - ototoxicity
+  - presbyacusis
+  - hypoacusis
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - hearing screening
+  - audiogram
+  - pure tone audiometry
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -59,6 +68,8 @@ queries:
   - tinnitus hearing aids
   - tinnitus sound therapy
   - hearing loss aural rehabilitation
+  - otosclerosis surgery
+  - over-the-counter hearing aids
   # Living with
   - hearing loss quality of life
   - hearing loss depression

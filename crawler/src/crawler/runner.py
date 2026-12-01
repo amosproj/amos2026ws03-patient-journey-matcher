@@ -34,7 +34,7 @@ from crawler.models import (
     SourceName,
 )
 from crawler.sources.arxiv import LOOKUP_BATCH_SIZE as ARXIV_LOOKUP_BATCH_SIZE
-from crawler.sources.arxiv import ArxivScraper
+from crawler.sources.arxiv import RATE_LIMIT_PAUSE_SECONDS, ArxivScraper
 from crawler.sources.base import NETWORK_TIMEOUT_SECONDS, BaseScraper, redact_secrets
 from crawler.sources.podcast import PodcastScraper
 from crawler.sources.pubmed import EFETCH_BATCH_SIZE, PubMedScraper
@@ -44,9 +44,12 @@ from crawler.sources.zenodo import ZenodoScraper
 __all__ = [
     "CollectionOptions",
     "CollectionSetupError",
+    "describe_error",
+    "is_retryable_error",
     "link_extractor_from_env",
     "run_requests",
     "source_from_env",
+    "summarize_ids",
 ]
 
 ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
@@ -104,7 +107,7 @@ def _retryable_status(status: int) -> bool:
     return status == 429 or 500 <= status < 600
 
 
-def _is_retryable_error(error: Exception) -> bool:
+def is_retryable_error(error: Exception) -> bool:
     """Retry network failures, timeouts, HTTP 429 and HTTP 5xx responses."""
     if isinstance(error, ArxivHttpError):
         return _retryable_status(int(error.status))
@@ -179,20 +182,20 @@ def _queue_request(task: CrawlTask) -> Request:
     )
 
 
-def _summarize_ids(ids: Sequence[str]) -> str:
+def summarize_ids(ids: Sequence[str]) -> str:
     shown = ", ".join(ids[:3])
     return f"{len(ids)} ID(s): {shown}{', ...' if len(ids) > 3 else ''}"
 
 
 def _describe(task: CrawlTask) -> str:
     if task.request is None:
-        return _summarize_ids(task.ids)
+        return summarize_ids(task.ids)
     if task.request.is_lookup:
-        return _summarize_ids(task.request.ids)
+        return summarize_ids(task.request.ids)
     return task.request.seed_label
 
 
-def _describe_error(error: BaseException) -> str:
+def describe_error(error: BaseException) -> str:
     """Type and message of an error; API keys in URLs are redacted, should a source leak one.
 
     Crawlee wraps a `TimeoutError` raised by a source (a read timeout) in its own error with
@@ -228,7 +231,7 @@ async def _attempt[A, T](context: BasicCrawlingContext, call: Callable[[A], T], 
         await asyncio.wait([work])
         raise
     except Exception as error:
-        if not _is_retryable_error(error):
+        if not is_retryable_error(error):
             context.request.no_retry = True
         raise
 
@@ -349,6 +352,9 @@ async def run_requests(
         if delay is None:
             delay = settings.retry_base_delay * 2 ** max(context.request.retry_count - 1, 0)
         delay = min(delay, settings.retry_max_delay)
+        if isinstance(error, ArxivHttpError) and int(error.status) == 429:
+            # arXiv's rate limit holds all its users at once; a few seconds do not help.
+            delay = RATE_LIMIT_PAUSE_SECONDS
         task = CrawlTask.model_validate(context.request.user_data["task"])
         logger.warning(
             "retry %d of %d in %.0f s: %s %s %s: %s",
@@ -358,7 +364,7 @@ async def run_requests(
             task.kind,
             task.source.value,
             _describe(task),
-            _describe_error(error),
+            describe_error(error),
         )
         await sleep(delay)
 
@@ -371,7 +377,7 @@ async def run_requests(
                 source=task.source,
                 detail=_describe(task),
                 depth=task.depth,
-                error=_describe_error(error),
+                error=describe_error(error),
                 retries=context.request.retry_count,
                 retryable=not context.request.no_retry,
             )
@@ -394,7 +400,7 @@ async def run_requests(
     try:
         await crawler.run(list(initial.values()))
     except Exception as error:
-        run_error = _describe_error(error)
+        run_error = describe_error(error)
     finally:
         if set_socket_timeout:
             socket.setdefaulttimeout(None)

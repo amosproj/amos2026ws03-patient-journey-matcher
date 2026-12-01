@@ -5,7 +5,6 @@ label: Inflammatory bowel disease
 # A cited paper is kept only if one of these terms is in its title, abstract or keywords.
 terms:
   - inflammatory bowel disease
-  - IBD
   - Crohn disease
   - Crohn's disease
   - Crohns disease
@@ -13,6 +12,20 @@ terms:
   - Colitis, Ulcerative
   - pouchitis
   - regional enteritis
+  - Crohn
+  - indeterminate colitis
+  - IBD-U
+
+# arXiv harvest only: what papers name instead of the disease, such as an examination or a
+# data set; too broad for the filter of cited papers.
+harvest_terms:
+  - fecal calprotectin
+  - faecal calprotectin
+  - vedolizumab
+  - mesalamine
+  - mesalazine
+  - Mayo endoscopic score
+  - UCEIS
 
 # PubMed, arXiv and Zenodo search queries.
 queries:
@@ -24,6 +37,7 @@ queries:
   - acute severe ulcerative colitis
   - perianal Crohn disease
   - inflammatory bowel disease extraintestinal manifestations
+  - inflammatory bowel disease older adults
   # Diagnosis and screening
   - inflammatory bowel disease fecal calprotectin
   - inflammatory bowel disease endoscopy
@@ -41,7 +55,7 @@ queries:
   - inflammatory bowel disease vedolizumab
   - inflammatory bowel disease ustekinumab
   - inflammatory bowel disease risankizumab
-  - ulcerative colitis mirikizumab
+  - inflammatory bowel disease mirikizumab
   - inflammatory bowel disease guselkumab
   - inflammatory bowel disease upadacitinib
   - ulcerative colitis tofacitinib
@@ -52,6 +66,7 @@ queries:
   - ulcerative colitis ileal pouch
   - pouchitis
   - inflammatory bowel disease ostomy
+  - inflammatory bowel disease corticosteroids
   # Living with
   - IBD quality of life
   - inflammatory bowel disease diet
@@ -60,6 +75,7 @@ queries:
   - inflammatory bowel disease pregnancy
   - inflammatory bowel disease transition adolescents
   - inflammatory bowel disease self-management
+  - inflammatory bowel disease vaccination
 
 # YouTube channels.
 channels:

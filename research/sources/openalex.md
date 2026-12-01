@@ -23,7 +23,7 @@ Left out:
 ## Indexing
 
 1. The indexers try the locators in their order ([keyword matching](../../Documentation/design/keyword-matching.md#full-texts)); they are read as PDFs, with the default budget of 3 s per host.
-2. Other publisher sites may refuse automated downloads too, or answer with an HTML page; such documents keep their metadata only. Measure the readable share with the Index › Keyword screen of the [debug UI](../../debug/README.md), and add hosts that always fail to `NO_AUTOMATED_DOWNLOAD`.
+2. Other publisher sites refuse automated downloads too, or answer with an HTML page; such documents keep their metadata only. On the VM (29.11.2026) the keyword index had read 19,749 of 54,627 OpenAlex PDFs (36 %, mostly from university repositories, preprint servers, BMJ, Cambridge and J-STAGE); 24,219 were refused (HTTP 403, 412 or 401), and 876 hosts never delivered one. A refused download is not tried again until the document changes, so adding a host to `NO_AUTOMATED_DOWNLOAD` only saves the first attempt. The readable share is on the Index › Keyword screen of the [debug UI](../../debug/README.md).
 
 ## To be aware of
 

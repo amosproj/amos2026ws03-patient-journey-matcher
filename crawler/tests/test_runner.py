@@ -9,6 +9,7 @@ from collections.abc import Sequence
 from email.message import Message
 from urllib.error import HTTPError
 
+import arxiv
 import httplib2
 import pytest
 from googleapiclient.errors import HttpError as GoogleHttpError
@@ -263,6 +264,19 @@ def test_backoff_is_capped() -> None:
     collect([search("q")], scraper, sleep=sleep, max_depth=0, retry_max_delay=30)
 
     assert sleep.delays == [30.0]
+
+
+def test_arxiv_rate_limits_pause_five_minutes_whatever_the_cap() -> None:
+    # arXiv answers HTTP 429 to all its users at once when it is busy, without Retry-After.
+    busy = arxiv.HTTPError("https://export.arxiv.org/api/query", 0, 429)
+    unavailable = arxiv.HTTPError("https://export.arxiv.org/api/query", 0, 503)
+    scraper = FakeScraper(searches={"q": ["1"]}, errors={"q": [busy, unavailable]})
+    sleep = RecordingSleep()
+
+    result = collect([search("q")], scraper, sleep=sleep, max_depth=0, retry_max_delay=30)
+
+    assert sleep.delays == [300.0, 4.0]
+    assert result.ok
 
 
 def test_a_timed_out_request_is_not_retried_and_never_overlaps_the_next() -> None:

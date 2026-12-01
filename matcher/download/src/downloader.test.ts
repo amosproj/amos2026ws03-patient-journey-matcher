@@ -67,6 +67,60 @@ test("tries the next locator when a file is missing", async () => {
   expect(result).toMatchObject({ status: "ok", url: "https://a.org/t.txt" });
 });
 
+test.each([401, 403, 410, 412, 451])(
+  "skips a file the server refuses with HTTP %i, without a retry, and reads the next one",
+  async (code) => {
+    const fetch = fakeFetch({
+      "https://a.org/t.txt": [
+        new Response("", { status: code }),
+        new Response("", { status: code }),
+      ],
+      "https://b.org/t.txt": [new Response("Olaparib.")],
+    });
+    const { fullText } = createDownloader({ fetch, ...instant });
+
+    await expect(
+      fullText([locator("https://a.org/t.txt", "text/plain")]),
+    ).resolves.toMatchObject({ status: "skipped", detail: `HTTP ${code}` });
+    expect(fetch).toHaveBeenCalledTimes(1);
+    await expect(
+      fullText([
+        locator("https://a.org/t.txt", "text/plain"),
+        locator("https://b.org/t.txt", "text/plain"),
+      ]),
+    ).resolves.toMatchObject({ status: "ok", url: "https://b.org/t.txt" });
+  },
+);
+
+test("fails when arXiv refuses, as it does when asked too often, to be tried again later", async () => {
+  const fetch = fakeFetch({
+    "https://arxiv.org/pdf/2611.00001v1": [new Response("", { status: 403 })],
+  });
+  const { fullText } = createDownloader({ fetch, ...instant });
+
+  await expect(
+    fullText([
+      locator("https://arxiv.org/pdf/2611.00001v1", "application/pdf"),
+    ]),
+  ).resolves.toMatchObject({ status: "failed", detail: "HTTP 403" });
+});
+
+test("keeps an earlier failed file for the next run when a later one is refused", async () => {
+  const pmc = "https://pmc-oa-opendata.s3.amazonaws.com/PMC1.1/PMC1.1.xml";
+  const fetch = fakeFetch({
+    [pmc]: [new Response("", { status: 404 })],
+    "https://publisher.org/a.pdf": [new Response("", { status: 403 })],
+  });
+  const { fullText } = createDownloader({ fetch, ...instant });
+
+  await expect(
+    fullText([
+      locator(pmc, "application/xml", "jats"),
+      locator("https://publisher.org/a.pdf", "application/pdf", "pdf"),
+    ]),
+  ).resolves.toMatchObject({ status: "failed", url: pmc, detail: "HTTP 404" });
+});
+
 test("fails when the only file is missing, to be tried again later", async () => {
   const fetch = fakeFetch({
     "https://a.org/t.txt": [new Response("", { status: 404 })],
