@@ -30,6 +30,24 @@ function fakeFetch(answers: Record<string, (Response | Error)[]>) {
 
 const instant = { sleep: async () => {}, intervalMs: () => 0 };
 
+test("aborts a full-text download without retrying when the summary deadline expires", async () => {
+  const controller = new AbortController();
+  const fetch = vi.fn(async (_url: string, init: RequestInit) => {
+    controller.abort(new Error("summary deadline"));
+    init.signal?.throwIfAborted();
+    return new Response("unreachable");
+  });
+  const downloader = createDownloader({ fetch, ...instant });
+  await expect(
+    downloader.fullText(
+      [locator("https://example.com/paper.txt", "text/plain")],
+      undefined,
+      controller.signal,
+    ),
+  ).rejects.toThrow("summary deadline");
+  expect(fetch).toHaveBeenCalledTimes(1);
+});
+
 test("reads the first readable locator with the project's User-Agent", async () => {
   const fetch = fakeFetch({
     "https://a.org/t.txt": [new Response("Olaparib for prostate cancer.")],

@@ -296,7 +296,7 @@ test.each([
   },
 );
 
-test("selects sentences only for oversized match results and keeps hits when selection fails", async () => {
+test("generates abstracts for missing or oversized match results and keeps hits on failure", async () => {
   const summaries = [
     null,
     "   ",
@@ -312,10 +312,11 @@ test("selects sentences only for oversized match results and keeps hits when sel
   const approach = keyword(
     documents.map((doc) => ({ documentId: doc.id, score: 1 })),
   );
-  const select = vi
-    .fn()
-    .mockResolvedValueOnce("Selected sentences.")
-    .mockRejectedValueOnce(new Error("encoder offline"));
+  const select = vi.fn(async (document: DocumentRow) => {
+    if (!document.summary?.trim()) return "Abstract from full text.";
+    if (document.summary === summaries[3]) return "Generated abstract.";
+    throw new Error("generator offline");
+  });
   const service = createMatchService(
     [approach],
     {
@@ -337,18 +338,18 @@ test("selects sentences only for oversized match results and keeps hits when sel
   expect(answer.degraded).toBe(false);
   expect(matchResultSchema.parse(answer)).toEqual(answer);
   expect(answer.results.map((item) => item.summary)).toEqual([
-    undefined,
-    undefined,
+    "Abstract AI generated from full text: Abstract from full text.",
+    "Abstract AI generated from full text: Abstract from full text.",
     summaries[2],
-    "Abstract AI summarized: Selected sentences.",
+    "Abstract AI summarized: Generated abstract.",
     summaries[4],
     `${"d".repeat(4999)}…`,
   ]);
   expect(answer.results.map((item) => item.source_id)).toEqual(
     documents.map((doc) => doc.id),
   );
-  expect(select.mock.calls.map(([abstract]) => abstract)).toEqual(
-    summaries.slice(3, 5),
+  expect(select.mock.calls.map(([document]) => document.summary)).toEqual(
+    summaries.filter((_, i) => i !== 2),
   );
 });
 
@@ -377,11 +378,55 @@ test.each([1000, 3000])(
       "Abstract AI summarized: Selected sentences.",
     ]);
     expect(select).toHaveBeenCalledExactlyOnceWith(
-      documents[1].summary,
+      documents[1],
       expect.any(AbortSignal),
     );
   },
 );
+
+test("traces summary failures and retries failed generation instead of caching the source fallback", async () => {
+  const doc = {
+    ...document("pubmed:1"),
+    summary: "Long source abstract.".repeat(150),
+  };
+  const generate = vi
+    .fn()
+    .mockRejectedValueOnce(
+      Object.assign(
+        new Error("The worker does not support Gemma summaries (HTTP 404)."),
+        { code: "SUMMARY_GENERATION_FAILED" },
+      ),
+    )
+    .mockResolvedValue("Generated on retry.");
+  const service = createMatchService(
+    [keyword([{ documentId: doc.id, score: 1 }])],
+    { ...store([]), getDocuments: async () => [doc] },
+    undefined,
+    generate,
+  );
+  const request = { journey, algorithm: "keyword" as const, limit: 1 };
+  const first = await service.matchJourney(request);
+  expect(first.results[0].summary).toBe(doc.summary);
+  const second = await service.matchJourney(request);
+  expect(second.results[0].summary).toBe(
+    "Abstract AI summarized: Generated on retry.",
+  );
+  expect(generate).toHaveBeenCalledTimes(2);
+
+  const trace = vi.fn();
+  generate.mockRejectedValueOnce(new Error("PRIVATE_MARKER"));
+  await service.matchJourney(request, { trace });
+  expect(trace).toHaveBeenCalledWith(
+    "summary",
+    expect.objectContaining({
+      source_id: doc.id,
+      status: "failed",
+      message: "Gemma summary generation or storage failed.",
+      threshold: 2000,
+    }),
+  );
+  expect(JSON.stringify(trace.mock.calls)).not.toContain("PRIVATE_MARKER");
+});
 
 test.each([0, -1, 1.5, NaN, Infinity, Number.MAX_SAFE_INTEGER + 1])(
   "rejects invalid summary threshold %s",

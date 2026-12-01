@@ -1,30 +1,40 @@
 import { text } from "node:stream/consumers";
 import {
-  createAbstractSelector,
+  createAbstractGenerator,
   createApproaches,
   createFusions,
 } from "@matcher/approaches";
-import { createDocumentStore, createPool } from "@matcher/db";
+import {
+  createDocumentStore,
+  createPool,
+  createSummaryStore,
+  storedTranscripts,
+} from "@matcher/db";
 import { createDownloader } from "@matcher/download";
 import { explain, explainSource } from "./explain.ts";
 import { createMcpHttpServer } from "./http.ts";
 import { createMatchService } from "./match.ts";
+import { createDocumentSummarizer } from "./summaries.ts";
 
 const port = Number(process.env.MCP_PORT ?? 3000);
 // A search that runs longer is answered as degraded, instead of holding the database.
 const SEARCH_TIMEOUT_MS = 10_000;
 const pool = createPool(undefined, SEARCH_TIMEOUT_MS);
-// The approaches come with all their dependencies; at query time the matchers only read the
-// database, the downloader serves the indexers.
+const downloader = createDownloader({ transcript: storedTranscripts(pool) });
+// Matchers read their indexes; the summarizer can download full text and persist generated text.
 const approaches = createApproaches({
   db: pool,
-  downloader: createDownloader(),
+  downloader,
 });
 const service = createMatchService(
   [...approaches, ...createFusions(approaches)],
   createDocumentStore(pool),
   undefined,
-  createAbstractSelector(),
+  createDocumentSummarizer({
+    store: createSummaryStore(pool),
+    downloader,
+    generator: createAbstractGenerator(),
+  }),
   Number(process.env.SUMMARY_THRESHOLD_CHARACTERS || 2_000),
 );
 

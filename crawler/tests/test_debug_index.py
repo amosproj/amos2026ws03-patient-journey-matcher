@@ -173,7 +173,7 @@ def test_the_encoder_starts_on_a_free_port_and_reaches_the_matcher(module, encod
     process = part("encoder").ENCODER.process
     port = int(process.arguments[-1])
     assert process.arguments == [
-        "uv", "run", "--locked", "scripts/semantic.py", "--prepare",
+        "uv", "run", "--locked", "scripts/semantic.py", "--prepare", "--summaries",
         "--device", "cpu", "--port", str(port),
     ]  # fmt: skip
     assert port != encoder.taken

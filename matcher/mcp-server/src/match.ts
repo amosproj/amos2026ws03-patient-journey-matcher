@@ -5,16 +5,12 @@ import type { MatchResult } from "./contract.ts";
 import { journeyState } from "./journey.ts";
 import { type MatchService, ToolError, withSqlState } from "./server.ts";
 import { toSourceDownloads, toSourceReference } from "./sources.ts";
+import type { SummarizeDocument } from "./summaries.ts";
 
 // The same request within five minutes gets the same answer without a search; degraded answers
 // are not kept.
 const CACHE_MS = 300_000;
 const CACHE_SIZE = 200;
-
-type AbstractSelector = (
-  abstract: string,
-  signal: AbortSignal,
-) => Promise<string | undefined>;
 
 /** Why `name` found nothing, for `degraded_reason`; SQLSTATE 57014 is the statement timeout. */
 function failure(name: string, error: unknown): string {
@@ -32,7 +28,7 @@ export function createMatchService(
   approaches: readonly Pick<Approach, "name" | "matcher">[],
   store: DocumentStore,
   cacheMs = CACHE_MS,
-  selectAbstract?: AbstractSelector,
+  summarize?: SummarizeDocument,
   summaryThreshold = 2_000,
 ): MatchService {
   if (!Number.isSafeInteger(summaryThreshold) || summaryThreshold < 1) {
@@ -101,18 +97,23 @@ export function createMatchService(
         const documents = await store.getDocuments(
           hits.map((hit) => hit.documentId),
         );
+        let summaryFailed = false;
         const result: MatchResult = {
           ...answer,
           results: await results(
             hits,
             documents,
             summaryThreshold,
-            selectAbstract,
+            summarize,
+            (data) => {
+              if (data.status === "failed") summaryFailed = true;
+              debug.trace?.("summary", data);
+            },
           ),
           degraded: missing.length > 0,
           ...(missing.length > 0 && { degraded_reason: missing.join(" ") }),
         };
-        if (key !== undefined && !result.degraded) {
+        if (key !== undefined && !result.degraded && !summaryFailed) {
           cache.delete(key);
           cache.set(key, { expires: Date.now() + cacheMs, answer: result });
           if (cache.size > CACHE_SIZE)
@@ -151,12 +152,18 @@ async function results(
   hits: readonly Hit[],
   documents: readonly DocumentRow[],
   summaryThreshold: number,
-  selectAbstract?: AbstractSelector,
+  summarize?: SummarizeDocument,
+  trace?: (data: {
+    source_id: string;
+    status: string;
+    message?: string;
+    threshold: number;
+  }) => void,
 ): Promise<MatchResult["results"]> {
   const byId = new Map(hits.map((hit) => [hit.documentId, hit]));
   const items: MatchResult["results"] = [];
   // One time budget for all abstracts in this answer.
-  const deadline = AbortSignal.timeout(25_000);
+  const deadline = AbortSignal.timeout(180_000);
   for (const document of documents) {
     const item: MatchResult["results"][number] = {
       ...toSourceReference(document),
@@ -168,18 +175,52 @@ async function results(
     const abstract = document.summary;
     if (!abstract?.trim()) {
       delete item.summary;
-    } else if (abstract.length > summaryThreshold) {
-      if (selectAbstract && !deadline.aborted) {
+    }
+    if (!abstract?.trim() || abstract.length > summaryThreshold) {
+      if (summarize && !deadline.aborted) {
         try {
-          const selected = await selectAbstract(abstract, deadline);
-          if (selected) {
-            item.summary = `Abstract AI summarized: ${selected}`;
+          const generated = await summarize(document, deadline);
+          if (generated) {
+            item.summary = abstract?.trim()
+              ? `Abstract AI summarized: ${generated}`
+              : `Abstract AI generated from full text: ${generated}`;
           }
-        } catch {
-          // An unavailable encoder must not cost any hits or delay the remaining ones.
-          selectAbstract = undefined;
+          trace?.({
+            source_id: document.id,
+            status: generated ? "generated" : "no_full_text",
+            threshold: summaryThreshold,
+          });
+        } catch (error) {
+          const known = error as { code?: unknown; message?: unknown } | null;
+          const message =
+            known?.code === "SUMMARY_GENERATION_FAILED" &&
+            typeof known.message === "string"
+              ? known.message
+              : deadline.aborted
+                ? "Gemma summarization exceeded the request time limit."
+                : "Gemma summary generation or storage failed.";
+          console.error(withSqlState("Gemma summary failed", error));
+          trace?.({
+            source_id: document.id,
+            status: "failed",
+            message,
+            threshold: summaryThreshold,
+          });
         }
+      } else if (summarize) {
+        trace?.({
+          source_id: document.id,
+          status: "failed",
+          message: "Gemma summarization exceeded the request time limit.",
+          threshold: summaryThreshold,
+        });
       }
+    } else {
+      trace?.({
+        source_id: document.id,
+        status: "original",
+        threshold: summaryThreshold,
+      });
     }
     items.push(item);
   }
