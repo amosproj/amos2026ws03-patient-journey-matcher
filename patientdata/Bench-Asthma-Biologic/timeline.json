@@ -1,0 +1,36 @@
+{
+  "patient_id": "Bench-Asthma-Biologic",
+  "start_date": "2026-09-14",
+  "events": [
+    {
+      "id": "e01",
+      "type": "consultation",
+      "label": "Pneumologische Vorstellung: schweres unkontrolliertes eosinophiles Asthma (DD COPD ausgeschlossen), Beginn Dupilumab",
+      "date": "2026-09-14",
+      "specialist": "pneumologie",
+      "parameters": {
+        "age": 42,
+        "sex": "weiblich",
+        "diagnosis": "Schweres unkontrolliertes nichtallergisches eosinophiles Asthma bronchiale (Typ-2-hoch)",
+        "icd_code": "J45.15",
+        "smoking_status": "lebenslange Nichtraucherin (0 Packungsjahre), keine COPD, DD COPD ausgeschlossen",
+        "symptoms": "anhaltende Belastungsdyspnoe, nächtliches Giemen 3–4×/Woche, häufiger Bedarf an Reliever; 3 Exazerbationen in den letzten 12 Monaten mit oralem Prednisolon-Stoß",
+        "act_score": 13,
+        "spirometry": "FEV1 64 % Soll (2,02 l), FEV1/FVC 0,68 prä-BD; nach 400 µg Salbutamol signifikante Reversibilität (+340 ml bzw. +17 %), FEV1/FVC post-BD 0,76",
+        "diffusion_capacity": "DLCO 96 % Soll (normal, kein Emphysem)",
+        "fe_no_ppb": 68,
+        "blood_eosinophils_ul": 540,
+        "total_ige_iu_ml": 215,
+        "allergy_testing": "Prick-Test auf perenniale und saisonale Inhalationsallergene negativ, spezifisches IgE gegen Hausstaubmilbe und Schimmelpilze negativ",
+        "current_medication": [
+          "Fluticasonfuroat/Vilanterol 184/22 µg 1-0-0 (Hochdosis ICS/LABA)",
+          "Tiotropium Respimat 2,5 µg 2 Hübe 1-0-0",
+          "Salbutamol DA bei Bedarf"
+        ],
+        "adherence_check": "Inhalationstechnik und Adhärenz überprüft und sehr gut",
+        "differential_diagnosis": "DD COPD ausgeschlossen (post-BD FEV1/FVC 0,76, DLCO normal); kein Anhalt für ABPA (Aspergillus-spez. IgE negativ) oder EGPA; Stuhl auf Parasiten negativ; keine Polyposis nasi",
+        "decision": "Einleitung Add-on-Biologikatherapie mit Dupilumab (Initialdosis 400 mg s.c. [2 × 200 mg], danach 200 mg s.c. alle 2 Wochen) unter Fortführung von Hochdosis-ICS/LABA und LAMA; Kontrolle von ACT, Spirometrie und FeNO in 4 Monaten"
+      }
+    }
+  ]
+}

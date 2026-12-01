@@ -1,0 +1,188 @@
+{
+  "patient_id": "Bench-Stroke-Carotid",
+  "start_date": "2026-07-04",
+  "events": [
+    {
+      "id": "e01",
+      "type": "hospital_admission",
+      "label": "Aufnahme auf die Stroke Unit wegen leichter rechtsseitiger Parese und Wortfindungsstörung.",
+      "date": "2026-07-04",
+      "specialist": "neurologie",
+      "parameters": {
+        "alter_jahre": 67,
+        "geschlecht": "männlich",
+        "nihss": 2,
+        "symptombeginn": "Beim Erwachen bemerkt; zuletzt sicher unauffällig vor 10 Stunden",
+        "cct": "Keine Blutung, keine ausgedehnte Infarktdemarkation",
+        "ct_angiographie": "Hochgradige Stenose der linken A. carotis interna; kein intrakranieller Großgefäßverschluss",
+        "ct_perfusion": "Kein relevantes Mismatch",
+        "akuttherapie": "Keine Thrombolyse nach Bildgebung und Zeitfensterbewertung, keine Thrombektomieindikation; ASS 300 mg und Clopidogrel 300 mg als Aufsättigung, danach 100 bzw. 75 mg täglich",
+        "ldl_mg_dl": 162,
+        "weitere_medikation": "Atorvastatin 80 mg 0-0-1 begonnen"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "diagnosis",
+      "label": "Kleiner linkshemisphärischer Hirninfarkt bei symptomatischer hochgradiger Karotisstenose.",
+      "date": "2026-07-05",
+      "specialist": "neurologie",
+      "parameters": {
+        "icd_code": "I63.2",
+        "mrt": "Mehrere kleine frische kortikale Infarkte links frontal, keine hämorrhagische Transformation",
+        "duplex": "Stenose der linken A. carotis interna ca. 80 % (distaler Stenosegrad), rechts ca. 25 %",
+        "rhythmus": "Bisher durchgehend Sinusrhythmus",
+        "befund": "Leichte Feinmotorikstörung rechts, keine relevante Aphasie mehr"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "consultation",
+      "label": "Neurovaskuläre Fallbesprechung mit Entscheidung zur zeitnahen Karotisendarteriektomie links.",
+      "date": "2026-07-06",
+      "specialist": "gefaesschirurgie",
+      "parameters": {
+        "indikation": "Kürzlich symptomatisch gewordene 80%ige ACI-Stenose links bei kleinem, nicht behinderndem Infarkt",
+        "entscheidung": "Karotisendarteriektomie während des stationären Aufenthalts",
+        "perioperative_medikation": "ASS 100 mg und Clopidogrel 75 mg bis zur OP nach interdisziplinärer Nutzen-Risiko-Abwägung; danach ASS allein vorgesehen",
+        "aufklaerung": "Nutzen sowie perioperatives Schlaganfall- und Blutungsrisiko besprochen"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "surgery",
+      "label": "Karotisendarteriektomie links mit Patchplastik ohne neurologische Komplikation.",
+      "date": "2026-07-10",
+      "specialist": "gefaesschirurgie",
+      "parameters": {
+        "verfahren": "Thrombendarteriektomie der linken Karotisbifurkation mit Patchplastik",
+        "kontrolle": "Freier Fluss, keine relevante Reststenose",
+        "komplikationen": "Kein Halshämatom, keine neue neurologische Symptomatik",
+        "plaettchenhemmung": "Clopidogrel postoperativ beendet; ASS 100 mg täglich fortgeführt"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "discharge",
+      "label": "Entlassung zur neurologischen Anschlussrehabilitation nach kleinem Hirninfarkt und Karotisoperation; arterielle Hypertonie neu behandelt.",
+      "date": "2026-07-13",
+      "specialist": "neurologie",
+      "parameters": {
+        "icd_codes": [
+          "I63.2",
+          "I10.00"
+        ],
+        "nihss": 1,
+        "blutdruck": "Nach der Akutphase stationär wiederholt um 155/90 mmHg; Beginn Amlodipin 5 mg 1-0-0",
+        "medikation": [
+          "ASS 100 mg 1-0-0",
+          "Atorvastatin 80 mg 0-0-1",
+          "Amlodipin 5 mg 1-0-0"
+        ],
+        "rhythmusdiagnostik": "72-Stunden-Monitoring und Echokardiographie ohne kardiale Emboliequelle",
+        "plan": "Rehabilitation, Blutdruck- und Lipidkontrollen, Karotisduplex im Verlauf"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "consultation",
+      "label": "Beginn der Rehabilitation mit Schwerpunkt auf rechter Hand und Belastbarkeit.",
+      "date": "2026-07-17",
+      "specialist": "neurologie",
+      "parameters": {
+        "befund": "Gehen selbstständig, Schreiben und feinmotorische Tätigkeiten verlangsamt",
+        "therapie": "Ergotherapie, Physiotherapie und Ausdauertraining",
+        "blutdruck": "142/84 mmHg"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "follow_up",
+      "label": "Rehabilitation abgeschlossen, nur geringe Feinmotorikstörung verblieben.",
+      "date": "2026-08-07",
+      "specialist": "neurologie",
+      "parameters": {
+        "modified_rankin_scale": 1,
+        "alltag": "Selbstständig, Schreiben wieder möglich",
+        "rezidiv": "Keine erneuten fokal-neurologischen Ausfälle",
+        "plan": "Eigenübungen und ambulante Ergotherapie"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "therapy_change",
+      "label": "Bei anhaltend erhöhten Blutdruckwerten Ergänzung von Ramipril.",
+      "date": "2026-10-12",
+      "specialist": "hausarzt",
+      "parameters": {
+        "heimblutdruck_mittel": "152/88 mmHg",
+        "medikation": "Ramipril 2,5 mg 1-0-0 neu, nach 2 Wochen 5 mg; Amlodipin 5 mg fortführen",
+        "kreatinin_mg_dl": 0.96,
+        "kalium_mmol_l": 4.4,
+        "plan": "Labor- und Blutdruckkontrolle nach Titration"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "therapy_change",
+      "label": "LDL-Ziel unter Atorvastatin allein nicht erreicht; Ezetimib ergänzt.",
+      "date": "2026-11-09",
+      "specialist": "hausarzt",
+      "parameters": {
+        "ldl_mg_dl": 78,
+        "medikation": "Atorvastatin 80 mg weiter; Ezetimib 10 mg 0-0-1 neu",
+        "adhaerenz": "Regelmäßige Statineinnahme, keine Myalgien",
+        "ldl_ziel": "<55 mg/dl"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "follow_up",
+      "label": "Karotis links frei durchgängig, Langzeitblutdruck aber weiter oberhalb des Zielbereichs.",
+      "date": "2027-04-12",
+      "specialist": "neurologie",
+      "parameters": {
+        "duplex": "Links nach Endarteriektomie keine relevante Restenose; rechts unverändert geringgradige Stenose",
+        "langzeitblutdruck_tagesmittel": "146/86 mmHg",
+        "medikation": "Ramipril 5 mg und Amlodipin 5 mg täglich",
+        "ldl_mg_dl": 49,
+        "neurologischer_befund": "Keine neuen Ausfälle; geringe Feinmotorikstörung rechts",
+        "adhaerenz": "Regelmäßige Medikamenteneinnahme bestätigt"
+      }
+    },
+    {
+      "id": "e11",
+      "type": "therapy_change",
+      "label": "Sekundärprävention nach Karotisinfarkt: antihypertensive Therapie wegen persistierender Hypertonie verstärkt.",
+      "date": "2027-04-14",
+      "specialist": "hausarzt",
+      "parameters": {
+        "medikationsaenderung": "Ramipril auf 10 mg 1-0-0; Amlodipin auf 10 mg 1-0-0 gesteigert",
+        "weiterfuehren": [
+          "ASS 100 mg 1-0-0",
+          "Atorvastatin 80 mg 0-0-1",
+          "Ezetimib 10 mg 0-0-1"
+        ],
+        "blutdruckziel": "<130/80 mmHg bei guter Verträglichkeit",
+        "kreatinin_mg_dl": 0.98,
+        "kalium_mmol_l": 4.5,
+        "plan": "Heimmessprotokoll, Kontrolle von Kreatinin und Kalium nach 1–2 Wochen"
+      }
+    },
+    {
+      "id": "e12",
+      "type": "follow_up",
+      "label": "Blutdruckziel nach Therapieanpassung erreicht, keine erneuten zerebralen Ischämien.",
+      "date": "2027-06-09",
+      "specialist": "hausarzt",
+      "parameters": {
+        "heimblutdruck_mittel": "128/76 mmHg",
+        "ldl_mg_dl": 48,
+        "kreatinin_mg_dl": 1.01,
+        "kalium_mmol_l": 4.6,
+        "vertraeglichkeit": "Keine Orthostase, keine Blutung unter ASS",
+        "alltag": "Selbstständig, regelmäßige Spaziergänge"
+      }
+    }
+  ]
+}

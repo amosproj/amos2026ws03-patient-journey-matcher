@@ -1,0 +1,176 @@
+{
+  "patient_id": "Bench-Type-One-Diabetes-Pump",
+  "start_date": "2026-03-10",
+  "events": [
+    {
+      "id": "e01",
+      "type": "consultation",
+      "label": "Diabetologische Vorstellung: ausgeprägte Glukoseschwankungen und nächtliche Hypoglykämien bei Typ-1-Diabetes",
+      "date": "2026-03-10",
+      "specialist": "diabetologie",
+      "parameters": {
+        "age": 24,
+        "sex": "männlich",
+        "diagnosis": "Diabetes mellitus Typ 1 ohne Komplikationen",
+        "icd_code": "E10.90",
+        "diabetes_duration_years": 13,
+        "c_peptide_ng_ml": "< 0,1",
+        "autoantibodies_history": "GAD65- und IA-2-Antikörper bei Erstmanifestation positiv",
+        "bmi": 22.1,
+        "current_therapy": "ICT mit Insulin degludec 18 IE 0-0-0-1 und Insulin lispro zu Mahlzeiten nach KE-Faktor; rtCGM-Nutzung 94 %",
+        "hba1c_percent": 7.9,
+        "hba1c_mmol_mol": 63,
+        "cgm_metrics": "TIR (70–180 mg/dl) 56 %, TBR (< 70 mg/dl) 7 %, TAR (> 180 mg/dl) 37 %, CV 42 %",
+        "clinical_problem": "wiederkehrende nächtliche Hypoglykämien bei gleichzeitigem morgendlichem Dawn-Phänomen",
+        "plan": "Antrag bei Krankenkasse auf automatisierte Insulindosierung (AID / Hybrid-Closed-Loop-Insulinpumpensystem)"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "consultation",
+      "label": "Augenärztliche Kontrolluntersuchung bei Diabetes mellitus Typ 1",
+      "date": "2026-04-08",
+      "specialist": "augenheilkunde",
+      "parameters": {
+        "examination": "Fundoskopie bds. in Mydriasis",
+        "visual_acuity": "Visus bds. 1,0",
+        "finding": "Kein Anhalt für diabetische Retinopathie oder Makulopathie",
+        "next_exam": "in 12 Monaten"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "lab_test",
+      "label": "Prä-AID-Labor und Vorliegen der Kostenzusage für Hybrid-Closed-Loop-System",
+      "date": "2026-05-05",
+      "specialist": "diabetologie",
+      "parameters": {
+        "hba1c_percent": 8.0,
+        "hba1c_mmol_mol": 64,
+        "egfr_ml_min": "> 90",
+        "uacr_mg_g": 7,
+        "tsh_mu_l": 1.6,
+        "celiac_serology": "tTG-IgA negativ bei normalem Gesamt-IgA (2,1 g/l)",
+        "approval": "Genehmigung der Krankenkasse für AID-Insulinpumpensystem liegt vor; Termin zur strukturierten Pumpenschulung vereinbart"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "therapy_start",
+      "label": "Beginn Hybrid-Closed-Loop-Therapie (AID-System) mit strukturierter Pumpenschulung",
+      "date": "2026-05-26",
+      "specialist": "diabetologie",
+      "parameters": {
+        "diagnosis": "Diabetes mellitus Typ 1",
+        "icd_code": "E10.90",
+        "therapy_change": "Umstellung von ICT (Insulin degludec beendet) auf Hybrid-Closed-Loop-Insulinpumpensystem (AID) mit gekoppeltem rtCGM",
+        "insulin": "Insulin lispro im Pumpenreservoir (Tagesgesamtbedarf ca. 44 IE)",
+        "pump_settings": "Zielglukose 100 mg/dl, aktive Insulinzeit 2,5 h, Teflon-Infusionsset (Wechsel alle 2–3 Tage)",
+        "education": "3-tägige strukturierte AID-Schulung inkl. Mahlzeitenbolus, Sportmodus, Katheterwechsel, Blutketonmessung und Notfall-Pen-Schema bei Pumpenausfall"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "follow_up",
+      "label": "Erste Verlaufskontrolle nach 4 Wochen AID-Therapie",
+      "date": "2026-06-23",
+      "specialist": "diabetologie",
+      "parameters": {
+        "cgm_metrics": "TIR (70–180 mg/dl) 76 %, TBR (< 70 mg/dl) 2,0 %, TAR (> 180 mg/dl) 22 %, CV 31 %, GMI 6,9 %",
+        "automode_percent": 95,
+        "hypoglycemia": "nächtliche Hypoglykämien deutlich reduziert, keine schweren Hypoglykämien",
+        "adjustment": "Frühstücks-KE-Faktor leicht angepasst bei postprandialen Spitzen"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "follow_up",
+      "label": "Quartalskontrolle Typ-1-Diabetes unter AID-System",
+      "date": "2026-09-22",
+      "specialist": "diabetologie",
+      "parameters": {
+        "hba1c_percent": 6.8,
+        "hba1c_mmol_mol": 51,
+        "cgm_metrics": "TIR 78 %, TBR (< 70 mg/dl) 1,8 %, CV 30 %, Auto-Modus 96 %",
+        "infusion_sites": "abdominelle Einstichstellen reizlos, keine Lipohypertrophien",
+        "plan": "Therapie unverändert fortführen, nächste Kontrolle in 3 Monaten"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "hospital_admission",
+      "label": "Notfallmäßige stationäre Aufnahme bei diabetischer Ketoazidose nach Katheterokklusion",
+      "date": "2027-01-17",
+      "specialist": "notaufnahme",
+      "parameters": {
+        "diagnosis": "Diabetes mellitus Typ 1 mit Ketoazidose infolge Insulinpumpen-Katheterokklusion",
+        "icd_code": "E10.11",
+        "presentation": "seit dem Vorabend rasch steigende Glukosewerte (> 350 mg/dl) ohne Okklusionsalarm der Pumpe, nachts Übelkeit, mehrfaches Erbrechen, diffuse Bauchschmerzen, Kussmaul-Atmung",
+        "blood_glucose_mg_dl": 468,
+        "venous_ph": 7.14,
+        "bicarbonate_mmol_l": 9.8,
+        "blood_ketones_mmol_l": 5.8,
+        "anion_gap_mmol_l": 26,
+        "potassium_mmol_l": 5.3,
+        "creatinine_mg_dl": 1.38,
+        "cause": "abgeknickter Teflon-Infusionskatheter am Abdomen bei Aufnahme entfernt; keine Infektzeichen (CRP 6 mg/l, afebril)",
+        "acute_management": "Aufnahme auf die Intensivstation, i.v.-Volumentherapie (NaCl 0,9 %), i.v.-Insulinperfusor, engmaschige Kalium- und BGA-Kontrollen, AID-Pumpe pausiert"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "discharge",
+      "label": "Entlassung nach ausgeglichener diabetischer Ketoazidose bei Typ-1-Diabetes",
+      "date": "2027-01-20",
+      "specialist": "innere_medizin",
+      "parameters": {
+        "diagnosis": "Z. n. diabetischer Ketoazidose bei Diabetes mellitus Typ 1 nach Katheterokklusion",
+        "icd_code": "E10.11",
+        "discharge_lab": "venöser pH 7,40, Bikarbonat 23,5 mmol/l, Blutketone 0,2 mmol/l, Kalium 4,2 mmol/l, Kreatinin 0,92 mg/dl",
+        "course": "vollständige Rückbildung der Azidose innerhalb von 22 Stunden unter i.v.-Therapie, problemlose Umstellung über s.c.-Überbrückung zurück auf AID-System mit neuem Reservoir und neuem Infusionsset",
+        "recommendation": "Zeitnahe Pumpensicherheits-Nachschulung in diabetologischer Schwerpunktpraxis, Überprüfung des Infusionsset-Typs"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "consultation",
+      "label": "Diabetologische Nachschulung nach DKA und Umstellung auf Stahlkatheter",
+      "date": "2027-01-28",
+      "specialist": "diabetologie",
+      "parameters": {
+        "root_cause_review": "CGM- und Pumpendaten vor DKA zeigen über 5 Stunden persistierende Hyperglykämie > 280 mg/dl trotz automatischer Korrekturboli ohne rechtzeitige Ketonmessung oder Pen-Korrektur",
+        "device_change": "Umstellung von Teflon- auf Stahl-Infusionssets (Wechsel strikt alle 48 Stunden) zur Vermeidung erneuter Abknickungen",
+        "retraining": "Wiederholung Ketoazidose-Notfallprotokoll: Blutketonmessung ab unerklärtem BZ > 250 mg/dl über > 2 h, sofortiger Katheterwechsel und Korrekturbolus mittels Einmal-Pen; neue Blutketon-Teststreifen rezeptiert"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "follow_up",
+      "label": "Verlaufskontrolle 7 Wochen nach DKA bzw. 6 Wochen nach Umstellung auf Stahlkatheter",
+      "date": "2027-03-09",
+      "specialist": "diabetologie",
+      "parameters": {
+        "cgm_metrics": "TIR (70–180 mg/dl) 75 %, TBR (< 70 mg/dl) 2,0 %, CV 31 %, Auto-Modus 94 %",
+        "safety": "keine weiteren Katheterokklusionen, keine Ketonämien; sichere Handhabung der Stahlkatheter und des Korrekturschemas",
+        "infusion_sites": "unauffällig"
+      }
+    },
+    {
+      "id": "e11",
+      "type": "follow_up",
+      "label": "Quartalskontrolle Typ-1-Diabetes unter AID-System: stabiler Verlauf",
+      "date": "2027-06-15",
+      "specialist": "diabetologie",
+      "parameters": {
+        "diagnosis": "Diabetes mellitus Typ 1 ohne akute Komplikationen",
+        "icd_code": "E10.90",
+        "hba1c_percent": 6.9,
+        "hba1c_mmol_mol": 52,
+        "cgm_metrics": "TIR 77 %, TBR (< 70 mg/dl) 1,5 %, Auto-Modus 95 %",
+        "uacr_mg_g": 8,
+        "egfr_ml_min": "> 90",
+        "plan": "Fortführung AID-Therapie mit Stahlkathetern, nächste Routinekontrolle in 3 Monaten"
+      }
+    }
+  ]
+}

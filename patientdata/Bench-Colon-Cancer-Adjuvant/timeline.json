@@ -1,0 +1,207 @@
+{
+  "patient_id": "Bench-Colon-Cancer-Adjuvant",
+  "start_date": "2026-04-04",
+  "events": [
+    {
+      "id": "e01",
+      "type": "referral",
+      "label": "Gastroenterologische Abklärung einer neu aufgetretenen Eisenmangelanämie.",
+      "date": "2026-04-04",
+      "specialist": "hausarzt",
+      "parameters": {
+        "alter_jahre": 62,
+        "geschlecht": "weiblich",
+        "beschwerden": "Seit 2 Monaten Müdigkeit und verminderte Belastbarkeit, kein sichtbares Blut im Stuhl",
+        "hb_g_dl": 9.8,
+        "mcv_fl": 74,
+        "ferritin_mikrogramm_l": 8,
+        "plan": "Zeitnahe Koloskopie"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "biopsy",
+      "label": "Koloskopie mit tumorverdächtiger Raumforderung im Colon ascendens.",
+      "date": "2026-04-12",
+      "specialist": "gastroenterologie",
+      "parameters": {
+        "befund": "Ulzerierte, etwa 4 cm große Raumforderung im Colon ascendens, endoskopisch passierbar",
+        "massnahme": "Mehrere Biopsien entnommen",
+        "restliches_kolon": "Vollständig eingesehen, keine synchronen suspekten Läsionen"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "diagnosis",
+      "label": "Adenokarzinom des Colon ascendens ohne Fernmetastasennachweis.",
+      "date": "2026-04-18",
+      "specialist": "viszeralchirurgie",
+      "parameters": {
+        "icd_code": "C18.2",
+        "histologie": "Mäßig differenziertes Adenokarzinom",
+        "ct_thorax_abdomen": "Wandverdickung im Colon ascendens und einzelne vergrößerte regionäre Lymphknoten; keine Leber- oder Lungenmetastasen",
+        "cea_ng_ml": 7.2,
+        "entscheidung": "Primäre onkologische Resektion"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "surgery",
+      "label": "Laparoskopische Hemikolektomie rechts mit regionärer Lymphadenektomie.",
+      "date": "2026-05-02",
+      "specialist": "viszeralchirurgie",
+      "parameters": {
+        "verfahren": "Hemikolektomie rechts mit ileotransversaler Anastomose",
+        "intraoperativer_befund": "Keine makroskopischen Leber- oder Peritonealmetastasen",
+        "verlauf": "Keine intraoperative Komplikation"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "diagnosis",
+      "label": "Resektatbefund: vollständig entferntes Kolonkarzinom im Stadium IIIB.",
+      "date": "2026-05-09",
+      "specialist": "onkologie",
+      "parameters": {
+        "icd_code": "C18.2",
+        "tnm": "pT3 pN1b (2/24) cM0",
+        "uicc_stadium": "IIIB",
+        "r_status": "R0",
+        "grading": "G2",
+        "mismatch_reparatur": "Expression von MLH1, PMS2, MSH2 und MSH6 erhalten",
+        "risikogruppe": "T1–3/N1, niedrigere TN-Risikogruppe innerhalb des Stadiums III"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "tumor_board",
+      "label": "Tumorkonferenz empfiehlt adjuvantes CAPOX für 3 Monate.",
+      "date": "2026-05-14",
+      "specialist": "onkologie",
+      "parameters": {
+        "entscheidung": "Vier CAPOX-Zyklen im Abstand von 21 Tagen",
+        "ziel": "Senkung des Rezidivrisikos nach R0-Resektion",
+        "aufklaerung": "Nutzen, Hand-Fuß-Syndrom, Diarrhö und mögliche persistierende Neuropathie besprochen",
+        "leistungsstatus": "ECOG 0"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "lab_test",
+      "label": "Prüfung der Voraussetzungen für die adjuvante Chemotherapie.",
+      "date": "2026-05-19",
+      "specialist": "onkologie",
+      "parameters": {
+        "dpd_diagnostik": "Kein Hinweis auf DPD-Mangel",
+        "kreatinin_mg_dl": 0.78,
+        "egfr_ml_min_1_73_m2": 86,
+        "hb_g_dl": 11.2,
+        "neutrophile": "3,8 × 10^9/l",
+        "thrombozyten": "276 × 10^9/l",
+        "neurologischer_ausgangsbefund": "Keine vorbestehende Polyneuropathie",
+        "postoperativ": "Wunden verheilt, normale orale Nahrungsaufnahme"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "therapy_start",
+      "label": "Beginn der adjuvanten CAPOX-Chemotherapie nach R0-Hemikolektomie.",
+      "date": "2026-06-06",
+      "specialist": "onkologie",
+      "parameters": {
+        "zyklus": 1,
+        "oxaliplatin": "130 mg/m² i.v. an Tag 1",
+        "capecitabin": "1000 mg/m² p.o. zweimal täglich an Tag 1–14, danach 7 Tage Pause",
+        "intervall": "21 Tage, insgesamt 4 Zyklen geplant",
+        "therapieziel": "Adjuvant, kurative Gesamtsituation",
+        "cea_ng_ml": 2.3
+      }
+    },
+    {
+      "id": "e09",
+      "type": "follow_up",
+      "label": "Zweiter CAPOX-Zyklus bei vorübergehenden kälteabhängigen Parästhesien.",
+      "date": "2026-06-27",
+      "specialist": "onkologie",
+      "parameters": {
+        "zyklus": 2,
+        "neuropathie": "Kribbeln an Fingern bei Kälte für etwa 4 Tage nach Zyklus 1, vor Zyklus 2 vollständig rückläufig",
+        "ctcae_grad": 1,
+        "entscheidung": "Oxaliplatin und Capecitabin zunächst in voller Dosis",
+        "weitere_toxizitaet": "Keine relevante Diarrhö, kein Hand-Fuß-Syndrom"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "therapy_change",
+      "label": "Persistierende sensible Neuropathie vor Zyklus 3; Oxaliplatin reduziert.",
+      "date": "2026-07-18",
+      "specialist": "onkologie",
+      "parameters": {
+        "zyklus": 3,
+        "neuropathie": "Taubheit und Kribbeln an Fingern und Zehen auch ohne Kältereiz; Schreiben und längere Hausarbeiten erschwert",
+        "ctcae_grad": 2,
+        "motorik": "Keine Parese",
+        "oxaliplatin": "Reduktion von 130 auf 100 mg/m² i.v.",
+        "capecitabin": "Unverändert 1000 mg/m² zweimal täglich an Tag 1–14",
+        "entscheidung": "Erneute neurologische Beurteilung vor dem letzten Zyklus"
+      }
+    },
+    {
+      "id": "e11",
+      "type": "therapy_change",
+      "label": "Neuropathie trotz Dosisreduktion anhaltend; Oxaliplatin abgesetzt.",
+      "date": "2026-08-08",
+      "specialist": "onkologie",
+      "parameters": {
+        "zyklus": 4,
+        "neuropathie": "Seit dem letzten Zyklus durchgehend Parästhesien und vermindertes Tastempfinden; Schreiben weiter deutlich erschwert",
+        "ctcae_grad": 2,
+        "beurteilung": "Kumulative oxaliplatinassoziierte sensible Neuropathie",
+        "entscheidung": "Keine weitere Oxaliplatingabe; letzter Zyklus nur mit Capecitabin 1000 mg/m² zweimal täglich an Tag 1–14",
+        "beratung": "Mögliches verzögertes Abklingen und Schutz vor Verletzungen besprochen"
+      }
+    },
+    {
+      "id": "e12",
+      "type": "follow_up",
+      "label": "Adjuvante Behandlung abgeschlossen, Übergang in die strukturierte Nachsorge.",
+      "date": "2026-09-12",
+      "specialist": "onkologie",
+      "parameters": {
+        "therapieabschluss": "Letzte Capecitabineinnahme am 21.08.2026",
+        "cea_ng_ml": 1.8,
+        "leistungsstatus": "ECOG 0",
+        "neuropathie": "Weiterhin sensible Beschwerden Grad 2, keine motorischen Ausfälle",
+        "plan": "Klinische Nachsorge mit CEA-Kontrollen und Abdomensonographie alle 6 Monate; erste postoperative Koloskopie etwa 1 Jahr nach Resektion"
+      }
+    },
+    {
+      "id": "e13",
+      "type": "follow_up",
+      "label": "Kein klinischer Rezidivhinweis, sensible Neuropathie langsam rückläufig.",
+      "date": "2026-12-12",
+      "specialist": "onkologie",
+      "parameters": {
+        "cea_ng_ml": 2.1,
+        "abdomensonographie": "Leber ohne fokale Läsionen, kein Aszites, keine vergrößerten Lymphknoten",
+        "befund": "Gewicht stabil, regelrechte Stuhlentleerung, kein abdomineller Tastbefund",
+        "neuropathie": "Noch Kribbeln der Zehenspitzen, Alltag nicht mehr eingeschränkt; Grad 1",
+        "plan": "Nachsorge fortführen"
+      }
+    },
+    {
+      "id": "e14",
+      "type": "colonoscopy",
+      "label": "Nachsorgekoloskopie mit reizloser Anastomose und ohne neue Neoplasie.",
+      "date": "2027-05-08",
+      "specialist": "gastroenterologie",
+      "parameters": {
+        "untersuchung": "Komplette Untersuchung des verbliebenen Kolons bei guter Vorbereitung",
+        "befund": "Ileotransversale Anastomose reizlos, keine Polypen oder tumorverdächtigen Läsionen",
+        "cea_ng_ml": 2.0,
+        "plan": "Nächste Koloskopie bei unauffälligem Verlauf in 5 Jahren"
+      }
+    }
+  ]
+}

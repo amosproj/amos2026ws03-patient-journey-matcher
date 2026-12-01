@@ -1,0 +1,226 @@
+{
+  "patient_id": "Bench-Multiple-Sclerosis-Revised",
+  "start_date": "2027-03-08",
+  "events": [
+    {
+      "id": "e01",
+      "type": "emergency_admission",
+      "label": "Notaufnahme: akute Sehstörung rechts und Taubheitsgefühl der linken Hand, V. a. Migräne mit Aura, DD TIA",
+      "date": "2027-03-08",
+      "specialist": "notfallmedizin",
+      "parameters": {
+        "age": 26,
+        "sex": "weiblich",
+        "symptoms": "Seit 2 Tagen verschwommenes Sehen und Flimmern am rechten Auge, Schmerzen bei Augenbewegung; seit dem Morgen Kribbeln und Taubheitsgefühl der linken Hand und des distalen Unterarms; dumpfer frontaler Kopfschmerz",
+        "history": "Migräne ohne Aura seit dem 15. Lebensjahr (ca. 2 Attacken/Monat), orale Kontrazeption, Nichtraucherin",
+        "family_history": "Mutter Migräne",
+        "neuro_exam": "Hypästhesie und Parästhesien linke Hand und distaler Unterarm, keine Paresen, Muskeleigenreflexe seitengleich, Babinski bds. negativ",
+        "nihss": 1,
+        "blood_pressure": "124/78 mmHg",
+        "ecg": "Sinusrhythmus 76/min, o. B.",
+        "imaging": "CCT nativ o. B., CT-Angiographie der hirnversorgenden Gefäße ohne Stenose oder Dissektion",
+        "assessment": "V. a. Migräne mit Aura (G43.1), DD TIA (G45.99)",
+        "plan": "Stationäre Aufnahme auf die Stroke Unit, ASS 100 mg 1-0-0, MRT Schädel, augenärztliches Konsil"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "consultation",
+      "label": "Augenärztliches Konsil: Visusminderung rechts mit relativem afferentem Pupillendefekt",
+      "date": "2027-03-09",
+      "specialist": "augenheilkunde",
+      "parameters": {
+        "visual_acuity": "rechts 0,4, links 1,0 (cc)",
+        "pupils": "Relativer afferenter Pupillendefekt rechts",
+        "colour_vision": "Rotentsättigung rechts",
+        "visual_field": "Zentralskotom rechts",
+        "fundus": "Papille bds. randscharf und vital, kein Papillenödem; Makula und Netzhaut o. B.",
+        "assessment": "V. a. Retrobulbärneuritis rechts; kein Anhalt für retinale Ischämie"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "imaging",
+      "label": "MRT Schädel, Orbita und HWS mit Kontrastmittel: multiple periventrikuläre und juxtakortikale Läsionen, keine Ischämie",
+      "date": "2027-03-10",
+      "specialist": "neuroradiologie",
+      "parameters": {
+        "dwi": "Keine Diffusionsrestriktion, kein Anhalt für akute oder abgelaufene Ischämie",
+        "t2_flair": "11 ovoide T2/FLAIR-hyperintense Läsionen: 7 periventrikulär mit senkrechter Ausrichtung zu den Seitenventrikeln, 3 juxtakortikal (links frontal, rechts parietal), 1 infratentoriell im rechten mittleren Kleinhirnstiel",
+        "contrast": "1 ringförmig kontrastmittelaufnehmende periventrikuläre Läsion rechts parietal, übrige Läsionen ohne KM-Aufnahme",
+        "orbita": "T2-Signalanhebung und KM-Aufnahme des rechten N. opticus im intraorbitalen Segment",
+        "spine": "Kurzstreckige Myelonläsion in Höhe HWK 4 links dorsal (Hinterstrang), passend zur Klinik",
+        "assessment": "Befundmuster typisch für eine chronisch-entzündliche demyelinisierende ZNS-Erkrankung; räumliche Dissemination erfüllt, zeitliche Dissemination durch gleichzeitig KM-aufnehmende und nicht aufnehmende Läsionen"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "diagnostic_procedure",
+      "label": "Liquorpunktion und visuell evozierte Potenziale",
+      "date": "2027-03-11",
+      "specialist": "neurologie",
+      "parameters": {
+        "csf_cell_count": "9 Zellen/µl, lymphozytär",
+        "csf_protein_g_l": 0.46,
+        "albumin_quotient": "6,1 × 10⁻³ (altersentsprechend normal)",
+        "oligoclonal_bands": "Liquorspezifische oligoklonale Banden (Typ 2)",
+        "igg_index": 0.91,
+        "mrz_reaction": "positiv (Masern, Varizella zoster)",
+        "borrelia": "Borrelien-Antikörperindex negativ",
+        "vep": "P100-Latenz rechts 132 ms (verlängert), links 104 ms"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "diagnosis",
+      "label": "Revision der Arbeitsdiagnose: schubförmig remittierende Multiple Sklerose, Schlaganfall ausgeschlossen",
+      "date": "2027-03-12",
+      "specialist": "neurologie",
+      "parameters": {
+        "diagnosis": "Schubförmig remittierende Multiple Sklerose, Erstmanifestation mit Retrobulbärneuritis rechts und sensiblem Syndrom der linken Hand; Diagnosekriterien nach McDonald 2024 erfüllt",
+        "icd_code": "G35.0",
+        "revised_diagnosis": "Arbeitsdiagnose vom 08.03.2027 (V. a. Migräne mit Aura, DD TIA) verworfen",
+        "excluded": "Kein bildgebender Hinweis auf einen Hirninfarkt; die Beschwerden werden durch Optikusneuritis und entzündliche Myelonläsion erklärt, die vaskuläre Arbeitsdiagnose einschließlich TIA wird verworfen; Symptome nicht durch eine Migräneaura erklärt",
+        "differential_lab": "Aquaporin-4- und MOG-Antikörper negativ; ANA, ANCA, ACE, Vitamin B12, TSH, HIV- und Lues-Serologie unauffällig",
+        "edss": 2.0,
+        "vitamin_d_ng_ml": 16,
+        "acute_therapy": "Methylprednisolon 1000 mg i.v. 1×/Tag über 5 Tage (12.–16.03.2027) mit Pantoprazol 40 mg und Thromboseprophylaxe",
+        "medication_stop": [
+          "ASS 100 mg (keine Indikation)"
+        ],
+        "plan": "Aufklärung über Diagnose und verlaufsmodifizierende Therapie; Entlassung nach Abschluss der Kortisonstoßtherapie; Vorstellung in der MS-Ambulanz in 4 Wochen"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "medication",
+      "label": "MS-Ambulanz: Beginn der verlaufsmodifizierenden Therapie mit Dimethylfumarat",
+      "date": "2027-04-13",
+      "specialist": "neurologie",
+      "parameters": {
+        "diagnosis": "Schubförmig remittierende Multiple Sklerose, Erstdiagnose 03/2027",
+        "icd_code": "G35.10",
+        "clinical": "Visus rechts 0,8, leichte Rotentsättigung; Kribbeln der linken Hand rückläufig",
+        "edss": 1.5,
+        "lab_before_start": "Leukozyten 6,8/nl, Lymphozyten 1,9/nl, Transaminasen und Kreatinin normal, Urinstatus o. B., β-HCG negativ, VZV-IgG positiv, HBsAg und Anti-HBc negativ",
+        "decision": "Nach ausführlicher Aufklärung gemeinsame Entscheidung für eine Substanz der Wirksamkeitskategorie 1 (ein Schub, 12 T2-Läsionen, 1 KM-aufnehmende Läsion)",
+        "medication_start": [
+          "Dimethylfumarat 120 mg 1-0-1 für 7 Tage, danach 240 mg 1-0-1 zu den Mahlzeiten",
+          "Colecalciferol 20.000 IE 1× wöchentlich"
+        ],
+        "counselling": "Flush und gastrointestinale Nebenwirkungen, Lymphopenie und PML-Risiko besprochen; sichere Kontrazeption fortführen",
+        "plan": "Blutbild mit Differenzierung alle 3 Monate; Re-Baseline-MRT nach 6 Monaten"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "followup",
+      "label": "MS-Ambulanz: Verlaufskontrolle unter Dimethylfumarat",
+      "date": "2027-07-13",
+      "specialist": "neurologie",
+      "parameters": {
+        "edss": 1.5,
+        "relapses": "kein Schub",
+        "side_effects": "Flush in den ersten 4 Wochen, inzwischen selten; keine gastrointestinalen Beschwerden mehr",
+        "lymphocytes_per_nl": 1.3,
+        "alt_u_l": 24,
+        "vitamin_d_ng_ml": 34,
+        "plan": "Dimethylfumarat unverändert fortführen"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "imaging",
+      "label": "MRT Schädel (Re-Baseline) unter Dimethylfumarat: keine neuen Läsionen",
+      "date": "2027-10-12",
+      "specialist": "neuroradiologie",
+      "parameters": {
+        "finding": "Unveränderte T2-Läsionslast, keine neuen oder vergrößerten Läsionen, keine KM-Aufnahme; vormals KM-aufnehmende Läsion rechts parietal jetzt ohne KM-Aufnahme",
+        "assessment": "Stabiler Befund"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "relapse",
+      "label": "Akuter Schub unter Dimethylfumarat: Doppelbilder und Gangunsicherheit",
+      "date": "2028-05-22",
+      "specialist": "neurologie",
+      "parameters": {
+        "symptoms": "Seit 4 Tagen horizontale Doppelbilder beim Blick nach links und zunehmende Gangunsicherheit; kein Fieber, keine Infektzeichen",
+        "neuro_exam": "Internukleäre Ophthalmoplegie rechts (Adduktionsdefizit rechts, dissoziierter Nystagmus links), Gangataxie, Seiltänzergang nicht möglich",
+        "edss": 3.5,
+        "adherence": "Regelmäßige Einnahme laut Patientin, Lymphozyten 1,1/nl",
+        "pseudorelapse_excluded": "CRP < 5 mg/l, Urinstatus unauffällig",
+        "icd_code": "G35.11",
+        "acute_therapy": "Methylprednisolon 1000 mg i.v. 1×/Tag über 5 Tage"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "imaging",
+      "label": "MRT Schädel mit Kontrastmittel: neue Läsionen mit Schrankenstörung",
+      "date": "2028-05-24",
+      "specialist": "neuroradiologie",
+      "parameters": {
+        "finding": "3 neue T2-Läsionen seit 10/2027, davon 2 kontrastmittelaufnehmend: pontin rechts paramedian im Bereich des Fasciculus longitudinalis medialis und periventrikulär links frontal",
+        "dwi": "keine Ischämie",
+        "assessment": "Klinische und kernspintomographische Krankheitsaktivität unter Dimethylfumarat"
+      }
+    },
+    {
+      "id": "e11",
+      "type": "medication_change",
+      "label": "MS-Ambulanz: Therapieeskalation von Dimethylfumarat auf Ocrelizumab",
+      "date": "2028-06-20",
+      "specialist": "neurologie",
+      "parameters": {
+        "indication": "Schub mit Residuum und 3 neue MRT-Läsionen nach 13 Monaten Dimethylfumarat: Umstellung auf eine hochwirksame Therapie",
+        "edss": 2.5,
+        "clinical": "Doppelbilder rückläufig, leichte Gangataxie persistierend",
+        "lab_before_switch": "Lymphozyten 1,2/nl, IgG 9,8 g/l, HBsAg, Anti-HBc, Anti-HCV und HIV negativ, Interferon-Gamma-Test negativ, VZV-IgG positiv",
+        "vaccination": "Totimpfstoffe (Pneumokokken, Influenza) vor der ersten Infusion aufgefrischt",
+        "medication_stop": [
+          "Dimethylfumarat 240 mg 1-0-1 (ab sofort)"
+        ],
+        "medication_start": [
+          "Ocrelizumab 300 mg i.v. an Tag 1 und Tag 15 (erste Infusion am 04.07.2028), danach 600 mg i.v. alle 6 Monate",
+          "Prämedikation vor jeder Infusion: Methylprednisolon 100 mg i.v., Cetirizin 10 mg p.o., Paracetamol 1 g p.o."
+        ],
+        "counselling": "Infusionsreaktionen, Infektionsrisiko, Hypogammaglobulinämie und keine Lebendimpfstoffe besprochen; Kontrazeption fortführen",
+        "plan": "IgG und Lymphozytensubpopulationen vor jeder Infusion, MRT nach 6 Monaten"
+      }
+    },
+    {
+      "id": "e12",
+      "type": "followup",
+      "label": "MS-Ambulanz: Verlaufskontrolle gut 5 Monate nach Beginn von Ocrelizumab",
+      "date": "2028-12-12",
+      "specialist": "neurologie",
+      "parameters": {
+        "edss": 2.0,
+        "relapses": "kein erneuter Schub",
+        "mri": "Keine neuen T2-Läsionen, keine KM-Aufnahme",
+        "infusions": "Infusionen am 04.07. und 18.07.2028; leichte Infusionsreaktion (Juckreiz, Rachenreizung) bei der ersten Infusion, Infusionsrate reduziert",
+        "igg_g_l": 8.9,
+        "cd19_b_cells": "< 1 %",
+        "plan": "Ocrelizumab 600 mg i.v. am 19.12.2028"
+      }
+    },
+    {
+      "id": "e13",
+      "type": "followup",
+      "label": "MS-Ambulanz: Jahreskontrolle unter Ocrelizumab",
+      "date": "2029-06-19",
+      "specialist": "neurologie",
+      "parameters": {
+        "edss": 2.0,
+        "relapses": "kein Schub seit 05/2028",
+        "mri": "Stabiler Befund ohne neue oder KM-aufnehmende Läsionen",
+        "igg_g_l": 7.6,
+        "infections": "zwei unkomplizierte Harnwegsinfekte",
+        "social": "Vollzeit berufstätig",
+        "plan": "Ocrelizumab fortführen, IgG-Kontrollen vor jeder Infusion"
+      }
+    }
+  ]
+}

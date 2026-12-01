@@ -1,0 +1,256 @@
+{
+  "patient_id": "Bench-Prostate-Metastatic-Hormone-Sensitive",
+  "start_date": "2027-05-11",
+  "events": [
+    {
+      "id": "e01",
+      "type": "referral",
+      "label": "Dringliche Überweisung zur Urologie: PSA 186 ng/ml und Rückenschmerzen",
+      "date": "2027-05-11",
+      "specialist": "hausarzt",
+      "parameters": {
+        "age": 64,
+        "sex": "männlich",
+        "symptoms": "Seit ca. 2 Monaten zunehmende lumbale Rückenschmerzen, nachts betont; Gewichtsverlust 4 kg; Nykturie 3×/Nacht",
+        "psa_ng_ml": 186,
+        "alkaline_phosphatase_u_l": 312,
+        "hb_g_dl": 12.6,
+        "creatinine_mg_dl": 0.94,
+        "neurology": "keine sensomotorischen Defizite, keine Blasen- oder Mastdarmstörung",
+        "previous_psa": "bisher keine PSA-Bestimmung",
+        "comorbidities": "Arterielle Hypertonie (I10.00), Hypercholesterinämie (E78.0)",
+        "medication": "Ramipril 5 mg 1-0-0, Atorvastatin 20 mg 0-0-1",
+        "question": "Abklärung V. a. metastasiertes Prostatakarzinom"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "consultation",
+      "label": "Urologische Erstvorstellung bei V. a. fortgeschrittenes Prostatakarzinom",
+      "date": "2027-05-14",
+      "specialist": "urologie",
+      "parameters": {
+        "dre": "Prostata derb-höckrig, rechts betont, gegen die Beckenwand verschieblich, keine Beckenwandfixierung",
+        "psa_ng_ml": 192,
+        "testosterone_ng_ml": 4.8,
+        "ecog": 1,
+        "pain": "NRS 5, Metamizol 500 mg 1-1-1-1 begonnen",
+        "plan": "Prostatabiopsie, PSMA-PET/CT zum Staging"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "biopsy",
+      "label": "Transperineale systematische Prostatabiopsie",
+      "date": "2027-05-20",
+      "specialist": "urologie",
+      "parameters": {
+        "cores": 12,
+        "histology": "Azinäres Adenokarzinom der Prostata, Gleason 4+5=9 (ISUP-Gradgruppe 5)",
+        "positive_cores": "11 von 12, Tumorinfiltration bis 100 % der Stanzlänge",
+        "perineural_invasion": "ja",
+        "cribriform_pattern": "ja"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "imaging",
+      "label": "PSMA-PET/CT zum Primärstaging: multiple ossäre und pelvine Lymphknotenmetastasen",
+      "date": "2027-05-27",
+      "specialist": "nuklearmedizin",
+      "parameters": {
+        "modality": "18F-PSMA-1007-PET/CT mit diagnostischer CT",
+        "primary": "Intensive Mehranreicherung in beiden Prostatalappen mit Infiltration der rechten Samenblase (SUVmax 38)",
+        "lymph_nodes": "PSMA-positive Lymphknoten obturatorisch rechts (14 mm) und iliakal extern links (11 mm)",
+        "bone": "12 PSMA-positive, überwiegend osteoblastische Knochenmetastasen: BWK 8, LWK 2, LWK 4, Os sacrum, Os ilium bds., Os pubis rechts, 6. Rippe rechts, Skapula links, proximaler Femur rechts",
+        "conventional_imaging": "Auch in der diagnostischen CT mindestens vier eindeutige osteoblastische Knochenmetastasen, darunter Herde an Rippe, Skapula und Femur; hohe Tumorlast konventionell bildgebend bestätigt",
+        "visceral": "keine viszeralen Metastasen",
+        "risk": "Kein Anhalt für Myelonkompression, keine frakturgefährdenden Osteolysen",
+        "assessment": "De novo metastasiertes Prostatakarzinom mit hoher Tumorlast (≥ 4 Knochenmetastasen, davon mehrere außerhalb von Wirbelsäule und Becken)"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "diagnosis",
+      "label": "Erstdiagnose metastasiertes hormonsensitives Prostatakarzinom, Beginn der ADT mit Degarelix",
+      "date": "2027-05-31",
+      "specialist": "urologie",
+      "parameters": {
+        "diagnosis": "Prostatakarzinom cT3b cN1 cM1b, Gleason 4+5=9 (ISUP 5), PSA 192 ng/ml, de novo metastasiert, hormonsensitiv, hohe Tumorlast",
+        "icd_code": "C61",
+        "secondary_icd_codes": [
+          "C79.5",
+          "C77.5"
+        ],
+        "drug": "Degarelix 240 mg s.c. (2 × 120 mg) als Startdosis, danach 80 mg s.c. alle 28 Tage",
+        "reason_for_antagonist": "GnRH-Antagonist ohne Testosteron-Flare bei Wirbelsäulenmetastasen",
+        "supportive": "Colecalciferol 1000 IE 1-0-0, Calcium 500 mg 1-0-0; zahnärztliche Kontrolle veranlasst",
+        "plan": "Vorstellung in der interdisziplinären Tumorkonferenz zur Therapieintensivierung"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "tumor_board",
+      "label": "Interdisziplinäre Tumorkonferenz: Empfehlung zur Dreifachtherapie",
+      "date": "2027-06-03",
+      "specialist": "urologie",
+      "parameters": {
+        "participants": [
+          "urologie",
+          "onkologie",
+          "strahlentherapie",
+          "nuklearmedizin",
+          "pathologie"
+        ],
+        "case": "64 J., ECOG 1, de novo mHSPC mit hoher Tumorlast, ISUP 5; ADT mit Degarelix seit 31.05.2027",
+        "decision": "Dreifachtherapie: ADT fortführen plus Darolutamid 600 mg 1-0-1 plus Docetaxel 75 mg/m² alle 3 Wochen für 6 Zyklen",
+        "local_therapy": "Strahlentherapie der Prostata bei hoher Tumorlast nicht empfohlen",
+        "bone": "Knochenprotektion in osteoklastenhemmender Dosierung in der hormonsensitiven Phase nicht indiziert; DXA-Ausgangsmessung: LWS nur LWK 1 und 3 auswertbar (LWK 2 und 4 wegen osteoblastischer Metastasen ausgeschlossen) T-Score −1,6, Schenkelhals links −1,4 (rechts wegen Femurmetastase nicht verwertet)",
+        "genetics": "Keimbahntestung (BRCA1, BRCA2, ATM, CHEK2, PALB2) nach humangenetischer Beratung veranlasst",
+        "plan": "Portimplantation, Beginn Darolutamid und Docetaxel in der Onkologie"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "therapy_start",
+      "label": "Beginn Darolutamid und Docetaxel-Zyklus 1 zusätzlich zur ADT",
+      "date": "2027-06-17",
+      "specialist": "onkologie",
+      "parameters": {
+        "port": "Portimplantation am 14.06.2027 komplikationslos",
+        "height_cm": 178,
+        "weight_kg": 82,
+        "bsa_m2": 2.01,
+        "drug_1": "Darolutamid 300 mg 2-0-2 (600 mg zweimal täglich) zu den Mahlzeiten, Dauertherapie",
+        "drug_2": "Docetaxel 75 mg/m² (150 mg) i.v. Tag 1, alle 21 Tage, Zyklus 1 von 6",
+        "premedication": "Dexamethason 8 mg p.o. 12 h, 3 h und 1 h vor Docetaxel; Granisetron 1 mg i.v.",
+        "gcsf": "Keine primäre G-CSF-Prophylaxe: FN-Risiko des Schemas 10–20 %; individuelle Risikofaktoren einschließlich symptomatischer metastasierter Erkrankung und leichter Anämie berücksichtigt, nach Nutzen-Risiko-Abwägung zunächst keine Prophylaxe",
+        "interactions": "Wechselwirkung Darolutamid–Atorvastatin geprüft (erhöhte Statinexposition möglich); Atorvastatin 20 mg fortgeführt, Überwachung auf muskuläre Beschwerden und Transaminasenerhöhung, CK-Bestimmung bei entsprechender Symptomatik",
+        "lab": "Leukozyten 6,8 /nl, Neutrophile 4,2 /nl, Hb 12,4 g/dl, Thrombozyten 268 /nl, Bilirubin 0,6 mg/dl, GOT 24 U/l, GPT 28 U/l",
+        "psa_ng_ml": 104,
+        "testosterone_ng_ml": 0.18,
+        "adt": "Degarelix 80 mg s.c. alle 28 Tage fortgeführt",
+        "patient_information": "Bei Fieber ≥ 38,0 °C sofortige Vorstellung in der Notaufnahme (Notfallausweis ausgehändigt); Nagel- und Mundpflege, Haarausfall besprochen"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "chemotherapy_cycle",
+      "label": "Docetaxel-Zyklus 2 unter Darolutamid und ADT",
+      "date": "2027-07-08",
+      "specialist": "onkologie",
+      "parameters": {
+        "tolerance_cycle_1": "Fatigue CTCAE Grad 1, beginnende Alopezie, keine Infekte",
+        "lab": "Neutrophile 3,6 /nl, Hb 11,9 g/dl, Thrombozyten 241 /nl",
+        "psa_ng_ml": 31,
+        "alkaline_phosphatase_u_l": 188,
+        "pain": "Rückenschmerzen deutlich rückläufig, Metamizol nur noch bei Bedarf",
+        "genetics_result": "Keimbahn-Panel: keine pathogene Variante in BRCA1, BRCA2, ATM, CHEK2 oder PALB2",
+        "dose": "Docetaxel 150 mg (75 mg/m²) unverändert"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "hospital_discharge",
+      "label": "Entlassung nach febriler Neutropenie unter Docetaxel",
+      "date": "2027-07-23",
+      "specialist": "onkologie",
+      "parameters": {
+        "admission_date": "2027-07-17",
+        "presentation": "Tag 10 nach Docetaxel-Zyklus 2: Fieber 39,1 °C mit Schüttelfrost, Herzfrequenz 112/min, RR 108/64 mmHg",
+        "lab_admission": "Leukozyten 0,7 /nl, Neutrophile 0,08 /nl, Hb 10,8 g/dl, Thrombozyten 112 /nl, CRP 94 mg/l, PCT 0,6 ng/ml, Laktat 1,6 mmol/l",
+        "risk_score": "MASCC-Score 19 (hohes Risiko)",
+        "diagnostics": "Blutkulturen (peripher und Port) ohne Wachstum, Urinkultur steril, Röntgen-Thorax ohne Infiltrat",
+        "therapy": "Piperacillin/Tazobactam 4,5 g i.v. alle 6 h für 5 Tage; Filgrastim 5 µg/kg KG s.c. täglich, praktisch 48 Mio. IE (480 µg) täglich für 4 Tage bis zur ausreichenden Neutrophilenerholung",
+        "course": "Entfieberung nach 36 h, Neutrophile < 0,5 /nl für 3 Tage, bei Entlassung 3,4 /nl; Mukositis CTCAE Grad 1",
+        "diagnosis": "Febrile Neutropenie (Neutropenie CTCAE Grad 4) ohne Erregernachweis nach Docetaxel; metastasiertes hormonsensitives Prostatakarzinom unter Dreifachtherapie",
+        "icd_code": "D70.10",
+        "secondary_icd_codes": [
+          "C61",
+          "C79.5",
+          "C77.5",
+          "Y57.9!"
+        ],
+        "discharge_medication": [
+          "Darolutamid 300 mg 2-0-2 (unverändert fortgeführt)",
+          "Degarelix 80 mg s.c. alle 28 Tage (nächste Gabe 26.07.2027)",
+          "Ramipril 5 mg 1-0-0",
+          "Atorvastatin 20 mg 0-0-1",
+          "Colecalciferol 1000 IE 1-0-0, Calcium 500 mg 1-0-0"
+        ],
+        "recommendation": "Docetaxel ab Zyklus 3 mit Dosisreduktion auf 60 mg/m² und Sekundärprophylaxe mit Pegfilgrastim 6 mg s.c. an Tag 2; Zyklus 3 um 1 Woche verschoben"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "therapy_change",
+      "label": "Docetaxel-Zyklus 3 mit Dosisreduktion auf 60 mg/m² und Pegfilgrastim-Prophylaxe",
+      "date": "2027-08-05",
+      "specialist": "onkologie",
+      "parameters": {
+        "dose": "Docetaxel 60 mg/m² (120 mg) i.v. Tag 1, Zyklus 3 von 6",
+        "gcsf": "Pegfilgrastim 6 mg s.c. an Tag 2 jedes Zyklus",
+        "lab": "Neutrophile 3,9 /nl, Hb 11,4 g/dl, Thrombozyten 236 /nl",
+        "psa_ng_ml": 9.8,
+        "continued": "Darolutamid 600 mg zweimal täglich und Degarelix unverändert"
+      }
+    },
+    {
+      "id": "e11",
+      "type": "follow_up",
+      "label": "Abschluss der Docetaxel-Therapie nach 6 Zyklen",
+      "date": "2027-10-28",
+      "specialist": "onkologie",
+      "parameters": {
+        "cycles": "6 Zyklen, Zyklen 3–6 mit 60 mg/m² und Pegfilgrastim; letzte Gabe 07.10.2027",
+        "toxicity": "Keine erneute febrile Neutropenie; periphere sensorische Polyneuropathie CTCAE Grad 1 an den Fingerspitzen, Onycholyse Grad 1, Alopezie",
+        "psa_ng_ml": 0.31,
+        "alkaline_phosphatase_u_l": 96,
+        "hb_g_dl": 11.6,
+        "testosterone_ng_ml": 0.12,
+        "plan": "Darolutamid und Degarelix fortführen; PSA alle 3 Monate; Restaging-Bildgebung 01/2028; Portexplantation nach Wunsch"
+      }
+    },
+    {
+      "id": "e12",
+      "type": "follow_up",
+      "label": "Restaging nach Chemotherapie: PSA-Nadir 0,04 ng/ml, ossäre Herde regredient",
+      "date": "2028-01-20",
+      "specialist": "urologie",
+      "parameters": {
+        "imaging": "CT Thorax/Abdomen/Becken und Skelettszintigraphie: Regredienz der pelvinen Lymphknoten (max. 6 mm), Knochenherde sklerosiert ohne neue Läsionen, keine viszeralen Metastasen",
+        "psa_ng_ml": 0.04,
+        "psa_course": "192 → 104 → 31 → 9,8 → 0,31 → 0,04 ng/ml",
+        "testosterone_ng_ml": 0.11,
+        "side_effects": "Hitzewallungen, Fatigue Grad 1, Gewichtszunahme 3 kg; Polyneuropathie Grad 1 stabil",
+        "blood_pressure": "146/90 mmHg",
+        "assessment": "Sehr gutes Ansprechen, weiterhin hormonsensitiv",
+        "medication": [
+          "Darolutamid 300 mg 2-0-2",
+          "Degarelix 80 mg s.c. alle 28 Tage",
+          "Ramipril 5 mg 1-0-0",
+          "Atorvastatin 20 mg 0-0-1",
+          "Colecalciferol 1000 IE 1-0-0, Calcium 500 mg 1-0-0"
+        ]
+      }
+    },
+    {
+      "id": "e13",
+      "type": "follow_up",
+      "label": "Verlaufskontrolle unter ADT und Darolutamid mit Knochendichtemessung",
+      "date": "2028-04-20",
+      "specialist": "urologie",
+      "parameters": {
+        "psa_ng_ml": 0.04,
+        "testosterone_ng_ml": 0.12,
+        "dxa": "LWS (LWK 1 und 3, LWK 2 und 4 wegen osteoblastischer Metastasen wie bei der Ausgangsmessung ausgeschlossen) T-Score −2,2 (06/2027: −1,6), Schenkelhals links −1,8 (06/2027: −1,4)",
+        "assessment": "Zunehmender Knochendichteverlust unter ADT",
+        "therapy_change": "Denosumab 60 mg s.c. alle 6 Monate (Osteoporosedosis) begonnen; Ramipril auf 10 mg gesteigert",
+        "blood_pressure": "144/88 mmHg",
+        "hba1c_percent": 6.1,
+        "ldl_mg_dl": 112,
+        "plan": "PSA alle 3 Monate, Bewegungstherapie, Kalzium- und Vitamin-D-Kontrolle"
+      }
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "patient_id": "Bench-Wilson-Disease",
+  "start_date": "2027-09-14",
+  "events": [
+    {
+      "id": "e01",
+      "type": "lab_test",
+      "label": "Hausärztliche Untersuchung: erhöhte Transaminasen und feinschlägiger Händetremor",
+      "date": "2027-09-14",
+      "specialist": "hausarzt",
+      "parameters": {
+        "age": 19,
+        "sex": "männlich",
+        "occasion": "Vorstellung wegen Zittern der Hände beim Schreiben seit ca. 6 Monaten und nachlassender Konzentration im Studium",
+        "exam": "Feinschlägiger Halte- und Aktionstremor beider Hände, Schriftbild klein und zittrig, kein Ikterus",
+        "alt_u_l": 138,
+        "ast_u_l": 96,
+        "ggt_u_l": 58,
+        "alkaline_phosphatase_u_l": 41,
+        "bilirubin_mg_dl": 1.0,
+        "platelets_per_nl": 148,
+        "bmi": 21.5,
+        "alcohol": "gelegentlich, am Wochenende 2–3 Bier",
+        "medication": "keine Dauermedikation, keine Drogen",
+        "assessment": "Unklare Transaminasenerhöhung; Hepatitis-Serologie und Oberbauchsonographie veranlasst"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "diagnostic_workup",
+      "label": "Hepatitis-Serologie negativ, Sonographie mit echoreicher Leber und Splenomegalie",
+      "date": "2027-09-28",
+      "specialist": "hausarzt",
+      "parameters": {
+        "serology": "HBsAg, Anti-HBc, Anti-HCV und HEV-IgM negativ",
+        "autoimmune": "ANA, SMA und LKM-Antikörper negativ, IgG 13,2 g/l",
+        "other_lab": "Ferritin 92 µg/l, Transferrinsättigung 28 %, Alpha-1-Antitrypsin normal, TSH und CK normal",
+        "alt_u_l": 145,
+        "ultrasound": "Leber 17 cm, echoreich vergröbert, Milz 13,4 cm, kein Aszites",
+        "assessment": "Persistierende Transaminasenerhöhung bei jungem Patienten mit Tremor, Frage nach M. Wilson",
+        "referral": "Überweisung in die Leberambulanz"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "consultation",
+      "label": "Leberambulanz: erniedrigtes Coeruloplasmin, V. a. Morbus Wilson",
+      "date": "2027-10-19",
+      "specialist": "gastroenterologie",
+      "parameters": {
+        "ceruloplasmin_g_l": 0.07,
+        "ceruloplasmin_reference": "0,20–0,60 g/l",
+        "serum_copper_ug_dl": 48,
+        "non_ceruloplasmin_copper": "berechnet ca. 26 µg/dl (erhöht)",
+        "inr": 1.1,
+        "albumin_g_dl": 4.1,
+        "elastography": "Transiente Elastographie 9,8 kPa",
+        "assessment": "V. a. Morbus Wilson mit hepatischer und möglicher neurologischer Beteiligung",
+        "plan": "24-h-Sammelurin auf Kupfer, Spaltlampenuntersuchung, neurologisches Konsil, Leberbiopsie mit Kupferbestimmung, ATP7B-Genanalyse"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "consultation",
+      "label": "Spaltlampenuntersuchung: Kayser-Fleischer-Kornealring beidseits",
+      "date": "2027-10-26",
+      "specialist": "augenheilkunde",
+      "parameters": {
+        "finding": "Goldbraun-grünlicher Ring an der Descemet-Membran bds., zirkulär, oben und unten betont",
+        "lens": "keine Sonnenblumenkatarakt",
+        "visual_acuity": "1,0 bds.",
+        "assessment": "Kayser-Fleischer-Ring bds., vereinbar mit M. Wilson"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "diagnosis",
+      "label": "Leberambulanz: deutlich erhöhte Kupferausscheidung im 24-h-Sammelurin, Diagnose Morbus Wilson und Beginn mit D-Penicillamin",
+      "date": "2027-11-02",
+      "specialist": "gastroenterologie",
+      "parameters": {
+        "urine_copper_ug_24h": 286,
+        "urine_copper_reference": "< 40 µg/24 h",
+        "urine_volume_l": 2.1,
+        "urine_creatinine_g_24h": 1.7,
+        "assessment": "Kupferausscheidung > 100 µg/24 h bei vollständiger Sammlung vor Therapiebeginn; zusammen mit Kayser-Fleischer-Ring bds. und Coeruloplasmin 0,07 g/l Leipzig-Score bereits 6 Punkte (Diagnose gesichert ab 4 Punkten)",
+        "diagnosis": "Morbus Wilson mit hepatischer Manifestation, V. a. neurologische Beteiligung",
+        "icd_code": "E83.0",
+        "medication_start": [
+          "D-Penicillamin 150 mg 1-0-0, wöchentliche Steigerung um 150 mg bis 900 mg/Tag (300 mg 1-1-1), jeweils 1 h vor den Mahlzeiten",
+          "Pyridoxin 25 mg 1-0-0"
+        ],
+        "diet": "Kupferarme Ernährung (keine Innereien, Schalentiere, Nüsse, Kakao, Pilze), Kupfergehalt des Trinkwassers prüfen",
+        "monitoring": "Blutbild, Urinstatus mit Proteinbestimmung, Leberwerte und Kreatinin initial alle 2 Wochen; auf neurologische Verschlechterung achten",
+        "plan": "Neurologisches Konsil mit MRT; Leberbiopsie zur Fibrosegraduierung und quantitativen Kupferbestimmung sowie ATP7B-Genanalyse zur Vervollständigung der Diagnostik"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "consultation",
+      "label": "Neurologisches Konsil mit MRT Schädel: neurologische Manifestation des Morbus Wilson",
+      "date": "2027-11-09",
+      "specialist": "neurologie",
+      "parameters": {
+        "therapy": "D-Penicillamin seit 02.11.2027, aktuell 300 mg/Tag",
+        "exam": "Halte- und Intentionstremor der Arme bds. mit flügelschlagender Komponente bei vorgehaltenen Armen, leichte Dysarthrie, diskrete Feinmotorikstörung; keine Dystonie, kein Rigor",
+        "mri": "Symmetrische T2-Hyperintensitäten in Putamen und Thalamus bds., T2-Signalanhebung im Mittelhirn",
+        "neuropsychology": "Leichte Konzentrationsstörung, keine Depression, keine psychotischen Symptome",
+        "assessment": "Neurologische Manifestation eines M. Wilson; Ausgangsbefund dokumentiert, Aufdosierung von D-Penicillamin langsam fortführen wegen Risiko einer paradoxen neurologischen Verschlechterung"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "biopsy",
+      "label": "Perkutane Leberbiopsie mit quantitativer Kupferbestimmung",
+      "date": "2027-11-23",
+      "specialist": "gastroenterologie",
+      "parameters": {
+        "indication": "Fibrosegraduierung bei Elastographie 9,8 kPa und quantitative Kupferbestimmung; D-Penicillamin seit 3 Wochen, aktuell 600 mg/Tag",
+        "hepatic_copper": "612 µg/g Lebertrockengewicht (Norm < 50 µg/g)",
+        "histology": "Mikro- und makrovesikuläre Steatose, glykogenisierte Zellkerne, portale und periportale Fibrose (F2), keine Zirrhose, geringe entzündliche Aktivität",
+        "complications": "keine"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "diagnosis",
+      "label": "Diagnosesicherung Morbus Wilson mit hepatischer und neurologischer Manifestation: Leipzig-Score 14, ATP7B compound-heterozygot",
+      "date": "2027-11-30",
+      "specialist": "gastroenterologie",
+      "parameters": {
+        "diagnosis": "Morbus Wilson, hepatoneurologische Verlaufsform; Leberfibrose F2 ohne Zirrhose",
+        "icd_code": "E83.0",
+        "genetics": "ATP7B compound-heterozygot: c.3207C>A p.(His1069Gln) und c.3402delC p.(Ala1135Glnfs*13)",
+        "leipzig_score": "14 Punkte nach EASL-ERN 2025: Kornealringe 2, Neurologie/MRT 2, Coeruloplasmin 2, Urinkupfer 2, Leberkupfer 2, ATP7B-Varianten 4 (Diagnose gesichert ab 4 Punkten)",
+        "therapy": "D-Penicillamin seit 02.11.2027, aktuell 750 mg/Tag (300 mg – 150 mg – 300 mg), Steigerung auf die Zieldosis 900 mg/Tag (300 mg 1-1-1) am 07.12.2027; Pyridoxin 25 mg 1-0-0",
+        "tolerance": "Gut vertragen; Blutbild unauffällig, Urinstatus ohne Proteinurie",
+        "neuro": "Tremor und Dysarthrie unverändert, keine paradoxe Verschlechterung",
+        "family": "Familienscreening der Eltern und der Schwester (15 J.) eingeleitet",
+        "plan": "Kontrollen von Blutbild, Urinstatus mit Proteinbestimmung, Leberwerten und Kreatinin weiter alle 2 Wochen; 24-h-Urinkupfer unter Therapie nach Erreichen der Zieldosis"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "followup",
+      "label": "Leberambulanz: Verlaufskontrolle unter D-Penicillamin in Zieldosis",
+      "date": "2028-01-25",
+      "specialist": "gastroenterologie",
+      "parameters": {
+        "medication": "D-Penicillamin 300 mg 1-1-1 seit 07.12.2027, Pyridoxin 25 mg 1-0-0",
+        "urine_copper_ug_24h": 1380,
+        "alt_u_l": 82,
+        "ast_u_l": 61,
+        "blood_count": "Leukozyten 5,9/nl, Thrombozyten 142/nl",
+        "urine": "Proteinurie negativ",
+        "neuro": "Tremor unverändert, keine neurologische Verschlechterung",
+        "plan": "Fortführung, Kontrollen monatlich"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "adverse_event",
+      "label": "Nephrologisches Konsil: Proteinurie und Exanthem unter D-Penicillamin",
+      "date": "2028-03-14",
+      "specialist": "nephrologie",
+      "parameters": {
+        "proteinuria": "Protein/Kreatinin-Quotient im Urin 1650 mg/g, 24-h-Proteinurie 1,8 g",
+        "urine_sediment": "kein nephritisches Sediment, keine Erythrozytenzylinder",
+        "creatinine_mg_dl": 0.88,
+        "albumin_g_dl": 3.8,
+        "skin": "Juckendes makulöses Exanthem an Rumpf und Oberarmen seit 2 Wochen",
+        "ana": "ANA negativ",
+        "icd_codes": [
+          "R80",
+          "L27.0",
+          "Y57.9!"
+        ],
+        "assessment": "Medikamentös induzierte Proteinurie (V. a. membranöse Glomerulopathie) und Arzneimittelexanthem unter D-Penicillamin; Nierenbiopsie bei klarer Absetzindikation zunächst nicht erforderlich",
+        "recommendation": "D-Penicillamin absetzen, Umstellung auf Trientin, Proteinurie-Kontrolle nach 4–8 Wochen"
+      }
+    },
+    {
+      "id": "e11",
+      "type": "medication_change",
+      "label": "Leberambulanz: Umstellung von D-Penicillamin auf Trientin wegen Proteinurie und Exanthem",
+      "date": "2028-03-17",
+      "specialist": "gastroenterologie",
+      "parameters": {
+        "diagnosis": "Morbus Wilson, hepatoneurologische Verlaufsform",
+        "icd_code": "E83.0",
+        "status": "ALT 64 U/l, Tremor leicht gebessert, keine neue neurologische Symptomatik; Urinkupfer unter D-Penicillamin zuletzt 980 µg/24 h",
+        "medication_stop": [
+          "D-Penicillamin 300 mg 1-1-1 (abgesetzt am 14.03.2028)",
+          "Pyridoxin 25 mg 1-0-0"
+        ],
+        "medication_start": [
+          "Trientintetrahydrochlorid 150 mg Filmtabletten 2-0-2 (600 mg Trientin-Base/Tag), 1 h vor den Mahlzeiten"
+        ],
+        "interactions": "Eisenpräparate und Antazida nur mit mindestens 2 h Abstand",
+        "monitoring": "24-h-Urinkupfer und nicht-coeruloplasmingebundenes Kupfer nach 4 Wochen; Proteinurie, Blutbild und Leberwerte monatlich; auf neurologische Verschlechterung achten"
+      }
+    },
+    {
+      "id": "e12",
+      "type": "followup",
+      "label": "Leberambulanz: Verlaufskontrolle 4 Monate nach Umstellung auf Trientin",
+      "date": "2028-07-18",
+      "specialist": "gastroenterologie",
+      "parameters": {
+        "proteinuria": "Protein/Kreatinin-Quotient 140 mg/g, rückläufig",
+        "skin": "Exanthem abgeheilt",
+        "alt_u_l": 38,
+        "ast_u_l": 31,
+        "urine_copper_ug_24h": 420,
+        "non_ceruloplasmin_copper_ug_dl": 12,
+        "elastography": "7,1 kPa",
+        "neuro": "Tremor deutlich gebessert, Schriftbild normalisiert, keine Dysarthrie mehr",
+        "family": "Schwester heterozygote Anlageträgerin, kein M. Wilson",
+        "plan": "Trientin unverändert, Kontrollen alle 3 Monate"
+      }
+    }
+  ]
+}

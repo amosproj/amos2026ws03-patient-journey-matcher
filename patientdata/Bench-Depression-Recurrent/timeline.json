@@ -1,0 +1,200 @@
+{
+  "patient_id": "Bench-Depression-Recurrent",
+  "start_date": "2026-02-09",
+  "events": [
+    {
+      "id": "e01",
+      "type": "consultation",
+      "label": "Hausärztliche Vorstellung bei depressivem Rezidiv und schweren Schlafstörungen",
+      "date": "2026-02-09",
+      "specialist": "hausarzt",
+      "parameters": {
+        "age": 46,
+        "sex": "männlich",
+        "history": "Z. n. erster mittelgradiger depressiver Episode 2023 (vollständige Remission nach 12 Monaten Therapie)",
+        "symptoms": "seit 6 Wochen gedrückte Stimmung, Interessenverlust, Antriebsmangel, ausgeprägte Durchschlafstörungen mit Früherwachen gegen 04:00 Uhr, Appetitmangel mit Gewichtsverlust 3 kg; seit 1 Woche arbeitsunfähig",
+        "lab": "TSH 2,1 mU/l, kleines BB, Leberwerte, Kreatinin, Vitamin B12 und Vitamin D im Normbereich",
+        "medication_start": "Sertralin 50 mg 1-0-0",
+        "plan": "Überweisung zum Facharzt für Psychiatrie und Psychotherapie"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "diagnosis",
+      "label": "Psychiatrische Diagnosesicherung: Rezidivierende depressive Störung, mittelgradige Episode (F33.1)",
+      "date": "2026-02-24",
+      "specialist": "psychiatrie",
+      "parameters": {
+        "diagnosis": "Rezidivierende depressive Störung, gegenwärtig mittelgradige Episode",
+        "icd_code": "F33.1",
+        "phq9_score": 17,
+        "bdi2_score": 26,
+        "symptoms": "ausgeprägtes Morgentief, Anhedonie, Konzentrationsstörungen, schwere Durchschlafstörung",
+        "medication_change": "Sertralin auf 100 mg 1-0-0 gesteigert",
+        "work_status": "weiterhin arbeitsunfähig",
+        "plan": "Anbindung an ambulante Psychotherapie, schlafhygienische Maßnahmen, Kontrolle in 4 Wochen"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "follow_up",
+      "label": "Psychiatrische Verlaufskontrolle unter Sertralin 100 mg: unzureichendes Ansprechen",
+      "date": "2026-03-24",
+      "specialist": "psychiatrie",
+      "parameters": {
+        "phq9_score": 16,
+        "sleep": "Schlafdauer weiterhin nur 3–4 Stunden pro Nacht mit frühem Erwachen",
+        "medication_change": "Steigerung Sertralin von 100 mg auf 150 mg 1-0-0",
+        "tolerability": "Sertralin ohne relevante Nebenwirkungen vertragen",
+        "assessment": "Bisher kein ausreichendes Ansprechen nach 6 Wochen SSRI; Reevaluation in 4 Wochen"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "consultation",
+      "label": "Psychotherapeutische Probatorik bei rezidivierender Depression",
+      "date": "2026-04-07",
+      "specialist": "psychotherapie",
+      "parameters": {
+        "diagnosis": "Rezidivierende depressive Störung, mittelgradige Episode",
+        "icd_code": "F33.1",
+        "modality": "Antrag auf Langzeittherapie Verhaltenstherapie gestellt",
+        "findings": "erhebliche Tagesmüdigkeit infolge der Insomnie, sozialer Rückzug, ausgeprägte berufliche Erschöpfungs- und Selbstwertkonflikte",
+        "plan": "Wöchentliche Einzeltherapie nach Genehmigung mit Fokus auf Aktivitätsaufbau, Schlafstruktur und Rückfallprophylaxe"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "therapy_change",
+      "label": "Umstellung von Sertralin auf Mirtazapin bei SSRI-Non-Response und schwerer Insomnie",
+      "date": "2026-04-21",
+      "specialist": "psychiatrie",
+      "parameters": {
+        "diagnosis": "Rezidivierende depressive Störung, gegenwärtig mittelgradige Episode",
+        "icd_code": "F33.1",
+        "phq9_score": 18,
+        "bdi2_score": 29,
+        "reason": "Kein Ansprechen auf 10 Wochen Sertralin (zuletzt 4 Wochen 150 mg) bei führender schwerer Insomnie, Früherwachen und Gewichtsverlust",
+        "medication_stop": "Sertralin über 14 Tage ausschleichen (100 mg für 7 Tage, 50 mg für 7 Tage, dann absetzen)",
+        "medication_start": "Mirtazapin 15 mg 0-0-1 abends, nach 7 Tagen Steigerung auf 30 mg 0-0-1",
+        "plan": "Kurzfristige Verlaufskontrolle in 4 Wochen; bei ausbleibender Stabilisierung teilstationäre Behandlung erwägen"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "follow_up",
+      "label": "Verlaufskontrolle unter Mirtazapin 30 mg: Schlaf gebessert, Übergang in schwere Episode (F33.2)",
+      "date": "2026-05-19",
+      "specialist": "psychiatrie",
+      "parameters": {
+        "diagnosis": "Rezidivierende depressive Störung, gegenwärtig schwere Episode ohne psychotische Symptome",
+        "icd_code": "F33.2",
+        "phq9_score": 21,
+        "bdi2_score": 33,
+        "sleep": "Schlafdauer auf ca. 6 Stunden gebessert",
+        "symptoms": "anhaltend schwerster Antriebsmangel, tiefe Niedergeschlagenheit, nahezu vollständiger Verlust der Alltagsstruktur",
+        "suicidality": "keine akute Suizidalität, glaubhaft distanziert und absprachefähig, Krisenplan besprochen",
+        "psychotherapy": "ambulante Verhaltenstherapie (Langzeittherapie) nach Genehmigung seit Anfang 05/2026 wöchentlich",
+        "plan": "Indikation zur teilstationären Aufnahme in psychiatrische Tagesklinik gestellt; Mirtazapin 30 mg zunächst unverändert bis zur Aufnahme"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "hospital_admission",
+      "label": "Aufnahme in psychiatrische Tagesklinik bei schwerer depressiver Episode und Kombinationstherapie",
+      "date": "2026-06-08",
+      "specialist": "psychiatrie",
+      "parameters": {
+        "diagnosis": "Rezidivierende depressive Störung, gegenwärtig schwere Episode ohne psychotische Symptome",
+        "icd_code": "F33.2",
+        "setting": "Psychiatrische Tagesklinik (teilstationär, Montag bis Freitag)",
+        "suicidality": "keine akute Suizidalität, glaubhaft distanziert und absprachefähig, Krisenplan besprochen",
+        "program": "Einzel- und Gruppenpsychotherapie, Ergotherapie, Sport- und Bewegungstherapie, Achtsamkeit, Sozialberatung",
+        "medication_change": "Kombinationstherapie mit Bupropion XR 150 mg 1-0-0 zusätzlich zu Mirtazapin 30 mg 0-0-1 wegen ausgeprägter Antriebs- und Konzentrationsstörung (Lithium-Augmentation besprochen, vom Patienten abgelehnt); keine Krampfanfälle, keine Essstörung in der Anamnese",
+        "baseline_checks": "EKG unauffällig (SR 68/min, QTc 410 ms), Labor und RR (124/78 mmHg) o. B."
+      }
+    },
+    {
+      "id": "e08",
+      "type": "follow_up",
+      "label": "Zwischenbilanz Tagesklinik nach 4 Wochen: deutliche Besserung unter Mirtazapin und Bupropion",
+      "date": "2026-07-06",
+      "specialist": "psychiatrie",
+      "parameters": {
+        "phq9_score": 12,
+        "medication": [
+          "Bupropion XR 300 mg 1-0-0 (in Woche 3 gesteigert)",
+          "Mirtazapin 30 mg 0-0-1"
+        ],
+        "course": "deutliche Verbesserung von Antrieb, Konzentration und Tagesstruktur, Schlaf stabil 7 Stunden/Nacht, gute Teilnahme an Gruppen- und Bewegungstherapie"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "discharge",
+      "label": "Entlassung aus der psychiatrischen Tagesklinik nach 8 Wochen in weitgehender Remission",
+      "date": "2026-08-03",
+      "specialist": "psychiatrie",
+      "parameters": {
+        "diagnosis": "Rezidivierende depressive Störung, schwere Episode unter Therapie weitgehend remittiert",
+        "icd_code": "F33.2",
+        "phq9_score": 6,
+        "bdi2_score": 9,
+        "discharge_medication": [
+          "Bupropion XR 300 mg 1-0-0",
+          "Mirtazapin 30 mg 0-0-1"
+        ],
+        "recommendation": "Nahtlose Fortführung der ambulanten Psychotherapie, fachärztliche Weiterbehandlung und Vorbereitung einer stufenweisen Wiedereingliederung (Hamburger Modell)"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "consultation",
+      "label": "Ambulante Psychotherapie: Rückfallprophylaxe und Planung der stufenweisen Wiedereingliederung",
+      "date": "2026-09-14",
+      "specialist": "psychotherapie",
+      "parameters": {
+        "work_plan": "Stufenweise Wiedereingliederung nach Hamburger Modell über 6 Wochen abgestimmt (2 Wochen 4 h/Tag, 2 Wochen 6 h/Tag, 2 Wochen 7 h/Tag, danach Vollzeit)",
+        "psychotherapy_focus": "Individueller Frühwarnzeichen- und Krisenplan, realistische Belastungsgrenzen am Arbeitsplatz, Erhalt von Schlaf- und Bewegungsroutinen",
+        "status": "Stimmung stabil, erholsamer Schlaf"
+      }
+    },
+    {
+      "id": "e11",
+      "type": "follow_up",
+      "label": "Psychiatrische Verlaufskontrolle: vollständige Remission und erfolgreiche berufliche Wiedereingliederung",
+      "date": "2026-11-02",
+      "specialist": "psychiatrie",
+      "parameters": {
+        "diagnosis": "Rezidivierende depressive Störung, gegenwärtig remittiert",
+        "icd_code": "F33.4",
+        "phq9_score": 3,
+        "bdi2_score": 4,
+        "work_status": "Stufenweise Wiedereingliederung abgeschlossen, seit 1 Woche stabil in Vollzeit tätig",
+        "medication": [
+          "Bupropion XR 300 mg 1-0-0",
+          "Mirtazapin 30 mg 0-0-1"
+        ],
+        "decision": "Fortführung der Erhaltungstherapie zur Rezidivprophylaxe für mindestens 24 Monate bei rezidivierendem Verlauf und schwerer Episode; weitere ambulante Psychotherapie in größeren Intervallen"
+      }
+    },
+    {
+      "id": "e12",
+      "type": "follow_up",
+      "label": "Halbjahreskontrolle unter Erhaltungstherapie: anhaltend stabile Remission",
+      "date": "2027-05-10",
+      "specialist": "psychiatrie",
+      "parameters": {
+        "diagnosis": "Rezidivierende depressive Störung, gegenwärtig remittiert",
+        "icd_code": "F33.4",
+        "phq9_score": 2,
+        "medication": [
+          "Bupropion XR 300 mg 1-0-0",
+          "Mirtazapin 30 mg 0-0-1"
+        ],
+        "tolerability": "gut vertragen, Gewicht stabil (+2 kg seit Beginn Mirtazapin), RR 122/76 mmHg",
+        "plan": "Unveränderte Fortführung der Erhaltungstherapie, nächste Kontrolle in 6 Monaten"
+      }
+    }
+  ]
+}

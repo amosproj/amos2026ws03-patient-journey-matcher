@@ -1,0 +1,235 @@
+{
+  "patient_id": "Bench-Prostate-Surveillance-Upgrade",
+  "start_date": "2026-02-10",
+  "events": [
+    {
+      "id": "e01",
+      "type": "referral",
+      "label": "Überweisung zur Urologie bei erhöhtem PSA-Wert",
+      "date": "2026-02-10",
+      "specialist": "hausarzt",
+      "parameters": {
+        "age": 62,
+        "sex": "männlich",
+        "occasion": "PSA-Bestimmung auf Patientenwunsch im Rahmen der Früherkennung",
+        "psa_ng_ml": 5.8,
+        "psa_control": "Kontrollwert nach 6 Wochen 5,6 ng/ml",
+        "symptoms": "keine Miktionsbeschwerden, keine Knochenschmerzen",
+        "family_history": "Bruder mit Prostatakarzinom (Diagnose mit 66 J.)",
+        "comorbidities": "Arterielle Hypertonie (I10.00)",
+        "medication": "Ramipril 5 mg 1-0-0",
+        "question": "Abklärung PSA-Erhöhung"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "imaging",
+      "label": "Multiparametrische MRT der Prostata",
+      "date": "2026-03-04",
+      "specialist": "radiologie",
+      "parameters": {
+        "modality": "mpMRT 3 Tesla nach PI-RADS v2.1",
+        "prostate_volume_ml": 48,
+        "psa_density": "0,12 ng/ml/ml",
+        "finding": "Periphere Zone links mittig posterolateral 7 mm große Läsion, T2 unscharf begrenzt, DWI fokal leicht hyperintens, ADC moderat hypointens; Transitionalzone mit BPH-Knoten",
+        "pi_rads": 3,
+        "staging": "Keine extraprostatische Ausdehnung, Samenblasen frei, keine suspekten pelvinen Lymphknoten",
+        "recommendation": "MRT/TRUS-Fusionsbiopsie mit systematischer Biopsie"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "biopsy",
+      "label": "Transperineale MRT/TRUS-Fusionsbiopsie der Prostata",
+      "date": "2026-03-25",
+      "specialist": "urologie",
+      "parameters": {
+        "anesthesia": "Analgosedierung",
+        "cores": "12 systematische und 3 gezielte Stanzen",
+        "histology": "Azinäres Adenokarzinom der Prostata, Gleason 3+3=6 (ISUP-Gradgruppe 1)",
+        "positive_cores": "2 von 15: links lateral mitte 2 mm (15 %), Zielläsion 1 von 3 Stanzen 1 mm (10 %)",
+        "perineural_invasion": "nein",
+        "complications": "keine"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "diagnosis",
+      "label": "Erstdiagnose Prostatakarzinom mit niedrigem Risiko, Entscheidung für aktive Überwachung",
+      "date": "2026-04-08",
+      "specialist": "urologie",
+      "parameters": {
+        "diagnosis": "Prostatakarzinom cT1c cN0 cM0, Gleason 3+3=6 (ISUP 1), PSA 5,8 ng/ml, niedriges Risiko",
+        "icd_code": "C61",
+        "staging_imaging": "Keine Ausbreitungsdiagnostik indiziert (niedriges Risiko)",
+        "options_discussed": "Aktive Überwachung, radikale Prostatektomie, perkutane Strahlentherapie, Brachytherapie",
+        "decision": "Aktive Überwachung auf Wunsch des Patienten nach ausführlicher Aufklärung",
+        "plan": "PSA und DRU alle 3 Monate in den ersten 2 Jahren; Kontroll-mpMRT und Re-Biopsie nach 12 Monaten bzw. vorgezogen bei PSA-Anstieg oder Tastbefund",
+        "baseline_function": "kontinent, IIEF-5 22 ohne Hilfsmittel"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "follow_up",
+      "label": "Aktive Überwachung: Verlaufskontrolle",
+      "date": "2026-07-09",
+      "specialist": "urologie",
+      "parameters": {
+        "psa_ng_ml": 6.1,
+        "dre": "Prostata ca. 45 g, prallelastisch, kein suspekter Tastbefund",
+        "symptoms": "beschwerdefrei",
+        "assessment": "Kriterien der aktiven Überwachung weiter erfüllt"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "follow_up",
+      "label": "Aktive Überwachung: Verlaufskontrolle",
+      "date": "2026-10-15",
+      "specialist": "urologie",
+      "parameters": {
+        "psa_ng_ml": 6.6,
+        "dre": "unverändert ohne suspekten Tastbefund",
+        "symptoms": "beschwerdefrei",
+        "assessment": "Leichter PSA-Anstieg, Kontrolle in 3 Monaten"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "lab_test",
+      "label": "Aktive Überwachung: weiterer PSA-Anstieg auf 7,6 ng/ml",
+      "date": "2027-01-20",
+      "specialist": "urologie",
+      "parameters": {
+        "psa_ng_ml": 7.6,
+        "psa_course": "5,8 → 6,1 → 6,6 → 7,6 ng/ml seit 02/2026",
+        "psa_doubling_time": "ca. 29 Monate (< 3 Jahre)",
+        "psa_density": "0,16 ng/ml/ml",
+        "dre": "weiterhin kein suspekter Tastbefund",
+        "plan": "Kontroll-mpMRT vorgezogen, danach Entscheidung über Re-Biopsie"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "imaging",
+      "label": "Kontroll-mpMRT der Prostata: Größenprogredienz der Läsion links, jetzt PI-RADS 4",
+      "date": "2027-02-03",
+      "specialist": "radiologie",
+      "parameters": {
+        "modality": "mpMRT 3 Tesla nach PI-RADS v2.1, Vergleich mit Voruntersuchung 03/2026",
+        "finding": "Läsion periphere Zone links mittig posterolateral jetzt 11 mm (zuvor 7 mm), DWI deutlich hyperintens, ADC deutlich hypointens; Kapselkontakt 5 mm ohne Kapselvorwölbung",
+        "pi_rads": 4,
+        "staging": "Kein Anhalt für extraprostatische Ausdehnung, Samenblasen frei, keine suspekten Lymphknoten",
+        "assessment": "Radiologische Progression unter aktiver Überwachung",
+        "recommendation": "MRT-gezielte Re-Biopsie"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "biopsy",
+      "label": "Re-Biopsie: transperineale MRT-gezielte Fusionsbiopsie mit Upgrade auf Gleason 3+4",
+      "date": "2027-02-24",
+      "specialist": "urologie",
+      "parameters": {
+        "cores": "4 gezielte und 12 systematische Stanzen",
+        "histology_target": "Zielläsion links: 3 von 4 Stanzen Gleason 3+4=7a (ISUP-Gradgruppe 2), Gleason-4-Anteil ca. 15 %, max. Tumorlänge 6 mm (60 %)",
+        "histology_systematic": "2 von 12 Stanzen Gleason 3+3=6 (links lateral mitte und links apikal)",
+        "positive_cores": "5 von 16",
+        "cribriform_pattern": "nicht nachweisbar",
+        "intraductal_carcinoma": "nicht nachweisbar",
+        "perineural_invasion": "nein"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "tumor_board",
+      "label": "Interdisziplinäre Tumorkonferenz: Beendigung der aktiven Überwachung, Empfehlung zur kurativen Therapie",
+      "date": "2027-03-10",
+      "specialist": "urologie",
+      "parameters": {
+        "diagnosis": "Prostatakarzinom cT1c (MRT: T2a) cN0 cM0, Gleason 3+4=7a (ISUP 2), PSA 7,6 ng/ml, günstiges intermediäres Risiko",
+        "icd_code": "C61",
+        "participants": [
+          "urologie",
+          "strahlentherapie",
+          "radiologie",
+          "pathologie"
+        ],
+        "staging_imaging": "Keine Knochenszintigraphie und kein PSMA-PET/CT erforderlich (PSA < 10 ng/ml, ISUP 2)",
+        "assessment": "Upgrade unter aktiver Überwachung; Fortsetzung der aktiven Überwachung bei Gleason-4-Anteil von 15 % nicht empfohlen",
+        "options": "Radikale Prostatektomie oder perkutane Strahlentherapie ohne Hormontherapie als gleichwertige Optionen",
+        "decision": "Patient entscheidet sich nach Aufklärung über beide Verfahren für eine nerverhaltende roboterassistierte radikale Prostatektomie",
+        "lymphadenectomy": "Verzicht auf pelvine Lymphadenektomie bei Lymphknotenrisiko von 3 % nach Nomogramm",
+        "plan": "OP-Termin 04/2027, präoperatives Beckenbodentraining in der Physiotherapie"
+      }
+    },
+    {
+      "id": "e11",
+      "type": "surgery",
+      "label": "Nerverhaltende roboterassistierte radikale Prostatektomie",
+      "date": "2027-04-15",
+      "specialist": "urologie",
+      "parameters": {
+        "procedure": "RARP mit beidseitigem Nerverhalt (rechts intrafaszial, links interfaszial wegen Kapselkontakt der Indexläsion)",
+        "lymphadenectomy": "keine",
+        "anastomosis": "Blasenhalserhaltende Präparation, fortlaufende vesikourethrale Anastomose",
+        "duration_min": 170,
+        "blood_loss_ml": 200,
+        "complications": "keine",
+        "catheter": "transurethraler Dauerkatheter"
+      }
+    },
+    {
+      "id": "e12",
+      "type": "hospital_discharge",
+      "label": "Entlassung nach roboterassistierter radikaler Prostatektomie",
+      "date": "2027-04-21",
+      "specialist": "urologie",
+      "parameters": {
+        "admission_date": "2027-04-14",
+        "course": "Komplikationsloser postoperativer Verlauf; Zystogramm am 6. postoperativen Tag ohne Extravasat, Entfernung des Dauerkatheters",
+        "continence": "Belastungsinkontinenz, 5 Vorlagen/24 h",
+        "hb_g_dl": 12.9,
+        "diagnosis": "Prostatakarzinom, Z. n. nerverhaltender RARP am 15.04.2027",
+        "icd_code": "C61",
+        "discharge_medication": [
+          "Enoxaparin 40 mg s.c. 1× täglich bis 4 Wochen postoperativ",
+          "Ramipril 5 mg 1-0-0",
+          "Metamizol 500 mg bei Bedarf bis 4× täglich"
+        ],
+        "recommendation": "Anschlussheilbehandlung mit Kontinenztraining; Histologie folgt; erste PSA-Kontrolle 6–8 Wochen postoperativ"
+      }
+    },
+    {
+      "id": "e13",
+      "type": "pathology",
+      "label": "Histologischer Befund nach radikaler Prostatektomie",
+      "date": "2027-04-23",
+      "specialist": "pathologie",
+      "parameters": {
+        "histology": "Azinäres Adenokarzinom der Prostata, Gleason 3+4=7a (ISUP 2), Gleason-4-Anteil ca. 20 %, beide Seitenlappen betroffen, Tumorvolumen ca. 10 % der Drüse",
+        "tnm": "pT2 pNX L0 V0 Pn0 R0",
+        "extraprostatic_extension": "nicht nachweisbar",
+        "seminal_vesicles": "tumorfrei",
+        "margins": "Resektionsränder tumorfrei, minimaler Abstand 1,5 mm apikal links"
+      }
+    },
+    {
+      "id": "e14",
+      "type": "follow_up",
+      "label": "Erste Nachsorge nach RARP: PSA unter der Nachweisgrenze, Belastungsinkontinenz und erektile Dysfunktion",
+      "date": "2027-06-03",
+      "specialist": "urologie",
+      "parameters": {
+        "psa_ng_ml": "< 0,03",
+        "psa_assessment": "PSA unter der Nachweisgrenze, kein Hinweis auf PSA-Persistenz",
+        "rehabilitation": "Anschlussheilbehandlung 05/2027 mit Beckenbodentraining abgeschlossen",
+        "continence": "Belastungsinkontinenz Grad I, 2 Vorlagen/Tag, 24-h-Vorlagentest 45 g, ICIQ-SF 9",
+        "erectile_function": "IIEF-5 8, keine geschlechtsverkehrtauglichen Erektionen",
+        "therapy_start": "Tadalafil 5 mg 1-0-0 täglich zur penilen Rehabilitation (neu)",
+        "adjuvant_therapy": "Keine adjuvante Therapie indiziert (pT2, R0)",
+        "plan": "PSA-Kontrolle alle 3 Monate im 1. Jahr; Beckenbodentraining fortführen, ggf. Biofeedback; bei persistierender Inkontinenz über 12 Monate Evaluation einer Schlingenoperation"
+      }
+    }
+  ]
+}

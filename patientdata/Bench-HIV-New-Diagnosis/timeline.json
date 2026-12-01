@@ -1,0 +1,162 @@
+{
+  "patient_id": "Bench-HIV-New-Diagnosis",
+  "start_date": "2027-03-02",
+  "events": [
+    {
+      "id": "e01",
+      "type": "diagnosis",
+      "label": "HIV-Erstdiagnose nach positivem Such- und Bestätigungstest, klinisch asymptomatisch.",
+      "date": "2027-03-02",
+      "specialist": "infektiologie",
+      "parameters": {
+        "alter_jahre": 36,
+        "geschlecht": "männlich",
+        "icd_code": "Z21",
+        "diagnostik": "HIV-Ag/AK-Suchtest reaktiv; Differenzierungstest bestätigt HIV-1",
+        "anamnese": "Test auf eigenen Wunsch; kein Fieber, keine Nachtschweißepisoden, kein Gewichtsverlust",
+        "groesse_cm": 178,
+        "gewicht_kg": 78
+      }
+    },
+    {
+      "id": "e02",
+      "type": "lab_test",
+      "label": "Ausgangsbefunde mit hoher Viruslast und mäßig verminderter CD4-Zellzahl.",
+      "date": "2027-03-04",
+      "specialist": "infektiologie",
+      "parameters": {
+        "viruslast_kopien_ml": 148000,
+        "cd4_zellen_pro_mikroliter": 386,
+        "cd4_prozent": 23,
+        "kreatinin_mg_dl": 0.9,
+        "egfr_ml_min_1_73_m2": 112,
+        "alt_u_l": 24,
+        "hba1c_prozent": 5.3,
+        "ldl_mg_dl": 108,
+        "resistenztest": "Genotypische Resistenztestung einschließlich Integrase veranlasst"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "consultation",
+      "label": "IGRA negativ, keine Tuberkulose; keine opportunistische Infektion.",
+      "date": "2027-03-05",
+      "specialist": "infektiologie",
+      "parameters": {
+        "igra": "Negativ bei regelrechter Mitogenkontrolle",
+        "roentgen_thorax": "O. B., keine Infiltrate oder Kavernen",
+        "klinischer_befund": "Kein Husten, keine Dyspnoe, kein Soor, keine neurologischen Auffälligkeiten",
+        "beurteilung": "Keine Hinweise auf aktive Tuberkulose oder eine opportunistische Infektion"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "lab_test",
+      "label": "Hepatitis B ausgeschlossen; keine relevanten Resistenzen im HIV-Genotyp.",
+      "date": "2027-03-15",
+      "specialist": "infektiologie",
+      "parameters": {
+        "hbs_ag": "Negativ",
+        "anti_hbc": "Negativ",
+        "anti_hbs_ie_l": 3,
+        "anti_hcv": "Negativ",
+        "resistenzbefund": "Wildtyp-HIV-1; keine relevanten Resistenzmutationen gegen NRTI, NNRTI, PI oder INSTI nachgewiesen",
+        "plan": "Hepatitis-B-Impfserie bei fehlendem Impfschutz empfohlen"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "therapy_start",
+      "label": "Beginn der antiretroviralen Therapie mit Bictegravir/Emtricitabin/Tenofoviralafenamid.",
+      "date": "2027-03-16",
+      "specialist": "infektiologie",
+      "parameters": {
+        "medikation": "Bictegravir/Emtricitabin/Tenofoviralafenamid 50/200/25 mg, 1 Tablette 1-0-0",
+        "beratung": "Tägliche Einnahme, Wechselwirkungen und Abstand zu polyvalenten Kationen besprochen",
+        "infektionsstatus": "Keine opportunistische Infektion; keine Tuberkulose; Hepatitis B ausgeschlossen",
+        "prophylaxe": "Bei CD4 386/µl keine Indikation zur Pneumocystis-Prophylaxe",
+        "plan": "Viruslast und Verträglichkeit nach 4 Wochen kontrollieren"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "follow_up",
+      "label": "Deutlicher Viruslastabfall bei guter Verträglichkeit der ART.",
+      "date": "2027-04-13",
+      "specialist": "infektiologie",
+      "parameters": {
+        "viruslast_kopien_ml": 320,
+        "cd4_zellen_pro_mikroliter": 480,
+        "gewicht_kg": 79.2,
+        "kreatinin_mg_dl": 1.0,
+        "adhaerenz": "Keine ausgelassene Einnahme angegeben",
+        "nebenwirkungen": "Anfangs leichte Übelkeit, inzwischen beschwerdefrei"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "follow_up",
+      "label": "Viruslast erstmals unter der Nachweisgrenze.",
+      "date": "2027-06-08",
+      "specialist": "infektiologie",
+      "parameters": {
+        "viruslast": "<20 Kopien/ml",
+        "cd4_zellen_pro_mikroliter": 558,
+        "gewicht_kg": 81.4,
+        "befund": "Klinisch beschwerdefrei",
+        "entscheidung": "ART unverändert fortführen"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "follow_up",
+      "label": "Deutliche Gewichtszunahme unter virologisch wirksamer ART.",
+      "date": "2027-09-07",
+      "specialist": "infektiologie",
+      "parameters": {
+        "gewicht_kg": 85.8,
+        "gewichtszunahme_seit_art_kg": 7.8,
+        "bmi": 27.1,
+        "viruslast": "<20 Kopien/ml",
+        "hba1c_prozent": 5.7,
+        "anamnese": "Appetit gesteigert, überwiegend sitzende Tätigkeit, kein Ödem",
+        "plan": "Ernährungsberatung und Bewegungsprotokoll; metabolische Kontrolle nach 3 Monaten"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "therapy_change",
+      "label": "Weitere Gewichtszunahme und HbA1c-Anstieg; strukturierte Gewichtsbehandlung bei fortgeführter ART.",
+      "date": "2027-12-07",
+      "specialist": "infektiologie",
+      "parameters": {
+        "gewicht_kg": 90.6,
+        "bmi": 28.6,
+        "taillenumfang_cm": 104,
+        "hba1c_prozent": 6.0,
+        "nuechternglukose_mg_dl": 112,
+        "ldl_mg_dl": 168,
+        "triglyzeride_mg_dl": 242,
+        "tsh_miu_l": 1.8,
+        "viruslast": "<20 Kopien/ml",
+        "beurteilung": "Klinisch relevante Gewichtszunahme mit Prädiabetes; zeitlicher Zusammenhang zur ART, mehrere mögliche Einflussfaktoren",
+        "entscheidung": "Multimodales Gewichtsprogramm mit Ernährungsmedizin begonnen; ART nach gemeinsamer Abwägung zunächst unverändert"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "follow_up",
+      "label": "Gewicht und Stoffwechselwerte unter dem vereinbarten Programm rückläufig.",
+      "date": "2028-03-07",
+      "specialist": "infektiologie",
+      "parameters": {
+        "gewicht_kg": 88.1,
+        "hba1c_prozent": 5.7,
+        "ldl_mg_dl": 148,
+        "viruslast": "<20 Kopien/ml",
+        "cd4_zellen_pro_mikroliter": 672,
+        "entscheidung": "Gewichtsprogramm und bisherige ART fortführen"
+      }
+    }
+  ]
+}

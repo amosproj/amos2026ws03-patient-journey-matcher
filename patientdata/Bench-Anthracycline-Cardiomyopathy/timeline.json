@@ -1,0 +1,365 @@
+{
+  "patient_id": "Bench-Anthracycline-Cardiomyopathy",
+  "start_date": "2026-02-10",
+  "events": [
+    {
+      "id": "e01",
+      "type": "diagnosis",
+      "label": "Erstdiagnose Mammakarzinom rechts (triple-negativ) nach Stanzbiopsie",
+      "date": "2026-02-10",
+      "specialist": "senologie",
+      "parameters": {
+        "age": 48,
+        "sex": "weiblich",
+        "presentation": "Selbst getasteter Knoten rechte Brust oben außen seit 3 Wochen",
+        "imaging": "Mammographie und Sonographie: 17 mm große suspekte Raumforderung rechts oben außen (BI-RADS 5), Axilla sonographisch unauffällig",
+        "histology": "Invasives Mammakarzinom NST, G3",
+        "receptors": "ER 0 %, PR 0 %, HER2 0 (IHC), Ki-67 65 %",
+        "tnm": "cT1c cN0 cM0",
+        "uicc_stage": "IA",
+        "icd_code": "C50.4",
+        "genetics": "Keimbahn-Panel inkl. BRCA1/2: keine pathogene Variante",
+        "cardiovascular_risk": "Arterielle Hypertonie (Ramipril 5 mg 1-0-0), BMI 29, Nichtraucherin",
+        "tumor_board": "Interdisziplinäre Tumorkonferenz: neoadjuvante Chemotherapie mit Taxan und Anthrazyklin, anschließend brusterhaltende Operation und Radiatio"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "systemic_therapy",
+      "label": "Beginn der neoadjuvanten Chemotherapie: Paclitaxel wöchentlich, gefolgt von Doxorubicin/Cyclophosphamid dosisdicht",
+      "date": "2026-03-02",
+      "specialist": "onkologie",
+      "parameters": {
+        "regimen": "Paclitaxel 80 mg/m² wöchentlich ×12, anschließend Doxorubicin 60 mg/m² + Cyclophosphamid 600 mg/m² alle 2 Wochen ×4 mit Pegfilgrastim 6 mg s.c. an Tag 2",
+        "bsa_m2": 1.82,
+        "cumulative_doxorubicin": "240 mg/m² (geplant)",
+        "baseline_cardiac": "Echokardiographie vor Therapie: LVEF 63 % (biplan), GLS −20,6 %, keine Klappenvitien; hs-Troponin T 5 ng/l, NT-proBNP 58 pg/ml",
+        "cardiotoxicity_risk": "Ausgangsrisiko für Kardiotoxizität mittel (Anthrazyklin-Dosis 240 mg/m², arterielle Hypertonie)",
+        "plan": "hs-Troponin T und NT-proBNP vor jedem AC-Zyklus, Echokardiographie nach Abschluss der Anthrazyklin-Therapie"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "surgery",
+      "label": "Brusterhaltende Operation rechts mit Sentinel-Lymphonodektomie: pathologische Komplettremission",
+      "date": "2026-08-11",
+      "specialist": "senologie",
+      "parameters": {
+        "chemotherapy_completed": "Neoadjuvante Chemotherapie vollständig appliziert, letzter AC-Zyklus am 13.07.2026, kumulative Doxorubicin-Dosis 240 mg/m²",
+        "end_of_therapy_echo": "21.07.2026: LVEF 60 %, GLS −19,2 %, hs-Troponin T 11 ng/l",
+        "procedure": "Brusterhaltende Tumorexzision rechts nach Clip-Markierung, Sentinel-Lymphonodektomie (2 Lymphknoten)",
+        "pathology": "ypT0 ypN0 (0/2 sn), R0; kein residuelles invasives oder In-situ-Karzinom",
+        "assessment": "Pathologische Komplettremission (pCR)",
+        "plan": "Adjuvante Radiatio der rechten Brust; keine weitere Systemtherapie; strukturierte Tumornachsorge und kardioonkologische Kontrollen"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "followup",
+      "label": "Tumornachsorge: Z. n. Mammakarzinom rechts, Anthrazyklin-Therapie und Radiatio, kein Anhalt für Rezidiv",
+      "date": "2026-12-08",
+      "specialist": "gynaekologische_onkologie",
+      "parameters": {
+        "radiotherapy": "Radiatio der rechten Brust 10/2026 abgeschlossen (40,05 Gy in 15 Fraktionen, Boost 10 Gy in 5 Fraktionen), leichte Radiodermatitis abgeheilt",
+        "clinical": "Narbe reizlos, Brust und Axilla bds. palpatorisch unauffällig",
+        "symptoms": "beschwerdefrei, gut belastbar",
+        "plan": "Nachsorge vierteljährlich, Mammographie 12 Monate nach Operation"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "followup",
+      "label": "Kardioonkologische Kontrolle 12 Monate nach Anthrazyklin-Therapie: Echokardiographie unauffällig",
+      "date": "2027-07-20",
+      "specialist": "kardiologie",
+      "parameters": {
+        "echo": "LVEF 61 % (biplan), GLS −19,8 %, normale diastolische Funktion, keine Klappenvitien",
+        "nt_probnp_pg_ml": 72,
+        "hs_troponin_t_ng_l": 6,
+        "blood_pressure": "132/82 mmHg",
+        "ecg": "Sinusrhythmus 68/min, o. B.",
+        "assessment": "Kein Anhalt für eine kardiale Dysfunktion nach Anthrazyklin-Therapie",
+        "plan": "Kardiovaskuläre Risikofaktoren optimieren; erneute Echokardiographie in 2 Jahren bzw. bei Symptomen"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "imaging",
+      "label": "Mammographie und Mammasonographie bds. 12 Monate nach BET: kein Anhalt für Rezidiv",
+      "date": "2027-08-24",
+      "specialist": "radiologie",
+      "parameters": {
+        "finding": "Postoperative und radiogene Veränderungen rechts, keine suspekten Herdbefunde, kein suspekter Mikrokalk bds.",
+        "birads": "BI-RADS 2"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "followup",
+      "label": "Tumornachsorge: Z. n. Mammakarzinom rechts, weiterhin rezidivfrei",
+      "date": "2028-02-15",
+      "specialist": "gynaekologische_onkologie",
+      "parameters": {
+        "clinical": "Tastbefund bds. unauffällig, keine Lymphknotenvergrößerung",
+        "symptoms": "beschwerdefrei",
+        "menopausal_status": "Seit der Chemotherapie amenorrhoisch, postmenopausal",
+        "plan": "Nachsorge weiter vierteljährlich bis zum Ende des 3. Nachsorgejahres"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "imaging",
+      "label": "Mammographie bds.: unauffälliger Befund",
+      "date": "2028-08-29",
+      "specialist": "radiologie",
+      "parameters": {
+        "finding": "Stabile postoperative Veränderungen rechts, kein Herdbefund",
+        "birads": "BI-RADS 2"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "followup",
+      "label": "Kardioonkologische Kontrolle 3 Jahre nach Anthrazyklin-Therapie: normale linksventrikuläre Funktion",
+      "date": "2029-07-10",
+      "specialist": "kardiologie",
+      "parameters": {
+        "echo": "LVEF 58 % (biplan), GLS −18,6 %, keine Wandbewegungsstörungen, keine linksventrikuläre Hypertrophie",
+        "nt_probnp_pg_ml": 94,
+        "blood_pressure": "128/80 mmHg unter Ramipril 5 mg",
+        "ldl_mg_dl": 118,
+        "assessment": "Weiterhin normale systolische Funktion, keine Therapieänderung",
+        "plan": "Echokardiographie 5 Jahre nach Therapieende bzw. früher bei Symptomen"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "followup",
+      "label": "Tumornachsorge im 4. Nachsorgejahr: kein Anhalt für Rezidiv, Mammographie BI-RADS 2",
+      "date": "2029-10-16",
+      "specialist": "gynaekologische_onkologie",
+      "parameters": {
+        "mammography": "BI-RADS 2 bds.",
+        "clinical": "Tastbefund unauffällig",
+        "plan": "Im 4. und 5. Nachsorgejahr halbjährliche Kontrollen, ab dem 6. Nachsorgejahr jährlich"
+      }
+    },
+    {
+      "id": "e11",
+      "type": "referral",
+      "label": "Hausärztliche Überweisung zur Kardiologie: zunehmende Belastungsdyspnoe und Knöchelödeme",
+      "date": "2030-03-17",
+      "specialist": "hausarzt",
+      "parameters": {
+        "age": 52,
+        "symptoms": "Seit ca. 3 Monaten zunehmende Belastungsdyspnoe (Pause nach 2 Stockwerken), nächtlicher Reizhusten, Knöchelödeme bds., Gewichtszunahme 3 kg",
+        "nyha_class": "II–III",
+        "nt_probnp_pg_ml": 1650,
+        "ecg": "Sinusrhythmus 92/min, Linkstyp, QRS 102 ms, unspezifische Erregungsrückbildungsstörungen lateral",
+        "blood_pressure": "138/86 mmHg",
+        "lab": "Hb 13,1 g/dl, Kreatinin 0,94 mg/dl, TSH normal",
+        "history": "Z. n. Mammakarzinom rechts 2026, neoadjuvante Chemotherapie mit Doxorubicin (kumulativ 240 mg/m²) und Radiatio rechts, seither rezidivfrei; kein Alkoholabusus",
+        "question": "Echokardiographie, Abklärung Herzinsuffizienz"
+      }
+    },
+    {
+      "id": "e12",
+      "type": "consultation",
+      "label": "Kardiologische Abklärung mit transthorakaler Echokardiographie: hochgradig eingeschränkte LV-Funktion, Beginn der Herzinsuffizienztherapie",
+      "date": "2030-03-31",
+      "specialist": "kardiologie",
+      "parameters": {
+        "lvef_percent": 32,
+        "lvef_method": "biplan",
+        "gls_percent": -10.8,
+        "lvedd_mm": 59,
+        "wall_motion": "Global hypokinetisch, keine regionalen Wandbewegungsstörungen, keine linksventrikuläre Hypertrophie",
+        "filling_pressure": "E/e' 15",
+        "mitral_valve": "Leichtgradige sekundäre Mitralinsuffizienz",
+        "tapse_mm": 18,
+        "spap_mmhg": 36,
+        "pericardium": "kein Perikarderguss",
+        "comparison": "Abfall der LVEF von 58 % (07/2029) auf 32 %",
+        "assessment": "Herzinsuffizienz mit reduzierter Ejektionsfraktion, NYHA II–III mit Volumenüberladung; Genese unklar, DD anthrazyklininduziert, ischämisch, entzündlich",
+        "therapy_start": [
+          "Torasemid 10 mg 1-0-0",
+          "Bisoprolol 1,25 mg 1-0-0",
+          "Dapagliflozin 10 mg 1-0-0",
+          "Spironolacton 12,5 mg 1-0-0",
+          "Ramipril 5 mg 1-0-0 fortgeführt"
+        ],
+        "plan": "Koronarangiographie und Kardio-MRT zur Klärung der Ätiologie; Kalium und Kreatinin nach 1 Woche; tägliche Gewichtskontrolle; Umstellung von Ramipril auf Sacubitril/Valsartan nach Abschluss der Diagnostik vorgesehen"
+      }
+    },
+    {
+      "id": "e13",
+      "type": "cardiac_catheterization",
+      "label": "Koronarangiographie: Ausschluss einer koronaren Herzkrankheit",
+      "date": "2030-04-14",
+      "specialist": "kardiologie",
+      "parameters": {
+        "access": "transradial rechts",
+        "finding": "Glattwandige Koronararterien ohne Stenosen",
+        "lvedp_mmhg": 19,
+        "conclusion": "Ischämische Genese der Kardiomyopathie ausgeschlossen"
+      }
+    },
+    {
+      "id": "e14",
+      "type": "imaging",
+      "label": "Kardio-MRT mit Kontrastmittel: nicht-ischämische Kardiomyopathie ohne Zeichen einer akuten Myokarditis",
+      "date": "2030-04-28",
+      "specialist": "radiologie",
+      "parameters": {
+        "lvef_percent": 31,
+        "lvedvi_ml_m2": 112,
+        "lge": "Kein ischämisches Late Gadolinium Enhancement; diskrete fleckige intramyokardiale Anreicherung inferolateral",
+        "mapping": "Nativer T1 global erhöht, extrazelluläres Volumen 33 % (diffuse Fibrose); T2-Mapping normal, kein Ödem",
+        "conclusion": "Nichtischämische Kardiomyopathie mit diffuser Fibrose und unspezifischer fokaler Narbe; bei entsprechender Anamnese am ehesten anthrazyklinassoziiert, kein Hinweis auf eine akute Myokarditis; eine zurückliegende Myokarditis ist nicht sicher ausgeschlossen; kein Anhalt für Sarkoidose oder Speichererkrankung"
+      }
+    },
+    {
+      "id": "e15",
+      "type": "diagnosis",
+      "label": "Kardiologischer Befundbrief: am ehesten anthrazyklininduzierte Kardiomyopathie mit HFrEF, Umstellung auf Sacubitril/Valsartan",
+      "date": "2030-05-05",
+      "specialist": "kardiologie",
+      "parameters": {
+        "diagnosis": "Späte, am ehesten anthrazyklininduzierte Kardiomyopathie mit reduzierter Ejektionsfraktion (LVEF 31–32 %), aktuell NYHA II (bei Erstvorstellung II–III); KHK ausgeschlossen, keine akute Myokarditis, zurückliegende Myokarditis nicht sicher ausgeschlossen; Z. n. Mammakarzinom rechts 2026 mit Doxorubicin-haltiger Chemotherapie, seither rezidivfrei",
+        "icd_code": "I42.7",
+        "secondary_icd_codes": [
+          "I50.12",
+          "Y57.9!",
+          "Z85.3",
+          "Z92.6",
+          "I10.00"
+        ],
+        "lab": "Kreatinin 0,96 mg/dl, eGFR 71 ml/min, Kalium 4,4 mmol/l, Natrium 139 mmol/l, Hb 13,0 g/dl, Ferritin 74 µg/l, Transferrinsättigung 15 %, NT-proBNP 1380 pg/ml, hs-Troponin T 14 ng/l",
+        "course_since_therapy_start": "Unter Herzinsuffizienztherapie seit 31.03.2030 Ödeme rückläufig, Gewicht −2 kg, Blutdruck 118/74 mmHg, Herzfrequenz 78/min",
+        "medication_start": [
+          "Sacubitril/Valsartan 49/51 mg 1-0-1 (36 h nach letzter Ramipril-Gabe)"
+        ],
+        "medication_stop": [
+          "Ramipril 5 mg"
+        ],
+        "medication_change": "Bisoprolol auf 2,5 mg 1-0-0 gesteigert, Torasemid auf 5 mg 1-0-0 reduziert; Dapagliflozin 10 mg und Spironolacton 12,5 mg unverändert",
+        "iron_deficiency": "Eisenmangel ohne Anämie: Eisencarboxymaltose 1000 mg i.v. geplant",
+        "oncology": "Gynäkologische Nachsorge ohne Rezidivhinweis; keine onkologische Therapie erforderlich",
+        "plan": "Dosissteigerung alle 2 Wochen mit Labor- und Blutdruckkontrollen; Herzinsuffizienz-Schulung; Echokardiographie nach 3 Monaten optimierter Therapie"
+      }
+    },
+    {
+      "id": "e16",
+      "type": "followup",
+      "label": "Herzinsuffizienz-Ambulanz: Verlaufskontrolle unter Titration der Herzinsuffizienztherapie",
+      "date": "2030-07-07",
+      "specialist": "kardiologie",
+      "parameters": {
+        "nyha_class": "II",
+        "weight_change": "−4 kg seit Therapiebeginn 03/2030, keine Ödeme",
+        "blood_pressure": "108/70 mmHg",
+        "heart_rate_bpm": 66,
+        "potassium_mmol_l": 4.8,
+        "egfr_ml_min": 66,
+        "iron": "Eisencarboxymaltose 1000 mg i.v. am 19.05.2030 erhalten",
+        "medication": [
+          "Sacubitril/Valsartan 97/103 mg 1-0-1",
+          "Bisoprolol 5 mg 1-0-0",
+          "Dapagliflozin 10 mg 1-0-0",
+          "Spironolacton 25 mg 1-0-0",
+          "Torasemid 5 mg 1-0-0"
+        ],
+        "plan": "Bisoprolol weiter steigern; Echokardiographie im Oktober"
+      }
+    },
+    {
+      "id": "e17",
+      "type": "followup",
+      "label": "Herzinsuffizienz-Ambulanz: LVEF nach 5 Monaten optimierter Therapie weiterhin ≤ 35 %",
+      "date": "2030-10-20",
+      "specialist": "kardiologie",
+      "parameters": {
+        "nyha_class": "II",
+        "echo": "LVEF 33 % (biplan), GLS −11,5 %, LVEDD 58 mm",
+        "nt_probnp_pg_ml": 1240,
+        "ecg": "Sinusrhythmus 62/min, QRS 104 ms, kein Schenkelblock",
+        "holter": "Langzeit-EKG: vereinzelte ventrikuläre Extrasystolen, keine nicht-anhaltenden Tachykardien",
+        "blood_pressure": "102/66 mmHg",
+        "medication_change": "Bisoprolol auf 7,5 mg 1-0-0 gesteigert, übrige Medikation unverändert",
+        "assessment": "Keine relevante Erholung der LV-Funktion; kardiale Resynchronisation bei schmalem QRS nicht indiziert; primärprophylaktischer ICD besprochen, Patientin wünscht Bedenkzeit",
+        "plan": "Re-Evaluation in 3 Monaten"
+      }
+    },
+    {
+      "id": "e18",
+      "type": "hospital_discharge",
+      "label": "Entlassung nach akuter kardialer Dekompensation durch NSAR-Einnahme; Indikation zur ICD-Implantation gestellt",
+      "date": "2031-01-23",
+      "specialist": "kardiologie",
+      "parameters": {
+        "admission_date": "2031-01-14",
+        "presentation": "Seit 10 Tagen Ibuprofen 600 mg 1-1-1 in Selbstmedikation wegen Lumboischialgie, zunehmende Ruhedyspnoe, Orthopnoe, Beinödeme bds., Gewichtszunahme 6 kg",
+        "nyha_class_admission": "IV",
+        "nt_probnp_pg_ml": 6400,
+        "lab": "Bei Aufnahme Kreatinin 1,38 mg/dl (eGFR 45 ml/min), Kalium 5,3 mmol/l; bei Entlassung Kreatinin 1,05 mg/dl, Kalium 4,6 mmol/l",
+        "echo": "LVEF 27 %, mittelgradige sekundäre Mitralinsuffizienz, sPAP 48 mmHg",
+        "monitoring": "Telemetrie: zwei nicht-anhaltende ventrikuläre Tachykardien (8 und 11 Schläge)",
+        "therapy": "Furosemid i.v. (Gewichtsabnahme 7 kg); Ibuprofen abgesetzt; Spironolacton und Sacubitril/Valsartan vorübergehend pausiert und vor Entlassung in reduzierter Dosis wieder begonnen",
+        "diagnosis": "Akut dekompensierte Herzinsuffizienz bei anthrazyklininduzierter Kardiomyopathie, ausgelöst durch NSAR-Einnahme",
+        "icd_code": "I50.14",
+        "secondary_icd_codes": [
+          "I42.7",
+          "I47.2",
+          "Y57.9!",
+          "Z85.3"
+        ],
+        "decision": "LVEF ≤ 35 % trotz mehr als 8 Monaten optimierter Therapie, nicht-anhaltende VT, günstige onkologische Prognose (pCR 2026, in der aktuellen Nachsorge rezidivfrei): Indikation zur primärprophylaktischen ICD-Implantation; ohne Schrittmacherindikation subkutaner ICD bevorzugt, Patientin einverstanden",
+        "discharge_medication": [
+          "Sacubitril/Valsartan 49/51 mg 1-0-1",
+          "Bisoprolol 7,5 mg 1-0-0",
+          "Dapagliflozin 10 mg 1-0-0",
+          "Spironolacton 12,5 mg 1-0-0",
+          "Torasemid 20 mg 1-0-0",
+          "Metamizol 500 mg bei Bedarf bis 1-1-1-1"
+        ],
+        "recommendation": "NSAR künftig meiden; elektive Implantation eines subkutanen ICD in 3–4 Wochen; Wiederaufdosierung von Sacubitril/Valsartan und Spironolacton ambulant"
+      }
+    },
+    {
+      "id": "e19",
+      "type": "procedure",
+      "label": "Implantation eines subkutanen ICD zur Primärprophylaxe",
+      "date": "2031-02-17",
+      "specialist": "kardiologie",
+      "parameters": {
+        "device": "Subkutaner ICD, Aggregat links lateral, Elektrode parasternal links",
+        "screening": "Präoperatives Oberflächen-EKG-Screening für den subkutanen ICD bestanden",
+        "programming": "Konditionale Schockzone ab 200/min, Schockzone ab 230/min",
+        "complications": "keine",
+        "telemonitoring": "Anbindung an die Geräte-Fernnachsorge"
+      }
+    },
+    {
+      "id": "e20",
+      "type": "followup",
+      "label": "Herzinsuffizienz-Ambulanz: stabile Herzinsuffizienz nach ICD-Implantation, onkologisch weiterhin rezidivfrei",
+      "date": "2031-06-16",
+      "specialist": "kardiologie",
+      "parameters": {
+        "nyha_class": "II",
+        "echo": "LVEF 35 %, leichtgradige sekundäre Mitralinsuffizienz",
+        "nt_probnp_pg_ml": 860,
+        "device_interrogation": "Keine Arrhythmieepisoden, keine Schockabgaben",
+        "medication": [
+          "Sacubitril/Valsartan 97/103 mg 1-0-1",
+          "Bisoprolol 7,5 mg 1-0-0",
+          "Dapagliflozin 10 mg 1-0-0",
+          "Spironolacton 25 mg 1-0-0",
+          "Torasemid 10 mg 1-0-0"
+        ],
+        "oncology": "Mammographie 05/2031 BI-RADS 2, mehr als 5 Jahre rezidivfrei",
+        "plan": "Therapie unverändert fortführen, Fernnachsorge, Kontrolle in 6 Monaten"
+      }
+    }
+  ]
+}
