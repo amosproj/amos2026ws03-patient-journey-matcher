@@ -80,17 +80,19 @@ export function createSemanticApproach({
                 const values = texts.map((text) =>
                   text.trim() ? JSON.stringify(vectors[position++]) : null,
                 );
-                // One statement commits a request atomically. Concurrent runs cannot overwrite newer rows.
+                // One statement commits a request atomically. A document that changed since it was
+                // read is not written and comes back. An older version replaces the row: deleted
+                // transcripts move the version of a document back.
                 await db.query(
                   `
             INSERT INTO ${table} (document_id, document_changed_at, embedding)
             SELECT batch.id, changed, vector::vector FROM
               unnest($1::text[], $2::timestamptz[], $3::text[]) AS batch(id, changed, vector)
             JOIN public.documents AS d ON d.id = batch.id
+              AND date_trunc('milliseconds', d.changed_at) <= batch.changed
             ON CONFLICT (document_id) DO UPDATE SET
               document_changed_at = excluded.document_changed_at,
               embedding = excluded.embedding
-            WHERE ${table.split(".")[1]}.document_changed_at <= excluded.document_changed_at
           `,
                   [
                     documents.map((d) => d.id),
