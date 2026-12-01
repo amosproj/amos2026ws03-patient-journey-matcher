@@ -87,11 +87,12 @@ def encoder_state() -> dict[str, Any]:
         with encoder.lines_lock:
             lines = list(encoder.lines)
         code = encoder.process.poll()
+        health = encoder_health(encoder.url)
         status = (
             "failed"
             if code is not None
             else "running"
-            if encoder_health(encoder.url)
+            if health
             else "starting"
         )
         return {
@@ -102,6 +103,7 @@ def encoder_state() -> dict[str, Any]:
             "started_at": encoder.started_at,
             "code": code,
             "lines": lines,
+            "summary": health.get("summary") if health else None,
         }
     url = os.environ.get("SEMANTIC_URL") or ENCODER_URL
     health = encoder_health(url)
@@ -111,6 +113,7 @@ def encoder_state() -> dict[str, Any]:
         "url": url,
         "device": health.get("device") if health else encoder_device(),
         "lines": [],
+        "summary": health.get("summary") if health else None,
     }
 
 
@@ -159,6 +162,7 @@ def start_encoder() -> dict[str, Any]:
                     "--locked",
                     "scripts/semantic.py",
                     "--prepare",
+                    "--summaries",
                     "--device",
                     device,
                     "--port",

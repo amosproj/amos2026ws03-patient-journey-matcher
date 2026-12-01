@@ -38,7 +38,7 @@ DEMO_JOURNEY = {
     ],
 }
 """The journey of the example arguments in Documentation/user/mcp-interface.md."""
-MATCH_TIMEOUT = 60
+MATCH_TIMEOUT = 240
 
 
 def stored_patients(filename: str) -> list[str]:
@@ -56,6 +56,7 @@ def match_meta() -> dict[str, Any]:
         "graphs": stored_patients("graph.json"),
         "missing": matcher_missing(),
         "summary_threshold": int(os.environ.get("SUMMARY_THRESHOLD_CHARACTERS") or 2000),
+        "summary": encoder_state().get("summary"),
         "mcp": {"url": f"http://127.0.0.1:{mcp_port()}/mcp", "running": mcp_running()},
     }
 

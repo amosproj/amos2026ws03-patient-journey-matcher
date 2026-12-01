@@ -18,6 +18,9 @@ async function mtShow() {
   try {
     const first = !mt.meta;
     mt.meta = await api("/api/match/meta");
+    if (mt.meta.summary_threshold == null) {
+      throw new Error("This debug server predates Gemma summaries. Open the URL printed by the latest make debug-ai command.");
+    }
     if (first) {
       $("#mt-summary-threshold").value = mt.meta.summary_threshold;
       $("#mt-journey").replaceChildren(
@@ -36,6 +39,10 @@ function mtRenderSide() {
   $("#mt-mcp-state").textContent = mcp ? `${mcp.url}: ${mcp.running ? "running" : "not running, start it with make start"}` : "";
   const viaMcp = $("#mt-mcp").checked;
   $("#mt-summary-threshold").disabled = viaMcp;
+  const summary = mt.meta?.summary;
+  $("#mt-summary-state").textContent = summary?.loaded && summary.model && summary.device
+    ? `Gemma ready · ${summary.model} · ${summary.device}`
+    : "Gemma readiness unconfirmed. Use the URL from the latest make debug-ai command.";
   for (const input of document.querySelectorAll("#mt-tuning input")) input.disabled = viaMcp;
   if (!viaMcp && mt.meta?.missing) $("#mt-error").textContent = mt.meta.missing;
 }
@@ -480,6 +487,12 @@ function mtRenderNotice() {
     const missing = /does not exist/.test(failure?.message || "");
     text = `Degraded: ${result.answer.degraded_reason}${failure ? `\n${failure.name || "Error"}${failure.code ? ` ${failure.code}` : ""}: ${failure.message}` : ""}${missing ? "\nThe index is missing: start the indexer on the Index screen, or run make index." : ""}`;
   } else if (!result.answer.results.length) [text, info] = [result.answer.algorithm === "graph" ? "No indexed paper matched a mapped patient diagnosis." : "No stored document shares a term with this journey.", true];
+  const summaries = (result.steps || []).filter((entry) => entry.step === "summary" && entry.data.status === "failed");
+  if (summaries.length) {
+    const reasons = [...new Set(summaries.map((entry) => entry.data.message))].join(" ");
+    text = [text, `Gemma could not summarize ${summaries.length} result${summaries.length === 1 ? "" : "s"}. ${reasons} Source abstracts are shown when available.`].filter(Boolean).join("\n");
+    info = false;
+  }
   box.hidden = !text;
   box.className = `notice${info ? " quiet" : ""}`;
   box.textContent = text || "";
