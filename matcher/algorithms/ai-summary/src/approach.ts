@@ -12,7 +12,6 @@ import {
   indexTable,
   type Model,
   queryText,
-  REQUEST_SIZE,
 } from "./encoder.ts";
 
 export type { Model } from "./encoder.ts";
@@ -29,6 +28,9 @@ class SemanticNotReady extends Error {
 }
 
 export { type AbstractGenerator, createAbstractGenerator } from "./abstract.ts";
+
+/** Texts in one request to the encoder: the most its worker takes (scripts/semantic.py). */
+const REQUEST_SIZE = 4;
 
 export function createSemanticApproach({
   db,

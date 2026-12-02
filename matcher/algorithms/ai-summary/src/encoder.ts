@@ -65,15 +65,11 @@ export function queryText(state: JourneyState): string {
   ].join("\n");
 }
 
-/** Maximum texts accepted per request by scripts/semantic.py. */
-export const REQUEST_SIZE = 4;
-
 export interface Encoder {
   encode(
     model: Model,
     mode: "query" | "document",
     texts: string[],
-    signal?: AbortSignal,
   ): Promise<number[][]>;
 }
 
@@ -85,7 +81,7 @@ export function createEncoder(
     throw new Error("SEMANTIC_URL must use a loopback host");
   }
   return {
-    async encode(model, mode, texts, signal) {
+    async encode(model, mode, texts) {
       const response = await fetch(endpoint, {
         method: "POST",
         redirect: "error",
@@ -98,8 +94,7 @@ export function createEncoder(
             text.slice(0, MAX_CHARACTERS).toWellFormed(),
           ),
         }),
-        signal:
-          signal ?? AbortSignal.timeout(mode === "document" ? 180_000 : 45_000),
+        signal: AbortSignal.timeout(mode === "document" ? 180_000 : 45_000),
       });
       if (!response.ok) throw new Error("Semantic encoder unavailable");
       const data = (await response.json()) as { vectors?: unknown };
