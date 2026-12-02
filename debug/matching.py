@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from common import LOCAL, MATCHER_DIR, ROOT, URL_PASSWORD, matcher_missing, mcp_port, mcp_running
-from encoder import encoder_state
+from encoder import encoder_state, summary_provider
 from indexing import matcher_environment
 
 JOURNEYS_DIR = ROOT / "patientdata"
@@ -56,6 +56,7 @@ def match_meta() -> dict[str, Any]:
         "graphs": stored_patients("graph.json"),
         "missing": matcher_missing(),
         "summary_threshold": int(os.environ.get("SUMMARY_THRESHOLD_CHARACTERS") or 2000),
+        "summary_provider": summary_provider(),
         "summary": encoder_state().get("summary"),
         "mcp": {"url": f"http://127.0.0.1:{mcp_port()}/mcp", "running": mcp_running()},
     }

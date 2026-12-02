@@ -40,9 +40,11 @@ function mtRenderSide() {
   const viaMcp = $("#mt-mcp").checked;
   $("#mt-summary-threshold").disabled = viaMcp;
   const summary = mt.meta?.summary;
-  $("#mt-summary-state").textContent = summary?.loaded && summary.model && summary.device
-    ? `Gemma ready · ${summary.model} · ${summary.device}`
-    : "Gemma readiness unconfirmed. Use the URL from the latest make debug-ai command.";
+  $("#mt-summary-state").textContent = mt.meta?.summary_provider === "gemini"
+    ? "Summaries by the Gemini API"
+    : summary?.loaded && summary.model && summary.device
+      ? `Gemma ready · ${summary.model} · ${summary.device}`
+      : "Gemma readiness unconfirmed. Use the URL from the latest make debug-ai command.";
   for (const input of document.querySelectorAll("#mt-tuning input")) input.disabled = viaMcp;
   if (!viaMcp && mt.meta?.missing) $("#mt-error").textContent = mt.meta.missing;
 }

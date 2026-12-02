@@ -32,7 +32,7 @@ def module(monkeypatch):
     module = importlib.util.module_from_spec(spec)
     monkeypatch.setitem(sys.modules, spec.name, module)
     spec.loader.exec_module(module)
-    for setting in ("SEMANTIC_URL", "SEMANTIC_DEVICE"):  # of the developer
+    for setting in ("SEMANTIC_URL", "SEMANTIC_DEVICE", "SUMMARY_PROVIDER"):  # of the developer
         monkeypatch.delenv(setting, raising=False)
     return module
 
@@ -190,6 +190,17 @@ def test_the_encoder_starts_on_a_free_port_and_reaches_the_matcher(module, encod
     }
     with pytest.raises(RuntimeError, match="already starting"):
         module.start_encoder()
+
+
+def test_the_encoder_starts_without_gemma_beside_the_gemini_api(module, monkeypatch):
+    monkeypatch.setenv("SUMMARY_PROVIDER", "gemini")
+    monkeypatch.setattr(part("encoder").subprocess, "Popen", Process)
+    monkeypatch.setattr(module.threading, "Thread", Thread)
+    monkeypatch.setattr(part("encoder"), "encoder_health", lambda url: None)
+    module.start_encoder()
+    arguments = part("encoder").ENCODER.process.arguments
+    assert arguments[:5] == ["uv", "run", "--locked", "scripts/semantic.py", "--prepare"]
+    assert "--summaries" not in arguments
 
 
 def test_the_encoder_does_not_start_where_it_could_not_be_stopped(module, monkeypatch):

@@ -67,6 +67,11 @@ def encoder_device() -> str:
     return device
 
 
+def summary_provider() -> str:
+    """Who writes the matcher's summaries: the encoder (`local`) or the Gemini API."""
+    return os.environ.get("SUMMARY_PROVIDER") or "local"
+
+
 def encoder_health(url: str) -> dict[str, Any] | None:
     """What the encoder at `url` says of itself, or None if none answers there."""
     if urlsplit(url).hostname not in LOOPBACK:
@@ -164,7 +169,8 @@ def start_encoder() -> dict[str, Any]:
                     "--locked",
                     "scripts/semantic.py",
                     "--prepare",
-                    "--summaries",
+                    # Gemma only where it writes the summaries: not beside the Gemini API.
+                    *(["--summaries"] if summary_provider() == "local" else []),
                     "--device",
                     device,
                     "--port",
