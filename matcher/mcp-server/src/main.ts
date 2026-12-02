@@ -26,23 +26,34 @@ const approaches = createApproaches({
   db: pool,
   downloader,
 });
+// `node src/main.ts explain` answers the one `match_journey` request on stdin with the steps
+// of the match, `node src/main.ts get_source` the one `get_source` request; both without a
+// server. The debug UI runs them (debug/README.md).
+const command = process.argv[2];
+const once = command === "explain" || command === "get_source";
+// Such a command has no next request that could get a summary written after its answer: it
+// waits for the summaries, as long as the debug UI allows (MATCH_TIMEOUT in debug/matching.py),
+// and ends one that is still being written.
+const ONCE_SUMMARY_WAIT_MS = 180_000;
+const answered = new AbortController();
+// Without a generator the server writes no summaries.
+const generator = createAbstractGenerator();
 const service = createMatchService(
   [...approaches, ...createFusions(approaches)],
   createDocumentStore(pool),
   undefined,
-  createDocumentSummarizer({
-    store: createSummaryStore(pool),
-    downloader,
-    generator: createAbstractGenerator(),
-  }),
+  generator &&
+    createDocumentSummarizer({
+      store: createSummaryStore(pool),
+      downloader,
+      generator,
+      signal: once ? answered.signal : undefined,
+    }),
   Number(process.env.SUMMARY_THRESHOLD_CHARACTERS || 2_000),
+  once ? ONCE_SUMMARY_WAIT_MS : undefined,
 );
 
-const command = process.argv[2];
-if (command === "explain" || command === "get_source") {
-  // `node src/main.ts explain` answers the one `match_journey` request on stdin with the steps
-  // of the match, `node src/main.ts get_source` the one `get_source` request; both without a
-  // server. The debug UI runs them (debug/README.md).
+if (once) {
   try {
     const request: unknown = JSON.parse(await text(process.stdin));
     const answer =
@@ -51,6 +62,7 @@ if (command === "explain" || command === "get_source") {
         : await explainSource(service, request);
     console.log(JSON.stringify(answer));
   } finally {
+    answered.abort();
     await pool.end();
   }
 } else {

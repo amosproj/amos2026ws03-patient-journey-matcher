@@ -377,10 +377,7 @@ test.each([1000, 3000])(
       documents[0].summary,
       "Abstract AI summarized: Selected sentences.",
     ]);
-    expect(select).toHaveBeenCalledExactlyOnceWith(
-      documents[1],
-      expect.any(AbortSignal),
-    );
+    expect(select).toHaveBeenCalledExactlyOnceWith(documents[1]);
   },
 );
 
@@ -426,6 +423,82 @@ test("traces summary failures and retries failed generation instead of caching t
     }),
   );
   expect(JSON.stringify(trace.mock.calls)).not.toContain("PRIVATE_MARKER");
+});
+
+test("answers when the time for summaries is over, and the summary being written goes on", async () => {
+  const documents = ["pubmed:1", "pubmed:2"].map((id) => ({
+    ...document(id),
+    summary: "Long source abstract.".repeat(150),
+  }));
+  let fail = (_error: Error) => {};
+  const summarize = vi.fn().mockReturnValueOnce(
+    new Promise<string>((_resolve, reject) => {
+      fail = reject;
+    }),
+  );
+  const approach = keyword(
+    documents.map((doc) => ({ documentId: doc.id, score: 1 })),
+  );
+  const service = createMatchService(
+    [approach],
+    { ...store([]), getDocuments: async () => documents },
+    undefined,
+    summarize,
+    2000,
+    20,
+  );
+  const request = { journey, algorithm: "keyword" as const, limit: 2 };
+  const first = await service.matchJourney(request);
+  expect(first.results.map((item) => item.summary)).toEqual(
+    documents.map((doc) => doc.summary),
+  );
+  // The first was being written when the time ended; the second was not started.
+  expect(summarize).toHaveBeenCalledExactlyOnceWith(documents[0]);
+  // An error of the summary that went on is logged, without its text, and stops nothing.
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  try {
+    fail(new Error("PRIVATE_MARKER"));
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(log).toHaveBeenCalledExactlyOnceWith("Gemma summary failed");
+  } finally {
+    log.mockRestore();
+  }
+  // Not kept as the answer of the next five minutes: by then the summaries may be stored.
+  summarize.mockResolvedValue("Written meanwhile.");
+  const second = await service.matchJourney(request);
+  expect(second.results.map((item) => item.summary)).toEqual([
+    "Abstract AI summarized: Written meanwhile.",
+    "Abstract AI summarized: Written meanwhile.",
+  ]);
+  expect(approach.matcher.match).toHaveBeenCalledTimes(2);
+});
+
+test("keeps the answer when the summarizer has no summary and reports no failure", async () => {
+  const doc = {
+    ...document("pubmed:1"),
+    summary: "Long source abstract.".repeat(150),
+  };
+  // What the summarizer answers for a failure that it does not repeat yet.
+  const summarize = vi.fn().mockResolvedValue(undefined);
+  const approach = keyword([{ documentId: doc.id, score: 1 }]);
+  const service = createMatchService(
+    [approach],
+    { ...store([]), getDocuments: async () => [doc] },
+    undefined,
+    summarize,
+  );
+  const request = { journey, algorithm: "keyword" as const, limit: 1 };
+  const first = await service.matchJourney(request);
+  expect(first.results[0].summary).toBe(doc.summary);
+  expect(await service.matchJourney(request)).toBe(first);
+  expect(approach.matcher.match).toHaveBeenCalledTimes(1);
+  const trace = vi.fn();
+  await service.matchJourney(request, { trace });
+  expect(trace).toHaveBeenCalledWith("summary", {
+    source_id: doc.id,
+    status: "no_summary",
+    threshold: 2000,
+  });
 });
 
 test.each([0, -1, 1.5, NaN, Infinity, Number.MAX_SAFE_INTEGER + 1])(
