@@ -1,7 +1,7 @@
 .PHONY: build test start debug sbom db seed index benchmark-graph transcribe graph
 
 PORT ?= 8765
-export SEMANTIC_MODEL SEMANTIC_MODELS SEMANTIC_URL SEMANTIC_DEVICE SUMMARY_URL SUMMARY_MODEL SUMMARY_DEVICE SUMMARY_PROVIDER GEMINI_API_KEY GEMINI_MODEL SUMMARY_THRESHOLD_CHARACTERS
+export SEMANTIC_MODEL SEMANTIC_MODELS SEMANTIC_URL SEMANTIC_DEVICE SUMMARY_URL SUMMARY_MODEL SUMMARY_DEVICE SUMMARY_PROVIDER GEMINI_MODEL SUMMARY_THRESHOLD_CHARACTERS
 
 # With the root .env, `make test` runs the database tests against the database from `make db`
 # instead of skipping them, and `make seed`, `make index`, `make transcribe` and `make start` use
@@ -11,6 +11,12 @@ include .env
 LOCAL_DATABASE_URL := postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@127.0.0.1:$(or $(POSTGRES_PORT),5432)/$(POSTGRES_DB)
 export TEST_DATABASE_URL ?= $(LOCAL_DATABASE_URL)
 seed index benchmark-graph transcribe start debug-ai index-ai start-ai: export DATABASE_URL ?= $(LOCAL_DATABASE_URL)
+endif
+
+# Only if it is set: make passes an exported variable that is not set as an empty one, and
+# `make graph` would then not read the key from its own .env.
+ifdef GEMINI_API_KEY
+export GEMINI_API_KEY
 endif
 
 build:
