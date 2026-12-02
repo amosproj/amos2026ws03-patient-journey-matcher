@@ -367,5 +367,63 @@ describe.skipIf(!testDatabaseUrl())(
       );
       expect(stored.rows).toHaveLength(9);
     });
+
+    // `DELETE FROM transcripts` is the documented way to have the audio read again.
+    test("keeps indexing when deleted transcripts move the version of a document back", async () => {
+      const db = database.pool;
+      await db.query(`
+        INSERT INTO documents (id, source, native_id, content_type, title, canonical_url, retrieved_at, changed_at)
+        VALUES ('podcast:1', 'podcast', '1', 'podcast_episode', 'Alpha', 'https://example.org', now(), now() - interval '2 days');
+        INSERT INTO transcripts (document_id, url, status, text, model, read_at)
+        VALUES ('podcast:1', 'https://example.org/a.mp3', 'ok', 'Text.', 'tiny', now() - interval '1 day')`);
+      const index = () =>
+        createSemanticApproach({
+          db,
+          model: "qwen",
+          encoder: { encode },
+        }).indexer.index(() => {});
+      await index();
+      await db.query("DELETE FROM transcripts");
+      await index();
+      const { rows } = await db.query(
+        `SELECT i.document_changed_at = date_trunc('milliseconds', d.changed_at) AS current
+         FROM ${indexTable("qwen")} AS i JOIN documents AS d ON d.id = i.document_id
+         WHERE d.id = 'podcast:1'`,
+      );
+      expect(rows).toEqual([{ current: true }]);
+    });
+
+    test("does not store a document with the version it had before it changed", async () => {
+      await database.pool.query(
+        "UPDATE documents SET title = 'Alpha', changed_at = now() WHERE id = 'pubmed:b'",
+      );
+      const stored: (number | null)[] = [];
+      const db: Queryable = {
+        async query(text, values) {
+          const result = await database.pool.query(text, values);
+          // The statement that stores the vectors of one request.
+          if (text.includes("unnest(")) stored.push(result.rowCount);
+          return result;
+        },
+      };
+      await createSemanticApproach({
+        db,
+        model: "qwen",
+        encoder: {
+          encode: async (_model, _mode, texts) => {
+            // The document changes while its first version is encoded; a second later, so that
+            // the two versions differ in milliseconds on any machine.
+            if (stored.length === 0) {
+              await database.pool.query(
+                "UPDATE documents SET title = 'Beta', changed_at = now() + interval '1 second' WHERE id = 'pubmed:b'",
+              );
+            }
+            return texts.map(() => vector(0));
+          },
+        },
+      }).indexer.index(() => {});
+      // Not with the version read first: it is passed again and stored with the new one.
+      expect(stored).toEqual([0, 1]);
+    });
   },
 );

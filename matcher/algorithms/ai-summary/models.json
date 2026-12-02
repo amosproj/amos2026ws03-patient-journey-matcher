@@ -1,0 +1,10 @@
+{
+  "default": "gemma-4-E2B-it-qat-q4_0",
+  "models": {
+    "gemma-4-E2B-it-qat-q4_0": {
+      "repository": "google/gemma-4-E2B-it-qat-q4_0-gguf",
+      "revision": "675cff42a74c774d6cb76f76d8eacb49b48c9b93",
+      "file": "gemma-4-E2B_q4_0-it.gguf"
+    }
+  }
+}

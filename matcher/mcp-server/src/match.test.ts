@@ -1,6 +1,7 @@
 import type { Hit, Matcher } from "@matcher/core";
 import type { DocumentRow, DocumentStore } from "@matcher/db";
 import { expect, test, vi } from "vitest";
+import { matchResultSchema } from "./contract.ts";
 import { createMatchService } from "./match.ts";
 
 const RETRIEVED = new Date("2026-11-01T12:00:00Z");
@@ -292,5 +293,219 @@ test.each([
     } finally {
       log.mockRestore();
     }
+  },
+);
+
+test("generates abstracts for missing or oversized match results and keeps hits on failure", async () => {
+  const summaries = [
+    null,
+    "   ",
+    "a".repeat(2000),
+    "b".repeat(2001),
+    "c".repeat(2500),
+    "d".repeat(5001),
+  ];
+  const documents = summaries.map((summary, i) => ({
+    ...document(`pubmed:${i}`),
+    summary,
+  }));
+  const approach = keyword(
+    documents.map((doc) => ({ documentId: doc.id, score: 1 })),
+  );
+  const select = vi.fn(async (document: DocumentRow) => {
+    if (!document.summary?.trim()) return "Abstract from full text.";
+    if (document.summary === summaries[3]) return "Generated abstract.";
+    throw new Error("generator offline");
+  });
+  const service = createMatchService(
+    [approach],
+    {
+      ...store([]),
+      getDocuments: async () => documents,
+      getDocument: async () => documents[3],
+    },
+    0,
+    select,
+  );
+  const source = await service.getSource(documents[3].id);
+  expect(source.summary).toEqual(summaries[3]);
+  expect(select).not.toHaveBeenCalled();
+  const answer = await service.matchJourney({
+    journey,
+    algorithm: "keyword",
+    limit: 6,
+  });
+  expect(answer.degraded).toBe(false);
+  expect(matchResultSchema.parse(answer)).toEqual(answer);
+  expect(answer.results.map((item) => item.summary)).toEqual([
+    "Abstract AI generated from full text: Abstract from full text.",
+    "Abstract AI generated from full text: Abstract from full text.",
+    summaries[2],
+    "Abstract AI summarized: Generated abstract.",
+    summaries[4],
+    `${"d".repeat(4999)}…`,
+  ]);
+  expect(answer.results.map((item) => item.source_id)).toEqual(
+    documents.map((doc) => doc.id),
+  );
+  expect(select.mock.calls.map(([document]) => document.summary)).toEqual(
+    summaries.filter((_, i) => i !== 2),
+  );
+});
+
+test.each([1000, 3000])(
+  "uses the configured summary threshold of %i characters",
+  async (threshold) => {
+    const documents = [
+      { ...document("pubmed:1"), summary: "a".repeat(threshold) },
+      { ...document("pubmed:2"), summary: "b".repeat(threshold + 1) },
+    ];
+    const select = vi.fn().mockResolvedValue("Selected sentences.");
+    const service = createMatchService(
+      [keyword(documents.map((doc) => ({ documentId: doc.id, score: 1 })))],
+      { ...store([]), getDocuments: async () => documents },
+      0,
+      select,
+      threshold,
+    );
+    const answer = await service.matchJourney({
+      journey,
+      algorithm: "keyword",
+      limit: 2,
+    });
+    expect(answer.results.map((item) => item.summary)).toEqual([
+      documents[0].summary,
+      "Abstract AI summarized: Selected sentences.",
+    ]);
+    expect(select).toHaveBeenCalledExactlyOnceWith(documents[1]);
+  },
+);
+
+test("traces summary failures and retries failed generation instead of caching the source fallback", async () => {
+  const doc = {
+    ...document("pubmed:1"),
+    summary: "Long source abstract.".repeat(150),
+  };
+  const generate = vi
+    .fn()
+    .mockRejectedValueOnce(
+      Object.assign(
+        new Error("The worker does not support Gemma summaries (HTTP 404)."),
+        { code: "SUMMARY_GENERATION_FAILED" },
+      ),
+    )
+    .mockResolvedValue("Generated on retry.");
+  const service = createMatchService(
+    [keyword([{ documentId: doc.id, score: 1 }])],
+    { ...store([]), getDocuments: async () => [doc] },
+    undefined,
+    generate,
+  );
+  const request = { journey, algorithm: "keyword" as const, limit: 1 };
+  const first = await service.matchJourney(request);
+  expect(first.results[0].summary).toBe(doc.summary);
+  const second = await service.matchJourney(request);
+  expect(second.results[0].summary).toBe(
+    "Abstract AI summarized: Generated on retry.",
+  );
+  expect(generate).toHaveBeenCalledTimes(2);
+
+  const trace = vi.fn();
+  generate.mockRejectedValueOnce(new Error("PRIVATE_MARKER"));
+  await service.matchJourney(request, { trace });
+  expect(trace).toHaveBeenCalledWith(
+    "summary",
+    expect.objectContaining({
+      source_id: doc.id,
+      status: "failed",
+      message: "Gemma summary generation or storage failed.",
+      threshold: 2000,
+    }),
+  );
+  expect(JSON.stringify(trace.mock.calls)).not.toContain("PRIVATE_MARKER");
+});
+
+test("answers when the time for summaries is over, and the summary being written goes on", async () => {
+  const documents = ["pubmed:1", "pubmed:2"].map((id) => ({
+    ...document(id),
+    summary: "Long source abstract.".repeat(150),
+  }));
+  let fail = (_error: Error) => {};
+  const summarize = vi.fn().mockReturnValueOnce(
+    new Promise<string>((_resolve, reject) => {
+      fail = reject;
+    }),
+  );
+  const approach = keyword(
+    documents.map((doc) => ({ documentId: doc.id, score: 1 })),
+  );
+  const service = createMatchService(
+    [approach],
+    { ...store([]), getDocuments: async () => documents },
+    undefined,
+    summarize,
+    2000,
+    20,
+  );
+  const request = { journey, algorithm: "keyword" as const, limit: 2 };
+  const first = await service.matchJourney(request);
+  expect(first.results.map((item) => item.summary)).toEqual(
+    documents.map((doc) => doc.summary),
+  );
+  // The first was being written when the time ended; the second was not started.
+  expect(summarize).toHaveBeenCalledExactlyOnceWith(documents[0]);
+  // An error of the summary that went on is logged, without its text, and stops nothing.
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  try {
+    fail(new Error("PRIVATE_MARKER"));
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(log).toHaveBeenCalledExactlyOnceWith("Gemma summary failed");
+  } finally {
+    log.mockRestore();
+  }
+  // Not kept as the answer of the next five minutes: by then the summaries may be stored.
+  summarize.mockResolvedValue("Written meanwhile.");
+  const second = await service.matchJourney(request);
+  expect(second.results.map((item) => item.summary)).toEqual([
+    "Abstract AI summarized: Written meanwhile.",
+    "Abstract AI summarized: Written meanwhile.",
+  ]);
+  expect(approach.matcher.match).toHaveBeenCalledTimes(2);
+});
+
+test("keeps the answer when the summarizer has no summary and reports no failure", async () => {
+  const doc = {
+    ...document("pubmed:1"),
+    summary: "Long source abstract.".repeat(150),
+  };
+  // What the summarizer answers for a failure that it does not repeat yet.
+  const summarize = vi.fn().mockResolvedValue(undefined);
+  const approach = keyword([{ documentId: doc.id, score: 1 }]);
+  const service = createMatchService(
+    [approach],
+    { ...store([]), getDocuments: async () => [doc] },
+    undefined,
+    summarize,
+  );
+  const request = { journey, algorithm: "keyword" as const, limit: 1 };
+  const first = await service.matchJourney(request);
+  expect(first.results[0].summary).toBe(doc.summary);
+  expect(await service.matchJourney(request)).toBe(first);
+  expect(approach.matcher.match).toHaveBeenCalledTimes(1);
+  const trace = vi.fn();
+  await service.matchJourney(request, { trace });
+  expect(trace).toHaveBeenCalledWith("summary", {
+    source_id: doc.id,
+    status: "no_summary",
+    threshold: 2000,
+  });
+});
+
+test.each([0, -1, 1.5, NaN, Infinity, Number.MAX_SAFE_INTEGER + 1])(
+  "rejects invalid summary threshold %s",
+  (threshold) => {
+    expect(() =>
+      createMatchService([], store([]), 0, undefined, threshold),
+    ).toThrow("SUMMARY_THRESHOLD_CHARACTERS");
   },
 );

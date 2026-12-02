@@ -32,7 +32,7 @@ def module(monkeypatch):
     module = importlib.util.module_from_spec(spec)
     monkeypatch.setitem(sys.modules, spec.name, module)
     spec.loader.exec_module(module)
-    for setting in ("SEMANTIC_URL", "SEMANTIC_DEVICE"):  # of the developer
+    for setting in ("SEMANTIC_URL", "SEMANTIC_DEVICE", "SUMMARY_PROVIDER"):  # of the developer
         monkeypatch.delenv(setting, raising=False)
     return module
 
@@ -173,7 +173,7 @@ def test_the_encoder_starts_on_a_free_port_and_reaches_the_matcher(module, encod
     process = part("encoder").ENCODER.process
     port = int(process.arguments[-1])
     assert process.arguments == [
-        "uv", "run", "--locked", "scripts/semantic.py", "--prepare",
+        "uv", "run", "--locked", "scripts/semantic.py", "--prepare", "--summaries",
         "--device", "cpu", "--port", str(port),
     ]  # fmt: skip
     assert port != encoder.taken
@@ -190,6 +190,26 @@ def test_the_encoder_starts_on_a_free_port_and_reaches_the_matcher(module, encod
     }
     with pytest.raises(RuntimeError, match="already starting"):
         module.start_encoder()
+
+
+def test_the_encoder_starts_without_gemma_beside_the_gemini_api(module, monkeypatch):
+    monkeypatch.setenv("SUMMARY_PROVIDER", "gemini")
+    monkeypatch.setattr(part("encoder").subprocess, "Popen", Process)
+    monkeypatch.setattr(module.threading, "Thread", Thread)
+    monkeypatch.setattr(part("encoder"), "encoder_health", lambda url: None)
+    module.start_encoder()
+    arguments = part("encoder").ENCODER.process.arguments
+    assert arguments[:5] == ["uv", "run", "--locked", "scripts/semantic.py", "--prepare"]
+    assert "--summaries" not in arguments
+
+
+def test_the_encoder_does_not_start_where_it_could_not_be_stopped(module, monkeypatch):
+    started = Mock()
+    monkeypatch.setattr(part("encoder").subprocess, "Popen", started)
+    monkeypatch.delattr(part("encoder").os, "killpg")  # Windows has no process groups
+    with pytest.raises(RuntimeError, match="Linux, macOS or WSL"):
+        module.start_encoder()
+    started.assert_not_called()
 
 
 def test_a_stop_ends_the_process_group_but_not_during_an_ai_index_run(module, encoder):
@@ -220,3 +240,31 @@ def test_the_encoder_of_another_command_shows_but_stays(module, monkeypatch):
         module.start_encoder()
     with pytest.raises(RuntimeError, match="started no encoder"):
         module.stop_encoder()
+
+
+def test_match_summary_threshold_is_passed_as_environment_configuration(module, monkeypatch):
+    matching = part("matching")
+    monkeypatch.setattr(matching, "matcher_environment", lambda: {"PATH": "/bin"})
+    run = Mock(return_value=SimpleNamespace(stdout='{"answer": {}}', returncode=0))
+    monkeypatch.setattr(matching.subprocess, "run", run)
+    request = {"journey": {"patient_id": "demo"}, "algorithm": "keyword"}
+    matching.match({"request": request, "summary_threshold": 3000})
+    assert run.call_args.kwargs["env"]["SUMMARY_THRESHOLD_CHARACTERS"] == "3000"
+    assert run.call_args.kwargs["input"] == matching.json.dumps(request)
+
+
+@pytest.mark.parametrize("threshold", [0, -1, 1.5, True, "2000", 2**53])
+def test_match_rejects_invalid_summary_threshold(module, monkeypatch, threshold):
+    matching = part("matching")
+    monkeypatch.setattr(matching, "matcher_environment", lambda: {})
+    with pytest.raises(ValueError, match="Summary threshold"):
+        matching.match({"request": {"algorithm": "keyword"}, "summary_threshold": threshold})
+
+
+def test_mcp_matches_use_server_configuration(module, monkeypatch):
+    matching = part("matching")
+    call = Mock(return_value={"answer": {}})
+    monkeypatch.setattr(matching, "call_mcp", call)
+    request = {"journey": {"patient_id": "demo"}, "algorithm": "keyword"}
+    matching.match({"request": request, "via": "mcp", "summary_threshold": 3000})
+    call.assert_called_once_with("match_journey", request)

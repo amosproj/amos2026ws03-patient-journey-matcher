@@ -3,10 +3,12 @@ reaches the model, that its pins are the matcher's, and how it starts and stops 
 
 import contextlib
 import importlib.util
+import json
 import re
 import signal
 import socket
 import sys
+from io import BytesIO
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -122,6 +124,101 @@ def test_the_pins_are_those_of_the_matcher(worker):
     assert f"maxTokens: {worker.MAX_TOKENS}," in matcher
 
 
+def test_health_reports_the_loaded_summary_model(worker, monkeypatch):
+    monkeypatch.delitem(sys.modules, "summarize", raising=False)
+    assert worker.worker_configuration()["summary"] is None
+    model = SimpleNamespace(
+        MODEL="gemma-4-E2B-it-qat-q4_0",
+        DEVICE="cpu",
+        REPOSITORY="pinned-model",
+        REVISION="revision",
+        LOADED=None,
+    )
+    monkeypatch.setitem(sys.modules, "summarize", model)
+    assert worker.worker_configuration()["summary"]["loaded"] is False
+    model.LOADED = (object(), object())
+    assert worker.worker_configuration()["summary"] == {
+        "model": "gemma-4-E2B-it-qat-q4_0",
+        "device": "cpu",
+        "repository": "pinned-model",
+        "revision": "revision",
+        "loaded": True,
+    }
+
+
+def test_summary_endpoint_dispatches_to_gemma_without_changing_the_encoder(worker, monkeypatch):
+    seen = []
+    generator = SimpleNamespace(
+        DEVICE=None,
+        summarize=lambda body: seen.append(body) or {"summary": "Generated abstract."},
+    )
+    monkeypatch.setitem(sys.modules, "summarize", generator)
+    data = json.dumps({"text": "Source paper", "source": "full_text"}).encode()
+    statuses, headers = [], {}
+    handler = SimpleNamespace(
+        path="/summarize",
+        headers={"Content-Length": str(len(data))},
+        rfile=BytesIO(data),
+        wfile=BytesIO(),
+        send_response=statuses.append,
+        send_header=headers.__setitem__,
+        end_headers=lambda: None,
+    )
+    worker.Handler.do_POST(handler)
+    assert statuses == [200]
+    assert headers["Content-Type"] == "application/json"
+    assert json.loads(handler.wfile.getvalue()) == {"summary": "Generated abstract."}
+    assert seen == [{"text": "Source paper", "source": "full_text"}]
+    assert generator.DEVICE is None
+
+
+@pytest.mark.parametrize(
+    ("path", "flag"), [("/summarize", "--summaries"), ("/encode", "--download")]
+)
+def test_a_model_that_is_not_downloaded_is_no_invalid_request(worker, monkeypatch, path, flag):
+    class NotInTheCache(FileNotFoundError, ValueError):
+        """Like huggingface-hub's LocalEntryNotFoundError."""
+
+    assert failed_request(worker, monkeypatch, path, NotInTheCache) == [
+        (503, f"Model not downloaded: run scripts/semantic.py with {flag}")
+    ]
+
+
+def test_an_answer_the_model_got_wrong_is_told_apart_from_a_model_that_cannot_run(
+    worker, monkeypatch
+):
+    class NoSummary(RuntimeError):
+        """Like the one of scripts/summarize.py."""
+
+    failure = failed_request(worker, monkeypatch, "/summarize", NoSummary, NoSummary)
+    assert failure == [(503, "The model wrote no valid summary")]
+    # Any other error can hold the text of the request: its message stays here.
+    ((code, message),) = failed_request(
+        worker, monkeypatch, "/summarize", RuntimeError("PRIVATE_MARKER"), NoSummary
+    )
+    assert code == 503 and "PRIVATE_MARKER" not in message
+
+
+def failed_request(worker, monkeypatch, path, error, no_summary=()):
+    """What the worker answers when the model behind `path` raises `error`."""
+
+    def fail(body):
+        raise error
+
+    generator = SimpleNamespace(summarize=fail, NoSummary=no_summary)
+    monkeypatch.setitem(sys.modules, "summarize", generator)
+    monkeypatch.setattr(worker, "encode", fail)
+    errors = []
+    handler = SimpleNamespace(
+        path=path,
+        headers={"Content-Length": "2"},
+        rfile=BytesIO(b"{}"),
+        send_error=lambda *answer: errors.append(answer),
+    )
+    worker.Handler.do_POST(handler)
+    return errors
+
+
 @pytest.fixture
 def programs(worker, monkeypatch):
     """Runs `run_application` without starting or stopping anything: the programs it starts are
@@ -155,7 +252,8 @@ def programs(worker, monkeypatch):
     monkeypatch.setattr(worker.subprocess, "Popen", Program)
     monkeypatch.setattr(worker, "health", lambda port: worker.worker_configuration())
     monkeypatch.setenv("DATABASE_URL", "postgresql://user@127.0.0.1/database")
-    for setting in ("SEMANTIC_MODEL", "SEMANTIC_MODELS", "SEMANTIC_URL"):  # of the developer
+    # Of the developer.
+    for setting in ("SEMANTIC_MODEL", "SEMANTIC_MODELS", "SEMANTIC_URL", "SUMMARY_PROVIDER"):
         monkeypatch.delenv(setting, raising=False)
     return record
 
@@ -187,3 +285,44 @@ def test_a_signal_or_a_closed_terminal_stops_what_the_command_started(worker, pr
     for handler in programs.signals.values():
         with pytest.raises(KeyboardInterrupt):
             handler(signal.SIGHUP, None)
+
+
+@pytest.mark.parametrize("command", ["start", "debug"])
+def test_a_command_ends_when_its_encoder_ends(worker, programs, monkeypatch, command):
+    def encoder_ends(seconds):  # crashed or killed while the command waits
+        programs.started[0].running = False
+
+    monkeypatch.setattr(worker.time, "sleep", encoder_ends)
+    with pytest.raises(RuntimeError, match="encoder ended"):
+        worker.run_application(command, 8765)
+    others = [program.pid for program in programs.started[1:]]
+    assert sorted(programs.stopped) == others  # the MCP server, and the debug UI
+
+
+@pytest.mark.parametrize(
+    ("command", "provider", "loaded"),
+    [
+        ("start", None, True),
+        ("debug", "local", True),
+        ("index", None, False),  # the index needs only the encoders
+        ("start", "gemini", False),  # the Gemini API writes the summaries
+    ],
+)
+def test_gemma_is_loaded_only_where_it_writes_the_summaries(
+    worker, programs, monkeypatch, command, provider, loaded
+):
+    if provider:
+        monkeypatch.setenv("SUMMARY_PROVIDER", provider)
+    # The command waits for its programs: let the first one end.
+    monkeypatch.setattr(
+        worker.time, "sleep", lambda seconds: setattr(programs.started[1], "running", False)
+    )
+    assert worker.run_application(command, 8765) == 0
+    assert ("--summaries" in programs.started[0].arguments) is loaded
+
+
+def test_windows_gets_a_reason_and_nothing_starts(worker, programs, monkeypatch):
+    monkeypatch.delattr(worker.os, "killpg")  # Windows has no process groups
+    with pytest.raises(RuntimeError, match="Linux, macOS or WSL"):
+        worker.run_application("index", 8765)
+    assert programs.started == []

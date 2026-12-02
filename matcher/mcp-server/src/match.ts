@@ -5,11 +5,18 @@ import type { MatchResult } from "./contract.ts";
 import { journeyState } from "./journey.ts";
 import { type MatchService, ToolError, withSqlState } from "./server.ts";
 import { toSourceDownloads, toSourceReference } from "./sources.ts";
+import type { SummarizeDocument } from "./summaries.ts";
 
 // The same request within five minutes gets the same answer without a search; degraded answers
 // are not kept.
 const CACHE_MS = 300_000;
 const CACHE_SIZE = 200;
+// How long an answer waits for all its summaries: less than the 60 s after which a client of the
+// MCP SDK gives up by default. A summary that is not ready by then is still finished and
+// stored, so the next answer has it.
+const SUMMARY_WAIT_MS = 45_000;
+/** Instead of a summary: the answer stopped waiting for it. */
+const LATE = Symbol("late");
 
 /** Why `name` found nothing, for `degraded_reason`; SQLSTATE 57014 is the statement timeout. */
 function failure(name: string, error: unknown): string {
@@ -27,7 +34,15 @@ export function createMatchService(
   approaches: readonly Pick<Approach, "name" | "matcher">[],
   store: DocumentStore,
   cacheMs = CACHE_MS,
+  summarize?: SummarizeDocument,
+  summaryThreshold = 2_000,
+  summaryWaitMs = SUMMARY_WAIT_MS,
 ): MatchService {
+  if (!Number.isSafeInteger(summaryThreshold) || summaryThreshold < 1) {
+    throw new Error(
+      "SUMMARY_THRESHOLD_CHARACTERS must be a positive safe integer",
+    );
+  }
   const byAlgorithm = new Map(
     approaches.map(({ name, matcher }) => [name, matcher]),
   );
@@ -89,13 +104,24 @@ export function createMatchService(
         const documents = await store.getDocuments(
           hits.map((hit) => hit.documentId),
         );
+        let summaryFailed = false;
         const result: MatchResult = {
           ...answer,
-          results: results(hits, documents),
+          results: await results(
+            hits,
+            documents,
+            summaryThreshold,
+            summaryWaitMs,
+            summarize,
+            (data) => {
+              if (data.status === "failed") summaryFailed = true;
+              debug.trace?.("summary", data);
+            },
+          ),
           degraded: missing.length > 0,
           ...(missing.length > 0 && { degraded_reason: missing.join(" ") }),
         };
-        if (key !== undefined && !result.degraded) {
+        if (key !== undefined && !result.degraded && !summaryFailed) {
           cache.delete(key);
           cache.set(key, { expires: Date.now() + cacheMs, answer: result });
           if (cache.size > CACHE_SIZE)
@@ -129,17 +155,87 @@ export function createMatchService(
   };
 }
 
+function logSummaryFailure(error: unknown): void {
+  console.error(withSqlState("Gemma summary failed", error));
+}
+
 /** The hits as tool results, in the order of `documents`: hits whose document is gone drop out. */
-function results(
+async function results(
   hits: readonly Hit[],
   documents: readonly DocumentRow[],
-): MatchResult["results"] {
+  summaryThreshold: number,
+  summaryWaitMs: number,
+  summarize?: SummarizeDocument,
+  trace?: (data: {
+    source_id: string;
+    status: string;
+    message?: string;
+    threshold: number;
+  }) => void,
+): Promise<MatchResult["results"]> {
   const byId = new Map(hits.map((hit) => [hit.documentId, hit]));
-  return documents.map((document, index) => ({
-    ...toSourceReference(document),
-    rank: index + 1,
-    score: byId.get(document.id)?.score,
-    matched_terms: byId.get(document.id)?.matchedTerms,
-    explanation: byId.get(document.id)?.explanation,
-  }));
+  const items: MatchResult["results"] = [];
+  // One time budget for all abstracts in this answer.
+  const deadline = AbortSignal.timeout(summaryWaitMs);
+  const late = new Promise<typeof LATE>((resolve) =>
+    deadline.addEventListener("abort", () => resolve(LATE), { once: true }),
+  );
+  for (const document of documents) {
+    const item: MatchResult["results"][number] = {
+      ...toSourceReference(document),
+      rank: items.length + 1,
+      score: byId.get(document.id)?.score,
+      matched_terms: byId.get(document.id)?.matchedTerms,
+      explanation: byId.get(document.id)?.explanation,
+    };
+    const abstract = document.summary;
+    if (!abstract?.trim()) {
+      delete item.summary;
+    }
+    const report = (status: string, message?: string) =>
+      trace?.({
+        source_id: document.id,
+        status,
+        ...(message !== undefined && { message }),
+        threshold: summaryThreshold,
+      });
+    if (abstract?.trim() && abstract.length <= summaryThreshold) {
+      report("original");
+    } else if (summarize) {
+      let work: Promise<string | undefined> | undefined;
+      try {
+        // After the deadline no summary is started.
+        if (!deadline.aborted) work = summarize(document);
+        const generated = work ? await Promise.race([work, late]) : LATE;
+        if (generated === LATE) {
+          // The summary that is being written goes on; an error of it is logged like any other.
+          work?.catch(logSummaryFailure);
+          report(
+            "failed",
+            "Gemma summarization exceeded the request time limit.",
+          );
+        } else {
+          if (generated) {
+            item.summary = abstract?.trim()
+              ? `Abstract AI summarized: ${generated}`
+              : `Abstract AI generated from full text: ${generated}`;
+          }
+          // None: no full text to read, or a failure that is not repeated yet.
+          report(generated ? "generated" : "no_summary");
+        }
+      } catch (error) {
+        const known = error as { code?: unknown; message?: unknown } | null;
+        logSummaryFailure(error);
+        report(
+          "failed",
+          known?.code === "SUMMARY_GENERATION_FAILED" &&
+            typeof known.message === "string"
+            ? known.message
+            : "Gemma summary generation or storage failed.",
+        );
+      }
+    }
+    items.push(item);
+  }
+  return items;
 }

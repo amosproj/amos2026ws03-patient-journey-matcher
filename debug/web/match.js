@@ -18,7 +18,11 @@ async function mtShow() {
   try {
     const first = !mt.meta;
     mt.meta = await api("/api/match/meta");
+    if (mt.meta.summary_threshold == null) {
+      throw new Error("This debug server predates Gemma summaries. Open the URL printed by the latest make debug-ai command.");
+    }
     if (first) {
+      $("#mt-summary-threshold").value = mt.meta.summary_threshold;
       $("#mt-journey").replaceChildren(
         ...[...new Set([...mt.meta.journeys, ...mt.meta.graphs])].map((id) => h("option", { value: id }, id === "demo" ? "demo-1 (timeline example)" : id)),
         h("option", { value: "", disabled: true }, "Edited or opened"));
@@ -34,6 +38,13 @@ function mtRenderSide() {
   const mcp = mt.meta?.mcp;
   $("#mt-mcp-state").textContent = mcp ? `${mcp.url}: ${mcp.running ? "running" : "not running, start it with make start"}` : "";
   const viaMcp = $("#mt-mcp").checked;
+  $("#mt-summary-threshold").disabled = viaMcp;
+  const summary = mt.meta?.summary;
+  $("#mt-summary-state").textContent = mt.meta?.summary_provider === "gemini"
+    ? "Summaries by the Gemini API"
+    : summary?.loaded && summary.model && summary.device
+      ? `Gemma ready · ${summary.model} · ${summary.device}`
+      : "Gemma readiness unconfirmed. Use the URL from the latest make debug-ai command.";
   for (const input of document.querySelectorAll("#mt-tuning input")) input.disabled = viaMcp;
   if (!viaMcp && mt.meta?.missing) $("#mt-error").textContent = mt.meta.missing;
 }
@@ -218,7 +229,10 @@ async function mtRun(fresh) {
   const request = mtRequest();
   // The model of the AI algorithm is no argument of match_journey: the MCP server has its own.
   const technique = via === "direct" && mtAlgorithm() === "ai_summary" ? mt.model : undefined;
-  const key = JSON.stringify([via, request, technique]);
+  const thresholdInput = $("#mt-summary-threshold");
+  if (via === "direct" && !thresholdInput.reportValidity()) return;
+  const summary_threshold = via === "direct" ? Number(thresholdInput.value) : undefined;
+  const key = JSON.stringify([via, request, technique, summary_threshold]);
   const ticket = ++mt.ticket;
   if (fresh) { mt.cache.clear(); mt.sources.clear(); }
   $("#mt-error").textContent = "";
@@ -235,7 +249,7 @@ async function mtRun(fresh) {
     mtBusy(true);
     // The answer, then what it does not say itself: the spinner stays until both are here.
     const work = (async () => {
-      const answer = await api("/api/match", { method: "POST", body: JSON.stringify({ request, via, technique }) });
+      const answer = await api("/api/match", { method: "POST", body: JSON.stringify({ request, via, technique, summary_threshold }) });
       if (ticket === mt.ticket) await mtEnrich(answer);
       return answer;
     })();
@@ -475,6 +489,12 @@ function mtRenderNotice() {
     const missing = /does not exist/.test(failure?.message || "");
     text = `Degraded: ${result.answer.degraded_reason}${failure ? `\n${failure.name || "Error"}${failure.code ? ` ${failure.code}` : ""}: ${failure.message}` : ""}${missing ? "\nThe index is missing: start the indexer on the Index screen, or run make index." : ""}`;
   } else if (!result.answer.results.length) [text, info] = [result.answer.algorithm === "graph" ? "No indexed paper matched a mapped patient diagnosis." : "No stored document shares a term with this journey.", true];
+  const summaries = (result.steps || []).filter((entry) => entry.step === "summary" && entry.data.status === "failed");
+  if (summaries.length) {
+    const reasons = [...new Set(summaries.map((entry) => entry.data.message))].join(" ");
+    text = [text, `Gemma could not summarize ${summaries.length} result${summaries.length === 1 ? "" : "s"}. ${reasons} Source abstracts are shown when available.`].filter(Boolean).join("\n");
+    info = false;
+  }
   box.hidden = !text;
   box.className = `notice${info ? " quiet" : ""}`;
   box.textContent = text || "";
@@ -530,6 +550,10 @@ function mtFusion(candidate, best) {
   return h("td", { class: "rank-numbers", title: says },
     h("span", { class: "meter split" }, h("i", { class: "m", style: width(meta) }), h("i", { class: "f", style: width(full) })),
     `${meta.toFixed(4)} + ${full.toFixed(4)}`);
+}
+
+function mtAbstract(result, className) {
+  return h("p", { class: className }, result.summary || "No abstract available");
 }
 
 function mtRenderResults() {
@@ -680,6 +704,7 @@ function mtSetClient(on) {
 for (const button of document.querySelectorAll("#mt-tabs button")) button.addEventListener("click", () => mtSwitchTab(button.dataset.mttab));
 $("#mt-client-switch").addEventListener("change", (event) => mtSetClient(event.target.checked));
 $("#mt-run").addEventListener("click", () => mtRun(true));
+$("#mt-summary-threshold").addEventListener("change", () => mtRun(true));
 $("#mt-journey").addEventListener("change", (event) => mtLoadJourney(event.target.value));
 $("#mt-open").addEventListener("click", () => $("#mt-file").click());
 $("#mt-file").addEventListener("change", async (event) => {

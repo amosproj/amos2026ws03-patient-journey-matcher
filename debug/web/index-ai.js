@@ -159,6 +159,7 @@ $("#ai-stop").addEventListener("click", () => ixCommand("/api/index/cancel"));
 $("#ai-encoder-start").addEventListener("click", () => aiEncoderCommand("/api/index/encoder/start"));
 $("#ai-encoder-stop").addEventListener("click", () => aiEncoderCommand("/api/index/encoder/stop"));
 for (const button of document.querySelectorAll("#ai-tabs button")) button.addEventListener("click", () => aiSwitchTab(button.dataset.aitab));
-setInterval(() => { if (ixAutoRefresh("ai", "#ai-auto")) aiRefresh(); }, 5000);
+// The numbers read every document once per model, seconds on a large database: not every 5 s.
+setInterval(() => { if (ixAutoRefresh("ai", "#ai-auto")) aiRefresh(); }, 60000);
 // A start takes from seconds to minutes: its state is asked for more often until it answers.
 setInterval(() => { if (state.screen === "ai" && document.visibilityState === "visible" && ai.encoder?.status === "starting") aiEncoderRefresh(); }, 1500);

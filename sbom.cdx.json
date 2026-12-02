@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:ed238b97-2789-4ee2-a64c-9cfaf78c2513",
+  "serialNumber": "urn:uuid:fc145527-9277-4c53-b74d-5acbc97fbce2",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-27T11:44:35Z",
+    "timestamp": "2026-12-02T00:18:41Z",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       "bom-ref": "98b1806d64fda9a2",
       "type": "application",
       "name": "patient-journey-matcher",
-      "version": "mid-project-release-52-g6c7cd64",
+      "version": "mid-project-release-140-gb24cef5",
       "supplier": {
         "name": "The AMOS Projects"
       },
@@ -658,6 +658,27 @@
         "occurrences": [
           {
             "location": "tools/patient-graph/uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "pkg:pypi/diskcache@5.6.3?package-id=Package-python-diskcache-3d32988a7473d1db",
+      "type": "library",
+      "name": "diskcache",
+      "version": "5.6.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/diskcache@5.6.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "scripts/semantic.py.lock"
           }
         ]
       }
@@ -1393,6 +1414,27 @@
         "occurrences": [
           {
             "location": "tools/patient-graph/uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "pkg:pypi/llama-cpp-python@0.3.38?package-id=Package-python-llama-cpp-python-35ed1d7c1cd9808e",
+      "type": "library",
+      "name": "llama-cpp-python",
+      "version": "0.3.38",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/llama-cpp-python@0.3.38",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "scripts/semantic.py.lock"
           }
         ]
       }
@@ -3321,11 +3363,11 @@
       "hashes": [
         {
           "alg": "SHA-1",
-          "content": "c0f955b800fd565b9c7e195211b67172cf56fc39"
+          "content": "53de59b3a97bbc3902988380126de9053be9ff20"
         },
         {
           "alg": "SHA-256",
-          "content": "4cc28c459cfd305b2085a9115ddb4a54b9f562461edb9b1ca83d72bbc4a549da"
+          "content": "036bc78b5268e2e72e0ef09d18c3cd8c8f4e20f88182ca2c1efbfedf7b3e4c47"
         }
       ]
     },
@@ -3671,6 +3713,15 @@
       "ref": "pkg:pypi/jinja2@3.1.6?package-id=Package-python-jinja2-8e49525e602945cd",
       "dependsOn": [
         "pkg:pypi/markupsafe@3.0.4?package-id=Package-python-markupsafe-d67da9e7f0d8d50e"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/llama-cpp-python@0.3.38?package-id=Package-python-llama-cpp-python-35ed1d7c1cd9808e",
+      "dependsOn": [
+        "pkg:pypi/diskcache@5.6.3?package-id=Package-python-diskcache-3d32988a7473d1db",
+        "pkg:pypi/jinja2@3.1.6?package-id=Package-python-jinja2-8e49525e602945cd",
+        "pkg:pypi/numpy@2.5.5?package-id=Package-python-numpy-36e1a24d8f1fbe03",
+        "pkg:pypi/typing-extensions@4.16.0?package-id=Package-python-typing-extensions-192014c1aa4c470f"
       ]
     },
     {

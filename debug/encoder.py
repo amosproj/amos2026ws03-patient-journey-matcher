@@ -67,6 +67,11 @@ def encoder_device() -> str:
     return device
 
 
+def summary_provider() -> str:
+    """Who writes the matcher's summaries: the encoder (`local`) or the Gemini API."""
+    return os.environ.get("SUMMARY_PROVIDER") or "local"
+
+
 def encoder_health(url: str) -> dict[str, Any] | None:
     """What the encoder at `url` says of itself, or None if none answers there."""
     if urlsplit(url).hostname not in LOOPBACK:
@@ -87,11 +92,12 @@ def encoder_state() -> dict[str, Any]:
         with encoder.lines_lock:
             lines = list(encoder.lines)
         code = encoder.process.poll()
+        health = encoder_health(encoder.url)
         status = (
             "failed"
             if code is not None
             else "running"
-            if encoder_health(encoder.url)
+            if health
             else "starting"
         )
         return {
@@ -102,6 +108,7 @@ def encoder_state() -> dict[str, Any]:
             "started_at": encoder.started_at,
             "code": code,
             "lines": lines,
+            "summary": health.get("summary") if health else None,
         }
     url = os.environ.get("SEMANTIC_URL") or ENCODER_URL
     health = encoder_health(url)
@@ -111,6 +118,7 @@ def encoder_state() -> dict[str, Any]:
         "url": url,
         "device": health.get("device") if health else encoder_device(),
         "lines": [],
+        "summary": health.get("summary") if health else None,
     }
 
 
@@ -141,6 +149,8 @@ def start_encoder() -> dict[str, Any]:
     """Starts the encoder like make debug-ai does. It loads both models before it answers and
     downloads the weights that are missing."""
     global ENCODER
+    if not hasattr(os, "killpg"):  # Windows: this server could not stop the encoder again
+        raise RuntimeError("The encoder needs Linux, macOS or WSL")
     with ENCODER_LOCK:
         state = encoder_state()
         if state["status"] in ("starting", "running"):
@@ -159,6 +169,8 @@ def start_encoder() -> dict[str, Any]:
                     "--locked",
                     "scripts/semantic.py",
                     "--prepare",
+                    # Gemma only where it writes the summaries: not beside the Gemini API.
+                    *(["--summaries"] if summary_provider() == "local" else []),
                     "--device",
                     device,
                     "--port",

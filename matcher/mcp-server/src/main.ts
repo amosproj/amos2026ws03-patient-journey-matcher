@@ -1,31 +1,59 @@
 import { text } from "node:stream/consumers";
-import { createApproaches, createFusions } from "@matcher/approaches";
-import { createDocumentStore, createPool } from "@matcher/db";
+import {
+  createAbstractGenerator,
+  createApproaches,
+  createFusions,
+} from "@matcher/approaches";
+import {
+  createDocumentStore,
+  createPool,
+  createSummaryStore,
+  storedTranscripts,
+} from "@matcher/db";
 import { createDownloader } from "@matcher/download";
 import { explain, explainSource } from "./explain.ts";
 import { createMcpHttpServer } from "./http.ts";
 import { createMatchService } from "./match.ts";
+import { createDocumentSummarizer } from "./summaries.ts";
 
 const port = Number(process.env.MCP_PORT ?? 3000);
 // A search that runs longer is answered as degraded, instead of holding the database.
 const SEARCH_TIMEOUT_MS = 10_000;
 const pool = createPool(undefined, SEARCH_TIMEOUT_MS);
-// The approaches come with all their dependencies; at query time the matchers only read the
-// database, the downloader serves the indexers.
+const downloader = createDownloader({ transcript: storedTranscripts(pool) });
+// Matchers read their indexes; the summarizer can download full text and persist generated text.
 const approaches = createApproaches({
   db: pool,
-  downloader: createDownloader(),
+  downloader,
 });
+// `node src/main.ts explain` answers the one `match_journey` request on stdin with the steps
+// of the match, `node src/main.ts get_source` the one `get_source` request; both without a
+// server. The debug UI runs them (debug/README.md).
+const command = process.argv[2];
+const once = command === "explain" || command === "get_source";
+// Such a command has no next request that could get a summary written after its answer: it
+// waits for the summaries, as long as the debug UI allows (MATCH_TIMEOUT in debug/matching.py),
+// and ends one that is still being written.
+const ONCE_SUMMARY_WAIT_MS = 180_000;
+const answered = new AbortController();
+// Without a generator the server writes no summaries.
+const generator = createAbstractGenerator();
 const service = createMatchService(
   [...approaches, ...createFusions(approaches)],
   createDocumentStore(pool),
+  undefined,
+  generator &&
+    createDocumentSummarizer({
+      store: createSummaryStore(pool),
+      downloader,
+      generator,
+      signal: once ? answered.signal : undefined,
+    }),
+  Number(process.env.SUMMARY_THRESHOLD_CHARACTERS || 2_000),
+  once ? ONCE_SUMMARY_WAIT_MS : undefined,
 );
 
-const command = process.argv[2];
-if (command === "explain" || command === "get_source") {
-  // `node src/main.ts explain` answers the one `match_journey` request on stdin with the steps
-  // of the match, `node src/main.ts get_source` the one `get_source` request; both without a
-  // server. The debug UI runs them (debug/README.md).
+if (once) {
   try {
     const request: unknown = JSON.parse(await text(process.stdin));
     const answer =
@@ -34,6 +62,7 @@ if (command === "explain" || command === "get_source") {
         : await explainSource(service, request);
     console.log(JSON.stringify(answer));
   } finally {
+    answered.abort();
     await pool.end();
   }
 } else {
