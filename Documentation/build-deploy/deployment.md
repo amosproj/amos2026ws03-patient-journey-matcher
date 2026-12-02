@@ -19,7 +19,23 @@ The matcher runs on one VM in our project of the [FAU Compute Cloud](https://cc.
 | Speech-to-text | Service `matcher-transcribe`, see [transcription](#transcription) |
 | Backups | `/var/backups/matcher`, see [backups and cleanup](#backups-and-cleanup) |
 
-Our quota is 20 vCPUs, 50 GB RAM and 1000 GB volume storage; the flavour is the largest that fits the RAM quota.
+Our quota is 50 vCPUs, 146.5 GB RAM and 2000 GB volume storage.
+
+## The GPU VM
+
+A second VM has the GPU, for models that are too slow on the processors of the matcher VM.
+
+| | |
+|---|---|
+| Name | `gpu` |
+| Address | `172.17.66.139`; on the matcher VM simply `gpu` (`ssh gpu`), and the matcher VM is `matcher` there |
+| Image | Debian 13 |
+| Size | Flavour `SCS-8V-96-80n_GNb-1-96` (8 vCPUs, 96 GB RAM, one NVIDIA RTX PRO 6000 with 96 GB), 1290 GB volume |
+| Login user | `debian`, with the same SSH keys as the matcher VM |
+| Repository on the VM | `/opt/patient-journey-matcher` |
+| Check the GPU | `nvidia-smi` |
+
+Both VMs are in the security group `default`, so they reach each other on every port. Log in from the matcher VM with `ssh gpu`, or directly with `ssh debian@172.17.66.139` over eduVPN. A new SSH key goes on both VMs.
 
 ## Get access
 
@@ -147,6 +163,8 @@ docker exec -i amos-postgres sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES
 2. **Details:** a name. **Source:** image `Debian 13`, create a new volume. **Flavour:** one without a root disk, such as `SCS-4V-8`. **Networks:** `FAU-Intern`. **Key Pair:** your key.
 3. **Configuration:** paste the content of `deploy/vm-setup.sh` into **Customisation Script**.
 4. Launch. The setup takes a few minutes. Follow it in the **Log** tab of the instance; it ends with the line `matcher-setup: done`.
+
+The GPU VM is set up the same way with [`deploy/gpu-setup.sh`](../../deploy/gpu-setup.sh) and the flavour `SCS-8V-96-80n_GNb-1-96`, which only our project can use; it ends with `gpu-setup: done` and the output of `nvidia-smi`. The script installs NVIDIA's driver, uv and this repository. The SSH keys it does not copy: append the matcher VM's `/home/debian/.ssh/authorized_keys` and its `/home/debian/.ssh/id_ed25519.pub` to the new VM's `authorized_keys`, and put the new address into `/etc/hosts` and `~/.ssh/config` (`Host gpu`) on the matcher VM.
 
 On a VM that already exists, run the update command from [Use the server](#use-the-server). It pulls before it runs the script, so the newest version of the script runs. It is safe to run again. A crawl that is running goes on with the version it started with; to move it to the new one, restart it (`sudo systemctl restart --no-block crawler@pubmed-references`): it goes on with the topic it was working on.
 
