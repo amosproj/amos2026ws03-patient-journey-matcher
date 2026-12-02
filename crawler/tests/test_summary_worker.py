@@ -178,7 +178,7 @@ def test_the_deadline_ends_an_abstract_that_is_being_written(worker, monkeypatch
 def test_an_empty_or_overlong_answer_is_no_abstract(worker, monkeypatch, words):
     model = SimpleNamespace(create_chat_completion=lambda **_: iter(pieces("word " * words)))
     monkeypatch.setattr(worker, "load", lambda: model)
-    with pytest.raises(RuntimeError, match="Invalid generated summary"):
+    with pytest.raises(worker.NoSummary, match="Invalid generated summary"):
         worker.generate_one("Source facts.", "abstract")
 
 

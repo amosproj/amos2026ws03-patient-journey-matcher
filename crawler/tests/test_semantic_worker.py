@@ -172,6 +172,53 @@ def test_summary_endpoint_dispatches_to_gemma_without_changing_the_encoder(worke
     assert generator.DEVICE is None
 
 
+@pytest.mark.parametrize(
+    ("path", "flag"), [("/summarize", "--summaries"), ("/encode", "--download")]
+)
+def test_a_model_that_is_not_downloaded_is_no_invalid_request(worker, monkeypatch, path, flag):
+    class NotInTheCache(FileNotFoundError, ValueError):
+        """Like huggingface-hub's LocalEntryNotFoundError."""
+
+    assert failed_request(worker, monkeypatch, path, NotInTheCache) == [
+        (503, f"Model not downloaded: run scripts/semantic.py with {flag}")
+    ]
+
+
+def test_an_answer_the_model_got_wrong_is_told_apart_from_a_model_that_cannot_run(
+    worker, monkeypatch
+):
+    class NoSummary(RuntimeError):
+        """Like the one of scripts/summarize.py."""
+
+    failure = failed_request(worker, monkeypatch, "/summarize", NoSummary, NoSummary)
+    assert failure == [(503, "The model wrote no valid summary")]
+    # Any other error can hold the text of the request: its message stays here.
+    ((code, message),) = failed_request(
+        worker, monkeypatch, "/summarize", RuntimeError("PRIVATE_MARKER"), NoSummary
+    )
+    assert code == 503 and "PRIVATE_MARKER" not in message
+
+
+def failed_request(worker, monkeypatch, path, error, no_summary=()):
+    """What the worker answers when the model behind `path` raises `error`."""
+
+    def fail(body):
+        raise error
+
+    generator = SimpleNamespace(summarize=fail, NoSummary=no_summary)
+    monkeypatch.setitem(sys.modules, "summarize", generator)
+    monkeypatch.setattr(worker, "encode", fail)
+    errors = []
+    handler = SimpleNamespace(
+        path=path,
+        headers={"Content-Length": "2"},
+        rfile=BytesIO(b"{}"),
+        send_error=lambda *answer: errors.append(answer),
+    )
+    worker.Handler.do_POST(handler)
+    return errors
+
+
 @pytest.fixture
 def programs(worker, monkeypatch):
     """Runs `run_application` without starting or stopping anything: the programs it starts are
@@ -205,7 +252,8 @@ def programs(worker, monkeypatch):
     monkeypatch.setattr(worker.subprocess, "Popen", Program)
     monkeypatch.setattr(worker, "health", lambda port: worker.worker_configuration())
     monkeypatch.setenv("DATABASE_URL", "postgresql://user@127.0.0.1/database")
-    for setting in ("SEMANTIC_MODEL", "SEMANTIC_MODELS", "SEMANTIC_URL"):  # of the developer
+    # Of the developer.
+    for setting in ("SEMANTIC_MODEL", "SEMANTIC_MODELS", "SEMANTIC_URL", "SUMMARY_PROVIDER"):
         monkeypatch.delenv(setting, raising=False)
     return record
 
@@ -249,6 +297,28 @@ def test_a_command_ends_when_its_encoder_ends(worker, programs, monkeypatch, com
         worker.run_application(command, 8765)
     others = [program.pid for program in programs.started[1:]]
     assert sorted(programs.stopped) == others  # the MCP server, and the debug UI
+
+
+@pytest.mark.parametrize(
+    ("command", "provider", "loaded"),
+    [
+        ("start", None, True),
+        ("debug", "local", True),
+        ("index", None, False),  # the index needs only the encoders
+        ("start", "gemini", False),  # the Gemini API writes the summaries
+    ],
+)
+def test_gemma_is_loaded_only_where_it_writes_the_summaries(
+    worker, programs, monkeypatch, command, provider, loaded
+):
+    if provider:
+        monkeypatch.setenv("SUMMARY_PROVIDER", provider)
+    # The command waits for its programs: let the first one end.
+    monkeypatch.setattr(
+        worker.time, "sleep", lambda seconds: setattr(programs.started[1], "running", False)
+    )
+    assert worker.run_application(command, 8765) == 0
+    assert ("--summaries" in programs.started[0].arguments) is loaded
 
 
 def test_windows_gets_a_reason_and_nothing_starts(worker, programs, monkeypatch):

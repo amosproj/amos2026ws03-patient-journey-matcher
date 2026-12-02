@@ -166,9 +166,18 @@ class Handler(BaseHTTPRequestHandler):
             if self.path == "/summarize":
                 import summarize
 
-                answer = summarize.summarize(body)
+                try:
+                    answer = summarize.summarize(body)
+                except summarize.NoSummary:
+                    self.send_error(503, "The model wrote no valid summary")
+                    return
             else:
                 answer = encode(body)
+        except FileNotFoundError:
+            # Before ValueError: huggingface-hub's error for a file it has not downloaded is both.
+            flag = "--summaries" if self.path == "/summarize" else "--download"
+            self.send_error(503, f"Model not downloaded: run scripts/semantic.py with {flag}")
+            return
         except (KeyError, ValueError, TypeError):
             self.send_error(400, "Invalid encoder request")
             return
@@ -248,6 +257,11 @@ def interrupt(*_):
     raise KeyboardInterrupt
 
 
+def local_summaries(environment):
+    """Whether the matcher asks this worker for its summaries, not the Gemini API."""
+    return (environment.get("SUMMARY_PROVIDER") or "local") == "local"
+
+
 def run_application(command, ui_port):
     # Windows has no process groups: the programs started here could not be stopped.
     if not hasattr(os, "killpg"):
@@ -294,7 +308,8 @@ def run_application(command, ui_port):
                 "--locked",
                 "scripts/semantic.py",
                 "--prepare",
-                *(["--summaries"] if command != "index" else []),
+                # Gemma only where it writes the summaries: not for the index, not beside Gemini.
+                *(["--summaries"] if command != "index" and local_summaries(environment) else []),
                 "--device",
                 DEVICE,
                 "--port",

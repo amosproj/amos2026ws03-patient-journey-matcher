@@ -54,6 +54,10 @@ MERGE = (
 )
 
 
+class NoSummary(RuntimeError):
+    """The model's answer is empty or over the limits; the same source gives it again."""
+
+
 def load(download=False):
     """The model, read by llama.cpp from the 4-bit file of the pinned revision."""
     global LOADED
@@ -120,7 +124,7 @@ def generate_one(text, source, deadline=None, request=REQUEST):
         parts.append(chunk["choices"][0]["delta"].get("content") or "")
     summary = "".join(parts).strip()
     if not summary or len(summary) > 5000 or len(summary.split()) > 250:
-        raise RuntimeError("Invalid generated summary")
+        raise NoSummary("Invalid generated summary")
     return summary
 
 
