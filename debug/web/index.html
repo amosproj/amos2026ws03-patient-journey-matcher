@@ -368,10 +368,7 @@
     </div>
     <div class="field" id="mt-model-field" hidden>
       <span>Model <i class="info" tabindex="0" data-tip="The encoder of the AI algorithm; each model has an index of its own (Index › AI). A choice of this screen, not an argument of match_journey: the MCP server uses the model it was started with (SEMANTIC_MODEL).">i</i></span>
-      <div class="seg" id="mt-model" role="group" aria-label="Model of the AI algorithm">
-        <button type="button" data-value="qwen" class="active">Qwen</button>
-        <button type="button" data-value="bge">BGE-M3</button>
-      </div>
+      <div class="seg" id="mt-model" role="group" aria-label="Model of the AI algorithm"></div>
       <small class="muted" id="mt-model-note"></small>
     </div>
     <div class="side-head">
@@ -527,11 +524,7 @@
     <div class="error" id="ai-encoder-error"></div>
     <div class="side-head"><h2>AI index</h2></div>
     <label class="field" for="ai-technique">Model</label>
-    <select id="ai-technique">
-      <option value="semantic">Both models</option>
-      <option value="qwen">Qwen</option>
-      <option value="bge">BGE-M3</option>
-    </select>
+    <select id="ai-technique"><option value="semantic">Default models</option></select>
     <div class="db-conn loading" id="ai-state"><b>Loading …</b></div>
     <label class="check"><input type="checkbox" id="ai-auto" checked> Refresh every 60 s</label>
     <div class="buttons"><button type="button" class="primary" id="ai-start" disabled>Start indexing</button><button type="button" id="ai-stop" disabled>Stop</button></div>

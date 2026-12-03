@@ -108,6 +108,7 @@ for (const button of document.querySelectorAll("#views button")) button.addEvent
 async function init() {
   state.meta = await api("/api/meta");
   renderEnv();
+  aiRenderChoices();
   updateForm();
   await refreshRuns();
   scheduleRender();

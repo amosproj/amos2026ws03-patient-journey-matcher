@@ -16,6 +16,10 @@ from urllib.parse import urlsplit
 import common
 from common import LOCAL, ROOT, describe_error
 
+CATALOG = json.loads(
+    (ROOT / "matcher/algorithms/ai-summary/models.json").read_text(encoding="utf-8")
+)["encoders"]
+"""The models of the AI approach, as the matcher and the encoder read them."""
 ENCODER_URL = "http://127.0.0.1:8766"
 """Where the matcher looks for the encoder without SEMANTIC_URL."""
 ENCODER_SERVICE = "patient-journey-semantic"
@@ -32,7 +36,7 @@ class Encoder:
     def __init__(self, process: "subprocess.Popen[str]", port: int, device: str) -> None:
         self.process = process
         self.url = f"http://127.0.0.1:{port}"
-        self.device = device
+        self.device = device  # as started: `auto` leaves the choice to the encoder
         self.started_at = datetime.now(UTC).isoformat(timespec="seconds")
         self.lines: list[str] = []
         self.lines_lock = threading.Lock()
@@ -60,11 +64,16 @@ ENCODER: Encoder | None = None
 
 
 def encoder_device() -> str:
-    """The device of the encoder; the matcher's requests must name the same one."""
-    device = os.environ.get("SEMANTIC_DEVICE") or "cpu"
-    if device not in ("cpu", "mps"):
-        raise ValueError("SEMANTIC_DEVICE must be cpu or mps")
+    """The device an encoder is started with; `auto` takes an NVIDIA GPU if there is one."""
+    device = os.environ.get("SEMANTIC_DEVICE") or "auto"
+    if device not in ("auto", "cpu", "mps", "cuda"):
+        raise ValueError("SEMANTIC_DEVICE must be auto, cpu, mps or cuda")
     return device
+
+
+def device_in_use(health: dict[str, Any] | None, requested: str) -> str:
+    """What a running encoder says it runs on, a GPU by its name; else what was asked for."""
+    return str(health.get("gpu") or health.get("device")) if health else requested
 
 
 def summary_provider() -> str:
@@ -104,7 +113,7 @@ def encoder_state() -> dict[str, Any]:
             "status": status,
             "own": True,
             "url": encoder.url,
-            "device": encoder.device,
+            "device": device_in_use(health, encoder.device),
             "started_at": encoder.started_at,
             "code": code,
             "lines": lines,
@@ -116,27 +125,23 @@ def encoder_state() -> dict[str, Any]:
         "status": "running" if health else "stopped",
         "own": False,
         "url": url,
-        "device": health.get("device") if health else encoder_device(),
+        "device": device_in_use(health, encoder_device()),
         "lines": [],
         "summary": health.get("summary") if health else None,
     }
 
 
 def with_encoder(environment: dict[str, str]) -> dict[str, str]:
-    """`environment` with the address and device of the encoder this server started."""
+    """`environment` with the address of the encoder this server started."""
     encoder = ENCODER
     if encoder is not None and encoder.running():
-        environment = {
-            **environment,
-            "SEMANTIC_URL": encoder.url,
-            "SEMANTIC_DEVICE": encoder.device,
-        }
+        environment = {**environment, "SEMANTIC_URL": encoder.url}
     return environment
 
 
 def free_port(preferred: int) -> int:
     """`preferred`, or any free port if it is taken. The encoder opens its port only after it
-    has loaded both models, so a taken one would fail minutes later."""
+    has loaded its models, so a taken one would fail minutes later."""
     with socket.socket() as connection:
         try:
             connection.bind(("127.0.0.1", preferred))
@@ -146,7 +151,7 @@ def free_port(preferred: int) -> int:
 
 
 def start_encoder() -> dict[str, Any]:
-    """Starts the encoder like make debug-ai does. It loads both models before it answers and
+    """Starts the encoder like make debug-ai does. It loads its models before it answers and
     downloads the weights that are missing."""
     global ENCODER
     if not hasattr(os, "killpg"):  # Windows: this server could not stop the encoder again

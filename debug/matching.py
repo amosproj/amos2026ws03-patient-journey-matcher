@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from common import LOCAL, MATCHER_DIR, ROOT, URL_PASSWORD, matcher_missing, mcp_port, mcp_running
-from encoder import encoder_state, summary_provider
+from encoder import CATALOG, encoder_state, summary_provider
 from indexing import matcher_environment
 
 JOURNEYS_DIR = ROOT / "patientdata"
@@ -87,7 +87,7 @@ def run_matcher(
             raise ValueError("Summary threshold must be a positive safe integer")
         environment["SUMMARY_THRESHOLD_CHARACTERS"] = str(summary_threshold)
     if technique is not None:
-        if technique not in ("qwen", "bge"):
+        if technique not in CATALOG["models"]:
             raise ValueError("Unknown semantic technique")
         environment["SEMANTIC_MODEL"] = technique
     try:
@@ -185,7 +185,7 @@ def match(body: dict[str, Any]) -> dict[str, Any]:
     else:
         technique = body.get("technique")
         if technique is not None and (
-            technique not in ("qwen", "bge") or request.get("algorithm") != "ai_summary"
+            technique not in CATALOG["models"] or request.get("algorithm") != "ai_summary"
         ):
             raise ValueError("Invalid semantic technique")
         if request.get("algorithm") == "ai_summary" and encoder_state()["status"] != "running":

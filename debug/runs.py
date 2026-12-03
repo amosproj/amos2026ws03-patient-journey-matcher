@@ -16,6 +16,7 @@ from typing import Any
 
 import common
 from common import ENV_KEYS, HERE, LOCK, EventLog, describe_error, refresh_env
+from encoder import CATALOG
 from pydantic import ValidationError
 
 from crawler.cli import parser as cli_parser
@@ -419,5 +420,10 @@ def meta() -> dict[str, Any]:
         "database": database,
         "topics": topics,
         "feeds": list(feeds.values()),
+        # The models of the AI approach; the default ones are indexed when none is chosen.
+        "encoders": [
+            {"name": name, "label": model["label"], "default": name in CATALOG["default"]}
+            for name, model in CATALOG["models"].items()
+        ],
         "running": common.CURRENT.id if common.CURRENT is not None else None,
     }

@@ -5,7 +5,7 @@
 const MT_DEFAULTS = { algorithm: "keyword", limit: 10 };
 const mt = {
   meta: null, args: null, dates: [], asOf: null, request: null, via: null, result: null,
-  model: "qwen", tuning: {}, settings: "", tab: "results", client: false, switching: null, switchTimer: 0, cache: new Map(), sources: new Map(), ticket: 0, loadTicket: 0, timer: 0,
+  model: null, tuning: {}, settings: "", tab: "results", client: false, switching: null, switchTimer: 0, cache: new Map(), sources: new Map(), ticket: 0, loadTicket: 0, timer: 0,
 };
 
 // The data of a step of the match shown, e.g. "terms"; undefined through the MCP server.
@@ -336,8 +336,10 @@ for (const button of document.querySelectorAll("#mt-algorithm button")) button.a
   }
   mtRun(false);
 });
-for (const button of document.querySelectorAll("#mt-model button")) button.addEventListener("click", () => {
-  if (!mt.args || mt.model === button.dataset.value) return;
+// One button per model of the catalog, made by aiRenderChoices once the server named them.
+$("#mt-model").addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button || !mt.args || mt.model === button.dataset.value) return;
   mt.model = button.dataset.value;
   mtRenderAlgorithm();
   mtRun(false);

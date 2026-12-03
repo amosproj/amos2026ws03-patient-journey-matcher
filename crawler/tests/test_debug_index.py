@@ -117,6 +117,24 @@ def test_ai_indexing_needs_the_encoder(server, monkeypatch):
     assert server.start_indexer("keyword").approach == "keyword"
 
 
+def test_the_models_of_the_catalog_are_the_choices_of_the_screens(module, monkeypatch):
+    catalog = part("encoder").CATALOG
+    indexing = part("indexing")
+    assert indexing.INDEX_TECHNIQUES["semantic"][1] == ",".join(catalog["default"])
+    # A model that is only in the catalog: the screens offer it, and it is indexed alone.
+    monkeypatch.setitem(catalog["models"], "other", {"label": "Other"})
+    monkeypatch.setattr(part("runs"), "refresh_env", lambda: {})
+    assert part("runs").meta()["encoders"] == [
+        {"name": "qwen", "label": "Qwen", "default": True},
+        {"name": "bge", "label": "BGE-M3", "default": True},
+        {"name": "other", "label": "Other", "default": False},
+    ]
+    for name in ("qwen", "bge"):
+        assert indexing.INDEX_TECHNIQUES[name][:2] == (["ai_summary"], name)
+    with pytest.raises(ValueError, match="Choose one of: all, keyword, graph, semantic, qwen, bge"):
+        indexing.start_indexer("other")  # not in the catalog when the server started
+
+
 class Process:
     """The encoder's process: what uv started, with the lines it wrote."""
 
@@ -174,7 +192,7 @@ def test_the_encoder_starts_on_a_free_port_and_reaches_the_matcher(module, encod
     port = int(process.arguments[-1])
     assert process.arguments == [
         "uv", "run", "--locked", "scripts/semantic.py", "--prepare", "--summaries",
-        "--device", "cpu", "--port", str(port),
+        "--device", "auto", "--port", str(port),
     ]  # fmt: skip
     assert port != encoder.taken
     assert process.options["cwd"] == ROOT
@@ -183,10 +201,10 @@ def test_the_encoder_starts_on_a_free_port_and_reaches_the_matcher(module, encod
     assert encoder.state["status"] == "starting" and encoder.state["own"] is True
     # A progress bar keeps one line per file.
     assert encoder.state["lines"] == ["model.safetensors:  50%|#####     | 5/10", "Loaded"]
+    assert encoder.state["device"] == "auto"  # until it runs and names its device
     assert part("encoder").with_encoder({"DATABASE_URL": "postgresql://x"}) == {
         "DATABASE_URL": "postgresql://x",
         "SEMANTIC_URL": f"http://127.0.0.1:{port}",
-        "SEMANTIC_DEVICE": "cpu",
     }
     with pytest.raises(RuntimeError, match="already starting"):
         module.start_encoder()
@@ -235,6 +253,10 @@ def test_the_encoder_of_another_command_shows_but_stays(module, monkeypatch):
     monkeypatch.setattr(part("encoder"), "encoder_health", lambda url: {**HEALTH, "device": "mps"})
     state = module.encoder_state()
     assert (state["status"], state["own"], state["device"]) == ("running", False, "mps")
+    # A GPU shows by its name: what tells that the encoder does not run on the processor.
+    health = {**HEALTH, "device": "cuda", "gpu": "NVIDIA RTX PRO 6000"}
+    monkeypatch.setattr(part("encoder"), "encoder_health", lambda url: health)
+    assert module.encoder_state()["device"] == "NVIDIA RTX PRO 6000"
     assert state["url"] == "http://127.0.0.1:8766"
     with pytest.raises(RuntimeError, match="already running"):
         module.start_encoder()
