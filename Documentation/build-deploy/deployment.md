@@ -23,7 +23,7 @@ Our quota is 50 vCPUs, 146.5 GB RAM and 2000 GB volume storage.
 
 ## The GPU VM
 
-A second VM has the GPU, for models that are too slow on the processors of the matcher VM.
+A second VM has the GPU. The local models run on it: the encoders of [semantic matching](../../matcher/README.md#semantic-matching), the model that writes the summaries, and speech-to-text.
 
 | | |
 |---|---|
@@ -33,9 +33,29 @@ A second VM has the GPU, for models that are too slow on the processors of the m
 | Size | Flavour `SCS-8V-96-80n_GNb-1-96` (8 vCPUs, 96 GB RAM, one NVIDIA RTX PRO 6000 with 96 GB), 1290 GB volume |
 | Login user | `debian`, with the same SSH keys as the matcher VM |
 | Repository on the VM | `/opt/patient-journey-matcher` |
-| Check the GPU | `nvidia-smi` |
+| Encoders and summaries | Service `matcher-models`, `http://127.0.0.1:8766` on the VM |
+| Speech-to-text | Command `matcher-transcribe`, which the [transcription job](#transcription) of the matcher VM runs for each audio file |
 
 Both VMs are in the security group `default`, so they reach each other on every port. Log in from the matcher VM with `ssh gpu`, or directly with `ssh debian@172.17.66.139` over eduVPN. A new SSH key goes on both VMs.
+
+**How the matcher VM uses it.** [`deploy/vm-setup.sh`](../../deploy/vm-setup.sh) connects the two when the SSH configuration of `debian` names the host `gpu`. The service `matcher-gpu` is an SSH tunnel: the models of the GPU VM answer at `127.0.0.1:8766` of the matcher VM, where the matcher looks for its encoder. So it needs no setting, and no text of a patient journey crosses the network unencrypted. The transcription job sends each audio file with `ssh gpu matcher-transcribe`. The MCP server writes summaries once the root `.env` has `SUMMARY_URL=http://127.0.0.1:8766`, and offers semantic matching once it has `SEMANTIC_MODEL=qwen` ([settings](../../.env.example)).
+
+**The models choose the GPU themselves.** Without one, or with one that is full, they run on the processors of their VM, many times slower. The vectors are the same as on a processor, so an index built there stays valid.
+
+| Task | Command |
+|---|---|
+| Device of the models | `curl -s http://127.0.0.1:8766/health` on either VM: `"device": "cuda"` for the encoders and `"gpu"` for the summaries; the debug UI shows it under Index › AI |
+| Load of the GPU | `nvidia-smi`, or `nvtop` |
+| State and log of the models | `systemctl status matcher-models`, `journalctl -u matcher-models -f` |
+| State of the tunnel, on the matcher VM | `systemctl status matcher-gpu` |
+| Update to the newest `main` | `cd /opt/patient-journey-matcher && git pull && sudo bash deploy/gpu-setup.sh` |
+| Run another [model of the catalog](../../matcher/README.md#semantic-matching) | Name it in `/opt/patient-journey-matcher/.env` on the GPU VM (`SEMANTIC_MODELS`, `SUMMARY_MODEL`), then `sudo systemctl restart matcher-models`: the start downloads it. The matcher VM needs the same `SUMMARY_MODEL` |
+
+- **Update both VMs together.** The models refuse the requests of a matcher with other model settings.
+- **The tunnel needs port 8766 of the matcher VM.** While an encoder that was started there holds it, such as one of the debug UI, the tunnel waits: stop that encoder.
+- **A GPU that fails while the models run** is not replaced by the processors: restart `matcher-models`.
+- **While the GPU VM is down,** the transcription job waits and keeps trying, and summaries and semantic matching are not available. An encoder started in the debug UI of the matcher VM takes over on its processors.
+- **NVIDIA's driver and CUDA libraries are not open source.** They are on the GPU VM only; no lockfile names them, and without them everything runs on processors.
 
 ## Get access
 
@@ -130,7 +150,7 @@ Both store topic by topic. On `systemctl stop` a crawl finishes the request it i
 
 ## Transcription
 
-The service `matcher-transcribe` runs the [transcription job](../design/keyword-matching.md#speech-to-text) all the time (`make transcribe`); how many files it reads at once is set as described there.
+The service `matcher-transcribe` runs the [transcription job](../design/keyword-matching.md#speech-to-text) all the time (`make transcribe`); how many files it reads at once is set as described there. With [the GPU VM](#the-gpu-vm), it sends each file there (`WHISPER_COMMAND` in the unit) instead of reading it on the processors of the matcher VM.
 
 The unit keeps the job from slowing anything else down: it gets only processor time that no other service or container wants (`CPUWeight=idle`) and at most half of the memory. Its model is the `WHISPER_MODEL` line of the unit in [`deploy/vm-setup.sh`](../../deploy/vm-setup.sh) ([models](../../research/sources/podcasts.md#whisper-models)). An update of the VM or a restart of the database restarts the job, which then reads the files in work again.
 
@@ -164,7 +184,7 @@ docker exec -i amos-postgres sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES
 3. **Configuration:** paste the content of `deploy/vm-setup.sh` into **Customisation Script**.
 4. Launch. The setup takes a few minutes. Follow it in the **Log** tab of the instance; it ends with the line `matcher-setup: done`.
 
-The GPU VM is set up the same way with [`deploy/gpu-setup.sh`](../../deploy/gpu-setup.sh) and the flavour `SCS-8V-96-80n_GNb-1-96`, which only our project can use; it ends with `gpu-setup: done` and the output of `nvidia-smi`. The script installs NVIDIA's driver, uv and this repository. The SSH keys it does not copy: append the matcher VM's `/home/debian/.ssh/authorized_keys` and its `/home/debian/.ssh/id_ed25519.pub` to the new VM's `authorized_keys`, and put the new address into `/etc/hosts` and `~/.ssh/config` (`Host gpu`) on the matcher VM.
+The GPU VM is set up the same way with [`deploy/gpu-setup.sh`](../../deploy/gpu-setup.sh) and the flavour `SCS-8V-96-80n_GNb-1-96`, which only our project can use; it ends with `gpu-setup: done`, after the output of `nvidia-smi` and the device of the models. The script installs NVIDIA's driver, uv, this repository and the local models, with PyTorch, llama.cpp and whisper.cpp in their builds for the GPU; compiling the last two takes about ten minutes the first time. The SSH keys it does not copy: append the matcher VM's `/home/debian/.ssh/authorized_keys` and its `/home/debian/.ssh/id_ed25519.pub` to the new VM's `authorized_keys`, and put the new address into `/etc/hosts` and `~/.ssh/config` (`Host gpu`) on the matcher VM. Then run the update command on the matcher VM, which connects it to the GPU VM.
 
 On a VM that already exists, run the update command from [Use the server](#use-the-server). It pulls before it runs the script, so the newest version of the script runs. It is safe to run again. A crawl that is running goes on with the version it started with; to move it to the new one, restart it (`sudo systemctl restart --no-block crawler@pubmed-references`): it goes on with the topic it was working on.
 
