@@ -26,8 +26,11 @@ const SCRIPT = fileURLToPath(
 );
 // An hour of audio takes about a minute with a small model on a laptop; this stops a hung run.
 const TIMEOUT_MS = 3_600_000;
-/** The script's exit code for a file it cannot decode. */
-const UNREADABLE = 2;
+/**
+ * The script's exit code for a file it cannot decode. Not 2: Python, the shell and uv end with 2
+ * when they cannot start the script, and that must fail instead of reading as a file without text.
+ */
+const UNREADABLE = 65;
 
 /**
  * Speech-to-text with a local Whisper model, e.g. `small.en`: the audio goes to the stdin of

@@ -1,10 +1,32 @@
 {
-  "default": "gemma-4-E2B-it-qat-q4_0",
-  "models": {
-    "gemma-4-E2B-it-qat-q4_0": {
-      "repository": "google/gemma-4-E2B-it-qat-q4_0-gguf",
-      "revision": "675cff42a74c774d6cb76f76d8eacb49b48c9b93",
-      "file": "gemma-4-E2B_q4_0-it.gguf"
+  "encoders": {
+    "default": ["qwen", "bge"],
+    "models": {
+      "qwen": {
+        "label": "Qwen",
+        "repository": "Qwen/Qwen3-Embedding-0.6B",
+        "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "pooling": "last-token",
+        "dimensions": 1024,
+        "query": "Instruct: {instruction}\nQuery: {text}"
+      },
+      "bge": {
+        "label": "BGE-M3",
+        "repository": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "pooling": "cls",
+        "dimensions": 1024
+      }
+    }
+  },
+  "summaries": {
+    "default": "gemma-4-E2B-it-qat-q4_0",
+    "models": {
+      "gemma-4-E2B-it-qat-q4_0": {
+        "repository": "google/gemma-4-E2B-it-qat-q4_0-gguf",
+        "revision": "675cff42a74c774d6cb76f76d8eacb49b48c9b93",
+        "file": "gemma-4-E2B_q4_0-it.gguf"
+      }
     }
   }
 }

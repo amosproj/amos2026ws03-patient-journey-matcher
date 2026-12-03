@@ -26,7 +26,7 @@ from common import (
     page,
     to_index,
 )
-from encoder import encoder_state, with_encoder
+from encoder import CATALOG, encoder_state, with_encoder
 from info import JOB_REPORTS, transcribe_unit
 
 from crawler.store import (
@@ -89,9 +89,12 @@ INDEX_TECHNIQUES = {
     "all": ([], None, "make index"),
     "keyword": (["keyword"], None, "make index APPROACHES=keyword"),
     "graph": (["graph"], None, "make index APPROACHES=graph"),
-    "semantic": (["ai_summary"], "qwen,bge", "make index-ai"),
-    "qwen": (["ai_summary"], "qwen", "make index-ai SEMANTIC_MODELS=qwen"),
-    "bge": (["ai_summary"], "bge", "make index-ai SEMANTIC_MODELS=bge"),
+    # The AI approach with its default models, or with one model of the catalog.
+    "semantic": (["ai_summary"], ",".join(CATALOG["default"]), "make index-ai"),
+    **{
+        name: (["ai_summary"], name, f"make index-ai SEMANTIC_MODELS={name}")
+        for name in CATALOG["models"]
+    },
 }
 
 
@@ -154,7 +157,7 @@ def run_indexer(run: IndexRun, environment: dict[str, str]) -> None:
 
 def start_indexer(technique: str = "all") -> IndexRun:
     if not isinstance(technique, str) or technique not in INDEX_TECHNIQUES:
-        raise ValueError("Choose all, keyword, graph, semantic, qwen or bge")
+        raise ValueError(f"Choose one of: {', '.join(INDEX_TECHNIQUES)}")
     if INDEX_TECHNIQUES[technique][1] and encoder_state()["status"] != "running":
         raise RuntimeError("The AI index needs the encoder: start it and wait until it runs")
     environment = matcher_environment()
@@ -226,7 +229,7 @@ def semantic_profiles() -> list[dict[str, Any]]:
     """Read the canonical encoder configuration and table names from the matcher."""
     script = (
         "import {configuration,indexTable} from '../algorithms/ai-summary/src/encoder.ts';"
-        "console.log(JSON.stringify(['qwen','bge'].map(model=>"
+        f"console.log(JSON.stringify({json.dumps(list(CATALOG['models']))}.map(model=>"
         "({...configuration(model),table:indexTable(model)}))));"
     )
     done = subprocess.run(
@@ -292,7 +295,7 @@ async def semantic_overview(connection: Any, technique: str) -> dict[str, Any]:
 async def index_overview(connection: Any, technique: str = "keyword") -> dict[str, Any]:
     if technique not in INDEX_TECHNIQUES:
         raise ValueError("Unknown indexing technique")
-    if technique in ("semantic", "qwen", "bge"):
+    if INDEX_TECHNIQUES[technique][1]:  # the AI approach
         return await semantic_overview(connection, technique)
     exists = await has_keyword_index(connection)
     metadata = "keyword.documents" if exists else NO_INDEX

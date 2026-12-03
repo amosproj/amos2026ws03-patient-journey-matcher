@@ -2,7 +2,19 @@
 // ── Index › AI: the index of each model of the AI approach ──
 const ai = { data: null, loading: false, encoder: null, encoderError: null };
 const aiTechnique = () => $("#ai-technique").value;
-const aiName = (model) => model === "qwen" ? "Qwen" : "BGE-M3";
+// The models of the catalog (matcher/algorithms/ai-summary/models.json), from /api/meta.
+const aiEncoders = () => state.meta?.encoders ?? [];
+const aiName = (model) => aiEncoders().find((encoder) => encoder.name === model)?.label ?? model;
+
+// The choices of this screen and of the Matcher screen: one per model, here also the default ones together.
+function aiRenderChoices() {
+  const together = aiEncoders().filter((encoder) => encoder.default).map((encoder) => encoder.label).join(" and ");
+  $("#ai-technique").replaceChildren(h("option", { value: "semantic" }, together),
+    ...aiEncoders().map((encoder) => h("option", { value: encoder.name }, encoder.label)));
+  $("#mt-model").replaceChildren(...aiEncoders().map((encoder) => h("button", { type: "button", "data-value": encoder.name }, encoder.label)));
+  if (!aiEncoders().some((encoder) => encoder.name === mt.model)) mt.model = (aiEncoders().find((encoder) => encoder.default) ?? aiEncoders()[0])?.name;
+  mtRenderAlgorithm();
+}
 // What a document is in the index of a model: the first two are done, the next run embeds the third.
 const AI_STATES = [
   ["indexed", "Embedded", "--good", "Has a vector of its title, abstract or description and subjects"],
@@ -10,7 +22,7 @@ const AI_STATES = [
   ["pending", "New or changed", "--pending", "Open: not embedded yet, or changed since; the next run embeds it"],
 ];
 
-// Both models come with every answer: the Index overview shows them, whatever this screen's choice is.
+// Every model comes with every answer: the Index overview shows them, whatever this screen's choice is.
 async function aiRefresh() {
   if (ai.loading) return;
   ai.loading = true;
@@ -43,10 +55,11 @@ async function aiLoad() {
   }
 }
 
-// This screen: both models, or the one chosen here.
+// This screen: the default models, or the one chosen here.
 function renderAi() {
   if (!ai.data) return;
-  const models = ai.data.models.filter((model) => aiTechnique() === "semantic" || model.model === aiTechnique());
+  const chosen = (name) => aiTechnique() === "semantic" ? aiEncoders().find((encoder) => encoder.name === name)?.default : name === aiTechnique();
+  const models = ai.data.models.filter((model) => chosen(model.model));
   $("#ai-technique").disabled = ai.data.indexer.run?.status === "running";
   const ready = models.every((model) => model.ready && !model.pending);
   $("#ai-state").className = "db-conn";
@@ -117,7 +130,7 @@ function renderAiEncoder() {
   box.replaceChildren(...[
     h("b", {}, label),
     h("small", { class: "mono" }, `${encoder.url}, ${encoder.device}`),
-    status === "starting" ? h("small", {}, `Started ${fmtAgo(encoder.started_at)}. Loading both models; the first start downloads them.`) : null,
+    status === "starting" ? h("small", {}, `Started ${fmtAgo(encoder.started_at)}. Loading the models; the first start downloads them.`) : null,
     status === "running" && own ? h("small", {}, `Started here ${fmtAgo(encoder.started_at)}; stops with this server.`) : null,
     status === "running" && !own ? h("small", {}, "Started by another command, such as make debug-ai, which stops it.") : null,
     status === "failed" ? h("span", { class: "hint" }, `Ended with exit code ${encoder.code}; its last lines are below.`) : null,

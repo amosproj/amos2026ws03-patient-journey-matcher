@@ -114,7 +114,7 @@ function ixAppendLog(event) {
   }[event.type] || ["start", JSON.stringify(event)];
   const writer = event.type === "line" ? /^(\w+): /.exec(event.text || "")?.[1] : null;
   const logs = [["#ix-log", "#ix-follow"]];
-  const model = /^ai_summary: (qwen|bge):/.exec(event.text || "")?.[1];
+  const model = /^ai_summary: (\w+):/.exec(event.text || "")?.[1];
   if (!AI_LOG_HIDES.has(writer) && (aiTechnique() === "semantic" || !model || model === aiTechnique())) logs.push(["#ai-log", "#ai-follow"]);
   if (!KW_LOG_HIDES.has(writer)) logs.push(["#kw-log", "#kw-follow"]);
   for (const [logId, followId] of logs) {
