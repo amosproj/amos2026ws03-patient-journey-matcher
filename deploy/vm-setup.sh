@@ -59,6 +59,11 @@ as_app sg docker -c "cd $APP_DIR && docker compose --profile crawler build"
 as_app make -C "$APP_DIR" build
 as_app make -C "$APP_DIR" test || echo "=== matcher-setup: TESTS FAILED, see above ==="
 
+# With a GPU VM (Documentation/build-deploy/deployment.md#the-gpu-vm), named `gpu` in the SSH
+# configuration of $APP_USER, the local models run there instead of on the processors of this VM.
+gpu=""
+if grep -qs '^Host gpu$' "/home/$APP_USER/.ssh/config"; then gpu=yes; fi
+
 step "mcp server as a service"
 cat > /etc/systemd/system/matcher-mcp.service <<UNIT
 [Unit]
@@ -84,7 +89,12 @@ step "transcription job as a service"
 # Speech-to-text for podcast audio without a transcript. It runs all the time and reads as many
 # files at once as the debug UI sets: none until someone sets a number there. CPUWeight=idle:
 # it gets processor time only while no other service or container wants it. A process over
-# the memory limit is ended alone; the job tries its file again later.
+# the memory limit is ended alone; the job tries its file again later. With a GPU VM, the job
+# sends each file there (deploy/gpu-setup.sh) instead of reading it here.
+whisper_command=""
+if [ -n "$gpu" ]; then
+  whisper_command='Environment="WHISPER_COMMAND=ssh -o BatchMode=yes gpu matcher-transcribe"'
+fi
 cat > /etc/systemd/system/matcher-transcribe.service <<UNIT
 [Unit]
 Description=Patient Journey Matcher speech-to-text for podcast audio
@@ -95,6 +105,7 @@ Wants=docker.service
 User=$APP_USER
 WorkingDirectory=$APP_DIR
 Environment=WHISPER_MODEL=small.en
+$whisper_command
 ExecStart=/usr/bin/make transcribe
 Restart=on-failure
 RestartSec=30
@@ -109,6 +120,32 @@ UNIT
 systemctl daemon-reload
 systemctl enable matcher-transcribe.service
 systemctl restart matcher-transcribe.service
+
+if [ -n "$gpu" ]; then
+  step "tunnel to the local models on the gpu vm"
+  # The encoders and the summary model answer on the GPU VM only. Through this tunnel they are
+  # at 127.0.0.1:8766 here, where the matcher looks for its encoder: no setting is needed, and no
+  # text of a patient journey crosses the network unencrypted. The tunnel waits for the port
+  # while an encoder of this VM holds it.
+  cat > /etc/systemd/system/matcher-gpu.service <<UNIT
+[Unit]
+Description=Tunnel to the local models on the GPU VM
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=$APP_USER
+ExecStart=/usr/bin/ssh -N -o BatchMode=yes -o ExitOnForwardFailure=yes -o ServerAliveInterval=15 -L 127.0.0.1:8766:127.0.0.1:8766 gpu
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+  systemctl daemon-reload
+  systemctl enable matcher-gpu.service
+  systemctl restart matcher-gpu.service
+fi
 
 step "timers: crawls, index, backup, cleanup"
 # timer NAME CALENDAR UNIT DESCRIPTION, added to timers. Persistent: runs missed while the VM was off start at boot.
