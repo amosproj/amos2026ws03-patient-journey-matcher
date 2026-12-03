@@ -21,7 +21,7 @@ step "packages"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -q
 # The driver is built for every kernel with headers, so the headers of new kernels come with them.
-apt-get install -y -q ca-certificates curl git make "linux-headers-$(uname -r)" linux-headers-cloud-amd64
+apt-get install -y -q ca-certificates curl git make tmux nvtop "linux-headers-$(uname -r)" linux-headers-cloud-amd64
 
 step "nvidia driver"
 # Debian's own driver is too old for Blackwell GPUs, so it comes from NVIDIA's repository.
