@@ -27,7 +27,7 @@
 # ///
 """Local embedding worker. Run with uv run scripts/semantic.py [--download].
 
-Only fixed, pinned models are accepted. Request texts are kept in memory.
+Only the pinned models of the catalog are accepted. Request texts are kept in memory.
 """
 
 import argparse
@@ -47,10 +47,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-MODELS = {
-    "qwen": ("Qwen/Qwen3-Embedding-0.6B", "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"),
-    "bge": ("BAAI/bge-m3", "5617a9f61b028005a4858fdac845db406aefb181"),
-}
+CATALOG = json.loads(
+    (Path(__file__).resolve().parents[1] / "matcher/algorithms/ai-summary/models.json").read_text()
+)["encoders"]
+MODELS = CATALOG["models"]
+"""The encoders, shared with the matcher: a new one is an entry there."""
 # What a model needs of its repository: the configuration, the weights and the tokenizer.
 FILES = [
     "config.json",
@@ -63,78 +64,126 @@ FILES = [
     "merges.txt",
     "sentencepiece.bpe.model",
 ]
-POOLING = {"qwen": "last-token", "bge": "cls"}
 MAX_TOKENS = 512
 INSTRUCTION = (
     "Given a patient's current medical situation and history, "
     "retrieve resources relevant to the current situation."
 )
+MAX_TEXTS = 16
+"""Texts in one request: on a GPU they run through the model in one pass."""
 LOCK = threading.Lock()
 LOADED = {}
-DEVICE = "cpu"
+DEVICES = ("auto", "cpu", "mps", "cuda")
+DEVICE = "auto"
+"""Where the encoders run. `auto` becomes `cuda` or `cpu` when the worker starts."""
+AUTOMATIC = False
+"""DEVICE was chosen here, not named: a GPU that cannot take a model gives way to the processor."""
+
+
+def choose_device(requested):
+    """Sets DEVICE: `requested`, or for `auto` an NVIDIA GPU if PyTorch can use one."""
+    global DEVICE, AUTOMATIC
+    AUTOMATIC = requested == "auto"
+    if AUTOMATIC:
+        import torch
+
+        requested = "cuda" if torch.cuda.is_available() else "cpu"
+    DEVICE = requested
+
+
+def place(model):
+    """The model on DEVICE. A GPU that was chosen automatically and cannot take it, such as a
+    full one, gives way to the processor for every model; /health then names the processor."""
+    global DEVICE
+    try:
+        return model.to(DEVICE).eval()
+    except RuntimeError:
+        if not AUTOMATIC or DEVICE == "cpu":
+            raise
+        print(f"{DEVICE} cannot take the model: the encoders run on cpu.", flush=True)
+        LOADED.clear()
+        gc.collect()
+        DEVICE = "cpu"
+        return model.to(DEVICE).eval()
 
 
 def load(name, download=False):
-    """The tokenizer and the model `name`; only one model is kept in memory."""
+    """The tokenizer and the model `name`. A GPU keeps every model it loaded; without one, only
+    one model is kept in memory."""
     from huggingface_hub import snapshot_download
     from transformers import AutoModel, AutoTokenizer
 
     if name not in LOADED:
-        LOADED.clear()
-        gc.collect()
-        repository, revision = MODELS[name]
+        if DEVICE != "cuda":
+            LOADED.clear()
+            gc.collect()
         # Loaded from the folder of the pinned revision. Given the name of the repository,
         # transformers asks the hub about the model at every start, also with all files here.
         folder = snapshot_download(
-            repository,
-            revision=revision,
+            MODELS[name]["repository"],
+            revision=MODELS[name]["revision"],
             allow_patterns=FILES,
             local_files_only=not download,
         )
         tokenizer = AutoTokenizer.from_pretrained(folder)
-        model = AutoModel.from_pretrained(folder, attn_implementation="sdpa")
-        LOADED[name] = (tokenizer, model.to(DEVICE).eval())
+        tokenizer.padding_side = "right"  # embed() finds the last token of a text by its length
+        model = place(AutoModel.from_pretrained(folder, attn_implementation="sdpa"))
+        LOADED[name] = (tokenizer, model)
     return LOADED[name]
 
 
 def embed(name, texts):
-    """One vector of length 1 per text: of its last token for Qwen, of its first for BGE-M3."""
+    """One vector of length 1 per text: of its last token (`last-token`, Qwen) or of its first
+    (`cls`, BGE-M3), as the catalog says the model was trained."""
     import torch
 
     tokenizer, model = load(name)
-    position = -1 if POOLING[name] == "last-token" else 0
+    # A GPU takes all texts in one pass, the shorter ones padded at their end: the model does not
+    # look at the padding, so a text gets the vector it gets alone, but for rounding. A processor
+    # is faster with one text at a time.
+    size = len(texts) if DEVICE == "cuda" else 1
     vectors = []
     with torch.inference_mode():
-        # One text at a time: without padding, the last position is the last token.
-        for text in texts:
-            tokens = tokenizer(text, truncation=True, max_length=MAX_TOKENS, return_tensors="pt")
-            states = model(**tokens.to(DEVICE)).last_hidden_state[0]
-            vectors.append(torch.nn.functional.normalize(states[position], dim=0).tolist())
+        for start in range(0, len(texts), size):
+            tokens = tokenizer(
+                texts[start : start + size],
+                truncation=True,
+                max_length=MAX_TOKENS,
+                padding=True,
+                return_tensors="pt",
+            ).to(DEVICE)
+            states = model(**tokens).last_hidden_state
+            if MODELS[name]["pooling"] == "last-token":
+                last = tokens["attention_mask"].sum(1) - 1
+                pooled = states[torch.arange(len(last), device=last.device), last]
+            else:
+                pooled = states[:, 0]
+            vectors += torch.nn.functional.normalize(pooled, dim=1).tolist()
     return vectors
 
 
 def encode(body):
     name = body["model"]
-    repository, revision = MODELS[name]
+    model = MODELS[name]
     texts = body["texts"]
     if (
-        body.get("device") != DEVICE
-        or body.get("repository") != repository
-        or body.get("revision") != revision
+        body.get("repository") != model["repository"]
+        or body.get("revision") != model["revision"]
         or body.get("maxTokens") != MAX_TOKENS
-        or body.get("dimensions") != 1024
+        or body.get("dimensions") != model["dimensions"]
         or body.get("template") != 1
         or body.get("attention") != "sdpa"
         or body.get("instruction") != INSTRUCTION
-        or body.get("pooling") != POOLING[name]
+        or body.get("pooling") != model["pooling"]
         or body.get("mode") not in ("query", "document")
         or not isinstance(texts, list)
-        or not 1 <= len(texts) <= 4
+        or not 1 <= len(texts) <= MAX_TEXTS
         or not all(isinstance(text, str) and len(text) <= 500_000 for text in texts)
     ):
         raise ValueError("Invalid encoder request")
-    if name == "qwen" and body["mode"] == "query":
-        texts = [f"Instruct: {INSTRUCTION}\nQuery: {text}" for text in texts]
+    # A query in the form the model was trained on, such as Qwen's with the task before it.
+    if body["mode"] == "query" and "query" in model:
+        texts = [model["query"].format(instruction=INSTRUCTION, text=text) for text in texts]
     with LOCK:
         return {"vectors": embed(name, texts)}
 
@@ -202,12 +251,15 @@ class Handler(BaseHTTPRequestHandler):
 
 def worker_configuration():
     summary = sys.modules.get("summarize")
+    torch = sys.modules.get("torch")
     return {
         "service": "patient-journey-semantic",
+        # The device in use, and its name if it is a GPU: what shows that the GPU does the work.
         "device": DEVICE,
+        "gpu": torch.cuda.get_device_name(0) if torch and DEVICE == "cuda" else None,
         "max_tokens": MAX_TOKENS,
         "attention": "sdpa",
-        "models": {name: list(value) for name, value in MODELS.items()},
+        "models": {name: [m["repository"], m["revision"]] for name, m in MODELS.items()},
         "summary": {
             "model": summary.MODEL,
             "repository": summary.REPOSITORY,
@@ -262,16 +314,16 @@ def local_summaries(environment):
     return (environment.get("SUMMARY_PROVIDER") or "local") == "local"
 
 
-def run_application(command, ui_port):
+def run_application(command, ui_port, device="auto"):
     # Windows has no process groups: the programs started here could not be stopped.
     if not hasattr(os, "killpg"):
         raise RuntimeError("The AI commands need Linux, macOS or WSL.")
     root = Path(__file__).resolve().parent.parent
     environment = dict(os.environ)
     environment.pop("VIRTUAL_ENV", None)
-    environment["SEMANTIC_DEVICE"] = DEVICE
-    environment["SEMANTIC_MODEL"] = environment.get("SEMANTIC_MODEL") or "qwen"
-    environment["SEMANTIC_MODELS"] = environment.get("SEMANTIC_MODELS") or "qwen,bge"
+    models = environment.get("SEMANTIC_MODELS") or ",".join(CATALOG["default"])
+    environment["SEMANTIC_MODEL"] = environment.get("SEMANTIC_MODEL") or models.split(",")[0]
+    environment["SEMANTIC_MODELS"] = models
     if not environment.get("DATABASE_URL"):
         raise ValueError(
             "DATABASE_URL is required. Run this through make debug-ai or make index-ai."
@@ -311,25 +363,27 @@ def run_application(command, ui_port):
                 # Gemma only where it writes the summaries: not for the index, not beside Gemini.
                 *(["--summaries"] if command != "index" and local_summaries(environment) else []),
                 "--device",
-                DEVICE,
+                device,
                 "--port",
                 str(port),
             ],
             root,
         )
+        expected = worker_configuration()
         while True:
             status = health(port)
+            # The worker chooses its device and loads Gemma itself; the rest is this version's.
             if status and all(
-                status.get(key) == value
-                for key, value in worker_configuration().items()
-                if key != "summary"
+                status.get(key) == expected[key]
+                for key in ("service", "max_tokens", "attention", "models")
             ):
                 break
             if worker.poll() is not None:
                 raise RuntimeError("The local encoder could not start. See its output above.")
             time.sleep(0.2)
         environment["SEMANTIC_URL"] = f"http://127.0.0.1:{port}"
-        print(f"Encoder ready at {environment['SEMANTIC_URL']} ({DEVICE}).", flush=True)
+        device = status.get("gpu") or status.get("device")
+        print(f"Encoder ready at {environment['SEMANTIC_URL']} ({device}).", flush=True)
         if command == "index":
             return launch(
                 ["node", "src/main.ts", "ai_summary"],
@@ -365,15 +419,14 @@ def run_application(command, ui_port):
 
 
 def main():
-    global DEVICE
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--download", action="store_true", help="Download both pinned models and exit"
+        "--download", action="store_true", help="Download the pinned models and exit"
     )
     parser.add_argument(
         "--device",
-        choices=["cpu", "mps"],
-        default=os.environ.get("SEMANTIC_DEVICE") or "cpu",
+        default=os.environ.get("SEMANTIC_DEVICE") or "auto",
+        help="auto (an NVIDIA GPU if there is one, else the processor), cpu, mps or cuda",
     )
     parser.add_argument("--port", type=int, default=8766)
     parser.add_argument(
@@ -387,11 +440,16 @@ def main():
         "--summaries", action="store_true", help="Prepare Gemma for abstract generation"
     )
     args = parser.parse_args()
-    DEVICE = args.device
+    if args.device not in DEVICES:  # argparse does not check a default, here SEMANTIC_DEVICE
+        parser.error(f"the device must be one of: {', '.join(DEVICES)}")
     if args.run:
-        return run_application(args.run, args.ui_port)
+        return run_application(args.run, args.ui_port, args.device)
+    choose_device(args.device)
     if args.download or args.prepare:
-        for name in MODELS:
+        # The models in use, as the matcher's programs are told; without that, the default ones.
+        for name in (os.environ.get("SEMANTIC_MODELS") or ",".join(CATALOG["default"])).split(","):
+            if name not in MODELS:
+                raise ValueError(f"SEMANTIC_MODELS must name models of: {', '.join(MODELS)}")
             try:
                 load(name)
             except OSError:
@@ -402,8 +460,9 @@ def main():
         import summarize
 
         # Preparing weights must not keep an unused retrieval model beside Gemma in RAM.
-        LOADED.clear()
-        gc.collect()
+        if DEVICE != "cuda":
+            LOADED.clear()
+            gc.collect()
         try:
             summarize.load()
         except OSError:

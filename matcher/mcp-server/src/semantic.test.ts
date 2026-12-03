@@ -107,15 +107,11 @@ test("sends only the start of a long text, and no half of a character pair", asy
   }
 });
 
-test("one index for every device", () => {
-  const table = indexTable("qwen");
-  vi.stubEnv("SEMANTIC_DEVICE", "mps");
-  try {
-    expect(configuration("qwen").device).toBe("mps");
-    expect(indexTable("qwen")).toBe(table);
-  } finally {
-    vi.unstubAllEnvs();
-  }
+// The names of the indexes that exist: a change to what is hashed would leave them unused.
+test("the index tables keep their names, whatever device the worker runs on", () => {
+  expect(indexTable("qwen")).toBe("ai_summary.qwen_c090b2ac8c6c4a46");
+  expect(indexTable("bge")).toBe("ai_summary.bge_7b089efd428f8771");
+  expect(configuration("qwen")).not.toHaveProperty("device");
 });
 
 describe.skipIf(!testDatabaseUrl())(
@@ -285,7 +281,8 @@ describe.skipIf(!testDatabaseUrl())(
     });
 
     test("resumes committed batches after an encoder failure", async () => {
-      for (let index = 0; index < 5; index++) {
+      // One more than a request holds: the first request is stored, the second fails.
+      for (let index = 0; index < 17; index++) {
         await database.pool.query(
           "INSERT INTO documents (id, source, native_id, content_type, title, canonical_url, retrieved_at) VALUES ($1, 'pubmed', $2, 'journal_article', 'Alpha', 'https://example.org', now())",
           [`pubmed:resume${index}`, `resume${index}`],
@@ -313,7 +310,7 @@ describe.skipIf(!testDatabaseUrl())(
       const partial = await database.pool.query(
         `SELECT document_id FROM ${indexTable("qwen")} WHERE document_id LIKE 'pubmed:resume%'`,
       );
-      expect(partial.rows).toHaveLength(4);
+      expect(partial.rows).toHaveLength(16);
       await expect(
         failing.matcher.match(
           { focus: journey.events[1], context: [] },
@@ -331,11 +328,11 @@ describe.skipIf(!testDatabaseUrl())(
       const complete = await database.pool.query(
         `SELECT document_id FROM ${indexTable("qwen")} WHERE document_id LIKE 'pubmed:resume%'`,
       );
-      expect(complete.rows).toHaveLength(5);
+      expect(complete.rows).toHaveLength(17);
     });
 
-    test("asks for the next documents per batch, and the encoder for 4 texts at most", async () => {
-      for (let index = 0; index < 9; index++) {
+    test("asks for the next documents per batch, and the encoder for 16 texts at most", async () => {
+      for (let index = 0; index < 35; index++) {
         await database.pool.query(
           "INSERT INTO documents (id, source, native_id, content_type, title, canonical_url, retrieved_at) VALUES ($1, 'pubmed', $2, 'journal_article', 'Alpha', 'https://example.org', now())",
           [`pubmed:batch${index}`, `batch${index}`],
@@ -360,12 +357,12 @@ describe.skipIf(!testDatabaseUrl())(
           },
         },
       }).indexer.index(() => {});
-      expect(requests).toEqual([4, 4, 1]);
-      expect(lookups).toBe(2); // the 9 documents, then none
+      expect(requests).toEqual([16, 16, 3]);
+      expect(lookups).toBe(2); // the 35 documents, then none
       const stored = await database.pool.query(
         `SELECT 1 FROM ${indexTable("qwen")} WHERE document_id LIKE 'pubmed:batch%' AND embedding IS NOT NULL`,
       );
-      expect(stored.rows).toHaveLength(9);
+      expect(stored.rows).toHaveLength(35);
     });
 
     // `DELETE FROM transcripts` is the documented way to have the audio read again.

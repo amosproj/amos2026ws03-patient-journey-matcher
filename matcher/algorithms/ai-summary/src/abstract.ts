@@ -1,4 +1,6 @@
-import catalog from "../models.json" with { type: "json" };
+import models from "../models.json" with { type: "json" };
+
+const catalog = models.summaries;
 
 export type SummaryModel = keyof typeof catalog.models;
 

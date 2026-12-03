@@ -30,18 +30,17 @@ def worker(monkeypatch):
 
 def body(worker, model="qwen", mode="document", texts=("a text",)):
     """What the matcher sends: `configuration` of encoder.ts with the mode and the texts."""
-    repository, revision = worker.MODELS[model]
+    pinned = worker.MODELS[model]
     return {
         "model": model,
-        "repository": repository,
-        "revision": revision,
-        "pooling": worker.POOLING[model],
+        "repository": pinned["repository"],
+        "revision": pinned["revision"],
+        "pooling": pinned["pooling"],
         "template": 1,
         "maxTokens": 512,
-        "dimensions": 1024,
+        "dimensions": pinned["dimensions"],
         "attention": "sdpa",
         "instruction": worker.INSTRUCTION,
-        "device": "cpu",
         "mode": mode,
         "texts": list(texts),
     }
@@ -66,12 +65,12 @@ def test_only_a_qwen_query_gets_the_instruction(worker, monkeypatch, model, mode
         {"revision": "0000"},
         {"repository": "BAAI/bge-m3"},
         {"pooling": "cls"},
+        {"dimensions": 768},
         {"maxTokens": 8192},
-        {"device": "mps"},
         {"mode": "passage"},
         {"model": "other"},
         {"texts": []},
-        {"texts": ["a", "b", "c", "d", "e"]},
+        {"texts": ["a"] * 17},
         {"texts": ["a" * 500_001]},
         {"texts": "a text"},
     ],
@@ -82,50 +81,114 @@ def test_a_request_with_other_settings_or_too_much_text_is_refused(worker, monke
         worker.encode({**body(worker), **changes})
 
 
+class Rows(list):
+    """Rows of a tensor, with what `embed` does to the output of the tokenizer and the model."""
+
+    device = None
+
+    def sum(self, dim):
+        return Rows(sum(row) for row in self)
+
+    def __sub__(self, number):
+        return Rows(value - number for value in self)
+
+    def __getitem__(self, key):
+        rows, columns = key
+        picked = self if isinstance(rows, slice) else [list.__getitem__(self, row) for row in rows]
+        columns = [columns] * len(picked) if isinstance(columns, int) else columns
+        return Rows(row[column] for row, column in zip(picked, columns, strict=True))
+
+    def tolist(self):
+        return list(self)
+
+
 def test_the_vector_is_of_the_last_token_for_qwen_and_of_the_first_for_bge(worker, monkeypatch):
-    states = [[1.0, 0.0], [0.0, 2.0], [3.0, 0.0]]  # of the three tokens of one text
+    # Two texts in one pass: three tokens, and two tokens with one position of padding.
+    states = Rows([[[1.0, 0.0], [0.0, 2.0], [3.0, 0.0]], [[4.0, 0.0], [0.0, 5.0], [9.0, 9.0]]])
     tokenized = []
 
     class Tokens(dict):
         def to(self, device):
+            tokenized.append(device)
             return self
 
-    def tokenizer(text, **options):
-        tokenized.append((text, options))
-        return Tokens()
+    def tokenizer(texts, **options):
+        tokenized.append((texts, options))
+        return Tokens(attention_mask=Rows([[1, 1, 1], [1, 1, 0]]))
 
     def model(**tokens):
-        return SimpleNamespace(last_hidden_state=[states])
+        return SimpleNamespace(last_hidden_state=states)
 
     torch = SimpleNamespace(
         inference_mode=contextlib.nullcontext,
-        nn=SimpleNamespace(
-            functional=SimpleNamespace(
-                normalize=lambda vector, dim: SimpleNamespace(tolist=lambda: vector)
-            )
-        ),
+        arange=lambda count, device: range(count),
+        nn=SimpleNamespace(functional=SimpleNamespace(normalize=lambda vectors, dim: vectors)),
     )
     monkeypatch.setitem(sys.modules, "torch", torch)
     monkeypatch.setattr(worker, "load", lambda name: (tokenizer, model))
-    assert worker.embed("qwen", ["a", "b"]) == [[3.0, 0.0], [3.0, 0.0]]
-    assert worker.embed("bge", ["a"]) == [[1.0, 0.0]]
-    assert tokenized[0] == ("a", {"truncation": True, "max_length": 512, "return_tensors": "pt"})
+    monkeypatch.setattr(worker, "DEVICE", "cuda")
+    assert worker.embed("qwen", ["a b c", "d e"]) == [[3.0, 0.0], [0.0, 5.0]]
+    assert worker.embed("bge", ["a b c", "d e"]) == [[1.0, 0.0], [4.0, 0.0]]
+    options = {"truncation": True, "max_length": 512, "padding": True, "return_tensors": "pt"}
+    assert tokenized[:2] == [(["a b c", "d e"], options), "cuda"]
+    # A processor gets one text per pass.
+    del tokenized[:]
+    monkeypatch.setattr(worker, "DEVICE", "cpu")
+    worker.embed("bge", ["a b c", "d e"])
+    assert [texts for texts, _ in tokenized[::2]] == [["a b c"], ["d e"]]
 
 
-def test_the_pins_are_those_of_the_matcher(worker):
+@pytest.mark.parametrize(
+    ("requested", "gpu", "device"),
+    [("auto", True, "cuda"), ("auto", False, "cpu"), ("cpu", True, "cpu"), ("mps", False, "mps")],
+)
+def test_the_gpu_is_taken_unless_a_device_is_named(worker, monkeypatch, requested, gpu, device):
+    cuda = SimpleNamespace(is_available=lambda: gpu, get_device_name=lambda index: "A GPU")
+    monkeypatch.setitem(sys.modules, "torch", SimpleNamespace(cuda=cuda))
+    worker.choose_device(requested)
+    health = worker.worker_configuration()
+    assert (health["device"], health["gpu"]) == (device, "A GPU" if device == "cuda" else None)
+
+
+def test_a_gpu_that_cannot_take_a_model_gives_way_to_the_processor(worker, monkeypatch):
+    class Model:
+        def to(self, device):
+            if device == "cuda":
+                raise RuntimeError("CUDA out of memory")
+            self.device = device
+            return self
+
+        def eval(self):
+            return self
+
+    cuda = SimpleNamespace(is_available=lambda: True)
+    monkeypatch.setitem(sys.modules, "torch", SimpleNamespace(cuda=cuda))
+    worker.choose_device("auto")
+    worker.LOADED["qwen"] = "a model on the GPU"
+    assert worker.place(Model()).device == "cpu"
+    assert worker.LOADED == {}  # the models leave the GPU together
+    assert worker.worker_configuration()["device"] == "cpu"
+    # A device that was named is not replaced.
+    worker.choose_device("cuda")
+    with pytest.raises(RuntimeError, match="out of memory"):
+        worker.place(Model())
+
+
+def test_the_models_and_settings_are_those_of_the_matcher(worker):
     matcher = (ROOT / "matcher/algorithms/ai-summary/src/encoder.ts").read_text(encoding="utf-8")
-    for model, (repository, revision) in worker.MODELS.items():
-        block = (
-            rf'{model}: {{\s*repository: "{re.escape(repository)}",\s*revision: "{revision}",'
-            rf'\s*pooling: "{worker.POOLING[model]}",\s*}}'
-        )
-        assert re.search(block, matcher), f"encoder.ts pins {model} otherwise"
+    assert "../models.json" in matcher  # the catalog the worker reads
     assert f'"{worker.INSTRUCTION}"' in matcher
     assert f"maxTokens: {worker.MAX_TOKENS}," in matcher
+    for name, model in worker.MODELS.items():
+        assert re.fullmatch(r"[a-z][a-z0-9_]*", name), "the name is part of the index table's"
+        assert len(model["revision"]) == 40, f"{name} is not pinned to a commit"
+        assert model["pooling"] in ("last-token", "cls")
+    assert set(worker.CATALOG["default"]) <= set(worker.MODELS)
 
 
 def test_health_reports_the_loaded_summary_model(worker, monkeypatch):
     monkeypatch.delitem(sys.modules, "summarize", raising=False)
+    monkeypatch.delitem(sys.modules, "torch", raising=False)
     assert worker.worker_configuration()["summary"] is None
     model = SimpleNamespace(
         MODEL="gemma-4-E2B-it-qat-q4_0",
@@ -258,6 +321,26 @@ def programs(worker, monkeypatch):
     return record
 
 
+def test_a_new_model_is_an_entry_of_the_catalog(worker, monkeypatch):
+    seen = []
+    monkeypatch.setattr(worker, "embed", lambda name, texts: seen.append((name, texts)) or [[1.0]])
+    monkeypatch.setitem(
+        worker.MODELS,
+        "other",
+        {
+            "repository": "an/encoder",
+            "revision": "0" * 40,
+            "pooling": "cls",
+            "dimensions": 768,
+            "query": "query: {text}",
+        },
+    )
+    assert worker.encode(body(worker, "other", "query", ["a {brace}"])) == {"vectors": [[1.0]]}
+    assert worker.encode(body(worker, "other", "document", ["a text"])) == {"vectors": [[1.0]]}
+    assert seen == [("other", ["query: a {brace}"]), ("other", ["a text"])]
+    assert worker.worker_configuration()["models"]["other"] == ["an/encoder", "0" * 40]
+
+
 def test_a_command_starts_an_encoder_of_its_own_next_to_a_running_one(
     worker, programs, monkeypatch
 ):
@@ -268,6 +351,8 @@ def test_a_command_starts_an_encoder_of_its_own_next_to_a_running_one(
         assert worker.run_application("index", 8765) == 0
     encoder, indexer = programs.started
     assert encoder.arguments[:5] == ["uv", "run", "--locked", "scripts/semantic.py", "--prepare"]
+    # The encoder chooses its device; the health of the test names none, and it counts as ready.
+    assert encoder.arguments[encoder.arguments.index("--device") + 1] == "auto"
     port = int(encoder.arguments[encoder.arguments.index("--port") + 1])
     assert port != taken
     assert indexer.arguments == ["node", "src/main.ts", "ai_summary"]

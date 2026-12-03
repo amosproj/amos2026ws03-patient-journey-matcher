@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-CATALOG = json.loads((ROOT / "matcher/algorithms/ai-summary/models.json").read_text())
+CATALOG = json.loads((ROOT / "matcher/algorithms/ai-summary/models.json").read_text())["summaries"]
 
 
 @pytest.fixture
@@ -130,14 +130,55 @@ def test_the_pinned_file_is_loaded_on_the_chosen_device(worker, monkeypatch):
         "model_path": "/cache/model.gguf",
         "n_ctx": worker.CONTEXT_TOKENS,
         "n_gpu_layers": 0,
+        "flash_attn": False,
         "verbose": False,
     }
+    assert worker.DEVICE == "cpu"  # no GPU for llama.cpp: the processor, and /health says so
     assert worker.CONTEXT_TOKENS > worker.CHUNK_TOKENS + worker.MAX_NEW_TOKENS
-    # Bindings without a GPU say so instead of running on the processor.
+    # Asked for a GPU, bindings without one say so instead of running on the processor.
     monkeypatch.setattr(worker, "LOADED", None)
     monkeypatch.setattr(worker, "DEVICE", "gpu")
     with pytest.raises(RuntimeError, match="built for a GPU"):
         worker.load()
+
+
+@pytest.mark.parametrize(
+    ("setting", "full", "layers", "device"),
+    [
+        ("auto", False, [-1], "gpu"),
+        ("auto", True, [-1, 0], "cpu"),  # the GPU cannot take the model: the processor does
+        ("cpu", False, [0], "cpu"),
+        ("gpu", True, [-1], None),  # a GPU that was asked for is not replaced
+    ],
+)
+def test_a_gpu_is_used_unless_the_processor_is_named(
+    worker, monkeypatch, setting, full, layers, device
+):
+    tried = []
+
+    def model(**options):
+        tried.append(options["n_gpu_layers"])
+        assert options["flash_attn"] is (options["n_gpu_layers"] == -1)
+        if full and options["n_gpu_layers"]:
+            raise ValueError("Failed to load model from file")
+        return "the model"
+
+    monkeypatch.setitem(
+        sys.modules, "huggingface_hub", SimpleNamespace(hf_hub_download=lambda *_, **__: "/m.gguf")
+    )
+    monkeypatch.setitem(
+        sys.modules,
+        "llama_cpp",
+        SimpleNamespace(Llama=model, llama_supports_gpu_offload=lambda: True),
+    )
+    monkeypatch.setattr(worker, "DEVICE", setting)
+    if device is None:
+        with pytest.raises(ValueError, match="Failed to load"):
+            worker.load()
+    else:
+        assert worker.load() == "the model"
+        assert device == worker.DEVICE
+    assert tried == layers
 
 
 def pieces(*texts):

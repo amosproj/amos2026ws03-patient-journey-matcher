@@ -32,6 +32,10 @@ test("pins the model file, and stored summaries belong to that file", () => {
   expect(selected.revision).toMatch(/^[a-f0-9]{40}$/);
   expect(selected.file).toMatch(/\.gguf$/);
   expect(JSON.parse(local().key)).toEqual(selected);
+  // The key of the summaries that are stored: with another one they would all be written again.
+  expect(local().key).toBe(
+    '{"model":"gemma-4-E2B-it-qat-q4_0","repository":"google/gemma-4-E2B-it-qat-q4_0-gguf","revision":"675cff42a74c774d6cb76f76d8eacb49b48c9b93","file":"gemma-4-E2B_q4_0-it.gguf","template":5}',
+  );
 });
 
 test("rejects unknown summary models", () => {

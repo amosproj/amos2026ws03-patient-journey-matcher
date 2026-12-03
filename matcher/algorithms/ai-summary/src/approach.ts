@@ -30,7 +30,9 @@ class SemanticNotReady extends Error {
 export { type AbstractGenerator, createAbstractGenerator } from "./abstract.ts";
 
 /** Texts in one request to the encoder: the most its worker takes (scripts/semantic.py). */
-const REQUEST_SIZE = 4;
+const REQUEST_SIZE = 16;
+/** Milliseconds between two lines of progress, whatever the speed of the encoder's device. */
+const PROGRESS_MS = 10_000;
 
 export function createSemanticApproach({
   db,
@@ -51,6 +53,7 @@ export function createSemanticApproach({
         for (const indexedModel of indexModels) {
           const model = indexedModel;
           const table = indexTable(model);
+          const { dimensions } = configuration(model);
           await db.query(`
           SELECT pg_advisory_xact_lock(hashtext('ai_summary_schema'));
           CREATE SCHEMA IF NOT EXISTS ai_summary;
@@ -60,10 +63,11 @@ export function createSemanticApproach({
           CREATE TABLE IF NOT EXISTS ${table} (
             document_id text PRIMARY KEY REFERENCES public.documents(id) ON DELETE CASCADE,
             document_changed_at timestamptz NOT NULL,
-            embedding vector(1024)
+            embedding vector(${dimensions})
           );
         `);
           let processed = 0;
+          let reported = performance.now();
           log(`${model}: indexing metadata`);
           // Finding the next documents reads all of `documents`, so they come in the large default
           // batches. The encoder takes fewer texts at once: each request is stored on its own.
@@ -103,8 +107,10 @@ export function createSemanticApproach({
                   ],
                 );
                 processed += documents.length;
-                if (processed % 64 === 0)
+                if (performance.now() - reported >= PROGRESS_MS) {
+                  reported = performance.now();
                   log(`${model}: ${processed} records processed`);
+                }
               }
             },
           );

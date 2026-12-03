@@ -1,45 +1,44 @@
 import { createHash } from "node:crypto";
 import type { JourneyEvent, JourneyState } from "@matcher/core";
+import catalog from "../models.json" with { type: "json" };
 
-const models = {
-  qwen: {
-    repository: "Qwen/Qwen3-Embedding-0.6B",
-    revision: "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
-    pooling: "last-token",
-  },
-  bge: {
-    repository: "BAAI/bge-m3",
-    revision: "5617a9f61b028005a4858fdac845db406aefb181",
-    pooling: "cls",
-  },
-} as const;
+/** The encoders, shared with their worker (scripts/semantic.py): a new one is an entry there. */
+const models = catalog.encoders.models;
 export type Model = keyof typeof models;
-const settings = {
-  template: 1,
-  maxTokens: 512,
-  dimensions: 1024,
-  attention: "sdpa",
-};
 const instruction =
   "Given a patient's current medical situation and history, retrieve resources relevant to the current situation.";
 /** The start of a text that is sent: several times what the encoder reads of it (`maxTokens`). */
 const MAX_CHARACTERS = 20_000;
 
 export function parseModel(value: string): Model {
-  if (value === "qwen" || value === "bge") return value;
-  throw new Error("SEMANTIC_MODEL must be qwen or bge");
+  if (Object.hasOwn(models, value)) return value as Model;
+  throw new Error(
+    `SEMANTIC_MODEL must be one of: ${Object.keys(models).join(", ")}`,
+  );
 }
 
+/**
+ * What the worker must encode with; it refuses a request that names another setting. The index
+ * table is named after these values in this order, so a change here starts a new index.
+ */
 export function configuration(model: Model) {
-  const device = process.env.SEMANTIC_DEVICE || "cpu";
-  if (!["cpu", "mps"].includes(device))
-    throw new Error("SEMANTIC_DEVICE must be cpu or mps");
-  return { model, ...models[model], ...settings, instruction, device };
+  const { repository, revision, pooling, dimensions } = models[model];
+  return {
+    model,
+    repository,
+    revision,
+    pooling,
+    template: 1,
+    maxTokens: 512,
+    dimensions,
+    attention: "sdpa",
+    instruction,
+  };
 }
 
 export function indexTable(model: Model): string {
-  // One index for every device: the device changes a vector only by rounding. Hashed as "cpu",
-  // so the tables keep the names they got on the default device.
+  // One index for every device: the worker chooses its device, which changes a vector only by
+  // rounding. Hashed with "cpu", so the tables keep the names they got when it was a setting.
   const hash = createHash("sha256")
     .update(JSON.stringify({ ...configuration(model), device: "cpu" }))
     .digest("hex")
@@ -107,7 +106,7 @@ export function createEncoder(
       return data.vectors.map((vector: unknown) => {
         if (
           !Array.isArray(vector) ||
-          vector.length !== settings.dimensions ||
+          vector.length !== models[model].dimensions ||
           !vector.every(
             (value) => typeof value === "number" && Number.isFinite(value),
           ) ||
