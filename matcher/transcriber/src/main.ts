@@ -2,7 +2,8 @@
 // what it stores (Documentation/design/keyword-matching.md#speech-to-text). It runs until it is
 // stopped and reads as many files at once as the debug UI sets; an argument, e.g. `2`, sets that
 // number first.
-// WHISPER_MODEL names the model, e.g. `small.en`.
+// WHISPER_MODEL names the model, e.g. `small.en`. WHISPER_COMMAND runs the speech-to-text script
+// elsewhere, e.g. `ssh gpu …` on the GPU VM (Documentation/build-deploy/deployment.md).
 import { availableParallelism, constants, setPriority } from "node:os";
 import { createPool } from "@matcher/db";
 import {
@@ -74,7 +75,11 @@ lock.on("error", (error) => {
   broken = true;
   stop.abort();
 });
-const transcribe = createTranscriber(model, { threads });
+const command = process.env.WHISPER_COMMAND?.trim().split(/\s+/);
+const transcribe = createTranscriber(model, {
+  threads,
+  ...(command?.[0] ? { command } : {}),
+});
 try {
   await transcribeAudio(pool, {
     downloader: createDownloader(),
