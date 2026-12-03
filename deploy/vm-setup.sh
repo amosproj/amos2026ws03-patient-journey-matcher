@@ -90,10 +90,11 @@ step "transcription job as a service"
 # files at once as the debug UI sets: none until someone sets a number there. CPUWeight=idle:
 # it gets processor time only while no other service or container wants it. A process over
 # the memory limit is ended alone; the job tries its file again later. With a GPU VM, the job
-# sends each file there (deploy/gpu-setup.sh) instead of reading it here.
+# sends each file there (deploy/gpu-setup.sh) instead of reading it here. ServerAliveInterval: a
+# GPU VM that is gone ends the call within a minute, not only with the job's time limit of an hour.
 whisper_command=""
 if [ -n "$gpu" ]; then
-  whisper_command='Environment="WHISPER_COMMAND=ssh -o BatchMode=yes gpu matcher-transcribe"'
+  whisper_command='Environment="WHISPER_COMMAND=ssh -o BatchMode=yes -o ServerAliveInterval=15 gpu matcher-transcribe"'
 fi
 cat > /etc/systemd/system/matcher-transcribe.service <<UNIT
 [Unit]
