@@ -19,7 +19,18 @@ test("sends the audio to the script and returns what it prints", async () => {
 });
 
 test("reads no text from a file the script cannot decode", async () => {
-  await expect(scripted("process.exit(2)")(audio)).resolves.toBe("");
+  await expect(scripted("process.exit(65)")(audio)).resolves.toBe("");
+});
+
+// Exit code 2 is what Python, the shell and uv end with when they cannot start the script.
+test("fails when the command could not start the script", async () => {
+  const transcribe = scripted(
+    `console.error("can't open file 'transcribe.py'"); process.exit(2)`,
+  );
+
+  await expect(transcribe(audio)).rejects.toThrow(
+    "speech-to-text failed: can't open file 'transcribe.py'",
+  );
 });
 
 test("fails with the last line the script wrote when it fails", async () => {

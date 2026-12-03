@@ -14,7 +14,7 @@ The transcription job (`make transcribe`) calls it for podcast episodes without 
 (Documentation/design/keyword-matching.md). The audio and the text stay in memory. The model is a
 name from whisper.cpp such as `base.en` or `small.en`, or a model file; the first run
 downloads a named model to the user's data directory. A second argument sets the number of
-threads, else Whisper takes 4. Reads MP3, FLAC, WAV and Ogg Vorbis; exit code 2 for anything
+threads, else Whisper takes 4. Reads MP3, FLAC, WAV and Ogg Vorbis; exit code 65 for anything
 else.
 """
 
@@ -28,6 +28,9 @@ from pywhispercpp.model import Model
 
 SAMPLE_RATE = 16_000
 """What Whisper reads: mono, 16 kHz."""
+UNREADABLE = 65
+"""The exit code for audio that cannot be decoded, which the transcription job then leaves out for
+good. Not 2: Python, the shell and uv end with 2 when they cannot start this script."""
 
 
 def main() -> int:
@@ -49,7 +52,7 @@ def main() -> int:
         )
     except miniaudio.DecodeError as error:
         print(f"not MP3, FLAC, WAV or Ogg Vorbis: {error}", file=sys.stderr)
-        return 2
+        return UNREADABLE
     samples = np.frombuffer(decoded.samples, dtype=np.float32)
     model = Model(
         name,
