@@ -1,3 +1,4 @@
+import type { MatchOptions } from "@matcher/core";
 import type { Queryable } from "@matcher/db";
 import { profileOf } from "./profile.ts";
 import type { GraphQuery } from "./query.ts";
@@ -60,6 +61,9 @@ const SQL = `WITH q AS (
     WHERE d.id IN (SELECT document_id FROM graph.evidence WHERE concept = ANY ($4::text[]))
       AND (d.expires_at IS NULL OR d.expires_at > now())
       AND ($5::text[] IS NULL OR d.content_type = ANY ($5::text[]))
+      -- a year or month counts if it overlaps the dates; undated documents drop out
+      AND ($18::timestamp IS NULL OR d.published_at >= date_trunc(d.published_precision, $18::timestamp))
+      AND ($19::date IS NULL OR d.published_at <= $19::date)
     ORDER BY d.published_at DESC NULLS LAST, d.id
     LIMIT $16
   ),
@@ -136,7 +140,11 @@ export async function shortlist(
   query: GraphQuery,
   values: Values,
   diagnosisOnly: boolean,
-  contentTypes: readonly string[] | undefined,
+  {
+    contentTypes,
+    publishedFrom,
+    publishedTo,
+  }: Pick<MatchOptions, "contentTypes" | "publishedFrom" | "publishedTo">,
 ): Promise<Candidate[]> {
   // One group per concept: its IDs count once, with the strongest evidence.
   const groups = query.concepts.flatMap((concept, index) =>
@@ -171,6 +179,8 @@ export async function shortlist(
     values.relation,
     values.pool,
     values.candidates,
+    publishedFrom ?? null,
+    publishedTo ?? null,
   ]);
   return rows;
 }

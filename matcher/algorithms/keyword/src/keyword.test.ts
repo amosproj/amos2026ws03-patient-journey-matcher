@@ -1,3 +1,4 @@
+import type { MatchOptions } from "@matcher/core";
 import {
   createTestDatabase,
   type TestDatabase,
@@ -657,6 +658,56 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
       "youtube:a",
     ]);
     expect(videos.map((hit) => hit.documentId)).toEqual(["youtube:a"]);
+  });
+
+  test("filters by publication date, also with content type: a year counts if it overlaps, undated documents drop out", async () => {
+    await insert("pubmed:1", "Prostate cancer");
+    await insert("pubmed:2", "Prostate cancer screening");
+    await insert("pubmed:3", "Prostate cancer treatment");
+    await insert("youtube:a", "Prostate cancer explained", {
+      content_type: "video",
+      expires_at: FAR_AHEAD,
+    });
+    // pubmed:2 known only to the year, pubmed:3 undated
+    await pool.query(
+      `UPDATE documents SET published_at = v.published::date, published_precision = v.unit
+       FROM (VALUES ('pubmed:1', '2024-06-15', 'day'), ('pubmed:2', '2024-01-01', 'year'),
+                    ('youtube:a', '2024-06-20', 'day')) AS v(id, published, unit)
+       WHERE documents.id = v.id`,
+    );
+    await indexMetadata(pool);
+    const matcher = createKeywordMatcher(pool);
+    const state = { focus: event("Prostata"), context: [] };
+    const ids = async (options: Omit<MatchOptions, "limit">) =>
+      (await matcher.match(state, { limit: 10, ...options }))
+        .map((hit) => hit.documentId)
+        .sort();
+
+    expect(await ids({})).toEqual([
+      "pubmed:1",
+      "pubmed:2",
+      "pubmed:3",
+      "youtube:a",
+    ]);
+    expect(await ids({ publishedFrom: "2024-06-16" })).toEqual([
+      "pubmed:2",
+      "youtube:a",
+    ]);
+    expect(await ids({ publishedTo: "2024-06-15" })).toEqual([
+      "pubmed:1",
+      "pubmed:2",
+    ]);
+    expect(await ids({ publishedFrom: "2025-01-01" })).toEqual([]);
+    expect(
+      await ids({ contentTypes: ["video"], publishedTo: "2024-06-19" }),
+    ).toEqual([]);
+    expect(
+      await matcher.match(state, {
+        limit: 10,
+        contentTypes: ["video"],
+        publishedFrom: "2024-06-16",
+      }),
+    ).toMatchObject([{ documentId: "youtube:a", score: 1 }]);
   });
 
   test("traces its settings, terms, rankings and candidates", async () => {

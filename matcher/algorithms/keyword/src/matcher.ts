@@ -23,8 +23,11 @@ const SETTINGS = {
 };
 type Setting = keyof typeof SETTINGS;
 
+// a year or month counts if it overlaps the dates; undated documents drop out
 const FILTERS = `(d.expires_at IS NULL OR d.expires_at > now())
-  AND ($2::text[] IS NULL OR d.content_type = ANY ($2::text[]))`;
+  AND ($2::text[] IS NULL OR d.content_type = ANY ($2::text[]))
+  AND ($3::timestamp IS NULL OR d.published_at >= date_trunc(d.published_precision, $3::timestamp))
+  AND ($4::date IS NULL OR d.published_at <= $4::date)`;
 // pg_textsearch's BM25 score, negated: best first
 const METADATA_BM25 = `k.content <@> to_bm25query($1, 'keyword.documents_content_idx')`;
 const FULL_TEXT_BM25 = `f.terms <@> to_bm25query($1, 'keyword.full_texts_terms_idx')`;
@@ -60,7 +63,7 @@ export function createKeywordMatcher(db: Queryable): Matcher {
   return {
     async match(
       { focus, context },
-      { limit, contentTypes, tuning, trace },
+      { limit, contentTypes, publishedFrom, publishedTo, tuning, trace },
     ): Promise<Hit[]> {
       const {
         focusWeight,
@@ -95,7 +98,12 @@ export function createKeywordMatcher(db: Queryable): Matcher {
       });
       // generic terms alone say nothing about the patient
       if (focusTerms.length + contextTerms.length === 0) return [];
-      const parameters = [text, contentTypes ?? null];
+      const parameters = [
+        text,
+        contentTypes ?? null,
+        publishedFrom ?? null,
+        publishedTo ?? null,
+      ];
       const scored = trace !== undefined;
       const [
         { ranks: metadata, bm25: metadataBm25 },
