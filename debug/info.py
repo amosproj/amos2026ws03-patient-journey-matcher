@@ -44,6 +44,7 @@ SOURCE_NAMES = {
 JOB_LABELS = {
     "crawler-pubmed-refresh": "PubMed refresh",
     "matcher-index": "Index update",
+    "matcher-index-ai": "AI index update",
     "matcher-backup": "Database backup",
     "matcher-prune": "Docker cleanup",
 }
