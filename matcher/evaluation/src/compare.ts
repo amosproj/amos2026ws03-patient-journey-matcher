@@ -5,7 +5,17 @@ import { benjaminiHochberg, signFlipTest } from "./significance.ts";
 // Several matchers on the same benchmark, by the rule of research/benchmarking-metrics.md: the
 // same points and grades for all, tests over journeys, and the scores with each judge's votes.
 
-type Point = Benchmark["points"][number];
+// A judgment may carry the flags of its judge: the jury's are not kept, those of a single judge
+// are (votes.ts).
+type Jury = Benchmark["points"][number];
+type Point = Omit<Jury, "judgments"> & {
+  judgments: (Pick<
+    Jury["judgments"][number],
+    "source_id" | "grade" | "votes"
+  > & {
+    flags?: readonly string[];
+  })[];
+};
 export type Metric = Exclude<keyof PointScore, "point_id">;
 export type Scores = Record<Metric, number> & { points: number };
 
@@ -117,13 +127,14 @@ export function compare(
     const scores = byJury.get(name) as Map<string, PointScore>;
     // The first 10 of every point with their grades; a source without one is null.
     const results = points.flatMap((point) => {
-      const grades = new Map(
-        point.judgments.map(({ source_id, grade }) => [source_id, grade]),
+      const judged = new Map(
+        point.judgments.map((judgment) => [judgment.source_id, judgment]),
       );
       return first10(name, point).map((source_id) => ({
         point,
         source_id,
-        grade: grades.get(source_id) ?? null,
+        grade: judged.get(source_id)?.grade ?? null,
+        flags: judged.get(source_id)?.flags ?? [],
       }));
     });
     const elsewhere = (point: Point, source_id: string) =>
@@ -172,6 +183,12 @@ export function compare(
               mean_grade: mean(found.map(({ grade }) => grade ?? 0)),
             },
           ]),
+      ),
+      /** How many of the first 10 the judge flagged, by flag; empty where no flags are kept. */
+      flags: Object.fromEntries(
+        [...groupBy(results, ({ flags }) => [...flags])]
+          .sort(([a], [b]) => a.localeCompare(b))
+          .map(([flag, found]) => [flag, found.length]),
       ),
       /** Sources of grade 2 or 3, and of grade 3, that no other variant has in its first 10. */
       alone: {

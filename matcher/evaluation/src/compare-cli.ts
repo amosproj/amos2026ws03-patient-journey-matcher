@@ -3,6 +3,7 @@ import path from "node:path";
 import { loadBenchmark } from "./benchmark.ts";
 import { compare, type Metric, TESTED } from "./compare.ts";
 import { loadRun } from "./runs.ts";
+import { gradedBy, judgeFlags, loadVotes } from "./votes.ts";
 
 const args = process.argv.slice(2);
 const option = (name: string) => {
@@ -11,16 +12,25 @@ const option = (name: string) => {
 };
 const jsonFile = option("--json");
 const benchmarkFile = option("--benchmark");
+const votesFile = option("--votes");
+const juryFirst = args.includes("--jury-first");
+if (juryFirst) args.splice(args.indexOf("--jury-first"), 1);
 const [runsDir, ...chosen] = args;
 if (runsDir === undefined) {
   console.error(
-    "Usage: pnpm compare <runs-dir> [variant...] [--json FILE] [--benchmark FILE]",
+    "Usage: pnpm compare <runs-dir> [variant...] [--votes FILE [--jury-first]] [--json FILE] [--benchmark FILE]",
   );
   console.error(
     "<runs-dir> holds one folder per variant, each with one match_journey result per point;",
   );
   console.error(
     "all folders are compared, or the named ones in that order. The tables are Markdown.",
+  );
+  console.error(
+    "--votes FILE scores with the grades of one judge alone, as votes-<judge>.json holds them;",
+  );
+  console.error(
+    "with --jury-first a source the judge graded in the jury keeps the vote it gave there.",
   );
   process.exit(2);
 }
@@ -41,7 +51,18 @@ const runs = new Map<string, Map<string, string[]>>();
 for (const name of names) {
   runs.set(name, await loadRun(path.join(base, name), pointIds));
 }
-const result = compare(benchmark, runs);
+// The jury's grades, or those of one judge alone, which can cover variants the jury never saw.
+const result = compare(
+  votesFile === undefined
+    ? benchmark
+    : gradedBy(
+        benchmark,
+        await loadVotes(path.resolve(cwd, votesFile)),
+        juryFirst,
+      ),
+  runs,
+);
+const oneJudge = votesFile !== undefined;
 
 const number = (value: number) => value.toFixed(3);
 const signed = (value: number) =>
@@ -55,7 +76,7 @@ function table(title: string, head: string[], rows: (string | number)[][]) {
 }
 
 console.log(
-  `${result.points} points of ${result.journeys} journeys, graded by ${result.judges.join(", ")}`,
+  `${result.points} points of ${result.journeys} journeys, graded by ${result.judges.join(", ")}${oneJudge ? " alone" : ""}`,
 );
 table(
   "Scores",
@@ -109,26 +130,28 @@ for (const metric of TESTED) {
     }),
   );
 }
-table(
-  "nDCG@10 with the votes of one judge alone",
-  ["Variant", "Jury", ...result.judges],
-  result.variants.map((v) => [
-    v.name,
-    number(v.all.ndcg_10_fixed),
-    ...result.judges.map((judge) => number(v.judge[judge].ndcg_10_fixed)),
-  ]),
-);
-table(
-  "Difference in nDCG@10 with the votes of one judge alone (corrected p)",
-  ["First − second", ...result.judges],
-  result.pairs.map((pair) => [
-    `${pair.a} − ${pair.b}`,
-    ...result.judges.map(
-      (judge) =>
-        `${signed(pair.judge[judge].difference)} (${chance(pair.judge[judge].q)})`,
-    ),
-  ]),
-);
+if (!oneJudge) {
+  table(
+    "nDCG@10 with the votes of one judge alone",
+    ["Variant", "Jury", ...result.judges],
+    result.variants.map((v) => [
+      v.name,
+      number(v.all.ndcg_10_fixed),
+      ...result.judges.map((judge) => number(v.judge[judge].ndcg_10_fixed)),
+    ]),
+  );
+  table(
+    "Difference in nDCG@10 with the votes of one judge alone (corrected p)",
+    ["First − second", ...result.judges],
+    result.pairs.map((pair) => [
+      `${pair.a} − ${pair.b}`,
+      ...result.judges.map(
+        (judge) =>
+          `${signed(pair.judge[judge].difference)} (${chance(pair.judge[judge].q)})`,
+      ),
+    ]),
+  );
+}
 const groups = (
   title: string,
   key: "disease_area" | "edge_case",
@@ -154,6 +177,16 @@ table(
     v.empty,
   ]),
 );
+if (oneJudge) {
+  table(
+    "The first 10 of all points by what the judge flagged",
+    ["Variant", ...judgeFlags],
+    result.variants.map((v) => [
+      v.name,
+      ...judgeFlags.map((flag) => v.flags[flag] ?? 0),
+    ]),
+  );
+}
 const sources = [
   ...new Set(result.variants.flatMap((v) => Object.keys(v.sources))),
 ].sort();
