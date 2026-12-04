@@ -514,6 +514,14 @@ test.skipIf(!databaseUrl)(
       expect(dated.map(({ documentId, score }) => [documentId, score])).toEqual(
         [["pubmed:1", 1]],
       );
+      const until = (publishedTo: string) =>
+        matcher.match(sameQuery, {
+          limit: 10,
+          contentTypes: ["journal_article"],
+          publishedTo,
+        });
+      expect(order(await until("2024-01-01"))).toEqual(["pubmed:1"]);
+      expect(await until("2023-12-31")).toEqual([]);
 
       // Patient-5 has a suspected diagnosis at referral, before the later confirmation.
       const graph = JSON.parse(

@@ -6,7 +6,7 @@ import {
   RANK_CONSTANT,
   reciprocalRankFusion,
 } from "@matcher/core";
-import type { Queryable } from "@matcher/db";
+import { publishedBetween, type Queryable } from "@matcher/db";
 import { eventTerms, eventWords, isGeneric } from "./terms.ts";
 
 // ranking constants; `tuning` sets others within min..max (debug UI)
@@ -23,11 +23,9 @@ const SETTINGS = {
 };
 type Setting = keyof typeof SETTINGS;
 
-// a year or month counts if it overlaps the dates; undated documents drop out
 const FILTERS = `(d.expires_at IS NULL OR d.expires_at > now())
   AND ($2::text[] IS NULL OR d.content_type = ANY ($2::text[]))
-  AND ($3::timestamp IS NULL OR d.published_at >= date_trunc(d.published_precision, $3::timestamp))
-  AND ($4::date IS NULL OR d.published_at <= $4::date)`;
+  AND ${publishedBetween(3, 4)}`;
 // pg_textsearch's BM25 score, negated: best first
 const METADATA_BM25 = `k.content <@> to_bm25query($1, 'keyword.documents_content_idx')`;
 const FULL_TEXT_BM25 = `f.terms <@> to_bm25query($1, 'keyword.full_texts_terms_idx')`;

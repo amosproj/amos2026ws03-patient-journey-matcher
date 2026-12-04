@@ -3,6 +3,7 @@ import type { Approach } from "@matcher/core";
 import {
   indexChangedDocuments,
   metadataText,
+  publishedBetween,
   type Queryable,
 } from "@matcher/db";
 import {
@@ -160,9 +161,7 @@ export function createSemanticApproach({
               AND i.document_changed_at >= date_trunc('milliseconds', d.changed_at)
               AND (d.expires_at IS NULL OR d.expires_at > now())
               AND ($2::text[] IS NULL OR d.content_type = ANY($2))
-              -- a year or month counts if it overlaps the dates; undated documents drop out
-              AND ($4::timestamp IS NULL OR d.published_at >= date_trunc(d.published_precision, $4::timestamp))
-              AND ($5::date IS NULL OR d.published_at <= $5::date)
+              AND ${publishedBetween(4, 5)}
             OFFSET 0
           ) AS scored
           WHERE distance < 1
