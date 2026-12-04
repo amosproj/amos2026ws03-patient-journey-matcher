@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:11550982",
+      "title": "Mycophenolate mofetil treatment of severe renal disease in pediatric onset systemic lupus erythematosus"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:36063165",
+      "title": "[Lupus nephritis]"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:23995863",
+      "title": "Combined low-dose mycophenolate mofetil and tacrolimus for lupus nephritis with suboptimal response to standard therapy: a 12-month prospective study"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:29514612",
+      "title": "Belimumab and low-doses of mycophenolate mofetil as induction therapy of class IV lupus nephritis: case series and literature review"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:30738732",
+      "title": "[Lupus nephritis]"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:19179411",
+      "title": "Rituximab and mycophenolate mofetil for relapsing proliferative lupus nephritis: a long-term prospective study"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:15803928",
+      "title": "Lupus nephritis: induction therapy"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:32220834",
+      "title": "2019 Update of the Joint European League Against Rheumatism and European Renal Association-European Dialysis and Transplant Association (EULAR/ERA-EDTA) recommendations for the management of lupus nephritis"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:23235592",
+      "title": "Treatment for lupus nephritis"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:16221103",
+      "title": "Randomized controlled trial of pulse intravenous cyclophosphamide versus mycophenolate mofetil in the induction therapy of proliferative lupus nephritis"
+    }
+  ]
+}

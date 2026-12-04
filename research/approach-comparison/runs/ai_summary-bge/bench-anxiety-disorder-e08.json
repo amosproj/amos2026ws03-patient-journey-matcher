@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:32857933",
+      "title": "Escitalopram in Adolescents With Generalized Anxiety Disorder: A Double-Blind, Randomized, Placebo-Controlled Study"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:16316482",
+      "title": "Prevention of relapse in generalized anxiety disorder by escitalopram treatment"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:15274172",
+      "title": "Escitalopram in the treatment of generalized anxiety disorder: double-blind, placebo controlled, flexible-dose study"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:15982747",
+      "title": "Treatment of generalized anxiety disorder with escitalopram: pooled results from double-blind, placebo-controlled trials"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:18050245",
+      "title": "Randomized placebo-controlled trial of escitalopram and venlafaxine XR in the treatment of generalized anxiety disorder"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:24931538",
+      "title": "Generalized anxiety disorder: how to treat, and for how long?"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:16075658",
+      "title": "A double-blind comparison of escitalopram and paroxetine in the long-term treatment of generalized anxiety disorder"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:20531128",
+      "title": "Escitalopram for persistent symptoms of generalized anxiety disorder after CBT: a pilot study"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:16420082",
+      "title": "Safety and efficacy of escitalopram in the long-term treatment of generalized anxiety disorder"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:16259540",
+      "title": "A 24-week randomized, double-blind, placebo-controlled study of escitalopram for the prevention of generalized social anxiety disorder"
+    }
+  ]
+}

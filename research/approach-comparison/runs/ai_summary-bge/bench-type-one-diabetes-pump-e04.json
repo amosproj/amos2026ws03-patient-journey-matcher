@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:30292578",
+      "title": "Closed-loop insulin delivery in suboptimally controlled type 1 diabetes: a multicentre, 12-week randomised trial"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:33055139",
+      "title": "Six Months of Hybrid Closed-Loop Versus Manual Insulin Delivery With Fingerprick Blood Glucose Monitoring in Adults With Type 1 Diabetes: A Randomized, Controlled Trial"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:31953687",
+      "title": "10-Day structured initiation protocol from multiple daily injection to hybrid closed-loop system in children and adolescents with type 1 diabetes"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:27612500",
+      "title": "Home Use of Day-and-Night Hybrid Closed-Loop Insulin Delivery in Suboptimally Controlled Adolescents With Type 1 Diabetes: A 3-Week, Free-Living, Randomized Crossover Trial"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:26740634",
+      "title": "Day-and-Night Hybrid Closed-Loop Insulin Delivery in Adolescents With Type 1 Diabetes: A Free-Living, Randomized Clinical Trial"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:30692242",
+      "title": "Home Use of Day-and-Night Hybrid Closed-Loop Insulin Delivery in Very Young Children: A Multicenter, 3-Week, Randomized Trial"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:24749563",
+      "title": "Insulin pump therapy in youth with type 1 diabetes: toward closed-loop systems"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:26049550",
+      "title": "Day and Night Closed-Loop Control Using the Integrated Medtronic Hybrid Closed-Loop System in Type 1 Diabetes at Diabetes Camp"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:35727409",
+      "title": "Closed-Loop Artificial Pancreas Therapy for Type 1 Diabetes"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:34455185",
+      "title": "Meal-time glycaemia in adults with type 1 diabetes using multiple daily injections vs insulin pump therapy following carbohydrate-counting education and bolus calculator provision"
+    }
+  ]
+}

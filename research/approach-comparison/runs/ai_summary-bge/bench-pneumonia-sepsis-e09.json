@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:30223382",
+      "title": "Dysphagia and aspiration pneumonia in elderly hospitalization stroke patients: Risk factors, cerebral infarction area comparison"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:28537121",
+      "title": "[Not Available]"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:27798219",
+      "title": "Impact of antibiotic de-escalation on clinical outcomes in community-acquired pneumococcal pneumonia"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:36167851",
+      "title": "Evaluation of an Opt-Out Protocol for Antibiotic De-Escalation in Patients With Suspected Sepsis: A Multicenter, Randomized, Controlled Trial"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:20589690",
+      "title": "Efficacy of cardiorespiratory aerobic exercise in rheumatoid arthritis: meta-analysis of randomized controlled trials"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:4037555",
+      "title": "Weekly pulse methotrexate in rheumatoid arthritis. Clinical and immunologic effects in a randomized, double-blind study"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:15557131",
+      "title": "Hydrocortisone infusion for severe community-acquired pneumonia: a preliminary randomized study"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:17218551",
+      "title": "Antibiotic treatment of exacerbations of COPD: a randomized, controlled trial comparing procalcitonin-guidance with standard therapy"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:37399551",
+      "title": "In ischemic stroke, adding EVT to usual care at 6 to 24 h improved functional status at 90 d"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:19016818",
+      "title": "Nonoperative management of right colonic diverticulitis using radiologic evaluation"
+    }
+  ]
+}

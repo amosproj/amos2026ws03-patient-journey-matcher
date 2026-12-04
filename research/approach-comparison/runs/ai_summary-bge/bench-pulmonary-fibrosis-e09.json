@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:28889759",
+      "title": "Nintedanib with Add-on Pirfenidone in Idiopathic Pulmonary Fibrosis. Results of the INJOURNEY Trial"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:28317233",
+      "title": "Pirfenidone and nintedanib for pulmonary fibrosis in clinical practice: Tolerability and adverse drug reactions"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:30618768",
+      "title": "South-West of England's Experience of the Safety and Tolerability Pirfenidone and Nintedanib for the Treatment of Idiopathic Pulmonary Fibrosis (IPF)"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:26400368",
+      "title": "Safety, tolerability and appropriate use of nintedanib in idiopathic pulmonary fibrosis"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:34289823",
+      "title": "Exposure-safety analyses of nintedanib in patients with chronic fibrosing interstitial lung disease"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:36928494",
+      "title": "A Narrative Review of Real-World Data on the Safety of Nintedanib in Patients with Idiopathic Pulmonary Fibrosis"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:37055254",
+      "title": "Comparison of two antifibrotic treatments for lung fibrosis in post-COVID-19 syndrome: A randomized, prospective study"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:29366978",
+      "title": "Safety and efficacy of nintedanib in idiopathic pulmonary fibrosis: A real-life observational study in Greece"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:29101500",
+      "title": "Early clinical experiences with nintedanib in three UK tertiary interstitial lung disease centres"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:24171147",
+      "title": "Naltrexone/Bupropion combination therapy in overweight or obese patients with major depressive disorder: results of a pilot study"
+    }
+  ]
+}

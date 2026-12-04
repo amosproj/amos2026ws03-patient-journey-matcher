@@ -232,6 +232,7 @@
           "mean_grade": 1.055556
         }
       },
+      "flags": {},
       "alone": {
         "fitting": 149,
         "grade_3": 118
@@ -756,6 +757,7 @@
           "mean_grade": 1.666667
         }
       },
+      "flags": {},
       "alone": {
         "fitting": 20,
         "grade_3": 13
@@ -1284,6 +1286,7 @@
           "mean_grade": 1
         }
       },
+      "flags": {},
       "alone": {
         "fitting": 48,
         "grade_3": 26
@@ -1804,6 +1807,7 @@
           "mean_grade": 1.389937
         }
       },
+      "flags": {},
       "alone": {
         "fitting": 58,
         "grade_3": 25

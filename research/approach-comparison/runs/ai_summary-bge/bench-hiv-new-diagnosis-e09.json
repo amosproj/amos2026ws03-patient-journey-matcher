@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:25761868",
+      "title": "Weight change after antiretroviral therapy and mortality"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:31606734",
+      "title": "Weight Gain Following Initiation of Antiretroviral Therapy: Risk Factors in Randomized Comparative Clinical Trials"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:26352511",
+      "title": "Rising Obesity Prevalence and Weight Gain Among Adults Starting Antiretroviral Therapy in the United States and Canada"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:37276145",
+      "title": "Weight Gain in People with HIV: The Role of Demographics, Antiretroviral Therapy, and Lifestyle Factors on Weight"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:33148997",
+      "title": "Brief Report: Weight Gain Following ART Initiation in ART-Naïve People Living With HIV in the Current Treatment Era"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:26216031",
+      "title": "Short-term weight gain after antiretroviral therapy initiation and subsequent risk of cardiovascular disease and diabetes: the D:A:D study"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:33987636",
+      "title": "Weight Change Following Antiretroviral Therapy Switch in People With Viral Suppression: Pooled Data from Randomized Clinical Trials"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:42770279",
+      "title": "Population health and epidemiologic trends in weight gain among people with HIV"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:38871568",
+      "title": "Weight Gain and Antiretroviral Therapy"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:37437159",
+      "title": "Weight Gain After HIV Therapy Initiation: Pathophysiology and Implications"
+    }
+  ]
+}

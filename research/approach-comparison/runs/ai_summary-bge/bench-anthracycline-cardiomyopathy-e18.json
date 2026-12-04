@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:32919916",
+      "title": "Sacubitril/Valsartan and Sudden Cardiac Death According to Implantable Cardioverter-Defibrillator Use and Heart Failure Cause: A PARADIGM-HF Analysis"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:30415601",
+      "title": "Angiotensin-Neprilysin Inhibition in Acute Decompensated Heart Failure"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:35753058",
+      "title": "Prevention of sudden death in heart failure with reduced ejection fraction: do we still need an implantable cardioverter-defibrillator for primary prevention?"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:21310318",
+      "title": "Myocardial fibrosis predicts appropriate device therapy in patients with implantable cardioverter-defibrillators for primary prevention of sudden cardiac death"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:39510399",
+      "title": "Transforming pediatric heart failure: Efficacy of low-dose sacubitril/valsartan"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:39828108",
+      "title": "Sacubitril-valsartan in Cancer therapy-induced heart failure: A systematic review and meta-analysis of functional and hemodynamic parameters"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:33191081",
+      "title": "Implantable Cardioverter Defibrillator Therapy in Patients with Acute Decompensated Heart Failure with Reduced Ejection Fraction: An Observation from the KCHF Registry"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:27852694",
+      "title": "Warfarin utilisation and anticoagulation control in patients with atrial fibrillation and chronic kidney disease"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:19723462",
+      "title": "Current status of implantable cardioverter-defibrillator therapy in heart failure"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:39641686",
+      "title": "Revisiting ICD Therapy for Primary Prevention in Patients With Heart Failure and Reduced Ejection Fraction"
+    }
+  ]
+}

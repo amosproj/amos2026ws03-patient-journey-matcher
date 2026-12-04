@@ -5,6 +5,7 @@ For #70: the four matchers that `match_journey` offers, compared on [benchmark v
 ## Result
 
 - **The AI summary approach ranks best.** Its nDCG@10 is 0.563, against 0.411 for the fusion of graph and keyword, 0.381 for keyword and 0.309 for graph. The lead over each of the three is beyond chance, holds on both sets of journeys and holds with the votes of each judge alone.
+- **Qwen is the better of its two encoders.** One judge of the jury graded the results of BGE-M3 as well: 0.585 for Qwen and 0.500 for BGE-M3. BGE-M3 beats keyword and graph too; whether it beats their fusion is open ([more variants with one judge](#more-variants-with-one-judge)).
 - **Keyword, graph and their fusion are close.** The fusion is ahead of graph beyond chance. Between keyword and graph, and between the fusion and keyword, the benchmark cannot tell.
 - **Keyword shows the most results on a wrong disease or situation:** 36 % of its first 10, against 18 to 26 % for the others.
 - **Only the AI summary approach is slow on the full database.** On 765,693 documents its median response time is 3.0 s, because it has no vector index. Keyword, graph and the fusion answer in 0.13 to 0.27 s.
@@ -16,7 +17,7 @@ For #70: the four matchers that `match_journey` offers, compared on [benchmark v
 
 | | |
 |---|---|
-| Variants | `keyword`, `graph`, their fusion `graph_keyword`, and `ai_summary` with the encoder Qwen3-Embedding-0.6B (`ai_summary-qwen`). A variant is an approach with its settings; for the AI summary approach, with its model |
+| Variants | `keyword`, `graph`, their fusion `graph_keyword`, and `ai_summary` with the encoder Qwen3-Embedding-0.6B (`ai_summary-qwen`). A variant is an approach with its settings; for the AI summary approach, with its model. Its second encoder BGE-M3 (`ai_summary-bge`) came after the jury and has the grades of [one judge](#more-variants-with-one-judge) |
 | Code | `main` at `6e2ba1d`, with default settings |
 | Request | `match_journey` over MCP with the `timeline.json` of the journey, the `as_of` of the point and `limit` 10 |
 | Ranking quality | The 37 points of benchmark v1 (19 journeys, nine disease areas) on its snapshot of 10,000 documents. Every source in a first 10 has a grade of the benchmark's jury of three LLM judges |
@@ -74,6 +75,40 @@ A fitting source has grade 2 or 3. With the divisor of the runner the scores are
 | Infections (4) | 0.577 | 0.384 | 0.409 | 0.076 |
 
 Prostate cancer is the one area where graph and the fusion are ahead: graph was built and tuned on prostate cancer journeys, keyword's term lists were written for them.
+
+## More variants with one judge
+
+The jury graded what the four variants above returned. A variant that comes later returns sources without a grade: BGE-M3, the second encoder of the AI summary approach, has 169 such results among its 370, so the jury's grades place it anywhere between 0.325 and 0.767. One judge of the jury, Claude Opus 5.5, therefore graded again: for every point its whole pool and the new sources, 1,135 pairs, blind. It ran as a subagent of Claude Code, one fresh agent per point, which got the [prompt of the jury](../matcher/evaluation/benchmark/v1/judge-prompt.md) word for word after a few lines on reading its batch and writing its answer. Its votes are in [`votes-claude-opus-5-5.json`](../matcher/evaluation/benchmark/v1/votes-claude-opus-5-5.json), with the flags it set and the phrase it relied on.
+
+**Is it the same judge?** On the 966 pairs it had graded in the jury it gives the same grade to 82 %, stays within one grade for 99.7 %, and the weighted kappa is 0.92. The bar was set before the run: 0.88, the lowest kappa between two judges of the jury. No vote contradicts its own flags.
+
+**It grades stricter than before, and not evenly.** Its mean grade for the 966 pairs fell from 1.63 to 1.54. Sources that only keyword, graph or the fusion had returned lost 0.11 of a grade on average, sources that only Qwen had returned 0.01; we do not know why. So every result is read in two ways: with the new grades for all sources, and with the votes of the jury first, where a pooled source keeps the vote this judge gave in the jury and only the new sources get a new grade (`--jury-first`). A result counts where both agree.
+
+| Variant | nDCG@10 | With the votes of the jury first | Precision@5 | Off-target@10 | Wrong disease or population | Wrong phase or setting |
+|---|---:|---:|---:|---:|---:|---:|
+| `ai_summary-qwen` | 0.585 | 0.607 | 0.686 | 0.127 | 39 | 51 |
+| `ai_summary-bge` | 0.500 | 0.507 | 0.600 | 0.200 | 62 | 70 |
+| `graph_keyword` | 0.396 | 0.446 | 0.535 | 0.195 | 63 | 90 |
+| `keyword` | 0.362 | 0.413 | 0.454 | 0.303 | 99 | 67 |
+| `graph` | 0.301 | 0.332 | 0.422 | 0.181 | 57 | 76 |
+
+Precision@5, off-target@10 and the last two columns use the new grades. The last two count the results in the first 10 of all points that the judge flagged, of 370 (graph returned 318).
+
+| Difference in nDCG@10 (p, corrected for the ten comparisons) | New grades for all | Votes of the jury first |
+|---|---:|---:|
+| `ai_summary-qwen` − `ai_summary-bge` | +0.085 (0.012) | +0.100 (0.004) |
+| `ai_summary-qwen` − `graph_keyword` | +0.189 (0.004) | +0.162 (0.004) |
+| `ai_summary-bge` − `graph_keyword` | +0.103 (0.021) | +0.061 (0.095) |
+| `ai_summary-bge` − `keyword` | +0.138 (0.004) | +0.095 (0.026) |
+| `ai_summary-bge` − `graph` | +0.199 (0.004) | +0.175 (0.006) |
+
+- **Qwen is the better encoder** in both readings, on both sets of journeys, and with fewer off-target results than BGE-M3.
+- **BGE-M3 beats keyword and graph** in both readings. Whether it beats the fusion is open: it is ahead by 0.103 with the new grades, and by 0.061 with the votes of the jury first, which is not beyond chance.
+- **The two encoders find different sources:** their first 10 overlap by 27 %, and BGE-M3 is ahead of Qwen in two of the nine disease areas, heart and autoimmune.
+- **The flags fit the failure modes below:** keyword has the most results on a wrong disease or population, the fusion and graph the most on a wrong phase or setting.
+- **One judge is less than a jury, so this is provisional.** The [method](benchmarking-metrics.md#the-metric-we-use) asks that a lead of an AI-based variant holds for each judge, and BGE-M3 has one. The scores of this table are not comparable with the jury's.
+
+**The lists of BGE-M3** come from its vectors in the full database, restricted to the 10,000 documents of the snapshot, as the snapshot database has no BGE-M3 index. For Qwen this gives the lists of the snapshot at all 37 points. One document of the snapshot reads differently in the full database today; it is in no result.
 
 ## Response time
 
@@ -150,7 +185,7 @@ A journey and a copy with one fact changed must get results that differ in a kno
 
 Our reading of the results, not a measurement.
 
-- **The AI summary approach is the one to serve.** It gives the most relevant results in eight of the nine disease areas. On 2026-12-04 the MCP server on the VM did not offer it: it runs without `SEMANTIC_MODEL`, although both encoders are indexed there.
+- **The AI summary approach is the one to serve.** It gives the most relevant results in eight of the nine disease areas. On 2026-12-04 the MCP server on the VM did not offer it, although both encoders are indexed there; the VM setup now switches it on with a [GPU VM](../Documentation/build-deploy/deployment.md#the-gpu-vm).
 - **It needs a vector index first,** so that its response time stops growing with the database. The code of its matcher already names an HNSW index as this step.
 - **Keyword stays useful as the fallback.** It answers every journey within about 0.2 s and needs nothing but the database.
 - **Fusing all three with equal weights would not raise nDCG@10.** Fused offline from the first 30 results of each approach (`pool` with the limit 30), the way [`fusion.ts`](../matcher/core/src/fusion.ts) fuses graph and keyword, the lists score between 0.517 and 0.566, depending on the 26 of their 370 results that have no grade. That is at best what the AI summary approach reaches alone. The same computation reproduces the lists of `graph_keyword` at all 37 points. The fused lists are not in the repository.
@@ -160,9 +195,10 @@ Our reading of the results, not a measurement.
 
 - **LLM grades, no clinician.** The scores say which variant three LLM judges prefer. The lead of the AI summary approach holds for each of them, but a shared preference for AI-based results cannot be ruled out without grades from people.
 - **19 journeys.** The order of keyword, graph and their fusion is not settled; a difference under 0.07 does not show.
-- **Wrong results are grade 0.** The judges' flags for a wrong disease or phase are not kept in `benchmark.json` ([open steps](benchmarking-metrics.md#next-steps)).
+- **Wrong results are grade 0 for the jury.** Its flags for a wrong disease or phase are not kept in `benchmark.json` ([open steps](benchmarking-metrics.md#next-steps)); the flags above are those of one judge.
 - **Timeline input only.** The benchmark journeys have no patient graph, so the graph input of `match_journey` is not compared.
-- **One encoder.** BGE-M3, the second encoder of the AI summary approach, has no index in the snapshot and no grades for its results.
+- **The indexes of the full database were behind.** On the day of the measurement its keyword index lacked 11,333 of the 765,693 documents, its graph index 72,274 PubMed papers and its AI index 4,010 documents: the daily index job had been reading full texts since 2026-11-30. This touches the response times and the controlled pairs on the full database, not the ranking quality, which uses the snapshot.
+- **The second encoder has one judge.** BGE-M3 is graded by Claude Opus 5.5 alone, not by the jury, and its response time is not measured.
 - **Title and abstract.** Grades and matching use the abstract; podcasts with vague show notes score low whatever the episode says.
 
 ## Add a variant
@@ -176,14 +212,19 @@ A variant is one folder of ranked lists in [`approach-comparison/runs/`](approac
    DATABASE_URL=<snapshot database> SEMANTIC_MODEL=<model> node scripts/benchmark-v1.mjs pool research/approach-comparison/runs 10 ai_summary
    ```
 
-3. **Score.** `compare` prints the tables of this page as Markdown for all folders, or for the named ones in that order, and writes every number to a file.
+3. **Score.** `compare` prints the tables of this page as Markdown for the named folders in that order, or for all, and writes every number to a file. Name the variants the jury graded:
 
    ```sh
    cd matcher
-   pnpm --filter @matcher/evaluation compare ../research/approach-comparison/runs --json ../research/approach-comparison/comparison.json
+   pnpm --filter @matcher/evaluation compare ../research/approach-comparison/runs ai_summary-qwen graph_keyword keyword graph --json ../research/approach-comparison/comparison.json
    ```
 
-4. **Grade what is new.** The grades cover what the variants so far returned. A source without a grade counts as 0, so a new variant looks worse than it is until `Judged@10` is 1: grade its new sources with the jury and the rule of the benchmark ([grades](benchmark-dataset.md#grades)), then score again.
+4. **Grade what is new.** The grades cover what the variants so far returned. A source without a grade counts as 0, so a new variant looks worse than it is until `Judged@10` is 1. Either the jury grades its new sources by the rule of the benchmark ([grades](benchmark-dataset.md#grades)), or one judge of the jury does, as for BGE-M3 ([one judge](benchmark-dataset.md#one-judge-for-later-variants)). Then score again. With `--votes` the grades of one judge count, for every variant it graded; add `--jury-first` for the second reading:
+
+   ```sh
+   pnpm --filter @matcher/evaluation compare ../research/approach-comparison/runs ai_summary-qwen ai_summary-bge graph_keyword keyword graph --votes evaluation/benchmark/v1/votes-claude-opus-5-5.json --json ../research/approach-comparison/comparison-claude-opus-5-5.json
+   ```
+
 5. **Time.** `latency` measures the response time of every matcher, or of the named ones, on the database it is given: run it on the snapshot and on the full database, on the same machine as the other variants. It writes `latency-<database>.json`; a variant measured earlier stays in that file, with its date and the number of documents.
 
    ```sh

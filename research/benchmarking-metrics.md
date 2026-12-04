@@ -65,7 +65,7 @@ t is the mean difference over the 10 patients divided by its standard error: the
 - **The divisor is fixed.** nDCG divides by the score of the best possible first 10. Nobody knows that list in a database that keeps growing, so the runner takes the best order of the sources graded so far, which changes with every grading round. We divide by the score of ten sources of grade 3 instead. On the prostate cancer points this changes no result, because 126 of 129 points already have ten known sources of grade 3: keyword 0.557, graph 0.544, fused 0.597 instead of 0.598, the same t. But the score no longer depends on what else was graded: if only the first 10 of keyword and graph had grades, the runner would give keyword 0.644, the fixed divisor still 0.557. A point with fewer than ten fitting sources cannot reach 1, which costs nothing when approaches are compared on the same points. On benchmark v1 the divisor matters more: 25 of its 37 points have fewer than ten sources of grade 3 (median 8), and there the runner divides by less, on average by 16 %.
 - **It needs the guards.** nDCG@10 rewards grade 3 most: in the [keyword tuning](keyword-tuning.md#results) a higher focus weight raised it a little and also brought more results on the wrong setting.
 
-The controlled pairs run with [`scripts/controlled-pairs.mjs`](../scripts/controlled-pairs.mjs), and [`scripts/judge.py`](../scripts/judge.py) makes the batches for the LLM judge. The runner reports the fixed divisor as `ndcg_10_fixed`, and `pnpm compare` adds the test over patients and the scores per judge ([approach comparison](approach-comparison.md#add-a-variant)). The count of the judge's answer on disease and stage is still missing; until it exists, a wrong result is a source with grade 0 ([judge check](benchmarking-metrics/without-expert-grades.md#signal-3-what-llm-grades-can-carry)).
+The controlled pairs run with [`scripts/controlled-pairs.mjs`](../scripts/controlled-pairs.mjs), and [`scripts/judge.py`](../scripts/judge.py) makes the batches for the LLM judge. The runner reports the fixed divisor as `ndcg_10_fixed`, and `pnpm compare` adds the test over patients and the scores per judge ([approach comparison](approach-comparison.md#add-a-variant)). The judge's answer on disease and stage is counted for one judge of the jury ([more variants with one judge](approach-comparison.md#more-variants-with-one-judge)); for the jury a wrong result is still a source with grade 0 ([judge check](benchmarking-metrics/without-expert-grades.md#signal-3-what-llm-grades-can-carry)).
 
 ## Does the method hold?
 
@@ -174,7 +174,7 @@ The approaches are compared by this method in the [approach comparison](approach
 
 **Still to do on benchmark v1.** The first two need the jury of #90 again:
 
-1. **Keep the judges' flags in `benchmark.json`** and count them in the runner, so the guard on wrong disease or stage counts them and not only grade 0.
+1. **Keep the flags of all three judges in `benchmark.json`,** so the guard on wrong disease or stage counts them and not only grade 0. `pnpm compare --votes` counts those of one judge.
 2. **Two more points per benchmark journey** where its events allow: 36 points, at most 1,440 pairs for the jury, lower the smallest detectable difference from 0.07 to 0.12 to 0.06 to 0.10.
 3. **Rules for the facts of the benchmark journeys** in the controlled pairs, starting with the six tagged `negation_trap`. Until they exist, only the two checks that must leave the results unchanged apply to them.
 

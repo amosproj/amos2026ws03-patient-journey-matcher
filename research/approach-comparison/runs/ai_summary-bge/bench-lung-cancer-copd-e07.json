@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:28168303",
+      "title": "Pembrolizumab as first-line therapy for patients with PD-L1-positive advanced non-small cell lung cancer: a phase 1 trial"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:30207786",
+      "title": "Pembrolizumab for the first-line treatment of non-small cell lung cancer"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:32077891",
+      "title": "Phase 1 Trial of Pembrolizumab Administered Concurrently With Chemoradiotherapy for Locally Advanced Non-Small Cell Lung Cancer: A Nonrandomized Controlled Trial"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:29145737",
+      "title": "Pembrolizumab as first-line therapy for metastatic non-small-cell lung cancer"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:33513313",
+      "title": "Pembrolizumab Plus Ipilimumab or Placebo for Metastatic Non-Small-Cell Lung Cancer With PD-L1 Tumor Proportion Score ≥ 50%: Randomized, Double-Blind Phase III KEYNOTE-598 Study"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:30955977",
+      "title": "Pembrolizumab versus chemotherapy for previously untreated, PD-L1-expressing, locally advanced or metastatic non-small-cell lung cancer (KEYNOTE-042): a randomised, open-label, controlled, phase 3 trial"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:34086039",
+      "title": "Pembrolizumab Plus Concurrent Chemoradiation Therapy in Patients With Unresectable, Locally Advanced, Stage III Non-Small Cell Lung Cancer: The Phase 2 KEYNOTE-799 Nonrandomized Trial"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:32914866",
+      "title": "Pembrolizumab plus chemotherapy versus chemotherapy alone in patients with advanced non-small cell lung cancer without tumor PD-L1 expression: A pooled analysis of 3 randomized controlled trials"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:28338376",
+      "title": "Pembrolizumab for the treatment of non-small cell lung cancer"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:36108662",
+      "title": "Pembrolizumab versus placebo as adjuvant therapy for completely resected stage IB-IIIA non-small-cell lung cancer (PEARLS/KEYNOTE-091): an interim analysis of a randomised, triple-blind, phase 3 trial"
+    }
+  ]
+}
