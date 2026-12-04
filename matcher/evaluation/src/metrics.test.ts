@@ -1,5 +1,11 @@
 import { expect, test } from "vitest";
-import { judgedAt, ndcgAt, offTargetAt, precisionAt } from "./metrics.ts";
+import {
+  judgedAt,
+  ndcgAt,
+  ndcgFixedAt,
+  offTargetAt,
+  precisionAt,
+} from "./metrics.ts";
 
 const grades = new Map([
   ["a", 3],
@@ -20,6 +26,25 @@ test("nDCG drops when the best source is ranked last", () => {
 test("unjudged sources count as 0", () => {
   expect(ndcgAt(10, ["x", "a", "b"], grades)).toBeLessThan(1);
   expect(judgedAt(10, ["x", "a", "b"], grades)).toBeCloseTo(2 / 3);
+});
+
+test("the fixed nDCG is 1 only for ten sources of grade 3", () => {
+  const ten = Array.from({ length: 10 }, (_, index) => `s${index}`);
+  const best = new Map(ten.map((id) => [id, 3]));
+  expect(ndcgFixedAt(10, ten, best)).toBeCloseTo(1);
+  // The best order of everything graded, which the other nDCG calls perfect.
+  expect(ndcgAt(10, ["a", "b", "c"], grades)).toBe(1);
+  expect(ndcgFixedAt(10, ["a", "b", "c"], grades)).toBeCloseTo(0.2796, 4);
+});
+
+test("the fixed nDCG does not change when another source gets a grade", () => {
+  const more = new Map([...grades, ["d", 3]]);
+  expect(ndcgFixedAt(10, ["b", "a"], more)).toBe(
+    ndcgFixedAt(10, ["b", "a"], grades),
+  );
+  expect(ndcgAt(10, ["b", "a"], more)).toBeLessThan(
+    ndcgAt(10, ["b", "a"], grades),
+  );
 });
 
 test("precision divides by k, so short lists score lower", () => {
