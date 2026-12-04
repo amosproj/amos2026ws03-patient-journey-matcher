@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:38890752",
+      "title": "II Brazilian Society of Rheumatology consensus for lupus nephritis diagnosis and treatment"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:35212719",
+      "title": "High incidence of proliferative and membranous nephritis in SLE patients with low proteinuria in the Accelerating Medicines Partnership"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:28564619",
+      "title": "Repeated pulses of methyl-prednisolone with reduced doses of prednisone improve the outcome of class III, IV and V lupus nephritis: An observational comparative study of the Lupus-Cruces and lupus-Bordeaux cohorts"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:27793432",
+      "title": "New onset of lupus nephritis in two patients with SLE shortly after initiation of treatment with belimumab"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:39980455",
+      "title": "Association of low-grade proteinuria with changes of lupus nephritis in kidney biopsy in SLE patients"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:38110196",
+      "title": "Efficacy of Voclosporin in Proliferative Lupus Nephritis with High Levels of Proteinuria"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:43080271",
+      "title": "Belimumab added to multi-target therapy in lupus nephritis: a retrospective cohort study of efficacy, divergent temporal response patterns, and safety"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:36302567",
+      "title": "Safety and Efficacy of Belimumab in Patients with Lupus Nephritis: Open-Label Extension of BLISS-LN Study"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:24300780",
+      "title": "Prognosis of proliferative lupus nephritis subsets in the Louvain Lupus Nephritis inception Cohort"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:26471017",
+      "title": "Lupus nephritis: an update"
+    }
+  ]
+}

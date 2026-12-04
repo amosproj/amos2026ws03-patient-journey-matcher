@@ -4,7 +4,7 @@ The team's internal investigations: methods, experiments, measured results and o
 
 | Topic | Pages |
 |---|---|
-| Matching evaluation | [Method and runner](matching-evaluation.md), [keyword tuning](keyword-tuning.md), [metrics and method](benchmarking-metrics.md) with [weak points](benchmarking-metrics/weak-points.md), [evaluating without expert grades](benchmarking-metrics/without-expert-grades.md) and [literature](benchmarking-metrics/literature.md), [benchmark dataset](benchmark-dataset.md) (#90) |
+| Matching evaluation | [Method and runner](matching-evaluation.md), [keyword tuning](keyword-tuning.md), [metrics and method](benchmarking-metrics.md) with [weak points](benchmarking-metrics/weak-points.md), [evaluating without expert grades](benchmarking-metrics/without-expert-grades.md) and [literature](benchmarking-metrics/literature.md), [benchmark dataset](benchmark-dataset.md) (#90), [approach comparison](approach-comparison.md) (#70) |
 | Graph-based matching | [Proposal, literature and results](graph-based-matching.md) |
 | AI-based matching | [Plan](ai-based-matching.md), [results](ai-matching-results/performance-report.md), [models](ai-matching-results/models-used.md); reports: [short](ai-matching-results/ai-matching-report.pdf), [detailed](ai-matching-results/detailed/ai-matching-report-detailed.pdf) |
 | Additional matching approaches | [Retrieval, rank fusion and local decision models](additional-matching-approaches.md) (#37) |

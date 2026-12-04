@@ -1,0 +1,84 @@
+{
+ "about": "Results of scripts/controlled-pairs.mjs on 2026-12-04 for the approach comparison (#70): every matcher, timeline as input, on the full database of the matcher VM (765,693 documents), main at 6e2ba1d. A journey and a copy with one fact changed are matched at the date of the changed event; titles_with_fact and titles_without count the results in the first 10 whose title names the fact. same_other_id and same_reversed: events at which another patient_id, or the events in reverse order, leave the first 10 unchanged. The rules and the earlier run of keyword and graph: research/benchmarking-metrics/without-expert-grades.md.",
+ "Patient-1 to Patient-10": {
+  "keyword": {
+   "pairs": 9,
+   "passed": 8,
+   "titles_with_fact": 47,
+   "titles_without": 8,
+   "events": 189,
+   "same_other_id": 189,
+   "same_reversed": 184
+  },
+  "graph": {
+   "pairs": 9,
+   "passed": 9,
+   "titles_with_fact": 65,
+   "titles_without": 1,
+   "events": 189,
+   "same_other_id": 189,
+   "same_reversed": 187
+  },
+  "graph_keyword": {
+   "pairs": 9,
+   "passed": 8,
+   "titles_with_fact": 58,
+   "titles_without": 3,
+   "events": 189,
+   "same_other_id": 189,
+   "same_reversed": 185
+  },
+  "ai_summary-qwen": {
+   "pairs": 9,
+   "passed": 9,
+   "titles_with_fact": 52,
+   "titles_without": 15,
+   "events": 189,
+   "same_other_id": 189,
+   "same_reversed": 172
+  },
+  "not_passed": [
+   "Patient-5 e17 negation keyword",
+   "Patient-5 e17 negation graph_keyword"
+  ]
+ },
+ "Patient-11 to Patient-20": {
+  "keyword": {
+   "pairs": 9,
+   "passed": 9,
+   "titles_with_fact": 50,
+   "titles_without": 7,
+   "events": 179,
+   "same_other_id": 179,
+   "same_reversed": 177
+  },
+  "graph": {
+   "pairs": 9,
+   "passed": 9,
+   "titles_with_fact": 71,
+   "titles_without": 0,
+   "events": 179,
+   "same_other_id": 179,
+   "same_reversed": 177
+  },
+  "graph_keyword": {
+   "pairs": 9,
+   "passed": 9,
+   "titles_with_fact": 65,
+   "titles_without": 3,
+   "events": 179,
+   "same_other_id": 179,
+   "same_reversed": 177
+  },
+  "ai_summary-qwen": {
+   "pairs": 9,
+   "passed": 9,
+   "titles_with_fact": 50,
+   "titles_without": 12,
+   "events": 179,
+   "same_other_id": 179,
+   "same_reversed": 172
+  },
+  "not_passed": []
+ }
+}

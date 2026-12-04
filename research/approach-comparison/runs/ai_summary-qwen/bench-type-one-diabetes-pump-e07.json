@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:33318067",
+      "title": "Causes of diabetic ketoacidosis among adults with type 1 diabetes mellitus: insulin pump users and non-users"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:35196382",
+      "title": "Insulin Pump-related Inpatient Admissions in a National Sample of Youth With Type 1 Diabetes"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:32449138",
+      "title": "Management of Diabetic Ketoacidosis in Children and Adolescents with Type 1 Diabetes Mellitus"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:39560155",
+      "title": "Immunotherapy-Induced Type 1 Diabetes Mellitus Causing Diabetic Ketoacidosis: A Case Report and Review of Current Guidelines"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:40903851",
+      "title": "Early insulin degludec with continuous intravenous insulin infusion in the management of diabetic ketoacidosis: A randomized controlled trial"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:43100916",
+      "title": "Case Report: Severe hypoxemia and bilateral pulmonary opacities during diabetic ketoacidosis in a young adult with type 1 diabetes"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:28568379",
+      "title": "Ketoacidosis at onset of type 1 diabetes is a predictor of long-term glycemic control"
+    },
+    {
+      "rank": 8,
+      "source_id": "zenodo:14227078",
+      "title": "Prospective Observational Assessment of the Clinic-Demographic and Outcome Profile of Diabetic Ketoacidosis in Children with Type 1 Diabetes Mellitus"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:37553930",
+      "title": "Precipitating Factors and Outcome of Diabetic Ketoacidosis among Children and Adolescents with Type-1 Diabetes Mellitus"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:39912799",
+      "title": "Teens with Type 1 Diabetes and Executive Function Challenges Who Use Insulin Pumps Have Lower A1C Without Increased Risk of Diabetic Ketoacidosis or Severe Hypoglycemia"
+    }
+  ]
+}

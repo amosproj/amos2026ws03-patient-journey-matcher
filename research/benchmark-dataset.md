@@ -1,6 +1,6 @@
 # Benchmark dataset
 
-Benchmark v1 (#90) is a fixed test set for comparing the matching approaches: new synthetic journeys, a frozen snapshot of the corpus and graded sources for each evaluation point. It follows the [matching evaluation](matching-evaluation.md): the same evaluation points, grades 0 to 3 and metrics. Comparing the approaches on it is a separate step (#89).
+Benchmark v1 (#90) is a fixed test set for comparing the matching approaches: new synthetic journeys, a frozen snapshot of the corpus and graded sources for each evaluation point. It follows the [matching evaluation](matching-evaluation.md): the same evaluation points, grades 0 to 3 and metrics. The approaches are compared on it in the [approach comparison](approach-comparison.md) (#70).
 
 | Part | Where |
 |---|---|
@@ -78,7 +78,7 @@ cd matcher
 pnpm --filter @matcher/evaluation evaluate ../runs/keyword evaluation/benchmark/v1/benchmark.json
 ```
 
-`DATABASE_URL=<snapshot database> node scripts/benchmark-v1.mjs pool OUT` writes these files for every matcher.
+`DATABASE_URL=<snapshot database> node scripts/benchmark-v1.mjs pool OUT` writes these files for every matcher, one folder each; the folder of the AI summary approach is named after its model. To compare several matchers at once, see [add a variant](approach-comparison.md#add-a-variant).
 
 ## Limitations
 

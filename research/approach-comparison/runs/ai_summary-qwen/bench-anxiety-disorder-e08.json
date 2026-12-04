@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:18050245",
+      "title": "Randomized placebo-controlled trial of escitalopram and venlafaxine XR in the treatment of generalized anxiety disorder"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:15576000",
+      "title": "Evidence-based pharmacotherapy of Generalized Anxiety Disorder"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:16316482",
+      "title": "Prevention of relapse in generalized anxiety disorder by escitalopram treatment"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:20531128",
+      "title": "Escitalopram for persistent symptoms of generalized anxiety disorder after CBT: a pilot study"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:36540519",
+      "title": "Escitalopram Induced Angioedema"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:39837398",
+      "title": "Desvenlafaxine with mindfulness-based cognitive therapy reduces Hamilton anxiety scores compared to escitalopram with mindfulness-based cognitive therapy in treatment-resistant generalized anxiety disorder"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:18922243",
+      "title": "[Efficacy and tolerability of escitalopram in anxiety disorders: a review]"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:32491666",
+      "title": "Escitalopram"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:14512125",
+      "title": "Venlafaxine: a 2003 update"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:42444842",
+      "title": "Changes in Anxiety Severity and Acceptability of Venlafaxine in Generalized Anxiety Disorder in the United States: Results From a Real-World Study"
+    }
+  ]
+}

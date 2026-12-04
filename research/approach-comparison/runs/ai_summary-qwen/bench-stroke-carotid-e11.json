@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "zenodo:7847426",
+      "title": "A systematic review on Hypertension and conditions related to thereof"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:43083963",
+      "title": "The 2026 Highlights of High Blood Pressure and Cardiovascular Prevention: Emerging Perspective and New Findings"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:20108992",
+      "title": "Amlodipine/Atorvastatin: a review of its use in the treatment of hypertension and dyslipidaemia and the prevention of cardiovascular disease"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:20937447",
+      "title": "Resistant hypertension, secondary hypertension, and hypertensive crises: diagnostic evaluation and treatment"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:20517535",
+      "title": "Importance of a fixed combination of telmisartan and amlodipine for the treatment of hypertension"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:22515416",
+      "title": "Effects of valsartan or ramipril addition to amlodipine/hydrochlorothiazide combination on left ventricular mass in diabetic hypertensive patients with left ventricular hypertrophy"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:26886701",
+      "title": "[Intensive blood pressure treatment vs. less intensive treatment]"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:20829713",
+      "title": "Antihypertensive efficacy and safety of olmesartan medoxomil and ramipril in elderly patients with mild to moderate essential hypertension: the ESPORT study"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:21091596",
+      "title": "Effects on blood pressure and cardiovascular risk of variations in patients' adherence to prescribed antihypertensive drugs: role of duration of drug action"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:29767459",
+      "title": "Long-term effects of patiromer for hyperkalaemia treatment in patients with mild heart failure and diabetic nephropathy on angiotensin-converting enzymes/angiotensin receptor blockers: results from AMETHYST-DN"
+    }
+  ]
+}

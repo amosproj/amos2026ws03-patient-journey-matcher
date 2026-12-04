@@ -1,6 +1,6 @@
 # Benchmarking metrics and method
 
-For #89: how we evaluate the matching approaches today, whether the metrics are the right ones, whether the method holds, and what to change, given that nobody on the team is a domain expert and the documents cannot all be graded. The grading rules and the runner are in [matching evaluation](matching-evaluation.md). The approaches are compared on benchmark v1 of #90 (PR #102, not merged yet), whose page there is `research/benchmark-dataset.md`.
+For #89: how we evaluate the matching approaches today, whether the metrics are the right ones, whether the method holds, and what to change, given that nobody on the team is a domain expert and the documents cannot all be graded. The grading rules and the runner are in [matching evaluation](matching-evaluation.md). The approaches are compared on [benchmark v1](benchmark-dataset.md) of #90; the results are in the [approach comparison](approach-comparison.md) (#70).
 
 ## Result
 
@@ -21,7 +21,7 @@ For #89: how we evaluate the matching approaches today, whether the metrics are 
 - TREC Clinical Trials, the closest public benchmark, uses graded relevance, nDCG@10 as the main score and precision@5 too, and we found no metric that would tell us more ([literature](benchmarking-metrics/literature.md)).
 - The method needs four fixes: one LLM judge per comparison, tests that count patients because the points of one patient are not independent, the fixed divisor above, and all approaches on the same documents ([weak points](benchmarking-metrics/weak-points.md)). The new divisor does not change which of graph and keyword wins in ten published comparisons ([divisor](benchmarking-metrics/weak-points.md#3-the-runners-ndcg10-depends-on-what-was-graded)).
 - Two checks need no grades: papers a guideline cites for another stage count as wrong results, and the controlled pairs ([evaluating without expert grades](benchmarking-metrics/without-expert-grades.md)).
-- Benchmark v1 fits the method. It brings journeys no approach was tuned on, a locked split, a frozen snapshot of the documents and a fixed jury of three LLM judges. Still open: the fixed divisor, the judges' flags for wrong results, and the guideline papers, which are not in its snapshot ([benchmark v1](#benchmark-v1)).
+- Benchmark v1 fits the method. It brings journeys no approach was tuned on, a locked split, a frozen snapshot of the documents and a fixed jury of three LLM judges. Still open: the judges' flags for wrong results, and the guideline papers, which are not in its snapshot ([benchmark v1](#benchmark-v1)).
 - The method finds clear differences but not small ones. On the 10 graded prostate cancer patients it reliably finds differences of 0.05 to 0.10 nDCG@10; on benchmark v1, with 19 journeys and one or two points each, 0.07 to 0.12 ([does the method hold](#does-the-method-hold)).
 - We cannot say how good the results are for a patient. No method without experts or users can.
 
@@ -65,7 +65,7 @@ t is the mean difference over the 10 patients divided by its standard error: the
 - **The divisor is fixed.** nDCG divides by the score of the best possible first 10. Nobody knows that list in a database that keeps growing, so the runner takes the best order of the sources graded so far, which changes with every grading round. We divide by the score of ten sources of grade 3 instead. On the prostate cancer points this changes no result, because 126 of 129 points already have ten known sources of grade 3: keyword 0.557, graph 0.544, fused 0.597 instead of 0.598, the same t. But the score no longer depends on what else was graded: if only the first 10 of keyword and graph had grades, the runner would give keyword 0.644, the fixed divisor still 0.557. A point with fewer than ten fitting sources cannot reach 1, which costs nothing when approaches are compared on the same points. On benchmark v1 the divisor matters more: 25 of its 37 points have fewer than ten sources of grade 3 (median 8), and there the runner divides by less, on average by 16 %.
 - **It needs the guards.** nDCG@10 rewards grade 3 most: in the [keyword tuning](keyword-tuning.md#results) a higher focus weight raised it a little and also brought more results on the wrong setting.
 
-The controlled pairs run with [`scripts/controlled-pairs.mjs`](../scripts/controlled-pairs.mjs), and [`scripts/judge.py`](../scripts/judge.py) makes the batches for the LLM judge. The runner does not have the fixed divisor, the test over patients or the count of the judge's answer on disease and stage yet; until it does, a wrong result is a source with grade 0 ([judge check](benchmarking-metrics/without-expert-grades.md#signal-3-what-llm-grades-can-carry)).
+The controlled pairs run with [`scripts/controlled-pairs.mjs`](../scripts/controlled-pairs.mjs), and [`scripts/judge.py`](../scripts/judge.py) makes the batches for the LLM judge. The runner reports the fixed divisor as `ndcg_10_fixed`, and `pnpm compare` adds the test over patients and the scores per judge ([approach comparison](approach-comparison.md#add-a-variant)). The count of the judge's answer on disease and stage is still missing; until it exists, a wrong result is a source with grade 0 ([judge check](benchmarking-metrics/without-expert-grades.md#signal-3-what-llm-grades-can-carry)).
 
 ## Does the method hold?
 
@@ -98,7 +98,7 @@ The concerns raised while choosing the method, and what answers them.
 
 ## Benchmark v1
 
-Benchmark v1 of #90 (PR #102, not merged yet) is the dataset this method runs on. How it meets the proposals of this page:
+Benchmark v1 of #90 is the dataset this method runs on. How it meets the proposals of this page:
 
 | Proposal | Benchmark v1 | Open |
 |---|---|---|
@@ -107,13 +107,13 @@ Benchmark v1 of #90 (PR #102, not merged yet) is the dataset this method runs on
 | All approaches on the same documents | A frozen snapshot of 10,000 documents of the full corpus of 2026-11-29, each with a hash; `pool` runs all four matchers on it | Its candidates come from keyword, a MeSH search per diagnosis and BM25, none from the AI-based approach, which still brought 264 of the 966 graded pairs that no other matcher returned |
 | One fixed judge that sees neither approach nor rank | Three LLM judges of three vendors and one rule: the median of three votes within one grade, else a fourth judge. All three agree on 64 % of 966 pairs; Krippendorff's α, which is 1 for full agreement, is 0.89 | |
 | Every source in each first 10 graded | `judged_10` is 1 for all four matchers | A changed matcher needs the jury for its new sources |
-| A check for a judge's bias towards the AI-based approach | Every grade keeps its three votes, one per vendor | The scores per judge are not computed yet |
+| A check for a judge's bias towards the AI-based approach | Every grade keeps its three votes, one per vendor, and `pnpm compare` scores with each judge's votes alone | |
 | The judge's answer on disease and stage, for the guard on wrong results | Each judge flags wrong disease or population and wrong phase or setting before it grades | The flags are not kept in `benchmark.json` |
-| nDCG@10 divided by the score of ten grade-3 sources | | The first numbers use the runner's divisor |
+| nDCG@10 divided by the score of ten grade-3 sources | `ndcg_10_fixed` of the runner | |
 | Guideline papers of another stage as wrong results | | 8 of the 379 PDQ papers are in the snapshot, too few for the check |
 | Controlled pairs | Six journeys are tagged `negation_trap`, a condition the journey rules out | The rules of `scripts/controlled-pairs.mjs` cover prostate cancer facts only |
 
-The first numbers of PR #102, with the runner's divisor: keyword 0.444, graph 0.372, fused 0.489 and AI-based 0.648 nDCG@10. On 19 journeys only differences of about 0.07 to 0.12 are detected reliably, so the lead of the AI-based approach, 0.16 over fused, is clear, and whether fused beats keyword (0.045) is not. The judges are LLMs, so the check per judge above comes before the lead counts.
+The first numbers of PR #102, with the runner's divisor: keyword 0.444, graph 0.372, fused 0.489 and AI-based 0.648 nDCG@10. On 19 journeys only differences of about 0.07 to 0.12 are detected reliably, so the lead of the AI-based approach, 0.16 over fused, is clear, and whether fused beats keyword (0.045) is not. The judges are LLMs, so the check per judge above comes before the lead counts. The [approach comparison](approach-comparison.md) ran that check: the lead holds with the fixed divisor and for each judge.
 
 ## Claims and evidence
 
@@ -170,15 +170,13 @@ What is measured:
 
 ## Next steps
 
-**Sprint 7: the comparison of the approaches (#70) on benchmark v1**
+The approaches are compared by this method in the [approach comparison](approach-comparison.md) (#70).
 
-PR #102 covers the dataset part of this plan. Still to do:
+**Still to do on benchmark v1.** The first two need the jury of #90 again:
 
-1. **Keep the judges' flags in `benchmark.json`,** so the guard on wrong disease or stage counts them and not only grade 0.
-2. **In the runner:** the fixed divisor, the test over patients with the correction for several comparisons, the scores per judge, and the count of flagged results.
-3. **Compare all approaches (#70)** by the rule of [the metric we use](#the-metric-we-use). `scripts/controlled-pairs.mjs` runs keyword and graph only; it needs the AI-based approach and the fusion too.
-4. **Two more points per benchmark journey** where its events allow: 36 points, at most 1,440 pairs for the jury, lower the smallest detectable difference from 0.07 to 0.12 to 0.06 to 0.10.
-5. **Rules for the facts of the benchmark journeys** in the controlled pairs, starting with the six tagged `negation_trap`. Until they exist, only the two checks that must leave the results unchanged apply to them.
+1. **Keep the judges' flags in `benchmark.json`** and count them in the runner, so the guard on wrong disease or stage counts them and not only grade 0.
+2. **Two more points per benchmark journey** where its events allow: 36 points, at most 1,440 pairs for the jury, lower the smallest detectable difference from 0.07 to 0.12 to 0.06 to 0.10.
+3. **Rules for the facts of the benchmark journeys** in the controlled pairs, starting with the six tagged `negation_trap`. Until they exist, only the two checks that must leave the results unchanged apply to them.
 
 **Later**
 

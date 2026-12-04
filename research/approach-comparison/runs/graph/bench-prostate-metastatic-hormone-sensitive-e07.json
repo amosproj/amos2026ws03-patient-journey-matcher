@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:35179323",
+      "title": "Darolutamide and Survival in Metastatic, Hormone-Sensitive Prostate Cancer"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:38644146",
+      "title": "Deep and Durable Prostate-specific Antigen Response to Darolutamide with Androgen Deprivation Therapy and Docetaxel, and Association with Clinical Outcomes for Patients with High- or Low-volume Metastatic Hormone-sensitive Prostate Cancer: Analyses of the Randomized Phase 3 ARASENS Study"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:39527466",
+      "title": "Darolutamide in Japanese patients with metastatic hormone-sensitive prostate cancer: Phase 3 ARASENS subgroup analysis"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:23306100",
+      "title": "Androgen-deprivation therapy alone or with docetaxel in non-castrate metastatic prostate cancer (GETUG-AFU 15): a randomised, open-label, phase 3 trial"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:39279580",
+      "title": "Darolutamide in Combination With Androgen-Deprivation Therapy in Patients With Metastatic Hormone-Sensitive Prostate Cancer From the Phase III ARANOTE Trial"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:29261442",
+      "title": "Seven-Month Prostate-Specific Antigen Is Prognostic in Metastatic Hormone-Sensitive Prostate Cancer Treated With Androgen Deprivation With or Without Docetaxel"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:26244877",
+      "title": "Chemohormonal Therapy in Metastatic Hormone-Sensitive Prostate Cancer"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:35995644",
+      "title": "Androgen Receptor Signaling Inhibitors in Addition to Docetaxel with Androgen Deprivation Therapy for Metastatic Hormone-sensitive Prostate Cancer: A Systematic Review and Meta-analysis"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:38722620",
+      "title": "Metastatic Hormone-Sensitive Prostate Cancer and Combination Treatment Outcomes: A Review"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:39643549",
+      "title": "Triplet or Doublet Therapy in Metastatic Hormone-sensitive Prostate Cancer Patients: An Updated Network Meta-analysis Including ARANOTE Data"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:32453647",
+      "title": "Ultra-Rapid Lispro Improves Postprandial Glucose Control and Time in Range in Type 1 Diabetes Compared to Lispro: PRONTO-T1D Continuous Glucose Monitoring Substudy"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:40903851",
+      "title": "Early insulin degludec with continuous intravenous insulin infusion in the management of diabetic ketoacidosis: A randomized controlled trial"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:20519658",
+      "title": "The presence of GAD and IA-2 antibodies in youth with a type 2 diabetes phenotype: results from the TODAY study"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:19267715",
+      "title": "Long-acting insulin analogues vs. NPH human insulin in type 1 diabetes. A meta-analysis"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:28765134",
+      "title": "Incidence and prevalence of diabetic ketoacidosis (DKA) among adults with type 1 diabetes mellitus (T1D): a systematic literature review"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:35727409",
+      "title": "Closed-Loop Artificial Pancreas Therapy for Type 1 Diabetes"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:37258468",
+      "title": "SGLT2i in Patients with Type 1 Diabetes: Benefits, Risks, and Preventive Strategies"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:36734145",
+      "title": "The Artificial Pancreas and Type 1 Diabetes"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:43081385",
+      "title": "Aerobic Exercise-Based Metabolic Rehabilitation in Type 1 Diabetes: Physiology, Prevention, and Personalized Management in the Era of Automated Insulin Delivery"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:25305751",
+      "title": "Hypoglycemia, chronic kidney disease, and diabetes mellitus"
+    }
+  ]
+}

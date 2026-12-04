@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:41870675",
+      "title": "ANSWER-HF: sacubitril-valsartan reduces NT-proBNP in heart failure due to Chagas cardiomyopathy despite no reverse remodeling"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:39828108",
+      "title": "Sacubitril-valsartan in Cancer therapy-induced heart failure: A systematic review and meta-analysis of functional and hemodynamic parameters"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:31475295",
+      "title": "Association of Change in N-Terminal Pro-B-Type Natriuretic Peptide Following Initiation of Sacubitril-Valsartan Treatment With Cardiac Structure and Function in Patients With Heart Failure With Reduced Ejection Fraction"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:29771478",
+      "title": "The reverse remodeling response to sacubitril/valsartan therapy in heart failure with reduced ejection fraction"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:30520545",
+      "title": "Effects of sacubitril/valsartan on neprilysin targets and the metabolism of natriuretic peptides in chronic heart failure: a mechanistic clinical study"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:32739172",
+      "title": "Effects of sacubitril/valsartan in patients with heart failure and chronic kidney disease: A meta-analysis"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:32919916",
+      "title": "Sacubitril/Valsartan and Sudden Cardiac Death According to Implantable Cardioverter-Defibrillator Use and Heart Failure Cause: A PARADIGM-HF Analysis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:30415601",
+      "title": "Angiotensin-Neprilysin Inhibition in Acute Decompensated Heart Failure"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:29146274",
+      "title": "Effects of angiotensin-neprilysin inhibition compared to angiotensin inhibition on ventricular arrhythmias in reduced ejection fraction patients under continuous remote monitoring of implantable defibrillator devices"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:38721803",
+      "title": "Reduced congestion and improved response to a fluid/sodium challenge in chronic heart failure patients after initiation of sacubitril/valsartan: The NATRIUM-HF study"
+    }
+  ]
+}
