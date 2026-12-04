@@ -1,13 +1,13 @@
 # Comparison of the matching approaches
 
-For #70: the four matchers that `match_journey` offers, compared on [benchmark v1](benchmark-dataset.md) by the method of [benchmarking metrics](benchmarking-metrics.md). Measured on 2026-12-04 on the matcher VM. The ranked lists and the numbers of the tables are in [`approach-comparison/`](approach-comparison/), so a new model or approach can be added as one more variant ([add a variant](#add-a-variant)).
+For #70: the four matchers that `match_journey` offers, compared on [benchmark v1](benchmark-dataset.md) by the method of [benchmarking metrics](benchmarking-metrics.md). Measured on 2026-12-04 on the matcher VM. The ranked lists and the numbers of the tables are in [`approach-comparison/`](approach-comparison/), so a new model or approach can be added as one more variant ([add a variant](#add-a-variant)). The short version for stakeholders is the [summary](approach-comparison-summary.md).
 
-![nDCG@10 by variant: the AI summary approach with Qwen 0.563, the fusion of graph and keyword 0.411, keyword 0.381, graph 0.309; the votes of each judge alone give the same order.](approach-comparison/figures/quality.svg)
+![nDCG@10 by variant: the AI summary approach with Qwen 0.563, the fusion of graph and keyword 0.411, keyword 0.381, graph 0.309; the votes of each judge alone give the same order. BGE-M3, the second encoder of the AI summary approach, has the grades of one judge only: 0.507, where the same judge gives Qwen 0.607 and the fusion 0.446.](approach-comparison/figures/quality.svg)
 
 ## Result
 
 - **The AI summary approach ranks best.** Its nDCG@10 is 0.563, against 0.411 for the fusion of graph and keyword, 0.381 for keyword and 0.309 for graph. The lead over each of the three is beyond chance, holds on both sets of journeys and holds with the votes of each judge alone.
-- **Qwen is the better of its two encoders.** One judge of the jury graded the results of BGE-M3 as well: 0.585 for Qwen and 0.500 for BGE-M3. BGE-M3 beats keyword and graph too; whether it beats their fusion is open ([more variants with one judge](#more-variants-with-one-judge)).
+- **Qwen is the better of its two encoders.** One judge of the jury graded the results of BGE-M3 as well: 0.607 for Qwen and 0.507 for BGE-M3 with its votes of the jury first, as in the figure above, and 0.585 and 0.500 with new grades for all sources. BGE-M3 beats keyword and graph too; whether it beats their fusion is open ([more variants with one judge](#more-variants-with-one-judge)).
 - **Keyword, graph and their fusion are close.** The fusion is ahead of graph beyond chance. Between keyword and graph, and between the fusion and keyword, the benchmark cannot tell.
 - **Keyword shows the most results on a wrong disease or situation:** 36 % of its first 10, against 18 to 26 % for the others.
 - **Only the AI summary approach is slow on the full database.** On 765,693 documents its median response time is 3.0 s, because it has no vector index. Keyword, graph and the fusion answer in 0.13 to 0.27 s.
@@ -139,6 +139,7 @@ The round trip of `match_journey` over MCP in one process, with the statement ti
 - **Graph** depends on the diagnosis: 5 ms where none is mapped and the list stays empty, about 1 s for lung cancer with COPD, where many papers share the diagnosis.
 - **The fusion** asks both parts for 30 results at the same time and takes about as long as the slower one.
 - **The AI summary approach** has no vector index, so every query is compared with every stored vector. Of its 3.0 s on the full database, the encoder on the GPU VM takes 30 to 70 ms and this search the rest. That is about 0.4 s per 100,000 documents, and the server stops a search after 10 s. AIlixir does not need answers in real time, so 3 s works today; with a growing database it will not.
+- **BGE-M3** was timed four hours later, on the full database only, as the snapshot has no BGE-M3 index. Its median is 3,954 ms, and a control run with Qwen in the same session gave 3,452 ms: BGE-M3 takes about 15 % longer than Qwen (10 % in a short repeat of ten calls each). That session was 14 % slower than the one of the table, on a quiet VM, so its times are not in the table and the figure; they are in [`latency-bge-session.json`](approach-comparison/latency-bge-session.json).
 - **Index size** on the full database: 6.6 GB for keyword (4.7 GB of them for the full texts), 2.5 GB for graph and 4.4 GB for the AI summary approach with Qwen.
 
 ## Strengths, weaknesses and failure modes
@@ -201,8 +202,6 @@ A journey and a copy with one fact changed must get results that differ in a kno
 
 Our reading of the results, not a measurement.
 
-- **The AI summary approach is the one to serve.** It gives the most relevant results in eight of the nine disease areas. On 2026-12-04 the MCP server on the VM did not offer it, although both encoders are indexed there; the VM setup now switches it on with a [GPU VM](../Documentation/build-deploy/deployment.md#the-gpu-vm).
-- **It needs a vector index first,** so that its response time stops growing with the database. The code of its matcher already names an HNSW index as this step.
 - **Keyword stays useful as the fallback.** It answers every journey within about 0.2 s and needs nothing but the database.
 - **Fusing all three with equal weights would not raise nDCG@10.** Fused offline from the first 30 results of each approach (`pool` with the limit 30), the way [`fusion.ts`](../matcher/core/src/fusion.ts) fuses graph and keyword, the lists score between 0.517 and 0.566, depending on the 26 of their 370 results that have no grade. That is at best what the AI summary approach reaches alone. The same computation reproduces the lists of `graph_keyword` at all 37 points. The fused lists are not in the repository.
 - **Each failure mode names a next step:** no lab values and units as keyword terms, diagnoses beyond cancer and revised diagnoses for graph, and a check of the disease for the results of the AI summary approach.
@@ -214,7 +213,7 @@ Our reading of the results, not a measurement.
 - **Wrong results are grade 0 for the jury.** Its flags for a wrong disease or phase are not kept in `benchmark.json` ([open steps](benchmarking-metrics.md#next-steps)); the flags above are those of one judge.
 - **Timeline input only.** The benchmark journeys have no patient graph, so the graph input of `match_journey` is not compared.
 - **The indexes of the full database were behind.** On the day of the measurement its keyword index lacked 11,333 of the 765,693 documents, its graph index 72,274 PubMed papers and its AI index 4,010 documents: the daily index job had been reading full texts since 2026-11-30. This touches the response times and the controlled pairs on the full database, not the ranking quality, which uses the snapshot.
-- **The second encoder has one judge.** BGE-M3 is graded by Claude Opus 5.5 alone, not by the jury, and its response time is not measured.
+- **The second encoder has one judge.** BGE-M3 is graded by Claude Opus 5.5 alone, not by the jury. Its response time is measured against Qwen only, in a later session ([response time](#response-time)), and the controlled pairs were not run for it.
 - **Title and abstract.** Grades and matching use the abstract; podcasts with vague show notes score low whatever the episode says.
 
 ## Add a variant
@@ -242,10 +241,10 @@ A variant is one folder of ranked lists in [`approach-comparison/runs/`](approac
    pnpm --filter @matcher/evaluation compare ../research/approach-comparison/runs ai_summary-qwen ai_summary-bge graph_keyword keyword graph --votes evaluation/benchmark/v1/votes-claude-opus-5-5.json --jury-first --json ../research/approach-comparison/comparison-claude-opus-5-5-jury-first.json
    ```
 
-5. **Time.** `latency` measures the response time of every matcher, or of the named ones, on the database it is given: run it on the snapshot and on the full database, on the same machine as the other variants. It writes `latency-<database>.json`; a variant measured earlier stays in that file, with its date and the number of documents.
+5. **Time.** `latency` measures the response time of every matcher, or of the named ones, on the database it is given: run it on the snapshot and on the full database, on the same machine as the other variants. It writes `latency-<database>.json`; a variant measured earlier stays in that file, with its date and the number of documents. Time one earlier variant again in the same session, into another folder, and add the new variant only if that control is within 10 % of its stored time: on 2026-12-04 the same call took 14 % longer in the evening than in the afternoon ([response time](#response-time)).
 
    ```sh
    DATABASE_URL=<database> SEMANTIC_MODEL=<model> node scripts/benchmark-v1.mjs latency research/approach-comparison
    ```
 
-6. **Write it down.** Add the row of the variant to the tables above, with the date and the commit if they differ from the setup. `node scripts/comparison-figures.mjs` draws the figures again from the files of [`approach-comparison/`](approach-comparison/). Their alt texts on this page name variants and numbers: correct them by hand.
+6. **Write it down.** Add the row of the variant to the tables above, with the date and the commit if they differ from the setup. `node scripts/comparison-figures.mjs` draws the figures again from the files of [`approach-comparison/`](approach-comparison/). Their alt texts on this page name variants and numbers: correct them by hand, and the table of the [summary](approach-comparison-summary.md) with them.
