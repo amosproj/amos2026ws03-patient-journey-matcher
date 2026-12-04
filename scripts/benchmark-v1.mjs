@@ -1,8 +1,10 @@
-// Benchmark v1 (#90): run the matchers on the benchmark points, choose the documents of the
-// corpus snapshot and copy them into a database of their own. Steps: research/benchmark-dataset.md.
+// Benchmark v1 (#90): run the matchers on the benchmark points, time them, choose the documents
+// of the corpus snapshot and copy them into a database of their own. Steps:
+// research/benchmark-dataset.md.
 import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadBenchmark } from "../matcher/evaluation/src/benchmark.ts";
@@ -16,8 +18,16 @@ const write = async (file, text) => {
   await mkdir(path.dirname(file), { recursive: true });
   await writeFile(file, text);
 };
-const timeline = (journey) =>
-  json(path.join(root, "patientdata", journey, "timeline.json"));
+// Read once, so that a timed call does not wait for the file.
+const timelines = new Map();
+function timeline(journey) {
+  if (!timelines.has(journey))
+    timelines.set(
+      journey,
+      json(path.join(root, "patientdata", journey, "timeline.json")),
+    );
+  return timelines.get(journey);
+}
 
 const corpusFile = path.join(
   root,
@@ -25,20 +35,19 @@ const corpusFile = path.join(
 );
 const [command, out, count, only] = process.argv.slice(2);
 if (
-  !["pool", "select", "copy"].includes(command) ||
+  !["pool", "latency", "select", "copy"].includes(command) ||
   !out ||
   !process.env.DATABASE_URL
 )
   throw Error(
-    "Usage: DATABASE_URL=... node scripts/benchmark-v1.mjs pool OUT [LIMIT [ALGORITHM,...]] | select OUT [SIZE] | copy TARGET_DATABASE_URL",
+    "Usage: DATABASE_URL=... node scripts/benchmark-v1.mjs pool OUT [LIMIT [ALGORITHM,...]] | latency OUT [REPEATS [ALGORITHM,...]] | select OUT [SIZE] | copy TARGET_DATABASE_URL",
   );
 const { points } = await loadBenchmark();
 const { createPool } = await source("db/src/index.ts");
 const db = createPool(process.env.DATABASE_URL);
 
-// The first LIMIT results of every matcher, or of the named ones, for every
-// point, one file each, as `pnpm evaluate` reads them: OUT/<algorithm>/<point id>.json.
-async function pool(limit, names) {
+// The MCP tools over the matchers of `database`, as the server offers them, and their names.
+async function connect(database, cacheMs) {
   const require = createRequire(path.join(matcher, "mcp-server/package.json"));
   const { Client } = require("@modelcontextprotocol/client");
   const { InMemoryTransport } = require("@modelcontextprotocol/server");
@@ -49,45 +58,165 @@ async function pool(limit, names) {
   const { createDownloader } = await source("download/src/downloader.ts");
   const { createMatchService } = await source("mcp-server/src/match.ts");
   const { buildServer } = await source("mcp-server/src/server.ts");
-  const approaches = createApproaches({ db, downloader: createDownloader() });
+  const approaches = createApproaches({
+    db: database,
+    downloader: createDownloader(),
+  });
   const matchers = [...approaches, ...createFusions(approaches)];
   const client = new Client({ name: "benchmark-v1", version: "1" });
   const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
   await buildServer(
-    createMatchService(matchers, createDocumentStore(db)),
+    createMatchService(matchers, createDocumentStore(database), cacheMs),
   ).connect(serverSide);
   await client.connect(clientSide);
-  for (const { name: algorithm } of matchers) {
+  return { client, algorithms: matchers.map(({ name }) => name) };
+}
+
+// A result of the AI summary approach belongs to its encoder: one variant per model.
+const variant = (algorithm) =>
+  algorithm === "ai_summary"
+    ? `ai_summary-${process.env.SEMANTIC_MODEL}`
+    : algorithm;
+
+// match_journey for one point. An approach without an index in this database answers
+// NOT_AVAILABLE: undefined then, so the caller leaves it out.
+async function match(client, point, algorithm, limit) {
+  const reply = await client.callTool({
+    name: "match_journey",
+    arguments: {
+      journey: { ...(await timeline(point.journey)), as_of: point.as_of },
+      algorithm,
+      limit,
+    },
+  });
+  if (!reply.isError) return reply.structuredContent;
+  const error = JSON.parse(reply.content[0].text);
+  if (error.error_code !== "NOT_AVAILABLE")
+    throw Error(`${point.id}/${algorithm}: ${error.message}`);
+  console.log(`${algorithm}: ${error.message}`);
+}
+
+// The first LIMIT results of every matcher, or of the named ones, for every
+// point, one file each, as `pnpm evaluate` reads them: OUT/<variant>/<point id>.json.
+async function pool(limit, names) {
+  const { client, algorithms } = await connect(db);
+  for (const algorithm of algorithms) {
     if (names && !names.includes(algorithm)) continue;
     for (const point of points) {
-      const reply = await client.callTool({
-        name: "match_journey",
-        arguments: {
-          journey: { ...(await timeline(point.journey)), as_of: point.as_of },
-          algorithm,
-          limit,
-        },
-      });
-      if (reply.isError) {
-        const error = JSON.parse(reply.content[0].text);
-        // An approach without an index in this database is left out.
-        if (error.error_code !== "NOT_AVAILABLE")
-          throw Error(`${point.id}/${algorithm}: ${error.message}`);
-        console.log(`${algorithm}: ${error.message}`);
-        break;
-      }
-      if (reply.structuredContent.degraded)
+      const answer = await match(client, point, algorithm, limit);
+      if (!answer) break;
+      if (answer.degraded)
         throw Error(`${point.id}/${algorithm}: degraded result`);
-      const results = reply.structuredContent.results.map(
-        ({ rank, source_id, title }) => ({ rank, source_id, title }),
-      );
+      const results = answer.results.map(({ rank, source_id, title }) => ({
+        rank,
+        source_id,
+        title,
+      }));
       await write(
-        path.join(out, algorithm, `${point.id}.json`),
+        path.join(out, variant(algorithm), `${point.id}.json`),
         `${JSON.stringify({ algorithm, results }, null, 2)}\n`,
       );
     }
   }
   await client.close();
+}
+
+// The statement timeout of the MCP server (SEARCH_TIMEOUT_MS in mcp-server/src/main.ts).
+const SEARCH_TIMEOUT_MS = 10_000;
+
+// How long match_journey takes for every matcher, or the named ones, on this database: the round
+// trip of the MCP tool with the server's statement timeout and without its answer cache. One
+// pass over the points that is not timed, except for its first call, then REPEATS timed ones. A
+// degraded answer (a search over the timeout) counts with its time. Writes
+// OUT/latency-<database>.json; a variant measured earlier and not now stays in that file.
+async function latency(repeats, names) {
+  const timed = createPool(process.env.DATABASE_URL, SEARCH_TIMEOUT_MS);
+  const round = (ms) => Math.round(ms * 10) / 10;
+  try {
+    const { client, algorithms } = await connect(timed, 0);
+    const { rows } = await timed.query(
+      "SELECT current_database() AS name, (SELECT count(*)::int FROM documents) AS documents",
+    );
+    const [{ name: database, documents }] = rows;
+    const file = path.join(out, `latency-${database}.json`);
+    const report = await readFile(file, "utf8").then(JSON.parse, () => ({
+      database,
+      variants: {},
+    }));
+    const measured = {};
+    for (const algorithm of algorithms) {
+      if (names && !names.includes(algorithm)) continue;
+      // What the times depend on, kept with each variant: they are not all measured on one day.
+      const conditions = {
+        measured_at: new Date().toISOString(),
+        documents,
+        cpu: os.cpus()[0]?.model,
+        cores: os.cpus().length,
+        memory_gb: Math.round(os.totalmem() / 2 ** 30),
+        load_average: os.loadavg().map((load) => Math.round(load * 100) / 100),
+        node: process.version,
+        statement_timeout_ms: SEARCH_TIMEOUT_MS,
+        points: points.length,
+        repeats,
+      };
+      const times = new Map(points.map(({ id }) => [id, []]));
+      let degraded = 0;
+      let available = true;
+      let first;
+      for (let pass = 0; pass <= repeats && available; pass++) {
+        for (const point of points) {
+          await timeline(point.journey);
+          const start = performance.now();
+          const answer = await match(client, point, algorithm, 10);
+          const ms = performance.now() - start;
+          if (!answer) {
+            available = false;
+            break;
+          }
+          first ??= ms;
+          if (pass === 0) continue;
+          if (answer.degraded) degraded++;
+          times.get(point.id).push(ms);
+        }
+      }
+      if (!available) continue;
+      const all = [...times.values()].flat().sort((a, b) => a - b);
+      const percentile = (p) => round(all[Math.ceil(p * all.length) - 1]);
+      measured[variant(algorithm)] = {
+        calls: all.length,
+        degraded,
+        first_call_ms: round(first),
+        p50_ms: percentile(0.5),
+        p95_ms: percentile(0.95),
+        mean_ms: round(all.reduce((sum, ms) => sum + ms, 0) / all.length),
+        max_ms: round(all.at(-1)),
+        conditions,
+        // The median of each point, to see which journeys are slow.
+        median_ms: Object.fromEntries(
+          [...times].map(([id, ms]) => [
+            id,
+            round(ms.sort((a, b) => a - b)[Math.floor(ms.length / 2)]),
+          ]),
+        ),
+      };
+    }
+    await client.close();
+    report.variants = { ...report.variants, ...measured };
+    await write(file, `${JSON.stringify(report, null, 2)}\n`);
+    console.log(`${documents} documents in ${database}`);
+    console.table(
+      Object.fromEntries(
+        Object.entries(measured).map(
+          ([name, { conditions: _, median_ms: __, ...summary }]) => [
+            name,
+            summary,
+          ],
+        ),
+      ),
+    );
+  } finally {
+    await timed.end();
+  }
 }
 
 // The ICD-10 codes of the events up to the point, as MeSH descriptors.
@@ -256,6 +385,8 @@ try {
   if (command === "copy") await copy(out);
   else if (command === "pool")
     await pool(Number(count ?? 10), only?.split(","));
+  else if (command === "latency")
+    await latency(Number(count ?? 5), only?.split(","));
   else await select(Number(count ?? 10_000));
 } finally {
   await db.end();

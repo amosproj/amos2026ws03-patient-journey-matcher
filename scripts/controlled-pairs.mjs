@@ -5,7 +5,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { createApproaches } from "../matcher/approaches/src/registry.ts";
+import { createApproaches, createFusions } from "../matcher/approaches/src/registry.ts";
 import { createDocumentStore, createPool } from "../matcher/db/src/index.ts";
 import { createDownloader } from "../matcher/download/src/downloader.ts";
 import { matchJourneyInputSchema } from "../matcher/mcp-server/src/contract.ts";
@@ -18,7 +18,6 @@ const journeys = chosen.length
   : (await readdir(data))
       .filter((name) => /^Patient-\d+$/.test(name))
       .sort((a, b) => a.slice(8) - b.slice(8));
-const algorithms = ["keyword", "graph"];
 
 // The facts a script can change, the copy of the event without (or with) the fact, and the
 // words by which a title names the fact.
@@ -76,6 +75,10 @@ function changes(event, earlier) {
 }
 
 const pool = createPool(process.env.DATABASE_URL || localDatabaseUrl());
+// Every matcher the server offers: the AI summary approach only with SEMANTIC_MODEL set.
+const approaches = createApproaches({ db: pool, downloader: createDownloader() });
+const matchers = [...approaches, ...createFusions(approaches)];
+const algorithms = matchers.map(({ name }) => name);
 const summary = Object.fromEntries(
   algorithms.map((algorithm) => [
     algorithm,
@@ -84,10 +87,7 @@ const summary = Object.fromEntries(
 );
 const failed = [];
 try {
-  const service = createMatchService(
-    createApproaches({ db: pool, downloader: createDownloader() }),
-    createDocumentStore(pool),
-  );
+  const service = createMatchService(matchers, createDocumentStore(pool));
   const first10 = async (journey, as_of, algorithm) => {
     const answer = await service.matchJourney(
       matchJourneyInputSchema.parse({ journey: { ...journey, as_of }, algorithm, limit: 10 }),
