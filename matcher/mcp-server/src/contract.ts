@@ -55,10 +55,20 @@ export const matchJourneyInputSchema = z
     algorithm: algorithmSchema.default("keyword"),
     limit: z.number().int().min(1).max(50).default(10),
     content_types: z.array(contentTypeSchema).min(1).optional(),
+    published_from: z.iso.date().optional(),
+    published_to: z.iso.date().optional(),
   })
   .refine(
     ({ journey, graph }) => (journey === undefined) !== (graph === undefined),
     { message: "Send either journey or graph, not both and not neither." },
+  )
+  .refine(
+    ({ published_from, published_to }) =>
+      !published_from || !published_to || published_from <= published_to,
+    {
+      path: ["published_to"],
+      message: "published_to must not be earlier than published_from.",
+    },
   )
   .transform(({ journey, graph, ...request }, context) => {
     if (!journey) {

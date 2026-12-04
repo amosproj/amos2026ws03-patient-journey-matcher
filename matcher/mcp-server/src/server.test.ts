@@ -180,6 +180,27 @@ test("accepts an as_of on the date of the first event", async () => {
   expect(received?.journey.as_of).toBe("2026-10-31");
 });
 
+test("rejects publication dates that end before they start", async () => {
+  const call = (published_from: string, published_to: string) =>
+    client.callTool({
+      name: "match_journey",
+      arguments: { journey, published_from, published_to },
+    });
+
+  const inverted = await call("2026-01-02", "2026-01-01");
+  expect(inverted.isError).toBe(true);
+  expect(JSON.stringify(inverted.content)).toContain(
+    "published_to must not be earlier than published_from.",
+  );
+  expect(received).toBeUndefined();
+
+  expect((await call("2026-01-01", "2026-01-01")).isError).toBeFalsy();
+  expect(received).toMatchObject({
+    published_from: "2026-01-01",
+    published_to: "2026-01-01",
+  });
+});
+
 test("passes the original graph and its daily journey through MCP", async () => {
   const result = await client.callTool({
     name: "match_journey",
