@@ -80,7 +80,7 @@ const STYLE = `svg{${variables(LIGHT, RAMP)};font-family:system-ui,-apple-system
 .small{font-size:11.5px}.val{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}.tick{font-size:11px;font-variant-numeric:tabular-nums}
 .grid{stroke:var(--grid)}.axis{stroke:var(--axis)}.link{stroke:var(--axis);stroke-width:2;stroke-linecap:round}
 .s1{fill:var(--s1)}.soft{fill:var(--soft)}.s2{fill:var(--s2)}.neg{fill:var(--neg)}.neutral{fill:var(--neutral)}.ink{fill:var(--ink)}
-.ring{stroke:var(--surface);stroke-width:2}.onfill{fill:#ffffff}
+.ring{stroke:var(--surface);stroke-width:2}.hollow{fill:var(--surface);stroke:var(--ink);stroke-width:1.5}.onfill{fill:#ffffff}
 .halo{stroke:var(--surface);stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
 ${RAMP.map((_, i) => `.q${i}{fill:var(--q${i})}.on${i}{fill:var(--on${i})}`).join("")}`;
 
@@ -167,9 +167,9 @@ function column(x, y, height, width, cls) {
 // Swatches with their names in one row; returns the markup and where the row ends.
 function legend(x, y, items) {
   let at = x;
-  const parts = items.map(({ cls, label, round }) => {
+  const parts = items.map(({ cls, label, round, r = 5 }) => {
     const mark = round
-      ? `<circle cx="${px(at + 5)}" cy="${px(y - 4)}" r="5" class="${cls}"/>`
+      ? `<circle cx="${px(at + 5)}" cy="${px(y - 4)}" r="${r}" class="${cls}"/>`
       : `<rect x="${px(at)}" y="${px(y - 9)}" width="10" height="10" rx="2" class="${cls}"/>`;
     const part = mark + text(at + 16, y, label, "t2 small");
     at += 16 + textWidth(label, 11.5) + 18;
@@ -250,41 +250,103 @@ function axis(scale, ticks, top, bottom, format, baseline = true) {
     .join("");
 }
 
-function quality(jury) {
-  const rows = ranked(jury);
-  const top = 100;
+// The jury's score of every variant with the score of each judge alone. A variant that came after
+// the jury has the grades of one judge only: it gets that judge's dot and no bar, so that it
+// stands next to nothing but the same judge's dots of the others.
+function quality(jury, juryFirst) {
+  const one = juryFirst.judges[0];
+  const known = jury.judges.includes(one);
+  const again = new Map(
+    juryFirst.variants.map((row) => [row.name, row.all.ndcg_10_fixed]),
+  );
+  const rows = ranked(jury).map((row) => ({
+    name: row.name,
+    jury: row.all.ndcg_10_fixed,
+    judges: Object.fromEntries(
+      jury.judges.map((judge) => [judge, row.judge[judge].ndcg_10_fixed]),
+    ),
+  }));
+  if (
+    known &&
+    rows.some(
+      (row) =>
+        again.has(row.name) &&
+        Math.abs(again.get(row.name) - row.judges[one]) > 1e-9,
+    )
+  )
+    throw new Error(
+      `The scores of ${one} differ between comparison.json and the reading with the jury first. Write the comparison files again (research/approach-comparison.md, add a variant).`,
+    );
+  const later = known
+    ? juryFirst.variants
+        .filter((row) => !rows.some(({ name }) => name === row.name))
+        .map((row) => ({
+          name: row.name,
+          judges: { [one]: row.all.ndcg_10_fixed },
+        }))
+        .sort((a, b) => b.judges[one] - a.judges[one])
+    : [];
+  // A later variant stands above the first variant that its judge scores lower.
+  for (const row of later) {
+    const below = rows.findIndex(
+      (other) => other.judges[one] < row.judges[one],
+    );
+    rows.splice(below < 0 ? rows.length : below, 0, row);
+  }
+  const others = jury.judges.filter((judge) => judge !== one || !known);
+  const top = 120;
   const step = 46;
   const bottom = top + step * rows.length;
   const x0 = LEFT + NAME_COLUMN;
   const highest = Math.max(
-    ...rows.flatMap((row) => [
-      row.all.ndcg_10_fixed,
-      ...jury.judges.map((judge) => row.judge[judge].ndcg_10_fixed),
-    ]),
+    ...rows.flatMap((row) => [row.jury ?? 0, ...Object.values(row.judges)]),
   );
   const limit = Math.ceil(highest * 10 + 0.5) / 10;
   const scale = (value) => x0 + (value / limit) * (W - 90 - x0);
   const ticks = [];
   for (let tick = 0; tick < limit - 0.05; tick += 0.2) ticks.push(tick);
-  const leads = jury.judges.every((judge) =>
-    rows.every(
-      (row) =>
-        row.judge[judge].ndcg_10_fixed <= rows[0].judge[judge].ndcg_10_fixed,
-    ),
-  );
+  const leads =
+    rows[0].jury !== undefined &&
+    jury.judges.every((judge) =>
+      rows.every(
+        (row) =>
+          !(judge in row.judges) || row.judges[judge] <= rows[0].judges[judge],
+      ),
+    );
   const body = rows
     .map((row, i) => {
       const y = top + step * i + step / 2;
-      const judges = jury.judges.map((judge) => row.judge[judge].ndcg_10_fixed);
-      const end = Math.max(row.all.ndcg_10_fixed, ...judges);
+      const end = scale(Math.max(row.jury ?? 0, ...Object.values(row.judges)));
       return (
         rowLabel(y, name(row.name)) +
-        bar(x0, y - 10, scale(row.all.ndcg_10_fixed) - x0, 20, "s1") +
-        judges.map((value) => dot(scale(value), y, "ink", 4)).join("") +
-        text(scale(end) + 12, y + 4, score(row.all.ndcg_10_fixed), "t val halo")
+        (row.jury === undefined
+          ? ""
+          : bar(x0, y - 10, scale(row.jury) - x0, 20, "s1")) +
+        others
+          .filter((judge) => judge in row.judges)
+          .map(
+            (judge) =>
+              `<circle cx="${px(scale(row.judges[judge]))}" cy="${y}" r="3.5" class="hollow"/>`,
+          )
+          .join("") +
+        (known ? dot(scale(row.judges[one]), y, "ink", 4) : "") +
+        (row.jury === undefined
+          ? text(
+              end + 12,
+              y + 4,
+              `one judge: ${score(row.judges[one])}`,
+              "t2 small halo",
+            )
+          : text(end + 12, y + 4, score(row.jury), "t val halo"))
       );
     })
     .join("\n");
+  // Named where one line holds it; several later variants, or a long name, are not.
+  const named = `${name(later[0]?.name ?? "")} came after the jury: only ${judgeName(one)} graded it, so it has no bar.`;
+  const came =
+    later.length === 1 && textWidth(named, 12.5) <= W - 2 * LEFT
+      ? named
+      : `A variant without a bar came after the jury: only ${judgeName(one)} graded it.`;
   return figure({
     id: "quality",
     title: leads
@@ -292,16 +354,47 @@ function quality(jury) {
       : "Ranking quality by variant",
     subtitle: [
       `nDCG@10 on the ${jury.points} points of benchmark v1; 1 would be ten sources of grade 3.`,
-      "Bar and number: the grades of the jury. Dots: the same score with the votes of one judge alone.",
+      later.length > 0
+        ? came
+        : "Each dot is the same score with the votes of one judge alone.",
     ],
     desc: rows
-      .map(
-        (row) =>
-          `${name(row.name)} ${score(row.all.ndcg_10_fixed)} (${jury.judges.map((judge) => score(row.judge[judge].ndcg_10_fixed)).join(", ")} for ${jury.judges.map(judgeName).join(", ")})`,
+      .map((row) =>
+        row.jury === undefined
+          ? `${name(row.name)} ${score(row.judges[one])} for ${judgeName(one)} alone, not graded by the jury`
+          : `${name(row.name)} ${score(row.jury)} (${jury.judges.map((judge) => score(row.judges[judge])).join(", ")} for ${jury.judges.map(judgeName).join(", ")})`,
       )
       .join("; "),
     height: bottom + 44,
-    body: axis(scale, ticks, top - 6, bottom + 4, (t) => t.toFixed(1)) + body,
+    body:
+      legend(LEFT, 100, [
+        { cls: "s1", label: "bar and number: the jury" },
+        ...(known
+          ? [
+              {
+                cls: "ink",
+                label: `${judgeName(one)} alone`,
+                round: true,
+                r: 4,
+              },
+            ]
+          : []),
+        ...(others.length > 0
+          ? [
+              {
+                cls: "hollow",
+                label:
+                  others.length > 1
+                    ? "another judge alone"
+                    : `${judgeName(others[0])} alone`,
+                round: true,
+                r: 3.5,
+              },
+            ]
+          : []),
+      ]) +
+      axis(scale, ticks, top - 6, bottom + 4, (t) => t.toFixed(1)) +
+      body,
   });
 }
 
@@ -645,7 +738,7 @@ function grades(jury) {
 }
 
 // Two values per row on one axis, joined by a line: `strong` is the one the row is read for and
-// carries its number.
+// carries its number. A row without the other value gets its one dot.
 function dumbbell({
   id,
   title,
@@ -664,12 +757,14 @@ function dumbbell({
   const body = rows
     .map(({ label, strong, soft }, i) => {
       const y = top + step * i + step / 2;
-      const [a, b] = [scale(soft), scale(strong)];
+      const b = scale(strong);
+      const a = soft === undefined ? b : scale(soft);
       const outside = b >= a ? 1 : -1;
       return (
         rowLabel(y, label) +
-        line(a, y, b, y, "link") +
-        dot(a, y, "soft") +
+        (soft === undefined
+          ? ""
+          : line(a, y, b, y, "link") + dot(a, y, "soft")) +
         dot(b, y, "s1") +
         (above
           ? text(b, y - 12, format(strong), "t val halo", "middle")
@@ -690,7 +785,7 @@ function dumbbell({
     desc: rows
       .map(
         ({ label, strong, soft }) =>
-          `${label}: ${labels[0]} ${format(strong)}, ${labels[1]} ${format(soft)}`,
+          `${label}: ${labels[0]} ${format(strong)}${soft === undefined ? "" : `, ${labels[1]} ${format(soft)}`}`,
       )
       .join("; "),
     height: bottom + 44,
@@ -707,16 +802,16 @@ function dumbbell({
 function responseTime(snapshot, full) {
   const time = (ms) =>
     ms >= 1000 ? `${(ms / 1000).toFixed(1)} s` : `${Math.round(ms)} ms`;
-  const names = Object.keys(full.variants).filter(
-    (variant) => variant in snapshot.variants,
-  );
+  // A variant without an index on the snapshot has its time on the full database only.
+  const names = Object.keys(full.variants);
   const x0 = LEFT + NAME_COLUMN;
   // Whole powers of ten around every time.
   const decades = names
     .flatMap((variant) => [
-      snapshot.variants[variant].p50_ms,
+      snapshot.variants[variant]?.p50_ms,
       full.variants[variant].p50_ms,
     ])
+    .filter((ms) => ms !== undefined)
     .map(Math.log10);
   const low = Math.floor(Math.min(...decades));
   const high = Math.max(low + 1, Math.ceil(Math.max(...decades)));
@@ -733,13 +828,13 @@ function responseTime(snapshot, full) {
     title: "Response time on the snapshot and on the full database",
     subtitle: [
       "Median time of a match_journey call, on a logarithmic scale: each step is ten times as long.",
-      `At ${Math.max(...Object.values(full.variants).map(({ conditions }) => conditions.statement_timeout_ms)) / 1000} s the server stops a search.`,
+      `At ${Math.max(...Object.values(full.variants).map(({ conditions }) => conditions.statement_timeout_ms)) / 1000} s the server stops a search.${names.some((variant) => !(variant in snapshot.variants)) ? " A variant with one dot has no index on the snapshot." : ""}`,
     ],
     rows: names
       .map((variant) => ({
         label: name(variant),
         strong: full.variants[variant].p50_ms,
-        soft: snapshot.variants[variant].p50_ms,
+        soft: snapshot.variants[variant]?.p50_ms,
       }))
       .sort((a, b) => a.strong - b.strong),
     scale,
@@ -921,7 +1016,7 @@ const [jury, regrade, juryFirst, snapshot, full, pairs, benchmark] =
     loadBenchmark(),
   ]);
 const figures = {
-  quality: quality(jury),
+  quality: quality(jury, juryFirst),
   journeys: journeys(jury, benchmark),
   areas: areas(jury),
   grades: grades(jury),
