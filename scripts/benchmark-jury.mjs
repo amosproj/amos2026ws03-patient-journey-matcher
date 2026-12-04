@@ -1,6 +1,7 @@
 // Benchmark v1 (#90): the grades of the pooled documents from three judges. `blind` writes what
-// the judges see, `combine` turns their votes into one grade per point and document. The rule
-// and how the judges ran: research/benchmark-dataset.md.
+// the judges see, `combine` turns their votes into one grade per point and document, `alone`
+// keeps the votes of one judge for variants that came after the jury. The rule and how the
+// judges ran: research/benchmark-dataset.md.
 import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -13,6 +14,7 @@ import {
   benchmarkPath,
   loadBenchmark,
 } from "../matcher/evaluation/src/benchmark.ts";
+import { judgeFlags } from "../matcher/evaluation/src/votes.ts";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const json = async (file) => JSON.parse(await readFile(file, "utf8"));
@@ -30,9 +32,9 @@ const key = (point, source) =>
     .slice(0, 10);
 
 const [command, out, ...judgeFiles] = process.argv.slice(2);
-if (!["blind", "combine"].includes(command) || !out)
+if (!["blind", "combine", "alone"].includes(command) || !out)
   throw Error(
-    "Usage: DATABASE_URL=... node scripts/benchmark-jury.mjs blind OUT | combine OUT JUDGE.json... [--adjudication FILE]",
+    "Usage: DATABASE_URL=... node scripts/benchmark-jury.mjs blind OUT | combine OUT JUDGE.json... [--adjudication FILE] | alone OUT JUDGE.json",
   );
 const benchmark = await loadBenchmark();
 
@@ -220,5 +222,95 @@ async function combine() {
   console.log(JSON.stringify(benchmark.agreement, null, 2));
 }
 
+// A judge that agrees with its own earlier grades less than two judges of the jury agree with
+// each other (`agreement` in benchmark.json) does not count as the same judge.
+const MIN_KAPPA = 0.88;
+
+// The votes of one judge of the jury alone, for the pairs of OUT: kept in votes-<model>.json
+// next to benchmark.json, so that a variant the jury never saw can be scored by this judge
+// (research/approach-comparison.md). JUDGE.json is the judge's file as for `combine`, with a
+// vote for every pair of OUT, which holds the whole pool of each point: a pair the judge graded
+// before, in that file or else in the jury, shows how far it agrees with itself. Under MIN_KAPPA
+// nothing is written. A vote that is already in the file stays; the other votes are added.
+async function alone() {
+  if (judgeFiles.length !== 1)
+    throw Error("alone needs exactly one judge file");
+  const { model, votes } = await json(judgeFiles[0]);
+  if (!benchmark.agreement?.judges.includes(model))
+    throw Error(`${model} is not a judge of the jury`);
+  const keys = await json(path.join(out, "keys.json"));
+  const { points } = await json(path.join(out, "pairs.json"));
+  const file = new URL(`votes-${model}.json`, benchmarkPath);
+  const stored = await readFile(file, "utf8").then(JSON.parse, () => undefined);
+  const kept = new Map(
+    Object.entries(stored?.points ?? {}).flatMap(([point, list]) =>
+      list.map((vote) => [`${point}/${vote.source_id}`, vote]),
+    ),
+  );
+  // What the judge said about a pair before: in its own file, else in the jury.
+  const before = new Map(
+    benchmark.points.flatMap(({ id, judgments }) =>
+      judgments.map(({ source_id, votes }) => [
+        `${id}/${source_id}`,
+        votes[model],
+      ]),
+    ),
+  );
+  for (const [pair, { grade }] of kept) before.set(pair, grade);
+  const again = [];
+  const added = new Map(benchmark.points.map(({ id }) => [id, []]));
+  for (const { point, candidates } of points) {
+    for (const { doc } of candidates) {
+      const vote = votes.find((v) => v.point === point && v.doc === doc);
+      if (!vote) throw Error(`The judge has no vote for ${point}/${doc}`);
+      const pair = `${point}/${keys[`${point}/${doc}`]}`;
+      if (before.has(pair)) again.push([vote.grade, before.get(pair)]);
+      if (kept.has(pair)) continue;
+      added.get(point).push({
+        source_id: keys[`${point}/${doc}`],
+        grade: vote.grade,
+        flags: judgeFlags.filter((flag) => vote.flags?.[flag]).join(" "),
+        evidence: vote.evidence,
+      });
+    }
+  }
+  const agreement = {
+    pairs: again.length,
+    same_grade: again.filter(([a, b]) => a === b).length / again.length,
+    within_one_grade:
+      again.filter(([a, b]) => Math.abs(a - b) <= 1).length / again.length,
+    weighted_kappa: weightedKappa(
+      again.map(([a]) => a),
+      again.map(([, b]) => b),
+    ),
+  };
+  console.log(JSON.stringify(agreement, null, 2));
+  if (!(agreement.weighted_kappa >= MIN_KAPPA))
+    throw Error(
+      `The judge agrees with its earlier grades at a weighted kappa under ${MIN_KAPPA}: nothing written`,
+    );
+  await write(fileURLToPath(file), {
+    version: 1,
+    benchmark: "v1",
+    judge: model,
+    about:
+      stored?.about ??
+      `The grades of the judge ${model} alone, with the flags it set, for the sources of benchmark v1 and of variants that came after its jury. How they were made: research/approach-comparison.md.`,
+    // Of the first round, against the votes the judge gave in the jury.
+    agreement: stored?.agreement ?? agreement,
+    points: Object.fromEntries(
+      benchmark.points.map(({ id }) => [
+        id,
+        [...(stored?.points[id] ?? []), ...added.get(id)].sort(
+          (a, b) => b.grade - a.grade || a.source_id.localeCompare(b.source_id),
+        ),
+      ]),
+    ),
+  });
+  const count = [...added.values()].reduce((n, list) => n + list.length, 0);
+  console.log(`${count} votes added to ${fileURLToPath(file)}`);
+}
+
 if (command === "blind") await blind();
+else if (command === "alone") await alone();
 else await combine();
