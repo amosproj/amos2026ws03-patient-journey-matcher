@@ -180,12 +180,18 @@ test("accepts an as_of on the date of the first event", async () => {
   expect(received?.journey.as_of).toBe("2026-10-31");
 });
 
-test("rejects publication dates that end before they start", async () => {
+test("rejects year 0000 and publication dates that end before they start", async () => {
   const call = (published_from: string, published_to: string) =>
     client.callTool({
       name: "match_journey",
       arguments: { journey, published_from, published_to },
     });
+
+  const zero = await call("0000-01-01", "2026-01-01");
+  expect(zero.isError).toBe(true);
+  expect(JSON.stringify(zero.content)).toContain(
+    "The year must be 0001 or later.",
+  );
 
   const inverted = await call("2026-01-02", "2026-01-01");
   expect(inverted.isError).toBe(true);
