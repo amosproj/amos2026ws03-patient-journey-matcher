@@ -6,6 +6,7 @@ import {
   type Model,
   queryText,
 } from "@matcher/ai-summary";
+import type { MatchOptions } from "@matcher/core";
 import { createDocumentStore, type Queryable } from "@matcher/db";
 import {
   createTestDatabase,
@@ -176,6 +177,29 @@ describe.skipIf(!testDatabaseUrl())(
         await approach.indexer.index(() => {});
         expect(encode).toHaveBeenCalledTimes(1);
       }
+    });
+
+    test("filters by publication date; undated documents drop out", async () => {
+      // known only to the month
+      await database.pool.query(
+        "UPDATE documents SET published_at = '2024-03-01', published_precision = 'month' WHERE id = 'pubmed:a'",
+      );
+      const { matcher } = createSemanticApproach({
+        db: database.pool,
+        model: "qwen",
+        encoder: { encode },
+      });
+      const ids = async (options: Omit<MatchOptions, "limit">) =>
+        (
+          await matcher.match(
+            { focus: journey.events[1], context: [] },
+            { limit: 10, ...options },
+          )
+        ).map((hit) => hit.documentId);
+
+      expect(await ids({})).toEqual(["pubmed:a", "youtube:v"]);
+      expect(await ids({ publishedFrom: "2024-03-15" })).toEqual(["pubmed:a"]);
+      expect(await ids({ publishedTo: "2024-02-29" })).toEqual([]);
     });
 
     test("both configured encoders accept the same request through MCP HTTP", async () => {

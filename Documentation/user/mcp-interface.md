@@ -66,6 +66,9 @@ Set `algorithm` to choose an approach. It defaults to `keyword`.
 | `algorithm` | `keyword`, `graph`, `ai_summary`, `graph_keyword` | no | One approach, or graph and keyword merged by rank fusion; without it the server chooses, today `keyword` |
 | `limit` | integer, 1 to 50 | no | Default 10 |
 | `content_types` | list of `content_type` values, at least one, see [output](#match_journey-output) | no | Default: all types |
+| `published_from`, `published_to` | ISO date | no | Only sources published in this range, both days included. A date known only to the month or year counts if that month or year overlaps the range. With either field set, sources without a publication date are left out |
+
+The filters apply before ranking, so `limit` and `score` count only the sources that pass them.
 
 `journey` has the format of the generator's `timeline.json`, so a generated journey can be sent unchanged. The AIlixir app is expected to send its patient graph as `graph` instead. A request with both or with neither is rejected. Other fields, such as `pathway_id`, `start_date` and `documents`, are dropped.
 

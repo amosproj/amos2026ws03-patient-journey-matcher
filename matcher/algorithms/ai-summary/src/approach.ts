@@ -3,6 +3,7 @@ import type { Approach } from "@matcher/core";
 import {
   indexChangedDocuments,
   metadataText,
+  publishedBetween,
   type Queryable,
 } from "@matcher/db";
 import {
@@ -160,13 +161,20 @@ export function createSemanticApproach({
               AND i.document_changed_at >= date_trunc('milliseconds', d.changed_at)
               AND (d.expires_at IS NULL OR d.expires_at > now())
               AND ($2::text[] IS NULL OR d.content_type = ANY($2))
+              AND ${publishedBetween(4, 5)}
             OFFSET 0
           ) AS scored
           WHERE distance < 1
           ORDER BY distance, document_id
           LIMIT $3
         `,
-          [JSON.stringify(vector), options.contentTypes ?? null, options.limit],
+          [
+            JSON.stringify(vector),
+            options.contentTypes ?? null,
+            options.limit,
+            options.publishedFrom ?? null,
+            options.publishedTo ?? null,
+          ],
         );
         options.trace?.("semantic", {
           ...configuration(model),

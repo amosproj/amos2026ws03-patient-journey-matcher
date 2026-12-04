@@ -49,7 +49,15 @@ export function createMatchService(
   const cache = new Map<string, { expires: number; answer: MatchResult }>();
   return {
     async matchJourney(request, debug = {}) {
-      const { journey, graph, algorithm, limit, content_types } = request;
+      const {
+        journey,
+        graph,
+        algorithm,
+        limit,
+        content_types,
+        published_from,
+        published_to,
+      } = request;
       const matcher = byAlgorithm.get(algorithm);
       if (matcher === undefined) {
         throw new ToolError(
@@ -93,6 +101,8 @@ export function createMatchService(
         const hits = await matcher.match(state, {
           limit,
           contentTypes: content_types,
+          publishedFrom: published_from,
+          publishedTo: published_to,
           ...debug,
           partFailed: (part, error) => {
             report(part, error);
