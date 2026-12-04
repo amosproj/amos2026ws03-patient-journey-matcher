@@ -2,6 +2,8 @@
 
 For #70: the four matchers that `match_journey` offers, compared on [benchmark v1](benchmark-dataset.md) by the method of [benchmarking metrics](benchmarking-metrics.md). Measured on 2026-12-04 on the matcher VM. The ranked lists and the numbers of the tables are in [`approach-comparison/`](approach-comparison/), so a new model or approach can be added as one more variant ([add a variant](#add-a-variant)).
 
+![nDCG@10 by variant: the AI summary approach with Qwen 0.563, the fusion of graph and keyword 0.411, keyword 0.381, graph 0.309; the votes of each judge alone give the same order.](approach-comparison/figures/quality.svg)
+
 ## Result
 
 - **The AI summary approach ranks best.** Its nDCG@10 is 0.563, against 0.411 for the fusion of graph and keyword, 0.381 for keyword and 0.309 for graph. The lead over each of the three is beyond chance, holds on both sets of journeys and holds with the votes of each judge alone.
@@ -37,7 +39,11 @@ nDCG@10 is the main score, with the fixed divisor: 1 means ten sources of grade 
 
 A fitting source has grade 2 or 3. With the divisor of the runner the scores are 0.648, 0.489, 0.444 and 0.372, as PR #102 first reported them: the order is the same.
 
+![The first 10 of all points by grade: the AI summary approach holds 176 results of grade 3 and 66 of grade 0, keyword 107 and 133.](approach-comparison/figures/grades.svg)
+
 **Is a difference more than chance?** The sign-flip test over the 19 journeys, with the p-values corrected for the six comparisons. On 19 journeys only differences of about 0.07 to 0.12 can be detected reliably ([why](benchmarking-metrics.md#does-the-method-hold)).
+
+![Difference in nDCG@10 per journey: the AI summary approach is ahead of the fusion in 15 of 19 journeys, the fusion ahead of keyword in 11, keyword ahead of graph in 12.](approach-comparison/figures/journeys.svg)
 
 | Difference in nDCG@10 | All points | `dev` | `holdout` | Journeys where the first is higher / lower | p, corrected | With each judge alone |
 |---|---:|---:|---:|---:|---:|---|
@@ -62,6 +68,8 @@ A fitting source has grade 2 or 3. With the divisor of the runner the scores are
 
 **By disease area.** nDCG@10, with three to six points per area, so this describes and cannot carry a test.
 
+![nDCG@10 by disease area as a heatmap: the AI summary approach is the best variant in eight of nine areas, the fusion in prostate cancer.](approach-comparison/figures/areas.svg)
+
 | Area (points) | `ai_summary-qwen` | `graph_keyword` | `keyword` | `graph` |
 |---|---:|---:|---:|---:|
 | Prostate cancer (4) | 0.582 | 0.634 | 0.507 | 0.598 |
@@ -84,6 +92,8 @@ The jury graded what the four variants above returned. A variant that comes late
 
 **It grades stricter than before, and not evenly.** Its mean grade for the 966 pairs fell from 1.63 to 1.54. Sources that only keyword, graph or the fusion had returned lost 0.11 of a grade on average, sources that only Qwen had returned 0.01; we do not know why. So every result is read in two ways: with the new grades for all sources, and with the votes of the jury first, where a pooled source keeps the vote this judge gave in the jury and only the new sources get a new grade (`--jury-first`). A result counts where both agree.
 
+![nDCG@10 of five variants with the votes of one judge, in two readings. With the new grades for all sources: Qwen 0.585, BGE-M3 0.500, the fusion 0.396, keyword 0.362, graph 0.301. With the votes of the jury first: 0.607, 0.507, 0.446, 0.413, 0.332.](approach-comparison/figures/one-judge.svg)
+
 | Variant | nDCG@10 | With the votes of the jury first | Precision@5 | Off-target@10 | Wrong disease or population | Wrong phase or setting |
 |---|---:|---:|---:|---:|---:|---:|
 | `ai_summary-qwen` | 0.585 | 0.607 | 0.686 | 0.127 | 39 | 51 |
@@ -93,6 +103,8 @@ The jury graded what the four variants above returned. A variant that comes late
 | `graph` | 0.301 | 0.332 | 0.422 | 0.181 | 57 | 76 |
 
 Precision@5, off-target@10 and the last two columns use the new grades. The last two count the results in the first 10 of all points that the judge flagged, of 370 (graph returned 318).
+
+![Results the judge flagged in the first 10: keyword has the most on a wrong disease or population, the fusion the most on a wrong phase or setting.](approach-comparison/figures/flags.svg)
 
 | Difference in nDCG@10 (p, corrected for the ten comparisons) | New grades for all | Votes of the jury first |
 |---|---:|---:|
@@ -113,6 +125,8 @@ Precision@5, off-target@10 and the last two columns use the new grades. The last
 ## Response time
 
 The round trip of `match_journey` over MCP in one process, with the statement timeout of the server (10 s) and without its answer cache: one pass over the 37 points that is not timed, then five timed ones, 185 calls per variant. The VM was otherwise quiet: the daily index job and the transcription service were running, no crawl. No call reached the timeout, and a first run an hour earlier differed by at most 10 %. The numbers are in [`latency-benchmark_v1.json`](approach-comparison/latency-benchmark_v1.json) and [`latency-patient_journey_matcher.json`](approach-comparison/latency-patient_journey_matcher.json).
+
+![Median response time on the snapshot and on the full database, on a logarithmic scale: keyword, graph and the fusion stay under 0.3 s, the AI summary approach goes from 79 ms to 3.0 s.](approach-comparison/figures/response-time.svg)
 
 | Variant | Snapshot, 10,000 documents: median | 95 % under | Full database, 765,693 documents: median | 95 % under |
 |---|---:|---:|---:|---:|
@@ -169,6 +183,8 @@ One point, `pneumonia-sepsis-e09`, has no fitting source in the snapshot, so eve
 
 A journey and a copy with one fact changed must get results that differ in a known way: when a finding on metastases is denied instead of stated, or a mutation or castration resistance is taken out, fewer titles in the first 10 must name it ([rules](benchmarking-metrics/without-expert-grades.md#signal-2-controlled-pairs)). The check needs no grades, so it does not depend on the LLM judges. Its rules cover the 20 prostate cancer journeys `Patient-1` to `Patient-20` only: 18 pairs and 368 events, here on the full database ([`controlled-pairs.json`](approach-comparison/controlled-pairs.json)).
 
+![Titles that name a fact when the journey has it and when the journey denies it: graph keeps 1, the fusion 6, keyword 15 and the AI summary approach 27.](approach-comparison/figures/controlled-pairs.svg)
+
 | | `keyword` | `graph` | `graph_keyword` | `ai_summary-qwen` |
 |---|---:|---:|---:|---:|
 | Pairs passed, of 18 | 17 | 18 | 17 | 18 |
@@ -219,10 +235,11 @@ A variant is one folder of ranked lists in [`approach-comparison/runs/`](approac
    pnpm --filter @matcher/evaluation compare ../research/approach-comparison/runs ai_summary-qwen graph_keyword keyword graph --json ../research/approach-comparison/comparison.json
    ```
 
-4. **Grade what is new.** The grades cover what the variants so far returned. A source without a grade counts as 0, so a new variant looks worse than it is until `Judged@10` is 1. Either the jury grades its new sources by the rule of the benchmark ([grades](benchmark-dataset.md#grades)), or one judge of the jury does, as for BGE-M3 ([one judge](benchmark-dataset.md#one-judge-for-later-variants)). Then score again. With `--votes` the grades of one judge count, for every variant it graded; add `--jury-first` for the second reading:
+4. **Grade what is new.** The grades cover what the variants so far returned. A source without a grade counts as 0, so a new variant looks worse than it is until `Judged@10` is 1. Either the jury grades its new sources by the rule of the benchmark ([grades](benchmark-dataset.md#grades)), or one judge of the jury does, as for BGE-M3 ([one judge](benchmark-dataset.md#one-judge-for-later-variants)). Then score again. With `--votes` the grades of one judge count, for every variant it graded, and `--jury-first` gives the second reading. Write both files:
 
    ```sh
    pnpm --filter @matcher/evaluation compare ../research/approach-comparison/runs ai_summary-qwen ai_summary-bge graph_keyword keyword graph --votes evaluation/benchmark/v1/votes-claude-opus-5-5.json --json ../research/approach-comparison/comparison-claude-opus-5-5.json
+   pnpm --filter @matcher/evaluation compare ../research/approach-comparison/runs ai_summary-qwen ai_summary-bge graph_keyword keyword graph --votes evaluation/benchmark/v1/votes-claude-opus-5-5.json --jury-first --json ../research/approach-comparison/comparison-claude-opus-5-5-jury-first.json
    ```
 
 5. **Time.** `latency` measures the response time of every matcher, or of the named ones, on the database it is given: run it on the snapshot and on the full database, on the same machine as the other variants. It writes `latency-<database>.json`; a variant measured earlier stays in that file, with its date and the number of documents.
@@ -231,4 +248,4 @@ A variant is one folder of ranked lists in [`approach-comparison/runs/`](approac
    DATABASE_URL=<database> SEMANTIC_MODEL=<model> node scripts/benchmark-v1.mjs latency research/approach-comparison
    ```
 
-6. **Write it down.** Add the row of the variant to the tables above, with the date and the commit if they differ from the setup.
+6. **Write it down.** Add the row of the variant to the tables above, with the date and the commit if they differ from the setup. `node scripts/comparison-figures.mjs` draws the figures again from the files of [`approach-comparison/`](approach-comparison/). Their alt texts on this page name variants and numbers: correct them by hand.
