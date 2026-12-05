@@ -39,37 +39,46 @@ export function orderedEvents(state: JourneyState): JourneyEvent[] {
   ];
 }
 
-export function metadataPassages(resource: Parameters<typeof metadataText>[0]) {
+export function metadataPassages(
+  resource: Parameters<typeof metadataText>[0],
+  abstractLimit = 5,
+) {
   const source = metadataText(resource);
   const titleEnd = resource.title.length;
   const abstractStart = titleEnd + 1;
   const abstract = resource.summary ?? "";
-  const parts: { label: string; start: number; end: number }[] = [
-    { label: "Title", start: 0, end: titleEnd },
-  ];
+  const parts: {
+    kind: "title" | "abstract" | "subjects";
+    label: string;
+    start: number;
+    end: number;
+  }[] = [{ kind: "title", label: "Title", start: 0, end: titleEnd }];
   for (const { index, segment } of new Intl.Segmenter(undefined, {
     granularity: "sentence",
   }).segment(abstract)) {
-    if (parts.length === 6 || index + abstractStart >= 20_000) break;
+    if (parts.length > abstractLimit || index + abstractStart >= 20_000) break;
     parts.push({
+      kind: "abstract",
       label: `Abstract ${parts.length}`,
       start: abstractStart + index,
       end: abstractStart + index + segment.length,
     });
   }
   parts.push({
+    kind: "subjects",
     label: "Subjects",
     start: abstractStart + abstract.length + 1,
     end: source.length,
   });
   return {
     source,
-    passages: parts.flatMap(({ label, start, end }) => {
+    passages: parts.flatMap(({ kind, label, start, end }) => {
       const raw = source.slice(start, end);
       const text = raw.trim();
       return text
         ? [
             {
+              kind,
               label,
               start: start + raw.length - raw.trimStart().length,
               end: start + raw.trimEnd().length,

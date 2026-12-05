@@ -20,6 +20,7 @@ const requestSchema = z.object({
     .max(500)
     .optional(),
   experiment: z.boolean().optional(),
+  sentences: z.boolean().optional(),
 });
 
 export async function explainSemantic(
@@ -30,8 +31,12 @@ export async function explainSemantic(
   const validated = requestSchema.safeParse(input);
   if (!validated.success)
     return { error: "Invalid semantic explanation request." };
-  const { request, source_id, edits, experiment } = validated.data;
-  if (request.algorithm !== "ai_summary" || (edits?.length && experiment))
+  const { request, source_id, edits, experiment, sentences } = validated.data;
+  if (
+    request.algorithm !== "ai_summary" ||
+    (edits?.length && (experiment || sentences)) ||
+    (experiment && sentences)
+  )
     return { error: "Select a semantic match before running an explanation." };
 
   const state = journeyState(request.journey);
@@ -82,6 +87,7 @@ export async function explainSemantic(
       },
       variant,
       experiment,
+      sentences,
     });
   } catch {
     return {

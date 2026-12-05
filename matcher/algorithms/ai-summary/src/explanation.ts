@@ -36,18 +36,21 @@ export function createSemanticExplanation(
     searchOptions: SearchOptions;
     variant?: JourneyState;
     experiment?: boolean;
+    sentences?: boolean;
   }) => {
     const start = performance.now();
-    const { state, documentId, searchOptions, variant, experiment } = input;
+    const { state, documentId, searchOptions, variant, experiment, sentences } =
+      input;
+    const includeProjection = !sentences && !variant && !experiment;
     await search.ready();
     const encode = embeddingBatch(encoder, model);
     const original = queryText(state);
     const [vector] = await encode("query", [original]);
     const options = {
       ...searchOptions,
-      limit: searchOptions.limit + (variant || experiment ? 0 : OUTSIDE_TOP_K),
+      limit: searchOptions.limit + (includeProjection ? OUTSIDE_TOP_K : 0),
     };
-    const ranked = await search.rank(vector, options);
+    const ranked = sentences ? [] : await search.rank(vector, options);
     const top = ranked.slice(0, searchOptions.limit);
     const pick = ranked.find((hit) => hit.documentId === documentId);
 
@@ -87,15 +90,13 @@ export function createSemanticExplanation(
 
     const events = orderedEvents(state);
     const shown = events.slice(0, EVENT_LIMIT);
-    const sample = [...top.slice(0, 10), ...ranked.slice(searchOptions.limit)];
+    const sample = includeProjection
+      ? [...top.slice(0, 10), ...ranked.slice(searchOptions.limit)]
+      : [];
     const ids = [
       ...new Set([documentId, ...sample.map(({ documentId }) => documentId)]),
     ];
-    const resources = await search.resources(
-      vector,
-      experiment ? [documentId] : ids,
-      options.contentTypes,
-    );
+    const resources = await search.resources(vector, ids, options.contentTypes);
     const target = resources.find(({ id }) => id === documentId);
     if (!target)
       throw new Error(
@@ -137,10 +138,82 @@ export function createSemanticExplanation(
       };
     }
 
-    const { source, passages } = metadataPassages(target);
-    const masks = shown.map((event) =>
-      queryText(state, (other) => event !== other),
+    const { source, passages } = metadataPassages(
+      target,
+      sentences ? Infinity : 5,
     );
+    const [fresh, ...passageVectors] = await encode("document", [
+      source,
+      ...(sentences ? [] : passages.map(({ text }) => text)),
+    ]);
+    const visibleEnd = await encoder
+      .visibleDocumentEnd?.(model, source)
+      .catch(() => undefined);
+    const aligned = cosine(fresh, target.embedding) >= 1 - EMBEDDING_TOLERANCE;
+    const visiblePassages = passages.filter(
+      ({ end }) => aligned && visibleEnd !== undefined && end <= visibleEnd,
+    );
+    const abstractSentences = visiblePassages.filter(
+      ({ kind }) => kind === "abstract",
+    );
+    const indexedPassages = sentences
+      ? abstractSentences.length
+        ? abstractSentences
+        : visiblePassages.filter(({ kind }) => kind === "title")
+      : visiblePassages;
+    const alteredDocuments = indexedPassages.map(
+      ({ start, end }) => source.slice(0, start) + source.slice(end),
+    );
+    const alteredEmbeddings = await encode("document", alteredDocuments);
+    const documentChanges = alteredEmbeddings.map(
+      (embedding) => cosine(vector, fresh) - cosine(vector, embedding),
+    );
+    if (sentences)
+      return {
+        kind: "sentences" as const,
+        passages: indexedPassages.map(({ kind, text }, index) => ({
+          kind,
+          text,
+          change: documentChanges[index],
+        })),
+      };
+
+    const removed = await encode(
+      "query",
+      shown.map((event) => queryText(state, (other) => event !== other)),
+    );
+    const evidence = {
+      model: metadata,
+      events: events.map(({ id, label, date, type, parameters }, index) => ({
+        index,
+        id,
+        label,
+        date,
+        type,
+        parameters,
+        focus: index === 0,
+        ...(index < shown.length && {
+          change: similarity - cosine(removed[index], target.embedding),
+        }),
+      })),
+      passages: passages.map((passage) => {
+        const index = indexedPassages.indexOf(passage);
+        return {
+          label: passage.label,
+          text: passage.text,
+          inWindow:
+            visibleEnd === undefined
+              ? null
+              : passage.start < visibleEnd
+                ? passage.end <= visibleEnd
+                  ? "full"
+                  : "partial"
+                : "outside",
+          change: index < 0 ? null : documentChanges[index],
+        };
+      }),
+      aligned,
+    };
     const groups = [
       { label: "Focus", events: [state.focus] },
       { label: "History", events: state.context },
@@ -151,35 +224,15 @@ export function createSemanticExplanation(
           events: events.filter((event) => event.type === type),
         })),
     ].filter(({ events }) => events.length);
-    const groupMasks = groups.map(({ events }) =>
-      queryText(state, (event) => !events.includes(event)),
+    const removedGroups = await encode(
+      "query",
+      groups.map(({ events }) =>
+        queryText(state, (event) => !events.includes(event)),
+      ),
     );
-    const [
-      removed,
-      removedGroups,
-      standalone,
-      [fresh, ...passageVectors],
-      visibleEnd,
-    ] = await sequentialEvidence(
-      encode,
-      encoder,
-      model,
-      source,
-      passages.map(({ text }) => text),
-      masks,
-      groupMasks,
+    const standalone = await encode(
+      "query",
       shown.map((event) => queryText(state, (other) => event === other)),
-    );
-    const aligned = cosine(fresh, target.embedding) >= 1 - EMBEDDING_TOLERANCE;
-    const indexedPassages = passages.filter(
-      ({ end }) => aligned && visibleEnd !== undefined && end <= visibleEnd,
-    );
-    const alteredDocuments = indexedPassages.map(
-      ({ start, end }) => source.slice(0, start) + source.slice(end),
-    );
-    const alteredEmbeddings = await encode("document", alteredDocuments);
-    const documentChanges = alteredEmbeddings.map(
-      (embedding) => cosine(vector, fresh) - cosine(vector, embedding),
     );
     const interactions = removed
       .flatMap((maskedQuery, eventIndex) =>
@@ -223,40 +276,12 @@ export function createSemanticExplanation(
 
     return {
       kind: "inspection" as const,
-      model: metadata,
-      events: events.map(({ id, label, date, type, parameters }, index) => ({
-        index,
-        id,
-        label,
-        date,
-        type,
-        parameters,
-        focus: index === 0,
-        ...(index < shown.length && {
-          change: similarity - cosine(removed[index], target.embedding),
-        }),
-      })),
+      ...evidence,
       groups: groups.map(({ label, events }, index) => ({
         label,
         count: events.length,
         change: similarity - cosine(removedGroups[index], target.embedding),
       })),
-      passages: passages.map((passage) => {
-        const index = indexedPassages.indexOf(passage);
-        return {
-          label: passage.label,
-          text: passage.text,
-          inWindow:
-            visibleEnd === undefined
-              ? null
-              : passage.start < visibleEnd
-                ? passage.end <= visibleEnd
-                  ? "full"
-                  : "partial"
-                : "outside",
-          change: index < 0 ? null : documentChanges[index],
-        };
-      }),
       heatmap: standalone.map((event) =>
         passageVectors.map((passage) => cosine(event, passage)),
       ),
@@ -265,7 +290,6 @@ export function createSemanticExplanation(
         label: event.label,
         text: eventText(event),
       })),
-      aligned,
       projection: {
         points: points.map(({ vector: _vector, ...point }, index) => ({
           ...point,
@@ -276,24 +300,4 @@ export function createSemanticExplanation(
       milliseconds: performance.now() - start,
     };
   };
-}
-
-async function sequentialEvidence(
-  encode: ReturnType<typeof embeddingBatch>,
-  encoder: Encoder,
-  model: Model,
-  source: string,
-  passages: string[],
-  masks: string[],
-  groups: string[],
-  standalone: string[],
-) {
-  // The worker serializes inference. Batches share the same request-local input cache.
-  return [
-    await encode("query", masks),
-    await encode("query", groups),
-    await encode("query", standalone),
-    await encode("document", [source, ...passages]),
-    await encoder.visibleDocumentEnd?.(model, source).catch(() => undefined),
-  ] as const;
 }

@@ -62,3 +62,16 @@ test("index spans refer to the unchanged metadata, including Unicode and paragra
     "Third.",
   ]);
 });
+
+test("the sentence chart can inspect beyond the first five abstract sentences", () => {
+  const resource = {
+    title: "Test",
+    summary: "First. Second. Third. Fourth. Fifth. Sixth.",
+    subjects: [],
+  };
+  expect(metadataPassages(resource).passages.at(-1)?.text).toBe("Fifth.");
+  expect(metadataPassages(resource, Infinity).passages.at(-1)).toMatchObject({
+    kind: "abstract",
+    text: "Sixth.",
+  });
+});

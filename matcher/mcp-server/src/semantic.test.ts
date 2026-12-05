@@ -279,6 +279,18 @@ describe.skipIf(!testDatabaseUrl())(
           { label: "Abstract 1", inWindow: "outside", change: null },
         ],
       });
+      encodeQuery.mockClear();
+      expect(await diagnose({ ...input, sentences: true })).toEqual({
+        kind: "sentences",
+        passages: [{ kind: "title", text: "Alpha", change: 1 }],
+      });
+      expect(
+        encodeQuery.mock.calls.map(([, mode, texts]) => [mode, texts.length]),
+      ).toEqual([
+        ["query", 1],
+        ["document", 1],
+        ["document", 1],
+      ]);
       expect(await diagnose({ ...input, experiment: true })).toMatchObject({
         baseline: 0,
         full: 1,
