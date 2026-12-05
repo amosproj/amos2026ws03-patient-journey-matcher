@@ -1,8 +1,8 @@
 # Comparison of the matching approaches: summary
 
-**The AI summary approach finds the best sources for a patient journey.** It leads in eight of nine disease areas, and it is the only approach that is slow on the full database. Measured on 2026-12-04 for #70. The method, all numbers and the weak points of every approach are in the [full comparison](approach-comparison.md).
+**The AI summary approach finds the best sources for a patient journey.** It leads in eight of nine disease areas, in six with Qwen and in two with its second model BGE-M3, and it is the only approach that is slow on the full database. Measured on 2026-12-04 for #70. The method, all numbers and the weak points of every approach are in the [full comparison](approach-comparison.md).
 
-![Ranking quality by approach: the AI summary approach with Qwen is ahead of the fusion of graph and keyword, of keyword and of graph, for the jury and for each judge alone. Its second model, BGE-M3, has the grades of one judge only: its dot lies between that judge's dots for Qwen and for the fusion.](approach-comparison/figures/quality.svg)
+![Ranking quality by approach: the AI summary approach with Qwen is ahead of the same approach with its second model BGE-M3, of the fusion of graph and keyword, of keyword and of graph, for the jury and for each judge alone.](approach-comparison/figures/quality.svg)
 
 ## What we did
 
@@ -25,7 +25,7 @@ Ranking quality is the score nDCG@10 of the first 10 results: 1 would mean ten s
 - **The other three are close.** Only the fusion is ahead of graph beyond chance; the rest of their order is not settled.
 - **Keyword returns the most results on a wrong disease or situation.**
 - **The AI summary approach has two weak points.** It has no vector index, so its response time grows with the database. And it reacts least when a fact changes: in 18 pairs of a journey and its copy with one fact denied or taken out, 27 of its titles still name the fact, against 1 for graph.
-- **A second model for it, BGE-M3, was graded by one judge:** Qwen stays the better one.
+- **A second model for it, BGE-M3, reaches 0.469:** Qwen stays the better one, for each judge. Whether BGE-M3 beats the other three approaches is not settled.
 
 ![Median response time on the snapshot and on the full database: only the AI summary approach slows down markedly on the full database.](approach-comparison/figures/response-time.svg)
 

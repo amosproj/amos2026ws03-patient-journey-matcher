@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" width="760" height="460" role="img" aria-labelledby="areas-title areas-desc">
-<title id="areas-title">AI summary (Qwen) leads in 8 of 9 disease areas</title>
-<desc id="areas-desc">Prostate cancer: AI summary (Qwen) 0.582, Graph + keyword 0.634, Keyword 0.507, Graph 0.598; Other cancers: AI summary (Qwen) 0.715, Graph + keyword 0.466, Keyword 0.392, Graph 0.396; Heart: AI summary (Qwen) 0.601, Graph + keyword 0.365, Keyword 0.309, Graph 0.431; Diabetes and metabolism: AI summary (Qwen) 0.459, Graph + keyword 0.298, Keyword 0.343, Graph 0.160; Neurology: AI summary (Qwen) 0.545, Graph + keyword 0.447, Keyword 0.485, Graph 0.217; Mental health: AI summary (Qwen) 0.538, Graph + keyword 0.313, Keyword 0.311, Graph 0.218; Lung: AI summary (Qwen) 0.680, Graph + keyword 0.510, Keyword 0.304, Graph 0.427; Autoimmune: AI summary (Qwen) 0.452, Graph + keyword 0.360, Keyword 0.367, Graph 0.362; Infections: AI summary (Qwen) 0.577, Graph + keyword 0.384, Keyword 0.409, Graph 0.076</desc>
+<title id="areas-title">AI summary (Qwen) leads in 6 of 9 disease areas</title>
+<desc id="areas-desc">Prostate cancer: AI summary (Qwen) 0.582, AI summary (BGE-M3) 0.470, Graph + keyword 0.634, Keyword 0.507, Graph 0.598; Other cancers: AI summary (Qwen) 0.715, AI summary (BGE-M3) 0.568, Graph + keyword 0.466, Keyword 0.392, Graph 0.396; Heart: AI summary (Qwen) 0.601, AI summary (BGE-M3) 0.630, Graph + keyword 0.365, Keyword 0.309, Graph 0.431; Diabetes and metabolism: AI summary (Qwen) 0.459, AI summary (BGE-M3) 0.248, Graph + keyword 0.298, Keyword 0.343, Graph 0.160; Neurology: AI summary (Qwen) 0.545, AI summary (BGE-M3) 0.472, Graph + keyword 0.447, Keyword 0.485, Graph 0.217; Mental health: AI summary (Qwen) 0.538, AI summary (BGE-M3) 0.365, Graph + keyword 0.313, Keyword 0.311, Graph 0.218; Lung: AI summary (Qwen) 0.680, AI summary (BGE-M3) 0.632, Graph + keyword 0.510, Keyword 0.304, Graph 0.427; Autoimmune: AI summary (Qwen) 0.452, AI summary (BGE-M3) 0.532, Graph + keyword 0.360, Keyword 0.367, Graph 0.362; Infections: AI summary (Qwen) 0.577, AI summary (BGE-M3) 0.455, Graph + keyword 0.384, Keyword 0.409, Graph 0.076</desc>
 <style>svg{--surface:#ffffff;--border:rgba(11,11,11,0.10);--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--axis:#c2c2c2;--s1:#257de0;--soft:#84b9f3;--s2:#f47230;--neg:#ec4647;--neutral:#8f8f8f;--q0:#cce3fd;--on0:#0b0b0b;--q1:#b6d5f8;--on1:#0b0b0b;--q2:#9dc8f7;--on2:#0b0b0b;--q3:#84b9f3;--on3:#0b0b0b;--q4:#6aabf1;--on4:#0b0b0b;--q5:#519ced;--on5:#0b0b0b;--q6:#338ced;--on6:#ffffff;--q7:#257de0;--on7:#ffffff;--q8:#2370cd;--on8:#ffffff;--q9:#1b64be;--on9:#ffffff;--q10:#1757ac;--on10:#ffffff;--q11:#0f4a96;--on11:#ffffff;--q12:#0e3d7e;--on12:#ffffff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 @media (prefers-color-scheme:dark){svg{--surface:#191919;--border:rgba(255,255,255,0.10);--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--s1:#338ced;--soft:#1757ac;--s2:#e76624;--neg:#eb6263;--neutral:#474747;--q0:#0e3d7e;--on0:#ffffff;--q1:#0f4a96;--on1:#ffffff;--q2:#1757ac;--on2:#ffffff;--q3:#1b64be;--on3:#ffffff;--q4:#2370cd;--on4:#ffffff;--q5:#257de0;--on5:#ffffff;--q6:#338ced;--on6:#ffffff;--q7:#519ced;--on7:#0b0b0b;--q8:#6aabf1;--on8:#0b0b0b;--q9:#84b9f3;--on9:#0b0b0b;--q10:#9dc8f7;--on10:#0b0b0b;--q11:#b6d5f8;--on11:#0b0b0b;--q12:#cce3fd;--on12:#0b0b0b}}
 .surface{fill:var(--surface)}.border{fill:none;stroke:var(--border)}
@@ -14,58 +14,69 @@
 .q0{fill:var(--q0)}.on0{fill:var(--on0)}.q1{fill:var(--q1)}.on1{fill:var(--on1)}.q2{fill:var(--q2)}.on2{fill:var(--on2)}.q3{fill:var(--q3)}.on3{fill:var(--on3)}.q4{fill:var(--q4)}.on4{fill:var(--on4)}.q5{fill:var(--q5)}.on5{fill:var(--on5)}.q6{fill:var(--q6)}.on6{fill:var(--on6)}.q7{fill:var(--q7)}.on7{fill:var(--on7)}.q8{fill:var(--q8)}.on8{fill:var(--on8)}.q9{fill:var(--q9)}.on9{fill:var(--on9)}.q10{fill:var(--q10)}.on10{fill:var(--on10)}.q11{fill:var(--q11)}.on11{fill:var(--on11)}.q12{fill:var(--q12)}.on12{fill:var(--on12)}</style>
 <rect x="0.5" y="0.5" width="759" height="459" rx="10" class="surface"/>
 <rect x="0.5" y="0.5" width="759" height="459" rx="10" class="border"/>
-<text x="28" y="36" class="t title">AI summary (Qwen) leads in 8 of 9 disease areas</text>
+<text x="28" y="36" class="t title">AI summary (Qwen) leads in 6 of 9 disease areas</text>
 <text x="28" y="57" class="t2 sub">nDCG@10 by disease area, with the points of each area in brackets. The number marks the best</text>
 <text x="28" y="74" class="t2 sub">variant of an area; with three to six points per area this describes and cannot carry a test.</text>
-<text x="288.5" y="96" class="t head" text-anchor="middle">AI summary</text>
-<text x="288.5" y="112" class="t head" text-anchor="middle">(Qwen)</text>
-<text x="415.5" y="96" class="t head" text-anchor="middle">Graph +</text>
-<text x="415.5" y="112" class="t head" text-anchor="middle">keyword</text>
-<text x="542.5" y="112" class="t head" text-anchor="middle">Keyword</text>
-<text x="669.5" y="112" class="t head" text-anchor="middle">Graph</text>
+<text x="275.8" y="96" class="t head" text-anchor="middle">AI summary</text>
+<text x="275.8" y="112" class="t head" text-anchor="middle">(Qwen)</text>
+<text x="377.4" y="96" class="t head" text-anchor="middle">AI summary</text>
+<text x="377.4" y="112" class="t head" text-anchor="middle">(BGE-M3)</text>
+<text x="479" y="96" class="t head" text-anchor="middle">Graph +</text>
+<text x="479" y="112" class="t head" text-anchor="middle">keyword</text>
+<text x="580.6" y="112" class="t head" text-anchor="middle">Keyword</text>
+<text x="682.2" y="112" class="t head" text-anchor="middle">Graph</text>
 <text x="28" y="144" class="t lab">Prostate cancer (4)</text>
-<rect x="226" y="124" width="125" height="30" rx="3" class="q9"/>
-<rect x="353" y="124" width="125" height="30" rx="3" class="q10"/><text x="415.5" y="144" class="val on10" text-anchor="middle">0.634</text>
-<rect x="480" y="124" width="125" height="30" rx="3" class="q8"/>
-<rect x="607" y="124" width="125" height="30" rx="3" class="q9"/>
+<rect x="226" y="124" width="99.6" height="30" rx="3" class="q9"/>
+<rect x="327.6" y="124" width="99.6" height="30" rx="3" class="q7"/>
+<rect x="429.2" y="124" width="99.6" height="30" rx="3" class="q10"/><text x="479" y="144" class="val on10" text-anchor="middle">0.634</text>
+<rect x="530.8" y="124" width="99.6" height="30" rx="3" class="q8"/>
+<rect x="632.4" y="124" width="99.6" height="30" rx="3" class="q9"/>
 <text x="28" y="176" class="t lab">Other cancers (4)</text>
-<rect x="226" y="156" width="125" height="30" rx="3" class="q11"/><text x="288.5" y="176" class="val on11" text-anchor="middle">0.715</text>
-<rect x="353" y="156" width="125" height="30" rx="3" class="q7"/>
-<rect x="480" y="156" width="125" height="30" rx="3" class="q6"/>
-<rect x="607" y="156" width="125" height="30" rx="3" class="q6"/>
+<rect x="226" y="156" width="99.6" height="30" rx="3" class="q11"/><text x="275.8" y="176" class="val on11" text-anchor="middle">0.715</text>
+<rect x="327.6" y="156" width="99.6" height="30" rx="3" class="q9"/>
+<rect x="429.2" y="156" width="99.6" height="30" rx="3" class="q7"/>
+<rect x="530.8" y="156" width="99.6" height="30" rx="3" class="q6"/>
+<rect x="632.4" y="156" width="99.6" height="30" rx="3" class="q6"/>
 <text x="28" y="208" class="t lab">Heart (4)</text>
-<rect x="226" y="188" width="125" height="30" rx="3" class="q9"/><text x="288.5" y="208" class="val on9" text-anchor="middle">0.601</text>
-<rect x="353" y="188" width="125" height="30" rx="3" class="q5"/>
-<rect x="480" y="188" width="125" height="30" rx="3" class="q5"/>
-<rect x="607" y="188" width="125" height="30" rx="3" class="q6"/>
+<rect x="226" y="188" width="99.6" height="30" rx="3" class="q9"/>
+<rect x="327.6" y="188" width="99.6" height="30" rx="3" class="q9"/><text x="377.4" y="208" class="val on9" text-anchor="middle">0.630</text>
+<rect x="429.2" y="188" width="99.6" height="30" rx="3" class="q5"/>
+<rect x="530.8" y="188" width="99.6" height="30" rx="3" class="q5"/>
+<rect x="632.4" y="188" width="99.6" height="30" rx="3" class="q6"/>
 <text x="28" y="240" class="t lab">Diabetes and metabolism (6)</text>
-<rect x="226" y="220" width="125" height="30" rx="3" class="q7"/><text x="288.5" y="240" class="val on7" text-anchor="middle">0.459</text>
-<rect x="353" y="220" width="125" height="30" rx="3" class="q4"/>
-<rect x="480" y="220" width="125" height="30" rx="3" class="q5"/>
-<rect x="607" y="220" width="125" height="30" rx="3" class="q2"/>
+<rect x="226" y="220" width="99.6" height="30" rx="3" class="q7"/><text x="275.8" y="240" class="val on7" text-anchor="middle">0.459</text>
+<rect x="327.6" y="220" width="99.6" height="30" rx="3" class="q4"/>
+<rect x="429.2" y="220" width="99.6" height="30" rx="3" class="q4"/>
+<rect x="530.8" y="220" width="99.6" height="30" rx="3" class="q5"/>
+<rect x="632.4" y="220" width="99.6" height="30" rx="3" class="q2"/>
 <text x="28" y="272" class="t lab">Neurology (4)</text>
-<rect x="226" y="252" width="125" height="30" rx="3" class="q8"/><text x="288.5" y="272" class="val on8" text-anchor="middle">0.545</text>
-<rect x="353" y="252" width="125" height="30" rx="3" class="q7"/>
-<rect x="480" y="252" width="125" height="30" rx="3" class="q7"/>
-<rect x="607" y="252" width="125" height="30" rx="3" class="q3"/>
+<rect x="226" y="252" width="99.6" height="30" rx="3" class="q8"/><text x="275.8" y="272" class="val on8" text-anchor="middle">0.545</text>
+<rect x="327.6" y="252" width="99.6" height="30" rx="3" class="q7"/>
+<rect x="429.2" y="252" width="99.6" height="30" rx="3" class="q7"/>
+<rect x="530.8" y="252" width="99.6" height="30" rx="3" class="q7"/>
+<rect x="632.4" y="252" width="99.6" height="30" rx="3" class="q3"/>
 <text x="28" y="304" class="t lab">Mental health (4)</text>
-<rect x="226" y="284" width="125" height="30" rx="3" class="q8"/><text x="288.5" y="304" class="val on8" text-anchor="middle">0.538</text>
-<rect x="353" y="284" width="125" height="30" rx="3" class="q5"/>
-<rect x="480" y="284" width="125" height="30" rx="3" class="q5"/>
-<rect x="607" y="284" width="125" height="30" rx="3" class="q3"/>
+<rect x="226" y="284" width="99.6" height="30" rx="3" class="q8"/><text x="275.8" y="304" class="val on8" text-anchor="middle">0.538</text>
+<rect x="327.6" y="284" width="99.6" height="30" rx="3" class="q5"/>
+<rect x="429.2" y="284" width="99.6" height="30" rx="3" class="q5"/>
+<rect x="530.8" y="284" width="99.6" height="30" rx="3" class="q5"/>
+<rect x="632.4" y="284" width="99.6" height="30" rx="3" class="q3"/>
 <text x="28" y="336" class="t lab">Lung (3)</text>
-<rect x="226" y="316" width="125" height="30" rx="3" class="q10"/><text x="288.5" y="336" class="val on10" text-anchor="middle">0.680</text>
-<rect x="353" y="316" width="125" height="30" rx="3" class="q8"/>
-<rect x="480" y="316" width="125" height="30" rx="3" class="q5"/>
-<rect x="607" y="316" width="125" height="30" rx="3" class="q6"/>
+<rect x="226" y="316" width="99.6" height="30" rx="3" class="q10"/><text x="275.8" y="336" class="val on10" text-anchor="middle">0.680</text>
+<rect x="327.6" y="316" width="99.6" height="30" rx="3" class="q9"/>
+<rect x="429.2" y="316" width="99.6" height="30" rx="3" class="q8"/>
+<rect x="530.8" y="316" width="99.6" height="30" rx="3" class="q5"/>
+<rect x="632.4" y="316" width="99.6" height="30" rx="3" class="q6"/>
 <text x="28" y="368" class="t lab">Autoimmune (4)</text>
-<rect x="226" y="348" width="125" height="30" rx="3" class="q7"/><text x="288.5" y="368" class="val on7" text-anchor="middle">0.452</text>
-<rect x="353" y="348" width="125" height="30" rx="3" class="q5"/>
-<rect x="480" y="348" width="125" height="30" rx="3" class="q6"/>
-<rect x="607" y="348" width="125" height="30" rx="3" class="q5"/>
+<rect x="226" y="348" width="99.6" height="30" rx="3" class="q7"/>
+<rect x="327.6" y="348" width="99.6" height="30" rx="3" class="q8"/><text x="377.4" y="368" class="val on8" text-anchor="middle">0.532</text>
+<rect x="429.2" y="348" width="99.6" height="30" rx="3" class="q5"/>
+<rect x="530.8" y="348" width="99.6" height="30" rx="3" class="q6"/>
+<rect x="632.4" y="348" width="99.6" height="30" rx="3" class="q5"/>
 <text x="28" y="400" class="t lab">Infections (4)</text>
-<rect x="226" y="380" width="125" height="30" rx="3" class="q9"/><text x="288.5" y="400" class="val on9" text-anchor="middle">0.577</text>
-<rect x="353" y="380" width="125" height="30" rx="3" class="q6"/>
-<rect x="480" y="380" width="125" height="30" rx="3" class="q6"/>
-<rect x="607" y="380" width="125" height="30" rx="3" class="q1"/><text x="216" y="438" class="t2 tick" text-anchor="end">0</text><rect x="226" y="429" width="16" height="10" rx="2" class="q0"/><rect x="244" y="429" width="16" height="10" rx="2" class="q1"/><rect x="262" y="429" width="16" height="10" rx="2" class="q2"/><rect x="280" y="429" width="16" height="10" rx="2" class="q3"/><rect x="298" y="429" width="16" height="10" rx="2" class="q4"/><rect x="316" y="429" width="16" height="10" rx="2" class="q5"/><rect x="334" y="429" width="16" height="10" rx="2" class="q6"/><rect x="352" y="429" width="16" height="10" rx="2" class="q7"/><rect x="370" y="429" width="16" height="10" rx="2" class="q8"/><rect x="388" y="429" width="16" height="10" rx="2" class="q9"/><rect x="406" y="429" width="16" height="10" rx="2" class="q10"/><rect x="424" y="429" width="16" height="10" rx="2" class="q11"/><rect x="442" y="429" width="16" height="10" rx="2" class="q12"/><text x="466" y="438" class="t2 tick">0.8 nDCG@10</text>
+<rect x="226" y="380" width="99.6" height="30" rx="3" class="q9"/><text x="275.8" y="400" class="val on9" text-anchor="middle">0.577</text>
+<rect x="327.6" y="380" width="99.6" height="30" rx="3" class="q7"/>
+<rect x="429.2" y="380" width="99.6" height="30" rx="3" class="q6"/>
+<rect x="530.8" y="380" width="99.6" height="30" rx="3" class="q6"/>
+<rect x="632.4" y="380" width="99.6" height="30" rx="3" class="q1"/><text x="216" y="438" class="t2 tick" text-anchor="end">0</text><rect x="226" y="429" width="16" height="10" rx="2" class="q0"/><rect x="244" y="429" width="16" height="10" rx="2" class="q1"/><rect x="262" y="429" width="16" height="10" rx="2" class="q2"/><rect x="280" y="429" width="16" height="10" rx="2" class="q3"/><rect x="298" y="429" width="16" height="10" rx="2" class="q4"/><rect x="316" y="429" width="16" height="10" rx="2" class="q5"/><rect x="334" y="429" width="16" height="10" rx="2" class="q6"/><rect x="352" y="429" width="16" height="10" rx="2" class="q7"/><rect x="370" y="429" width="16" height="10" rx="2" class="q8"/><rect x="388" y="429" width="16" height="10" rx="2" class="q9"/><rect x="406" y="429" width="16" height="10" rx="2" class="q10"/><rect x="424" y="429" width="16" height="10" rx="2" class="q11"/><rect x="442" y="429" width="16" height="10" rx="2" class="q12"/><text x="466" y="438" class="t2 tick">0.8 nDCG@10</text>
 </svg>

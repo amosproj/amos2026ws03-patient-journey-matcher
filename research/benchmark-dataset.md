@@ -8,7 +8,7 @@ Benchmark v1 (#90) is a fixed test set for comparing the matching approaches: ne
 | Evaluation points and grades | [`matcher/evaluation/benchmark/v1/benchmark.json`](../matcher/evaluation/benchmark/v1/benchmark.json) |
 | Corpus snapshot | [`corpus.tsv`](../matcher/evaluation/benchmark/v1/corpus.tsv): the documents, each with a hash of what the matchers read |
 | What the judges were asked | [`judge-prompt.md`](../matcher/evaluation/benchmark/v1/judge-prompt.md) |
-| Grades of one judge for later variants | [`votes-claude-opus-5-5.json`](../matcher/evaluation/benchmark/v1/votes-claude-opus-5-5.json) |
+| Grades for later variants | `votes-<judge>.json`, one file per judge, and [`rulings.json`](../matcher/evaluation/benchmark/v1/rulings.json), next to `benchmark.json` |
 | Scripts | [`scripts/benchmark-v1.mjs`](../scripts/benchmark-v1.mjs) (pool, snapshot), [`scripts/benchmark-jury.mjs`](../scripts/benchmark-jury.mjs) (grades) |
 
 ## Journeys
@@ -81,13 +81,17 @@ pnpm --filter @matcher/evaluation evaluate ../runs/keyword evaluation/benchmark/
 
 `DATABASE_URL=<snapshot database> node scripts/benchmark-v1.mjs pool OUT` writes these files for every matcher, one folder each; the folder of the AI summary approach is named after its model. To compare several matchers at once, see [add a variant](approach-comparison.md#add-a-variant).
 
-### One judge for later variants
+### Grades for later variants
 
-A matcher that comes after the jury returns sources without a grade. One judge of the jury can grade them alone; its votes go into a file of their own, with the flags it set, and `pnpm compare --votes` scores with them. Claude Opus 5.5 did so for BGE-M3 ([results](approach-comparison.md#more-variants-with-one-judge)).
+A matcher that comes after the jury returns sources without a grade. The three judges of the jury grade them later, each on its own, and the rule of the jury turns their votes into a grade. BGE-M3 got its grades this way ([results](approach-comparison.md#later-variants)).
 
-1. `blind` on a folder whose `pool/` holds the lists of every variant, the new one included: the judge grades the whole pool of each point again, not only the new sources.
+1. `blind` on a folder whose `pool/` holds the lists of every variant, the new one included: each judge grades the whole pool of each point again, not only the new sources.
 2. One call of the judge per point with [`judge-prompt.md`](../matcher/evaluation/benchmark/v1/judge-prompt.md), from a fresh context that sees only this point; its answers as one judge file, as for the jury.
-3. `node scripts/benchmark-jury.mjs alone OUT JUDGE.json` adds the votes for the new sources to `votes-<judge>.json`. The sources the judge graded before show how far it agrees with itself: under a weighted kappa of 0.88, the lowest between two judges of the jury, it writes nothing.
+3. `node scripts/benchmark-jury.mjs alone OUT JUDGE.json` adds the votes for the new sources to `votes-<judge>.json`, with the flags the judge set. The sources the judge graded before show how far it agrees with itself: under a weighted kappa of 0.88, the lowest between two judges of the jury, it writes nothing.
+4. With the votes files of all three judges, `disputed OUT` writes the new sources that need the fourth judge, split over the three models, and `rulings OUT ANSWER.json...` keeps what it decided in `rulings.json`.
+5. `pnpm compare` with `--votes` once for each votes file and `--rulings` scores with the grades of the jury and the later ones ([add a variant](approach-comparison.md#add-a-variant)). `benchmark.json` stays as it is: a source the jury graded keeps its grade.
+
+With one votes file, `pnpm compare --votes` scores with the grades of that judge alone.
 
 ## Limitations
 
