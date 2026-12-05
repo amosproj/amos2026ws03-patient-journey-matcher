@@ -310,7 +310,7 @@ def interrupt(*_):
 
 
 def local_summaries(environment):
-    """Whether the matcher asks this worker for its summaries, not the Gemini API."""
+    """Whether the matcher uses this worker to generate summaries."""
     return (environment.get("SUMMARY_PROVIDER") or "local") == "local"
 
 
@@ -360,7 +360,7 @@ def run_application(command, ui_port, device="auto"):
                 "--locked",
                 "scripts/semantic.py",
                 "--prepare",
-                # Gemma only where it writes the summaries: not for the index, not beside Gemini.
+                # Only matching commands with the local summary provider need Gemma.
                 *(["--summaries"] if command != "index" and local_summaries(environment) else []),
                 "--device",
                 device,

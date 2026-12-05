@@ -38,13 +38,18 @@ function mtRenderSide() {
   const mcp = mt.meta?.mcp;
   $("#mt-mcp-state").textContent = mcp ? `${mcp.url}: ${mcp.running ? "running" : "not running, start it with make start"}` : "";
   const viaMcp = $("#mt-mcp").checked;
-  $("#mt-summary-threshold").disabled = viaMcp;
+  const provider = mt.meta?.summary_provider;
+  $("#mt-summary-threshold").disabled = viaMcp || provider === "none";
   const summary = mt.meta?.summary;
-  $("#mt-summary-state").textContent = mt.meta?.summary_provider === "gemini"
-    ? "Summaries by the Gemini API"
-    : summary?.loaded && summary.model && summary.device
+  if (provider === "none") {
+    $("#mt-summary-state").textContent = "Local summary generation is off.";
+  } else if (provider === "gemini") {
+    $("#mt-summary-state").textContent = "Summaries by the Gemini API";
+  } else {
+    $("#mt-summary-state").textContent = summary?.loaded && summary.model && summary.device
       ? `Gemma ready · ${summary.model} · ${summary.device}`
       : "Gemma readiness unconfirmed. Use the URL from the latest make debug-ai command.";
+  }
   for (const input of document.querySelectorAll("#mt-tuning input")) input.disabled = viaMcp;
   if (!viaMcp && mt.meta?.missing) $("#mt-error").textContent = mt.meta.missing;
 }
@@ -229,9 +234,10 @@ async function mtRun(fresh) {
   const request = mtRequest();
   // The model of the AI algorithm is no argument of match_journey: the MCP server has its own.
   const technique = via === "direct" && mtAlgorithm() === "ai_summary" ? mt.model : undefined;
+  const useThreshold = via === "direct" && mt.meta?.summary_provider !== "none";
   const thresholdInput = $("#mt-summary-threshold");
-  if (via === "direct" && !thresholdInput.reportValidity()) return;
-  const summary_threshold = via === "direct" ? Number(thresholdInput.value) : undefined;
+  if (useThreshold && !thresholdInput.reportValidity()) return;
+  const summary_threshold = useThreshold ? Number(thresholdInput.value) : undefined;
   const key = JSON.stringify([via, request, technique, summary_threshold]);
   const ticket = ++mt.ticket;
   if (fresh) { mt.cache.clear(); mt.sources.clear(); }
