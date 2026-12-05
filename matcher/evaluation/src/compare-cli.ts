@@ -1,5 +1,6 @@
 import { readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { parseArgs } from "node:util";
 import { loadBenchmark } from "./benchmark.ts";
 import { compare, type Metric, TESTED } from "./compare.ts";
 import { loadRun } from "./runs.ts";
@@ -11,27 +12,32 @@ import {
   withLaterGrades,
 } from "./votes.ts";
 
-const args = process.argv.slice(2);
-const option = (name: string) => {
-  const index = args.indexOf(name);
-  return index === -1 ? undefined : args.splice(index, 2)[1];
-};
-const jsonFile = option("--json");
-const benchmarkFile = option("--benchmark");
-const rulingsFile = option("--rulings");
-const votesFiles: string[] = [];
-for (let file = option("--votes"); file; file = option("--votes"))
-  votesFiles.push(file);
+// Strict: an unknown flag, or a flag without its value, is an error and not a variant name.
+const { values, positionals } = parseArgs({
+  allowPositionals: true,
+  options: {
+    json: { type: "string" },
+    benchmark: { type: "string" },
+    rulings: { type: "string" },
+    votes: { type: "string", multiple: true, default: [] },
+    "jury-first": { type: "boolean", default: false },
+  },
+});
+const {
+  json: jsonFile,
+  benchmark: benchmarkFile,
+  rulings: rulingsFile,
+  votes: votesFiles,
+  "jury-first": juryFirst,
+} = values;
 const [votesFile] = votesFiles;
-const juryFirst = args.includes("--jury-first");
-if (juryFirst) args.splice(args.indexOf("--jury-first"), 1);
-const [runsDir, ...chosen] = args;
+const [runsDir, ...chosen] = positionals;
 // One votes file is one judge alone; three are the jury again, for what it never saw.
 const laterJury = votesFiles.length === 3;
 if (
   runsDir === undefined ||
   ![0, 1, 3].includes(votesFiles.length) ||
-  (laterJury && juryFirst) ||
+  (juryFirst && votesFiles.length !== 1) ||
   (rulingsFile !== undefined && !laterJury)
 ) {
   console.error(
