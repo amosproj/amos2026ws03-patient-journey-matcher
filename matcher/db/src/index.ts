@@ -3,6 +3,7 @@ export {
   type DocumentRow,
   type DocumentStore,
   metadataText,
+  publishedBetween,
   publishedDate,
   type Queryable,
 } from "./documents.ts";
