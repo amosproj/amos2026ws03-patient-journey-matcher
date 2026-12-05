@@ -6,6 +6,7 @@ import {
   breaksScale,
   gradedBy,
   juryGrade,
+  loadRulings,
   loadVotes,
   type Votes,
   withLaterGrades,
@@ -14,6 +15,12 @@ import {
 const benchmark = await loadBenchmark();
 const votes = await loadVotes(
   new URL("../benchmark/v1/votes-claude-opus-5-5.json", import.meta.url),
+);
+// The votes files of all three judges of the jury, checked alike.
+const files = await Promise.all(
+  (benchmark.agreement?.judges ?? []).map((judge) =>
+    loadVotes(new URL(`../benchmark/v1/votes-${judge}.json`, import.meta.url)),
+  ),
 );
 
 test("a judge's votes take the place of the jury's grades", () => {
@@ -75,51 +82,75 @@ test("with the jury first, a source the judge graded in the jury keeps that vote
   expect(grades(true)).toEqual([known.votes[votes.judge], 2]);
 });
 
-test("the votes file names a judge of the jury and grades no source twice for a point", () => {
-  expect(benchmark.agreement?.judges).toContain(votes.judge);
-  const ids = benchmark.points.map(({ id }) => id);
-  expect(Object.keys(votes.points).sort()).toEqual([...ids].sort());
-  for (const list of Object.values(votes.points)) {
-    const sources = list.map(({ source_id }) => source_id);
-    expect(new Set(sources).size).toBe(sources.length);
-  }
-});
+test.each(files)(
+  "the votes file of $judge names a judge of the jury and grades no source twice for a point",
+  (file) => {
+    expect(benchmark.agreement?.judges).toContain(file.judge);
+    const ids = benchmark.points.map(({ id }) => id);
+    expect(Object.keys(file.points).sort()).toEqual([...ids].sort());
+    for (const list of Object.values(file.points)) {
+      const sources = list.map(({ source_id }) => source_id);
+      expect(new Set(sources).size).toBe(sources.length);
+    }
+  },
+);
 
-test("the votes file grades every source the jury graded, so every pooled variant can be scored", () => {
-  for (const { id, judgments } of benchmark.points) {
-    const graded = new Set(votes.points[id].map(({ source_id }) => source_id));
-    expect(judgments.filter((j) => !graded.has(j.source_id))).toEqual([]);
-  }
-});
+test.each(files)(
+  "the votes file of $judge grades every source the jury graded, so every pooled variant can be scored",
+  (file) => {
+    for (const { id, judgments } of benchmark.points) {
+      const graded = new Set(file.points[id].map(({ source_id }) => source_id));
+      expect(judgments.filter((j) => !graded.has(j.source_id))).toEqual([]);
+    }
+  },
+);
 
-test("the agreement in the votes file follows from its grades and the judge's votes in the jury", () => {
-  const again: [number, number][] = benchmark.points.flatMap(
-    ({ id, judgments }) => {
-      const now = new Map(votes.points[id].map((v) => [v.source_id, v.grade]));
-      return judgments.map(
-        (j) =>
-          [now.get(j.source_id) as number, j.votes[votes.judge]] as [
-            number,
-            number,
-          ],
-      );
-    },
+test.each(files)(
+  "the agreement in the votes file of $judge follows from its grades and its votes in the jury",
+  (file) => {
+    const again: [number, number][] = benchmark.points.flatMap(
+      ({ id, judgments }) => {
+        const now = new Map(file.points[id].map((v) => [v.source_id, v.grade]));
+        return judgments.map(
+          (j) =>
+            [now.get(j.source_id) as number, j.votes[file.judge]] as [
+              number,
+              number,
+            ],
+        );
+      },
+    );
+    const share = (keep: (pair: [number, number]) => boolean) =>
+      again.filter(keep).length / again.length;
+    expect(file.agreement.pairs).toBe(again.length);
+    expect(file.agreement.same_grade).toBeCloseTo(share(([a, b]) => a === b));
+    expect(file.agreement.within_one_grade).toBeCloseTo(
+      share(([a, b]) => Math.abs(a - b) <= 1),
+    );
+    expect(file.agreement.weighted_kappa).toBeCloseTo(
+      weightedKappa(
+        again.map(([a]) => a),
+        again.map(([, b]) => b),
+      ),
+    );
+    // Under the lowest kappa between two judges of the jury it would not count as the same judge.
+    expect(file.agreement.weighted_kappa).toBeGreaterThanOrEqual(0.88);
+  },
+);
+
+test("every source the jury never saw has the votes of all three judges, and a disputed one a ruling", async () => {
+  const rulings = await loadRulings(
+    new URL("../benchmark/v1/rulings.json", import.meta.url),
   );
-  const share = (keep: (pair: [number, number]) => boolean) =>
-    again.filter(keep).length / again.length;
-  expect(votes.agreement.pairs).toBe(again.length);
-  expect(votes.agreement.same_grade).toBeCloseTo(share(([a, b]) => a === b));
-  expect(votes.agreement.within_one_grade).toBeCloseTo(
-    share(([a, b]) => Math.abs(a - b) <= 1),
+  // Throws for a source without the vote of a judge, or a disputed one without a ruling.
+  const { points } = withLaterGrades(benchmark, files, rulings);
+  const later = points.flatMap(({ judgments }, index) =>
+    judgments.slice(benchmark.points[index].judgments.length),
   );
-  expect(votes.agreement.weighted_kappa).toBeCloseTo(
-    weightedKappa(
-      again.map(([a]) => a),
-      again.map(([, b]) => b),
-    ),
+  // Each ruling decides one disputed source: none is left over.
+  expect(later.filter((judgment) => "adjudicated" in judgment)).toHaveLength(
+    Object.values(rulings.points).flat().length,
   );
-  // Under the lowest kappa between two judges of the jury it would not count as the same judge.
-  expect(votes.agreement.weighted_kappa).toBeGreaterThanOrEqual(0.88);
 });
 
 test("the rule of the jury gives the median of three votes within one grade, else no grade", () => {
