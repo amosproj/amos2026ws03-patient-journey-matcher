@@ -2,6 +2,7 @@ import {
   configuration,
   createEncoder,
   createSemanticApproach,
+  createSemanticExplanation,
   indexTable,
   type Model,
   queryText,
@@ -245,54 +246,56 @@ describe.skipIf(!testDatabaseUrl())(
       expect(await approach.matcher.match(state, { limit: 1, trace })).toEqual(
         ordinary,
       );
-      expect(encodeQuery).toHaveBeenCalledTimes(2);
-      expect(encodeQuery.mock.calls[1][2]).toEqual([
-        expect.stringContaining("Prostatektomie"),
-        expect.stringContaining("Keine Metastasen"),
+      expect(encodeQuery).toHaveBeenCalledTimes(1);
+      expect(trace).toHaveBeenCalledWith("semantic_hits", [
+        {
+          documentId: ordinary[0].documentId,
+          rank: 1,
+          similarity: 1,
+          score: 1,
+        },
       ]);
-      expect(trace).toHaveBeenCalledWith("semantic_hits", {
-        available: true,
-        historyCompared: 1,
-        historyTotal: 1,
-        hits: [
-          {
-            documentId: ordinary[0].documentId,
-            similarity: 1,
-            events: [
-              {
-                id: "e2",
-                label: "Keine Metastasen",
-                date: "2026-02-01",
-                focus: true,
-                change: 1,
-              },
-              {
-                id: "e1",
-                label: "Prostatektomie",
-                date: "2026-01-01",
-                focus: false,
-                change: 0,
-              },
-            ],
-          },
+      const diagnose = createSemanticExplanation(database.pool, "qwen", {
+        encode: encodeQuery,
+        visibleDocumentEnd: async () => 5,
+      });
+      const input = {
+        state,
+        documentId: ordinary[0].documentId,
+        searchOptions: { limit: 1 },
+      };
+      expect(await diagnose(input)).toMatchObject({
+        model: { result: { rank: 1, score: 1, similarity: 1 } },
+        events: [
+          { id: "e2", change: 1 },
+          { id: "e1", change: 0 },
+        ],
+        heatmap: [
+          [1, 0],
+          [0, 1],
+        ],
+        passages: [
+          { label: "Title", inWindow: "full", change: 1 },
+          { label: "Abstract 1", inWindow: "outside", change: null },
         ],
       });
-      encodeQuery
-        .mockImplementationOnce(async () => [vector(0)])
-        .mockRejectedValueOnce(new Error("comparison unavailable"));
-      trace.mockClear();
-      expect(await approach.matcher.match(state, { limit: 1, trace })).toEqual(
-        ordinary,
-      );
-      expect(trace).toHaveBeenCalledWith(
-        "semantic_hits",
-        expect.objectContaining({
-          available: false,
-          hits: [
-            { documentId: ordinary[0].documentId, similarity: 1, events: [] },
-          ],
+      expect(await diagnose({ ...input, experiment: true })).toMatchObject({
+        baseline: 0,
+        full: 1,
+        events: [{ value: 1 }, { value: 0 }],
+      });
+      expect(
+        await diagnose({
+          ...input,
+          variant: { focus: state.context[0], context: [] },
         }),
-      );
+      ).toMatchObject({
+        kind: "comparison",
+        rows: [
+          { id: "pubmed:a", original: { rank: 1 }, modifiedSimilarity: 0 },
+          { id: "pubmed:b", modified: { rank: 1, similarity: 1 } },
+        ],
+      });
     });
 
     test("updates changed rows and cascades document deletion", async () => {

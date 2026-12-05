@@ -228,3 +228,42 @@ td.rank-numbers { white-space: nowrap; font-size: 12px; font-variant-numeric: ta
   .src-card.has-image { grid-template-columns: 1fr; }
   .src-card > img { width: 100%; max-height: 160px; }
 }
+
+#mt-detail:has(.semantic-dashboard) { width: min(660px, 96vw); }
+.semantic-dashboard { display: grid; gap: 12px; }
+.semantic-panel { border-top: 1px solid var(--line); padding-top: 10px; min-width: 0; }
+.semantic-panel blockquote, .semantic-alignment-cell blockquote { margin: 6px 0; padding: 6px 9px; border-left: 2px solid var(--meta); overflow-wrap: anywhere; }
+.semantic-panel mark { background: color-mix(in srgb, var(--meta) 18%, var(--panel)); color: var(--text); }
+.semantic-scroll { overflow: auto; margin: 8px 0; }
+.semantic-heatmap, .semantic-ranks { font-size: 12px; border-collapse: separate; border-spacing: 3px; }
+.semantic-heatmap caption { text-align: left; color: var(--muted); font-size: 12px; }
+.semantic-heatmap td { padding: 0; }
+.semantic-cell { cursor: pointer; min-width: 60px; padding: 6px; border: 1px solid transparent; border-radius: 4px; background: color-mix(in srgb, var(--hue) var(--weight), var(--panel)); color: var(--text); font-weight: 650; }
+.semantic-cell[aria-pressed="true"], .semantic-cell:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.semantic-cell { text-shadow: 0 0 5px var(--panel), 0 0 3px var(--panel); }
+.semantic-alignment-cell { overflow-wrap: anywhere; }
+.semantic-edits { max-height: 330px; overflow: auto; padding: 4px; margin: 8px 0; }
+.semantic-edit { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 8px; align-items: center; margin-bottom: 5px; }
+.semantic-edit input[type="text"] { min-width: 0; color: var(--text); background: var(--panel); border: 1px solid var(--line-strong); border-radius: 4px; padding: 4px 6px; }
+.semantic-edit small { grid-column: 2; color: var(--muted); }
+.semantic-edit details { grid-column: 2; border: 0; padding: 0; margin: 0 0 4px; }
+.semantic-edit details summary { font-size: 11px; }
+.semantic-edit textarea { width: 100%; color: var(--text); background: var(--code); border: 1px solid var(--line); }
+.semantic-ranks { min-width: 520px; }
+.semantic-ranks :is(th, td) { white-space: normal; }
+.semantic-scatter { height: 245px; position: relative; border: 1px solid var(--line); border-radius: 6px; background: var(--code); }
+.semantic-scatter::before, .semantic-scatter::after { content: ""; position: absolute; background: var(--line-strong); }
+.semantic-scatter::before { width: 1px; height: 100%; left: 50%; }
+.semantic-scatter::after { height: 1px; width: 100%; top: 50%; }
+.semantic-axis-x, .semantic-axis-y { position: absolute; color: var(--muted); font-size: 11px; }
+.semantic-axis-x { top: 52%; right: 5px; }
+.semantic-axis-y { left: 52%; top: 3px; }
+.semantic-point { position: absolute; z-index: 1; left: var(--x); top: var(--y); transform: translate(-50%, -50%); height: 14px; width: 14px; border: 2px solid var(--panel); padding: 0; border-radius: 50%; background: var(--point-color, var(--series)); cursor: pointer; }
+.semantic-point:focus-visible, .semantic-point:hover { z-index: 2; outline: 2px solid var(--accent); }
+.semantic-point.query, .semantic-point.selected { width: 17px; height: 17px; z-index: 2; }
+.semantic-point.query, .semantic-legend .query { --point-color: var(--full); }
+.semantic-point.event, .semantic-legend .event { --point-color: var(--t-finding); }
+.semantic-point.selected, .semantic-legend .selected { --point-color: var(--good); }
+.semantic-point.top, .semantic-legend .top { --point-color: var(--meta); }
+.semantic-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 0; margin: 4px 0; list-style: none; font-size: 12px; }
+.semantic-legend li::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-inline-end: 4px; background: var(--point-color, var(--series)); }

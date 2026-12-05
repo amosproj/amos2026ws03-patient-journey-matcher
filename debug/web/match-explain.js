@@ -63,21 +63,6 @@ function graphEvidence(hit) {
   ].filter(Boolean);
 }
 
-function semanticEvidence(model, data, hit) {
-  return [
-    matchBars("Cosine similarity", [{ name: "Cosine similarity", value: hit.similarity, note: model?.repository }], { max: 1 }),
-    matchNote(`The encoder compares the journey with the resource's title, abstract or description, and subjects. It reads up to ${model?.maxTokens ?? 512} tokens per input.`),
-    data.available && hit.events.length ? h("div", { class: "match-event-evidence" },
-      h("h5", {}, "Effect of each journey event"),
-      matchNote("Each bar shows how much similarity the event added or subtracted when the query was compared with and without that event. The bars use a shared scale centered at zero."),
-      matchBars("Change in cosine similarity", hit.events.map(({ label, date, focus, change }) => ({
-        name: label, value: change, note: focus ? `${date} · focus event` : date,
-      })), { signed: true }),
-      data.historyCompared < data.historyTotal && matchNote(`Compared the focus event and ${data.historyCompared} of ${data.historyTotal} history events, starting with the most recent.`))
-      : matchNote("The event comparison is unavailable for this search."),
-  ];
-}
-
 function fusionEvidence(fusion, hit, step) {
   const rankRows = fusion.parts.map(({ name, failed }) => {
     const rank = hit.ranks[name];
@@ -105,14 +90,12 @@ function matchExplain(run, id) {
   if (!result && !keyword) return null;
   const method = run.answer?.algorithm ?? "keyword";
   const graph = step("graph_hits")?.find(({ documentId }) => documentId === id);
-  const semantic = step("semantic_hits");
-  const semanticHit = semantic?.hits.find(({ documentId }) => documentId === id);
   const fusion = step("fusion");
   const fused = fusion?.fused.find(({ documentId }) => documentId === id);
   let evidence;
   if (keyword) evidence = keywordEvidence(keyword, step("terms"));
   else if (graph) evidence = graphEvidence(graph);
-  else if (semanticHit) evidence = semanticEvidence(step("semantic"), semantic, semanticHit);
+  else if (method === "ai_summary") evidence = [semanticInspection(run, result, step)];
   else if (fused) evidence = fusionEvidence(fusion, fused, step);
   else evidence = [
     result.explanation && h("p", { class: "match-evidence-reason" }, result.explanation),

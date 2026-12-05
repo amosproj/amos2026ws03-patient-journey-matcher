@@ -46,20 +46,23 @@ export function indexTable(model: Model): string {
   return `ai_summary.${model}_${hash}`;
 }
 
-function eventText(event: JourneyEvent): string {
+export function eventText(event: JourneyEvent): string {
   const parameters = Object.entries(event.parameters ?? {})
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([name, value]) => `${name}: ${JSON.stringify(value)}`);
   return [event.date, event.type, event.label, ...parameters].join("\n");
 }
 
-export function queryText(state: JourneyState, omitted?: JourneyEvent): string {
+export function queryText(
+  state: JourneyState,
+  include = (_event: JourneyEvent) => true,
+): string {
   return [
     "Current situation",
-    ...(state.focus === omitted ? [] : [eventText(state.focus)]),
+    ...(include(state.focus) ? [eventText(state.focus)] : []),
     "Medical history (newest first)",
     ...state.context
-      .filter((event) => event !== omitted)
+      .filter(include)
       .toSorted((a, b) => b.date.localeCompare(a.date))
       .map(eventText),
   ].join("\n");
@@ -71,6 +74,7 @@ export interface Encoder {
     mode: "query" | "document",
     texts: string[],
   ): Promise<number[][]>;
+  visibleDocumentEnd?(model: Model, text: string): Promise<number | undefined>;
 }
 
 export function createEncoder(
@@ -80,24 +84,45 @@ export function createEncoder(
   if (!["127.0.0.1", "localhost", "[::1]"].includes(endpoint.hostname)) {
     throw new Error("SEMANTIC_URL must use a loopback host");
   }
+  async function request(
+    model: Model,
+    mode: "query" | "document",
+    texts: string[],
+    offsets = false,
+  ) {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      redirect: "error",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ...configuration(model),
+        mode,
+        ...(offsets && { offsets: true }),
+        // The worker refuses a longer text, and one with half a character pair after the cut.
+        texts: texts.map((text) =>
+          text.slice(0, MAX_CHARACTERS).toWellFormed(),
+        ),
+      }),
+      signal: AbortSignal.timeout(mode === "document" ? 180_000 : 45_000),
+    });
+    if (!response.ok) throw new Error("Semantic encoder unavailable");
+    return (await response.json()) as {
+      vectors?: unknown;
+      visibleEnd?: unknown;
+    };
+  }
   return {
+    async visibleDocumentEnd(model, document) {
+      const { visibleEnd } = await request(model, "document", [document], true);
+      return typeof visibleEnd === "number" &&
+        Number.isSafeInteger(visibleEnd) &&
+        visibleEnd >= 0 &&
+        visibleEnd <= document.length
+        ? visibleEnd
+        : undefined;
+    },
     async encode(model, mode, texts) {
-      const response = await fetch(endpoint, {
-        method: "POST",
-        redirect: "error",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...configuration(model),
-          mode,
-          // The worker refuses a longer text, and one with half a character pair after the cut.
-          texts: texts.map((text) =>
-            text.slice(0, MAX_CHARACTERS).toWellFormed(),
-          ),
-        }),
-        signal: AbortSignal.timeout(mode === "document" ? 180_000 : 45_000),
-      });
-      if (!response.ok) throw new Error("Semantic encoder unavailable");
-      const data = (await response.json()) as { vectors?: unknown };
+      const data = await request(model, mode, texts);
       if (
         !Array.isArray(data.vectors) ||
         data.vectors.length !== texts.length

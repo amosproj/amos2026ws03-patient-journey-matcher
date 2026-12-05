@@ -208,6 +208,15 @@ def source(body: dict[str, Any]) -> dict[str, Any]:
     return {**result, "seconds": round(time.monotonic() - started, 2)}
 
 
+def semantic_explain(body: dict[str, Any]) -> dict[str, Any]:
+    technique = body.get("technique")
+    if not isinstance(technique, str) or technique not in CATALOG["models"]:
+        raise ValueError("Select an encoder for the semantic match")
+    if encoder_state()["status"] != "running":
+        raise RuntimeError("Start the encoder under Index › AI")
+    return run_matcher("semantic_explain", body, technique)
+
+
 # ── Index › Graph: the normalization of patient graphs and PubTator3 annotations (#80) ──
 
 GRAPH_DIR = MATCHER_DIR / "algorithms" / "graph"

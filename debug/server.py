@@ -76,7 +76,7 @@ from indexing import (
     transcription_overview,
 )
 from info import info, probe, topic_detail
-from matching import graph_meta, graph_normalize, load_journey, match, match_meta, source
+from matching import graph_meta, graph_normalize, load_journey, match, match_meta, semantic_explain, source
 from runs import (
     EventLogHandler,
     Run,
@@ -399,6 +399,7 @@ class Handler(BaseHTTPRequestHandler):
             "/api/db/titles",
             "/api/match",
             "/api/match/source",
+            "/api/match/semantic-explain",
         ):
             try:
                 body = self.read_json()
@@ -407,6 +408,8 @@ class Handler(BaseHTTPRequestHandler):
                 return
             if path == "/api/match":
                 self.send_result(lambda: match(body))
+            elif path == "/api/match/semantic-explain":
+                self.send_result(lambda: semantic_explain(body))
             elif path == "/api/index/run":
                 self.send_result(
                     lambda: start_indexer(
