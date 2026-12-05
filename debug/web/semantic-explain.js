@@ -49,6 +49,7 @@ function semanticSentenceChart(post) {
 }
 
 const semanticNumber = (value) => value == null ? "–" : value.toFixed(4);
+const semanticDeletionNote = "Positive (+) means leaving it out weakened the match. Negative (−) means leaving it out strengthened the match.";
 
 function semanticAlignment(data) {
   const cell = h("div", { class: "semantic-alignment-cell", "aria-live": "polite" });
@@ -74,14 +75,14 @@ function semanticAlignment(data) {
       })))),
   );
   return h("section", { class: "semantic-panel" }, h("h5", {}, "Supplementary semantic alignment"),
-    matchNote("Each event and passage was embedded separately. Blue indicates positive cosine similarity and orange indicates negative similarity. Select a cell to inspect both texts."),
+    matchNote("Higher means the two texts match more closely. Near zero means little similarity. Negative scores show dissimilarity. Select a cell to read both texts."),
     h("div", { class: "semantic-scroll" }, matrix), cell);
 }
 
 function semanticMetadata(data) {
   const values = data.passages.filter(({ change }) => change != null);
   return h("section", { class: "semantic-panel" }, h("h5", {}, "Sensitivity to document passages"),
-    matchNote("Each value compares the complete metadata embedding with the embedding after deleting one passage. Deleting text can bring later tokens into the input window."),
+    values.length > 0 && matchNote(semanticDeletionNote),
     values.length ? matchBars("Document deletion sensitivity", values.map(({ label, change }) => ({ name: label, value: change })), { signed: true })
       : matchNote("Deletion scores require tokenizer coverage and a fresh embedding that agrees with the indexed vector."),
     ...data.passages.map((passage) => h("details", {},
@@ -123,7 +124,7 @@ function semanticInteractions(data) {
   }
   const view = h("details", { class: "semantic-panel", ontoggle: () => { if (view.open) draw(); } },
     h("summary", {}, "Event × passage interactions"),
-    matchNote("The graph shows how a passage's deletion sensitivity changes when an event is removed. Blue lines indicate positive interactions and orange lines indicate negative ones. Width shows magnitude."),
+    matchNote("Blue (+) means the event increased the passage’s effect. Orange (−) means it reduced the effect. Thicker lines show bigger changes."),
     h("div", { class: "semantic-scroll" }, canvas),
     h("label", {}, "Inspect an interaction ", h("select", {
       onchange: (event) => {
@@ -144,7 +145,7 @@ function semanticProjection({ points, variance }) {
   const maxY = Math.max(0.001, ...points.map(({ y }) => Math.abs(y)));
   const kinds = { query: "Journey query", event: "Event", selected: "Selected resource", top: "Top-K resource", outside: "Outside top K" };
   return h("section", { class: "semantic-panel" }, h("h5", {}, "Exploratory embedding projection"),
-    matchNote(`The PCA axes explain ${(100 * variance[0]).toFixed(1)}% and ${(100 * variance[1]).toFixed(1)}% of variance in this sample. Ranking uses cosine similarity in the original embedding space.`),
+    matchNote(`The axes show position. Higher cosine means a closer text match. The two axes explain ${(100 * variance[0]).toFixed(1)}% and ${(100 * variance[1]).toFixed(1)}% of variance in this sample.`),
     h("div", { class: "semantic-scroll" },
       h("div", { class: "semantic-scatter", role: "group", "aria-label": "Principal component scatter plot" },
         h("span", { class: "semantic-axis-x" }, "PC1"), h("span", { class: "semantic-axis-y" }, "PC2"),
@@ -166,7 +167,8 @@ function semanticRanking(result) {
     `#${ranked.rank} · ${semanticNumber(ranked.similarity)} · ${semanticNumber(ranked.score)}`
     : `Outside top K · ${semanticNumber(raw)}`;
   return [
-    matchNote(`Modified focus: ${result.focus}. Each search runs against the current index. Normalized scores are relative to the best hit in that search. Compared top ${result.limit} in ${fmtSeconds(result.milliseconds / 1000)}.`),
+    matchNote("Rank #1 is best. A higher cosine score means a closer text match. The relative score is scaled to the best result in each search."),
+    matchNote(`Modified focus: ${result.focus}. Compared the first ${result.limit} results in ${fmtSeconds(result.milliseconds / 1000)}.`),
     h("div", { class: "semantic-scroll" }, h("table", { class: "semantic-ranks" },
       h("thead", {}, h("tr", {}, ...["Resource", "Original rank · cosine · score", "Modified rank · cosine · score", "Top K"].map((label) => h("th", { scope: "col" }, label)))),
       h("tbody", {}, ...result.rows.map((row) => h("tr", { class: row.id === result.selected ? "selected" : null },
@@ -183,6 +185,7 @@ function semanticShapley(result) {
   const low = Math.min(...boundaries);
   const width = Math.max(0.00001, Math.max(...boundaries) - low);
   return [
+    matchNote("Positive (+) adds to the baseline score. Negative (−) subtracts from it."),
     matchNote(`Baseline cosine ${semanticNumber(result.baseline)}. Full cosine ${semanticNumber(result.full)}. Other events held fixed: ${result.fixedEvents}. All subsets of the shown events were evaluated in ${fmtSeconds(result.milliseconds / 1000)}.`),
     h("div", { class: "match-bars", role: "group", "aria-label": "Exact Shapley waterfall" },
       ...result.events.map(({ label, value }, i) => h("div", {},
@@ -209,11 +212,11 @@ function semanticAdvanced(match, model, trace, post) {
         h("h5", {}, "Sensitivity to journey events"),
         matchNote(`Original cosine ${semanticNumber(trace?.similarity ?? result.similarity)} · ${model.repository} · ${model.maxTokens} tokens per input`),
         changed && h("div", { class: "note" }, `The index has changed since the result was shown. Analysis uses the current search, with rank ${result.rank ?? "outside top K"} and cosine ${semanticNumber(result.similarity)}.`),
-        matchNote("Bars show the change in cosine when one event is omitted. Each test keeps the original query layout. Effects can overlap."),
+        matchNote(semanticDeletionNote),
         matchBars("Event deletion sensitivity", eventChanges.map(({ label, focus, date, change }) => ({ name: label, value: change, note: focus ? `${date} · focus` : date })), { signed: true }),
         eventChanges.length < data.events.length && matchNote(`Compared the focus and ${eventChanges.length - 1} of ${data.events.length - 1} history events. Counterfactuals can edit any event.`),
         h("details", {}, h("summary", {}, "Focus, history and event-type groups"),
-          matchNote("Each group is omitted together. Event types come from the journey."),
+          matchNote(`Each group is left out together. ${semanticDeletionNote}`),
           matchBars("Group deletion sensitivity", data.groups.map(({ label, count, change }) => ({ name: label, value: change, note: plural(count, "event") })), { signed: true })));
       const settings = data.events.map((event) => {
         const keep = h("input", { type: "checkbox", checked: true, "aria-label": `Keep ${event.label}`,
