@@ -35,48 +35,66 @@ const corpusFile = path.join(
 );
 const [command, out, count, only] = process.argv.slice(2);
 if (
-  !["pool", "latency", "select", "copy"].includes(command) ||
-  !out ||
+  !["pool", "latency", "check", "select", "copy", "freeze"].includes(command) ||
+  (!out && command !== "freeze") ||
   !process.env.DATABASE_URL
 )
   throw Error(
-    "Usage: DATABASE_URL=... node scripts/benchmark-v1.mjs pool OUT [LIMIT [ALGORITHM,...]] | latency OUT [REPEATS [ALGORITHM,...]] | select OUT [SIZE] | copy TARGET_DATABASE_URL",
+    "Usage: DATABASE_URL=... [SEMANTIC_MODELS=qwen,bge] node scripts/benchmark-v1.mjs pool OUT [LIMIT [VARIANT,...]] | latency OUT [REPEATS [VARIANT,...]] | check RUNS | select OUT [SIZE] | copy TARGET_DATABASE_URL | freeze",
   );
 const { points } = await loadBenchmark();
 const { createPool } = await source("db/src/index.ts");
 const db = createPool(process.env.DATABASE_URL);
 
-// The MCP tools over the matchers of `database`, as the server offers them, and their names.
+// The encoders to compare: SEMANTIC_MODELS, or SEMANTIC_MODEL alone.
+const encoders = (
+  process.env.SEMANTIC_MODELS ||
+  process.env.SEMANTIC_MODEL ||
+  ""
+)
+  .split(",")
+  .map((name) => name.trim())
+  .filter(Boolean);
+
+// The MCP tool over every variant of the matchers on `database` (createVariants of the registry):
+// one server and client per set of matchers, as a server runs one encoder.
 async function connect(database, cacheMs) {
   const require = createRequire(path.join(matcher, "mcp-server/package.json"));
   const { Client } = require("@modelcontextprotocol/client");
   const { InMemoryTransport } = require("@modelcontextprotocol/server");
-  const { createApproaches, createFusions } = await source(
-    "approaches/src/registry.ts",
-  );
+  const { createVariants } = await source("approaches/src/registry.ts");
   const { createDocumentStore } = await source("db/src/index.ts");
   const { createDownloader } = await source("download/src/downloader.ts");
   const { createMatchService } = await source("mcp-server/src/match.ts");
   const { buildServer } = await source("mcp-server/src/server.ts");
-  const approaches = createApproaches({
-    db: database,
-    downloader: createDownloader(),
-  });
-  const matchers = [...approaches, ...createFusions(approaches)];
-  const client = new Client({ name: "benchmark-v1", version: "1" });
-  const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
-  await buildServer(
-    createMatchService(matchers, createDocumentStore(database), cacheMs),
-  ).connect(serverSide);
-  await client.connect(clientSide);
-  return { client, algorithms: matchers.map(({ name }) => name) };
+  const { sets, variants } = createVariants(
+    { db: database, downloader: createDownloader() },
+    encoders,
+  );
+  const clients = [];
+  for (const matchers of sets) {
+    const client = new Client({ name: "benchmark-v1", version: "1" });
+    const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
+    await buildServer(
+      createMatchService(matchers, createDocumentStore(database), cacheMs),
+    ).connect(serverSide);
+    await client.connect(clientSide);
+    clients.push(client);
+  }
+  return {
+    variants: variants.map((v) => ({ ...v, client: clients[v.set] })),
+    close: () => Promise.all(clients.map((client) => client.close())),
+  };
 }
 
-// A result of the AI summary approach belongs to its encoder: one variant per model.
-const variant = (algorithm) =>
-  algorithm === "ai_summary"
-    ? `ai_summary-${process.env.SEMANTIC_MODEL}`
-    : algorithm;
+// The variants named on the command line, by variant or by algorithm; all of them for none.
+const chosen = (variants, names) =>
+  names
+    ? variants.filter(
+        ({ name, algorithm }) =>
+          names.includes(name) || names.includes(algorithm),
+      )
+    : variants;
 
 // match_journey for one point. An approach without an index in this database answers
 // NOT_AVAILABLE: undefined then, so the caller leaves it out.
@@ -96,96 +114,161 @@ async function match(client, point, algorithm, limit) {
   console.log(`${algorithm}: ${error.message}`);
 }
 
-// The first LIMIT results of every matcher, or of the named ones, for every
-// point, one file each, as `pnpm evaluate` reads them: OUT/<variant>/<point id>.json.
+// The first LIMIT results of every variant, or of the named ones, for every point, one file
+// each, as `pnpm evaluate` reads them: OUT/<variant>/<point id>.json.
 async function pool(limit, names) {
-  const { client, algorithms } = await connect(db);
-  for (const algorithm of algorithms) {
-    if (names && !names.includes(algorithm)) continue;
+  const { variants, close } = await connect(db);
+  for (const { name, algorithm, client } of chosen(variants, names)) {
     for (const point of points) {
       const answer = await match(client, point, algorithm, limit);
       if (!answer) break;
-      if (answer.degraded)
-        throw Error(`${point.id}/${algorithm}: degraded result`);
+      if (answer.degraded) throw Error(`${point.id}/${name}: degraded result`);
       const results = answer.results.map(({ rank, source_id, title }) => ({
         rank,
         source_id,
         title,
       }));
       await write(
-        path.join(out, variant(algorithm), `${point.id}.json`),
+        path.join(out, name, `${point.id}.json`),
         `${JSON.stringify({ algorithm, results }, null, 2)}\n`,
       );
     }
   }
-  await client.close();
+  await close();
+}
+
+// Whether this database gives the first 10 of RUNS/<variant>/<point id>.json, as `pool` writes them,
+// for every variant it has an index of: the check of a snapshot that was built, cloned or got a
+// new index. A variant without an index here is named and left out. A list that differs, or a
+// variant with an index and no stored list to compare, sets the exit code.
+async function check(runs) {
+  const { variants, close } = await connect(db);
+  let compared = 0;
+  for (const { name, algorithm, client } of variants) {
+    const differ = [];
+    let equal = 0;
+    let unstored = 0;
+    let available = true;
+    for (const point of points) {
+      const answer = await match(client, point, algorithm, 10);
+      if (!answer) {
+        available = false;
+        break;
+      }
+      const results = answer.results.map(({ rank, source_id, title }) => ({
+        rank,
+        source_id,
+        title,
+      }));
+      const stored = await readFile(
+        path.join(runs, name, `${point.id}.json`),
+        "utf8",
+      ).catch(() => undefined);
+      if (stored === undefined) unstored++;
+      else if (
+        stored === `${JSON.stringify({ algorithm, results }, null, 2)}\n`
+      )
+        equal++;
+      else differ.push(point.id);
+    }
+    if (!available) {
+      console.log(`${name}: no index in this database`);
+      continue;
+    }
+    console.log(
+      `${name}: ${equal} of ${points.length} lists as stored${differ.length ? `; different: ${differ.join(", ")}` : ""}${unstored ? `; ${unstored} not stored` : ""}`,
+    );
+    compared += equal + differ.length;
+    if (differ.length > 0 || equal + differ.length === 0) process.exitCode = 1;
+  }
+  await close();
+  if (compared === 0) {
+    console.log(`No list compared: is ${runs} the folder of the lists?`);
+    process.exitCode = 1;
+  }
 }
 
 // The statement timeout of the MCP server (SEARCH_TIMEOUT_MS in mcp-server/src/main.ts).
 const SEARCH_TIMEOUT_MS = 10_000;
 
-// How long match_journey takes for every matcher, or the named ones, on this database: the round
-// trip of the MCP tool with the server's statement timeout and without its answer cache. One
-// pass over the points that is not timed, except for its first call, then REPEATS timed ones. A
-// degraded answer (a search over the timeout) counts with its time. Writes
-// OUT/latency-<database>.json; a variant measured earlier and not now stays in that file.
+// How long match_journey takes for every variant on this database: the round trip of the MCP
+// tool with the server's statement timeout and without its answer cache. One pass over the
+// points that is not timed, except for the first call of each variant, then REPEATS timed ones.
+// Within a pass every point is asked of every variant, in an order that turns with each call, so
+// a slower or faster stretch of the machine falls on all variants alike. A variant without an
+// index here is left out; a degraded answer (a search over the timeout) counts with its time.
+// Writes OUT/latency-<database>.json, one session of every variant; named variants are only
+// printed, as a file must not mix sessions.
 async function latency(repeats, names) {
   const timed = createPool(process.env.DATABASE_URL, SEARCH_TIMEOUT_MS);
   const round = (ms) => Math.round(ms * 10) / 10;
   try {
-    const { client, algorithms } = await connect(timed, 0);
+    const { variants, close } = await connect(timed, 0);
     const { rows } = await timed.query(
       "SELECT current_database() AS name, (SELECT count(*)::int FROM documents) AS documents",
     );
     const [{ name: database, documents }] = rows;
-    const file = path.join(out, `latency-${database}.json`);
-    const report = await readFile(file, "utf8").then(JSON.parse, () => ({
-      database,
-      variants: {},
-    }));
-    const measured = {};
-    for (const algorithm of algorithms) {
-      if (names && !names.includes(algorithm)) continue;
-      // What the times depend on, kept with each variant: they are not all measured on one day.
-      const conditions = {
-        measured_at: new Date().toISOString(),
-        documents,
-        cpu: os.cpus()[0]?.model,
-        cores: os.cpus().length,
-        memory_gb: Math.round(os.totalmem() / 2 ** 30),
-        load_average: os.loadavg().map((load) => Math.round(load * 100) / 100),
-        node: process.version,
-        statement_timeout_ms: SEARCH_TIMEOUT_MS,
-        points: points.length,
-        repeats,
-      };
-      const times = new Map(points.map(({ id }) => [id, []]));
-      let degraded = 0;
-      let available = true;
-      let first;
-      for (let pass = 0; pass <= repeats && available; pass++) {
-        for (const point of points) {
-          await timeline(point.journey);
+    // What the times depend on: kept with the file and with each variant.
+    const conditions = {
+      measured_at: new Date().toISOString(),
+      documents,
+      cpu: os.cpus()[0]?.model,
+      cores: os.cpus().length,
+      memory_gb: Math.round(os.totalmem() / 2 ** 30),
+      load_average: os.loadavg().map((load) => Math.round(load * 100) / 100),
+      node: process.version,
+      statement_timeout_ms: SEARCH_TIMEOUT_MS,
+      points: points.length,
+      repeats,
+      order: "turns with each call",
+    };
+    let active = chosen(variants, names);
+    const times = new Map(
+      active.map(({ name }) => [
+        name,
+        new Map(points.map(({ id }) => [id, []])),
+      ]),
+    );
+    const first = new Map();
+    const degraded = new Map(active.map(({ name }) => [name, 0]));
+    let call = 0;
+    for (let pass = 0; pass <= repeats; pass++) {
+      for (const point of points) {
+        await timeline(point.journey);
+        const shift = call++ % active.length;
+        for (const variant of [
+          ...active.slice(shift),
+          ...active.slice(0, shift),
+        ]) {
           const start = performance.now();
-          const answer = await match(client, point, algorithm, 10);
+          const answer = await match(
+            variant.client,
+            point,
+            variant.algorithm,
+            10,
+          );
           const ms = performance.now() - start;
           if (!answer) {
-            available = false;
-            break;
+            active = active.filter((other) => other !== variant);
+            continue;
           }
-          first ??= ms;
+          if (!first.has(variant.name)) first.set(variant.name, ms);
           if (pass === 0) continue;
-          if (answer.degraded) degraded++;
-          times.get(point.id).push(ms);
+          if (answer.degraded)
+            degraded.set(variant.name, degraded.get(variant.name) + 1);
+          times.get(variant.name).get(point.id).push(ms);
         }
       }
-      if (!available) continue;
-      const all = [...times.values()].flat().sort((a, b) => a - b);
+    }
+    await close();
+    const measured = {};
+    for (const { name } of active) {
+      const all = [...times.get(name).values()].flat().sort((a, b) => a - b);
       const percentile = (p) => round(all[Math.ceil(p * all.length) - 1]);
-      measured[variant(algorithm)] = {
+      measured[name] = {
         calls: all.length,
-        degraded,
-        first_call_ms: round(first),
+        degraded: degraded.get(name),
+        first_call_ms: round(first.get(name)),
         p50_ms: percentile(0.5),
         p95_ms: percentile(0.95),
         mean_ms: round(all.reduce((sum, ms) => sum + ms, 0) / all.length),
@@ -193,16 +276,13 @@ async function latency(repeats, names) {
         conditions,
         // The median of each point, to see which journeys are slow.
         median_ms: Object.fromEntries(
-          [...times].map(([id, ms]) => [
+          [...times.get(name)].map(([id, ms]) => [
             id,
             round(ms.sort((a, b) => a - b)[Math.floor(ms.length / 2)]),
           ]),
         ),
       };
     }
-    await client.close();
-    report.variants = { ...report.variants, ...measured };
-    await write(file, `${JSON.stringify(report, null, 2)}\n`);
     console.log(`${documents} documents in ${database}`);
     console.table(
       Object.fromEntries(
@@ -214,6 +294,18 @@ async function latency(repeats, names) {
         ),
       ),
     );
+    if (names) {
+      console.log(
+        "Named variants are only printed: a latency file holds one session of every variant.",
+      );
+      return;
+    }
+    const file = path.join(out, `latency-${database}.json`);
+    await write(
+      file,
+      `${JSON.stringify({ database, measured_to: new Date().toISOString(), variants: measured }, null, 2)}\n`,
+    );
+    console.log(`written to ${file}`);
   } finally {
     await timed.end();
   }
@@ -307,10 +399,13 @@ const VERSION = `date_trunc('milliseconds', greatest(d.changed_at,
   (SELECT r.read_at FROM transcripts r WHERE r.document_id = d.id AND r.status <> 'failed')))`;
 
 // Copies the documents of corpus.tsv into the empty database TARGET (db/init
-// applied), with their transcripts, and the full texts and embeddings the
-// indexes hold of their current version; any other document gets a skipped full
-// text row, so no indexer downloads anything for it. `make index` and
-// `make index-ai` with DATABASE_URL=TARGET then build the rest of the indexes.
+// applied), with their transcripts and what the indexes hold of their current
+// version: the full texts, the graph index and the embeddings of every encoder of
+// models.json. Any other document gets a skipped full text row, so no indexer
+// downloads anything for it. The source is the full database, while its documents
+// still equal corpus.tsv, or a snapshot. From a snapshot the copy is complete: only
+// the keyword index is built after it, and nothing is asked of PubTator3 or an
+// encoder (research/benchmark-dataset.md).
 async function copy(target) {
   const expected = (await readFile(corpusFile, "utf8"))
     .trim()
@@ -321,6 +416,10 @@ async function copy(target) {
   try {
     const { createSchema } = await source("algorithms/keyword/src/schema.ts");
     await createSchema(into);
+    const { ensureGraphSchema } = await source(
+      "algorithms/graph/src/schema.ts",
+    );
+    await ensureGraphSchema(into);
     const current = `document_changed_at = (SELECT ${VERSION} FROM documents d WHERE d.id = t.document_id)`;
     const tables = [
       ["documents", "id = ANY($1)"],
@@ -329,23 +428,42 @@ async function copy(target) {
         "keyword.full_texts",
         `document_id = ANY($1) AND status <> 'failed' AND ${current}`,
       ],
+      // As the source has the papers, with a retry that is due: the graph indexer would ask
+      // PubTator3 for those again and could get other annotations than were graded.
+      ["graph.documents", `document_id = ANY($1) AND ${current}`],
     ];
-    // The embeddings of the AI summary approach, so that only documents
-    // without one are encoded again; the table as its indexer creates it.
-    const { rows: models } = await db.query(
-      `SELECT 'ai_summary.' || table_name AS name FROM information_schema.tables
-        WHERE table_schema = 'ai_summary' AND table_name <> 'ready'`,
+    // The embeddings of every encoder of models.json that the source has an index of, so that
+    // only documents without one are encoded again; the table as its indexer creates it.
+    const { configuration, indexTable } = await source(
+      "algorithms/ai-summary/src/encoder.ts",
     );
-    for (const { name } of models) {
+    const catalog = await json(
+      path.join(matcher, "algorithms/ai-summary/models.json"),
+    );
+    const embeddings = [];
+    const { rows: marked } = await db.query(
+      "SELECT to_regclass('ai_summary.ready') IS NOT NULL AS exists",
+    );
+    for (const model of Object.keys(catalog.encoders.models)) {
+      const name = indexTable(model);
+      const { rows } = await db.query(
+        `SELECT to_regclass($1) IS NOT NULL AS indexed, ${marked[0].exists ? "EXISTS (SELECT FROM ai_summary.ready WHERE index_table = $1)" : "false"} AS ready`,
+        [name],
+      );
+      if (!rows[0].indexed) {
+        console.log(`${model}: no index in the source`);
+        continue;
+      }
       await into.query(`
         CREATE SCHEMA IF NOT EXISTS ai_summary;
         CREATE TABLE IF NOT EXISTS ai_summary.ready (index_table text PRIMARY KEY);
         CREATE TABLE IF NOT EXISTS ${name} (
           document_id text PRIMARY KEY REFERENCES public.documents(id) ON DELETE CASCADE,
           document_changed_at timestamptz NOT NULL,
-          embedding vector(1024)
+          embedding vector(${configuration(model).dimensions})
         )`);
       tables.push([name, `document_id = ANY($1) AND ${current}`]);
+      embeddings.push({ model, name, ready: rows[0].ready });
     }
     for (const [table, where] of tables) {
       const { rows } = await into.query(
@@ -372,17 +490,52 @@ async function copy(target) {
        SELECT d.id, ${VERSION}, 'skipped', 'not read in the snapshot', 0, '', now() FROM documents d
         WHERE NOT EXISTS (SELECT 1 FROM keyword.full_texts f WHERE f.document_id = d.id)`,
     );
+    await into.query("REFRESH MATERIALIZED VIEW graph.concept_names");
     const copied = await corpusLines(into, ids);
     if (copied.join("\n") !== expected.join("\n"))
       throw Error("The copied documents differ from corpus.tsv");
     console.log(`${copied.length} documents copied, all as in corpus.tsv`);
+    // What is complete needs no indexer: an encoder index is ready when the source's was and
+    // every document has a current embedding; the graph index when every document has a row.
+    const { rows: graph } = await into.query(
+      "SELECT count(*)::int AS rows FROM graph.documents",
+    );
+    console.log(
+      `graph: ${graph[0].rows} of ${ids.length} documents${graph[0].rows < ids.length ? ", the rest with make index APPROACHES=graph, which asks PubTator3" : ""}`,
+    );
+    for (const { model, name, ready } of embeddings) {
+      const { rows } = await into.query(
+        `SELECT count(*)::int AS vectors FROM ${name} WHERE embedding IS NOT NULL`,
+      );
+      const complete = ready && rows[0].vectors === ids.length;
+      if (complete)
+        await into.query(
+          "INSERT INTO ai_summary.ready VALUES ($1) ON CONFLICT DO NOTHING",
+          [name],
+        );
+      console.log(
+        `${model}: ${rows[0].vectors} of ${ids.length} embeddings${complete ? ", ready" : ", the rest with make index-ai"}`,
+      );
+    }
   } finally {
     await into.end();
   }
 }
 
+// Makes this database read-only for every new session, as a snapshot must stay. One run that
+// adds an index has `options=-c default_transaction_read_only=off` in its own DATABASE_URL.
+async function freeze() {
+  const { rows } = await db.query(
+    "SELECT format('ALTER DATABASE %I SET default_transaction_read_only = on', current_database()) AS statement, current_database() AS name",
+  );
+  await db.query(rows[0].statement);
+  console.log(`${rows[0].name} is read-only for every new session`);
+}
+
 try {
   if (command === "copy") await copy(out);
+  else if (command === "freeze") await freeze();
+  else if (command === "check") await check(out);
   else if (command === "pool")
     await pool(Number(count ?? 10), only?.split(","));
   else if (command === "latency")
