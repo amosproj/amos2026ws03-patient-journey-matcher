@@ -3,7 +3,13 @@ import path from "node:path";
 import { loadBenchmark } from "./benchmark.ts";
 import { compare, type Metric, TESTED } from "./compare.ts";
 import { loadRun } from "./runs.ts";
-import { gradedBy, judgeFlags, loadVotes } from "./votes.ts";
+import {
+  gradedBy,
+  judgeFlags,
+  loadRulings,
+  loadVotes,
+  withLaterGrades,
+} from "./votes.ts";
 
 const args = process.argv.slice(2);
 const option = (name: string) => {
@@ -12,13 +18,24 @@ const option = (name: string) => {
 };
 const jsonFile = option("--json");
 const benchmarkFile = option("--benchmark");
-const votesFile = option("--votes");
+const rulingsFile = option("--rulings");
+const votesFiles: string[] = [];
+for (let file = option("--votes"); file; file = option("--votes"))
+  votesFiles.push(file);
+const [votesFile] = votesFiles;
 const juryFirst = args.includes("--jury-first");
 if (juryFirst) args.splice(args.indexOf("--jury-first"), 1);
 const [runsDir, ...chosen] = args;
-if (runsDir === undefined) {
+// One votes file is one judge alone; three are the jury again, for what it never saw.
+const laterJury = votesFiles.length === 3;
+if (
+  runsDir === undefined ||
+  ![0, 1, 3].includes(votesFiles.length) ||
+  (laterJury && juryFirst) ||
+  (rulingsFile !== undefined && !laterJury)
+) {
   console.error(
-    "Usage: pnpm compare <runs-dir> [variant...] [--votes FILE [--jury-first]] [--json FILE] [--benchmark FILE]",
+    "Usage: pnpm compare <runs-dir> [variant...] [--votes FILE [--jury-first]] [--votes A --votes B --votes C [--rulings FILE]] [--json FILE] [--benchmark FILE]",
   );
   console.error(
     "<runs-dir> holds one folder per variant, each with one match_journey result per point;",
@@ -31,6 +48,12 @@ if (runsDir === undefined) {
   );
   console.error(
     "with --jury-first a source the judge graded in the jury keeps the vote it gave there.",
+  );
+  console.error(
+    "With the votes files of all three judges the jury's grades count, and a source the jury never",
+  );
+  console.error(
+    "saw gets its grade by the rule of the jury; --rulings FILE holds what the fourth judge decided.",
   );
   process.exit(2);
 }
@@ -51,18 +74,26 @@ const runs = new Map<string, Map<string, string[]>>();
 for (const name of names) {
   runs.set(name, await loadRun(path.join(base, name), pointIds));
 }
-// The jury's grades, or those of one judge alone, which can cover variants the jury never saw.
+// The jury's grades, or those of one judge alone, which can cover variants the jury never saw,
+// or the jury's grades with those its three judges gave later to what it never saw.
+const votes = await Promise.all(
+  votesFiles.map((file) => loadVotes(path.resolve(cwd, file))),
+);
 const result = compare(
-  votesFile === undefined
-    ? benchmark
-    : gradedBy(
+  laterJury
+    ? withLaterGrades(
         benchmark,
-        await loadVotes(path.resolve(cwd, votesFile)),
-        juryFirst,
-      ),
+        votes,
+        rulingsFile === undefined
+          ? undefined
+          : await loadRulings(path.resolve(cwd, rulingsFile)),
+      )
+    : votesFile === undefined
+      ? benchmark
+      : gradedBy(benchmark, votes[0], juryFirst),
   runs,
 );
-const oneJudge = votesFile !== undefined;
+const oneJudge = votesFiles.length === 1;
 
 const number = (value: number) => value.toFixed(3);
 const signed = (value: number) =>
@@ -76,7 +107,7 @@ function table(title: string, head: string[], rows: (string | number)[][]) {
 }
 
 console.log(
-  `${result.points} points of ${result.journeys} journeys, graded by ${result.judges.join(", ")}${oneJudge ? " alone" : ""}`,
+  `${result.points} points of ${result.journeys} journeys, graded by ${result.judges.join(", ")}${oneJudge ? " alone" : ""}${laterJury ? ", with their later grades for the sources the jury never saw" : ""}`,
 );
 table(
   "Scores",

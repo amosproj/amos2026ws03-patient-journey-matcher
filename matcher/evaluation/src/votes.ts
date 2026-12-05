@@ -3,7 +3,8 @@ import { z } from "zod";
 import type { Benchmark } from "./benchmark.ts";
 
 // The grades of one judge of the benchmark's jury alone. Such a file can cover sources the jury
-// never saw, so a variant that came after the jury can still be compared, by this one judge
+// never saw, so a variant that came after the jury can still be compared: by this one judge, or
+// by the rule of the jury once all three of its judges have such a file
 // (research/approach-comparison.md).
 
 /** What a judge marks at a source before it grades it (benchmark/v1/judge-prompt.md). */
@@ -13,6 +14,33 @@ export const judgeFlags = [
   "lab_only",
   "insufficient",
 ] as const;
+
+type Vote = { grade: number; flags: readonly string[] };
+
+/**
+ * A vote that breaks a rule of the scale: a grade above 0 for a source the judge itself flagged
+ * as about another disease, or above 1 for lab research or a vague abstract.
+ */
+export function breaksScale({ grade, flags }: Vote): boolean {
+  return (
+    (flags.includes("wrong_disease_or_population") && grade > 0) ||
+    ((flags.includes("lab_only") || flags.includes("insufficient")) &&
+      grade > 1)
+  );
+}
+
+/**
+ * The rule of the jury: three votes within one grade of each other, none of them breaking the
+ * scale, give their median. Any other three go to the fourth judge: undefined.
+ */
+export function juryGrade(votes: readonly Vote[]): number | undefined {
+  const sorted = votes.map(({ grade }) => grade).sort((a, b) => a - b);
+  return sorted.length === 3 &&
+    sorted[2] - sorted[0] <= 1 &&
+    !votes.some(breaksScale)
+    ? sorted[1]
+    : undefined;
+}
 
 const share = z.number().min(0).max(1);
 
@@ -82,6 +110,115 @@ export function gradedBy(
           };
         }),
       };
+    }),
+  };
+}
+
+const rulingsSchema = z.object({
+  version: z.literal(1),
+  benchmark: z.literal("v1"),
+  about: z.string().min(1),
+  // Per point, what the fourth judge decided for a source the three judges disputed.
+  points: z.record(
+    z.string().min(1),
+    z.array(
+      z.object({
+        source_id: z.string().min(1),
+        grade: z.number().int().min(0).max(3),
+        adjudicator: z.string().min(1),
+        reason: z.string().min(1),
+      }),
+    ),
+  ),
+});
+
+export type Rulings = z.output<typeof rulingsSchema>;
+
+export async function loadRulings(file: URL | string): Promise<Rulings> {
+  return rulingsSchema.parse(JSON.parse(await readFile(file, "utf8")));
+}
+
+/**
+ * The sources of each point that the jury never saw and its judges graded later, with the vote
+ * of each judge in the order of `files`. A source that only some of them graded is an error.
+ */
+export function laterVotes(
+  { points, agreement }: Pick<Benchmark, "points" | "agreement">,
+  files: readonly Votes[],
+) {
+  const judges = files.map(({ judge }) => judge);
+  if (
+    files.length !== 3 ||
+    new Set(judges).size !== 3 ||
+    judges.some((judge) => agreement && !agreement.judges.includes(judge))
+  )
+    throw new Error(
+      "The later grades of the jury need one votes file of each of its three judges",
+    );
+  return points.map((point) => {
+    const pooled = new Set(point.judgments.map(({ source_id }) => source_id));
+    const later = new Map<string, Votes["points"][string]>();
+    for (const file of files) {
+      for (const vote of file.points[point.id] ?? []) {
+        if (pooled.has(vote.source_id)) continue;
+        later.set(vote.source_id, [...(later.get(vote.source_id) ?? []), vote]);
+      }
+    }
+    return {
+      point,
+      sources: [...later]
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([source_id, votes]) => {
+          if (votes.length !== 3)
+            throw new Error(
+              `${point.id}/${source_id} has the votes of ${votes.length} of the three judges`,
+            );
+          return { source_id, votes, grade: juryGrade(votes) };
+        }),
+    };
+  });
+}
+
+/**
+ * The points of the benchmark with, after the jury's own judgments, one judgment for every
+ * source its three judges graded later: by the rule of the jury, or where they dispute it by
+ * the ruling of the fourth judge. The jury's judgments stay as they are, whatever the judges
+ * said about those sources later. A disputed source without a ruling is an error.
+ */
+export function withLaterGrades(
+  benchmark: Pick<Benchmark, "points" | "agreement">,
+  files: readonly Votes[],
+  rulings?: Rulings,
+) {
+  const judges = files.map(({ judge }) => judge);
+  return {
+    points: laterVotes(benchmark, files).map(({ point, sources }) => {
+      const ruled = new Map(
+        (rulings?.points[point.id] ?? []).map((r) => [r.source_id, r]),
+      );
+      const added = sources.map(({ source_id, votes, grade }, index) => {
+        const ruling = ruled.get(source_id);
+        if (grade === undefined && ruling === undefined)
+          throw new Error(
+            `${point.id}/${source_id} is disputed and has no ruling of the fourth judge`,
+          );
+        return {
+          source_id,
+          grade: grade ?? (ruling?.grade as number),
+          votes: Object.fromEntries(
+            judges.map((judge, i) => [judge, votes[i].grade]),
+          ),
+          ...(grade === undefined
+            ? {
+                adjudicated: true as const,
+                adjudicator: ruling?.adjudicator,
+                reason: ruling?.reason,
+              }
+            : {}),
+          rank: point.judgments.length + index + 1,
+        };
+      });
+      return { ...point, judgments: [...point.judgments, ...added] };
     }),
   };
 }

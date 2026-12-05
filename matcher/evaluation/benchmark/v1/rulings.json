@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "benchmark": "v1",
+  "about": "What the fourth judge decided for the sources of benchmark v1 that came after its jury and that its three judges disputed. How they were made: research/approach-comparison.md.",
+  "points": {
+    "bench-afib-diabetes-kidney-e04": [
+      {
+        "source_id": "pubmed:29882198",
+        "grade": 1,
+        "adjudicator": "gemini-4-neon",
+        "reason": "Right disease, different situation: the study evaluates rivaroxaban for non-valvular atrial fibrillation in CKD, matching the patient's disease and newly started drug, but restricts its cohort to CKD stage 3b-4 rather than the patient's stable CKD stage 3a (eGFR 52, CrCl 54) receiving full-dose therapy."
+      }
+    ],
+    "bench-lupus-nephritis-e13": [
+      {
+        "source_id": "pubmed:27670650",
+        "grade": 1,
+        "adjudicator": "gemini-4-neon",
+        "reason": "Right disease, but generic: judging only the title and abstract, this is a broad overview of general SLE management that mentions belimumab and MMF only in passing and does not address stopping hydroxychloroquine for retinopathy or escalating to belimumab in steroid-dependent post-nephritis SLE."
+      }
+    ],
+    "bench-prostate-surveillance-upgrade-e14": [
+      {
+        "source_id": "pubmed:19281468",
+        "grade": 2,
+        "adjudicator": "claude-opus-5-5",
+        "reason": "Fits the context: the paper reports continence and erectile recovery after bilateral nerve-sparing robotic prostatectomy, an older event (e11) whose effects continue, which rules out a past phase (1), but it says nothing on the focus's tadalafil rehabilitation, pelvic floor training or PSA follow-up, so it is not a 3."
+      }
+    ],
+    "bench-type-one-diabetes-pump-e04": [
+      {
+        "source_id": "pubmed:26740634",
+        "grade": 0,
+        "adjudicator": "claude-opus-5-5",
+        "reason": "Wrong population: the trial enrolled only adolescents (mean age 15.4 years, as the title says) while the patient is a 24-year-old adult, and the scale gives a wrong population a 0 even when disease and therapy match."
+      },
+      {
+        "source_id": "pubmed:27612500",
+        "grade": 0,
+        "adjudicator": "gpt-6.1-sol",
+        "reason": "The wrong-population rule applies because the study evaluates adolescents, whereas the patient is a 24-year-old adult."
+      },
+      {
+        "source_id": "pubmed:31953687",
+        "grade": 0,
+        "adjudicator": "gpt-6.1-sol",
+        "reason": "The wrong-population rule applies because the initiation protocol was evaluated in children aged 7–18, whereas the patient is 24."
+      }
+    ]
+  }
+}
