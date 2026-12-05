@@ -4,6 +4,7 @@ import { patientQuery } from "./query.ts";
 import { rerank } from "./rerank.ts";
 import { defaultTerminology, type Terminology } from "./resolve.ts";
 import { shortlist } from "./retrieval.ts";
+import { MESH_MAJOR, MESH_MINOR, MESH_SUBSTANCE } from "./schema.ts";
 import { queryWeights, settings } from "./settings.ts";
 
 export function createGraphMatcher(
@@ -74,20 +75,45 @@ export function createGraphMatcher(
       trace?.(
         "graph_hits",
         hits.map(
-          ({ row, score, contributions, relation, factors, explanation }) => ({
+          ({
+            row,
+            score,
+            contributions,
+            relation,
+            links,
+            factors,
+            explanation,
+          }) => ({
             documentId: row.document_id,
             score,
             explanation,
             concepts: contributions
               .filter(({ part }) => part > 0)
-              .map(({ concept, part }) => ({
-                label: concept.name,
-                role: concept.role,
-                focus: concept.focus,
-                value: part,
-              }))
+              .map(({ concept, part, inTitle }) => {
+                const flags = concept.ids.reduce(
+                  (flags, id) => flags | (row.mesh[id] ?? 0),
+                  0,
+                );
+                const evidence = [
+                  ...(inTitle ? ["title"] : []),
+                  ...(flags & MESH_MAJOR
+                    ? ["main_topic"]
+                    : flags & MESH_MINOR
+                      ? ["topic"]
+                      : []),
+                  ...(flags & MESH_SUBSTANCE ? ["substance"] : []),
+                ];
+                return {
+                  label: concept.name,
+                  role: concept.role,
+                  focus: concept.focus,
+                  value: part,
+                  evidence: evidence.length ? evidence : ["annotation"],
+                };
+              })
               .sort((a, b) => b.value - a.value),
             relation,
+            links,
             factors: factors.filter(({ value }) => value !== 1),
           }),
         ),

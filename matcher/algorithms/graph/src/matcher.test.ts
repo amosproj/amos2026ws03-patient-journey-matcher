@@ -294,16 +294,38 @@ test("a guideline outranks a case report on the same concepts", async () => {
 
 test("PubTator3 linking the patient's drug to his diagnosis adds weight", async () => {
   const same = { [cancer]: 1, [olaparib]: 1 };
-  const hits = await rank([
-    { id: "mention", evidence: same },
-    {
-      id: "linked",
-      evidence: same,
-      relations: [{ subject: olaparib, predicate: "treats", object: cancer }],
-    },
-  ]);
+  const trace = vi.fn();
+  const hits = await rank(
+    [
+      { id: "mention", evidence: same },
+      {
+        id: "linked",
+        evidence: same,
+        relations: [{ subject: olaparib, predicate: "treats", object: cancer }],
+      },
+    ],
+    onOlaparib,
+    { trace },
+  );
   expect(order(hits)).toEqual(["linked", "mention"]);
   expect(hits[0].explanation).toContain("links the patient's drug");
+  expect(trace).toHaveBeenCalledWith(
+    "graph_hits",
+    expect.arrayContaining([
+      expect.objectContaining({
+        documentId: "linked",
+        links: [
+          {
+            treatment: "olaparib",
+            condition: "Prostatic Neoplasms",
+            kind: "source",
+            value: expect.any(Number),
+          },
+        ],
+      }),
+      expect.objectContaining({ documentId: "mention", links: [] }),
+    ]),
+  );
 });
 
 test("ties go to the older paper, then by ID", async () => {
@@ -358,7 +380,13 @@ test("without cancer, a paper about another disease ranks lower", async () => {
 
 test("tuning sets ranking constants within range; the trace includes how each graph hit scored", async () => {
   const steps: [string, unknown][] = [];
-  const db = database([{ id: "a", evidence: { [cancer]: 1 } }]);
+  const db = database([
+    {
+      id: "a",
+      evidence: { [cancer]: 1, [olaparib]: 0.4 },
+      mesh: { [cancer]: MESH_MAJOR },
+    },
+  ]);
   const matcher = createGraphMatcher(db);
   await matcher.match(onOlaparib, {
     limit: 1,
@@ -372,8 +400,13 @@ test("tuning sets ranking constants within range; the trace includes how each gr
       score: expect.any(Number),
       concepts: [
         expect.objectContaining({
+          label: "olaparib",
+          evidence: ["annotation"],
+        }),
+        expect.objectContaining({
           label: "Prostatic Neoplasms",
           value: expect.any(Number),
+          evidence: ["main_topic"],
         }),
       ],
     },
