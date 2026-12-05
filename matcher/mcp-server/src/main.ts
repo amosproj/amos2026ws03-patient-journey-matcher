@@ -13,6 +13,7 @@ import {
 import { createDownloader } from "@matcher/download";
 import { explain, explainSource } from "./explain.ts";
 import { createMcpHttpServer } from "./http.ts";
+import { explainKeyword } from "./keyword-explain.ts";
 import { createMatchService } from "./match.ts";
 import { explainSemantic } from "./semantic-explain.ts";
 import { createDocumentSummarizer } from "./summaries.ts";
@@ -31,18 +32,16 @@ const approaches = createApproaches({
 // of the match, `node src/main.ts get_source` the one `get_source` request; both without a
 // server. The debug UI runs them (debug/README.md).
 const command = process.argv[2];
-const once =
-  command === "explain" ||
-  command === "get_source" ||
-  command === "semantic_explain";
+const evidence =
+  command === "semantic_explain" || command === "keyword_explain";
+const once = command === "explain" || command === "get_source" || evidence;
 // Such a command has no next request that could get a summary written after its answer: it
 // waits for the summaries, as long as the debug UI allows (MATCH_TIMEOUT in debug/matching.py),
 // and ends one that is still being written.
 const ONCE_SUMMARY_WAIT_MS = 180_000;
 const answered = new AbortController();
 // Without a generator the server writes no summaries.
-const generator =
-  command === "semantic_explain" ? undefined : createAbstractGenerator();
+const generator = evidence ? undefined : createAbstractGenerator();
 const service = createMatchService(
   [...approaches, ...createFusions(approaches)],
   createDocumentStore(pool),
@@ -70,7 +69,9 @@ if (once) {
               process.env.SEMANTIC_MODEL ?? "",
               request,
             )
-          : await explainSource(service, request);
+          : command === "keyword_explain"
+            ? await explainKeyword(pool, request)
+            : await explainSource(service, request);
     console.log(JSON.stringify(answer));
   } finally {
     answered.abort();
