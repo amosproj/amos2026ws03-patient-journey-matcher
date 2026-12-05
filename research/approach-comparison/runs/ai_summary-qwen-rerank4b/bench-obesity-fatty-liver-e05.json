@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:38813830",
+      "title": "Role of lifestyle and glucagon-like peptide-1 receptor agonists for weight loss in obesity, type 2 diabetes and steatotic liver diseases"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:41109700",
+      "title": "Current and Future Implications of Weight Loss Drugs on Liver Disease"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:36549643",
+      "title": "Effect of semaglutide on fatty liver disease biomarkers in patients with diabetes and obesity"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:39223865",
+      "title": "Beneficial effect of oral semaglutide for type 2 diabetes mellitus in patients with metabolic dysfunction-associated steatotic liver disease: A prospective, multicentre, observational study"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:42805503",
+      "title": "EASL-EASD-EASO guidance on the use of resmetirom and semaglutide as MASH-targeted therapy"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:40736113",
+      "title": "Glucagon-Like Peptide-1 Receptor Agonists Improve MASH and Liver Fibrosis: A Meta-Analysis of Randomised Controlled Trials"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:42273973",
+      "title": "Clinical evidence of semaglutide for metabolic dysfunction-associated steatotic liver disease (MASLD): An updated meta-analysis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:40072011",
+      "title": "Therapeutic Potential of GLP-1 Receptor Agonists in Metabolic Associated Steatotic Liver Disease"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:41201884",
+      "title": "Semaglutide therapy for metabolic dysfunction-associated steatohepatitis: November 2025 updates to AASLD Practice Guidance"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:39412509",
+      "title": "Semaglutide 2.4 mg in Participants With Metabolic Dysfunction-Associated Steatohepatitis: Baseline Characteristics and Design of the Phase 3 ESSENCE Trial"
+    }
+  ]
+}

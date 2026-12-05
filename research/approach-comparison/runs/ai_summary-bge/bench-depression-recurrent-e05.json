@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:10221639",
+      "title": "A pilot study of mirtazapine in post-traumatic stress disorder"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:11106136",
+      "title": "Sertraline versus paroxetine in major depression: clinical outcome after six months of continuous therapy"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:16554525",
+      "title": "Bupropion-SR, sertraline, or venlafaxine-XR after failure of SSRIs for depression"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:38019131",
+      "title": "Sertraline with desvenlafaxine and sertraline with mirtazapine as treatment initiation in MDD patients with moderate to severe depression and effect on inflammatory markers"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:40616802",
+      "title": "Antidepressant Therapy and Depression Disorder"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:26115513",
+      "title": "COMBINED MIRTAZAPINE AND SSRI TREATMENT OF PTSD: A PLACEBO-CONTROLLED TRIAL"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:16816220",
+      "title": "A comparison of mirtazapine and nortriptyline following two consecutive failed medication treatments for depressed outpatients: a STAR*D report"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:11816867",
+      "title": "Efficacy of mirtazapine for prevention of depressive relapse: a placebo-controlled double-blind trial of recently remitted high-risk patients"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:21764118",
+      "title": "Sertraline or mirtazapine for depression in dementia (HTA-SADD): a randomised, multicentre, double-blind, placebo-controlled trial"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:20393946",
+      "title": "Sertraline versus other antidepressive agents for depression"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:29514612",
+      "title": "Belimumab and low-doses of mycophenolate mofetil as induction therapy of class IV lupus nephritis: case series and literature review"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:24014569",
+      "title": "Successful treatment of a mycophenolate mofetil-refractory proliferative lupus nephritis with Belimumab in a 19-year-old woman"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:31974366",
+      "title": "Lupus nephritis"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:30738732",
+      "title": "[Lupus nephritis]"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:26471017",
+      "title": "Lupus nephritis: an update"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:36063165",
+      "title": "[Lupus nephritis]"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:34544103",
+      "title": "Voclosporin (Lupkynis) for lupus nephritis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:26364748",
+      "title": "Mycophenolate mofetil for lupus nephritis: an update"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:30342482",
+      "title": "Efficacy of Belimumab for active lupus nephritis in a young Hispanic woman intolerant to standard treatment: a case report"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:15803928",
+      "title": "Lupus nephritis: induction therapy"
+    }
+  ]
+}

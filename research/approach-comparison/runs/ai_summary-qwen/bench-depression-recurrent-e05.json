@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:12411239",
+      "title": "Mirtazapine for PTSD nightmares"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:30344142",
+      "title": "Sleep-related eating disorder with mirtazapine"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:10221639",
+      "title": "A pilot study of mirtazapine in post-traumatic stress disorder"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:14658972",
+      "title": "Comparative effects of mirtazapine and fluoxetine on sleep physiology measures in patients with major depression and insomnia"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:40616802",
+      "title": "Antidepressant Therapy and Depression Disorder"
+    },
+    {
+      "rank": 6,
+      "source_id": "zenodo:14823074",
+      "title": "Mirtazapine in Primary Insomnia: Case report and Literature review"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:16816220",
+      "title": "A comparison of mirtazapine and nortriptyline following two consecutive failed medication treatments for depressed outpatients: a STAR*D report"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:26115513",
+      "title": "COMBINED MIRTAZAPINE AND SSRI TREATMENT OF PTSD: A PLACEBO-CONTROLLED TRIAL"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:10549683",
+      "title": "Zolpidem for persistent insomnia in SSRI-treated depressed patients"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:33152388",
+      "title": "Biological rhythms and chronotherapeutics in depression"
+    }
+  ]
+}

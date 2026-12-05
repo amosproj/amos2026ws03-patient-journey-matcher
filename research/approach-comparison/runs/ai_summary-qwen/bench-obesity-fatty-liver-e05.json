@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:39223865",
+      "title": "Beneficial effect of oral semaglutide for type 2 diabetes mellitus in patients with metabolic dysfunction-associated steatotic liver disease: A prospective, multicentre, observational study"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:39609879",
+      "title": "Similar weight loss with semaglutide regardless of diabetes and cardiometabolic risk parameters in individuals with metabolic dysfunction-associated steatotic liver disease: Post hoc analysis of three randomised controlled trials"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:41201884",
+      "title": "Semaglutide therapy for metabolic dysfunction-associated steatohepatitis: November 2025 updates to AASLD Practice Guidance"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:36549643",
+      "title": "Effect of semaglutide on fatty liver disease biomarkers in patients with diabetes and obesity"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:38474208",
+      "title": "Semaglutide Improves Liver Steatosis and De Novo Lipogenesis Markers in Obese and Type-2-Diabetic Mice with Metabolic-Dysfunction-Associated Steatotic Liver Disease"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:41066034",
+      "title": "Oral semaglutide for weight loss and liver fibrosis in overweight and obesity: A randomized controlled trial"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:38813830",
+      "title": "Role of lifestyle and glucagon-like peptide-1 receptor agonists for weight loss in obesity, type 2 diabetes and steatotic liver diseases"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:40538007",
+      "title": "Mechanism of Semaglutide in MASLD Treatment: Where Is the Master Key?"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:40712645",
+      "title": "Real-World Evidence of the Effect of Adjunctive Semaglutide on Weight Change, Glycemic Control, and Metabolic Dysfunction-Associated Steatotic Liver Disease in People with Type 1 Diabetes"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:38923272",
+      "title": "Efficacy and safety of once-weekly subcutaneous semaglutide on weight loss in patients with overweight or obesity without diabetes mellitus-A systematic review and meta-analysis of randomized controlled trials"
+    }
+  ]
+}

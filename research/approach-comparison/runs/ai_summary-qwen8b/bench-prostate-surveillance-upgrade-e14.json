@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:33663015",
+      "title": "Impact of penile rehabilitation with phosphodiesterase-5 inhibitors on recovery of erectile function in patients undergoing robot-assisted radical prostatectomy: A propensity score-matched analysis"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:23470027",
+      "title": "Long-term evaluation of survival, continence and potency (SCP) outcomes after robot-assisted radical prostatectomy (RARP)"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:39259369",
+      "title": "Clinical efficacy of a rehabilitation management protocol for urinary incontinence after robot-assisted laparoscopic prostatectomy"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:27045264",
+      "title": "Effects of Tadalafil Once-Daily or On-Demand vs Placebo on Return to Baseline Erectile Function After Bilateral Nerve-Sparing Radical Prostatectomy--Results from a Randomized Controlled Trial (REACTT)"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:24169081",
+      "title": "Effects of tadalafil treatment on erectile function recovery following bilateral nerve-sparing radical prostatectomy: a randomised placebo-controlled study (REACTT)"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:24928375",
+      "title": "Predictors of short-term recovery of urinary continence after radical prostatectomy"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:23545628",
+      "title": "Bilateral nerve sparing robotic-assisted radical prostatectomy is associated with faster continence recovery but not with erectile function recovery compared with retropubic open prostatectomy: the need for accurate selection of patients"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:29680952",
+      "title": "Functional outcomes of robot-assisted radical prostatectomy in patients eligible for active surveillance"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:31718600",
+      "title": "Retzius-sparing robot-assisted laparoscopic radical prostatectomy: functional and early oncologic results in aggressive and locally advanced prostate cancer"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:40377582",
+      "title": "[Prediction of erectile dysfunction in patients with localized prostate cancer undergoing radical prosta- tectomy]"
+    }
+  ]
+}

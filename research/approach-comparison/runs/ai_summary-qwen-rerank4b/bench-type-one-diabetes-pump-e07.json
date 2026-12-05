@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:33318067",
+      "title": "Causes of diabetic ketoacidosis among adults with type 1 diabetes mellitus: insulin pump users and non-users"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:16774616",
+      "title": "Hypoglycemia and ketoacidosis with insulin pump therapy in children and adolescents"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:35196382",
+      "title": "Insulin Pump-related Inpatient Admissions in a National Sample of Youth With Type 1 Diabetes"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:32449138",
+      "title": "Management of Diabetic Ketoacidosis in Children and Adolescents with Type 1 Diabetes Mellitus"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:35994106",
+      "title": "Automated insulin delivery systems: from early research to routine care of type 1 diabetes"
+    },
+    {
+      "rank": 6,
+      "source_id": "zenodo:14227078",
+      "title": "Prospective Observational Assessment of the Clinic-Demographic and Outcome Profile of Diabetic Ketoacidosis in Children with Type 1 Diabetes Mellitus"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:35255229",
+      "title": "Automated Insulin Delivery with SGLT2i Combination Therapy in Type 1 Diabetes"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:35099302",
+      "title": "Current Status and Emerging Options for Automated Insulin Delivery Systems"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:40903851",
+      "title": "Early insulin degludec with continuous intravenous insulin infusion in the management of diabetic ketoacidosis: A randomized controlled trial"
+    },
+    {
+      "rank": 10,
+      "source_id": "zenodo:14202465",
+      "title": "Recurrent Diabetic Ketoacidosis in Adolescents with Type 1 Diabetes Mellitus"
+    }
+  ]
+}

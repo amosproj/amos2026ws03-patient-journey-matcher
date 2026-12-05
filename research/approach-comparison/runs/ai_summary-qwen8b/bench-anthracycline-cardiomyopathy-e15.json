@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:39828108",
+      "title": "Sacubitril-valsartan in Cancer therapy-induced heart failure: A systematic review and meta-analysis of functional and hemodynamic parameters"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:34951629",
+      "title": "A systematic review and meta-analysis of beta-blockers and renin-angiotensin system inhibitors for preventing left ventricular dysfunction due to anthracyclines or trastuzumab in patients with breast cancer"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:34579775",
+      "title": "Rationale and design of the PRevention of cArdiac Dysfunction during Adjuvant breast cancer therapy (PRADA II) trial: a randomized, placebo-controlled, multicenter trial"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:34436523",
+      "title": "Cardioprotective Strategy for Patients With Nonmetastatic Breast Cancer Who Are Receiving an Anthracycline-Based Chemotherapy: A Randomized Clinical Trial"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:25410653",
+      "title": "Protective effects of spironolactone against anthracycline-induced cardiomyopathy"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:37414918",
+      "title": "ACEI/ARB and beta-blocker therapies for preventing cardiotoxicity of antineoplastic agents in breast cancer: a systematic review and meta-analysis"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:40834370",
+      "title": "Heart Failure With Reduced Ejection Fraction: Medical Management"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:41870675",
+      "title": "ANSWER-HF: sacubitril-valsartan reduces NT-proBNP in heart failure due to Chagas cardiomyopathy despite no reverse remodeling"
+    },
+    {
+      "rank": 9,
+      "source_id": "zenodo:18961889",
+      "title": "Dilated Cardiomyopathy and Severe Functional Valvular Regurgitation in a Young Adult with Prior Childhood Chemotherapy: Progressive Ventricular Dysfunction Despite Surgical Correction and Optimal Medical Therapy"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:31175052",
+      "title": "Personalized Decision Making in Early Stage Breast Cancer: Applying Clinical Prediction Models for Anthracycline Cardiotoxicity and Breast Cancer Mortality Demonstrates Substantial Heterogeneity of Benefit-Harm Trade-off"
+    }
+  ]
+}

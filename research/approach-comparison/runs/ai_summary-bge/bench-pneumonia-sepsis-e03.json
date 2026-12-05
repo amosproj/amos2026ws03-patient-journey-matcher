@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:16550155",
+      "title": "[Non-infective treatments for septic shock]"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:18444850",
+      "title": "Effect of clarithromycin in patients with sepsis and ventilator-associated pneumonia"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:38051381",
+      "title": "Corticosteroids in sepsis and community-acquired pneumonia"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:38739397",
+      "title": "Mortality of Patients With Sepsis Administered Piperacillin-Tazobactam vs Cefepime"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:28778361",
+      "title": "Antibiotic Dosing in Continuous Renal Replacement Therapy"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:30704260",
+      "title": "Early Use of Norepinephrine in Septic Shock Resuscitation (CENSER). A Randomized Trial"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:35532964",
+      "title": "Comparison of Duration and Empiric Antibiotic Choice of Post-Operative Treatment in Abdominal Sepsis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:14665508",
+      "title": "The effect of vasopressin on gastric perfusion in catecholamine-dependent patients in septic shock"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:36167851",
+      "title": "Evaluation of an Opt-Out Protocol for Antibiotic De-Escalation in Patients With Suspected Sepsis: A Multicenter, Randomized, Controlled Trial"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:28345952",
+      "title": "The Timing of Early Antibiotics and Hospital Mortality in Sepsis"
+    }
+  ]
+}

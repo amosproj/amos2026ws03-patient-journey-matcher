@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:30285104",
+      "title": "Deep Remission With Vedolizumab in Patients With Moderately to Severely Active Ulcerative Colitis: A GEMINI 1 post hoc Analysis"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:31875986",
+      "title": "Efficacy and safety of induction therapy with calcineurin inhibitors followed by vedolizumab maintenance in 71 patients with severe steroid-refractory ulcerative colitis"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:35078235",
+      "title": "A Prospective Trial with Long Term Follow-up of Patients With Severe, Steroid-Resistant Ulcerative Colitis Who Received Induction Therapy With Cyclosporine and Were Maintained With Vedolizumab"
+    },
+    {
+      "rank": 4,
+      "source_id": "zenodo:7773900",
+      "title": "Real-world effectiveness and safety of vedolizumab induction therapy for ulcerative colitis: a prospective nationwide Polish observational study"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:27598742",
+      "title": "Vedolizumab Therapy in Severe Pediatric Inflammatory Bowel Disease"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:30213584",
+      "title": "Efficacy and Safety of Induction Therapy With Calcineurin Inhibitors in Combination With Vedolizumab in Patients With Refractory Ulcerative Colitis"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:25844963",
+      "title": "Vedolizumab for induction and maintenance of remission in ulcerative colitis: a Cochrane systematic review and meta-analysis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:31470005",
+      "title": "Efficacy and Safety of Vedolizumab Subcutaneous Formulation in a Randomized Trial of Patients With Ulcerative Colitis"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:31553834",
+      "title": "Vedolizumab versus Adalimumab for Moderate-to-Severe Ulcerative Colitis"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:34144047",
+      "title": "Histologic Outcomes With Vedolizumab Versus Adalimumab in Ulcerative Colitis: Results From An Efficacy and Safety Study of Vedolizumab Intravenous Compared to Adalimumab Subcutaneous in Participants With Ulcerative Colitis (VARSITY)"
+    }
+  ]
+}

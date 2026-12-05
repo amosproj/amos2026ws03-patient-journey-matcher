@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:34274543",
+      "title": "Eurolupus cyclophosphamide plus repeated pulses of methyl-prednisolone for the induction therapy of class III, IV and V lupus nephritis"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:23754628",
+      "title": "Baseline predictors of systemic lupus erythematosus flares: data from the combined placebo groups in the phase III belimumab trials"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:38890752",
+      "title": "II Brazilian Society of Rheumatology consensus for lupus nephritis diagnosis and treatment"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:38587826",
+      "title": "Systemic Lupus Erythematosus: A Review"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:32984378",
+      "title": "Biologic Sequencing in Systemic Lupus Erythematosus: After Secondary Non-response to Rituximab, Switching to Humanised Anti-CD20 Agent Is More Effective Than Belimumab"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:36752895",
+      "title": "Hydroxychloroquine in children with proliferative lupus nephritis: a randomized clinical trial"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:36058429",
+      "title": "Efficacy and Safety of Belimumab in Patients With Lupus Nephritis: Subgroup Analyses of a Phase 3 Randomized Trial in the East Asian Population"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:39037547",
+      "title": "[EULAR recommendations 2023 on the treatment of systemic lupus erythematosus -Implications for treatment in Germany]"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:36371234",
+      "title": "Efficacy of belimumab combined with rituximab in severe systemic lupus erythematosus: study protocol for the phase 3, multicenter, randomized, open-label Synbiose 2 trial"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:39283640",
+      "title": "Mycophenolate Mofetil and New-Onset Systemic Lupus Erythematosus: A Randomized Clinical Trial"
+    }
+  ]
+}

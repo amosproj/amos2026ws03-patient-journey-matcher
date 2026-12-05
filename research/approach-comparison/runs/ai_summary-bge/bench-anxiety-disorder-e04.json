@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:15274172",
+      "title": "Escitalopram in the treatment of generalized anxiety disorder: double-blind, placebo controlled, flexible-dose study"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:20531128",
+      "title": "Escitalopram for persistent symptoms of generalized anxiety disorder after CBT: a pilot study"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:15982747",
+      "title": "Treatment of generalized anxiety disorder with escitalopram: pooled results from double-blind, placebo-controlled trials"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:16420082",
+      "title": "Safety and efficacy of escitalopram in the long-term treatment of generalized anxiety disorder"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:16316482",
+      "title": "Prevention of relapse in generalized anxiety disorder by escitalopram treatment"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:32857933",
+      "title": "Escitalopram in Adolescents With Generalized Anxiety Disorder: A Double-Blind, Randomized, Placebo-Controlled Study"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:16026227",
+      "title": "Escitalopram in the treatment of generalized anxiety disorder"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:37074330",
+      "title": "A Multicenter Double-Blind, Placebo-Controlled Trial of Escitalopram in Children and Adolescents with Generalized Anxiety Disorder"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:24457590",
+      "title": "Prevention of post-stroke generalized anxiety disorder, using escitalopram or problem-solving therapy"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:24931538",
+      "title": "Generalized anxiety disorder: how to treat, and for how long?"
+    }
+  ]
+}

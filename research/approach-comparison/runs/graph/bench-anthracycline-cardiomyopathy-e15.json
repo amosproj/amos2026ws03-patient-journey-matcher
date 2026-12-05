@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:22987084",
+      "title": "Seven-year follow-up assessment of cardiac function in NSABP B-31, a randomized trial comparing doxorubicin and cyclophosphamide followed by paclitaxel (ACP) with ACP plus trastuzumab as adjuvant therapy for patients with node-positive, human epidermal growth factor receptor 2-positive breast cancer"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:25410653",
+      "title": "Protective effects of spironolactone against anthracycline-induced cardiomyopathy"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:41870675",
+      "title": "ANSWER-HF: sacubitril-valsartan reduces NT-proBNP in heart failure due to Chagas cardiomyopathy despite no reverse remodeling"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:39828108",
+      "title": "Sacubitril-valsartan in Cancer therapy-induced heart failure: A systematic review and meta-analysis of functional and hemodynamic parameters"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:38039515",
+      "title": "Preventing broken hearts in women with breast cancer: a concise review on chemotherapy-mediated cardiotoxicity"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:39510399",
+      "title": "Transforming pediatric heart failure: Efficacy of low-dose sacubitril/valsartan"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:11773300",
+      "title": "Preoperative chemotherapy in patients with operable breast cancer: nine-year results from National Surgical Adjuvant Breast and Bowel Project B-18"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:34436523",
+      "title": "Cardioprotective Strategy for Patients With Nonmetastatic Breast Cancer Who Are Receiving an Anthracycline-Based Chemotherapy: A Randomized Clinical Trial"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:34783839",
+      "title": "Effect of Sacubitril/Valsartan vs Standard Medical Therapies on Plasma NT-proBNP Concentration and Submaximal Exercise Capacity in Patients With Heart Failure and Preserved Ejection Fraction: The PARALLAX Randomized Clinical Trial"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:29876677",
+      "title": "Cardiac Toxicity from Breast Cancer Treatment: Can We Avoid This?"
+    }
+  ]
+}

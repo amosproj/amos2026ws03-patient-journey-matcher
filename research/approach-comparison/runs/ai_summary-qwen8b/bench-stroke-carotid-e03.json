@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:38477243",
+      "title": "[Advisability of carotid endarterectomy in asymptomatic patients]"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:1852179",
+      "title": "Beneficial effect of carotid endarterectomy in symptomatic patients with high-grade carotid stenosis"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:9593407",
+      "title": "Randomised trial of endarterectomy for recently symptomatic carotid stenosis: final results of the MRC European Carotid Surgery Trial (ECST)"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:32105259",
+      "title": "[Carotid endarterectomy in acute period of ischemic stroke]"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:21743166",
+      "title": "Recent concepts in the management of extracranial carotid stenosis: carotid endarterectomy versus carotid artery stenting"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:9811916",
+      "title": "Benefit of carotid endarterectomy in patients with symptomatic moderate or severe stenosis. North American Symptomatic Carotid Endarterectomy Trial Collaborators"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:43085635",
+      "title": "Efficacy and safety of variable perioperative antiplatelet regimens in patients undergoing carotid endarterectomy"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:43062745",
+      "title": "Compared strategies of carotid revascularization periprocedural risks and long-term outcomes: a systematic review and meta-analysis of randomized trials of stenting versus endarterectomy"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:20505173",
+      "title": "Stenting versus endarterectomy for treatment of carotid-artery stenosis"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:15135594",
+      "title": "Prevention of disabling and fatal strokes by successful carotid endarterectomy in patients without recent neurological symptoms: randomised controlled trial"
+    }
+  ]
+}

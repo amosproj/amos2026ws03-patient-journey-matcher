@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:28745245",
+      "title": "[Bariatric surgery: who, when and where?; an overview for the referring physician]"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:43064954",
+      "title": "Weight-loss interventions in gastrointestinal and liver diseases: a narrative review of GLP-1 based therapies, bariatric surgery, and endoscopic approaches"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:33055387",
+      "title": "Change of respiratory functions, the STOP-Bang questionnaire, and Epworth sleepiness scale after bariatric surgery"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:41826529",
+      "title": "Metabolic Bariatric Surgery versus GLP-1 Receptor Agonists for Obesity Management: A Systematic Review and Meta-Analysis"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:43058312",
+      "title": "Managing post-bariatric weight recurrence with new obesity management medications"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:38225284",
+      "title": "Post metabolic bariatric surgery weight regain: the importance of GLP-1 levels"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:15273546",
+      "title": "The early effect of the Roux-en-Y gastric bypass on hormones involved in body weight regulation and glucose metabolism"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:17728530",
+      "title": "Bariatric surgery in the treatment of obstructive sleep apnea in morbidly obese patients"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:20596790",
+      "title": "Does surgically induced weight loss improve daytime sleepiness?"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:26661105",
+      "title": "Laparoscopic Roux-en-Y Gastric Bypass Versus Laparoscopic Sleeve Gastrectomy to Treat Morbid Obesity-Related Comorbidities: a Systematic Review and Meta-analysis"
+    }
+  ]
+}

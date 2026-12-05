@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:27417033",
+      "title": "Docetaxel for Metastatic Hormone-sensitive Prostate Cancer: Urgent Need to Minimize the Risk of Neutropenic Fever"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:43077626",
+      "title": "Serum procalcitonin in the assessment of febrile neutropenia in hematological patients"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:37648306",
+      "title": "FOLFIRINOX in Pancreatic Cancer: Risk Factors for Febrile Neutropenia and Severe Neutropenia - Nationwide Study Analysis"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:29282494",
+      "title": "Incidence of neutropenia and use of granulocyte colony-stimulating factors in multiple myeloma: is current clinical practice adequate?"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:43082454",
+      "title": "Beyond Febrile Neutropenia: Reframing Neutropenic Infection as a Clinical Spectrum in Oncology-A Narrative Review and Conceptual Framework"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:9522971",
+      "title": "Out-patient management of febrile neutropenia in indigent paediatric patients"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:26244877",
+      "title": "Chemohormonal Therapy in Metastatic Hormone-Sensitive Prostate Cancer"
+    },
+    {
+      "rank": 8,
+      "source_id": "zenodo:642140",
+      "title": "Phase II Study of Docetaxel with Radiation Therapy for Post Prostatectomy Rising PSA"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:26169616",
+      "title": "Recommendations for the Use of WBC Growth Factors: American Society of Clinical Oncology Clinical Practice Guideline Update"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:36526232",
+      "title": "Clinical significance of tocilizumab-related neutropenia in patients with rheumatoid arthritis"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:43099908",
+      "title": "Pembrolizumab-Induced Pneumonitis in Esophageal Cancer: Three Clinical Scenarios and a Management Framework"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:29145737",
+      "title": "Pembrolizumab as first-line therapy for metastatic non-small-cell lung cancer"
+    },
+    {
+      "rank": 3,
+      "source_id": "zenodo:17543600",
+      "title": "Evaluating the Predictive Value of Clinical Factors for Pembrolizumab Efficacy and Safety in Advanced NSCLC with High PD-L1 Expression (TPS ≥ 50%)"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:28818019",
+      "title": "Pembrolizumab in the treatment of metastatic non-small cell lung cancer: a review of current evidence"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:30954906",
+      "title": "Choosing wisely first line immunotherapy in non-small cell lung cancer (NSCLC): what to add and what to leave out"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:37249038",
+      "title": "TROPION-Lung08: phase III study of datopotamab deruxtecan plus pembrolizumab as first-line therapy for advanced NSCLC"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:32077891",
+      "title": "Phase 1 Trial of Pembrolizumab Administered Concurrently With Chemoradiotherapy for Locally Advanced Non-Small Cell Lung Cancer: A Nonrandomized Controlled Trial"
+    },
+    {
+      "rank": 8,
+      "source_id": "zenodo:10597720",
+      "title": "Pembrolizumab-induced Takutsubo's, Pneumonitis, and Hypophysitis"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:30207786",
+      "title": "Pembrolizumab for the first-line treatment of non-small cell lung cancer"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:34272316",
+      "title": "Study of 89Zr-Pembrolizumab PET/CT in Patients With Advanced-Stage Non-Small Cell Lung Cancer"
+    }
+  ]
+}

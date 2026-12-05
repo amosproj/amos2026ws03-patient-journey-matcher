@@ -1,0 +1,62 @@
+{
+ "about": "Results of scripts/controlled-pairs.mjs on 2026-12-05: every variant, timeline as input, on the database patient_journey_matcher with 769,141 documents. A journey and a copy with one fact changed are matched at the date of the changed event; titles_with_fact and titles_without count the results in the first 10 whose title names the fact. same_other_id and same_reversed: events at which another patient_id, or the events in reverse order, leave the first 10 unchanged. The rules: research/benchmarking-metrics/without-expert-grades.md.",
+ "Patient-1 to Patient-20": {
+  "keyword": {
+   "pairs": 18,
+   "passed": 17,
+   "titles_with_fact": 97,
+   "titles_without": 15,
+   "events": 368,
+   "same_other_id": 368,
+   "same_reversed": 361
+  },
+  "graph": {
+   "pairs": 18,
+   "passed": 18,
+   "titles_with_fact": 136,
+   "titles_without": 1,
+   "events": 368,
+   "same_other_id": 368,
+   "same_reversed": 364
+  },
+  "graph_keyword": {
+   "pairs": 18,
+   "passed": 17,
+   "titles_with_fact": 123,
+   "titles_without": 6,
+   "events": 368,
+   "same_other_id": 368,
+   "same_reversed": 362
+  },
+  "ai_summary-qwen": {
+   "pairs": 18,
+   "passed": 18,
+   "titles_with_fact": 102,
+   "titles_without": 27,
+   "events": 368,
+   "same_other_id": 368,
+   "same_reversed": 344
+  },
+  "ai_summary-bge": {
+   "pairs": 18,
+   "passed": 10,
+   "titles_with_fact": 75,
+   "titles_without": 53,
+   "events": 368,
+   "same_other_id": 368,
+   "same_reversed": 338
+  },
+  "not_passed": [
+   "Patient-2 e04 negation ai_summary-bge",
+   "Patient-5 e17 negation keyword",
+   "Patient-5 e17 negation graph_keyword",
+   "Patient-7 e15 fact ai_summary-bge",
+   "Patient-8 e04 negation ai_summary-bge",
+   "Patient-10 e04 negation ai_summary-bge",
+   "Patient-12 e04 negation ai_summary-bge",
+   "Patient-17 e16 fact ai_summary-bge",
+   "Patient-18 e04 negation ai_summary-bge",
+   "Patient-20 e04 negation ai_summary-bge"
+  ]
+ }
+}

@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:38908791",
+      "title": "Prevalence of obstructive sleep apnea in obese patients candidates for bariatric surgery and predictive questionnaires"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:43064954",
+      "title": "Weight-loss interventions in gastrointestinal and liver diseases: a narrative review of GLP-1 based therapies, bariatric surgery, and endoscopic approaches"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:17728530",
+      "title": "Bariatric surgery in the treatment of obstructive sleep apnea in morbidly obese patients"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:38813830",
+      "title": "Role of lifestyle and glucagon-like peptide-1 receptor agonists for weight loss in obesity, type 2 diabetes and steatotic liver diseases"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:41826529",
+      "title": "Metabolic Bariatric Surgery versus GLP-1 Receptor Agonists for Obesity Management: A Systematic Review and Meta-Analysis"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:20596790",
+      "title": "Does surgically induced weight loss improve daytime sleepiness?"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:39134066",
+      "title": "Safety and efficacy of glucagon-like peptide-1 (GLP-1) receptor agonists in patients with weight regain or insufficient weight loss after metabolic bariatric surgery: A systematic review and meta-analysis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:21365801",
+      "title": "[Bariatric surgery and sleep apnea syndrome]"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:25381118",
+      "title": "Effect of Roux-en-Y gastric bypass on nonalcoholic fatty liver disease evaluated through NAFLD fibrosis score: a prospective study"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:14555601",
+      "title": "The long-term results of gastric bypass on indexes of sleep apnea"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:7723155",
+      "title": "Endarterectomy for asymptomatic carotid artery stenosis. Executive Committee for the Asymptomatic Carotid Atherosclerosis Study"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:33940954",
+      "title": "Carotid Stenosis and Recurrent Ischemic Stroke: A Post-Hoc Analysis of the POINT Trial"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:32105259",
+      "title": "[Carotid endarterectomy in acute period of ischemic stroke]"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:38477243",
+      "title": "[Advisability of carotid endarterectomy in asymptomatic patients]"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:11685607",
+      "title": "Stenting of atherosclerotic stenoses of the extracranial carotid artery"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:1674060",
+      "title": "MRC European Carotid Surgery Trial: interim results for symptomatic patients with severe (70-99%) or with mild (0-29%) carotid stenosis. European Carotid Surgery Trialists' Collaborative Group"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:20505173",
+      "title": "Stenting versus endarterectomy for treatment of carotid-artery stenosis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:1852179",
+      "title": "Beneficial effect of carotid endarterectomy in symptomatic patients with high-grade carotid stenosis"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:9593407",
+      "title": "Randomised trial of endarterectomy for recently symptomatic carotid stenosis: final results of the MRC European Carotid Surgery Trial (ECST)"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:10803063",
+      "title": "[Advances in carotid endarterectomy--review]"
+    }
+  ]
+}

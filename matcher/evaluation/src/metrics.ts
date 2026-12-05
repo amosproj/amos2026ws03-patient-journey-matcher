@@ -17,6 +17,19 @@ export function ndcgAt(k: number, ranked: readonly string[], grades: Grades) {
   return dcg(ranked.slice(0, k).map((id) => grades.get(id) ?? 0)) / ideal;
 }
 
+/**
+ * nDCG divided by the score of k sources of grade 3 instead of the best order of the graded
+ * sources, so it does not move when other sources get a grade (research/benchmarking-metrics.md).
+ */
+export function ndcgFixedAt(
+  k: number,
+  ranked: readonly string[],
+  grades: Grades,
+) {
+  const ideal = dcg(Array.from({ length: k }, () => 3));
+  return dcg(ranked.slice(0, k).map((id) => grades.get(id) ?? 0)) / ideal;
+}
+
 export function precisionAt(
   k: number,
   ranked: readonly string[],

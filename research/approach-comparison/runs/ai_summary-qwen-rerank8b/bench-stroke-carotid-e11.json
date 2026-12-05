@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:20108992",
+      "title": "Amlodipine/Atorvastatin: a review of its use in the treatment of hypertension and dyslipidaemia and the prevention of cardiovascular disease"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:29037057",
+      "title": "[One year adherence of ramipril versus ramipril/amlodipine fixed dose combination therapy in hypertension]"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:19968571",
+      "title": "Ezetimibe/simvastatin"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:34211246",
+      "title": "Drugs in secondary stroke prevention"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:35843791",
+      "title": "Impact of simultaneous management of hypertension and hypercholesterolemia with ACE inhibitors and statins on cardiovascular outcomes in the Brisighella Heart Study: A 8-year follow-up"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:38686894",
+      "title": "Clinical Benefit of Fixed-Dose Combination of Amlodipine and Potent Atorvastatin in Patients With Concomitant Hypertension and Hypercholesterolemia"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:23144048",
+      "title": "Resistant hypertension: a frequent and ominous finding among hypertensive patients with atherothrombosis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:41779342",
+      "title": "Challenges and Perspectives in Optimising the Treatment of Arterial Hypertension: Role of the Ramipril-Amlodipine-Hydrochlorothiazide Single-Pill Combination"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:11386927",
+      "title": "Effect of ramipril vs amlodipine on renal outcomes in hypertensive nephrosclerosis: a randomized controlled trial"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:21905967",
+      "title": "Efficacy and tolerability of telmisartan plus amlodipine in added-risk hypertensive patients"
+    }
+  ]
+}

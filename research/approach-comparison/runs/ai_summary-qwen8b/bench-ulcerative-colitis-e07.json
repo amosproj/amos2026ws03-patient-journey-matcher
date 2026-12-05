@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:35078235",
+      "title": "A Prospective Trial with Long Term Follow-up of Patients With Severe, Steroid-Resistant Ulcerative Colitis Who Received Induction Therapy With Cyclosporine and Were Maintained With Vedolizumab"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:26917043",
+      "title": "Effectiveness and Safety of Vedolizumab Induction Therapy for Patients With Inflammatory Bowel Disease"
+    },
+    {
+      "rank": 3,
+      "source_id": "zenodo:7773900",
+      "title": "Real-world effectiveness and safety of vedolizumab induction therapy for ulcerative colitis: a prospective nationwide Polish observational study"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:31875986",
+      "title": "Efficacy and safety of induction therapy with calcineurin inhibitors followed by vedolizumab maintenance in 71 patients with severe steroid-refractory ulcerative colitis"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:27038247",
+      "title": "Vedolizumab induction therapy for inflammatory bowel disease in clinical practice--a nationwide consecutive German cohort study"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:27714831",
+      "title": "Vedolizumab provides clinical benefit over 1 year in patients with active inflammatory bowel disease - a prospective multicenter observational study"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:31553834",
+      "title": "Vedolizumab versus Adalimumab for Moderate-to-Severe Ulcerative Colitis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:30063077",
+      "title": "Real-world clinical, endoscopic and radiographic efficacy of vedolizumab for the treatment of inflammatory bowel disease"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:25844963",
+      "title": "Vedolizumab for induction and maintenance of remission in ulcerative colitis: a Cochrane systematic review and meta-analysis"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:29751166",
+      "title": "Safety and Efficacy of Combination Treatment With Calcineurin Inhibitors and Vedolizumab in Patients With Refractory Inflammatory Bowel Disease"
+    }
+  ]
+}

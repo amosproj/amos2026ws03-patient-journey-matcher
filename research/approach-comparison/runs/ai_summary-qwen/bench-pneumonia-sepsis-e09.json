@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "zenodo:1734638",
+      "title": "A Case of Acute Double Pneumonia Treated With Oxygen; Recovery."
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:28537121",
+      "title": "[Not Available]"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:9858958",
+      "title": "Community-acquired pneumonia"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:29119848",
+      "title": "Management of community-acquired pneumonia in immunocompetent adults: updated Swedish guidelines 2017"
+    },
+    {
+      "rank": 5,
+      "source_id": "zenodo:1964641",
+      "title": "A Case of Idiopathic Tetanus Following Influenza; Recovery."
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:15187140",
+      "title": "IL-10 is an important mediator of the enhanced susceptibility to pneumococcal pneumonia after influenza infection"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:15086042",
+      "title": "Atypical pathogens and challenges in community-acquired pneumonia"
+    },
+    {
+      "rank": 8,
+      "source_id": "zenodo:6411363",
+      "title": "Role of ICU Physiotherapy in Covid-19: A Case Study"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:21340495",
+      "title": "Combination with corticosteroids and cyclosporin-A improves pulmonary function test results and chest HRCT findings in dermatomyositis patients with acute/subacute interstitial pneumonia"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:34032513",
+      "title": "Hyperpolarized 129Xe MRI Abnormalities in Dyspneic Patients 3 Months after COVID-19 Pneumonia: Preliminary Results"
+    }
+  ]
+}
