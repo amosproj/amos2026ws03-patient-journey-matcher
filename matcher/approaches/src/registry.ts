@@ -52,11 +52,19 @@ export type Matcher = Pick<Approach, "name" | "matcher">;
  * Every variant for a comparison of the matchers (research/approach-comparison.md), with one set
  * of matchers per encoder, as a server runs one encoder. A matcher that needs no encoder is one
  * variant; what an encoder adds, such as the AI summary approach, is one variant per encoder,
- * named `<matcher>-<encoder>`. A variant calls `algorithm` on the matchers `sets[set]`.
+ * named `<matcher>-<encoder>`. A variant calls `algorithm` on the matchers `sets[set]`. The
+ * encoders are SEMANTIC_MODELS by default, or SEMANTIC_MODEL alone.
  */
 export function createVariants(
   dependencies: Dependencies,
-  encoders: readonly string[],
+  encoders: readonly string[] = (
+    process.env.SEMANTIC_MODELS ||
+    process.env.SEMANTIC_MODEL ||
+    ""
+  )
+    .split(",")
+    .map((name) => name.trim())
+    .filter(Boolean),
 ) {
   const matchers = (encoder: string): Matcher[] => {
     const approaches = createApproaches(dependencies, encoder);
