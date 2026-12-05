@@ -224,6 +224,16 @@ const PRECISION_LENGTH = {
   day: 10,
 } as const satisfies Record<PublishedPrecision, number>;
 
+/**
+ * SQL for `d` published between the ISO dates in parameters `from` and `to`, both inclusive;
+ * a null parameter leaves its side open. A year or month counts if it overlaps; undated rows
+ * drop out.
+ */
+export function publishedBetween(from: number, to: number): string {
+  return `($${from}::timestamp IS NULL OR d.published_at >= date_trunc(d.published_precision, $${from}::timestamp))
+    AND ($${to}::date IS NULL OR d.published_at <= $${to}::date)`;
+}
+
 /** `published_at` at its precision, as the MCP results show it: `2026`, `2026-09` or `2026-09-13`. */
 export function publishedDate(
   document: Pick<DocumentRow, "published_at" | "published_precision">,

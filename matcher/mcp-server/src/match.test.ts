@@ -91,6 +91,8 @@ test("answers with the stored documents of the matcher's hits, in its order", as
     algorithm: "keyword",
     limit: 10,
     content_types: ["journal_article"],
+    published_from: "2020-01-01",
+    published_to: "2026-06-30",
   });
 
   expect(approach.matcher.match).toHaveBeenCalledWith(
@@ -98,6 +100,8 @@ test("answers with the stored documents of the matcher's hits, in its order", as
     {
       limit: 10,
       contentTypes: ["journal_article"],
+      publishedFrom: "2020-01-01",
+      publishedTo: "2026-06-30",
       partFailed: expect.any(Function),
     },
   );

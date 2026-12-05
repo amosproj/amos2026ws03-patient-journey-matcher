@@ -47,6 +47,13 @@ const contentTypeSchema = z.enum([
   "podcast_episode",
 ]);
 
+// PostgreSQL has no year 0000
+const publishedDateSchema = z.iso
+  .date()
+  .refine((date) => !date.startsWith("0000"), {
+    message: "The year must be 0001 or later.",
+  });
+
 // Derive the daily events for all approaches and retain the graph for relationship matching.
 export const matchJourneyInputSchema = z
   .object({
@@ -55,10 +62,20 @@ export const matchJourneyInputSchema = z
     algorithm: algorithmSchema.default("keyword"),
     limit: z.number().int().min(1).max(50).default(10),
     content_types: z.array(contentTypeSchema).min(1).optional(),
+    published_from: publishedDateSchema.optional(),
+    published_to: publishedDateSchema.optional(),
   })
   .refine(
     ({ journey, graph }) => (journey === undefined) !== (graph === undefined),
     { message: "Send either journey or graph, not both and not neither." },
+  )
+  .refine(
+    ({ published_from, published_to }) =>
+      !published_from || !published_to || published_from <= published_to,
+    {
+      path: ["published_to"],
+      message: "published_to must not be earlier than published_from.",
+    },
   )
   .transform(({ journey, graph, ...request }, context) => {
     if (!journey) {
