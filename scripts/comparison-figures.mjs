@@ -1,8 +1,9 @@
 // The figures of research/approach-comparison.md, drawn from the result files next to that page:
-//   node scripts/comparison-figures.mjs [folder with the result files]
-// Every figure is one SVG with a surface of its own, and its colors follow the light or dark mode
-// of the reader. A new variant in the result files is one more row, column or panel, under its
-// name in NAMES or, without one, under its id.
+//   node scripts/comparison-figures.mjs [folder with the result files] [figure...]
+// Only comparison.json must be in the folder: a figure whose result file is missing is left out,
+// and named figures are drawn alone. Every figure is one SVG with a surface of its own, and its
+// colors follow the light or dark mode of the reader. A new variant in the result files is one
+// more row, column or panel, under its name in NAMES or, without one, under its id.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -194,6 +195,9 @@ ${body}
 const NAMES = {
   "ai_summary-qwen": "AI summary (Qwen)",
   "ai_summary-bge": "AI summary (BGE-M3)",
+  "ai_summary-qwen-rerank4b": "AI summary (Qwen) + reranker 4B",
+  "ai_summary-qwen-rerank8b": "AI summary (Qwen) + reranker 8B",
+  "ai_summary-qwen8b": "AI summary (Qwen 8B)",
   graph_keyword: "Graph + keyword",
   keyword: "Keyword",
   graph: "Graph",
@@ -254,10 +258,10 @@ function axis(scale, ticks, top, bottom, format, baseline = true) {
 // the jury and has the grades of one judge only gets that judge's dot and no bar, so that it
 // stands next to nothing but the same judge's dots of the others.
 function quality(jury, juryFirst) {
-  const one = juryFirst.judges[0];
-  const known = jury.judges.includes(one);
+  const one = juryFirst?.judges[0];
+  const known = one !== undefined && jury.judges.includes(one);
   const again = new Map(
-    juryFirst.variants.map((row) => [row.name, row.all.ndcg_10_fixed]),
+    (juryFirst?.variants ?? []).map((row) => [row.name, row.all.ndcg_10_fixed]),
   );
   const rows = ranked(jury).map((row) => ({
     name: row.name,
@@ -959,25 +963,42 @@ function flags(regrade) {
   });
 }
 
+// A result file that is not in the folder leaves out the figures that need it.
+const maybe = (name) =>
+  read(name).catch((error) => {
+    if (error.code === "ENOENT") return undefined;
+    throw error;
+  });
 const [jury, regrade, juryFirst, snapshot, full, pairs, benchmark] =
   await Promise.all([
     read("comparison.json"),
-    read("comparison-claude-opus-5-5.json"),
-    read("comparison-claude-opus-5-5-jury-first.json"),
-    read("latency-benchmark_v1.json"),
-    read("latency-patient_journey_matcher.json"),
-    read("controlled-pairs.json"),
+    maybe("comparison-claude-opus-5-5.json"),
+    maybe("comparison-claude-opus-5-5-jury-first.json"),
+    maybe("latency-benchmark_v1.json"),
+    maybe("latency-patient_journey_matcher.json"),
+    maybe("controlled-pairs.json"),
     loadBenchmark(),
   ]);
-const figures = {
-  quality: quality(jury, juryFirst),
-  journeys: journeys(jury, benchmark),
-  areas: areas(jury),
-  grades: grades(jury),
-  flags: flags(regrade),
-  "response-time": responseTime(snapshot, full),
-  "controlled-pairs": controlledPairs(pairs),
+const drawings = {
+  quality: () => quality(jury, juryFirst),
+  journeys: () => journeys(jury, benchmark),
+  areas: () => areas(jury),
+  grades: () => grades(jury),
+  flags: regrade && (() => flags(regrade)),
+  "response-time": snapshot && full && (() => responseTime(snapshot, full)),
+  "controlled-pairs": pairs && (() => controlledPairs(pairs)),
 };
+const wanted = process.argv.slice(3);
+for (const name of wanted)
+  if (!drawings[name])
+    throw new Error(
+      `${name}: no such figure, or its result file is not in the folder`,
+    );
+const figures = Object.fromEntries(
+  Object.entries(drawings)
+    .filter(([name, draw]) => draw && (!wanted.length || wanted.includes(name)))
+    .map(([name, draw]) => [name, draw()]),
+);
 await mkdir(new URL("figures/", dir), { recursive: true });
 for (const [file, svg] of Object.entries(figures)) {
   await writeFile(new URL(`figures/${file}.svg`, dir), svg);

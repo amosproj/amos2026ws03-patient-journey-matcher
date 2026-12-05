@@ -331,9 +331,16 @@ const votesOfJury = () =>
     ),
   );
 
-// The later pairs of OUT that the three judges dispute, sorted by key and given to the three
-// models in turn, so that no model decides all of them: [{ point, doc, source_id, votes, model }].
-// How the jury itself split its disputed pairs is not written down; this is the split used here.
+// What the fourth judges decided so far, as rulings.json holds it, or nothing yet.
+const rulingsFile = new URL("rulings.json", benchmarkPath);
+const storedRulings = () =>
+  readFile(rulingsFile, "utf8").then(JSON.parse, () => undefined);
+
+// The later pairs of OUT that the three judges dispute and that have no ruling yet, sorted by key
+// and given to the three models in turn, so that no model decides all of them:
+// [{ point, doc, source_id, votes, model }]. A pair ruled in an earlier round keeps its ruling,
+// so a later round deals only its own pairs. How the jury itself split its disputed pairs is not
+// written down; this is the split used here.
 async function disputedPairs() {
   const files = await votesOfJury();
   const keys = await json(path.join(out, "keys.json"));
@@ -343,22 +350,29 @@ async function disputedPairs() {
       k.slice(k.lastIndexOf("/") + 1),
     ]),
   );
+  const ruled = new Set(
+    Object.entries((await storedRulings())?.points ?? {}).flatMap(
+      ([point, list]) => list.map(({ source_id }) => `${point}/${source_id}`),
+    ),
+  );
   const later = laterVotes(benchmark, files);
-  const pairs = later
-    .flatMap(({ point, sources }) =>
-      sources
-        .filter(({ grade }) => grade === undefined)
-        .map(({ source_id, votes }) => {
-          const doc = docOf.get(`${point.id}/${source_id}`);
-          if (!doc)
-            throw Error(`${point.id}/${source_id} is not a pair of ${out}`);
-          return { point: point.id, doc, source_id, votes };
-        }),
-    )
+  const disputed = later.flatMap(({ point, sources }) =>
+    sources
+      .filter(({ grade }) => grade === undefined)
+      .map(({ source_id, votes }) => ({ point: point.id, source_id, votes })),
+  );
+  const pairs = disputed
+    .filter(({ point, source_id }) => !ruled.has(`${point}/${source_id}`))
+    .map((pair) => {
+      const doc = docOf.get(`${pair.point}/${pair.source_id}`);
+      if (!doc)
+        throw Error(`${pair.point}/${pair.source_id} is not a pair of ${out}`);
+      return { ...pair, doc };
+    })
     .sort((a, b) => a.doc.localeCompare(b.doc))
     .map((pair, index) => ({ ...pair, model: files[index % 3].judge }));
   const total = later.reduce((n, { sources }) => n + sources.length, 0);
-  return { pairs, total };
+  return { pairs, total, ruled: disputed.length - pairs.length };
 }
 
 // OUT/adjudicate/<model>.json: the disputed later pairs of each model as the fourth judge gets
@@ -366,7 +380,7 @@ async function disputedPairs() {
 // focus, the context, the document and the three votes as Judge A, B and C in an order that
 // hides who gave which.
 async function disputed() {
-  const { pairs, total } = await disputedPairs();
+  const { pairs, total, ruled } = await disputedPairs();
   const { points } = await json(path.join(out, "pairs.json"));
   const batches = new Map(
     benchmark.agreement.judges.map((model) => [model, []]),
@@ -402,12 +416,13 @@ async function disputed() {
       pairs: list,
     });
   console.log(
-    `${pairs.length} of ${total} later pairs are disputed: ${[...batches].map(([model, list]) => `${list.length} for ${model}`).join(", ")}`,
+    `${pairs.length + ruled} of ${total} later pairs are disputed, ${ruled} of them ruled before; for the fourth judge: ${[...batches].map(([model, list]) => `${list.length} for ${model}`).join(", ")}`,
   );
 }
 
-// What the fourth judges decided, kept in rulings.json next to benchmark.json. Each answer
-// file: { model, votes: [{ point, doc, grade, reason }] }, from the model that got the pair.
+// What the fourth judges decided, kept in rulings.json next to benchmark.json, with the rulings of
+// earlier rounds. Each answer file: { model, votes: [{ point, doc, grade, reason }] }, from the
+// model that got the pair.
 async function rulings() {
   const { pairs } = await disputedPairs();
   const answers = new Map();
@@ -416,7 +431,10 @@ async function rulings() {
     for (const vote of votes)
       answers.set(`${vote.point}/${vote.doc}`, { ...vote, model });
   }
-  const byPoint = new Map(benchmark.points.map(({ id }) => [id, []]));
+  const stored = (await storedRulings())?.points ?? {};
+  const byPoint = new Map(
+    benchmark.points.map(({ id }) => [id, [...(stored[id] ?? [])]]),
+  );
   for (const { point, doc, source_id, model } of pairs) {
     const answer = answers.get(`${point}/${doc}`);
     if (!answer) throw Error(`No ruling for ${point}/${doc}`);
@@ -435,7 +453,7 @@ async function rulings() {
       reason: answer.reason.trim(),
     });
   }
-  const file = new URL("rulings.json", benchmarkPath);
+  const file = rulingsFile;
   await write(fileURLToPath(file), {
     version: 1,
     benchmark: "v1",
@@ -450,7 +468,9 @@ async function rulings() {
         ]),
     ),
   });
-  console.log(`${pairs.length} rulings written to ${fileURLToPath(file)}`);
+  console.log(
+    `${pairs.length} new rulings written to ${fileURLToPath(file)}, ${[...byPoint.values()].reduce((n, list) => n + list.length, 0)} in all`,
+  );
 }
 
 if (command === "blind") await blind();
