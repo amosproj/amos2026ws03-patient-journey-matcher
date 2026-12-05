@@ -473,7 +473,7 @@ function indexParts(doc, index) {
   if (fullText?.status === "indexed") rows.push(["Keywords", `${fmtCount(fullText.words)}, ${fmtCount(fullText.distinct_words)} different`]);
   parts.push(h("dl", {}, ...rows.flatMap(([label, value]) => [h("dt", {}, label), h("dd", {}, value)])));
   if (fullText?.top_words.length) parts.push(
-    h("div", { class: "label" }, "Most frequent keywords of the full text"),
+    h("div", { class: "label" }, "Most repeated words in the full text"),
     barList(fullText.top_words.map(({ word, count }) => ({ name: word, value: count }))));
   parts.push(termTest(doc.id));
   if (metadata) parts.push(h("details", {}, h("summary", {}, "Indexed metadata text"), h("pre", {}, metadata.content)));

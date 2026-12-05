@@ -23,63 +23,248 @@ function matchTerms(terms = []) {
     ...terms.map((term) => h("li", {}, term))) : null;
 }
 
-function keywordEvidence(candidate, query) {
+const matchPercent = new Intl.NumberFormat("en", { style: "percent", maximumFractionDigits: 1 });
+const graphRole = {
+  diagnosis: "Diagnosis", drug: "Medicine", procedure: "Procedure", stage: "Disease state",
+  aspect: "Related topic", finding: "Clinical finding", symptom: "Symptom", test: "Test", gene: "Gene",
+};
+const graphFactor = {
+  "Diagnosis as main topic": "How central the diagnosis is to the source",
+  "Disease state": "Fit with the current disease state",
+  "Care context": "Fit with the patient’s current care",
+  "Conflicting histology": "Different tumor cell type",
+  "Population": "Source studies a different sex",
+  "Publication type": "Type of publication",
+};
+const graphEvidenceLabel = {
+  title: "Recognized in the title",
+  main_topic: "Main topic label (MeSH)",
+  topic: "Topic label (MeSH)",
+  substance: "Indexed substance (MeSH)",
+  annotation: "Topic recognized by the article text index",
+};
+
+function evidenceScale(light, dark) {
+  return h("div", { class: "evidence-scale" }, light, h("span", { "aria-hidden": "true" }), dark);
+}
+
+function evidenceHeat(value) {
+  return value == null ? null : `--heat:${10 + 64 * Math.min(1, Math.abs(value))}%`;
+}
+
+function keywordEvidence(candidate, query, { defer = false } = {}) {
   const { metadataRank, fullTextRank, metadataScore, fullTextScore, metadataTerms, fullTextTerms, hasFullText } = candidate;
-  const found = new Set([...metadataTerms, ...fullTextTerms]);
-  const events = (query?.events || []).flatMap(({ id, label, date, words }, index) => {
-    const searched = index === 0 ? [...query.focus, ...query.generic] : query.context;
-    const terms = [...new Set(words.map(({ term }) => term).filter((term) => found.has(term) && searched.includes(term)))];
-    return terms.length ? [{ label: label || id, date, terms }] : [];
-  });
-  const evidence = (rank, bm25, terms) => [
-    rank ? `Rank ${rank}` : "Outside the index shortlist",
-    bm25 == null ? null : `BM25 ${mtBm25(bm25)}`,
-    terms.length ? terms.join(", ") : "No matched terms",
-  ].filter(Boolean).join(" · ");
-  return [
-    matchBars("Keyword ranking contributions", [
-      { name: "Metadata", value: metadataScore, note: evidence(metadataRank, candidate.metadataBm25, metadataTerms), color: "metadata" },
-      { name: "Full text", value: fullTextScore, note: hasFullText ? evidence(fullTextRank, candidate.fullTextBm25, fullTextTerms) : "Metadata rank used because full text is unavailable", color: "full-text" },
-    ]),
-    candidate.score != null && matchNote(`The index contributions add to ${matchNumber(candidate.score)} before normalization.`),
-    events.length > 0 && h("div", { class: "match-event-evidence" }, h("h5", {}, "Journey events with matched search terms"),
-      ...events.map(({ label, date, terms }) => h("div", { class: "match-evidence-note" },
-        h("b", {}, label), date && ` · ${date}`, matchTerms(terms)))),
+  const fields = [
+    { key: "metadata", name: "Title, summary & tags", matched: new Set(metadataTerms) },
+    { key: "fullText", name: "Full text", matched: new Set(fullTextTerms) },
   ];
+  const matched = [...new Set([...metadataTerms, ...fullTextTerms])];
+  const events = new Map(matched.map((term) => [term, []]));
+  for (const [index, event] of (query?.events ?? []).entries()) {
+    const searched = index === 0 ? [...query.focus, ...query.generic] : query.context;
+    for (const term of new Set(event.words.map(({ term }) => term))) {
+      if (!events.has(term) || !searched.includes(term)) continue;
+      const words = [...new Set(event.words.filter((word) => word.term === term).map(({ word }) => word))];
+      events.get(term).push({ ...event, words, focus: index === 0 });
+    }
+  }
+
+  const grid = h("div", { class: "evidence-heatmap" });
+  const status = h("div", { class: "evidence-status", "aria-live": "polite" });
+  const detail = h("div", { class: "evidence-readout", "aria-live": "polite" });
+  const scale = evidenceScale("Smaller score drop", "Larger score drop");
+  scale.hidden = true;
+  const panel = h("section", { class: "evidence-panel" },
+    h("h5", {}, "Words that mattered"),
+    matched.length ? [matchNote("Select a cell to see where the search term came from in the journey."), status, grid, scale, detail]
+      : matchNote("No journey search terms were found in this source."));
+  let values = new Map(), selected, showAll = false;
+
+  function render() {
+    const ordered = matched.toSorted((a, b) => {
+      const peak = (term) => Math.max(-1, ...fields.map(({ key, matched }) => matched.has(term) ? values.get(term)?.[key] ?? -1 : -1));
+      return peak(b) - peak(a) || Number(query?.focus.includes(b) ?? false) - Number(query?.focus.includes(a) ?? false);
+    });
+    const visible = showAll ? ordered : ordered.slice(0, 8);
+    const buttons = [];
+    function select(cell, userSelected = false) {
+      if (userSelected) selected = cell;
+      buttons.forEach((entry) => entry.button.setAttribute("aria-pressed", String(entry === cell)));
+      const { term, field, value } = cell;
+      const origins = events.get(term);
+      detail.replaceChildren(
+        h("strong", {}, term), " · ", field.name,
+        matchNote(value == null ? "The search found this term here." :
+          value === 0 ? "Leaving this term out of the search kept the text score the same." :
+            `Leaving this term out of the search ${value < 0 ? "raised" : "lowered"} the text score by ${matchPercent.format(Math.abs(value))}.`));
+      if (origins.length) detail.append(h("ul", {}, ...origins.map(({ label, id, date, words, focus }) => h("li", {},
+        h("b", {}, label || id), h("span", {}, [date, focus && "Current event", words.join(", ")].filter(Boolean).join(" · "))))));
+    }
+    const table = h("table", {},
+      h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Search term"),
+        ...fields.map(({ name }) => h("th", { scope: "col" }, name)))),
+      h("tbody", {}, ...visible.map((term) => h("tr", {}, h("th", { scope: "row" }, term),
+        ...fields.map((field) => {
+          if (!field.matched.has(term)) {
+            const unavailable = field.key === "fullText" && !hasFullText;
+            return h("td", { class: "evidence-empty" }, unavailable ? "Unavailable" : "Not found");
+          }
+          const value = values.get(term)?.[field.key];
+          const label = value == null ? "Found" : value < 0 ? `↑ ${matchPercent.format(-value)}` : matchPercent.format(value);
+          const cell = { term, field, value, button: h("button", {
+            type: "button", class: `evidence-heat${value < 0 ? " evidence-negative" : ""}`,
+            style: evidenceHeat(value), "aria-label": `${term}, ${field.name}, ${label}`,
+            onclick: () => select(cell, true),
+          }, label) };
+          buttons.push(cell);
+          return h("td", {}, cell.button);
+        })))));
+    grid.replaceChildren(table);
+    if (ordered.length > 8) grid.append(h("button", {
+      type: "button", class: "evidence-action", "data-show-terms": true, "aria-expanded": showAll,
+      onclick: () => {
+        showAll = !showAll;
+        render();
+        grid.querySelector("[data-show-terms]").focus();
+      },
+    }, showAll ? "Show fewer terms" : `Show all ${ordered.length} terms`));
+    const first = buttons.find(({ term, field }) => term === selected?.term && field.key === selected.field.key)
+      ?? buttons.reduce((best, cell) => (cell.value ?? -1) > (best?.value ?? -1) ? cell : best, buttons[0]);
+    if (first) select(first);
+  }
+
+  async function load() {
+    if (!matched.length || !query) return;
+    status.replaceChildren(matchNote("Measuring how each term affects the text score…"));
+    try {
+      const { focus, generic, context, focusWeight } = query;
+      const reply = await api("/api/match/keyword-explain", {
+        method: "POST",
+        body: JSON.stringify({ source_id: candidate.id, query: { focus, generic, context, focusWeight }, matched }),
+      });
+      if (reply.error) throw new Error(reply.error);
+      values = new Map(reply.terms.map((row) => [row.term, row]));
+      const hasValues = reply.terms.some((row) => fields.some(({ key, matched }) => matched.has(row.term) && row[key] != null));
+      scale.hidden = !hasValues;
+      status.replaceChildren(matchNote(hasValues
+        ? "Each percentage shows how the text score changed when that word or phrase was left out of the search."
+        : "Term-by-term score changes are unavailable for this source."));
+      const focused = document.activeElement;
+      render();
+      if (focused && !focused.isConnected) {
+        const next = focused.hasAttribute("data-show-terms") ? "[data-show-terms]" : '[aria-pressed="true"]';
+        grid.querySelector(next)?.focus();
+      }
+    } catch (error) {
+      status.replaceChildren(matchNote(error.message),
+        h("button", { type: "button", class: "evidence-action", onclick: load }, "Retry score details"));
+    }
+  }
+
+  if (matched.length) render();
+  if (!defer) load();
+  return {
+    load,
+    sections: [
+      panel,
+      h("details", { class: "evidence-details" }, h("summary", {}, "How the two keyword searches ranked this source"),
+        matchBars("Keyword ranking contributions", [
+          { name: "Title, summary & tags", value: metadataScore, note: metadataScore > 0 ? `Rank ${metadataRank}` : "No score added from this list", color: "metadata" },
+          { name: "Full text", value: fullTextScore, note: hasFullText
+            ? fullTextScore > 0 ? `Rank ${fullTextRank}` : "No score added from this list"
+            : metadataScore > 0 ? `Full text was unavailable. The title and summary rank (#${metadataRank}) stood in for it.`
+              : "Full text was unavailable.", color: "full-text" },
+        ])),
+    ],
+  };
 }
 
 function graphEvidence(hit) {
-  const contributions = hit.concepts.map(({ label, role, focus, value }) => ({
-    name: label, value, note: [role, focus ? "focus event" : ""].filter(Boolean).join(" · "),
-  }));
-  if (hit.relation > 0) contributions.push({ name: "Treatment relationship bonus", value: hit.relation });
+  const concepts = hit.concepts;
+  const total = concepts.reduce((sum, { value }) => sum + value, 0);
+  const largest = concepts[0]?.value || 1;
+  const readout = h("div", { class: "evidence-readout", "aria-live": "polite" });
+  const select = (index) => {
+    const { label, role, value, focus, evidence = [] } = concepts[index];
+    nodes.forEach((node, at) => node.setAttribute("aria-pressed", String(at === index)));
+    readout.replaceChildren(
+      h("strong", {}, label), " · ", graphRole[role] ?? "Related topic", focus ? " · From the focus date" : "",
+      matchNote(concepts.length === 1 ? "This was the only shared topic that earned points."
+        : `This topic earned ${matchPercent.format(value / total)} of the points from shared topics.`));
+    const labels = evidence.map((kind) => graphEvidenceLabel[kind]).filter(Boolean);
+    if (labels.length) readout.append(h("p", { class: "match-evidence-note" },
+      h("b", {}, "Source evidence"), " · ", labels.join(" · ")));
+  };
+  const nodes = concepts.map(({ label, value }, index) => h("button", {
+    type: "button", class: "evidence-heat", style: evidenceHeat(value / largest),
+    onclick: () => select(index),
+  }, h("span", {}, label), h("b", {}, matchPercent.format(value / total))));
+  if (nodes.length) select(0);
+  const linkNames = {
+    documented: "Treatment linked to this condition in the journey and source",
+    source: "Source links the treatment to this condition",
+    planned: "Planned treatment studied in the source",
+    studied: "Treatment studied for this condition",
+  };
+  const links = hit.links ?? [];
   return [
-    hit.explanation && h("p", { class: "match-evidence-reason" }, hit.explanation),
-    contributions.length && matchBars("Graph score contributions", contributions),
-    hit.factors.length && h("div", { class: "match-factors" },
-      h("h5", {}, "Score adjustments"),
-      h("ul", {}, ...hit.factors.map(({ label, value }) => h("li", {}, label, h("b", {}, `×${value.toFixed(3)}`))))),
-    matchNote(`The concept and relationship scores are added, then multiplied by the adjustments. The raw graph score is ${matchNumber(hit.score)}.`),
-  ].filter(Boolean);
+    h("section", { class: "evidence-panel" }, h("h5", {}, "Shared medical topics"),
+      nodes.length ? [
+        matchNote("The graph uses article topic labels and recognized medical terms. Select a topic to see the source evidence and its share of the topic points."),
+        h("div", { class: "evidence-network", role: "group", "aria-label": "Shared topics linking the journey and source" },
+          h("span", { class: "evidence-network-end" }, "Journey"),
+          h("ul", {}, ...nodes.map((node) => h("li", {}, node))),
+          h("span", { class: "evidence-network-end" }, "Source")),
+        evidenceScale("Less influence", "More influence"),
+        readout,
+      ] : matchNote("The graph found no shared topics with positive scores.")),
+    links.length > 0 && h("section", { class: "evidence-panel" }, h("h5", {}, "Treatment connections"),
+      h("ul", { class: "evidence-links" }, ...links.map(({ treatment, condition, kind, value }) => h("li", {},
+        h("div", {}, h("b", {}, treatment), h("span", { "aria-label": "linked to" }, "→"), h("b", {}, condition)),
+        matchNote([linkNames[kind], value > 0 && "Raised the match score"].filter(Boolean).join(" · ")))))),
+    hit.factors.length > 0 && h("section", { class: "evidence-panel" }, h("h5", {}, "Other reasons the score changed"),
+      h("ul", { class: "evidence-factors" }, ...hit.factors.map(({ label, value }) => h("li", {}, graphFactor[label] ?? label,
+        h("b", { class: value > 1 ? "raised" : "lowered" }, `${value > 1 ? "Raised" : "Lowered"} ${matchPercent.format(Math.abs(value - 1))}`))))),
+    h("details", { class: "evidence-details" }, h("summary", {}, "Detailed graph explanation"),
+      hit.explanation && h("p", { class: "match-evidence-reason" }, hit.explanation),
+      matchNote(`Raw score ${matchNumber(hit.score)} · Treatment connection points ${matchNumber(hit.relation)}`)),
+  ];
 }
 
 function fusionEvidence(fusion, hit, step) {
-  const rankRows = fusion.parts.map(({ name, failed }) => {
+  const rows = fusion.parts.map(({ name, failed }) => {
     const rank = hit.ranks[name];
     return {
-      name: MATCH_METHODS[name] ?? name,
-      value: hit.contributions?.[name] ?? (rank ? 1 / (fusion.rankConstant + rank) : null),
-      note: failed ? "Search failed" : rank ? `Rank ${rank}` : `Outside its top ${fusion.depth} results`,
-      color: name === "graph" ? "metadata" : "full-text",
+      name, rank, failed, color: name === "graph" ? "var(--meta)" : "var(--full)",
+      value: hit.contributions?.[name] ?? (rank ? 1 / (fusion.rankConstant + rank) : 0),
     };
   });
+  const total = rows.reduce((sum, { value }) => sum + value, 0);
   const keyword = hit.ranks.keyword && step("keyword.candidates")?.find(({ id }) => id === hit.documentId);
   const graph = hit.ranks.graph && step("graph.graph_hits")?.find(({ documentId }) => documentId === hit.documentId);
+  const words = keyword && keywordEvidence(keyword, step("keyword.terms"), { defer: true });
+  const share = (value) => matchPercent.format(total ? value / total : 0);
+  const keywordDetails = words && h("details", {
+    class: "evidence-details",
+    ontoggle: () => {
+      if (!keywordDetails.open || keywordDetails.dataset.loaded) return;
+      keywordDetails.dataset.loaded = true;
+      words.load();
+    },
+  }, h("summary", {}, "Explore matching words"), ...words.sections);
   return [
-    matchBars("Fusion contributions by matcher", rankRows),
-    matchNote(`Each matcher contributes 1 ÷ (${fusion.rankConstant} + rank). The contributions add to ${matchNumber(hit.score)} before normalization.`),
-    graph && h("details", {}, h("summary", {}, "Graph evidence"), ...graphEvidence(graph)),
-    keyword && h("details", {}, h("summary", {}, "Keyword evidence"), ...keywordEvidence(keyword, step("keyword.terms"))),
+    h("section", { class: "evidence-panel" }, h("h5", {}, "How the two searches combined"),
+      matchNote("A higher place in either search added more to the combined score. A source could get points from both."),
+      h("div", { class: "evidence-split", "aria-hidden": "true" }, ...rows.filter(({ value }) => value > 0).map(({ color, value }) =>
+        h("span", { style: `--method-color:${color};flex-grow:${100 * value / total}` }))),
+      h("ul", { class: "evidence-methods" }, ...rows.map(({ name, rank, failed, value, color }) => h("li", { style: `--method-color:${color}` },
+        h("strong", {}, name === "graph" ? "Graph search" : "Keyword search"),
+        h("b", {}, share(value)),
+        h("small", {}, failed ? "Search unavailable" : rank ? `Placed #${rank} in this search` : `Outside this search’s first ${fusion.depth} results`))))),
+    graph && h("details", { class: "evidence-details" }, h("summary", {}, "Explore the topic graph"), ...graphEvidence(graph)),
+    keywordDetails,
+    h("details", { class: "evidence-details" }, h("summary", {}, "Scoring details"),
+      matchNote(`Each search adds 1 ÷ (${fusion.rankConstant} + rank). The contributions add to ${matchNumber(hit.score)} before scaling to the highest result.`)),
   ];
 }
 
@@ -93,7 +278,7 @@ function matchExplain(run, id) {
   const fusion = step("fusion");
   const fused = fusion?.fused.find(({ documentId }) => documentId === id);
   let evidence;
-  if (keyword) evidence = keywordEvidence(keyword, step("terms"));
+  if (keyword) evidence = keywordEvidence(keyword, step("terms")).sections;
   else if (graph) evidence = graphEvidence(graph);
   else if (method === "ai_summary") evidence = [semanticInspection(run, result, step)];
   else if (fused) evidence = fusionEvidence(fusion, fused, step);
@@ -102,11 +287,13 @@ function matchExplain(run, id) {
     matchTerms(result.matched_terms),
     matchNote(run.steps?.length ? "Detailed ranking signals are unavailable for this resource." : "Run a local match to view the detailed ranking signals."),
   ];
-  return h("section", { class: "match-explain", "aria-label": "Matching explainability" },
-    h("h4", {}, "Matching explainability"),
+  const visual = keyword || graph || fused;
+  return h("section", { class: `match-explain${visual ? " visual-evidence" : ""}`, "aria-label": "Why this source matched" },
+    h("h4", {}, "Why this source matched"),
     h("div", { class: "match-explain-meta" },
       h("b", {}, MATCH_METHODS[method] ?? method),
-      result ? h("span", {}, `Rank ${result.rank}`, result.score != null ? ` · Relative score ${result.score.toFixed(3)}` : "")
+      result ? h("span", {}, `Rank ${result.rank}`, result.score != null
+        ? h("span", { title: "Score compared with the highest-ranked result in this search" }, ` · Match score ${result.score.toFixed(3)}`) : "")
         : h("span", {}, keyword.score == null ? "Excluded · no qualifying medical term" : "Below the result cutoff")),
     ...evidence);
 }
