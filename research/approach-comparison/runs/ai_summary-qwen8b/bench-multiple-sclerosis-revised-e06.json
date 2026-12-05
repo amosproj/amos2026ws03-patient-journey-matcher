@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:28900067",
+      "title": "[Dimethyl Fumarate in Multiple Sclerosis]"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:32543241",
+      "title": "An evaluation of dimethyl fumarate for the treatment of relapsing remitting multiple sclerosis"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:25853765",
+      "title": "PML in a patient with lymphocytopenia treated with dimethyl fumarate"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:25900414",
+      "title": "Dimethyl fumarate for multiple sclerosis"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:24061646",
+      "title": "Dimethyl fumarate for treatment of multiple sclerosis: mechanism of action, effectiveness, and side effects"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:27891572",
+      "title": "Safety concerns and risk management of multiple sclerosis therapies"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:33296968",
+      "title": "Safety of dimethyl fumarate for multiple sclerosis: A systematic review and meta-analysis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:26689201",
+      "title": "Dimethyl Fumarate: A Review in Relapsing-Remitting MS"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:25382392",
+      "title": "Dimethyl fumarate for treating relapsing multiple sclerosis"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:26996405",
+      "title": "Oral Dimethyl Fumarate in Children With Multiple Sclerosis: A Dual-Center Study"
+    }
+  ]
+}

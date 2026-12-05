@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:23688323",
+      "title": "Dupilumab in persistent asthma with elevated eosinophil levels"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:36028446",
+      "title": "Dupilumab Is Effective in Patients With Moderate-to-Severe Uncontrolled GINA-Defined Type 2 Asthma Irrespective of an Allergic Asthma Phenotype"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:31371974",
+      "title": "A case of chronic eosinophilic pneumonia in a patient treated with dupilumab"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:27130691",
+      "title": "Dupilumab efficacy and safety in adults with uncontrolled persistent asthma despite use of medium-to-high-dose inhaled corticosteroids plus a long-acting β2 agonist: a randomised double-blind placebo-controlled pivotal phase 2b dose-ranging trial"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:32034960",
+      "title": "Efficacy and safety of treatment with biologicals (benralizumab, dupilumab, mepolizumab, omalizumab and reslizumab) for severe eosinophilic asthma. A systematic review for the EAACI Guidelines - recommendations on the use of biologicals in severe asthma"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:38583517",
+      "title": "Long-Term Effectiveness of Anti-IL-4R Therapy Following Suboptimal Response to Anti-IL-5/5R Therapy in Severe Eosinophilic Asthma"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:41989656",
+      "title": "Beyond Triple Therapy: Anti-Type 2 Biologic Therapies for Eosinophilic COPD and Respiratory Comorbidities - a Review of Clinical Evidence"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:31728838",
+      "title": "Dupilumab: A Review in Moderate to Severe Asthma"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:39613097",
+      "title": "Dupilumab Efficacy and Safety in Children With Moderate to Severe Asthma and High Blood Eosinophils: A Post Hoc Analysis of VOYAGE"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:41412959",
+      "title": "A review of the safety of antibody therapy in severe eosinophilic asthma"
+    }
+  ]
+}

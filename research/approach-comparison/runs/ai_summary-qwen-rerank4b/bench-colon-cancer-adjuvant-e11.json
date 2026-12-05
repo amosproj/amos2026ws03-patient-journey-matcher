@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:27038553",
+      "title": "Oxaliplatin-Induced Neuropathy: A Long-Term Clinical and Neurophysiologic Follow-Up Study"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:30638100",
+      "title": "Long-term neuropathy and quality of life in colorectal cancer patients treated with oxaliplatin containing adjuvant chemotherapy"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:14981738",
+      "title": "Oxaliplatin-induced neurotoxicity: acute hyperexcitability and chronic neuropathy"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:27550718",
+      "title": "Oxaliplatin added to fluoropyrimidine for adjuvant treatment of colorectal cancer is associated with long-term impairment of peripheral nerve sensory function and quality of life"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:24122404",
+      "title": "A descriptive study of persistent oxaliplatin-induced peripheral neuropathy in patients with colorectal cancer"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:37988949",
+      "title": "The association of clinical and patient factors with chemotherapy-induced peripheral neuropathy (CIPN) in colorectal cancer: secondary analysis of the SCOT trial"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:35647128",
+      "title": "Oxaliplatin-induced neuropathy and colo-rectal cancer patient's quality of life: Practical lessons from a prospective cross-sectional, real-world study"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:25582667",
+      "title": "Long-term course of oxaliplatin-induced polyneuropathy: a prospective 2-year follow-up study"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:25417732",
+      "title": "Peripheral neuropathy in colorectal cancer survivors: the influence of oxaliplatin administration. Results from the population-based PROFILES registry"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:29629544",
+      "title": "A Prospective Study of Chronic Oxaliplatin-Induced Neuropathy in Patients with Colon Cancer: Long-Term Outcomes and Predictors of Severe Oxaliplatin-Induced Neuropathy"
+    }
+  ]
+}

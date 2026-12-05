@@ -38,7 +38,7 @@ nDCG@10 is the main score, with the fixed divisor: 1 means ten sources of grade 
 | `keyword` | 0.381 | 0.370 | 0.394 | 0.449 | 0.359 | 4 |
 | `graph` | 0.309 | 0.353 | 0.257 | 0.405 | 0.216 | 7 |
 
-A fitting source has grade 2 or 3. With the divisor of the runner the scores are 0.631, 0.510, 0.477, 0.430 and 0.364: the order is the same. That divisor is the best order of the graded sources of a point, so it grows with the sources graded later; PR #102 reported 0.648, 0.489, 0.444 and 0.372 for the first four.
+A fitting source has grade 2 or 3. The divisor of the runner, the best order of the graded sources of a point, grows with every source graded later, so its scores are only in `comparison.json`. With it PR #102 reported 0.648, 0.489, 0.444 and 0.372 for the first four, in the same order.
 
 ![The first 10 of all points by grade: the AI summary approach holds 176 results of grade 3 and 66 of grade 0 with Qwen and 136 and 109 with BGE-M3, keyword 107 and 133.](approach-comparison/figures/grades.svg)
 
@@ -114,7 +114,7 @@ Gemini 4 Neon passes with each of its two settings: 0.922 on the 182 pairs of it
 
 Claude Opus 5.5 lowers the sources of keyword, graph and the fusion, and hardly those that only Qwen returned; we do not know why. The other two change less, or more evenly. For the sources that only Qwen returned, found by an encoder like the new sources of BGE-M3, all three stay within 0.05 of a grade of the jury.
 
-**The grade of a new source** follows from the three later votes by the [rule of the jury](benchmark-dataset.md#grades): 163 of the 169 directly. The other 6 went to the fourth judge, two to each model, with the [adjudicator prompt](../matcher/evaluation/benchmark/v1/adjudicator-prompt.md): Claude Opus 5.5 as a subagent of Claude Code, GPT-6.1 Sol at reasoning effort xhigh, Gemini 4 Neon at High. Its rulings are in [`rulings.json`](../matcher/evaluation/benchmark/v1/rulings.json). A source the jury graded keeps the jury's grade, whatever the judges said about it later, so [`benchmark.json`](../matcher/evaluation/benchmark/v1/benchmark.json) is unchanged.
+**The grade of a new source** follows from the three later votes by the [rule of the jury](benchmark-dataset.md#grades): 163 of the 169 directly. The other 6 went to the fourth judge, two to each model, with the [adjudicator prompt](../matcher/evaluation/benchmark/v1/adjudicator-prompt.md): Claude Opus 5.5 as a subagent of Claude Code, GPT-6.1 Sol at reasoning effort xhigh, Gemini 4 Neon at High. Its rulings are in [`rulings.json`](../matcher/evaluation/benchmark/v1/rulings.json), with those of a second round for three [candidates of the AI summary approach](ai-model-candidates.md). A source the jury graded keeps the jury's grade, whatever the judges said about it later, so [`benchmark.json`](../matcher/evaluation/benchmark/v1/benchmark.json) is unchanged.
 
 **Two readings.** The grades of BGE-M3 thus come from two rounds: the jury's for the sources it saw, the later ones for its new sources. The scores with each judge alone above keep that judge's votes of the jury for the sources it saw. With its new grades for all sources instead, every variant is graded in one round ([`comparison-<judge>.json`](approach-comparison/)). A result counts where both readings agree:
 

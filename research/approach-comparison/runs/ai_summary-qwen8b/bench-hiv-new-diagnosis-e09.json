@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:36343575",
+      "title": "Antiretroviral therapy and weight gain in naive HIV-1 infected patient: a narrative review"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:33148997",
+      "title": "Brief Report: Weight Gain Following ART Initiation in ART-Naïve People Living With HIV in the Current Treatment Era"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:35929183",
+      "title": "Effect of HIV and antiretroviral therapy use on body weight changes in a cohort of U.S. veterans living with and without HIV"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:37437159",
+      "title": "Weight Gain After HIV Therapy Initiation: Pathophysiology and Implications"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:37334707",
+      "title": "Weight gain after antiretroviral therapy initiation in people living with HIV in the United States: analyses of electronic medical records and prescription claims"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:36418528",
+      "title": "Diabetes in HIV: the Link to Weight Gain"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:42770279",
+      "title": "Population health and epidemiologic trends in weight gain among people with HIV"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:37276145",
+      "title": "Weight Gain in People with HIV: The Role of Demographics, Antiretroviral Therapy, and Lifestyle Factors on Weight"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:42536019",
+      "title": "Initial HIV Therapy for Adults and Treatment-Associated Weight Gain: The Opti-DOR Randomized Clinical Trial"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:38078606",
+      "title": "Recent data on the role of antiretroviral therapy in weight gain and obesity in persons living with HIV"
+    }
+  ]
+}

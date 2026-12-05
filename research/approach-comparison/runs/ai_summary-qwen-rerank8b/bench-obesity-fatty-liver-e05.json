@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:38813830",
+      "title": "Role of lifestyle and glucagon-like peptide-1 receptor agonists for weight loss in obesity, type 2 diabetes and steatotic liver diseases"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:33185364",
+      "title": "A Placebo-Controlled Trial of Subcutaneous Semaglutide in Nonalcoholic Steatohepatitis"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:40736113",
+      "title": "Glucagon-Like Peptide-1 Receptor Agonists Improve MASH and Liver Fibrosis: A Meta-Analysis of Randomised Controlled Trials"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:36549643",
+      "title": "Effect of semaglutide on fatty liver disease biomarkers in patients with diabetes and obesity"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:38852583",
+      "title": "EASL-EASD-EASO Clinical Practice Guidelines on the Management of Metabolic Dysfunction-Associated Steatotic Liver Disease (MASLD)"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:38851997",
+      "title": "EASL-EASD-EASO Clinical Practice Guidelines on the management of metabolic dysfunction-associated steatotic liver disease (MASLD)"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:38869512",
+      "title": "EASL-EASD-EASO Clinical Practice Guidelines on the management of metabolic dysfunction-associated steatotic liver disease (MASLD): Executive Summary"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:39609879",
+      "title": "Similar weight loss with semaglutide regardless of diabetes and cardiometabolic risk parameters in individuals with metabolic dysfunction-associated steatotic liver disease: Post hoc analysis of three randomised controlled trials"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:42805503",
+      "title": "EASL-EASD-EASO guidance on the use of resmetirom and semaglutide as MASH-targeted therapy"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:39223865",
+      "title": "Beneficial effect of oral semaglutide for type 2 diabetes mellitus in patients with metabolic dysfunction-associated steatotic liver disease: A prospective, multicentre, observational study"
+    }
+  ]
+}

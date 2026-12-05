@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:26216031",
+      "title": "Short-term weight gain after antiretroviral therapy initiation and subsequent risk of cardiovascular disease and diabetes: the D:A:D study"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:36418528",
+      "title": "Diabetes in HIV: the Link to Weight Gain"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:37437159",
+      "title": "Weight Gain After HIV Therapy Initiation: Pathophysiology and Implications"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:38871568",
+      "title": "Weight Gain and Antiretroviral Therapy"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:42770279",
+      "title": "Population health and epidemiologic trends in weight gain among people with HIV"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:40197415",
+      "title": "Long-term metabolic changes with bictegravir/emtricitabine/tenofovir alafenamide or dolutegravir-containing regimens for HIV"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:42817202",
+      "title": "Weight gain, adipose tissue remodeling and cardiometabolic disease in people with HIV"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:35923143",
+      "title": "Excessive Weight Gain: Current Antiretroviral Agents in Virologically Suppressed People with HIV"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:40326323",
+      "title": "Integrase strand transfer inhibitors, their impact in adipose tissue and weight gain in people living with HIV - A narrative review"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:26352511",
+      "title": "Rising Obesity Prevalence and Weight Gain Among Adults Starting Antiretroviral Therapy in the United States and Canada"
+    }
+  ]
+}

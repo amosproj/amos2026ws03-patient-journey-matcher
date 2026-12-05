@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:7459147",
+      "title": "Physical training after heart valve replacement"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:36554262",
+      "title": "Effects of Aerobic Training in Patients with Subacute COVID-19: A Randomized Controlled Feasibility Trial"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:29186746",
+      "title": "[Interdisciplinary Acute Medical Rehabilitation after Sepsis - A Retrospective Analysis]"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:27798219",
+      "title": "Impact of antibiotic de-escalation on clinical outcomes in community-acquired pneumococcal pneumonia"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:9858958",
+      "title": "Community-acquired pneumonia"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:28537121",
+      "title": "[Not Available]"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:26460907",
+      "title": "Impact of an Educational Program to Reduce Healthcare Resources in Community-Acquired Pneumonia: The EDUCAP Randomized Controlled Trial"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:15578400",
+      "title": "Reaching stability in community-acquired pneumonia: the effects of the severity of disease, treatment, and the characteristics of patients"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:33307766",
+      "title": "A six-week inspiratory muscle training and aerobic exercise improves respiratory muscle strength and exercise capacity in lung cancer patients after video-assisted thoracoscopic surgery: A randomized controlled trial"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:32979574",
+      "title": "Clinical sequelae of COVID-19 survivors in Wuhan, China: a single-centre longitudinal study"
+    }
+  ]
+}

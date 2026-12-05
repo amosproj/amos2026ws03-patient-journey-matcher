@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:24207135",
+      "title": "EAU guidelines on prostate cancer. part 1: screening, diagnosis, and local treatment with curative intent-update 2013"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:29196209",
+      "title": "Pathologic Outcomes of Gleason 6 Favorable Intermediate-Risk Prostate Cancer Treated With Radical Prostatectomy: Implications for Active Surveillance"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:28753811",
+      "title": "Risk of Upgrading and Upstaging Among 10 000 Patients with Gleason 3+4 Favorable Intermediate-risk Prostate Cancer"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:28893523",
+      "title": "[Therapeutic innovations in urology for localized prostate cancer]"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:27435701",
+      "title": "Safety of selective nerve sparing in high risk prostate cancer during robot-assisted radical prostatectomy"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:27574819",
+      "title": "Adverse Disease Features in Gleason Score 3 + 4 \"Favorable Intermediate-Risk\" Prostate Cancer: Implications for Active Surveillance"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:33820533",
+      "title": "Favorable intermediate risk prostate cancer with biopsy Gleason score of 6"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:28267899",
+      "title": "Risk-stratification based on magnetic resonance imaging and prostate-specific antigen density may reduce unnecessary follow-up biopsy procedures in men on active surveillance for low-risk prostate cancer"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:41779619",
+      "title": "Safe to Spare? Predictors of Oncological Safety for Nerve-Sparing Technique during Robot-Assisted Radical Prostatectomy in High-Risk Prostate Cancer. Insight from a High Volume Center with Centralized mpMRI Review"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:29680952",
+      "title": "Functional outcomes of robot-assisted radical prostatectomy in patients eligible for active surveillance"
+    }
+  ]
+}

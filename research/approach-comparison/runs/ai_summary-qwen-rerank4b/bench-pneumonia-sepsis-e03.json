@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:18444850",
+      "title": "Effect of clarithromycin in patients with sepsis and ventilator-associated pneumonia"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:38739397",
+      "title": "Mortality of Patients With Sepsis Administered Piperacillin-Tazobactam vs Cefepime"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:39320478",
+      "title": "[What is confirmed in the treatment of sepsis? : An update]"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:30118377",
+      "title": "Severe community-acquired pneumonia: current management and future therapeutic alternatives"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:36517046",
+      "title": "Severe community-acquired pneumonia"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:10516905",
+      "title": "Severe community-acquired pneumonia"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:11355117",
+      "title": "Efficacy and tolerability of piperacillin/tazobactam versus ceftazidime in association with amikacin for treating nosocomial pneumonia in intensive care patients: a prospective randomized multicenter trial"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:30741328",
+      "title": "Challenges in the management of septic shock: a narrative review"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:26765979",
+      "title": "Individualized antibiotic strategies"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:16163419",
+      "title": "[Severe community-acquired pneumonia in adults]"
+    }
+  ]
+}

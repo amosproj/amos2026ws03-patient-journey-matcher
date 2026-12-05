@@ -88,10 +88,10 @@ A matcher that comes after the jury returns sources without a grade. The three j
 1. `blind` on a folder whose `pool/` holds the lists of every variant, the new one included: each judge grades the whole pool of each point again, not only the new sources.
 2. One call of the judge per point with [`judge-prompt.md`](../matcher/evaluation/benchmark/v1/judge-prompt.md), from a fresh context that sees only this point; its answers as one judge file, as for the jury.
 3. `node scripts/benchmark-jury.mjs alone OUT JUDGE.json` adds the votes for the new sources to `votes-<judge>.json`, with the flags the judge set. The sources the judge graded before show how far it agrees with itself: under a weighted kappa of 0.88, the lowest between two judges of the jury, it writes nothing.
-4. With the votes files of all three judges, `disputed OUT` writes the new sources that need the fourth judge, split over the three models, and `rulings OUT ANSWER.json...` keeps what it decided in `rulings.json`.
+4. With the votes files of all three judges, `disputed OUT` writes the new sources that need the fourth judge, split over the three models, and `rulings OUT ANSWER.json...` keeps what it decided in `rulings.json`. Rulings of an earlier round stay.
 5. `pnpm compare` with `--votes` once for each votes file and `--rulings` scores with the grades of the jury and the later ones ([add a variant](approach-comparison.md#add-a-variant)). `benchmark.json` stays as it is: a source the jury graded keeps its grade.
 
-With one votes file, `pnpm compare --votes` scores with the grades of that judge alone.
+A cheaper round grades only the new sources, with a sample of graded ones in the batches; `alone` then checks the judge on that sample, and the reading with new grades for all sources is missing ([an example](ai-model-candidates.md#grading-round)). With one votes file, `pnpm compare --votes` scores with the grades of that judge alone.
 
 ## Limitations
 

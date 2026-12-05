@@ -10,7 +10,7 @@
       "all": {
         "points": 37,
         "ndcg_10_fixed": 0.607349,
-        "ndcg_10": 0.666572,
+        "ndcg_10": 0.635623,
         "precision_5": 0.708108,
         "off_target_10": 0.113514,
         "judged_10": 1
@@ -19,7 +19,7 @@
         "dev": {
           "points": 20,
           "ndcg_10_fixed": 0.586753,
-          "ndcg_10": 0.651505,
+          "ndcg_10": 0.612466,
           "precision_5": 0.72,
           "off_target_10": 0.08,
           "judged_10": 1
@@ -27,7 +27,7 @@
         "holdout": {
           "points": 17,
           "ndcg_10_fixed": 0.63158,
-          "ndcg_10": 0.684299,
+          "ndcg_10": 0.662865,
           "precision_5": 0.694118,
           "off_target_10": 0.152941,
           "judged_10": 1
@@ -37,7 +37,7 @@
         "autoimmune": {
           "points": 4,
           "ndcg_10_fixed": 0.551354,
-          "ndcg_10": 0.570943,
+          "ndcg_10": 0.555561,
           "precision_5": 0.75,
           "off_target_10": 0.05,
           "judged_10": 1
@@ -45,7 +45,7 @@
         "cardiology": {
           "points": 4,
           "ndcg_10_fixed": 0.635413,
-          "ndcg_10": 0.66773,
+          "ndcg_10": 0.635413,
           "precision_5": 0.75,
           "off_target_10": 0.025,
           "judged_10": 1
@@ -53,7 +53,7 @@
         "diabetes_metabolic": {
           "points": 6,
           "ndcg_10_fixed": 0.50058,
-          "ndcg_10": 0.613585,
+          "ndcg_10": 0.582957,
           "precision_5": 0.566667,
           "off_target_10": 0.2,
           "judged_10": 1
@@ -61,7 +61,7 @@
         "infections": {
           "points": 4,
           "ndcg_10_fixed": 0.591778,
-          "ndcg_10": 0.707018,
+          "ndcg_10": 0.638261,
           "precision_5": 0.55,
           "off_target_10": 0.2,
           "judged_10": 1
@@ -69,7 +69,7 @@
         "mental_health": {
           "points": 4,
           "ndcg_10_fixed": 0.558571,
-          "ndcg_10": 0.606339,
+          "ndcg_10": 0.566458,
           "precision_5": 0.7,
           "off_target_10": 0.175,
           "judged_10": 1
@@ -77,7 +77,7 @@
         "neurology": {
           "points": 4,
           "ndcg_10_fixed": 0.607755,
-          "ndcg_10": 0.659284,
+          "ndcg_10": 0.631081,
           "precision_5": 0.8,
           "off_target_10": 0.025,
           "judged_10": 1
@@ -85,7 +85,7 @@
         "oncology_other": {
           "points": 4,
           "ndcg_10_fixed": 0.801013,
-          "ndcg_10": 0.827011,
+          "ndcg_10": 0.808644,
           "precision_5": 0.9,
           "off_target_10": 0.05,
           "judged_10": 1
@@ -93,7 +93,7 @@
         "oncology_prostate": {
           "points": 4,
           "ndcg_10_fixed": 0.601469,
-          "ndcg_10": 0.670245,
+          "ndcg_10": 0.64488,
           "precision_5": 0.6,
           "off_target_10": 0.175,
           "judged_10": 1
@@ -101,7 +101,7 @@
         "pulmonology": {
           "points": 3,
           "ndcg_10_fixed": 0.693012,
-          "ndcg_10": 0.715794,
+          "ndcg_10": 0.699699,
           "precision_5": 0.866667,
           "off_target_10": 0.066667,
           "judged_10": 1
@@ -111,7 +111,7 @@
         "adverse_event_switch": {
           "points": 8,
           "ndcg_10_fixed": 0.539601,
-          "ndcg_10": 0.602827,
+          "ndcg_10": 0.586308,
           "precision_5": 0.625,
           "off_target_10": 0.1125,
           "judged_10": 1
@@ -119,7 +119,7 @@
         "comorbidity": {
           "points": 6,
           "ndcg_10_fixed": 0.639973,
-          "ndcg_10": 0.683106,
+          "ndcg_10": 0.645061,
           "precision_5": 0.766667,
           "off_target_10": 0.05,
           "judged_10": 1
@@ -135,7 +135,7 @@
         "long_history_old_event": {
           "points": 2,
           "ndcg_10_fixed": 0.736444,
-          "ndcg_10": 0.760724,
+          "ndcg_10": 0.736444,
           "precision_5": 0.9,
           "off_target_10": 0.05,
           "judged_10": 1
@@ -143,7 +143,7 @@
         "negation_trap": {
           "points": 11,
           "ndcg_10_fixed": 0.663522,
-          "ndcg_10": 0.7057,
+          "ndcg_10": 0.682216,
           "precision_5": 0.745455,
           "off_target_10": 0.118182,
           "judged_10": 1
@@ -151,7 +151,7 @@
         "rare_disease": {
           "points": 2,
           "ndcg_10_fixed": 0.165981,
-          "ndcg_10": 0.345537,
+          "ndcg_10": 0.334364,
           "precision_5": 0.1,
           "off_target_10": 0.4,
           "judged_10": 1
@@ -159,7 +159,7 @@
         "revised_diagnosis": {
           "points": 2,
           "ndcg_10_fixed": 0.806968,
-          "ndcg_10": 0.863625,
+          "ndcg_10": 0.818549,
           "precision_5": 0.9,
           "off_target_10": 0,
           "judged_10": 1
@@ -175,7 +175,7 @@
         "suspected_unconfirmed": {
           "points": 2,
           "ndcg_10_fixed": 0.677374,
-          "ndcg_10": 0.714423,
+          "ndcg_10": 0.677374,
           "precision_5": 0.8,
           "off_target_10": 0.05,
           "judged_10": 1
@@ -185,7 +185,7 @@
         "claude-opus-5-5": {
           "points": 37,
           "ndcg_10_fixed": 0.607349,
-          "ndcg_10": 0.666572,
+          "ndcg_10": 0.635623,
           "precision_5": 0.708108,
           "off_target_10": 0.113514,
           "judged_10": 1
@@ -235,7 +235,7 @@
         },
         "bench-afib-diabetes-kidney-e10": {
           "point_id": "bench-afib-diabetes-kidney-e10",
-          "ndcg_10": 0.517974,
+          "ndcg_10": 0.437268,
           "ndcg_10_fixed": 0.437268,
           "precision_5": 0.6,
           "off_target_10": 0,
@@ -243,7 +243,7 @@
         },
         "bench-anthracycline-cardiomyopathy-e15": {
           "point_id": "bench-anthracycline-cardiomyopathy-e15",
-          "ndcg_10": 0.654325,
+          "ndcg_10": 0.605765,
           "ndcg_10_fixed": 0.605765,
           "precision_5": 0.8,
           "off_target_10": 0,
@@ -259,7 +259,7 @@
         },
         "bench-anxiety-disorder-e04": {
           "point_id": "bench-anxiety-disorder-e04",
-          "ndcg_10": 0.633738,
+          "ndcg_10": 0.610699,
           "ndcg_10_fixed": 0.610699,
           "precision_5": 1,
           "off_target_10": 0.2,
@@ -267,7 +267,7 @@
         },
         "bench-anxiety-disorder-e08": {
           "point_id": "bench-anxiety-disorder-e08",
-          "ndcg_10": 0.659346,
+          "ndcg_10": 0.606295,
           "ndcg_10_fixed": 0.584253,
           "precision_5": 0.4,
           "off_target_10": 0,
@@ -299,7 +299,7 @@
         },
         "bench-depression-recurrent-e05": {
           "point_id": "bench-depression-recurrent-e05",
-          "ndcg_10": 0.315223,
+          "ndcg_10": 0.261492,
           "ndcg_10_fixed": 0.251986,
           "precision_5": 0.6,
           "off_target_10": 0.3,
@@ -307,7 +307,7 @@
         },
         "bench-depression-recurrent-e11": {
           "point_id": "bench-depression-recurrent-e11",
-          "ndcg_10": 0.817049,
+          "ndcg_10": 0.787345,
           "ndcg_10_fixed": 0.787345,
           "precision_5": 0.8,
           "off_target_10": 0.2,
@@ -339,7 +339,7 @@
         },
         "bench-lung-cancer-copd-e10": {
           "point_id": "bench-lung-cancer-copd-e10",
-          "ndcg_10": 0.913106,
+          "ndcg_10": 0.839638,
           "ndcg_10_fixed": 0.809113,
           "precision_5": 1,
           "off_target_10": 0,
@@ -347,7 +347,7 @@
         },
         "bench-lupus-nephritis-e07": {
           "point_id": "bench-lupus-nephritis-e07",
-          "ndcg_10": 0.578282,
+          "ndcg_10": 0.557259,
           "ndcg_10_fixed": 0.557259,
           "precision_5": 0.8,
           "off_target_10": 0,
@@ -355,7 +355,7 @@
         },
         "bench-lupus-nephritis-e13": {
           "point_id": "bench-lupus-nephritis-e13",
-          "ndcg_10": 0.503405,
+          "ndcg_10": 0.462901,
           "ndcg_10_fixed": 0.446072,
           "precision_5": 0.6,
           "off_target_10": 0,
@@ -371,7 +371,7 @@
         },
         "bench-multiple-sclerosis-revised-e11": {
           "point_id": "bench-multiple-sclerosis-revised-e11",
-          "ndcg_10": 0.72725,
+          "ndcg_10": 0.637098,
           "ndcg_10_fixed": 0.613936,
           "precision_5": 0.8,
           "off_target_10": 0,
@@ -379,7 +379,7 @@
         },
         "bench-obesity-fatty-liver-e05": {
           "point_id": "bench-obesity-fatty-liver-e05",
-          "ndcg_10": 0.650622,
+          "ndcg_10": 0.576523,
           "ndcg_10_fixed": 0.576523,
           "precision_5": 0.8,
           "off_target_10": 0.1,
@@ -403,7 +403,7 @@
         },
         "bench-pneumonia-sepsis-e09": {
           "point_id": "bench-pneumonia-sepsis-e09",
-          "ndcg_10": 0.532145,
+          "ndcg_10": 0.257116,
           "ndcg_10_fixed": 0.071184,
           "precision_5": 0,
           "off_target_10": 0.6,
@@ -419,7 +419,7 @@
         },
         "bench-prostate-metastatic-hormone-sensitive-e09": {
           "point_id": "bench-prostate-metastatic-hormone-sensitive-e09",
-          "ndcg_10": 0.606927,
+          "ndcg_10": 0.563138,
           "ndcg_10_fixed": 0.422768,
           "precision_5": 0.4,
           "off_target_10": 0.5,
@@ -427,7 +427,7 @@
         },
         "bench-prostate-surveillance-upgrade-e10": {
           "point_id": "bench-prostate-surveillance-upgrade-e10",
-          "ndcg_10": 0.556685,
+          "ndcg_10": 0.536447,
           "ndcg_10_fixed": 0.536447,
           "precision_5": 0.4,
           "off_target_10": 0,
@@ -435,7 +435,7 @@
         },
         "bench-prostate-surveillance-upgrade-e14": {
           "point_id": "bench-prostate-surveillance-upgrade-e14",
-          "ndcg_10": 0.952756,
+          "ndcg_10": 0.915324,
           "ndcg_10_fixed": 0.882048,
           "precision_5": 1,
           "off_target_10": 0,
@@ -451,7 +451,7 @@
         },
         "bench-pulmonary-fibrosis-e09": {
           "point_id": "bench-pulmonary-fibrosis-e09",
-          "ndcg_10": 0.600105,
+          "ndcg_10": 0.551821,
           "ndcg_10_fixed": 0.531759,
           "precision_5": 1,
           "off_target_10": 0,
@@ -467,7 +467,7 @@
         },
         "bench-stroke-carotid-e11": {
           "point_id": "bench-stroke-carotid-e11",
-          "ndcg_10": 0.372305,
+          "ndcg_10": 0.349645,
           "ndcg_10_fixed": 0.279502,
           "precision_5": 0.8,
           "off_target_10": 0.1,
@@ -483,7 +483,7 @@
         },
         "bench-type-one-diabetes-pump-e07": {
           "point_id": "bench-type-one-diabetes-pump-e07",
-          "ndcg_10": 0.606387,
+          "ndcg_10": 0.519069,
           "ndcg_10_fixed": 0.361568,
           "precision_5": 0.6,
           "off_target_10": 0.3,
@@ -515,7 +515,7 @@
         },
         "bench-wilson-disease-e11": {
           "point_id": "bench-wilson-disease-e11",
-          "ndcg_10": 0.250784,
+          "ndcg_10": 0.228438,
           "ndcg_10_fixed": 0.069431,
           "precision_5": 0.2,
           "off_target_10": 0.8,
@@ -528,7 +528,7 @@
       "all": {
         "points": 37,
         "ndcg_10_fixed": 0.50711,
-        "ndcg_10": 0.547025,
+        "ndcg_10": 0.524364,
         "precision_5": 0.616216,
         "off_target_10": 0.205405,
         "judged_10": 1
@@ -537,7 +537,7 @@
         "dev": {
           "points": 20,
           "ndcg_10_fixed": 0.522126,
-          "ndcg_10": 0.570741,
+          "ndcg_10": 0.541327,
           "precision_5": 0.62,
           "off_target_10": 0.125,
           "judged_10": 1
@@ -545,7 +545,7 @@
         "holdout": {
           "points": 17,
           "ndcg_10_fixed": 0.489444,
-          "ndcg_10": 0.519124,
+          "ndcg_10": 0.504408,
           "precision_5": 0.611765,
           "off_target_10": 0.3,
           "judged_10": 1
@@ -555,7 +555,7 @@
         "autoimmune": {
           "points": 4,
           "ndcg_10_fixed": 0.595162,
-          "ndcg_10": 0.618877,
+          "ndcg_10": 0.600677,
           "precision_5": 0.6,
           "off_target_10": 0.05,
           "judged_10": 1
@@ -563,7 +563,7 @@
         "cardiology": {
           "points": 4,
           "ndcg_10_fixed": 0.647532,
-          "ndcg_10": 0.681077,
+          "ndcg_10": 0.647532,
           "precision_5": 0.65,
           "off_target_10": 0.1,
           "judged_10": 1
@@ -571,7 +571,7 @@
         "diabetes_metabolic": {
           "points": 6,
           "ndcg_10_fixed": 0.319229,
-          "ndcg_10": 0.382881,
+          "ndcg_10": 0.361301,
           "precision_5": 0.433333,
           "off_target_10": 0.35,
           "judged_10": 1
@@ -579,7 +579,7 @@
         "infections": {
           "points": 4,
           "ndcg_10_fixed": 0.476989,
-          "ndcg_10": 0.541328,
+          "ndcg_10": 0.50294,
           "precision_5": 0.55,
           "off_target_10": 0.3,
           "judged_10": 1
@@ -587,7 +587,7 @@
         "mental_health": {
           "points": 4,
           "ndcg_10_fixed": 0.385817,
-          "ndcg_10": 0.420971,
+          "ndcg_10": 0.390963,
           "precision_5": 0.6,
           "off_target_10": 0.275,
           "judged_10": 1
@@ -595,7 +595,7 @@
         "neurology": {
           "points": 4,
           "ndcg_10_fixed": 0.525169,
-          "ndcg_10": 0.571996,
+          "ndcg_10": 0.551392,
           "precision_5": 0.6,
           "off_target_10": 0.1,
           "judged_10": 1
@@ -603,7 +603,7 @@
         "oncology_other": {
           "points": 4,
           "ndcg_10_fixed": 0.600799,
-          "ndcg_10": 0.613119,
+          "ndcg_10": 0.604415,
           "precision_5": 0.75,
           "off_target_10": 0.225,
           "judged_10": 1
@@ -611,7 +611,7 @@
         "oncology_prostate": {
           "points": 4,
           "ndcg_10_fixed": 0.498795,
-          "ndcg_10": 0.542199,
+          "ndcg_10": 0.524601,
           "precision_5": 0.7,
           "off_target_10": 0.225,
           "judged_10": 1
@@ -619,7 +619,7 @@
         "pulmonology": {
           "points": 3,
           "ndcg_10_fixed": 0.642211,
-          "ndcg_10": 0.661457,
+          "ndcg_10": 0.64786,
           "precision_5": 0.8,
           "off_target_10": 0.133333,
           "judged_10": 1
@@ -629,7 +629,7 @@
         "adverse_event_switch": {
           "points": 8,
           "ndcg_10_fixed": 0.464589,
-          "ndcg_10": 0.502163,
+          "ndcg_10": 0.486249,
           "precision_5": 0.55,
           "off_target_10": 0.275,
           "judged_10": 1
@@ -637,7 +637,7 @@
         "comorbidity": {
           "points": 6,
           "ndcg_10_fixed": 0.549056,
-          "ndcg_10": 0.581894,
+          "ndcg_10": 0.551467,
           "precision_5": 0.666667,
           "off_target_10": 0.1,
           "judged_10": 1
@@ -653,7 +653,7 @@
         "long_history_old_event": {
           "points": 2,
           "ndcg_10_fixed": 0.651547,
-          "ndcg_10": 0.669891,
+          "ndcg_10": 0.651547,
           "precision_5": 0.7,
           "off_target_10": 0.2,
           "judged_10": 1
@@ -661,7 +661,7 @@
         "negation_trap": {
           "points": 11,
           "ndcg_10_fixed": 0.556248,
-          "ndcg_10": 0.583103,
+          "ndcg_10": 0.567788,
           "precision_5": 0.763636,
           "off_target_10": 0.218182,
           "judged_10": 1
@@ -669,7 +669,7 @@
         "rare_disease": {
           "points": 2,
           "ndcg_10_fixed": 0.048363,
-          "ndcg_10": 0.122363,
+          "ndcg_10": 0.115501,
           "precision_5": 0,
           "off_target_10": 0.75,
           "judged_10": 1
@@ -677,7 +677,7 @@
         "revised_diagnosis": {
           "points": 2,
           "ndcg_10_fixed": 0.579027,
-          "ndcg_10": 0.612288,
+          "ndcg_10": 0.585826,
           "precision_5": 0.8,
           "off_target_10": 0.1,
           "judged_10": 1
@@ -693,7 +693,7 @@
         "suspected_unconfirmed": {
           "points": 2,
           "ndcg_10_fixed": 0.465207,
-          "ndcg_10": 0.490333,
+          "ndcg_10": 0.465207,
           "precision_5": 0.6,
           "off_target_10": 0.05,
           "judged_10": 1
@@ -703,7 +703,7 @@
         "claude-opus-5-5": {
           "points": 37,
           "ndcg_10_fixed": 0.50711,
-          "ndcg_10": 0.547025,
+          "ndcg_10": 0.524364,
           "precision_5": 0.616216,
           "off_target_10": 0.205405,
           "judged_10": 1
@@ -749,7 +749,7 @@
         },
         "bench-afib-diabetes-kidney-e10": {
           "point_id": "bench-afib-diabetes-kidney-e10",
-          "ndcg_10": 0.625716,
+          "ndcg_10": 0.528222,
           "ndcg_10_fixed": 0.528222,
           "precision_5": 0.4,
           "off_target_10": 0,
@@ -757,7 +757,7 @@
         },
         "bench-anthracycline-cardiomyopathy-e15": {
           "point_id": "bench-anthracycline-cardiomyopathy-e15",
-          "ndcg_10": 0.494356,
+          "ndcg_10": 0.457668,
           "ndcg_10_fixed": 0.457668,
           "precision_5": 0.6,
           "off_target_10": 0.2,
@@ -773,7 +773,7 @@
         },
         "bench-anxiety-disorder-e04": {
           "point_id": "bench-anxiety-disorder-e04",
-          "ndcg_10": 0.626525,
+          "ndcg_10": 0.603748,
           "ndcg_10_fixed": 0.603748,
           "precision_5": 1,
           "off_target_10": 0.3,
@@ -781,7 +781,7 @@
         },
         "bench-anxiety-disorder-e08": {
           "point_id": "bench-anxiety-disorder-e08",
-          "ndcg_10": 0.312818,
+          "ndcg_10": 0.287649,
           "ndcg_10_fixed": 0.277191,
           "precision_5": 0.6,
           "off_target_10": 0.2,
@@ -813,7 +813,7 @@
         },
         "bench-depression-recurrent-e05": {
           "point_id": "bench-depression-recurrent-e05",
-          "ndcg_10": 0.335729,
+          "ndcg_10": 0.278503,
           "ndcg_10_fixed": 0.268378,
           "precision_5": 0.4,
           "off_target_10": 0.3,
@@ -821,7 +821,7 @@
         },
         "bench-depression-recurrent-e11": {
           "point_id": "bench-depression-recurrent-e11",
-          "ndcg_10": 0.408813,
+          "ndcg_10": 0.39395,
           "ndcg_10_fixed": 0.39395,
           "precision_5": 0.4,
           "off_target_10": 0.3,
@@ -853,7 +853,7 @@
         },
         "bench-lung-cancer-copd-e10": {
           "point_id": "bench-lung-cancer-copd-e10",
-          "ndcg_10": 0.432717,
+          "ndcg_10": 0.397901,
           "ndcg_10_fixed": 0.383435,
           "precision_5": 0.8,
           "off_target_10": 0.2,
@@ -861,7 +861,7 @@
         },
         "bench-lupus-nephritis-e07": {
           "point_id": "bench-lupus-nephritis-e07",
-          "ndcg_10": 0.542002,
+          "ndcg_10": 0.522298,
           "ndcg_10_fixed": 0.522298,
           "precision_5": 0.6,
           "off_target_10": 0.1,
@@ -869,7 +869,7 @@
         },
         "bench-lupus-nephritis-e13": {
           "point_id": "bench-lupus-nephritis-e13",
-          "ndcg_10": 0.659897,
+          "ndcg_10": 0.606802,
           "ndcg_10_fixed": 0.584742,
           "precision_5": 0.8,
           "off_target_10": 0,
@@ -885,7 +885,7 @@
         },
         "bench-multiple-sclerosis-revised-e11": {
           "point_id": "bench-multiple-sclerosis-revised-e11",
-          "ndcg_10": 0.426937,
+          "ndcg_10": 0.374013,
           "ndcg_10_fixed": 0.360416,
           "precision_5": 0.6,
           "off_target_10": 0,
@@ -893,7 +893,7 @@
         },
         "bench-obesity-fatty-liver-e05": {
           "point_id": "bench-obesity-fatty-liver-e05",
-          "ndcg_10": 0.441234,
+          "ndcg_10": 0.390982,
           "ndcg_10_fixed": 0.390982,
           "precision_5": 0.6,
           "off_target_10": 0.1,
@@ -917,7 +917,7 @@
         },
         "bench-pneumonia-sepsis-e09": {
           "point_id": "bench-pneumonia-sepsis-e09",
-          "ndcg_10": 0.2971,
+          "ndcg_10": 0.143549,
           "ndcg_10_fixed": 0.039743,
           "precision_5": 0,
           "off_target_10": 0.7,
@@ -933,7 +933,7 @@
         },
         "bench-prostate-metastatic-hormone-sensitive-e09": {
           "point_id": "bench-prostate-metastatic-hormone-sensitive-e09",
-          "ndcg_10": 0.371561,
+          "ndcg_10": 0.344753,
           "ndcg_10_fixed": 0.258819,
           "precision_5": 0.2,
           "off_target_10": 0.6,
@@ -941,7 +941,7 @@
         },
         "bench-prostate-surveillance-upgrade-e10": {
           "point_id": "bench-prostate-surveillance-upgrade-e10",
-          "ndcg_10": 0.663751,
+          "ndcg_10": 0.639621,
           "ndcg_10_fixed": 0.639621,
           "precision_5": 0.8,
           "off_target_10": 0,
@@ -949,7 +949,7 @@
         },
         "bench-prostate-surveillance-upgrade-e14": {
           "point_id": "bench-prostate-surveillance-upgrade-e14",
-          "ndcg_10": 0.495121,
+          "ndcg_10": 0.475668,
           "ndcg_10_fixed": 0.458376,
           "precision_5": 0.8,
           "off_target_10": 0.1,
@@ -965,7 +965,7 @@
         },
         "bench-pulmonary-fibrosis-e09": {
           "point_id": "bench-pulmonary-fibrosis-e09",
-          "ndcg_10": 0.50695,
+          "ndcg_10": 0.466161,
           "ndcg_10_fixed": 0.449214,
           "precision_5": 0.8,
           "off_target_10": 0.2,
@@ -981,7 +981,7 @@
         },
         "bench-stroke-carotid-e11": {
           "point_id": "bench-stroke-carotid-e11",
-          "ndcg_10": 0.484561,
+          "ndcg_10": 0.45507,
           "ndcg_10_fixed": 0.363778,
           "precision_5": 0.4,
           "off_target_10": 0.2,
@@ -997,7 +997,7 @@
         },
         "bench-type-one-diabetes-pump-e07": {
           "point_id": "bench-type-one-diabetes-pump-e07",
-          "ndcg_10": 0.454905,
+          "ndcg_10": 0.3894,
           "ndcg_10_fixed": 0.271245,
           "precision_5": 0.4,
           "off_target_10": 0.4,
@@ -1029,7 +1029,7 @@
         },
         "bench-wilson-disease-e11": {
           "point_id": "bench-wilson-disease-e11",
-          "ndcg_10": 0.15402,
+          "ndcg_10": 0.140296,
           "ndcg_10_fixed": 0.042641,
           "precision_5": 0,
           "off_target_10": 0.8,
@@ -1042,7 +1042,7 @@
       "all": {
         "points": 37,
         "ndcg_10_fixed": 0.445756,
-        "ndcg_10": 0.509977,
+        "ndcg_10": 0.483834,
         "precision_5": 0.572973,
         "off_target_10": 0.183784,
         "judged_10": 1
@@ -1051,7 +1051,7 @@
         "dev": {
           "points": 20,
           "ndcg_10_fixed": 0.441282,
-          "ndcg_10": 0.496644,
+          "ndcg_10": 0.465113,
           "precision_5": 0.55,
           "off_target_10": 0.15,
           "judged_10": 1
@@ -1059,7 +1059,7 @@
         "holdout": {
           "points": 17,
           "ndcg_10_fixed": 0.451019,
-          "ndcg_10": 0.525663,
+          "ndcg_10": 0.505859,
           "precision_5": 0.6,
           "off_target_10": 0.223529,
           "judged_10": 1
@@ -1069,7 +1069,7 @@
         "autoimmune": {
           "points": 4,
           "ndcg_10_fixed": 0.389335,
-          "ndcg_10": 0.401555,
+          "ndcg_10": 0.391478,
           "precision_5": 0.45,
           "off_target_10": 0.15,
           "judged_10": 1
@@ -1077,7 +1077,7 @@
         "cardiology": {
           "points": 4,
           "ndcg_10_fixed": 0.457598,
-          "ndcg_10": 0.478327,
+          "ndcg_10": 0.457598,
           "precision_5": 0.6,
           "off_target_10": 0.15,
           "judged_10": 1
@@ -1085,7 +1085,7 @@
         "diabetes_metabolic": {
           "points": 6,
           "ndcg_10_fixed": 0.345851,
-          "ndcg_10": 0.511343,
+          "ndcg_10": 0.481928,
           "precision_5": 0.466667,
           "off_target_10": 0.2,
           "judged_10": 1
@@ -1093,7 +1093,7 @@
         "infections": {
           "points": 4,
           "ndcg_10_fixed": 0.416438,
-          "ndcg_10": 0.529447,
+          "ndcg_10": 0.462021,
           "precision_5": 0.5,
           "off_target_10": 0.225,
           "judged_10": 1
@@ -1101,7 +1101,7 @@
         "mental_health": {
           "points": 4,
           "ndcg_10_fixed": 0.367232,
-          "ndcg_10": 0.412127,
+          "ndcg_10": 0.375645,
           "precision_5": 0.45,
           "off_target_10": 0.225,
           "judged_10": 1
@@ -1109,7 +1109,7 @@
         "neurology": {
           "points": 4,
           "ndcg_10_fixed": 0.45096,
-          "ndcg_10": 0.508505,
+          "ndcg_10": 0.488306,
           "precision_5": 0.65,
           "off_target_10": 0.2,
           "judged_10": 1
@@ -1117,7 +1117,7 @@
         "oncology_other": {
           "points": 4,
           "ndcg_10_fixed": 0.430931,
-          "ndcg_10": 0.434976,
+          "ndcg_10": 0.432118,
           "precision_5": 0.5,
           "off_target_10": 0.225,
           "judged_10": 1
@@ -1125,7 +1125,7 @@
         "oncology_prostate": {
           "points": 4,
           "ndcg_10_fixed": 0.637252,
-          "ndcg_10": 0.709444,
+          "ndcg_10": 0.684477,
           "precision_5": 0.85,
           "off_target_10": 0.075,
           "judged_10": 1
@@ -1133,7 +1133,7 @@
         "pulmonology": {
           "points": 3,
           "ndcg_10_fixed": 0.60629,
-          "ndcg_10": 0.634526,
+          "ndcg_10": 0.614578,
           "precision_5": 0.8,
           "off_target_10": 0.2,
           "judged_10": 1
@@ -1143,7 +1143,7 @@
         "adverse_event_switch": {
           "points": 8,
           "ndcg_10_fixed": 0.442047,
-          "ndcg_10": 0.560329,
+          "ndcg_10": 0.537703,
           "precision_5": 0.6,
           "off_target_10": 0.2125,
           "judged_10": 1
@@ -1151,7 +1151,7 @@
         "comorbidity": {
           "points": 6,
           "ndcg_10_fixed": 0.422373,
-          "ndcg_10": 0.442804,
+          "ndcg_10": 0.423165,
           "precision_5": 0.533333,
           "off_target_10": 0.15,
           "judged_10": 1
@@ -1167,7 +1167,7 @@
         "long_history_old_event": {
           "points": 2,
           "ndcg_10_fixed": 0.437034,
-          "ndcg_10": 0.449634,
+          "ndcg_10": 0.437034,
           "precision_5": 0.5,
           "off_target_10": 0.25,
           "judged_10": 1
@@ -1175,7 +1175,7 @@
         "negation_trap": {
           "points": 11,
           "ndcg_10_fixed": 0.519454,
-          "ndcg_10": 0.557209,
+          "ndcg_10": 0.538731,
           "precision_5": 0.709091,
           "off_target_10": 0.218182,
           "judged_10": 1
@@ -1183,7 +1183,7 @@
         "rare_disease": {
           "points": 2,
           "ndcg_10_fixed": 0.241133,
-          "ndcg_10": 0.647468,
+          "ndcg_10": 0.607037,
           "precision_5": 0.4,
           "off_target_10": 0.25,
           "judged_10": 1
@@ -1191,7 +1191,7 @@
         "revised_diagnosis": {
           "points": 2,
           "ndcg_10_fixed": 0.293664,
-          "ndcg_10": 0.315963,
+          "ndcg_10": 0.298222,
           "precision_5": 0.4,
           "off_target_10": 0.4,
           "judged_10": 1
@@ -1207,7 +1207,7 @@
         "suspected_unconfirmed": {
           "points": 2,
           "ndcg_10_fixed": 0.484965,
-          "ndcg_10": 0.509312,
+          "ndcg_10": 0.484965,
           "precision_5": 0.6,
           "off_target_10": 0.2,
           "judged_10": 1
@@ -1217,7 +1217,7 @@
         "claude-opus-5-5": {
           "points": 37,
           "ndcg_10_fixed": 0.445756,
-          "ndcg_10": 0.509977,
+          "ndcg_10": 0.483834,
           "precision_5": 0.572973,
           "off_target_10": 0.183784,
           "judged_10": 1
@@ -1263,7 +1263,7 @@
         },
         "bench-afib-diabetes-kidney-e10": {
           "point_id": "bench-afib-diabetes-kidney-e10",
-          "ndcg_10": 0.370418,
+          "ndcg_10": 0.312703,
           "ndcg_10_fixed": 0.312703,
           "precision_5": 0.4,
           "off_target_10": 0,
@@ -1271,7 +1271,7 @@
         },
         "bench-anthracycline-cardiomyopathy-e15": {
           "point_id": "bench-anthracycline-cardiomyopathy-e15",
-          "ndcg_10": 0.339573,
+          "ndcg_10": 0.314372,
           "ndcg_10_fixed": 0.314372,
           "precision_5": 0.2,
           "off_target_10": 0.3,
@@ -1287,7 +1287,7 @@
         },
         "bench-anxiety-disorder-e04": {
           "point_id": "bench-anxiety-disorder-e04",
-          "ndcg_10": 0.268395,
+          "ndcg_10": 0.258637,
           "ndcg_10_fixed": 0.258637,
           "precision_5": 0.2,
           "off_target_10": 0.3,
@@ -1295,7 +1295,7 @@
         },
         "bench-anxiety-disorder-e08": {
           "point_id": "bench-anxiety-disorder-e08",
-          "ndcg_10": 0.608832,
+          "ndcg_10": 0.559846,
           "ndcg_10_fixed": 0.539493,
           "precision_5": 0.8,
           "off_target_10": 0.1,
@@ -1327,7 +1327,7 @@
         },
         "bench-depression-recurrent-e05": {
           "point_id": "bench-depression-recurrent-e05",
-          "ndcg_10": 0.441031,
+          "ndcg_10": 0.365856,
           "ndcg_10_fixed": 0.352555,
           "precision_5": 0.4,
           "off_target_10": 0.5,
@@ -1335,7 +1335,7 @@
         },
         "bench-depression-recurrent-e11": {
           "point_id": "bench-depression-recurrent-e11",
-          "ndcg_10": 0.330249,
+          "ndcg_10": 0.318243,
           "ndcg_10_fixed": 0.318243,
           "precision_5": 0.4,
           "off_target_10": 0,
@@ -1367,7 +1367,7 @@
         },
         "bench-lung-cancer-copd-e10": {
           "point_id": "bench-lung-cancer-copd-e10",
-          "ndcg_10": 0.142042,
+          "ndcg_10": 0.130614,
           "ndcg_10_fixed": 0.125865,
           "precision_5": 0,
           "off_target_10": 0.4,
@@ -1375,7 +1375,7 @@
         },
         "bench-lupus-nephritis-e07": {
           "point_id": "bench-lupus-nephritis-e07",
-          "ndcg_10": 0.541294,
+          "ndcg_10": 0.521616,
           "ndcg_10_fixed": 0.521616,
           "precision_5": 1,
           "off_target_10": 0,
@@ -1383,7 +1383,7 @@
         },
         "bench-lupus-nephritis-e13": {
           "point_id": "bench-lupus-nephritis-e13",
-          "ndcg_10": 0.256411,
+          "ndcg_10": 0.23578,
           "ndcg_10_fixed": 0.227209,
           "precision_5": 0,
           "off_target_10": 0.1,
@@ -1399,7 +1399,7 @@
         },
         "bench-multiple-sclerosis-revised-e11": {
           "point_id": "bench-multiple-sclerosis-revised-e11",
-          "ndcg_10": 0.28623,
+          "ndcg_10": 0.250748,
           "ndcg_10_fixed": 0.241632,
           "precision_5": 0.2,
           "off_target_10": 0.4,
@@ -1407,7 +1407,7 @@
         },
         "bench-obesity-fatty-liver-e05": {
           "point_id": "bench-obesity-fatty-liver-e05",
-          "ndcg_10": 0.427544,
+          "ndcg_10": 0.378851,
           "ndcg_10_fixed": 0.378851,
           "precision_5": 0.6,
           "off_target_10": 0.4,
@@ -1431,7 +1431,7 @@
         },
         "bench-pneumonia-sepsis-e09": {
           "point_id": "bench-pneumonia-sepsis-e09",
-          "ndcg_10": 0.521845,
+          "ndcg_10": 0.252139,
           "ndcg_10_fixed": 0.069806,
           "precision_5": 0,
           "off_target_10": 0.6,
@@ -1447,7 +1447,7 @@
         },
         "bench-prostate-metastatic-hormone-sensitive-e09": {
           "point_id": "bench-prostate-metastatic-hormone-sensitive-e09",
-          "ndcg_10": 0.681888,
+          "ndcg_10": 0.632691,
           "ndcg_10_fixed": 0.474984,
           "precision_5": 1,
           "off_target_10": 0.3,
@@ -1455,7 +1455,7 @@
         },
         "bench-prostate-surveillance-upgrade-e10": {
           "point_id": "bench-prostate-surveillance-upgrade-e10",
-          "ndcg_10": 0.428707,
+          "ndcg_10": 0.413122,
           "ndcg_10_fixed": 0.413122,
           "precision_5": 0.4,
           "off_target_10": 0,
@@ -1463,7 +1463,7 @@
         },
         "bench-prostate-surveillance-upgrade-e14": {
           "point_id": "bench-prostate-surveillance-upgrade-e14",
-          "ndcg_10": 0.893042,
+          "ndcg_10": 0.857957,
           "ndcg_10_fixed": 0.826766,
           "precision_5": 1,
           "off_target_10": 0,
@@ -1479,7 +1479,7 @@
         },
         "bench-pulmonary-fibrosis-e09": {
           "point_id": "bench-pulmonary-fibrosis-e09",
-          "ndcg_10": 0.743777,
+          "ndcg_10": 0.683933,
           "ndcg_10_fixed": 0.659069,
           "precision_5": 1,
           "off_target_10": 0.1,
@@ -1495,7 +1495,7 @@
         },
         "bench-stroke-carotid-e11": {
           "point_id": "bench-stroke-carotid-e11",
-          "ndcg_10": 0.744518,
+          "ndcg_10": 0.699204,
           "ndcg_10_fixed": 0.558936,
           "precision_5": 0.8,
           "off_target_10": 0,
@@ -1511,7 +1511,7 @@
         },
         "bench-type-one-diabetes-pump-e07": {
           "point_id": "bench-type-one-diabetes-pump-e07",
-          "ndcg_10": 0.32592,
+          "ndcg_10": 0.278988,
           "ndcg_10_fixed": 0.194335,
           "precision_5": 0,
           "off_target_10": 0.2,
@@ -1543,7 +1543,7 @@
         },
         "bench-wilson-disease-e11": {
           "point_id": "bench-wilson-disease-e11",
-          "ndcg_10": 0.907493,
+          "ndcg_10": 0.826631,
           "ndcg_10_fixed": 0.251246,
           "precision_5": 0.6,
           "off_target_10": 0.2,
@@ -1556,7 +1556,7 @@
       "all": {
         "points": 37,
         "ndcg_10_fixed": 0.412541,
-        "ndcg_10": 0.462335,
+        "ndcg_10": 0.443759,
         "precision_5": 0.502703,
         "off_target_10": 0.294595,
         "judged_10": 1
@@ -1565,7 +1565,7 @@
         "dev": {
           "points": 20,
           "ndcg_10_fixed": 0.384785,
-          "ndcg_10": 0.412839,
+          "ndcg_10": 0.39663,
           "precision_5": 0.47,
           "off_target_10": 0.265,
           "judged_10": 1
@@ -1573,7 +1573,7 @@
         "holdout": {
           "points": 17,
           "ndcg_10_fixed": 0.445196,
-          "ndcg_10": 0.520565,
+          "ndcg_10": 0.499205,
           "precision_5": 0.541176,
           "off_target_10": 0.329412,
           "judged_10": 1
@@ -1583,7 +1583,7 @@
         "autoimmune": {
           "points": 4,
           "ndcg_10_fixed": 0.373844,
-          "ndcg_10": 0.392518,
+          "ndcg_10": 0.377837,
           "precision_5": 0.35,
           "off_target_10": 0.15,
           "judged_10": 1
@@ -1591,7 +1591,7 @@
         "cardiology": {
           "points": 4,
           "ndcg_10_fixed": 0.351383,
-          "ndcg_10": 0.374911,
+          "ndcg_10": 0.351383,
           "precision_5": 0.35,
           "off_target_10": 0.25,
           "judged_10": 1
@@ -1599,7 +1599,7 @@
         "diabetes_metabolic": {
           "points": 6,
           "ndcg_10_fixed": 0.384534,
-          "ndcg_10": 0.53478,
+          "ndcg_10": 0.511527,
           "precision_5": 0.533333,
           "off_target_10": 0.316667,
           "judged_10": 1
@@ -1615,7 +1615,7 @@
         "mental_health": {
           "points": 4,
           "ndcg_10_fixed": 0.324532,
-          "ndcg_10": 0.36307,
+          "ndcg_10": 0.332021,
           "precision_5": 0.45,
           "off_target_10": 0.425,
           "judged_10": 1
@@ -1623,7 +1623,7 @@
         "neurology": {
           "points": 4,
           "ndcg_10_fixed": 0.556091,
-          "ndcg_10": 0.625303,
+          "ndcg_10": 0.595711,
           "precision_5": 0.75,
           "off_target_10": 0.2,
           "judged_10": 1
@@ -1631,7 +1631,7 @@
         "oncology_other": {
           "points": 4,
           "ndcg_10_fixed": 0.37196,
-          "ndcg_10": 0.374518,
+          "ndcg_10": 0.372711,
           "precision_5": 0.45,
           "off_target_10": 0.35,
           "judged_10": 1
@@ -1639,7 +1639,7 @@
         "oncology_prostate": {
           "points": 4,
           "ndcg_10_fixed": 0.520833,
-          "ndcg_10": 0.584459,
+          "ndcg_10": 0.561653,
           "precision_5": 0.45,
           "off_target_10": 0.25,
           "judged_10": 1
@@ -1647,7 +1647,7 @@
         "pulmonology": {
           "points": 3,
           "ndcg_10_fixed": 0.407777,
-          "ndcg_10": 0.433226,
+          "ndcg_10": 0.415247,
           "precision_5": 0.533333,
           "off_target_10": 0.366667,
           "judged_10": 1
@@ -1657,7 +1657,7 @@
         "adverse_event_switch": {
           "points": 8,
           "ndcg_10_fixed": 0.373652,
-          "ndcg_10": 0.493752,
+          "ndcg_10": 0.470236,
           "precision_5": 0.45,
           "off_target_10": 0.35,
           "judged_10": 1
@@ -1665,7 +1665,7 @@
         "comorbidity": {
           "points": 6,
           "ndcg_10_fixed": 0.358655,
-          "ndcg_10": 0.376151,
+          "ndcg_10": 0.359155,
           "precision_5": 0.466667,
           "off_target_10": 0.266667,
           "judged_10": 1
@@ -1681,7 +1681,7 @@
         "long_history_old_event": {
           "points": 2,
           "ndcg_10_fixed": 0.462734,
-          "ndcg_10": 0.486762,
+          "ndcg_10": 0.462734,
           "precision_5": 0.4,
           "off_target_10": 0.2,
           "judged_10": 1
@@ -1689,7 +1689,7 @@
         "negation_trap": {
           "points": 11,
           "ndcg_10_fixed": 0.489157,
-          "ndcg_10": 0.527911,
+          "ndcg_10": 0.506983,
           "precision_5": 0.618182,
           "off_target_10": 0.345455,
           "judged_10": 1
@@ -1697,7 +1697,7 @@
         "rare_disease": {
           "points": 2,
           "ndcg_10_fixed": 0.262894,
-          "ndcg_10": 0.667774,
+          "ndcg_10": 0.630036,
           "precision_5": 0.5,
           "off_target_10": 0.45,
           "judged_10": 1
@@ -1705,7 +1705,7 @@
         "revised_diagnosis": {
           "points": 2,
           "ndcg_10_fixed": 0.602464,
-          "ndcg_10": 0.6485,
+          "ndcg_10": 0.611874,
           "precision_5": 0.7,
           "off_target_10": 0.3,
           "judged_10": 1
@@ -1721,7 +1721,7 @@
         "suspected_unconfirmed": {
           "points": 2,
           "ndcg_10_fixed": 0.546286,
-          "ndcg_10": 0.570632,
+          "ndcg_10": 0.546286,
           "precision_5": 0.7,
           "off_target_10": 0.2,
           "judged_10": 1
@@ -1731,7 +1731,7 @@
         "claude-opus-5-5": {
           "points": 37,
           "ndcg_10_fixed": 0.412541,
-          "ndcg_10": 0.462335,
+          "ndcg_10": 0.443759,
           "precision_5": 0.502703,
           "off_target_10": 0.294595,
           "judged_10": 1
@@ -1781,7 +1781,7 @@
         },
         "bench-afib-diabetes-kidney-e10": {
           "point_id": "bench-afib-diabetes-kidney-e10",
-          "ndcg_10": 0.295581,
+          "ndcg_10": 0.249526,
           "ndcg_10_fixed": 0.249526,
           "precision_5": 0.2,
           "off_target_10": 0.1,
@@ -1789,7 +1789,7 @@
         },
         "bench-anthracycline-cardiomyopathy-e15": {
           "point_id": "bench-anthracycline-cardiomyopathy-e15",
-          "ndcg_10": 0.647539,
+          "ndcg_10": 0.599482,
           "ndcg_10_fixed": 0.599482,
           "precision_5": 0.6,
           "off_target_10": 0.3,
@@ -1805,7 +1805,7 @@
         },
         "bench-anxiety-disorder-e04": {
           "point_id": "bench-anxiety-disorder-e04",
-          "ndcg_10": 0.365692,
+          "ndcg_10": 0.352397,
           "ndcg_10_fixed": 0.352397,
           "precision_5": 0.6,
           "off_target_10": 0.5,
@@ -1813,7 +1813,7 @@
         },
         "bench-anxiety-disorder-e08": {
           "point_id": "bench-anxiety-disorder-e08",
-          "ndcg_10": 0.59127,
+          "ndcg_10": 0.543697,
           "ndcg_10_fixed": 0.523931,
           "precision_5": 0.8,
           "off_target_10": 0.4,
@@ -1845,7 +1845,7 @@
         },
         "bench-depression-recurrent-e05": {
           "point_id": "bench-depression-recurrent-e05",
-          "ndcg_10": 0.337965,
+          "ndcg_10": 0.280358,
           "ndcg_10_fixed": 0.270166,
           "precision_5": 0.4,
           "off_target_10": 0.4,
@@ -1853,7 +1853,7 @@
         },
         "bench-depression-recurrent-e11": {
           "point_id": "bench-depression-recurrent-e11",
-          "ndcg_10": 0.157353,
+          "ndcg_10": 0.151633,
           "ndcg_10_fixed": 0.151633,
           "precision_5": 0,
           "off_target_10": 0.4,
@@ -1885,7 +1885,7 @@
         },
         "bench-lung-cancer-copd-e10": {
           "point_id": "bench-lung-cancer-copd-e10",
-          "ndcg_10": 0.089847,
+          "ndcg_10": 0.082618,
           "ndcg_10_fixed": 0.079614,
           "precision_5": 0,
           "off_target_10": 0.5,
@@ -1893,7 +1893,7 @@
         },
         "bench-lupus-nephritis-e07": {
           "point_id": "bench-lupus-nephritis-e07",
-          "ndcg_10": 0.557745,
+          "ndcg_10": 0.537468,
           "ndcg_10_fixed": 0.537468,
           "precision_5": 0.4,
           "off_target_10": 0,
@@ -1901,7 +1901,7 @@
         },
         "bench-lupus-nephritis-e13": {
           "point_id": "bench-lupus-nephritis-e13",
-          "ndcg_10": 0.477825,
+          "ndcg_10": 0.439379,
           "ndcg_10_fixed": 0.423406,
           "precision_5": 0.4,
           "off_target_10": 0,
@@ -1917,7 +1917,7 @@
         },
         "bench-multiple-sclerosis-revised-e11": {
           "point_id": "bench-multiple-sclerosis-revised-e11",
-          "ndcg_10": 0.590919,
+          "ndcg_10": 0.517667,
           "ndcg_10_fixed": 0.498847,
           "precision_5": 0.6,
           "off_target_10": 0.4,
@@ -1925,7 +1925,7 @@
         },
         "bench-obesity-fatty-liver-e05": {
           "point_id": "bench-obesity-fatty-liver-e05",
-          "ndcg_10": 0.427544,
+          "ndcg_10": 0.378851,
           "ndcg_10_fixed": 0.378851,
           "precision_5": 0.6,
           "off_target_10": 0.4,
@@ -1965,7 +1965,7 @@
         },
         "bench-prostate-metastatic-hormone-sensitive-e09": {
           "point_id": "bench-prostate-metastatic-hormone-sensitive-e09",
-          "ndcg_10": 0.584107,
+          "ndcg_10": 0.541965,
           "ndcg_10_fixed": 0.406872,
           "precision_5": 0.4,
           "off_target_10": 0.6,
@@ -1973,7 +1973,7 @@
         },
         "bench-prostate-surveillance-upgrade-e10": {
           "point_id": "bench-prostate-surveillance-upgrade-e10",
-          "ndcg_10": 0.477958,
+          "ndcg_10": 0.460582,
           "ndcg_10_fixed": 0.460582,
           "precision_5": 0.2,
           "off_target_10": 0.1,
@@ -1981,7 +1981,7 @@
         },
         "bench-prostate-surveillance-upgrade-e14": {
           "point_id": "bench-prostate-surveillance-upgrade-e14",
-          "ndcg_10": 0.807049,
+          "ndcg_10": 0.775342,
           "ndcg_10_fixed": 0.747155,
           "precision_5": 0.8,
           "off_target_10": 0,
@@ -1997,7 +1997,7 @@
         },
         "bench-pulmonary-fibrosis-e09": {
           "point_id": "bench-pulmonary-fibrosis-e09",
-          "ndcg_10": 0.670354,
+          "ndcg_10": 0.616417,
           "ndcg_10_fixed": 0.594007,
           "precision_5": 0.8,
           "off_target_10": 0.1,
@@ -2013,7 +2013,7 @@
         },
         "bench-stroke-carotid-e11": {
           "point_id": "bench-stroke-carotid-e11",
-          "ndcg_10": 0.741289,
+          "ndcg_10": 0.696172,
           "ndcg_10_fixed": 0.556512,
           "precision_5": 1,
           "off_target_10": 0.1,
@@ -2029,7 +2029,7 @@
         },
         "bench-type-one-diabetes-pump-e07": {
           "point_id": "bench-type-one-diabetes-pump-e07",
-          "ndcg_10": 0.106557,
+          "ndcg_10": 0.091213,
           "ndcg_10_fixed": 0.063536,
           "precision_5": 0,
           "off_target_10": 0.6,
@@ -2061,7 +2061,7 @@
         },
         "bench-wilson-disease-e11": {
           "point_id": "bench-wilson-disease-e11",
-          "ndcg_10": 0.847048,
+          "ndcg_10": 0.771572,
           "ndcg_10_fixed": 0.234511,
           "precision_5": 0.6,
           "off_target_10": 0.3,
@@ -2074,7 +2074,7 @@
       "all": {
         "points": 37,
         "ndcg_10_fixed": 0.331866,
-        "ndcg_10": 0.390169,
+        "ndcg_10": 0.368016,
         "precision_5": 0.459459,
         "off_target_10": 0.140541,
         "judged_10": 1
@@ -2083,7 +2083,7 @@
         "dev": {
           "points": 20,
           "ndcg_10_fixed": 0.372995,
-          "ndcg_10": 0.419782,
+          "ndcg_10": 0.393292,
           "precision_5": 0.51,
           "off_target_10": 0.125,
           "judged_10": 1
@@ -2091,7 +2091,7 @@
         "holdout": {
           "points": 17,
           "ndcg_10_fixed": 0.283478,
-          "ndcg_10": 0.355331,
+          "ndcg_10": 0.33828,
           "precision_5": 0.4,
           "off_target_10": 0.158824,
           "judged_10": 1
@@ -2101,7 +2101,7 @@
         "autoimmune": {
           "points": 4,
           "ndcg_10_fixed": 0.349569,
-          "ndcg_10": 0.360303,
+          "ndcg_10": 0.351924,
           "precision_5": 0.55,
           "off_target_10": 0.05,
           "judged_10": 1
@@ -2109,7 +2109,7 @@
         "cardiology": {
           "points": 4,
           "ndcg_10_fixed": 0.448734,
-          "ndcg_10": 0.465357,
+          "ndcg_10": 0.448734,
           "precision_5": 0.6,
           "off_target_10": 0.05,
           "judged_10": 1
@@ -2117,7 +2117,7 @@
         "diabetes_metabolic": {
           "points": 6,
           "ndcg_10_fixed": 0.214347,
-          "ndcg_10": 0.371901,
+          "ndcg_10": 0.350393,
           "precision_5": 0.333333,
           "off_target_10": 0.25,
           "judged_10": 1
@@ -2125,7 +2125,7 @@
         "infections": {
           "points": 4,
           "ndcg_10_fixed": 0.088651,
-          "ndcg_10": 0.197118,
+          "ndcg_10": 0.132402,
           "precision_5": 0.05,
           "off_target_10": 0.2,
           "judged_10": 1
@@ -2133,7 +2133,7 @@
         "mental_health": {
           "points": 4,
           "ndcg_10_fixed": 0.26738,
-          "ndcg_10": 0.307408,
+          "ndcg_10": 0.273965,
           "precision_5": 0.45,
           "off_target_10": 0.075,
           "judged_10": 1
@@ -2141,7 +2141,7 @@
         "neurology": {
           "points": 4,
           "ndcg_10_fixed": 0.261453,
-          "ndcg_10": 0.285721,
+          "ndcg_10": 0.278581,
           "precision_5": 0.3,
           "off_target_10": 0.35,
           "judged_10": 1
@@ -2149,7 +2149,7 @@
         "oncology_other": {
           "points": 4,
           "ndcg_10_fixed": 0.405739,
-          "ndcg_10": 0.413785,
+          "ndcg_10": 0.4081,
           "precision_5": 0.55,
           "off_target_10": 0.1,
           "judged_10": 1
@@ -2157,7 +2157,7 @@
         "oncology_prostate": {
           "points": 4,
           "ndcg_10_fixed": 0.6126,
-          "ndcg_10": 0.69247,
+          "ndcg_10": 0.666355,
           "precision_5": 0.85,
           "off_target_10": 0.05,
           "judged_10": 1
@@ -2165,7 +2165,7 @@
         "pulmonology": {
           "points": 3,
           "ndcg_10_fixed": 0.418818,
-          "ndcg_10": 0.43874,
+          "ndcg_10": 0.424665,
           "precision_5": 0.533333,
           "off_target_10": 0.066667,
           "judged_10": 1
@@ -2175,7 +2175,7 @@
         "adverse_event_switch": {
           "points": 8,
           "ndcg_10_fixed": 0.415049,
-          "ndcg_10": 0.527236,
+          "ndcg_10": 0.508349,
           "precision_5": 0.55,
           "off_target_10": 0.15,
           "judged_10": 1
@@ -2183,7 +2183,7 @@
         "comorbidity": {
           "points": 6,
           "ndcg_10_fixed": 0.307503,
-          "ndcg_10": 0.321231,
+          "ndcg_10": 0.309078,
           "precision_5": 0.533333,
           "off_target_10": 0.066667,
           "judged_10": 1
@@ -2199,7 +2199,7 @@
         "long_history_old_event": {
           "points": 2,
           "ndcg_10_fixed": 0.401852,
-          "ndcg_10": 0.410006,
+          "ndcg_10": 0.401852,
           "precision_5": 0.5,
           "off_target_10": 0.1,
           "judged_10": 1
@@ -2207,7 +2207,7 @@
         "negation_trap": {
           "points": 11,
           "ndcg_10_fixed": 0.27216,
-          "ndcg_10": 0.3034,
+          "ndcg_10": 0.291466,
           "precision_5": 0.363636,
           "off_target_10": 0.145455,
           "judged_10": 1
@@ -2215,7 +2215,7 @@
         "rare_disease": {
           "points": 2,
           "ndcg_10_fixed": 0.252373,
-          "ndcg_10": 0.649769,
+          "ndcg_10": 0.612091,
           "precision_5": 0.4,
           "off_target_10": 0.25,
           "judged_10": 1
@@ -2223,7 +2223,7 @@
         "revised_diagnosis": {
           "points": 2,
           "ndcg_10_fixed": 0.056518,
-          "ndcg_10": 0.060922,
+          "ndcg_10": 0.057418,
           "precision_5": 0,
           "off_target_10": 0.7,
           "judged_10": 1
@@ -2249,7 +2249,7 @@
         "claude-opus-5-5": {
           "points": 37,
           "ndcg_10_fixed": 0.331866,
-          "ndcg_10": 0.390169,
+          "ndcg_10": 0.368016,
           "precision_5": 0.459459,
           "off_target_10": 0.140541,
           "judged_10": 1
@@ -2291,7 +2291,7 @@
         },
         "bench-afib-diabetes-kidney-e10": {
           "point_id": "bench-afib-diabetes-kidney-e10",
-          "ndcg_10": 0.32209,
+          "ndcg_10": 0.271905,
           "ndcg_10_fixed": 0.271905,
           "precision_5": 0.4,
           "off_target_10": 0,
@@ -2299,7 +2299,7 @@
         },
         "bench-anthracycline-cardiomyopathy-e15": {
           "point_id": "bench-anthracycline-cardiomyopathy-e15",
-          "ndcg_10": 0.219748,
+          "ndcg_10": 0.20344,
           "ndcg_10_fixed": 0.20344,
           "precision_5": 0.2,
           "off_target_10": 0.2,
@@ -2315,7 +2315,7 @@
         },
         "bench-anxiety-disorder-e04": {
           "point_id": "bench-anxiety-disorder-e04",
-          "ndcg_10": 0.08358,
+          "ndcg_10": 0.080541,
           "ndcg_10_fixed": 0.080541,
           "precision_5": 0,
           "off_target_10": 0,
@@ -2323,7 +2323,7 @@
         },
         "bench-anxiety-disorder-e08": {
           "point_id": "bench-anxiety-disorder-e08",
-          "ndcg_10": 0.268307,
+          "ndcg_10": 0.246719,
           "ndcg_10_fixed": 0.23775,
           "precision_5": 0.4,
           "off_target_10": 0,
@@ -2355,7 +2355,7 @@
         },
         "bench-depression-recurrent-e05": {
           "point_id": "bench-depression-recurrent-e05",
-          "ndcg_10": 0.575967,
+          "ndcg_10": 0.477792,
           "ndcg_10_fixed": 0.460422,
           "precision_5": 1,
           "off_target_10": 0.2,
@@ -2363,7 +2363,7 @@
         },
         "bench-depression-recurrent-e11": {
           "point_id": "bench-depression-recurrent-e11",
-          "ndcg_10": 0.301778,
+          "ndcg_10": 0.290807,
           "ndcg_10_fixed": 0.290807,
           "precision_5": 0.4,
           "off_target_10": 0.1,
@@ -2395,7 +2395,7 @@
         },
         "bench-lung-cancer-copd-e10": {
           "point_id": "bench-lung-cancer-copd-e10",
-          "ndcg_10": 0.282591,
+          "ndcg_10": 0.259854,
           "ndcg_10_fixed": 0.250407,
           "precision_5": 0.4,
           "off_target_10": 0.1,
@@ -2403,7 +2403,7 @@
         },
         "bench-lupus-nephritis-e07": {
           "point_id": "bench-lupus-nephritis-e07",
-          "ndcg_10": 0.298199,
+          "ndcg_10": 0.287358,
           "ndcg_10_fixed": 0.287358,
           "precision_5": 0.4,
           "off_target_10": 0.1,
@@ -2411,7 +2411,7 @@
         },
         "bench-lupus-nephritis-e13": {
           "point_id": "bench-lupus-nephritis-e13",
-          "ndcg_10": 0.281786,
+          "ndcg_10": 0.259114,
           "ndcg_10_fixed": 0.249694,
           "precision_5": 0.4,
           "off_target_10": 0.1,
@@ -2427,7 +2427,7 @@
         },
         "bench-multiple-sclerosis-revised-e11": {
           "point_id": "bench-multiple-sclerosis-revised-e11",
-          "ndcg_10": 0.05653,
+          "ndcg_10": 0.049522,
           "ndcg_10_fixed": 0.047722,
           "precision_5": 0,
           "off_target_10": 0.7,
@@ -2459,7 +2459,7 @@
         },
         "bench-pneumonia-sepsis-e09": {
           "point_id": "bench-pneumonia-sepsis-e09",
-          "ndcg_10": 0.500866,
+          "ndcg_10": 0.242002,
           "ndcg_10_fixed": 0.067,
           "precision_5": 0,
           "off_target_10": 0.7,
@@ -2475,7 +2475,7 @@
         },
         "bench-prostate-metastatic-hormone-sensitive-e09": {
           "point_id": "bench-prostate-metastatic-hormone-sensitive-e09",
-          "ndcg_10": 0.795809,
+          "ndcg_10": 0.738393,
           "ndcg_10_fixed": 0.554338,
           "precision_5": 1,
           "off_target_10": 0,
@@ -2483,7 +2483,7 @@
         },
         "bench-prostate-surveillance-upgrade-e10": {
           "point_id": "bench-prostate-surveillance-upgrade-e10",
-          "ndcg_10": 0.335738,
+          "ndcg_10": 0.323533,
           "ndcg_10_fixed": 0.323533,
           "precision_5": 0.4,
           "off_target_10": 0.2,
@@ -2491,7 +2491,7 @@
         },
         "bench-prostate-surveillance-upgrade-e14": {
           "point_id": "bench-prostate-surveillance-upgrade-e14",
-          "ndcg_10": 0.886692,
+          "ndcg_10": 0.851856,
           "ndcg_10_fixed": 0.820887,
           "precision_5": 1,
           "off_target_10": 0,
@@ -2507,7 +2507,7 @@
         },
         "bench-pulmonary-fibrosis-e09": {
           "point_id": "bench-pulmonary-fibrosis-e09",
-          "ndcg_10": 0.524774,
+          "ndcg_10": 0.482551,
           "ndcg_10_fixed": 0.465008,
           "precision_5": 0.8,
           "off_target_10": 0.1,
@@ -2523,7 +2523,7 @@
         },
         "bench-stroke-carotid-e11": {
           "point_id": "bench-stroke-carotid-e11",
-          "ndcg_10": 0.354099,
+          "ndcg_10": 0.332547,
           "ndcg_10_fixed": 0.265835,
           "precision_5": 0.4,
           "off_target_10": 0,
@@ -2539,7 +2539,7 @@
         },
         "bench-type-one-diabetes-pump-e07": {
           "point_id": "bench-type-one-diabetes-pump-e07",
-          "ndcg_10": 0.372855,
+          "ndcg_10": 0.319164,
           "ndcg_10_fixed": 0.222321,
           "precision_5": 0.2,
           "off_target_10": 0.4,
@@ -2571,7 +2571,7 @@
         },
         "bench-wilson-disease-e11": {
           "point_id": "bench-wilson-disease-e11",
-          "ndcg_10": 0.8457,
+          "ndcg_10": 0.770344,
           "ndcg_10_fixed": 0.234138,
           "precision_5": 0.4,
           "off_target_10": 0.3,

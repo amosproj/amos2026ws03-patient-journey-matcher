@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:30844611",
+      "title": "Ocrelizumab infusion experience in patients with relapsing and primary progressive multiple sclerosis: Results from the phase 3 randomized OPERA I, OPERA II, and ORATORIO studies"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:33855897",
+      "title": "Switch from sequestering to anti-CD20 depleting treatment: disease activity outcomes during wash-out and in the first 6 months of ocrelizumab therapy"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:40848619",
+      "title": "Efficacy and safety of ocrelizumab in pediatric multiple sclerosis"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:27891572",
+      "title": "Safety concerns and risk management of multiple sclerosis therapies"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:37633033",
+      "title": "Real world study of ocrelizumab in multiple sclerosis: Kuwait experience"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:36724688",
+      "title": "Ocrelizumab in pediatric multiple sclerosis"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:37273217",
+      "title": "Comparison Between Dimethyl Fumarate, Fingolimod, and Ocrelizumab After Natalizumab Cessation"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:26788130",
+      "title": "The potential role for ocrelizumab in the treatment of multiple sclerosis: current evidence and future prospects"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:34748672",
+      "title": "Efficacy and safety of ocrelizumab in patients with relapsing-remitting multiple sclerosis with suboptimal response to prior disease-modifying therapies: A primary analysis from the phase 3b CASTING single-arm, open-label trial"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:37813071",
+      "title": "Ocrelizumab B-cell repopulation-guided extended interval dosing versus standard dosing - similar clinical efficacy with decreased immunoglobulin M deficiency rates"
+    }
+  ]
+}

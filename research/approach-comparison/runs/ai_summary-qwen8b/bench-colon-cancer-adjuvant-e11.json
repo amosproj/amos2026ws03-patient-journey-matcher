@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:27038553",
+      "title": "Oxaliplatin-Induced Neuropathy: A Long-Term Clinical and Neurophysiologic Follow-Up Study"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:25417732",
+      "title": "Peripheral neuropathy in colorectal cancer survivors: the influence of oxaliplatin administration. Results from the population-based PROFILES registry"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:20089559",
+      "title": "Capecitabine combined with oxaliplatin (CapOx) in clinical practice: how significant is peripheral neuropathy?"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:25582667",
+      "title": "Long-term course of oxaliplatin-induced polyneuropathy: a prospective 2-year follow-up study"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:29629544",
+      "title": "A Prospective Study of Chronic Oxaliplatin-Induced Neuropathy in Patients with Colon Cancer: Long-Term Outcomes and Predictors of Severe Oxaliplatin-Induced Neuropathy"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:30638100",
+      "title": "Long-term neuropathy and quality of life in colorectal cancer patients treated with oxaliplatin containing adjuvant chemotherapy"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:24122404",
+      "title": "A descriptive study of persistent oxaliplatin-induced peripheral neuropathy in patients with colorectal cancer"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:28653815",
+      "title": "Factors associated with the development and severity of oxaliplatin-induced peripheral neuropathy: a systematic review"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:27550718",
+      "title": "Oxaliplatin added to fluoropyrimidine for adjuvant treatment of colorectal cancer is associated with long-term impairment of peripheral nerve sensory function and quality of life"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:26282635",
+      "title": "Clinical Course of Oxaliplatin-Induced Neuropathy: Results From the Randomized Phase III Trial N08CB (Alliance)"
+    }
+  ]
+}

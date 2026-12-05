@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:23688323",
+      "title": "Dupilumab in persistent asthma with elevated eosinophil levels"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:36028446",
+      "title": "Dupilumab Is Effective in Patients With Moderate-to-Severe Uncontrolled GINA-Defined Type 2 Asthma Irrespective of an Allergic Asthma Phenotype"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:27130691",
+      "title": "Dupilumab efficacy and safety in adults with uncontrolled persistent asthma despite use of medium-to-high-dose inhaled corticosteroids plus a long-acting β2 agonist: a randomised double-blind placebo-controlled pivotal phase 2b dose-ranging trial"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:35636689",
+      "title": "Effect of Dupilumab on Blood Eosinophil Counts in Patients With Asthma, Chronic Rhinosinusitis With Nasal Polyps, Atopic Dermatitis, or Eosinophilic Esophagitis"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:31728838",
+      "title": "Dupilumab: A Review in Moderate to Severe Asthma"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:32673880",
+      "title": "Pragmatic Clinical Perspective on Biologics for Severe Refractory Type 2 Asthma"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:38583517",
+      "title": "Long-Term Effectiveness of Anti-IL-4R Therapy Following Suboptimal Response to Anti-IL-5/5R Therapy in Severe Eosinophilic Asthma"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:30880484",
+      "title": "Primary care of asthma: new options for severe eosinophilic asthma"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:38272375",
+      "title": "Blood eosinophils and fractional exhaled nitric oxide are prognostic and predictive biomarkers in childhood asthma"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:35350765",
+      "title": "Interleukins 4 and 13 in Asthma: Key Pathophysiologic Cytokines and Druggable Molecular Targets"
+    }
+  ]
+}
