@@ -221,6 +221,80 @@ describe.skipIf(!testDatabaseUrl())(
       }
     });
 
+    test("measures each event against the stored hit and preserves semantic ranks", async () => {
+      const encodeQuery = vi.fn(
+        async (_model: Model, mode: string, texts: string[]) =>
+          texts.map((text) =>
+            text.includes(mode === "query" ? "Keine Metastasen" : "Alpha")
+              ? vector(0)
+              : vector(1),
+          ),
+      );
+      const approach = createSemanticApproach({
+        db: database.pool,
+        model: "qwen",
+        encoder: { encode: encodeQuery },
+      });
+      const state = { focus: journey.events[1], context: [journey.events[0]] };
+      await approach.indexer.index(() => {});
+      encodeQuery.mockClear();
+      const ordinary = await approach.matcher.match(state, { limit: 1 });
+      expect(encodeQuery).toHaveBeenCalledTimes(1);
+      encodeQuery.mockClear();
+      const trace = vi.fn();
+      expect(await approach.matcher.match(state, { limit: 1, trace })).toEqual(
+        ordinary,
+      );
+      expect(encodeQuery).toHaveBeenCalledTimes(2);
+      expect(encodeQuery.mock.calls[1][2]).toEqual([
+        expect.stringContaining("Prostatektomie"),
+        expect.stringContaining("Keine Metastasen"),
+      ]);
+      expect(trace).toHaveBeenCalledWith("semantic_hits", {
+        available: true,
+        historyCompared: 1,
+        historyTotal: 1,
+        hits: [
+          {
+            documentId: ordinary[0].documentId,
+            similarity: 1,
+            events: [
+              {
+                id: "e2",
+                label: "Keine Metastasen",
+                date: "2026-02-01",
+                focus: true,
+                change: 1,
+              },
+              {
+                id: "e1",
+                label: "Prostatektomie",
+                date: "2026-01-01",
+                focus: false,
+                change: 0,
+              },
+            ],
+          },
+        ],
+      });
+      encodeQuery
+        .mockImplementationOnce(async () => [vector(0)])
+        .mockRejectedValueOnce(new Error("comparison unavailable"));
+      trace.mockClear();
+      expect(await approach.matcher.match(state, { limit: 1, trace })).toEqual(
+        ordinary,
+      );
+      expect(trace).toHaveBeenCalledWith(
+        "semantic_hits",
+        expect.objectContaining({
+          available: false,
+          hits: [
+            { documentId: ordinary[0].documentId, similarity: 1, events: [] },
+          ],
+        }),
+      );
+    });
+
     test("updates changed rows and cascades document deletion", async () => {
       const approach = createSemanticApproach({
         db: database.pool,

@@ -708,6 +708,8 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
       events: [
         {
           id: "Olaparib nach 3",
+          label: "Olaparib nach 3",
+          date: "2026-01-01",
           words: [
             { word: "olaparib", term: "olaparib" },
             { word: "nach", term: null },
@@ -716,6 +718,8 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
         },
         {
           id: "Prostatakarzinom",
+          label: "Prostatakarzinom",
+          date: "2026-01-01",
           words: [{ word: "prostatakarzinom", term: "prostate cancer" }],
         },
       ],

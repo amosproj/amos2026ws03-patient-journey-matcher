@@ -67,19 +67,37 @@ export function createGraphMatcher(
           ]),
         ),
       });
-      const hits = rerank(query, rows, values, terms, diagnosisOnly).slice(
-        0,
-        limit,
-      );
+      const hits = rerank(query, rows, values, terms, diagnosisOnly)
+        .slice(0, limit)
+        .filter(({ score }) => score > 0);
       const best = hits[0]?.score ?? 0;
-      return hits
-        .filter(({ score }) => score > 0)
-        .map(({ row, score, matchedTerms, explanation }) => ({
-          documentId: row.document_id,
-          score: score / best,
-          matchedTerms,
-          explanation,
-        })) satisfies Hit[];
+      trace?.(
+        "graph_hits",
+        hits.map(
+          ({ row, score, contributions, relation, factors, explanation }) => ({
+            documentId: row.document_id,
+            score,
+            explanation,
+            concepts: contributions
+              .filter(({ part }) => part > 0)
+              .map(({ concept, part }) => ({
+                label: concept.name,
+                role: concept.role,
+                focus: concept.focus,
+                value: part,
+              }))
+              .sort((a, b) => b.value - a.value),
+            relation,
+            factors: factors.filter(({ value }) => value !== 1),
+          }),
+        ),
+      );
+      return hits.map(({ row, score, matchedTerms, explanation }) => ({
+        documentId: row.document_id,
+        score: score / best,
+        matchedTerms,
+        explanation,
+      })) satisfies Hit[];
     },
   };
 }

@@ -112,12 +112,7 @@ function rank(
   values: Values,
   terms: Terminology,
   diagnosisOnly: boolean,
-): {
-  score: number;
-  titleScore: number;
-  matchedTerms: string[];
-  explanation: string;
-} {
+) {
   const contributions: { concept: QueryConcept; part: number }[] = [];
   // PubTator does not annotate procedures. Read the same curated concepts from the title
   // of each candidate, counting the stronger of title and indexed evidence once.
@@ -265,19 +260,34 @@ function rank(
   const otherSex = otherSexOnly(row.mesh, query.sex);
   const topic =
     1 - values.mainTopic + values.mainTopic * Math.min(1, mainTopic);
-  const score =
-    (contributions.reduce((sum, term) => sum + term.part, 0) + relation) *
-    topic *
-    stage.factor *
-    (care ? values.stageFit : 1) *
-    (phase === undefined ? 1 : severity[phase]) *
-    (conflictingHistology ? severity.strong : 1) *
-    (lab ? values.research : 1) *
-    (otherSex ? values.population : 1) *
-    (foreign ? values.otherDisease : 1) *
-    (condition ? values.otherCondition : 1) *
-    (alternative ? values.otherTreatment : 1) *
-    formatFactor(row.publication_types ?? [], values.format);
+  const factors = [
+    { label: "Diagnosis as main topic", value: topic },
+    { label: "Disease state", value: stage.factor },
+    { label: "Care context", value: care ? values.stageFit : 1 },
+    {
+      label: "Phase of care",
+      value: phase === undefined ? 1 : severity[phase],
+    },
+    {
+      label: "Conflicting histology",
+      value: conflictingHistology ? severity.strong : 1,
+    },
+    { label: "Lab or animal research", value: lab ? values.research : 1 },
+    { label: "Population", value: otherSex ? values.population : 1 },
+    { label: "Other disease", value: foreign ? values.otherDisease : 1 },
+    { label: "Other condition", value: condition ? values.otherCondition : 1 },
+    {
+      label: "Alternative treatment",
+      value: alternative ? values.otherTreatment : 1,
+    },
+    {
+      label: "Publication type",
+      value: formatFactor(row.publication_types ?? [], values.format),
+    },
+  ];
+  const base =
+    contributions.reduce((sum, term) => sum + term.part, 0) + relation;
+  const score = factors.reduce((value, factor) => value * factor.value, base);
 
   const telling = contributions
     .filter(({ concept, part }) => part > 0 && concept.role !== "aspect")
@@ -321,6 +331,9 @@ function rank(
   return {
     score,
     titleScore,
+    contributions,
+    relation,
+    factors,
     matchedTerms: [
       ...new Set(
         contributions

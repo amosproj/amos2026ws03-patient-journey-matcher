@@ -90,6 +90,8 @@ export function createKeywordMatcher(db: Queryable): Matcher {
         query: text,
         events: [focus, ...context].map((event) => ({
           id: event.id,
+          label: event.label,
+          date: event.date,
           words: eventWords(event),
         })),
       });

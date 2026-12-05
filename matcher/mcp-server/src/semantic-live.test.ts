@@ -111,6 +111,7 @@ test.skipIf(!process.env.SEMANTIC_SMOKE || !testDatabaseUrl())(
             }),
             createDocumentStore(database.pool),
           );
+          const traces: Record<string, unknown> = {};
           const result = await service.matchJourney(
             matchJourneyInputSchema.parse({
               algorithm: "ai_summary",
@@ -126,12 +127,25 @@ test.skipIf(!process.env.SEMANTIC_SMOKE || !testDatabaseUrl())(
                 ],
               },
             }),
+            {
+              trace: (step, data) => {
+                traces[step] = data;
+              },
+            },
           );
           expect(result.degraded).toBe(false);
           expect(result.results.length).toBeGreaterThan(0);
           expect(
             result.results.every((r) => r.source_id !== "pubmed:empty"),
           ).toBe(true);
+          expect(traces.semantic_hits).toMatchObject({
+            available: true,
+            hits: result.results.map(({ source_id }) => ({
+              documentId: source_id,
+              similarity: expect.any(Number),
+              events: [{ id: "e1", focus: true, change: expect.any(Number) }],
+            })),
+          });
           console.log(
             configuration(model).repository +
               ": persisted vectors, repeat indexing, metadata update and matching passed",

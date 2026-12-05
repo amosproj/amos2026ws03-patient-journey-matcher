@@ -34,6 +34,14 @@ const REQUEST_SIZE = 16;
 /** Milliseconds between two lines of progress, whatever the speed of the encoder's device. */
 const PROGRESS_MS = 10_000;
 
+// Keep the debug comparison to the focus and three recent history entries.
+const HISTORY_COMPARISONS = 3;
+
+function cosine(a: number[], b: number[]): number {
+  const dot = a.reduce((sum, value, index) => sum + value * b[index], 0);
+  return Math.max(-1, Math.min(1, dot / (Math.hypot(...a) * Math.hypot(...b))));
+}
+
 export function createSemanticApproach({
   db,
   model,
@@ -46,6 +54,7 @@ export function createSemanticApproach({
   encoder?: Encoder;
 }): Approach {
   const table = indexTable(model);
+  const modelSettings = configuration(model);
   return {
     name: "ai_summary",
     indexer: {
@@ -124,6 +133,7 @@ export function createSemanticApproach({
     },
     matcher: {
       async match(state, options) {
+        const { trace } = options;
         const ready = await db.query<{ ready: boolean }>(`
           SELECT to_regclass('ai_summary.ready') IS NOT NULL AS ready
         `);
@@ -150,11 +160,12 @@ export function createSemanticApproach({
         const result = await db.query<{
           document_id: string;
           similarity: number;
+          embedding?: number[];
         }>(
           `
-          SELECT document_id, 1 - distance AS similarity
+          SELECT document_id, 1 - distance AS similarity${trace ? ", embedding::real[] AS embedding" : ""}
           FROM (
-            SELECT i.document_id, i.embedding <=> $1::vector AS distance
+            SELECT i.document_id, i.embedding <=> $1::vector AS distance${trace ? ", i.embedding" : ""}
             FROM ${table} AS i JOIN public.documents AS d ON d.id = i.document_id
             WHERE i.embedding IS NOT NULL
               AND i.document_changed_at >= date_trunc('milliseconds', d.changed_at)
@@ -168,16 +179,52 @@ export function createSemanticApproach({
         `,
           [JSON.stringify(vector), options.contentTypes ?? null, options.limit],
         );
-        options.trace?.("semantic", {
-          ...configuration(model),
+        trace?.("semantic", {
+          ...modelSettings,
           encoder_ms: encoded - started,
           search_ms: performance.now() - encoded,
           hits: result.rows.length,
         });
         const best = result.rows[0]?.similarity ?? 1;
+        if (trace && result.rows.length) {
+          const events = [
+            state.focus,
+            ...state.context
+              .toSorted((a, b) => b.date.localeCompare(a.date))
+              .slice(0, HISTORY_COMPARISONS),
+          ];
+          // Compare against the same stored embeddings the ranking used.
+          const variants = await encoder
+            .encode(
+              model,
+              "query",
+              events.map((event) => queryText(state, event)),
+            )
+            .catch(() => undefined);
+          trace("semantic_hits", {
+            available: variants !== undefined,
+            historyCompared: events.length - 1,
+            historyTotal: state.context.length,
+            hits: result.rows.map(({ document_id, similarity, embedding }) => ({
+              documentId: document_id,
+              similarity,
+              events:
+                variants && embedding
+                  ? events.map(({ id, label, date }, index) => ({
+                      id,
+                      label,
+                      date,
+                      focus: index === 0,
+                      change: similarity - cosine(variants[index], embedding),
+                    }))
+                  : [],
+            })),
+          });
+        }
         return result.rows.map((row) => ({
           documentId: row.document_id,
           score: Math.min(1, Math.max(0, row.similarity / best)),
+          explanation: `Matched by ${modelSettings.repository} using cosine similarity ${row.similarity.toFixed(3)} between the journey and source metadata.`,
         }));
       },
     },

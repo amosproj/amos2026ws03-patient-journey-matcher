@@ -356,16 +356,28 @@ test("without cancer, a paper about another disease ranks lower", async () => {
   expect(order(hits)).toEqual(["diabetes", "asthma"]);
 });
 
-test("tuning sets ranking constants within their range; the trace lists query and pool", async () => {
-  const steps: string[] = [];
+test("tuning sets ranking constants within range; the trace includes how each graph hit scored", async () => {
+  const steps: [string, unknown][] = [];
   const db = database([{ id: "a", evidence: { [cancer]: 1 } }]);
   const matcher = createGraphMatcher(db);
   await matcher.match(onOlaparib, {
     limit: 1,
     tuning: { candidates: 50 },
-    trace: (step) => steps.push(step),
+    trace: (step, data) => steps.push([step, data]),
   });
-  expect(steps).toEqual(["query", "pool"]);
+  expect(steps.map(([step]) => step)).toEqual(["query", "pool", "graph_hits"]);
+  expect(steps.at(-1)?.[1]).toMatchObject([
+    {
+      documentId: "a",
+      score: expect.any(Number),
+      concepts: [
+        expect.objectContaining({
+          label: "Prostatic Neoplasms",
+          value: expect.any(Number),
+        }),
+      ],
+    },
+  ]);
   expect(db.query.mock.calls[0][1]?.at(-1)).toBe(50);
   await expect(
     matcher.match(onOlaparib, { limit: 1, tuning: { candidates: 0.5 } }),
@@ -434,12 +446,13 @@ test.skipIf(!databaseUrl)(
       for (const [pmid, entities, mesh, kind] of papers) {
         await db.pool.query(
           `INSERT INTO documents (id, source, native_id, content_type, title, canonical_url, retrieved_at, expires_at)
-           VALUES ($1, 'pubmed', $2, $3, 'Title', 'https://example.org', now(), $4)`,
+           VALUES ($1, 'pubmed', $2, $3, 'Title', 'https://example.org', now(),
+                   CASE WHEN $4::boolean THEN now() - interval '1 second' END)`,
           [
             `pubmed:${pmid}`,
             pmid,
             kind === "preprint" ? "preprint" : "journal_article",
-            kind === "expired" ? new Date(Date.now() - 1000) : null,
+            kind === "expired",
           ],
         );
         await db.pool.query(

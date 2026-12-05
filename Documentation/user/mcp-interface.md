@@ -128,7 +128,7 @@ Each result holds the source reference and optional relevance information:
 | `licence` | string | no | |
 | `score` | number, 0 to 1 | no | Only comparable within one list, not between approaches |
 | `matched_terms` | list of strings | no | Why this source matched |
-| `explanation` | string | no | The graph matcher's reason for ranking this paper |
+| `explanation` | string | no | Ranking evidence from the matcher. Graph reports matched concepts and relationships, semantic reports the encoder and cosine similarity, and fusion reports the rank from each contributing matcher. |
 
 Example:
 

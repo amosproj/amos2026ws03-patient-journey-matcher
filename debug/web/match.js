@@ -616,7 +616,8 @@ function mtRenderResults() {
         ? mtFusion(candidates.get(result.source_id), ranked[0]?.score)
         : h("td", { class: "rank-numbers" }, result.score == null ? "–" : [h("span", { class: "meter" }, h("i", { style: `width:${100 * result.score}%` })), ` ${result.score.toFixed(2)}`]),
       h("td", {}, sourcePill(result.source)),
-      h("td", { class: "title" }, result.title, h("div", { class: "muted", style: "font-size:12px" }, [typeLabel(result.content_type), result.published_date, result.source_id].filter(Boolean).join(", "))),
+      h("td", { class: "title" }, h("button", { type: "button", class: "match-result-title" }, result.title),
+        h("div", { class: "muted", style: "font-size:12px" }, [typeLabel(result.content_type), result.published_date, result.source_id].filter(Boolean).join(", "))),
       !traced && hasExplanation && h("td", { class: "small" }, result.explanation || "–"),
       traced && mtRankStrip(candidates.get(result.source_id), last),
       h("td", {}, h("div", { class: "heat" }, ...columns.flatMap((column, index) => [gap(index), where(column)]))));
@@ -673,22 +674,6 @@ function mtRenderRaw() {
     block(result.error ? "Error" : "Answer of match_journey", result.error || result.answer, true),
     result.steps?.length ? block("Steps of the match", result.steps, false) : null,
     block("Request", mt.request, false));
-}
-
-// What this match found of a document, for the top of its panel.
-function mtDocumentParts(id) {
-  const candidate = (mtStep("candidates") || []).find((entry) => entry.id === id);
-  const result = mt.result?.answer?.results.find((entry) => entry.source_id === id);
-  if (!candidate && !result) return [];
-  const last = mtSetting("candidates") || 100;
-  const rows = [["Result", result ? `rank ${result.rank}` : candidate.score == null ? "dropped: none of the medical terms is in it" : "ranked, but below the limit"]];
-  if (candidate?.score != null) rows.push(["Rank fusion", `${candidate.metadataScore.toFixed(4)} metadata + ${candidate.fullTextScore.toFixed(4)} full text = ${candidate.score.toFixed(4)}`]);
-  if (candidate) rows.push(
-    ["Metadata", `${candidate.metadataRank ? `rank ${candidate.metadataRank}, BM25 ${mtBm25(candidate.metadataBm25)}` : `not among the best ${last}`}${candidate.metadataTerms.length ? `; ${candidate.metadataTerms.join(", ")}` : "; no term"}`],
-    ["Full text", !candidate.hasFullText ? "none indexed: the metadata rank stands in for it" : `${candidate.fullTextRank ? `rank ${candidate.fullTextRank}, BM25 ${mtBm25(candidate.fullTextBm25)}` : `not among the best ${last}`}${candidate.fullTextTerms.length ? `; ${candidate.fullTextTerms.join(", ")}` : "; no term"}`]);
-  else if (result.matched_terms?.length) rows.push(["Terms", result.matched_terms.join(", ")]);
-  if (result?.explanation) rows.push(["Why it matches", result.explanation]);
-  return [h("div", { class: "label" }, "In this match"), h("dl", {}, ...rows.flatMap(([label, value]) => [h("dt", {}, label), h("dd", {}, value)]))];
 }
 
 function mtSwitchTab(tab) {

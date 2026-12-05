@@ -53,12 +53,13 @@ function eventText(event: JourneyEvent): string {
   return [event.date, event.type, event.label, ...parameters].join("\n");
 }
 
-export function queryText(state: JourneyState): string {
+export function queryText(state: JourneyState, omitted?: JourneyEvent): string {
   return [
     "Current situation",
-    eventText(state.focus),
+    ...(state.focus === omitted ? [] : [eventText(state.focus)]),
     "Medical history (newest first)",
     ...state.context
+      .filter((event) => event !== omitted)
       .toSorted((a, b) => b.date.localeCompare(a.date))
       .map(eventText),
   ].join("\n");
