@@ -54,6 +54,12 @@
         "evidence": "rivaroxaban was associated with lower risks of ≥30% decline in eGFR, doubling of serum creatinine, and AKI"
       },
       {
+        "source_id": "pubmed:30144419",
+        "grade": 3,
+        "flags": "",
+        "evidence": "suggest using a non-vitamin K antagonist oral anticoagulant drug rather than adjusted-dose vitamin K antagonist therapy"
+      },
+      {
         "source_id": "pubmed:32200488",
         "grade": 3,
         "flags": "",
@@ -78,10 +84,28 @@
         "evidence": "Effect of metoprolol and bisoprolol on bleeding rates in patients with atrial fibrillation"
       },
       {
+        "source_id": "pubmed:42148709",
+        "grade": 3,
+        "flags": "",
+        "evidence": "further reduction in stroke and mortality with DOACs, including in the elderly and chronic kidney disease"
+      },
+      {
         "source_id": "pubmed:23212720",
         "grade": 2,
         "flags": "",
         "evidence": "In patients with nonvalvular AF at moderate to high risk of stroke, impaired renal function is a potent predictor of stroke and systemic embolism."
+      },
+      {
+        "source_id": "pubmed:27217043",
+        "grade": 2,
+        "flags": "",
+        "evidence": "monitoring of renal function and appropriate dose adjustments are critical"
+      },
+      {
+        "source_id": "pubmed:28482261",
+        "grade": 2,
+        "flags": "",
+        "evidence": "NOACs in patients with moderate to advanced chronic kidney disease (creatinine clearance 15-49ml/min) and those on dialysis"
       },
       {
         "source_id": "pubmed:32491434",
@@ -126,6 +150,12 @@
         "evidence": "Rivaroxaban for stroke prevention in East Asian patients from the ROCKET AF trial"
       },
       {
+        "source_id": "pubmed:25182247",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "patients with atrial fibrillation undergoing elective cardioversion"
+      },
+      {
         "source_id": "pubmed:26672898",
         "grade": 1,
         "flags": "",
@@ -150,10 +180,22 @@
         "evidence": "Rivaroxaban seems a safe and effective therapeutic option in CKD stage 3b-4 patients."
       },
       {
+        "source_id": "pubmed:31299906",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "baseline characteristics of 13,638 edoxaban-treated patients with AF"
+      },
+      {
         "source_id": "pubmed:31599871",
         "grade": 1,
         "flags": "insufficient",
         "evidence": "Drugs for atrial fibrillation"
+      },
+      {
+        "source_id": "pubmed:31648714",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "these data may not be transferable to the setting of advanced CKD, where the decision to commence anticoagulation poses a conundrum"
       },
       {
         "source_id": "pubmed:33351042",
@@ -236,6 +278,12 @@
         "evidence": "Among patients with on-treatment WRF, rivaroxaban was associated with lower rates of stroke and systemic embolism"
       },
       {
+        "source_id": "pubmed:29882198",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Rivaroxaban seems a safe and effective therapeutic option in CKD stage 3b-4 patients."
+      },
+      {
         "source_id": "pubmed:38061371",
         "grade": 3,
         "flags": "",
@@ -246,6 +294,12 @@
         "grade": 3,
         "flags": "",
         "evidence": "Patients with AF and an estimated glomerular filtration rate (eGFR) of 15 to 49 mL/min/1.73 m2 were included"
+      },
+      {
+        "source_id": "pubmed:23790601",
+        "grade": 2,
+        "flags": "",
+        "evidence": "The novel oral anticoagulants (i.e., dabigatran, apixaban, rivaroxaban) all undergo renal metabolism to varying degrees, and hence dosing, efficacy, and safety require special consideration in CKD patients."
       },
       {
         "source_id": "pubmed:28860019",
@@ -266,10 +320,46 @@
         "evidence": "Empagliflozin slowed the progression of CKD in patients with type 2 diabetes"
       },
       {
+        "source_id": "pubmed:30449220",
+        "grade": 2,
+        "flags": "",
+        "evidence": "Renal benefits among patients with CKD are similar to those without CKD and include a significant reduction in albuminuria"
+      },
+      {
+        "source_id": "pubmed:32200488",
+        "grade": 2,
+        "flags": "",
+        "evidence": "DOAC therapy should be considered as the first line therapy for non valvular AF in patients with mild and moderate reduction of renal function"
+      },
+      {
         "source_id": "pubmed:32744354",
         "grade": 2,
         "flags": "",
         "evidence": "Empagliflozin may improve CV and kidney outcomes and slow the progression of kidney disease in type 2 diabetes patients with DKD"
+      },
+      {
+        "source_id": "pubmed:38035566",
+        "grade": 2,
+        "flags": "",
+        "evidence": "preferred over warfarin in patients with moderate-to-severe CKD with appropriate dose adjustment"
+      },
+      {
+        "source_id": "pubmed:41203232",
+        "grade": 2,
+        "flags": "",
+        "evidence": "SGLT2 inhibitors were found to lower the risk of CKD progression regardless of baseline eGFR or albuminuria"
+      },
+      {
+        "source_id": "zenodo:18442722",
+        "grade": 2,
+        "flags": "",
+        "evidence": "dapagliflozin and empagliflozin were similarly effective in substantially reducing albuminuria and preserving eGFR in patients with DM, CKD"
+      },
+      {
+        "source_id": "zenodo:23511540",
+        "grade": 2,
+        "flags": "",
+        "evidence": "SGLT2 inhibitors are now a pillar of CKD treatment, added to renin-angiotensin blockade"
       },
       {
         "source_id": "pubmed:23906374",
@@ -366,6 +456,12 @@
         "grade": 1,
         "flags": "wrong_phase_or_setting",
         "evidence": "patients with type 2 diabetes, creatinine clearance >60 mL/min"
+      },
+      {
+        "source_id": "pubmed:34619108",
+        "grade": 1,
+        "flags": "",
+        "evidence": "Dapagliflozin significantly slowed long-term eGFR decline in patients with chronic kidney disease compared with placebo"
       },
       {
         "source_id": "pubmed:35977807",
@@ -472,10 +568,22 @@
         "evidence": "guideline-directed medical therapy, include renin-angiotensin system/neprilysin inhibitors, beta blockers, mineralocorticoid receptor antagonists, and sodium-glucose cotransporter-2 inhibitors"
       },
       {
+        "source_id": "pubmed:27571284",
+        "grade": 2,
+        "flags": "",
+        "evidence": "evaluate the cost-effectiveness of sacubitril-valsartan versus angiotensin-converting enzyme inhibitor therapy in patients with chronic heart failure"
+      },
+      {
         "source_id": "pubmed:30520545",
         "grade": 2,
         "flags": "",
         "evidence": "73 chronic HF patients who were switched from angiotensin-converting enzyme inhibitor or angiotensin receptor blocker to sacubitril/valsartan"
+      },
+      {
+        "source_id": "pubmed:30586756",
+        "grade": 2,
+        "flags": "",
+        "evidence": "patients with heart failure with chronic functional MR secondary to left ventricular (LV) dysfunction to receive either sacubitril/valsartan or valsartan"
       },
       {
         "source_id": "pubmed:32919916",
@@ -520,6 +628,18 @@
         "evidence": "patients with heart failure with reduced ejection fraction who were hospitalized for acute decompensated heart failure"
       },
       {
+        "source_id": "pubmed:31175052",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "Personalized Decision Making in Early Stage Breast Cancer: Applying Clinical Prediction Models for Anthracycline Cardiotoxicity"
+      },
+      {
+        "source_id": "pubmed:31959034",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "CTRCD risk prediction in patients with breast cancer who receive cardiotoxic cancer therapy, particularly in those treated with sequential anthracycline and trastuzumab therapy"
+      },
+      {
         "source_id": "pubmed:33581182",
         "grade": 1,
         "flags": "",
@@ -536,6 +656,18 @@
         "grade": 1,
         "flags": "wrong_phase_or_setting",
         "evidence": "sacubitril/valsartan given concomitantly with early breast cancer treatment regimens including anthracyclines, with or without trastuzumab, may prevent cardiac dysfunction"
+      },
+      {
+        "source_id": "pubmed:34951629",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "beta-blockers and renin-angiotensin system inhibitors for preventing left ventricular dysfunction due to anthracyclines or trastuzumab in patients with breast cancer"
+      },
+      {
+        "source_id": "pubmed:37414918",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "ACEI/ARB and beta-blocker therapies for preventing cardiotoxicity of antineoplastic agents in breast cancer"
       },
       {
         "source_id": "pubmed:1997853",
@@ -608,6 +740,12 @@
         "grade": 0,
         "flags": "wrong_disease_or_population wrong_phase_or_setting",
         "evidence": "Predicting Prolonged Inotropic Support and Hemodynamic Instability Following Heart Valve Surgery"
+      },
+      {
+        "source_id": "zenodo:18961889",
+        "grade": 0,
+        "flags": "wrong_disease_or_population wrong_phase_or_setting",
+        "evidence": "Severe Functional Valvular Regurgitation in a Young Adult with Prior Childhood Chemotherapy: Progressive Ventricular Dysfunction Despite Surgical Correction"
       }
     ],
     "bench-anthracycline-cardiomyopathy-e18": [
@@ -672,10 +810,28 @@
         "evidence": "prophylactic ICD for the primary prevention of SCD in individuals having heart failure with reduced ejection fraction (HFrEF)"
       },
       {
+        "source_id": "pubmed:41123523",
+        "grade": 3,
+        "flags": "",
+        "evidence": "primary prevention ICD implantation, compared with usual clinical care, in patients with nonischemic HFrEF"
+      },
+      {
+        "source_id": "pubmed:22426975",
+        "grade": 2,
+        "flags": "",
+        "evidence": "effect of time (both since MI and duration of nonischemic cardiomyopathy) before ICD implantation"
+      },
+      {
         "source_id": "pubmed:26403536",
         "grade": 2,
         "flags": "",
         "evidence": "relationship between loop diuretic at discharge and death or cardiovascular/renal hospitalization within 30 days"
+      },
+      {
+        "source_id": "pubmed:29146274",
+        "grade": 2,
+        "flags": "",
+        "evidence": "Sacubitril-valsartan significantly decreased NSVT episodes"
       },
       {
         "source_id": "pubmed:30586756",
@@ -724,6 +880,12 @@
         "grade": 1,
         "flags": "wrong_phase_or_setting",
         "evidence": "four cycles of doxorubicin/cyclophosphamide given preoperatively improve survival and disease-free survival (DFS) when compared with the same chemotherapy given postoperatively"
+      },
+      {
+        "source_id": "pubmed:25410653",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "spironolactone administration used simultaneously with anthracycline group chemotherapeutics"
       },
       {
         "source_id": "pubmed:27571284",
@@ -848,10 +1010,28 @@
         "evidence": "escitalopram is effective and well tolerated in both the short- and long-term treatment of generalized anxiety disorder"
       },
       {
+        "source_id": "pubmed:16075658",
+        "grade": 3,
+        "flags": "",
+        "evidence": "These results support the use of escitalopram as a first-line treatment for GAD."
+      },
+      {
+        "source_id": "pubmed:16075659",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Escitalopram reduces anxiety and depressive symptoms in GAD, and improves quality of life."
+      },
+      {
         "source_id": "pubmed:16420082",
         "grade": 3,
         "flags": "",
         "evidence": "long-term tolerability and effectiveness of escitalopram in the treatment of GAD"
+      },
+      {
+        "source_id": "pubmed:18050245",
+        "grade": 3,
+        "flags": "",
+        "evidence": "overall efficacy analyses suggest that escitalopram and venlafaxine XR are both effective treatments for GAD. Escitalopram was better tolerated."
       },
       {
         "source_id": "pubmed:19334042",
@@ -870,6 +1050,18 @@
         "grade": 2,
         "flags": "",
         "evidence": "efficacy and tolerability of escitalopram in the prevention of relapse in GAD"
+      },
+      {
+        "source_id": "pubmed:18922243",
+        "grade": 2,
+        "flags": "",
+        "evidence": "treatment of adult patients with panic disorder, generalized anxiety disorder (GAD), social anxiety disorder, and obsessive-compulsive disorder (OCD)"
+      },
+      {
+        "source_id": "pubmed:19173371",
+        "grade": 2,
+        "flags": "",
+        "evidence": "first-line treatment for patients with GAD should consist of an antidepressant, either a selective serotonin reuptake inhibitor (SSRI) such as sertraline, paroxetine or escitalopram"
       },
       {
         "source_id": "pubmed:23360890",
@@ -982,6 +1174,12 @@
     ],
     "bench-anxiety-disorder-e08": [
       {
+        "source_id": "pubmed:10865302",
+        "grade": 3,
+        "flags": "",
+        "evidence": "compare the 6-month efficacy and safety of a flexible dosage of venlafaxine XR in outpatients with GAD without associated MDD"
+      },
+      {
         "source_id": "pubmed:16533131",
         "grade": 3,
         "flags": "",
@@ -1012,6 +1210,12 @@
         "evidence": "demonstrated efficacy for both short- and long-term treatment of GAD"
       },
       {
+        "source_id": "pubmed:14767398",
+        "grade": 2,
+        "flags": "",
+        "evidence": "Venlafaxine XR has demonstrated efficacy over placebo in two randomized treatment trials of 6 months' duration"
+      },
+      {
         "source_id": "pubmed:15576000",
         "grade": 2,
         "flags": "",
@@ -1024,10 +1228,22 @@
         "evidence": "Duloxetine 60-120 mg/day and venlafaxine XR 75-225 mg/day were each efficacious treatments for patients with generalized anxiety disorder"
       },
       {
+        "source_id": "pubmed:18635722",
+        "grade": 2,
+        "flags": "",
+        "evidence": "non-inferiority comparison of duloxetine 60-120 mg/day and venlafaxine extended-release (XR) 75-225 mg/day for the treatment of adults with generalized anxiety disorder (GAD)"
+      },
+      {
         "source_id": "pubmed:19173371",
         "grade": 2,
         "flags": "",
         "evidence": "the SSRIs and SNRIs have efficacy limitations, such as lack of response in many patients, a 2- to 4-week delay before the onset of symptom relief"
+      },
+      {
+        "source_id": "pubmed:19334042",
+        "grade": 2,
+        "flags": "",
+        "evidence": "infer the optimal duration of initial escitalopram treatment in clinical practice, after which intervention might be reasonable in case of non-response"
       },
       {
         "source_id": "pubmed:24931538",
@@ -1078,6 +1294,12 @@
         "evidence": "explored acceptability and efficacy of escitalopram for persons with persistent GAD symptoms after a course of CBT"
       },
       {
+        "source_id": "pubmed:22302014",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "Adjunctive therapy with pregabalin in generalized anxiety disorder patients with partial response to SSRI or SNRI treatment"
+      },
+      {
         "source_id": "pubmed:32491666",
         "grade": 1,
         "flags": "insufficient",
@@ -1102,16 +1324,34 @@
         "evidence": "In GAD, mirtazapine may serve as an alternative to first-line agents"
       },
       {
+        "source_id": "pubmed:11488362",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "92 patients meeting DSM-IV criteria for major depressive disorder who also had comorbid GAD"
+      },
+      {
         "source_id": "pubmed:12755657",
         "grade": 0,
         "flags": "wrong_disease_or_population",
         "evidence": "Thirty-nine patients who met DSM-IV criteria for OCD"
       },
       {
+        "source_id": "pubmed:15303242",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "short-term treatment of generalized social anxiety disorder (SAD)"
+      },
+      {
         "source_id": "pubmed:16259540",
         "grade": 0,
         "flags": "wrong_disease_or_population wrong_phase_or_setting",
         "evidence": "patients with a primary diagnosis of generalized SAD (per DSM-IV criteria)"
+      },
+      {
+        "source_id": "pubmed:16554525",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "adult outpatients with a nonpsychotic major depressive disorder who had no remission of symptoms or could not tolerate the SSRI citalopram"
       },
       {
         "source_id": "pubmed:16736393",
@@ -1188,10 +1428,22 @@
         "evidence": "Efficacy and safety of treatment with biologicals (benralizumab, dupilumab, mepolizumab, omalizumab and reslizumab) for severe eosinophilic asthma"
       },
       {
+        "source_id": "pubmed:35636689",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Transient increases in mean eosinophil counts were observed in dupilumab-treated patients with asthma"
+      },
+      {
         "source_id": "pubmed:36028446",
         "grade": 3,
         "flags": "",
         "evidence": "Dupilumab significantly reduced the rate of severe asthma exacerbations in patients with (48.8%) and without (64.0%) evidence of allergic asthma"
+      },
+      {
+        "source_id": "pubmed:41412959",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Dupilumab is well tolerated, though blood eosinophilia and conjunctivitis may occur."
       },
       {
         "source_id": "pubmed:25895466",
@@ -1222,6 +1474,24 @@
         "grade": 2,
         "flags": "",
         "evidence": "new targeted treatments available for patients with severe eosinophilic asthma"
+      },
+      {
+        "source_id": "pubmed:32673880",
+        "grade": 2,
+        "flags": "",
+        "evidence": "In patients with fractional exhaled nitric oxide-high endotypes, anti-IL-4rα such as dupilumab is deemed to be most effective and has demonstrated a 47% reduction in asthma exacerbations."
+      },
+      {
+        "source_id": "pubmed:35350765",
+        "grade": 2,
+        "flags": "",
+        "evidence": "dupilumab exerts effective therapeutic actions in type-2 inflammation, thus decreasing asthma exacerbations, FeNO (fractional exhaled NO) levels, and the intake of oral corticosteroids (OCS)"
+      },
+      {
+        "source_id": "pubmed:35655942",
+        "grade": 2,
+        "flags": "",
+        "evidence": "testing the efficacy and safety of dupilumab in severe refractory asthmatic patients showing improvements in lung function, asthma control, and reducing exacerbations"
       },
       {
         "source_id": "pubmed:38619468",
@@ -1278,6 +1548,12 @@
         "evidence": "patients with SEA who had not responded adequately to anti-IL-5/5R biologics"
       },
       {
+        "source_id": "pubmed:38272375",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "Children aged 6 to 11 years with uncontrolled moderate-to-severe asthma"
+      },
+      {
         "source_id": "pubmed:39209068",
         "grade": 0,
         "flags": "wrong_disease_or_population",
@@ -1316,10 +1592,22 @@
         "evidence": "Patients with colorectal cancer who received adjuvant CAPOX"
       },
       {
+        "source_id": "pubmed:27550718",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Oxaliplatin added to fluoropyrimidine for adjuvant treatment of colorectal cancer is associated with long-term impairment of peripheral nerve sensory function and quality of life"
+      },
+      {
         "source_id": "pubmed:29590544",
         "grade": 3,
         "flags": "",
         "evidence": "in patients treated with CAPOX, 3 months of therapy was as effective as 6 months, particularly in the lower-risk subgroup"
+      },
+      {
+        "source_id": "pubmed:29611518",
+        "grade": 3,
+        "flags": "",
+        "evidence": "3 months of oxaliplatin-containing adjuvant chemotherapy was non-inferior to 6 months of the same therapy for patients with high-risk stage II and stage III colorectal cancer"
       },
       {
         "source_id": "pubmed:30638100",
@@ -1344,6 +1632,18 @@
         "grade": 3,
         "flags": "",
         "evidence": "3 months of CAPOX therapy is an appropriate adjuvant treatment option"
+      },
+      {
+        "source_id": "pubmed:37988949",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Patients receiving CAPOX had lower CIPN scores than those receiving FOLFOX"
+      },
+      {
+        "source_id": "pubmed:24122404",
+        "grade": 2,
+        "flags": "",
+        "evidence": "frequency of persistent peripheral neuropathy in patients who received oxaliplatin for colorectal cancer"
       },
       {
         "source_id": "pubmed:25956750",
@@ -1436,6 +1736,12 @@
         "evidence": "neoadjuvant chemoradiotherapy regimens for locally advanced rectal cancer"
       },
       {
+        "source_id": "pubmed:20473862",
+        "grade": 0,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "first-line treatment for metastatic colorectal cancer"
+      },
+      {
         "source_id": "pubmed:20676676",
         "grade": 0,
         "flags": "wrong_phase_or_setting",
@@ -1510,6 +1816,12 @@
         "evidence": "Acute and chronic neuropathy was evaluated in patients receiving adjuvant FOLFOX"
       },
       {
+        "source_id": "pubmed:27550718",
+        "grade": 3,
+        "flags": "",
+        "evidence": "patients treated with oxaliplatin added to a fluoropyrimidine (Folfox or Capox) in the adjuvant setting of colorectal cancer"
+      },
+      {
         "source_id": "pubmed:29629544",
         "grade": 3,
         "flags": "",
@@ -1522,10 +1834,22 @@
         "evidence": "Long-term neuropathy and quality of life in colorectal cancer patients treated with oxaliplatin containing adjuvant chemotherapy"
       },
       {
+        "source_id": "pubmed:35647128",
+        "grade": 3,
+        "flags": "",
+        "evidence": "over 50% of the patients had recently interrupted their oxaliplatin-based chemotherapy, most often due to neuropathy"
+      },
+      {
         "source_id": "pubmed:37988949",
         "grade": 3,
         "flags": "",
         "evidence": "association of CIPN over time with age, sex, body mass index, baseline neuropathy, and chemotherapy regimen in people treated with adjuvant oxaliplatin-containing chemotherapy for colorectal cancer"
+      },
+      {
+        "source_id": "pubmed:12422304",
+        "grade": 2,
+        "flags": "",
+        "evidence": "In about three fourths of patients, neurotoxicity is reversible with a median time to recovery of 13 weeks after treatment discontinuation."
       },
       {
         "source_id": "pubmed:17194911",
@@ -1544,6 +1868,12 @@
         "grade": 2,
         "flags": "",
         "evidence": "persistence of the sensory nerve deficits for years after cessation of oxaliplatin therapy"
+      },
+      {
+        "source_id": "pubmed:28653815",
+        "grade": 2,
+        "flags": "",
+        "evidence": "risk and prognostic factors associated with the development and severity of oxaliplatin-induced peripheral neuropathy"
       },
       {
         "source_id": "pubmed:29590544",
@@ -1644,10 +1974,22 @@
     ],
     "bench-depression-recurrent-e05": [
       {
+        "source_id": "pubmed:10235695",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Mirtazapine also appears to be useful in patients with depression who present with anxiety symptoms and sleep disturbance"
+      },
+      {
         "source_id": "pubmed:14658972",
         "grade": 3,
         "flags": "",
         "evidence": "Improvements in sleep latency, sleep efficiency, and wake after sleep onset were significant after only 2 weeks of mirtazapine treatment."
+      },
+      {
+        "source_id": "pubmed:28791566",
+        "grade": 3,
+        "flags": "",
+        "evidence": "others with sedative properties (e.g., doxepin, mirtazapine, trazodone) rapidly improve sleep, but may cause problems in long-term treatment due to oversedation"
       },
       {
         "source_id": "pubmed:40449742",
@@ -1668,16 +2010,34 @@
         "evidence": "Remission of depression cannot be fully achieved until the associated insomnia and daytime sleepiness are resolved."
       },
       {
+        "source_id": "pubmed:15763121",
+        "grade": 2,
+        "flags": "",
+        "evidence": "only a handful of modern antidepressants that objectively improve sleep maintenance problems"
+      },
+      {
         "source_id": "pubmed:16554525",
         "grade": 2,
         "flags": "",
         "evidence": "After unsuccessful treatment with an SSRI, approximately one in four patients had a remission of symptoms after switching to another antidepressant."
       },
       {
+        "source_id": "pubmed:18221624",
+        "grade": 2,
+        "flags": "",
+        "evidence": "There were no differences in remission rates or times to remission among medication switch or among medication augmentation strategies at any treatment level"
+      },
+      {
         "source_id": "pubmed:22681161",
         "grade": 2,
         "flags": "",
         "evidence": "Antidepressants with sleep-promoting effects include sedative antidepressants, for example doxepin, mirtazapine, trazodone"
+      },
+      {
+        "source_id": "zenodo:20072331",
+        "grade": 2,
+        "flags": "",
+        "evidence": "European clinical practice continues to emphasize sequential antidepressant switching within monoaminergic frameworks"
       },
       {
         "source_id": "pubmed:10549683",
@@ -1704,6 +2064,12 @@
         "evidence": "prevention of depressive relapse: a placebo-controlled double-blind trial of recently remitted high-risk patients"
       },
       {
+        "source_id": "pubmed:15061154",
+        "grade": 1,
+        "flags": "",
+        "evidence": "compares various treatment options for those who do not attain a satisfactory response with citalopram, a selective serotonin reuptake inhibitor antidepressant"
+      },
+      {
         "source_id": "pubmed:16816220",
         "grade": 1,
         "flags": "wrong_phase_or_setting",
@@ -1714,6 +2080,12 @@
         "grade": 1,
         "flags": "wrong_phase_or_setting",
         "evidence": "selective serotonin reuptake inhibitors should be the first-line option when drug therapy is indicated for a depressive episode"
+      },
+      {
+        "source_id": "pubmed:28697253",
+        "grade": 1,
+        "flags": "",
+        "evidence": "augmentation with aripiprazole resulted in a statistically significant but only modestly increased likelihood of remission during 12 weeks of treatment compared with switching to bupropion monotherapy"
       },
       {
         "source_id": "pubmed:30344142",
@@ -1782,6 +2154,12 @@
         "evidence": "obsessive-compulsive disorder patients without comorbid depression"
       },
       {
+        "source_id": "pubmed:16946177",
+        "grade": 0,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "patients with treatment-resistant major depression whose current depressive episode had not responded adequately to treatment in three prior prospective medication trials"
+      },
+      {
         "source_id": "pubmed:17310868",
         "grade": 0,
         "flags": "wrong_disease_or_population",
@@ -1838,6 +2216,12 @@
         "evidence": "longer course of maintenance phase pharmacotherapy recommended for those who have experienced multiple episodes"
       },
       {
+        "source_id": "pubmed:19193343",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Antidepressants robustly reduce relapse risk in the maintenance phase"
+      },
+      {
         "source_id": "pubmed:21135325",
         "grade": 3,
         "flags": "",
@@ -1890,6 +2274,12 @@
         "grade": 2,
         "flags": "",
         "evidence": "Bupropion is most effective for hypersomnia, increased weight, increased appetite, or fatigue, while mirtazapine is preferable for insomnia, decreased weight, or decreased appetite"
+      },
+      {
+        "source_id": "pubmed:8992518",
+        "grade": 2,
+        "flags": "",
+        "evidence": "maintained on the same antidepressant agent at the same dose that was used to treat the acute episode"
       },
       {
         "source_id": "pubmed:11310816",
@@ -1982,6 +2372,18 @@
         "evidence": "patients who had bipolar disorders as diagnosed by DSM-III-R criteria"
       },
       {
+        "source_id": "pubmed:15693746",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "reviews long-term treatment strategies for bipolar disorder"
+      },
+      {
+        "source_id": "pubmed:17321595",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "maintenance treatment in patients with unipolar depression aged > or =70"
+      },
+      {
         "source_id": "pubmed:19200424",
         "grade": 0,
         "flags": "wrong_disease_or_population",
@@ -2038,6 +2440,12 @@
         "evidence": "Bictegravir, emtricitabine, and tenofovir alafenamide versus dolutegravir, abacavir, and lamivudine for initial treatment of HIV-1 infection"
       },
       {
+        "source_id": "pubmed:28867499",
+        "grade": 3,
+        "flags": "",
+        "evidence": "for initial treatment of HIV-1 infection (GS-US-380-1490)"
+      },
+      {
         "source_id": "pubmed:30460547",
         "grade": 3,
         "flags": "",
@@ -2060,6 +2468,12 @@
         "grade": 3,
         "flags": "",
         "evidence": "Bictegravir combined with emtricitabine and tenofovir alafenamide versus dolutegravir, abacavir, and lamivudine for initial treatment of HIV-1 infection: week 96 results"
+      },
+      {
+        "source_id": "pubmed:31068272",
+        "grade": 3,
+        "flags": "",
+        "evidence": "for initial treatment of HIV-1 infection: week 96 results"
       },
       {
         "source_id": "pubmed:31840682",
@@ -2086,6 +2500,12 @@
         "evidence": "weight and metabolic parameters in people with HIV-1 (PWH) initiating first-line antiretroviral therapy"
       },
       {
+        "source_id": "pubmed:41354205",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Initiation of BIC/FTC/TAF on the same day of HIV diagnosis is feasible, safe, and efficacious"
+      },
+      {
         "source_id": "pubmed:40079835",
         "grade": 2,
         "flags": "",
@@ -2108,6 +2528,12 @@
         "grade": 1,
         "flags": "wrong_phase_or_setting",
         "evidence": "switching to fixed-dose bictegravir, emtricitabine, and tenofovir alafenamide from boosted protease inhibitor-based regimens in virologically suppressed adults"
+      },
+      {
+        "source_id": "pubmed:38349226",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "Switch to bictegravir/emtricitabine/tenofovir alafenamide from dolutegravir-based therapy"
       },
       {
         "source_id": "pubmed:41207637",
@@ -2178,6 +2604,12 @@
         "evidence": "initiating bictegravir/TAF/FTC {3.9 kg [95% confidence interval (CI): 2.2 to 5.5]}"
       },
       {
+        "source_id": "pubmed:33400239",
+        "grade": 3,
+        "flags": "",
+        "evidence": "implicating integrase inhibitors, particularly dolutegravir and bictegravir, with the development of weight gain and obesity"
+      },
+      {
         "source_id": "pubmed:36343575",
         "grade": 3,
         "flags": "",
@@ -2196,16 +2628,46 @@
         "evidence": "Factors associated with weight gain include therapy with TAF and INSTI. Diet may play an influential role in attenuating weight gain in PWH"
       },
       {
+        "source_id": "pubmed:37334707",
+        "grade": 3,
+        "flags": "",
+        "evidence": "highlight the need to monitor an increase in weight and potential metabolic complications among PLWH starting ART with INSTI"
+      },
+      {
         "source_id": "pubmed:37437159",
         "grade": 3,
         "flags": "",
         "evidence": "concomitant effects on lipids, glucose metabolism, and inflammatory markers. Finally, we discuss intervention options for PLWH and obesity"
       },
       {
+        "source_id": "pubmed:38078606",
+        "grade": 3,
+        "flags": "",
+        "evidence": "The reversibility of weight gain/obesity when stopping INSTI or TAF remains limited"
+      },
+      {
         "source_id": "pubmed:38871568",
         "grade": 3,
         "flags": "",
         "evidence": "weight gain in ART-naïve and ART-experienced PWH, metabolic consequences of ART and weight gain, and the clinical management of weight gain in PWH"
+      },
+      {
+        "source_id": "pubmed:40197415",
+        "grade": 3,
+        "flags": "",
+        "evidence": "weight increases were greatest soon after initiating antiretroviral therapy (i.e., Weeks 0-48), particularly in participants with baseline viral load > 100,000 copies/ml"
+      },
+      {
+        "source_id": "pubmed:40326323",
+        "grade": 3,
+        "flags": "",
+        "evidence": "contributing to the emergence of insulin resistance and other comorbidities in PLWH"
+      },
+      {
+        "source_id": "pubmed:41880067",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Discontinuing INSTI- and/or TAF-based regimens has not led to significant changes in weight"
       },
       {
         "source_id": "pubmed:42770279",
@@ -2232,6 +2694,12 @@
         "evidence": "After 3 years of ART, 22% of individuals with a normal BMI (18.5-24.9 kg/m(2)) at baseline had become overweight"
       },
       {
+        "source_id": "pubmed:35929183",
+        "grade": 2,
+        "flags": "",
+        "evidence": "primarily in the first 2 years after starting ART, people living with HIV gained more weight than did controls"
+      },
+      {
         "source_id": "pubmed:33987636",
         "grade": 1,
         "flags": "wrong_phase_or_setting",
@@ -2244,10 +2712,22 @@
         "evidence": "weight gain is associated with both switching HIV regimens from non INSTI- to INSTI-based ART and TDF- to TAF-based ART"
       },
       {
+        "source_id": "pubmed:35923143",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "virologically suppressed, ART-experienced PWH switching to regimens containing TAF/FTC"
+      },
+      {
         "source_id": "pubmed:37060030",
         "grade": 1,
         "flags": "",
         "evidence": "a scoping review to define a research agenda"
+      },
+      {
+        "source_id": "pubmed:42536019",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "whether a regimen with doravirine, lamivudine, and tenofovir disoproxil fumarate results in less weight gain"
       },
       {
         "source_id": "pubmed:33060420",
@@ -2282,6 +2762,12 @@
         "evidence": "registration of pembrolizumab in first and second line in patients with a high expression of PD-L1"
       },
       {
+        "source_id": "pubmed:28499515",
+        "grade": 3,
+        "flags": "",
+        "evidence": "There was a higher incidence of pneumonitis with use of PD-1 inhibitors compared with PD-L1 inhibitors. Higher rate of pneumonitis was more common in treatment naive patients."
+      },
+      {
         "source_id": "pubmed:28818019",
         "grade": 3,
         "flags": "",
@@ -2300,6 +2786,12 @@
         "evidence": "both pembrolizumab monotherapy and combined pembrolizumab plus chemotherapy significantly prolonged overall survival"
       },
       {
+        "source_id": "pubmed:30267842",
+        "grade": 3,
+        "flags": "",
+        "evidence": "retrospectively examined clinical characteristics, incidence, and risk factors for CIP in a cohort of 205 patients with NSCLC"
+      },
+      {
         "source_id": "pubmed:30954906",
         "grade": 3,
         "flags": "",
@@ -2310,6 +2802,18 @@
         "grade": 3,
         "flags": "",
         "evidence": "First-line pembrolizumab monotherapy improves overall and progression-free survival in patients with untreated metastatic non-small-cell lung cancer with a programmed death ligand 1 (PD-L1) tumour proportion score (TPS) of 50% or greater"
+      },
+      {
+        "source_id": "pubmed:31436226",
+        "grade": 3,
+        "flags": "",
+        "evidence": "approved as a first-line treatment for patients with advanced NSCLC with PD-L1 expression of ≥50%"
+      },
+      {
+        "source_id": "pubmed:31446020",
+        "grade": 3,
+        "flags": "",
+        "evidence": "patients with recurrent or advanced NSCLC who took a PD-1 inhibitor (nivolumab or pembrolizumab monotherapy)"
       },
       {
         "source_id": "pubmed:33183972",
@@ -2324,6 +2828,30 @@
         "evidence": "Adding ipilimumab to pembrolizumab does not improve efficacy and is associated with greater toxicity than pembrolizumab monotherapy as first-line treatment for metastatic NSCLC with PD-L1 TPS ≥ 50%"
       },
       {
+        "source_id": "pubmed:34122422",
+        "grade": 3,
+        "flags": "",
+        "evidence": "advanced non-small cell lung cancer patients, immune-related adverse events (irAEs) including checkpoint inhibitor pneumonitis (CIP)"
+      },
+      {
+        "source_id": "pubmed:35464480",
+        "grade": 3,
+        "flags": "",
+        "evidence": "incidence and median time to onset of CIP in patients with non-small-cell lung cancer treated with PD-1/PD-L1 blockade in clinical studies"
+      },
+      {
+        "source_id": "pubmed:39072325",
+        "grade": 3,
+        "flags": "",
+        "evidence": "compare the long-term outcomes of pembrolizumab monotherapy and pembrolizumab plus chemotherapy as first-line therapy for metastatic non-small-cell lung cancer(NSCLC)"
+      },
+      {
+        "source_id": "pubmed:43055942",
+        "grade": 3,
+        "flags": "",
+        "evidence": "CIP within 3 months after the initiation of first-line treatment, including anti-PD-1/PD-L1 antibody, especially Grade 3-5 CIP, was associated with shorter OS in patients with NSCLC."
+      },
+      {
         "source_id": "zenodo:10597720",
         "grade": 3,
         "flags": "",
@@ -2334,6 +2862,12 @@
         "grade": 3,
         "flags": "",
         "evidence": "121 patients who received pembrolizumab as a first-line therapy for mNSCLC with a PD-L1 TPS ≥ 50%"
+      },
+      {
+        "source_id": "pubmed:27540850",
+        "grade": 2,
+        "flags": "",
+        "evidence": "The incidence of PD-1 inhibitor-related pneumonitis was higher in NSCLC and RCC and during combination therapy."
       },
       {
         "source_id": "pubmed:27598678",
@@ -2360,6 +2894,24 @@
         "evidence": "extrafine BDP/FF/G (87 μg/5 μg/9 μg) twice per day"
       },
       {
+        "source_id": "pubmed:30429022",
+        "grade": 2,
+        "flags": "",
+        "evidence": "fibrosis score ≥1 was the only risk factor for anti-PD-1-related pneumonitis"
+      },
+      {
+        "source_id": "pubmed:31446994",
+        "grade": 2,
+        "flags": "",
+        "evidence": "Pembrolizumab as first-line therapy also improved OS among elderly patients with PD-L1 TPS ≥ 50% (from KEYNOTE-024 and KEYNOTE-042) compared with chemotherapy"
+      },
+      {
+        "source_id": "pubmed:32554618",
+        "grade": 2,
+        "flags": "",
+        "evidence": "patients with non-small cell lung cancer (NSCLC) and melanoma who developed chronic ICI pneumonitis that warrants ≥12 weeks of immunosuppression"
+      },
+      {
         "source_id": "pubmed:33757520",
         "grade": 2,
         "flags": "",
@@ -2376,6 +2928,12 @@
         "grade": 1,
         "flags": "wrong_phase_or_setting",
         "evidence": "QVA149 is a once-daily (o.d.) inhaled dual bronchodilator"
+      },
+      {
+        "source_id": "pubmed:27398650",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "In refractory non-small cell lung cancer (NSCLC), pembrolizumab induced ORRs of 19-25%."
       },
       {
         "source_id": "pubmed:34272316",
@@ -2494,6 +3052,18 @@
         "evidence": "review the incidence and median time to onset of CIP in patients with non-small-cell lung cancer treated with PD-1/PD-L1 blockade in clinical studies"
       },
       {
+        "source_id": "pubmed:43055942",
+        "grade": 3,
+        "flags": "",
+        "evidence": "evaluate the prognostic impact of CIP, based on timing and severity, in patients with non-small cell lung cancer (NSCLC)"
+      },
+      {
+        "source_id": "pubmed:27540850",
+        "grade": 2,
+        "flags": "",
+        "evidence": "The incidence of PD-1 inhibitor-related pneumonitis was higher in NSCLC and RCC and during combination therapy."
+      },
+      {
         "source_id": "pubmed:28338376",
         "grade": 2,
         "flags": "",
@@ -2540,6 +3110,12 @@
         "grade": 2,
         "flags": "",
         "evidence": "compare the long-term outcomes of pembrolizumab monotherapy and pembrolizumab plus chemotherapy as first-line therapy for metastatic non-small-cell lung cancer"
+      },
+      {
+        "source_id": "pubmed:43086889",
+        "grade": 2,
+        "flags": "",
+        "evidence": "ICI therapy is associated with a significantly increased risk of PJP compared with CC in patients with lung cancer."
       },
       {
         "source_id": "pubmed:19617404",
@@ -2676,10 +3252,28 @@
         "evidence": "combined use of mycophenolate mofetil and corticosteroid presents an effective treatment for severe proliferative lupus nephritis"
       },
       {
+        "source_id": "pubmed:15824513",
+        "grade": 3,
+        "flags": "",
+        "evidence": "assessed the safety and efficacy of an induction regimen of MMF and prednisolone in 24 patients, with active WHO Class III, IV or V lupus nephritis"
+      },
+      {
         "source_id": "pubmed:16221103",
         "grade": 3,
         "flags": "",
         "evidence": "newly diagnosed lupus nephritis World Health Organization class III or IV were randomly assigned to either mycophenolate mofetil (MMF)"
+      },
+      {
+        "source_id": "pubmed:22851469",
+        "grade": 3,
+        "flags": "",
+        "evidence": "mycophenolic acid (MPA) or low-dose intravenous cyclophosphamide (CY) in combination with glucocorticoids is recommended"
+      },
+      {
+        "source_id": "pubmed:23182601",
+        "grade": 3,
+        "flags": "",
+        "evidence": "MMF is as effective as cyclophosphamide in achieving remission in lupus nephritis, but is safer, with a lower risk of ovarian failure."
       },
       {
         "source_id": "pubmed:23235592",
@@ -2730,6 +3324,12 @@
         "evidence": "new onset (first renal biopsy) ISN/RPS proliferative LN"
       },
       {
+        "source_id": "pubmed:25443980",
+        "grade": 2,
+        "flags": "",
+        "evidence": "Standard induction treatment of active proliferative GN includes corticosteroids combined with an immunosuppressive drug, which can either be cyclophosphamide or mycophenolate mofetil (MMF)."
+      },
+      {
         "source_id": "pubmed:26471017",
         "grade": 2,
         "flags": "",
@@ -2776,6 +3376,12 @@
         "grade": 2,
         "flags": "",
         "evidence": "participants with class III or IV (±class V) lupus nephritis and baseline urine protein-creatinine ratio (UPCR) ≥3 g/g"
+      },
+      {
+        "source_id": "pubmed:14999109",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "short-term therapy with intravenous cyclophosphamide followed by maintenance therapy with mycophenolate mofetil or azathioprine"
       },
       {
         "source_id": "pubmed:19179411",
@@ -2900,6 +3506,12 @@
         "evidence": "Main refractory manifestations treated with belimumab were musculoskeletal (37.3%), mucocutaneous (22.4%), and renal (23.9%)"
       },
       {
+        "source_id": "pubmed:28935492",
+        "grade": 3,
+        "flags": "",
+        "evidence": "The most frequent manifestations, which required the use of belimumab, were polyarthritis (45.2%) and skin rashes (25.5%)."
+      },
+      {
         "source_id": "pubmed:31264525",
         "grade": 3,
         "flags": "",
@@ -2948,6 +3560,18 @@
         "evidence": "addition of belimumab to standard therapy could attenuate the risk of lupus nephritis flare and eGFR decline"
       },
       {
+        "source_id": "pubmed:36302567",
+        "grade": 2,
+        "flags": "",
+        "evidence": "28-week open-label extension of BLISS-LN assessed belimumab's safety and efficacy"
+      },
+      {
+        "source_id": "pubmed:37827694",
+        "grade": 2,
+        "flags": "",
+        "evidence": "Prompt initiation of ISDs (methotrexate, azathioprine, mycophenolate) and/or biological agents (anifrolumab, belimumab) should be considered to control the disease and facilitate GC tapering/discontinuation"
+      },
+      {
         "source_id": "pubmed:38890752",
         "grade": 2,
         "flags": "",
@@ -2970,6 +3594,12 @@
         "grade": 1,
         "flags": "wrong_phase_or_setting",
         "evidence": "progressive proliferative lupus nephritis (LN) class III after induction and maintenance therapy with mycophenolate mofetil"
+      },
+      {
+        "source_id": "pubmed:26179016",
+        "grade": 1,
+        "flags": "",
+        "evidence": "Assessment of clinical symptoms, laboratory findings, and optional biopsy results are the basis for early diagnosis of SLE."
       },
       {
         "source_id": "pubmed:27670650",
@@ -3100,6 +3730,12 @@
         "evidence": "dimethyl fumarate, 240 mg twice daily, reduced relapse rates by about 50 %"
       },
       {
+        "source_id": "pubmed:24623127",
+        "grade": 3,
+        "flags": "",
+        "evidence": "twice-daily oral dimethyl fumarate 240 mg was effective in reducing the proportion of patients with MS relapse at 2 years"
+      },
+      {
         "source_id": "pubmed:25382392",
         "grade": 3,
         "flags": "",
@@ -3116,6 +3752,24 @@
         "grade": 3,
         "flags": "",
         "evidence": "evaluate risk factors for DMF-induced lymphopenia and drug failure in a real-world population of MS patients"
+      },
+      {
+        "source_id": "pubmed:26689201",
+        "grade": 3,
+        "flags": "",
+        "evidence": "dimethyl fumarate is an effective twice-daily treatment option for use in adults with RRMS"
+      },
+      {
+        "source_id": "pubmed:27207449",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Treatment with DMF was associated with continuously low clinical and magnetic resonance imaging (MRI) disease activity in patients with RRMS."
+      },
+      {
+        "source_id": "pubmed:27347439",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Lymphocyte monitoring provides effective means for early identification of patients at risk for developing severe, prolonged lymphopenia."
       },
       {
         "source_id": "pubmed:28900067",
@@ -3154,6 +3808,12 @@
         "evidence": "investigate rates and reasons for discontinuation of dimethyl fumarate (DMF) among people with MS"
       },
       {
+        "source_id": "pubmed:24485135",
+        "grade": 2,
+        "flags": "",
+        "evidence": "most patients are faced with making important long-term treatment decisions, most notably the use and selection of disease-modifying therapy (DMT)"
+      },
+      {
         "source_id": "pubmed:26394704",
         "grade": 2,
         "flags": "",
@@ -3176,6 +3836,12 @@
         "grade": 1,
         "flags": "wrong_phase_or_setting",
         "evidence": "assessing the prognosis for patients who present with a CIS"
+      },
+      {
+        "source_id": "pubmed:25853765",
+        "grade": 1,
+        "flags": "insufficient",
+        "evidence": "PML in a patient with lymphocytopenia treated with dimethyl fumarate"
       },
       {
         "source_id": "pubmed:29205270",
@@ -3218,6 +3884,12 @@
         "grade": 0,
         "flags": "wrong_disease_or_population",
         "evidence": "We report a psoriasis patient who presented with progressive neurologic dysfunction"
+      },
+      {
+        "source_id": "pubmed:26996405",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "children 18 years of age or less with multiple sclerosis treated with dimethyl fumarate"
       },
       {
         "source_id": "pubmed:28264095",
@@ -3270,6 +3942,18 @@
     ],
     "bench-multiple-sclerosis-revised-e11": [
       {
+        "source_id": "pubmed:26788130",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Adverse effects were mainly infusion-related reactions, in particular during the first infusion"
+      },
+      {
+        "source_id": "pubmed:27552111",
+        "grade": 3,
+        "flags": "",
+        "evidence": "superiority of ocrelizumab over interferon beta in RRMS patients with regards to clinical and paraclinical outcome parameters"
+      },
+      {
         "source_id": "pubmed:30844611",
         "grade": 3,
         "flags": "",
@@ -3280,6 +3964,12 @@
         "grade": 3,
         "flags": "",
         "evidence": "therapy with an anti-CD20 agent (ocrelizumab or rituximab) was significantly associated"
+      },
+      {
+        "source_id": "pubmed:34748672",
+        "grade": 3,
+        "flags": "",
+        "evidence": "efficacy of ocrelizumab in patients with relapsing-remitting multiple sclerosis with a prior suboptimal response, defined by MRI or relapse criteria, to one or two disease-modifying therapies"
       },
       {
         "source_id": "pubmed:35003758",
@@ -3384,10 +4074,22 @@
         "evidence": "switched to dimethyl fumarate, fingolimod, or ocrelizumab within 3 months after natalizumab discontinuation"
       },
       {
+        "source_id": "pubmed:37813071",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "OCR B-cell repopulation-guided EID may be a safe alternative to traditional SD"
+      },
+      {
         "source_id": "pubmed:39823554",
         "grade": 1,
         "flags": "wrong_phase_or_setting",
         "evidence": "Conformational PLP1-IgG predominantly identify patients with non-MS ADDs"
+      },
+      {
+        "source_id": "pubmed:40970353",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "finite-course anti-CD20 therapy as a de-escalation strategy in MS"
       },
       {
         "source_id": "pubmed:41196386",
@@ -3444,6 +4146,18 @@
         "evidence": "HBV reactivation after oral capecitabine treatment in a patient with rectum cancer"
       },
       {
+        "source_id": "pubmed:36724688",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "P-RRMS cases who were started Ocrelizumab below 18 years-of-age"
+      },
+      {
+        "source_id": "pubmed:39879675",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "patients with relapsing-remitting MS who started either ocrelizumab or fingolimod before age 18 years"
+      },
+      {
         "source_id": "pubmed:40812373",
         "grade": 0,
         "flags": "wrong_disease_or_population wrong_phase_or_setting",
@@ -3476,6 +4190,12 @@
     ],
     "bench-obesity-fatty-liver-e05": [
       {
+        "source_id": "pubmed:33185364",
+        "grade": 3,
+        "flags": "",
+        "evidence": "treatment with semaglutide resulted in a significantly higher percentage of patients with NASH resolution than placebo"
+      },
+      {
         "source_id": "pubmed:38923272",
         "grade": 3,
         "flags": "",
@@ -3494,10 +4214,34 @@
         "evidence": "effectiveness and safety of Semaglutide for non-diabetic obese patients"
       },
       {
+        "source_id": "pubmed:40072011",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Semaglutide has demonstrated efficacy in reducing liver fat content, inflammation, and fibrosis"
+      },
+      {
+        "source_id": "pubmed:40736113",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Regardless of diabetes status, among individuals with MASH and moderate-to-advanced fibrosis, GLP-1RAs (especially semaglutide 2.4 mg/week)"
+      },
+      {
         "source_id": "pubmed:41201884",
         "grade": 3,
         "flags": "",
         "evidence": "identified using non-invasive tests (NITs) such as VCTE (8-15 kPa)"
+      },
+      {
+        "source_id": "pubmed:42273973",
+        "grade": 3,
+        "flags": "",
+        "evidence": "semaglutide reduced liver stiffness (MD -1.25 kPa; 95% CI: -2.18 to -0.32; p = .009)"
+      },
+      {
+        "source_id": "pubmed:42805503",
+        "grade": 3,
+        "flags": "",
+        "evidence": "semaglutide (2.4 mg subcutaneously weekly) in MASH"
       },
       {
         "source_id": "pubmed:34305810",
@@ -3518,10 +4262,40 @@
         "evidence": "effects of lifestyle modification, first-generation anti-obesity drugs, and GLP-1RA on weight loss in humans with obesity, type 2 diabetes and MASLD"
       },
       {
+        "source_id": "pubmed:38851997",
+        "grade": 2,
+        "flags": "",
+        "evidence": "incretin-based therapies (e.g. semaglutide, tirzepatide) for T2D or obesity, if indicated"
+      },
+      {
+        "source_id": "pubmed:38852583",
+        "grade": 2,
+        "flags": "",
+        "evidence": "incretin-based therapies (e.g. semaglutide, tirzepatide) for T2D or obesity, if indicated"
+      },
+      {
+        "source_id": "pubmed:38869512",
+        "grade": 2,
+        "flags": "",
+        "evidence": "incretin-based therapies (e.g. semaglutide, tirzepatide) for type 2 diabetes or obesity, if indicated"
+      },
+      {
+        "source_id": "pubmed:39412509",
+        "grade": 2,
+        "flags": "",
+        "evidence": "describe the trial design and baseline characteristics"
+      },
+      {
         "source_id": "pubmed:41066034",
         "grade": 2,
         "flags": "",
         "evidence": "oral semaglutide for weight loss in individuals with overweight or obesity, excluding those with diabetes mellitus"
+      },
+      {
+        "source_id": "pubmed:41109700",
+        "grade": 2,
+        "flags": "",
+        "evidence": "evaluate weight loss pharmacotherapy for MASLD"
       },
       {
         "source_id": "pubmed:34465857",
@@ -3598,6 +4372,36 @@
     ],
     "bench-obesity-fatty-liver-e12": [
       {
+        "source_id": "pubmed:14555601",
+        "grade": 3,
+        "flags": "",
+        "evidence": "patients with a diagnosis of OSA during the preoperative evaluation prior to undergoing GB"
+      },
+      {
+        "source_id": "pubmed:23431426",
+        "grade": 3,
+        "flags": "",
+        "evidence": "bariatric surgery is the best alternative option for weight reduction if lifestyle modifications and pharmacological therapy have not yielded long-term success."
+      },
+      {
+        "source_id": "pubmed:24871541",
+        "grade": 3,
+        "flags": "",
+        "evidence": "patients meeting at least three STOP-BANG criteria have higher postoperative complications and an increased length of hospital stay"
+      },
+      {
+        "source_id": "pubmed:25381118",
+        "grade": 3,
+        "flags": "",
+        "evidence": "evaluated patients immediately before and 12 months following Roux-en-Y gastric bypass (RYGB)"
+      },
+      {
+        "source_id": "pubmed:25386164",
+        "grade": 3,
+        "flags": "",
+        "evidence": "bariatric surgery for patients with severe obesity decreases the grade of steatosis, hepatic inflammation, and fibrosis"
+      },
+      {
         "source_id": "pubmed:25903074",
         "grade": 3,
         "flags": "",
@@ -3628,10 +4432,22 @@
         "evidence": "RYGB when compared with SG was associated with larger weight loss, decreased or cessation of cholesterol and hypertensive medications"
       },
       {
+        "source_id": "pubmed:34981313",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Bariatric surgery has been shown to improve liver histology including fibrosis secondary to NASH"
+      },
+      {
         "source_id": "pubmed:38908791",
         "grade": 3,
         "flags": "",
         "evidence": "Prevalence of obstructive sleep apnea in obese patients candidates for bariatric surgery and predictive questionnaires"
+      },
+      {
+        "source_id": "pubmed:39560894",
+        "grade": 3,
+        "flags": "",
+        "evidence": "MASLD does not significantly affect short-term weight loss outcomes post-BS"
       },
       {
         "source_id": "pubmed:41826529",
@@ -3658,6 +4474,12 @@
         "evidence": "Bariatric surgery has a beneficial effect on sleep quality and EDS"
       },
       {
+        "source_id": "pubmed:30215551",
+        "grade": 2,
+        "flags": "",
+        "evidence": "Pharmacological therapy and bariatric surgery are appropriate for selected patients who require further assistance with weight loss."
+      },
+      {
         "source_id": "pubmed:33055387",
         "grade": 2,
         "flags": "",
@@ -3680,6 +4502,12 @@
         "grade": 1,
         "flags": "",
         "evidence": "a role for gut hormones in the mechanism of weight loss after gastric bypass"
+      },
+      {
+        "source_id": "pubmed:21365801",
+        "grade": 1,
+        "flags": "insufficient",
+        "evidence": "identify the epidemiological, diagnostical and therapeutical problems"
       },
       {
         "source_id": "pubmed:22236411",
@@ -3734,6 +4562,12 @@
         "grade": 1,
         "flags": "wrong_phase_or_setting",
         "evidence": "evaluates the efficacy of oral semaglutide for weight loss in individuals with overweight or obesity, excluding those with diabetes mellitus"
+      },
+      {
+        "source_id": "pubmed:19396070",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "evidence-based best practice guidelines for pediatric/adolescent weight loss surgery (WLS)"
       },
       {
         "source_id": "pubmed:22051116",
@@ -3798,6 +4632,12 @@
     ],
     "bench-pneumonia-sepsis-e03": [
       {
+        "source_id": "pubmed:15343024",
+        "grade": 3,
+        "flags": "",
+        "evidence": "specific recommendations for fluid resuscitation, vasopressor therapy, and inotropic therapy of septic in adult patients"
+      },
+      {
         "source_id": "pubmed:16163419",
         "grade": 3,
         "flags": "",
@@ -3822,10 +4662,22 @@
         "evidence": "Treatment with high-flow oxygen and non-invasive ventilation is recommended"
       },
       {
+        "source_id": "pubmed:30118377",
+        "grade": 3,
+        "flags": "",
+        "evidence": "lower adjusted mortality in patients with severe CAP treated with combined antibiotic therapy, especially those in septic shock"
+      },
+      {
         "source_id": "pubmed:30704260",
         "grade": 3,
         "flags": "",
         "evidence": "early low-dose norepinephrine in adults with sepsis with hypotension increases shock control by 6 hours"
+      },
+      {
+        "source_id": "pubmed:30706119",
+        "grade": 3,
+        "flags": "",
+        "evidence": "recommend a combination of a beta-lactam/beta-lactamase inhibitor or a third G cephalosporin plus a macrolide in most SCAP patients"
       },
       {
         "source_id": "pubmed:30741328",
@@ -3846,6 +4698,12 @@
         "evidence": "hemodynamic management of septic shock on reversing organ hypoperfusion"
       },
       {
+        "source_id": "pubmed:36517046",
+        "grade": 3,
+        "flags": "",
+        "evidence": "the use of noninvasive mechanical ventilation and high-flow nasal oxygen; and the use of corticosteroids as adjunctive therapy in severe community-acquired pneumonia"
+      },
+      {
         "source_id": "pubmed:38051381",
         "grade": 3,
         "flags": "",
@@ -3864,10 +4722,34 @@
         "evidence": "early use of vasopressors (primarily norepinephrine) and the administration of corticosteroids, especially in cases of septic shock and pneumonia"
       },
       {
+        "source_id": "pubmed:10516905",
+        "grade": 2,
+        "flags": "",
+        "evidence": "Severe CAP is a life-threatening condition defined by the presence of respiratory failure or symptoms of severe sepsis or septic shock"
+      },
+      {
+        "source_id": "pubmed:11680110",
+        "grade": 2,
+        "flags": "",
+        "evidence": "Independent predictors of pneumonia severity are factors reflecting acute respiratory failure and severe sepsis or septic shock"
+      },
+      {
         "source_id": "pubmed:15086042",
         "grade": 2,
         "flags": "",
         "evidence": "piperacillin-tazobactam can be used instead of cefotaxime or ceftriaxone"
+      },
+      {
+        "source_id": "pubmed:19953222",
+        "grade": 2,
+        "flags": "",
+        "evidence": "Combination therapy with macrolides should be preferred in intubated patients with severe CAP"
+      },
+      {
+        "source_id": "pubmed:23830654",
+        "grade": 2,
+        "flags": "",
+        "evidence": "Severe community-acquired pneumonia necessitating intensive care unit admission"
       },
       {
         "source_id": "pubmed:28940011",
@@ -3882,16 +4764,34 @@
         "evidence": "remained hypotensive despite norepinephrine infusion at a rate > or =0.2 microg/kg/min"
       },
       {
+        "source_id": "pubmed:16608946",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "measured at emergency department (ED) presentation to predict progression to severe sepsis, septic shock, or death"
+      },
+      {
         "source_id": "pubmed:18444850",
         "grade": 1,
         "flags": "wrong_phase_or_setting",
         "evidence": "patients with sepsis and ventilator-associated pneumonia (VAP)"
       },
       {
+        "source_id": "pubmed:20160050",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "severe sepsis or septic shock associated with Gram-negative bacteremia"
+      },
+      {
         "source_id": "pubmed:20595152",
         "grade": 1,
         "flags": "",
         "evidence": "IL-6 and IL-10 were measured in blood in the first 24 h"
+      },
+      {
+        "source_id": "pubmed:26765979",
+        "grade": 1,
+        "flags": "",
+        "evidence": "patients with severe disease, such as the presence of septic shock, may need combination antibiotic therapy"
       },
       {
         "source_id": "pubmed:28169944",
@@ -3960,6 +4860,12 @@
         "evidence": "non-intensive care adults on broad-spectrum antibiotics despite negative blood cultures"
       },
       {
+        "source_id": "pubmed:38823453",
+        "grade": 0,
+        "flags": "wrong_disease_or_population wrong_phase_or_setting",
+        "evidence": "empiric antibiotic regimen for non-ventilator-associated hospital-acquired pneumonia (HAP)"
+      },
+      {
         "source_id": "pubmed:41358774",
         "grade": 0,
         "flags": "wrong_phase_or_setting",
@@ -3980,10 +4886,34 @@
     ],
     "bench-pneumonia-sepsis-e09": [
       {
+        "source_id": "pubmed:26460907",
+        "grade": 2,
+        "flags": "",
+        "evidence": "identify post-acute care needs in patients with CAP"
+      },
+      {
+        "source_id": "pubmed:29186746",
+        "grade": 2,
+        "flags": "",
+        "evidence": "enormous gain in functioning that can be reached with an acute medical rehabilitation intervention after ICU treatment of sepsis"
+      },
+      {
+        "source_id": "pubmed:35090707",
+        "grade": 2,
+        "flags": "",
+        "evidence": "Follow-up imaging with chest radiographs or computed tomography post-illness resolution may be used to identify treatment-resistant inflammation or unidentified underlying malignancies."
+      },
+      {
         "source_id": "pubmed:9858958",
         "grade": 2,
         "flags": "",
         "evidence": "50% of patients with pneumococcal pneumonia have radiographic clearing at 5 weeks, and the majority clear within 2 to 3 months"
+      },
+      {
+        "source_id": "pubmed:10516905",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "Rapid initiation of appropriate antimicrobial treatment is crucial for a favorable outcome."
       },
       {
         "source_id": "pubmed:15086042",
@@ -3998,6 +4928,18 @@
         "evidence": "hydrocortisone infusion in severe community-acquired pneumonia"
       },
       {
+        "source_id": "pubmed:15578400",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "the number of days needed to reach clinical stability"
+      },
+      {
+        "source_id": "pubmed:24122034",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "management of severe pneumonia, both community-acquired and hospital-acquired/ventilator-associated, in critically ill patients"
+      },
+      {
         "source_id": "pubmed:27798219",
         "grade": 1,
         "flags": "wrong_phase_or_setting",
@@ -4010,10 +4952,22 @@
         "evidence": "Management of community-acquired pneumonia in immunocompetent adults"
       },
       {
+        "source_id": "pubmed:30118377",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "optimal management of severe CAP, including antibiotic therapy"
+      },
+      {
         "source_id": "pubmed:41358774",
         "grade": 1,
         "flags": "wrong_phase_or_setting",
         "evidence": "Community-acquired pneumonia-causing bacteria and antibiotic resistance rate among Syrian patients"
+      },
+      {
+        "source_id": "zenodo:20127698",
+        "grade": 1,
+        "flags": "insufficient",
+        "evidence": "Pneumonia is an infection in your lungs caused by bacteria, viruses or fungi."
       },
       {
         "source_id": "arxiv:2003.13145",
@@ -4148,6 +5102,18 @@
         "evidence": "healthcare workers who underwent nasopharyngeal swab testing for SARS-CoV-2"
       },
       {
+        "source_id": "pubmed:32979574",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "Clinical sequelae of COVID-19 survivors"
+      },
+      {
+        "source_id": "pubmed:33307766",
+        "grade": 0,
+        "flags": "wrong_disease_or_population wrong_phase_or_setting",
+        "evidence": "lung cancer patients after video-assisted thoracoscopic surgery"
+      },
+      {
         "source_id": "pubmed:34032513",
         "grade": 0,
         "flags": "wrong_disease_or_population",
@@ -4166,6 +5132,12 @@
         "evidence": "non-intensive care adults on broad-spectrum antibiotics despite negative blood cultures"
       },
       {
+        "source_id": "pubmed:36554262",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "Effects of Aerobic Training in Patients with Subacute COVID-19"
+      },
+      {
         "source_id": "pubmed:37399551",
         "grade": 0,
         "flags": "wrong_disease_or_population",
@@ -4182,6 +5154,12 @@
         "grade": 0,
         "flags": "wrong_disease_or_population wrong_phase_or_setting",
         "evidence": "Piperacillin-tazobactam-induced hemophagocytic lymphohistiocytosis"
+      },
+      {
+        "source_id": "pubmed:7459147",
+        "grade": 0,
+        "flags": "wrong_disease_or_population wrong_phase_or_setting",
+        "evidence": "Physical training after heart valve replacement"
       },
       {
         "source_id": "pubmed:9502454",
@@ -4294,6 +5272,12 @@
         "evidence": "PSA ≤ 0.2 ng/mL at 7 months is prognostic for longer overall survival with ADT for metastatic hormone-sensitive prostate cancer"
       },
       {
+        "source_id": "pubmed:39223303",
+        "grade": 2,
+        "flags": "",
+        "evidence": "while the DARO triplet was associated with the best OS in patients with high burden."
+      },
+      {
         "source_id": "pubmed:39279580",
         "grade": 2,
         "flags": "",
@@ -4404,6 +5388,12 @@
         "evidence": "ADT plus docetaxel (at a dose of 75 mg per square meter of body-surface area every 3 weeks for six cycles)"
       },
       {
+        "source_id": "pubmed:29261442",
+        "grade": 2,
+        "flags": "",
+        "evidence": "PSA ≤ 0.2 ng/mL at 7 months is prognostic for longer overall survival with ADT for metastatic hormone-sensitive prostate cancer"
+      },
+      {
         "source_id": "pubmed:35995644",
         "grade": 2,
         "flags": "",
@@ -4446,6 +5436,24 @@
         "evidence": "docetaxel to treat castration-resistant advanced prostate cancer"
       },
       {
+        "source_id": "pubmed:29045523",
+        "grade": 1,
+        "flags": "",
+        "evidence": "assessing docetaxel and its derivative cabazitaxel at different stages of the disease"
+      },
+      {
+        "source_id": "pubmed:37183160",
+        "grade": 1,
+        "flags": "insufficient",
+        "evidence": "Re: Darolutamide plus Androgen-deprivation Therapy and Docetaxel in Metastatic Hormone-sensitive Prostate Cancer"
+      },
+      {
+        "source_id": "pubmed:39996439",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "Cabazitaxel has proven effective for patients with mCRPC who have a history of ARSI and docetaxel use"
+      },
+      {
         "source_id": "pubmed:43082454",
         "grade": 1,
         "flags": "",
@@ -4458,6 +5466,12 @@
         "evidence": "patients with non-small-cell lung cancer previously treated with chemotherapy"
       },
       {
+        "source_id": "pubmed:17251531",
+        "grade": 0,
+        "flags": "wrong_disease_or_population wrong_phase_or_setting",
+        "evidence": "neutropenia resulting from chemotherapy for acute myelogenous leukemia or the myelodysplastic syndrome"
+      },
+      {
         "source_id": "pubmed:17470860",
         "grade": 0,
         "flags": "wrong_disease_or_population",
@@ -4468,6 +5482,12 @@
         "grade": 0,
         "flags": "wrong_disease_or_population wrong_phase_or_setting",
         "evidence": "breast cancer patients treated with pegfilgrastim-supported dose-dense regimens"
+      },
+      {
+        "source_id": "pubmed:20308663",
+        "grade": 0,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "progressive metastatic CRPC received intravenous docetaxel and bevacizumab plus oral thalidomide and prednisone"
       },
       {
         "source_id": "pubmed:20888992",
@@ -4610,6 +5630,12 @@
         "evidence": "solve the discordance between the biopsy Gleason score and radical prostatectomy pathology"
       },
       {
+        "source_id": "pubmed:24207135",
+        "grade": 2,
+        "flags": "",
+        "evidence": "Nerve-sparing RP is the approach of choice in organ-confined disease"
+      },
+      {
         "source_id": "pubmed:27500389",
         "grade": 2,
         "flags": "",
@@ -4626,6 +5652,24 @@
         "grade": 2,
         "flags": "",
         "evidence": "Another major evolution is the robotic assistance for radical prostatectomy."
+      },
+      {
+        "source_id": "pubmed:29594027",
+        "grade": 2,
+        "flags": "",
+        "evidence": "upgrading to Gleason score (GS) ≥3+4 with MRI-targeted biopsies, stratified for PI-RADS and PSA-density"
+      },
+      {
+        "source_id": "pubmed:29679430",
+        "grade": 2,
+        "flags": "",
+        "evidence": "35% (95% CI 27-43%) of men with a positive MRI were upgraded"
+      },
+      {
+        "source_id": "pubmed:29680952",
+        "grade": 2,
+        "flags": "",
+        "evidence": "Functional outcomes on continence and potency were reported at 12 and 24 months"
       },
       {
         "source_id": "pubmed:33423938",
@@ -4682,10 +5726,28 @@
         "evidence": "Fluorescence-supported lymphography and extended pelvic lymph node dissection in robot-assisted radical prostatectomy"
       },
       {
+        "source_id": "pubmed:30430487",
+        "grade": 1,
+        "flags": "",
+        "evidence": "evaluate the concordance of Gleason score between prostate biopsy and radical prostatectomy specimen"
+      },
+      {
+        "source_id": "pubmed:31081983",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "prostate cancer of Gleason score 3 + 4 on transrectal ultrasonography (TRUS)-guided systematic non-targeted biopsy"
+      },
+      {
         "source_id": "pubmed:32086498",
         "grade": 1,
         "flags": "",
         "evidence": "The practice of radical prostatectomy for treating prostate cancer has evolved remarkably since its general introduction around 1900."
+      },
+      {
+        "source_id": "pubmed:33820533",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "favorable intermediate risk prostate cancer with a biopsy Gleason score 6"
       },
       {
         "source_id": "pubmed:17925537",
@@ -4760,6 +5822,12 @@
         "evidence": "Radiotherapy plus Long-term Adjuvant Androgen Deprivation with a Luteinizing Hormone-releasing Hormone Antagonist Versus Agonist in Patients with Very High-risk Localized or Locally Advanced Prostate Cancer"
       },
       {
+        "source_id": "pubmed:41779619",
+        "grade": 0,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "patients with high-risk prostate cancer (PCa) undergoing nerve-sparing (NS) robot-assisted radical prostatectomy (RARP)"
+      },
+      {
         "source_id": "pubmed:42214858",
         "grade": 0,
         "flags": "wrong_phase_or_setting",
@@ -4822,10 +5890,22 @@
         "evidence": "0 pad was achieved in 86.7 and 88.9% at 1 and 2 years, respectively."
       },
       {
+        "source_id": "pubmed:30237021",
+        "grade": 2,
+        "flags": "",
+        "evidence": "EF recovery rates of patients treated with bilateral nerve-sparing surgery and free from adjuvant/salvage treatment"
+      },
+      {
         "source_id": "pubmed:37526397",
         "grade": 2,
         "flags": "",
         "evidence": "To comprehensively understand sexual dysfunction after RARP, we must investigate other complications with regard to sexual health"
+      },
+      {
+        "source_id": "pubmed:19050687",
+        "grade": 1,
+        "flags": "",
+        "evidence": "reviews the current literature on RARP with regard to oncological, continence and potency outcomes"
       },
       {
         "source_id": "pubmed:19281468",
@@ -4844,6 +5924,12 @@
         "grade": 1,
         "flags": "wrong_phase_or_setting",
         "evidence": "treated by retropubic radical prostatectomy (RRP) or recently established RALP in our hospital, which has a limited caseload."
+      },
+      {
+        "source_id": "pubmed:22840353",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "compare RARP and LRP in terms of the functional, perioperative, and oncologic outcomes"
       },
       {
         "source_id": "pubmed:23311943",
@@ -4888,6 +5974,12 @@
         "evidence": "NeuroSAFE PROOF is a single-blinded, multi-centre, randomised controlled trial (RCT) in which men are randomly allocated 1:1 to either NeuroSAFE RARP or standard RARP."
       },
       {
+        "source_id": "pubmed:38683554",
+        "grade": 1,
+        "flags": "insufficient",
+        "evidence": "Outcomes Following Localized Prostate Cancer Treatment"
+      },
+      {
         "source_id": "pubmed:40147459",
         "grade": 1,
         "flags": "wrong_phase_or_setting",
@@ -4910,6 +6002,12 @@
         "grade": 0,
         "flags": "wrong_phase_or_setting",
         "evidence": "compared adjuvant RT in the immediate period after RP to active surveillance - with therapies held in reserve for salvage - in prostate cancer patients with pT3 or R1 disease or both."
+      },
+      {
+        "source_id": "pubmed:31718600",
+        "grade": 0,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "aggressive and locally advanced prostate cancer"
       }
     ],
     "bench-pulmonary-fibrosis-e06": [
@@ -4920,10 +6018,34 @@
         "evidence": "Monitoring of liver enzymes before and periodically during nintedanib treatment was recommended"
       },
       {
+        "source_id": "pubmed:27331880",
+        "grade": 3,
+        "flags": "",
+        "evidence": "patients with honeycombing on HRCT and/or confirmation of UIP by biopsy"
+      },
+      {
+        "source_id": "pubmed:28883482",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Sixty-eight consecutive cases of IPF newly treated with nintedanib at a dose of 150 mg twice daily"
+      },
+      {
+        "source_id": "pubmed:29017422",
+        "grade": 3,
+        "flags": "",
+        "evidence": "In patients with IPF, nintedanib was more effective than placebo in slowing the annual rate of decline in forced vital capacity (FVC)."
+      },
+      {
         "source_id": "pubmed:29101500",
         "grade": 3,
         "flags": "",
         "evidence": "187 patients (76% males) with a median age of 72 years (49-89) were treated with nintedanib."
+      },
+      {
+        "source_id": "pubmed:29327616",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Nintedanib has shown to be safe and effective in patients with IPF, with a favorable long-term safety profile."
       },
       {
         "source_id": "pubmed:29366978",
@@ -4954,6 +6076,12 @@
         "grade": 3,
         "flags": "",
         "evidence": "Idiopathic pulmonary fibrosis (IPF) patients treated with nintedanib had comparable treatment emergent adverse event (TEAE) profiles"
+      },
+      {
+        "source_id": "pubmed:31492155",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Two antifibrotic therapies have been approved for the treatment of IPF: nintedanib and pirfenidone."
       },
       {
         "source_id": "pubmed:31531619",
@@ -5132,6 +6260,12 @@
         "evidence": "nausea (26.4%), rash/photosensitivity (14.7%) and dyspepsia/gastroesophageal reflux disease (GERD) (12.4%). Diarrhoea (52.6%)"
       },
       {
+        "source_id": "pubmed:30236523",
+        "grade": 3,
+        "flags": "",
+        "evidence": "After 1 year, lung function test parameters of patients treated with Pirfenidone had remained stable from baseline."
+      },
+      {
         "source_id": "pubmed:30618768",
         "grade": 3,
         "flags": "",
@@ -5160,6 +6294,12 @@
         "grade": 3,
         "flags": "",
         "evidence": "pirfenidone and nintedanib are both effective in slowing down the decline of lung function in IPF patients in real-world settings"
+      },
+      {
+        "source_id": "pubmed:41057813",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Nintedanib and pirfenidone exhibited similar long-term efficacy. Dose adjustment was more frequent with nintedanib"
       },
       {
         "source_id": "pubmed:26400368",
@@ -5246,6 +6386,12 @@
         "evidence": "review the pharmacology, safety, and efficacy of nintedanib for the treatment of idiopathic pulmonary fibrosis (IPF)"
       },
       {
+        "source_id": "pubmed:29327616",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "review the working mechanisms of nintedanib, its pharmacological profile, and its efficacy and safety for patients with IPF."
+      },
+      {
         "source_id": "pubmed:30249169",
         "grade": 1,
         "flags": "",
@@ -5313,6 +6459,12 @@
       }
     ],
     "bench-stroke-carotid-e03": [
+      {
+        "source_id": "pubmed:10471419",
+        "grade": 3,
+        "flags": "",
+        "evidence": "surgical results in those patients who underwent carotid endarterectomy in the North American Symptomatic Carotid Endarterectomy Trial"
+      },
       {
         "source_id": "pubmed:12531577",
         "grade": 3,
@@ -5538,6 +6690,12 @@
         "evidence": "Ramipril + amlodipine had significantly higher 1-year treatment adherence than ramipril + hydrochlorothiazide in patients with hypertension."
       },
       {
+        "source_id": "pubmed:29037057",
+        "grade": 2,
+        "flags": "",
+        "evidence": "When the next step is necessary to achieve target blood pressure, ramipril/amlodipine fixed dose combination therapy is preferable."
+      },
+      {
         "source_id": "pubmed:34211246",
         "grade": 2,
         "flags": "",
@@ -5586,6 +6744,12 @@
         "evidence": "Carotid endarterectomy is highly beneficial to patients with recent hemispheric and retinal transient ischemic attacks or nondisabling strokes and ipsilateral high-grade stenosis"
       },
       {
+        "source_id": "pubmed:19968571",
+        "grade": 1,
+        "flags": "",
+        "evidence": "efficacy and safety of ezetimibe/simvastatin and their potential to reduce atheroprogression"
+      },
+      {
         "source_id": "pubmed:20189239",
         "grade": 1,
         "flags": "wrong_phase_or_setting",
@@ -5620,6 +6784,12 @@
         "grade": 1,
         "flags": "",
         "evidence": "To determine the effects of imperfect adherence (i.e. occasionally missing prescribed doses), and the influence of rate of loss of antihypertensive effect during treatment interruption"
+      },
+      {
+        "source_id": "pubmed:21905967",
+        "grade": 1,
+        "flags": "",
+        "evidence": "efficacy and safety of telmisartan 40 or 80 mg plus amlodipine 5 or 10 mg in patients with hypertension"
       },
       {
         "source_id": "pubmed:23144048",
@@ -5726,6 +6896,12 @@
         "evidence": "day-and-night hybrid closed-loop insulin delivery compared with sensor-augmented pump therapy in people with suboptimally controlled type 1 diabetes aged 6 years and older"
       },
       {
+        "source_id": "pubmed:32069100",
+        "grade": 3,
+        "flags": "",
+        "evidence": "outlines the recent advances in closed-loop systems and outlines the remaining challenges, including post-prandial hyperglycemia and exercise-related dysglycemia"
+      },
+      {
         "source_id": "pubmed:32569476",
         "grade": 3,
         "flags": "",
@@ -5828,10 +7004,22 @@
         "evidence": "both in an inpatient setting and during 6 days at diabetes camp"
       },
       {
+        "source_id": "pubmed:27629148",
+        "grade": 1,
+        "flags": "insufficient",
+        "evidence": "Safety of a Hybrid Closed-Loop Insulin Delivery System in Patients With Type 1 Diabetes"
+      },
+      {
         "source_id": "pubmed:28765134",
         "grade": 1,
         "flags": "",
         "evidence": "Incidence and prevalence of diabetic ketoacidosis (DKA) among adults with type 1 diabetes mellitus (T1D): a systematic literature review"
+      },
+      {
+        "source_id": "pubmed:30875898",
+        "grade": 1,
+        "flags": "",
+        "evidence": "Diabetes technology has continually evolved over the years to improve quality of life and ease of care for affected patients."
       },
       {
         "source_id": "pubmed:32453647",
@@ -5938,6 +7126,24 @@
         "evidence": "incidence and prevalence of diabetic ketoacidosis (DKA) in adults with type 1 diabetes (T1D)"
       },
       {
+        "source_id": "pubmed:30945047",
+        "grade": 2,
+        "flags": "",
+        "evidence": "CSII is associated with a small, but relevant risk of ketoacidosis, mainly due to malfunction of insulin pump and/or catheter occlusion."
+      },
+      {
+        "source_id": "pubmed:35099302",
+        "grade": 2,
+        "flags": "",
+        "evidence": "optimizing metabolic control and could hold the key to broadly achieving goal-level glycemic control for people with type 1 diabetes"
+      },
+      {
+        "source_id": "pubmed:35994106",
+        "grade": 2,
+        "flags": "",
+        "evidence": "use in free life of AID systems for routine care of type 1 diabetes"
+      },
+      {
         "source_id": "pubmed:39314201",
         "grade": 2,
         "flags": "",
@@ -5980,6 +7186,24 @@
         "evidence": "Severe hypoxemia with bilateral pulmonary opacities during diabetic ketoacidosis"
       },
       {
+        "source_id": "pubmed:16774616",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "prevent severe hypoglycemia and DKA in children and adolescents using insulin pumps"
+      },
+      {
+        "source_id": "pubmed:22127748",
+        "grade": 0,
+        "flags": "wrong_disease_or_population wrong_phase_or_setting",
+        "evidence": "diabetic ketoacidosis (DKA) in children and adolescents"
+      },
+      {
+        "source_id": "pubmed:23389397",
+        "grade": 0,
+        "flags": "wrong_disease_or_population wrong_phase_or_setting",
+        "evidence": "The study population comprised 2,964 children <18 years. The prevalence of DKA at diagnosis was 17.9%."
+      },
+      {
         "source_id": "pubmed:25667022",
         "grade": 0,
         "flags": "wrong_phase_or_setting",
@@ -5998,6 +7222,12 @@
         "evidence": "EndoBarrier Gastrointestinal Liner on obesity and type 2 diabetes"
       },
       {
+        "source_id": "pubmed:26649321",
+        "grade": 0,
+        "flags": "wrong_disease_or_population wrong_phase_or_setting",
+        "evidence": "all new-onset diabetes patients aged 0-18 years"
+      },
+      {
         "source_id": "pubmed:27532830",
         "grade": 0,
         "flags": "wrong_disease_or_population wrong_phase_or_setting",
@@ -6014,6 +7244,12 @@
         "grade": 0,
         "flags": "wrong_disease_or_population wrong_phase_or_setting",
         "evidence": "children/adolescents with T1D presenting with DKA at diabetes onset"
+      },
+      {
+        "source_id": "pubmed:28667128",
+        "grade": 0,
+        "flags": "wrong_disease_or_population wrong_phase_or_setting",
+        "evidence": "DKA at diagnosis of type 1 diabetes in children predicts poor long-term glycemic control"
       },
       {
         "source_id": "pubmed:32449138",
@@ -6180,6 +7416,12 @@
         "evidence": "induction therapy with vedolizumab in biologic-naïve, biologic-exposed, and biofailure patients with ulcerative colitis"
       },
       {
+        "source_id": "pubmed:26288002",
+        "grade": 2,
+        "flags": "",
+        "evidence": "Previous treatment failures with ≥ 2 anti-TNFs occurred in 70.9%"
+      },
+      {
         "source_id": "pubmed:28523450",
         "grade": 2,
         "flags": "",
@@ -6312,6 +7554,12 @@
         "evidence": "Children (aged 0-18 years) with IBD who had commenced vedolizumab"
       },
       {
+        "source_id": "pubmed:36652279",
+        "grade": 0,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "options for the management of steroid-refractory ASUC"
+      },
+      {
         "source_id": "pubmed:38251484",
         "grade": 0,
         "flags": "wrong_disease_or_population",
@@ -6336,6 +7584,12 @@
         "grade": 3,
         "flags": "",
         "evidence": "Vedolizumab is superior to placebo as induction and maintenance therapy for ulcerative colitis."
+      },
+      {
+        "source_id": "pubmed:28362144",
+        "grade": 3,
+        "flags": "",
+        "evidence": "A long-term effect can be achieved, even beyond 1 year of treatment."
       },
       {
         "source_id": "pubmed:29468374",
@@ -6446,6 +7700,18 @@
         "evidence": "Vedolizumab for the treatment of active ulcerative colitis: a randomized controlled phase 2 dose-ranging study"
       },
       {
+        "source_id": "pubmed:26140337",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "active inflammation limited to the rectum were treated with mesalazine 1 g suppository"
+      },
+      {
+        "source_id": "pubmed:26917043",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "failed previous anti-tumor necrosis factor therapy, approximately one third of patients achieved steroid-free clinical remission after 14 weeks of induction therapy"
+      },
+      {
         "source_id": "pubmed:27038247",
         "grade": 1,
         "flags": "wrong_phase_or_setting",
@@ -6534,6 +7800,12 @@
         "grade": 0,
         "flags": "wrong_phase_or_setting",
         "evidence": "ustekinumab appears to be more effective than vedolizumab in inducing endoscopic and histological remission at week 16 after failure of anti-TNFs in UC"
+      },
+      {
+        "source_id": "pubmed:39025255",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "evaluated vedolizumab efficacy and safety in adults with chronic pouchitis"
       },
       {
         "source_id": "pubmed:40836379",
@@ -6720,6 +7992,12 @@
         "evidence": "moderate to severe steatosis, variable degree of portal and/or lobular inflammation, and fibrosis"
       },
       {
+        "source_id": "podcast:easl_podcasts:Buzzsprout-19440179",
+        "grade": 1,
+        "flags": "insufficient",
+        "evidence": "The following objectives will be addressed in this EASL Deep Dive episode"
+      },
+      {
         "source_id": "pubmed:12925721",
         "grade": 1,
         "flags": "wrong_phase_or_setting",
@@ -6774,6 +8052,12 @@
         "evidence": "Osteoarticular changes in Wilson's disease"
       },
       {
+        "source_id": "zenodo:23501508",
+        "grade": 1,
+        "flags": "lab_only",
+        "evidence": "multiomics study in an in-depth phenotyped and multi-center cohort to establish gut microbiota perturbations and metabolic dysfunctions in WD"
+      },
+      {
         "source_id": "pubmed:12707065",
         "grade": 0,
         "flags": "wrong_disease_or_population wrong_phase_or_setting",
@@ -6810,10 +8094,22 @@
         "evidence": "ratio between the serum levels of aspartate transaminase (AST) and alanine transaminase (ALT)"
       },
       {
+        "source_id": "pubmed:25383320",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "molecular basis of cystinuria"
+      },
+      {
         "source_id": "pubmed:26418341",
         "grade": 0,
         "flags": "wrong_disease_or_population",
         "evidence": "simvastatin plus vitamin D for migraine prevention in adults with episodic migraine"
+      },
+      {
+        "source_id": "pubmed:29930161",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "280 eligible children with CKD stages 2-4"
       },
       {
         "source_id": "pubmed:31838861",
@@ -6832,6 +8128,12 @@
         "grade": 0,
         "flags": "wrong_disease_or_population",
         "evidence": "Combined D-penicillamine and chloroquine treatment of rheumatoid arthritis"
+      },
+      {
+        "source_id": "pubmed:35212719",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "275 SLE patients"
       },
       {
         "source_id": "pubmed:3534301",
