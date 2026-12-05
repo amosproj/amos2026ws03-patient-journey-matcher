@@ -251,7 +251,7 @@ function axis(scale, ticks, top, bottom, format, baseline = true) {
 }
 
 // The jury's score of every variant with the score of each judge alone. A variant that came after
-// the jury has the grades of one judge only: it gets that judge's dot and no bar, so that it
+// the jury and has the grades of one judge only gets that judge's dot and no bar, so that it
 // stands next to nothing but the same judge's dots of the others.
 function quality(jury, juryFirst) {
   const one = juryFirst.judges[0];
@@ -293,8 +293,10 @@ function quality(jury, juryFirst) {
     );
     rows.splice(below < 0 ? rows.length : below, 0, row);
   }
-  const others = jury.judges.filter((judge) => judge !== one || !known);
-  const top = 120;
+  // Only next to a later variant does its judge get a dot of its own; otherwise all dots are alike.
+  const alone = later.length > 0;
+  const others = alone ? jury.judges.filter((judge) => judge !== one) : [];
+  const top = alone ? 120 : 100;
   const step = 46;
   const bottom = top + step * rows.length;
   const x0 = LEFT + NAME_COLUMN;
@@ -329,7 +331,11 @@ function quality(jury, juryFirst) {
               `<circle cx="${px(scale(row.judges[judge]))}" cy="${y}" r="3.5" class="hollow"/>`,
           )
           .join("") +
-        (known ? dot(scale(row.judges[one]), y, "ink", 4) : "") +
+        (alone
+          ? dot(scale(row.judges[one]), y, "ink", 4)
+          : jury.judges
+              .map((judge) => dot(scale(row.judges[judge]), y, "ink", 4))
+              .join("")) +
         (row.jury === undefined
           ? text(
               end + 12,
@@ -354,9 +360,9 @@ function quality(jury, juryFirst) {
       : "Ranking quality by variant",
     subtitle: [
       `nDCG@10 on the ${jury.points} points of benchmark v1; 1 would be ten sources of grade 3.`,
-      later.length > 0
+      alone
         ? came
-        : "Each dot is the same score with the votes of one judge alone.",
+        : "Bar and number: the grades of the jury. Dots: the same score with the votes of one judge alone.",
     ],
     desc: rows
       .map((row) =>
@@ -367,32 +373,30 @@ function quality(jury, juryFirst) {
       .join("; "),
     height: bottom + 44,
     body:
-      legend(LEFT, 100, [
-        { cls: "s1", label: "bar and number: the jury" },
-        ...(known
-          ? [
-              {
-                cls: "ink",
-                label: `${judgeName(one)} alone`,
-                round: true,
-                r: 4,
-              },
-            ]
-          : []),
-        ...(others.length > 0
-          ? [
-              {
-                cls: "hollow",
-                label:
-                  others.length > 1
-                    ? "another judge alone"
-                    : `${judgeName(others[0])} alone`,
-                round: true,
-                r: 3.5,
-              },
-            ]
-          : []),
-      ]) +
+      (alone
+        ? legend(LEFT, 100, [
+            { cls: "s1", label: "bar and number: the jury" },
+            {
+              cls: "ink",
+              label: `${judgeName(one)} alone`,
+              round: true,
+              r: 4,
+            },
+            ...(others.length > 0
+              ? [
+                  {
+                    cls: "hollow",
+                    label:
+                      others.length > 1
+                        ? "another judge alone"
+                        : `${judgeName(others[0])} alone`,
+                    round: true,
+                    r: 3.5,
+                  },
+                ]
+              : []),
+          ])
+        : "") +
       axis(scale, ticks, top - 6, bottom + 4, (t) => t.toFixed(1)) +
       body,
   });
@@ -848,56 +852,6 @@ function responseTime(snapshot, full) {
   });
 }
 
-function oneJudge(regrade, juryFirst) {
-  const x0 = LEFT + NAME_COLUMN;
-  const first = new Map(
-    juryFirst.variants.map((row) => [row.name, row.all.ndcg_10_fixed]),
-  );
-  if (
-    first.size !== regrade.variants.length ||
-    regrade.variants.some((row) => !first.has(row.name))
-  )
-    throw new Error(
-      "The two readings of the one judge hold different variants. Write both comparison files again, with and without --jury-first (research/approach-comparison.md, add a variant).",
-    );
-  const values = [
-    ...first.values(),
-    ...regrade.variants.map((row) => row.all.ndcg_10_fixed),
-  ];
-  // Whole tenths with room on both sides of the dots.
-  const low = Math.max(0, Math.floor(Math.min(...values) * 10 - 0.5));
-  const high = Math.ceil(Math.max(...values) * 10 + 0.5);
-  const scale = (value) =>
-    x0 + ((value * 10 - low) / (high - low)) * (W - 60 - x0);
-  const sameOrder =
-    ranked(regrade)
-      .map((row) => row.name)
-      .join() ===
-    ranked(juryFirst)
-      .map((row) => row.name)
-      .join();
-  return dumbbell({
-    id: "one-judge",
-    title: `One judge, ${regrade.variants.length} variants, two readings`,
-    subtitle: [
-      `nDCG@10 with the votes of ${regrade.judges.map(judgeName).join(", ")} alone.`,
-      sameOrder
-        ? "The variants keep their order in both readings; how far one leads another differs."
-        : "The two readings put the variants in a different order.",
-    ],
-    rows: ranked(regrade).map((row) => ({
-      label: name(row.name),
-      strong: row.all.ndcg_10_fixed,
-      soft: first.get(row.name),
-    })),
-    scale,
-    ticks: Array.from({ length: high - low + 1 }, (_, i) => (low + i) / 10),
-    format: score,
-    note: (tick) => tick.toFixed(1),
-    labels: ["new grades for all sources", "votes of the jury first"],
-  });
-}
-
 function controlledPairs(file) {
   const groups = Object.values(file).filter(
     (group) => typeof group === "object",
@@ -1020,7 +974,6 @@ const figures = {
   journeys: journeys(jury, benchmark),
   areas: areas(jury),
   grades: grades(jury),
-  "one-judge": oneJudge(regrade, juryFirst),
   flags: flags(regrade),
   "response-time": responseTime(snapshot, full),
   "controlled-pairs": controlledPairs(pairs),
