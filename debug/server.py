@@ -24,6 +24,7 @@ import json
 import logging
 import re
 import signal
+import sys
 import threading
 import warnings
 from collections.abc import Awaitable, Callable
@@ -31,6 +32,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, urlparse
+
+# Use the crawler from this checkout even if Python skips its editable install path.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "crawler" / "src"))
 
 import asyncpg
 import common
