@@ -1,18 +1,18 @@
 # Comparison of the matching approaches
 
-For #70: the four matchers that `match_journey` offers, compared on [benchmark v1](benchmark-dataset.md) by the method of [benchmarking metrics](benchmarking-metrics.md). Measured on 2026-12-04 on the matcher VM. The ranked lists and the numbers of the tables are in [`approach-comparison/`](approach-comparison/), so a new model or approach can be added as one more variant ([add a variant](#add-a-variant)). The short version for stakeholders is the [summary](approach-comparison-summary.md).
+For #70: the four matchers that `match_journey` offers, compared on [benchmark v1](benchmark-dataset.md) by the method of [benchmarking metrics](benchmarking-metrics.md). Measured on the matcher VM: the ranking on 2026-12-04, the response time and the controlled pairs of all five variants on 2026-12-05. The ranked lists and the numbers of the tables are in [`approach-comparison/`](approach-comparison/), so a new model or approach can be added as one more variant ([add a variant](#add-a-variant)). The short version for stakeholders is the [summary](approach-comparison-summary.md).
 
 ![nDCG@10 by variant: the AI summary approach with Qwen 0.563 and with BGE-M3 0.469, the fusion of graph and keyword 0.411, keyword 0.381, graph 0.309; the votes of each judge alone give the same order.](approach-comparison/figures/quality.svg)
 
 ## Result
 
 - **The AI summary approach with Qwen ranks best.** Its nDCG@10 is 0.563, against 0.469 for the same approach with the encoder BGE-M3, 0.411 for the fusion of graph and keyword, 0.381 for keyword and 0.309 for graph. The lead over each of them is beyond chance, holds on both sets of journeys and holds with the votes of each judge alone.
-- **BGE-M3 comes second, but is not clearly ahead of the variants without a model.** The jury puts it ahead of keyword and graph, but GPT-6.1 Sol alone does not, and the method asks that a lead of an AI-based variant holds for each judge. Whether it beats the fusion is open. Its new sources were graded later by the three judges of the jury ([later variants](#later-variants)).
+- **BGE-M3 comes second, but is not clearly ahead of the variants without a model.** The jury puts it ahead of keyword and graph, but GPT-6.1 Sol alone does not, and the method asks that a lead of an AI-based variant holds for each judge. Whether it beats the fusion is open. Its new sources were graded later by the three judges of the jury ([later variants](#later-variants)). It also fails 8 of the 18 controlled pairs, a guard of the method.
 - **Keyword, graph and their fusion are close.** The fusion is ahead of graph beyond chance. Between keyword and graph, and between the fusion and keyword, the benchmark cannot tell.
 - **Keyword shows the most results on a wrong disease or situation:** 36 % of its first 10, against 18 to 30 % for the others.
-- **Only the AI summary approach is slow on the full database.** On 765,693 documents its median response time is 3.0 s, because it has no vector index. Keyword, graph and the fusion answer in 0.13 to 0.27 s.
+- **Only the AI summary approach is slow on the full database.** On 769,141 documents its median response time is 3.8 s with Qwen and 3.7 s with BGE-M3, because it has no vector index. Keyword, graph and the fusion answer in 0.17 to 0.28 s.
 - **Each approach fails in its own way.** Keyword takes lab values and symptoms for the topic, graph returns nothing without a diagnosis it knows, the fusion is pulled down by the weaker part, and the AI summary approach returns the right drug in the wrong disease ([failure modes](#strengths-weaknesses-and-failure-modes)).
-- **All four pass the check that needs no LLM judges, and the AI summary approach reacts least.** When a journey denies a finding or loses a fact, it and graph pass all 18 pairs, keyword and the fusion 17. But it keeps the most results on such a fact, and graph nearly none ([controlled pairs](#controlled-pairs)).
+- **Four variants pass the check that needs no LLM judges, BGE-M3 does not.** When a journey denies a finding or loses a fact, the AI summary approach with Qwen and graph pass all 18 pairs, keyword and the fusion 17, the AI summary approach with BGE-M3 only 10. Of the four, Qwen keeps the most results on such a fact, and graph nearly none ([controlled pairs](#controlled-pairs)).
 - **The approaches find different sources.** The first 10 of two approaches overlap by 7 to 11 %. Compared without the fusion, the AI summary approach brings 151 fitting sources that neither keyword nor graph has, keyword 97 and graph 90.
 
 ## Setup
@@ -23,7 +23,7 @@ For #70: the four matchers that `match_journey` offers, compared on [benchmark v
 | Code | `main` at `6e2ba1d`, with default settings |
 | Request | `match_journey` over MCP with the `timeline.json` of the journey, the `as_of` of the point and `limit` 10 |
 | Ranking quality | The 37 points of benchmark v1 (19 journeys, nine disease areas) on its snapshot of 10,000 documents. Every source in a first 10 has a grade of the benchmark's jury of three LLM judges; the sources that only BGE-M3 returned got theirs later from the same three ([later variants](#later-variants)) |
-| Response time | On the snapshot and on the full database of the VM with 765,693 documents. Only the response time is measured there: the grades hold for the snapshot only |
+| Response time | On the snapshot and on the full database of the VM with 769,141 documents. Only the response time and the controlled pairs are measured there: the grades hold for the snapshot only |
 | Machine | The matcher VM: 16 virtual cores (AMD EPYC Genoa), 31 GB of memory, PostgreSQL 18 in Docker with its default memory settings. The AI summary approach encodes each query on the GPU VM |
 
 ## Ranking quality
@@ -137,26 +137,28 @@ Claude Opus 5.5 lowers the sources of keyword, graph and the fusion, and hardly 
 
 GPT-6.1 Sol and Gemini 4 Neon flag in the same pattern: keyword has the most results on a wrong disease or population (110 and 116), the fusion the most on a wrong phase or setting (142 and 164), and Qwen the fewest of both. This fits the failure modes below.
 
-**The lists of BGE-M3** come from its vectors in the full database, restricted to the 10,000 documents of the snapshot, as the snapshot database has no BGE-M3 index. For Qwen this gives the lists of the snapshot at all 37 points. One document of the snapshot reads differently in the full database today; it is in no result.
+**The lists of BGE-M3** were first made from its vectors in the full database, restricted to the 10,000 documents of the snapshot. Since 2026-12-05 the snapshot has its own BGE-M3 index, and `pool` gives the same lists at all 37 points.
 
 ## Response time
 
-The round trip of `match_journey` over MCP in one process, with the statement timeout of the server (10 s) and without its answer cache: one pass over the 37 points that is not timed, then five timed ones, 185 calls per variant. The VM was otherwise quiet: the daily index job and the transcription service were running, no crawl. No call reached the timeout, and a first run an hour earlier differed by at most 10 %. The numbers are in [`latency-benchmark_v1.json`](approach-comparison/latency-benchmark_v1.json) and [`latency-patient_journey_matcher.json`](approach-comparison/latency-patient_journey_matcher.json).
+The round trip of `match_journey` over MCP in one process, with the statement timeout of the server (10 s) and without its answer cache: one pass over the 37 points that is not timed, then five timed ones, 185 calls per variant. On each database all five variants were timed in one session, each point asked of every variant in an order that turns with each call, so that a slower or faster stretch of the machine falls on all of them alike. The VM was otherwise quiet: the daily index job was reading full texts and the transcription service was running, no crawl. No call reached the timeout. The numbers are in [`latency-benchmark_v1.json`](approach-comparison/latency-benchmark_v1.json) and [`latency-patient_journey_matcher.json`](approach-comparison/latency-patient_journey_matcher.json).
 
-![Median response time on the snapshot and on the full database, on a logarithmic scale: keyword, graph and the fusion stay under 0.3 s, the AI summary approach goes from 79 ms to 3.0 s.](approach-comparison/figures/response-time.svg)
+![Median response time on the snapshot and on the full database, on a logarithmic scale: keyword, graph and the fusion stay under 0.3 s, the AI summary approach takes 3.8 s with Qwen and 3.7 s with BGE-M3 on the full database.](approach-comparison/figures/response-time.svg)
 
-| Variant | Snapshot, 10,000 documents: median | 95 % under | Full database, 765,693 documents: median | 95 % under |
+| Variant | Snapshot, 10,000 documents: median | 95 % under | Full database, 769,141 documents: median | 95 % under |
 |---|---:|---:|---:|---:|
-| `keyword` | 85 ms | 109 ms | 131 ms | 193 ms |
-| `graph` | 29 ms | 79 ms | 249 ms | 915 ms |
-| `graph_keyword` | 115 ms | 154 ms | 268 ms | 957 ms |
-| `ai_summary-qwen` | 79 ms | 96 ms | 3,024 ms | 3,230 ms |
+| `keyword` | 109 ms | 133 ms | 166 ms | 242 ms |
+| `graph` | 49 ms | 111 ms | 273 ms | 1,016 ms |
+| `graph_keyword` | 113 ms | 152 ms | 280 ms | 1,052 ms |
+| `ai_summary-qwen` | 98 ms | 116 ms | 3,787 ms | 4,261 ms |
+| `ai_summary-bge` | 88 ms | 105 ms | 3,704 ms | 4,234 ms |
 
-- **Keyword** hardly slows down with 77 times the documents: its BM25 indexes do the search.
-- **Graph** depends on the diagnosis: 5 ms where none is mapped and the list stays empty, about 1 s for lung cancer with COPD, where many papers share the diagnosis.
+- **Keyword** takes about half again as long with 77 times the documents: its BM25 indexes do the search.
+- **Graph** depends on the diagnosis: under 10 ms where none is mapped and the list stays empty, about 1 s for lung cancer with COPD, where many papers share the diagnosis.
 - **The fusion** asks both parts for 30 results at the same time and takes about as long as the slower one.
-- **The AI summary approach** has no vector index, so every query is compared with every stored vector. Of its 3.0 s on the full database, the encoder on the GPU VM takes 30 to 70 ms and this search the rest. That is about 0.4 s per 100,000 documents, and the server stops a search after 10 s. AIlixir does not need answers in real time, so 3 s works today; with a growing database it will not.
-- **BGE-M3** was timed four hours later, on the full database only, as the snapshot has no BGE-M3 index. Its median is 3,954 ms, and a control run with Qwen in the same session gave 3,452 ms: BGE-M3 takes about 15 % longer than Qwen (10 % in a short repeat of ten calls each). That session was 14 % slower than the one of the table, on a quiet VM, so its times are not in the table and the figure; they are in [`latency-bge-session.json`](approach-comparison/latency-bge-session.json).
+- **The AI summary approach** has no vector index, so every query is compared with every stored vector. Of its 3.8 s on the full database, the encoder on the GPU VM takes 30 to 70 ms and this search the rest. That is about 0.5 s per 100,000 documents, and the server stops a search after 10 s. AIlixir does not need answers in real time, so about 4 s works today; with a growing database it will not.
+- **BGE-M3** is as fast as Qwen.
+- **Taking turns costs time.** Timed alone later the same day, in one pass of 37 calls, keyword took 135 ms and the AI summary approach with Qwen 3.5 s on the full database, probably because the variants push each other's data out of the memory. Between sessions the AI summary approach varies by about 15 %: alone it took 3.0 s and 3.5 s on 2026-12-04.
 - **Index size** on the full database: 6.6 GB for keyword (4.7 GB of them for the full texts), 2.5 GB for graph and 4.4 GB for the AI summary approach with Qwen.
 
 ## Strengths, weaknesses and failure modes
@@ -199,21 +201,22 @@ One point, `pneumonia-sepsis-e09`, has no fitting source in the snapshot, so eve
 
 ## Controlled pairs
 
-A journey and a copy with one fact changed must get results that differ in a known way: when a finding on metastases is denied instead of stated, or a mutation or castration resistance is taken out, fewer titles in the first 10 must name it ([rules](benchmarking-metrics/without-expert-grades.md#signal-2-controlled-pairs)). The check needs no grades, so it does not depend on the LLM judges. Its rules cover the 20 prostate cancer journeys `Patient-1` to `Patient-20` only: 18 pairs and 368 events, here on the full database ([`controlled-pairs.json`](approach-comparison/controlled-pairs.json)).
+A journey and a copy with one fact changed must get results that differ in a known way: when a finding on metastases is denied instead of stated, or a mutation or castration resistance is taken out, fewer titles in the first 10 must name it ([rules](benchmarking-metrics/without-expert-grades.md#signal-2-controlled-pairs)). The check needs no grades, so it does not depend on the LLM judges. Its rules cover the 20 prostate cancer journeys `Patient-1` to `Patient-20` only: 18 pairs and 368 events, here on the full database, every variant in one run ([`controlled-pairs.json`](approach-comparison/controlled-pairs.json)).
 
-![Titles that name a fact when the journey has it and when the journey denies it: graph keeps 1, the fusion 6, keyword 15 and the AI summary approach 27.](approach-comparison/figures/controlled-pairs.svg)
+![Titles that name a fact when the journey has it and when the journey denies it: graph keeps 1, the fusion 6, keyword 15, the AI summary approach 27 with Qwen and 53 with BGE-M3.](approach-comparison/figures/controlled-pairs.svg)
 
-| | `keyword` | `graph` | `graph_keyword` | `ai_summary-qwen` |
-|---|---:|---:|---:|---:|
-| Pairs passed, of 18 | 17 | 18 | 17 | 18 |
-| Titles that name the fact when the journey has it | 97 | 136 | 123 | 102 |
-| Titles that name the fact when the journey denies it or does not have it | 15 | 1 | 6 | 27 |
-| Events with the same first 10 for another patient ID, of 368 | 368 | 368 | 368 | 368 |
-| Events with the same first 10 for the events in reverse order, of 368 | 361 | 364 | 362 | 344 |
+| | `keyword` | `graph` | `graph_keyword` | `ai_summary-qwen` | `ai_summary-bge` |
+|---|---:|---:|---:|---:|---:|
+| Pairs passed, of 18 | 17 | 18 | 17 | 18 | 10 |
+| Titles that name the fact when the journey has it | 97 | 136 | 123 | 102 | 75 |
+| Titles that name the fact when the journey denies it or does not have it | 15 | 1 | 6 | 27 | 53 |
+| Events with the same first 10 for another patient ID, of 368 | 368 | 368 | 368 | 368 | 368 |
+| Events with the same first 10 for the events in reverse order, of 368 | 361 | 364 | 362 | 344 | 338 |
 
-- **Every variant reacts to the fact:** with the fact in the journey, 4 to 136 times as many titles name it as without.
-- **The AI summary approach passes and reacts least.** It passes all 18 pairs, like graph. But 27 of its 180 results still name a fact the journey denies or does not have, against 15 for keyword, 6 for the fusion and 1 for graph. The check measures the reaction to a single fact, not how well the results fit, so it neither confirms nor refutes the lead in nDCG@10.
-- **The order of the events matters where two share a day.** Three journeys have such events. The listing order then decides which of the two is the focus and how the history reads, and the AI summary approach returns a different first 10 at 24 events, the others at 4 to 7.
+- **Four variants react clearly to the fact:** with the fact in the journey, 4 to 136 times as many titles name it as without. BGE-M3 hardly does: 75 against 53.
+- **With Qwen the AI summary approach passes and reacts least of the four.** It passes all 18 pairs, like graph. But 27 of its 180 results still name a fact the journey denies or does not have, against 15 for keyword, 6 for the fusion and 1 for graph. The check measures the reaction to a single fact, not how well the results fit, so it neither confirms nor refutes the lead in nDCG@10.
+- **With BGE-M3 it fails 8 of the 18 pairs,** six of them where the journey denies or states metastases.
+- **The order of the events matters where two share a day.** Three journeys have such events. The listing order then decides which of the two is the focus and how the history reads, and the AI summary approach returns a different first 10 at 24 events with Qwen and 30 with BGE-M3, the others at 4 to 7.
 
 ## What follows
 
@@ -229,19 +232,19 @@ Our reading of the results, not a measurement.
 - **19 journeys.** The order of keyword, graph and their fusion is not settled; a difference under 0.07 does not show.
 - **Wrong results are grade 0 for the jury.** Its flags for a wrong disease or phase are not kept in `benchmark.json` ([open steps](benchmarking-metrics.md#next-steps)); the flags above are those the judges set later.
 - **Timeline input only.** The benchmark journeys have no patient graph, so the graph input of `match_journey` is not compared.
-- **The indexes of the full database were behind.** On the day of the measurement its keyword index lacked 11,333 of the 765,693 documents, its graph index 72,274 PubMed papers and its AI index 4,010 documents: the daily index job had been reading full texts since 2026-11-30. This touches the response times and the controlled pairs on the full database, not the ranking quality, which uses the snapshot.
-- **The second encoder was graded later.** The new sources of BGE-M3 got their grades from the three judges in a later round, with settings that are known, while those of the jury are not; the sources the jury saw keep its grades. Its response time is measured against Qwen only, in a later session ([response time](#response-time)), and the controlled pairs were not run for it.
+- **The indexes of the full database are behind.** On 2026-12-05 its keyword index lacked 14,781 of the 769,141 documents, its graph index 75,129 PubMed papers and its AI index 7,719 documents for Qwen and 7,408 for BGE-M3: the daily index job has been reading full texts since 2026-11-30. This touches the response times and the controlled pairs on the full database, not the ranking quality, which uses the snapshot.
+- **The second encoder was graded later.** The new sources of BGE-M3 got their grades from the three judges in a later round, with settings that are known, while those of the jury are not; the sources the jury saw keep its grades.
 - **Title and abstract.** Grades and matching use the abstract; podcasts with vague show notes score low whatever the episode says.
 
 ## Add a variant
 
-A variant is one folder of ranked lists in [`approach-comparison/runs/`](approach-comparison/runs/): a new encoder, a changed matcher or a new approach. Keep the folders that are there, so the earlier variants stay in every later table.
+A variant is one folder of ranked lists in [`approach-comparison/runs/`](approach-comparison/runs/): a new encoder, a changed matcher or a new approach. The scripts take every variant the matchers offer ([`createVariants`](../matcher/approaches/src/registry.ts)): each approach and fusion, and what an encoder adds once per encoder in `SEMANTIC_MODELS`. So a new approach is one more entry in the registry, a new encoder one more name in `SEMANTIC_MODELS`. Keep the folders that are there, so the earlier variants stay in every later table.
 
-1. **Index.** Build the index of the variant on the snapshot database ([build it](benchmark-dataset.md#corpus-snapshot)). A new encoder is an entry in [`models.json`](../matcher/algorithms/ai-summary/models.json) and one run of `make index-ai` with `SEMANTIC_MODEL` and `SEMANTIC_MODELS` set to its name.
-2. **Rank.** `pool` writes one folder per matcher; the AI summary approach gets the folder `ai_summary-<model>`. Name the matchers to run after the limit, or leave them out for all. Rename the folder of a changed matcher, for example to `keyword-proximity`, so that it does not replace the earlier one.
+1. **Index** the variant on the snapshot database, which is read-only: the one run that adds the index allows writes in its own connection ([add an index](benchmark-dataset.md#corpus-snapshot)). A new encoder is an entry in [`models.json`](../matcher/algorithms/ai-summary/models.json) first. `check` then shows the lists of the earlier variants unchanged.
+2. **Rank.** `pool` writes one folder per variant; the lists of the earlier ones come out byte for byte the same. Rename the folder of a changed matcher, for example to `keyword-proximity`, so that it does not replace the earlier one.
 
    ```sh
-   DATABASE_URL=<snapshot database> SEMANTIC_MODEL=<model> node scripts/benchmark-v1.mjs pool research/approach-comparison/runs 10 ai_summary
+   DATABASE_URL=<snapshot database> SEMANTIC_MODELS=qwen,bge,<model> node scripts/benchmark-v1.mjs pool research/approach-comparison/runs 10
    ```
 
 3. **Score.** `compare` prints the tables of this page as Markdown for the named folders in that order, or for all, and writes every number to a file. With `--votes` once for each judge and `--rulings`, the grades the judges gave later count as well, for the sources the jury never saw:
@@ -260,10 +263,13 @@ A variant is one folder of ranked lists in [`approach-comparison/runs/`](approac
    pnpm --filter @matcher/evaluation compare ../research/approach-comparison/runs ai_summary-qwen ai_summary-bge graph_keyword keyword graph --votes evaluation/benchmark/v1/votes-claude-opus-5-5.json --jury-first --json ../research/approach-comparison/comparison-claude-opus-5-5-jury-first.json
    ```
 
-5. **Time.** `latency` measures the response time of every matcher, or of the named ones, on the database it is given: run it on the snapshot and on the full database, on the same machine as the other variants. It writes `latency-<database>.json`; a variant measured earlier stays in that file, with its date and the number of documents. Time one earlier variant again in the same session, into another folder, and add the new variant only if that control is within 10 % of its stored time: on 2026-12-04 the same call took 14 % longer in the evening than in the afternoon ([response time](#response-time)).
+5. **Time and check** every variant in one session on the matcher VM, one command after the other: the response time on the snapshot and on the full database, then the controlled pairs on the full database. Each command covers every variant and writes its whole file; a variant without an index on a database is left out there. On 2026-12-05 the three took 2, 32 and 81 minutes, the last with two journeys at a time.
 
    ```sh
-   DATABASE_URL=<database> SEMANTIC_MODEL=<model> node scripts/benchmark-v1.mjs latency research/approach-comparison
+   export SEMANTIC_MODELS=qwen,bge,<model>
+   DATABASE_URL=<snapshot database> node scripts/benchmark-v1.mjs latency research/approach-comparison
+   DATABASE_URL=<full database> node scripts/benchmark-v1.mjs latency research/approach-comparison
+   DATABASE_URL=<full database> node scripts/controlled-pairs.mjs --json research/approach-comparison/controlled-pairs.json --parallel 2
    ```
 
 6. **Write it down.** Add the row of the variant to the tables above, with the date and the commit if they differ from the setup. `node scripts/comparison-figures.mjs` draws the figures again from the files of [`approach-comparison/`](approach-comparison/). Their alt texts on this page name variants and numbers: correct them by hand, and the table of the [summary](approach-comparison-summary.md) with them.

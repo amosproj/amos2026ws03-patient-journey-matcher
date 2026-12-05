@@ -47,12 +47,22 @@ The grades only hold for a fixed corpus: the crawler adds and updates documents,
 
 By source: 9,048 PubMed, 593 Zenodo, 295 podcast episodes, 64 arXiv preprints.
 
-**Build it.** On an empty database with `db/init/` applied, `copy` takes the documents of `corpus.tsv` from the full database, with their transcripts and the full texts and embeddings the indexes hold of their current version, and checks every hash. Then the normal indexers build the rest: no full text is downloaded, and only the documents without an embedding are encoded.
+**Build it.** On an empty database with `db/init/` applied, `copy` takes the documents of `corpus.tsv` with their transcripts and what the indexes hold of their current version: the full texts, the graph index and the embeddings of every encoder of `models.json`. It checks every hash. The source is a snapshot, or the full database while its documents still equal `corpus.tsv` (on 2026-12-05 one podcast episode differed). From a snapshot the copy is complete: only the keyword index is built after it, without a download, and nothing is asked of PubTator3 or an encoder. `check` compares the first 10 of every variant with the lists in `approach-comparison/runs/`, and `freeze` makes the database read-only. A copy of the matcher VM's snapshot on another machine, with the GPU VM's encoder for the queries, gave the lists of all five variants byte for byte (2026-12-05).
 
 ```sh
-DATABASE_URL=<full database> node scripts/benchmark-v1.mjs copy <snapshot database>
-DATABASE_URL=<snapshot database> make index
-DATABASE_URL=<snapshot database> SEMANTIC_MODEL=qwen SEMANTIC_MODELS=qwen make index-ai
+DATABASE_URL=<snapshot or full database> node scripts/benchmark-v1.mjs copy <new database>
+DATABASE_URL=<new database> make index APPROACHES=keyword
+DATABASE_URL=<new database> SEMANTIC_MODELS=qwen,bge node scripts/benchmark-v1.mjs check research/approach-comparison/runs
+DATABASE_URL=<new database> node scripts/benchmark-v1.mjs freeze
+```
+
+`check` encodes the queries of the AI summary approach with the encoder at `SEMANTIC_URL`; a variant without an index in the database is named and left out, any other difference fails. From the full database `copy` names what it could not take: the graph index of the rest comes from `make index APPROACHES=graph`, which asks PubTator3, the embeddings of the rest from `make index-ai`.
+
+**Add an index.** The one run that adds the index of a new encoder or approach to the read-only snapshot allows writes in its own connection; the database stays read-only for every other. Then `check` shows the earlier lists unchanged. On the matcher VM `make index-ai` would start an encoder of its own on the processors, so the indexer there uses the encoder of the GPU VM. BGE-M3 was added this way on 2026-12-05:
+
+```sh
+cd matcher/indexer
+DATABASE_URL="<snapshot database>?options=-c%20default_transaction_read_only%3Doff" SEMANTIC_MODEL=<model> SEMANTIC_MODELS=<model> node src/main.ts ai_summary
 ```
 
 To open the snapshot in the [debug UI](../debug/README.md): `DATABASE_URL=<snapshot database> make debug-ai`.
@@ -79,7 +89,7 @@ cd matcher
 pnpm --filter @matcher/evaluation evaluate ../runs/keyword evaluation/benchmark/v1/benchmark.json
 ```
 
-`DATABASE_URL=<snapshot database> node scripts/benchmark-v1.mjs pool OUT` writes these files for every matcher, one folder each; the folder of the AI summary approach is named after its model. To compare several matchers at once, see [add a variant](approach-comparison.md#add-a-variant).
+`DATABASE_URL=<snapshot database> node scripts/benchmark-v1.mjs pool OUT` writes these files for every variant, one folder each; with `SEMANTIC_MODELS` the AI summary approach gets one folder per encoder, named after it. To compare several matchers at once, see [add a variant](approach-comparison.md#add-a-variant).
 
 ### Grades for later variants
 
