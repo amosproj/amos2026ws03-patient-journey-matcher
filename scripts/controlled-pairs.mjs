@@ -102,18 +102,10 @@ function changes(event, earlier) {
 }
 
 const pool = createPool(process.env.DATABASE_URL || localDatabaseUrl());
-const encoders = (
-  process.env.SEMANTIC_MODELS ||
-  process.env.SEMANTIC_MODEL ||
-  ""
-)
-  .split(",")
-  .map((name) => name.trim())
-  .filter(Boolean);
-const { sets, variants } = createVariants(
-  { db: pool, downloader: createDownloader() },
-  encoders,
-);
+const { sets, variants } = createVariants({
+  db: pool,
+  downloader: createDownloader(),
+});
 // The variants that can answer on this database; set once they were asked.
 let names = [];
 const progress = jsonFile && `${jsonFile}.progress`;

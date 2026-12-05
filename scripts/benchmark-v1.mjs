@@ -46,16 +46,6 @@ const { points } = await loadBenchmark();
 const { createPool } = await source("db/src/index.ts");
 const db = createPool(process.env.DATABASE_URL);
 
-// The encoders to compare: SEMANTIC_MODELS, or SEMANTIC_MODEL alone.
-const encoders = (
-  process.env.SEMANTIC_MODELS ||
-  process.env.SEMANTIC_MODEL ||
-  ""
-)
-  .split(",")
-  .map((name) => name.trim())
-  .filter(Boolean);
-
 // The MCP tool over every variant of the matchers on `database` (createVariants of the registry):
 // one server and client per set of matchers, as a server runs one encoder.
 async function connect(database, cacheMs) {
@@ -67,10 +57,10 @@ async function connect(database, cacheMs) {
   const { createDownloader } = await source("download/src/downloader.ts");
   const { createMatchService } = await source("mcp-server/src/match.ts");
   const { buildServer } = await source("mcp-server/src/server.ts");
-  const { sets, variants } = createVariants(
-    { db: database, downloader: createDownloader() },
-    encoders,
-  );
+  const { sets, variants } = createVariants({
+    db: database,
+    downloader: createDownloader(),
+  });
   const clients = [];
   for (const matchers of sets) {
     const client = new Client({ name: "benchmark-v1", version: "1" });
@@ -522,14 +512,23 @@ async function copy(target) {
   }
 }
 
-// Makes this database read-only for every new session, as a snapshot must stay. One run that
-// adds an index has `options=-c default_transaction_read_only=off` in its own DATABASE_URL.
+// Makes this database read-only for every new session, as a snapshot must stay. Only a database
+// with as many documents as corpus.tsv is frozen, so that the DATABASE_URL of the full database
+// cannot freeze it. One run that adds an index has `options=-c default_transaction_read_only=off`
+// in its own DATABASE_URL.
 async function freeze() {
+  const expected =
+    (await readFile(corpusFile, "utf8")).trim().split("\n").length - 1;
   const { rows } = await db.query(
-    "SELECT format('ALTER DATABASE %I SET default_transaction_read_only = on', current_database()) AS statement, current_database() AS name",
+    "SELECT format('ALTER DATABASE %I SET default_transaction_read_only = on', current_database()) AS statement, current_database() AS name, (SELECT count(*)::int FROM documents) AS documents",
   );
-  await db.query(rows[0].statement);
-  console.log(`${rows[0].name} is read-only for every new session`);
+  const [{ statement, name, documents }] = rows;
+  if (documents !== expected)
+    throw Error(
+      `${name} holds ${documents} documents, corpus.tsv ${expected}: only a snapshot is frozen`,
+    );
+  await db.query(statement);
+  console.log(`${name} is read-only for every new session`);
 }
 
 try {
