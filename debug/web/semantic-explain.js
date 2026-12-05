@@ -1,5 +1,53 @@
 "use strict";
 
+function semanticExplanation(match, model, trace) {
+  const request = mt.request;
+  const post = async (extra = {}) => {
+    const data = await api("/api/match/semantic-explain", {
+      method: "POST",
+      body: JSON.stringify({ request, technique: model.model, source_id: match.source_id, ...extra }),
+    });
+    if (data.error) throw new Error(data.error);
+    return data;
+  };
+  return [semanticSentenceChart(post), semanticAdvanced(match, model, trace, post)];
+}
+
+function semanticSentenceChart(post) {
+  const box = h("div", { class: "semantic-chart", "aria-live": "polite" });
+  async function load() {
+    box.replaceChildren(loadingNote("Checking which sentences helped the match…"));
+    try {
+      const data = await post({ sentences: true });
+      const strongest = data.passages.filter(({ change }) => Number.isFinite(change) && change >= 0.0001)
+        .toSorted((a, b) => b.change - a.change).slice(0, 3);
+
+      if (!strongest.length) {
+        box.replaceChildren(matchNote(data.passages.length
+          ? "Leaving out individual pieces of text didn’t noticeably weaken this match."
+          : "We couldn’t verify which parts of the source text the matcher read."));
+        return;
+      }
+
+      const titleOnly = strongest[0].kind === "title";
+      box.replaceChildren(
+        matchNote(titleOnly
+          ? "The title helped this match. There were no complete abstract or description sentences to test."
+          : "Sentences from the abstract or description. A longer bar means leaving that sentence out weakened the match more."),
+        h("ol", { class: "semantic-bars", "aria-label": "Text ranked by its effect on the match" },
+          ...strongest.map(({ text, change }) => h("li", {},
+            h("p", {}, text),
+            h("div", { class: "semantic-bar", "aria-hidden": "true" },
+              h("span", { style: `--effect:${100 * change / strongest[0].change}%` }))))));
+    } catch (error) {
+      box.replaceChildren(h("p", { class: "error" }, error.message),
+        h("button", { type: "button", class: "semantic-retry", onclick: load }, "Retry"));
+    }
+  }
+  load();
+  return box;
+}
+
 const semanticNumber = (value) => value == null ? "–" : value.toFixed(4);
 
 function semanticAlignment(data) {
@@ -145,21 +193,12 @@ function semanticShapley(result) {
   ];
 }
 
-function semanticInspection(run, match, step) {
-  const model = step("semantic");
-  if (!model) return h("p", { class: "match-evidence-note" }, match.explanation, " Run a local match to inspect this result with the original encoder.");
-  const trace = step("semantic_hits")?.find(({ documentId }) => documentId === match.source_id);
-  const box = h("div", { class: "semantic-dashboard" }, loadingNote("Computing evidence for the selected resource …"));
-  const request = mt.request;
-  const post = async (extra = {}) => {
-    const data = await api("/api/match/semantic-explain", {
-      method: "POST",
-      body: JSON.stringify({ request, technique: model.model, source_id: match.source_id, ...extra }),
-    });
-    if (data.error) throw new Error(data.error);
-    return data;
-  };
+function semanticAdvanced(match, model, trace, post) {
+  const box = h("div", { class: "semantic-advanced-content" });
+  let started = false;
   const load = async () => {
+    started = true;
+    box.replaceChildren(loadingNote("Computing advanced statistics…"));
     try {
       const data = await post();
       const { result } = data.model;
@@ -231,9 +270,11 @@ function semanticInspection(run, match, step) {
         matchNote(`Computed in ${fmtSeconds(data.milliseconds / 1000)}, excluding process startup. Scores measure model similarity.`));
     } catch (error) {
       box.replaceChildren(h("p", { class: "error" }, error.message),
-        h("button", { type: "button", onclick: () => { box.replaceChildren(loadingNote("Retrying semantic evidence …")); load(); } }, "Retry"));
+        h("button", { type: "button", class: "semantic-retry", onclick: load }, "Retry"));
     }
   };
-  load();
-  return box;
+  const disclosure = h("details", { class: "semantic-advanced", ontoggle: () => {
+    if (disclosure.open && !started) load();
+  } }, h("summary", {}, "Advanced statistics"), box);
+  return disclosure;
 }

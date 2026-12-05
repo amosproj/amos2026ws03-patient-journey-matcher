@@ -274,13 +274,20 @@ function matchExplain(run, id) {
   const keyword = step("candidates")?.find((candidate) => candidate.id === id);
   if (!result && !keyword) return null;
   const method = run.answer?.algorithm ?? "keyword";
+  if (method === "ai_summary" && result) {
+    const model = step("semantic");
+    const trace = step("semantic_hits")?.find(({ documentId }) => documentId === id);
+    const title = "Text that helped the match";
+    return h("section", { class: "match-explain semantic-explanation", "aria-label": title },
+      h("h4", {}, title),
+      model ? semanticExplanation(result, model, trace) : matchNote("Run a local AI match to see the sentence chart."));
+  }
   const graph = step("graph_hits")?.find(({ documentId }) => documentId === id);
   const fusion = step("fusion");
   const fused = fusion?.fused.find(({ documentId }) => documentId === id);
   let evidence;
   if (keyword) evidence = keywordEvidence(keyword, step("terms")).sections;
   else if (graph) evidence = graphEvidence(graph);
-  else if (method === "ai_summary") evidence = [semanticInspection(run, result, step)];
   else if (fused) evidence = fusionEvidence(fusion, fused, step);
   else evidence = [
     result.explanation && h("p", { class: "match-evidence-reason" }, result.explanation),
