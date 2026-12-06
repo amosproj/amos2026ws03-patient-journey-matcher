@@ -7,6 +7,7 @@ import math
 import os
 import re
 import subprocess
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -41,6 +42,11 @@ DEMO_JOURNEY = {
 MATCH_TIMEOUT = 240
 RERANK_TIMEOUT = 900
 """How long the Reranked screen waits for one reranker pass: bf16 takes minutes on a Mac."""
+RUNNING: dict[str, subprocess.Popen[str]] = {}
+"""Matcher runs that the Reranked screen can stop, by the id the page gave each."""
+STOPPED: set[str] = set()
+RUNNING_LOCK = threading.Lock()
+RUN_ID = re.compile(r"[0-9A-Za-z-]{1,64}")
 
 
 def stored_patients(filename: str) -> list[str]:
@@ -85,6 +91,7 @@ def run_matcher(
     technique: str | None = None,
     summary_threshold: int | None = None,
     reranker: str | None = None,
+    run_id: str | None = None,
 ) -> dict[str, Any]:
     """A tool by the matcher's own code: `explain` is `match_journey` with the steps of the
     match, `get_source` is that tool."""
@@ -102,28 +109,56 @@ def run_matcher(
         environment["RERANK_TIMEOUT_MS"] = str(RERANK_TIMEOUT * 1000)
     # with a reranker: the match, then the passes of "Test each history event"
     timeout = MATCH_TIMEOUT if reranker is None else 3 * RERANK_TIMEOUT
+    process = subprocess.Popen(
+        ["node", "src/main.ts", command],
+        cwd=MATCHER_DIR / "mcp-server",
+        env=environment,
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        encoding="utf-8",
+    )
+    if run_id is not None:
+        with RUNNING_LOCK:
+            RUNNING[run_id] = process
     try:
-        done = subprocess.run(
-            ["node", "src/main.ts", command],
-            cwd=MATCHER_DIR / "mcp-server",
-            env=environment,
-            input=json.dumps(request),
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            timeout=timeout,
-        )
+        stdout, stderr = process.communicate(json.dumps(request), timeout=timeout)
     except subprocess.TimeoutExpired as error:
+        process.kill()
+        process.communicate()
         raise RuntimeError(f"The matcher did not answer within {timeout} s") from error
+    finally:
+        with RUNNING_LOCK:
+            RUNNING.pop(run_id, None)
+            stopped = run_id in STOPPED
+            STOPPED.discard(run_id)
+    if stopped:
+        raise RuntimeError("The match was stopped")
     try:
-        answer: dict[str, Any] = json.loads(done.stdout)
+        answer: dict[str, Any] = json.loads(stdout)
         return answer
     except json.JSONDecodeError as error:
-        lines = URL_PASSWORD.sub(r"\1<redacted>@", done.stderr).strip().splitlines()
+        lines = URL_PASSWORD.sub(r"\1<redacted>@", stderr).strip().splitlines()
         # Node prints the error message after the source line and before the stack.
         message = next((line for line in lines if re.match(r"\w*Error\b", line)), "")
-        message = message or f"The matcher failed (exit code {done.returncode})"
+        message = message or f"The matcher failed (exit code {process.returncode})"
         raise RuntimeError(message) from error
+
+
+def stop_match(body: dict[str, Any]) -> dict[str, bool]:
+    """Stops a match of the Reranked screen: its matcher ends, and the encoder stops scoring once
+    the matcher's connection is gone."""
+    run_id = body.get("run")
+    if not isinstance(run_id, str):
+        raise ValueError("Invalid run")
+    with RUNNING_LOCK:
+        process = RUNNING.get(run_id)
+        if process is None:
+            return {"stopped": False}
+        STOPPED.add(run_id)
+    process.terminate()
+    return {"stopped": True}
 
 
 def call_mcp(tool: str, arguments: dict[str, Any]) -> dict[str, Any]:
@@ -212,7 +247,12 @@ def match(body: dict[str, Any]) -> dict[str, Any]:
             and encoder_state()["status"] != "running"
         ):
             raise RuntimeError("The reranker runs in the encoder: start it under Index › AI")
-        result = run_matcher("explain", request, technique, body.get("summary_threshold"), reranker)
+        run_id = body.get("run")
+        if run_id is not None and not (isinstance(run_id, str) and RUN_ID.fullmatch(run_id)):
+            raise ValueError("Invalid run")
+        result = run_matcher(
+            "explain", request, technique, body.get("summary_threshold"), reranker, run_id
+        )
     return {**result, "seconds": round(time.monotonic() - started, 2)}
 
 

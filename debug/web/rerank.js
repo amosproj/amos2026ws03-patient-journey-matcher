@@ -92,7 +92,8 @@ async function rrProgressStart(run) {
   el.bar = h("div", { class: "rr-bar indeterminate", role: "progressbar", "aria-labelledby": "rr-progress-title", "aria-valuemin": 0, "aria-valuemax": 100 }, el.fill);
   $("#rr-progress").replaceChildren(h("div", { class: "rr-progress-card" },
     h("span", { class: "rr-progress-kind" }, run.kind === "test" ? "Test each history event" : "Match"),
-    el.title, el.detail, el.bar, h("div", { class: "rr-times" }, el.elapsed, el.left), el.steps, el.live));
+    el.title, el.detail, el.bar, h("div", { class: "rr-times" }, el.elapsed, el.left), el.steps,
+    h("div", { class: "buttons" }, h("button", { type: "button", onclick: () => rrStop(run) }, "Stop")), el.live));
   $("#rr-progress").hidden = false;
   rr.run = run;
   rrDraw(run);
@@ -100,6 +101,18 @@ async function rrProgressStart(run) {
   const frame = () => { if (rr.run !== run) return; rrDraw(run); run.frame = requestAnimationFrame(frame); };
   if (rrReduced.matches) run.ticker = setInterval(() => rrDraw(run), 1000);
   else run.frame = requestAnimationFrame(frame);
+}
+
+// Stop: the page stops waiting, the server ends the matcher, and the encoder stops scoring once
+// the matcher's connection is gone. The results stay those of the previous match.
+function rrStop(run) {
+  if (rr.run !== run) return;
+  rr.ticket++;
+  run.abort.abort();
+  api("/api/match/stop", { method: "POST", body: JSON.stringify({ run: run.id }) }).catch(() => {});
+  rrBusy(false);
+  rrRender();
+  $("#rr-run").focus();
 }
 
 function rrProgressStop() {
@@ -294,7 +307,7 @@ async function rrRun(explainDocument) {
   if (!id || !rr.meta) return;
   const ticket = ++rr.ticket;
   const kind = rr.meta.graphs.includes(id) ? "graph" : "journey";
-  const run = { ticket, kind: explainDocument ? "test" : "match", model: $("#rr-model").value, variants: explainDocument ? rrVariants() : [] };
+  const run = { ticket, id: crypto.randomUUID(), abort: new AbortController(), kind: explainDocument ? "test" : "match", model: $("#rr-model").value, variants: explainDocument ? rrVariants() : [] };
   $("#rr-error").textContent = "";
   rr.failure = null;
   rrRenderNotice();
@@ -306,8 +319,8 @@ async function rrRun(explainDocument) {
     // no summaries: this screen shows none, and Gemma would take minutes
     const request = { [kind]: patient, algorithm: "graph_keyword_rerank", limit: 10, summaries: false };
     if (explainDocument) request.explain_document = explainDocument;
-    const body = { request, via: "direct", reranker: run.model || undefined };
-    const result = await api("/api/match", { method: "POST", body: JSON.stringify(body) });
+    const body = { request, via: "direct", reranker: run.model || undefined, run: run.id };
+    const result = await api("/api/match", { method: "POST", body: JSON.stringify(body), signal: run.abort.signal });
     if (ticket !== rr.ticket) return;
     await rrProgressDone(run);
     if (ticket !== rr.ticket) return;

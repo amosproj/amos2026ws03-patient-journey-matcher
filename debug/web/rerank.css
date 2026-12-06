@@ -62,6 +62,8 @@
 .rr-empty-steps li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: center; counter-increment: rr-step; }
 .rr-empty-steps li::before { content: counter(rr-step); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--code); color: var(--text); font-size: 12px; font-weight: 600; }
 #rr-empty .buttons { width: 180px; }
+.rr-progress-card .buttons { justify-content: flex-end; }
+.rr-progress-card .buttons button { flex: none; min-width: 96px; }
 .rr-top { display: flex; flex: none; flex-direction: column; gap: 14px; padding: 14px 16px 6px; }
 .rerank-main > .table-wrap { flex: none; overflow-x: auto; }
 .rr-top h3 { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--muted); }

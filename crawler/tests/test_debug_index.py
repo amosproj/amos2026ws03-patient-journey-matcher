@@ -276,15 +276,22 @@ def test_the_encoder_tells_what_it_works_on(module, monkeypatch):
     assert (state["work"], state["loaded"], state["requests"]) == (None, [], None)
 
 
+def matcher_process(stdout='{"answer": {}}', returncode=0):
+    """subprocess.Popen for a matcher run that answers `stdout`."""
+    process = Mock(returncode=returncode)
+    process.communicate.return_value = (stdout, "")
+    return Mock(return_value=process)
+
+
 def test_match_summary_threshold_is_passed_as_environment_configuration(module, monkeypatch):
     matching = part("matching")
     monkeypatch.setattr(matching, "matcher_environment", lambda: {"PATH": "/bin"})
-    run = Mock(return_value=SimpleNamespace(stdout='{"answer": {}}', returncode=0))
-    monkeypatch.setattr(matching.subprocess, "run", run)
+    popen = matcher_process()
+    monkeypatch.setattr(matching.subprocess, "Popen", popen)
     request = {"journey": {"patient_id": "demo"}, "algorithm": "keyword"}
     matching.match({"request": request, "summary_threshold": 3000})
-    assert run.call_args.kwargs["env"]["SUMMARY_THRESHOLD_CHARACTERS"] == "3000"
-    assert run.call_args.kwargs["input"] == matching.json.dumps(request)
+    assert popen.call_args.kwargs["env"]["SUMMARY_THRESHOLD_CHARACTERS"] == "3000"
+    assert popen.return_value.communicate.call_args.args[0] == matching.json.dumps(request)
 
 
 @pytest.mark.parametrize("threshold", [0, -1, 1.5, True, "2000", 2**53])
@@ -299,14 +306,14 @@ def test_match_gives_the_rerank_screen_its_reranker(module, monkeypatch):
     matching = part("matching")
     monkeypatch.setattr(matching, "matcher_environment", lambda: {"PATH": "/bin"})
     monkeypatch.setattr(matching, "encoder_state", lambda: {"status": "running"})
-    run = Mock(return_value=SimpleNamespace(stdout='{"answer": {}}', returncode=0))
-    monkeypatch.setattr(matching.subprocess, "run", run)
+    popen = matcher_process()
+    monkeypatch.setattr(matching.subprocess, "Popen", popen)
     request = {"journey": {"patient_id": "demo"}, "algorithm": "graph_keyword_rerank"}
     matching.match({"request": request, "reranker": "qwen-4b"})
-    assert run.call_args.kwargs["env"]["RERANK_MODEL"] == "qwen-4b"
+    assert popen.call_args.kwargs["env"]["RERANK_MODEL"] == "qwen-4b"
     # minutes without a GPU: the screen waits longer than an MCP client would
-    assert run.call_args.kwargs["env"]["RERANK_TIMEOUT_MS"] == "900000"
-    assert run.call_args.kwargs["timeout"] > matching.RERANK_TIMEOUT
+    assert popen.call_args.kwargs["env"]["RERANK_TIMEOUT_MS"] == "900000"
+    assert popen.return_value.communicate.call_args.kwargs["timeout"] > matching.RERANK_TIMEOUT
     for body in (
         {"request": request, "reranker": "other"},
         {"request": {**request, "algorithm": "keyword"}, "reranker": "qwen-4b"},
@@ -316,6 +323,28 @@ def test_match_gives_the_rerank_screen_its_reranker(module, monkeypatch):
     monkeypatch.setattr(matching, "encoder_state", lambda: {"status": "stopped"})
     with pytest.raises(RuntimeError, match="start it under Index"):
         matching.match({"request": request, "reranker": "qwen-4b"})
+
+
+def test_the_rerank_screen_can_stop_its_match(module, monkeypatch):
+    matching = part("matching")
+    monkeypatch.setattr(matching, "matcher_environment", lambda: {"PATH": "/bin"})
+    monkeypatch.setattr(matching, "encoder_state", lambda: {"status": "running"})
+    popen = matcher_process(stdout="", returncode=-15)
+
+    def stopped_while_it_works(*_args, **_kwargs):
+        assert matching.stop_match({"run": "run-1"}) == {"stopped": True}
+        return "", ""
+
+    popen.return_value.communicate.side_effect = stopped_while_it_works
+    monkeypatch.setattr(matching.subprocess, "Popen", popen)
+    request = {"journey": {"patient_id": "demo"}, "algorithm": "graph_keyword_rerank"}
+    with pytest.raises(RuntimeError, match="stopped"):
+        matching.match({"request": request, "run": "run-1"})
+    popen.return_value.terminate.assert_called_once()
+    assert matching.RUNNING == {}
+    assert matching.stop_match({"run": "run-1"}) == {"stopped": False}
+    with pytest.raises(ValueError, match="Invalid run"):
+        matching.match({"request": request, "run": "../run"})
 
 
 def test_the_rerank_screen_starts_on_the_reranker_of_the_server(module, monkeypatch):

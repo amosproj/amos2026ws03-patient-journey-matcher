@@ -72,7 +72,15 @@ from indexing import (
     transcription_overview,
 )
 from info import info, probe, topic_detail
-from matching import graph_meta, graph_normalize, load_journey, match, match_meta, source
+from matching import (
+    graph_meta,
+    graph_normalize,
+    load_journey,
+    match,
+    match_meta,
+    source,
+    stop_match,
+)
 from runs import (
     EventLogHandler,
     Run,
@@ -395,6 +403,7 @@ class Handler(BaseHTTPRequestHandler):
             "/api/db/titles",
             "/api/match",
             "/api/match/source",
+            "/api/match/stop",
         ):
             try:
                 body = self.read_json()
@@ -416,6 +425,8 @@ class Handler(BaseHTTPRequestHandler):
                 )
             elif path == "/api/match/source":
                 self.send_result(lambda: source(body))
+            elif path == "/api/match/stop":
+                self.send_result(lambda: stop_match(body))
             elif path == "/api/db/titles":
                 self.send_db(
                     lambda connection: db_titles(connection, string_list(body, "ids", 5000))
