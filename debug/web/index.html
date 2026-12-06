@@ -382,6 +382,13 @@
       <textarea aria-label="Arguments of match_journey" id="mt-json" spellcheck="false" autocomplete="off" placeholder='{"journey": {"patient_id": "…", "events": [{"id": "e1", "type": "…", "label": "…", "date": "2026-01-31"}]}, "algorithm": "keyword", "limit": 10}'></textarea>
     </details>
     <div class="error" id="mt-json-error"></div>
+    <div id="mt-extension" hidden>
+      <label class="check"><input type="checkbox" id="mt-proximity"> Extension: Term Proximity matching</label>
+      <div id="mt-proximity-settings" hidden>
+        <div class="grid2" id="mt-proximity-fields"></div>
+        <small class="muted">0.15 adds up to 15% of the best keyword score. The bonus reaches zero at the selected number of intervening words. Press Enter to rerun.</small>
+      </div>
+    </div>
     <details class="disclosure" id="mt-tuning-box" hidden>
       <summary title="These values apply to local matches. The MCP server uses its own settings.">Ranking constants</summary>
       <div class="tuning-body">

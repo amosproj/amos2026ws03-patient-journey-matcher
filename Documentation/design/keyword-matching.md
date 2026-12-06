@@ -40,6 +40,8 @@ A document that is first in both indexes scores 2/61, one that is 30th in both 2
 
 **New journey data.** A word that neither the lists nor the German MeSH know is searched as it is, so a German one finds nothing. The Matcher screen of the [debug UI](../../debug/README.md) shows what became of each word of a journey. [`terms.test.ts`](../../matcher/algorithms/keyword/src/terms.test.ts) lists the words of the synthetic prostate cancer journeys that pass unchanged and fails for a new one: translate or skip it, or add an English word to the test. To replace a MeSH heading that papers do not use, add the word to `translations`.
 
+In the debug UI, under Matcher › Keyword, enable **Extension: Term Proximity matching** to add a bonus before the result limit. The weight is a fraction of the best keyword score. Each pair of medical focus terms scores 1 when adjacent, falling linearly to 0 at the selected proximity window in words (default 10). The bonus uses the mean over all pairs, counting missing pairs as zero. Only the closest match in either the title or the description counts. Matching ignores case but requires exact words and contiguous phrases. Nearby mentions can cross sentences, refer to different groups or be negated.
+
 ## Full texts
 
 [`@matcher/download`](../../matcher/download/src/downloader.ts) skips the `full_text` locators ([storage](storage.md#documents)) in a format it cannot read, tries up to three of the others in their stored order, and reads the first that gives text, in memory only.

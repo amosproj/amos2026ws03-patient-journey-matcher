@@ -162,7 +162,14 @@ const mtAlgorithm = () => mt.args?.algorithm ?? "keyword";
 
 // The ranking constants are the keyword matcher's: other algorithms go without them.
 function mtRequest() {
-  return Object.keys(mt.tuning).length && !$("#mt-mcp").checked && mtAlgorithm() === "keyword" ? { ...mt.args, tuning: mt.tuning } : mt.args;
+  if ($("#mt-mcp").checked || mtAlgorithm() !== "keyword") return mt.args;
+  const tuning = { ...mt.tuning };
+  if ($("#mt-proximity").checked) {
+    for (const input of document.querySelectorAll("#mt-proximity-fields input")) {
+      tuning[input.dataset.name] = Number(input.value || input.dataset.default);
+    }
+  }
+  return Object.keys(tuning).length ? { ...mt.args, tuning } : mt.args;
 }
 
 // What the match does not say itself: how many documents hold each term, and the titles.
@@ -237,7 +244,8 @@ async function mtRun(fresh) {
   if (fresh) { mt.cache.clear(); mt.sources.clear(); }
   $("#mt-error").textContent = "";
   // The matcher would answer an out-of-range constant only with a failed search.
-  const invalid = via === "direct" && mtAlgorithm() === "keyword" && [...document.querySelectorAll("#mt-tuning input")].find((input) => !input.checkValidity());
+  const fields = $("#mt-proximity").checked ? "#mt-tuning input, #mt-proximity-fields input" : "#mt-tuning input";
+  const invalid = via === "direct" && mtAlgorithm() === "keyword" && [...document.querySelectorAll(fields)].find((input) => !input.checkValidity());
   if (invalid) {
     mtFailed(`${invalid.dataset.name} must be ${invalid.step === "1" ? "a whole number" : "a number"} from ${invalid.min} to ${invalid.max}`);
     return;
@@ -468,17 +476,27 @@ function mtRenderTuning() {
   const settings = mtStep("settings");
   const names = settings ? settings.map((setting) => setting.name).join() : mt.settings;
   $("#mt-tuning-box").hidden = !names || mtAlgorithm() !== "keyword";
+  $("#mt-extension").hidden = $("#mt-tuning-box").hidden || $("#mt-mcp").checked || !names.split(",").includes("proximityWeight");
   if (!settings || names === mt.settings) return;
   mt.settings = names;
-  $("#mt-tuning").replaceChildren(...settings.map((setting) => h("label", { class: "field" },
-    h("span", { title: `From ${setting.min} to ${setting.max}${setting.whole ? ", whole numbers" : ""}` }, setting.name, h("small", { class: "muted" }, ` (${setting.default})`)),
-    h("input", { type: "number", min: setting.min, max: setting.max, step: setting.whole ? 1 : "any", value: setting.value, "data-name": setting.name, "data-default": setting.default,
+  $("#mt-tuning").replaceChildren();
+  $("#mt-proximity-fields").replaceChildren();
+  for (const setting of settings) {
+    const weight = setting.name === "proximityWeight";
+    const proximity = weight || setting.name === "proximityWindow";
+    const initial = weight ? 0.15 : setting.default;
+    const target = proximity ? "#mt-proximity-fields" : "#mt-tuning";
+    $(target).append(h("label", { class: "field" },
+    h("span", { title: `From ${setting.min} to ${setting.max}${setting.whole ? ", whole numbers" : ""}` }, weight ? "Proximity weight" : proximity ? "Proximity window" : setting.name, h("small", { class: "muted" }, ` (${initial})`)),
+    h("input", { type: "number", min: setting.min, max: setting.max, step: weight ? 0.05 : setting.whole ? 1 : "any", value: proximity ? initial : setting.value, "data-name": setting.name, "data-default": initial,
       oninput: (event) => {
+        if (proximity) return;
         const value = event.target.value;
         if (value === "" || Number(value) === setting.default) delete mt.tuning[setting.name];
         else mt.tuning[setting.name] = Number(value);
       },
-      onkeydown: (event) => { if (event.key === "Enter") mtRun(true); } }))));
+      onkeydown: (event) => { if (event.key === "Enter") mtRun(true); } })));
+  }
 }
 
 function mtRenderNotice() {
@@ -548,10 +566,12 @@ function mtFusion(candidate, best) {
   if (candidate?.score == null) return h("td", { class: "muted" }, "–");
   const { metadataScore: meta, fullTextScore: full, hasFullText } = candidate;
   const width = (part) => `width:${best ? (100 * part) / best : 0}%`;
-  const says = `Metadata ${meta.toFixed(4)} + full text ${full.toFixed(4)} = ${candidate.score.toFixed(4)}${hasFullText ? "" : "\nNo full text: the metadata rank stands in for it"}`;
+  const bonus = candidate.proximityBonus;
+  const extra = bonus == null ? "" : ` + ${bonus.toFixed(4)}`;
+  const says = `Metadata ${meta.toFixed(4)} + full text ${full.toFixed(4)}${extra ? extra + " proximity" : ""} = ${candidate.score.toFixed(4)}${hasFullText ? "" : "\nNo full text: the metadata rank stands in for it"}`;
   return h("td", { class: "rank-numbers", title: says },
-    h("span", { class: "meter split" }, h("i", { class: "m", style: width(meta) }), h("i", { class: "f", style: width(full) })),
-    `${meta.toFixed(4)} + ${full.toFixed(4)}`);
+    h("span", { class: "meter split" }, h("i", { class: "m", style: width(meta) }), h("i", { class: "f", style: width(full) }), bonus > 0 && h("i", { style: width(bonus) + ";background:#16836b" })),
+    `${meta.toFixed(4)} + ${full.toFixed(4)}${extra}`);
 }
 
 function mtAbstract(result, className) {
@@ -584,7 +604,7 @@ function mtRenderResults() {
     h("th", { class: "num" }, "#"),
     traced
       ? h("th", { title: `What rank fusion adds up for the document, the order of the results: 1 / (${constant} + its rank) from the metadata index and ${fullWeight === 1 ? "1" : fullWeight} / (${constant} + its rank) from the full-text index. An index adds nothing where it finds none of the terms; without a full text, the metadata rank counts for both. The bar is the sum, scaled to the best hit.` },
-        "Rank fusion",
+        mtSetting("proximityWeight") ? "Rank fusion + proximity" : "Rank fusion",
         h("small", {}, h("i", { class: "swatch meta" }), "metadata + ", h("i", { class: "swatch full" }), "full text"),
         h("small", {}, fullWeight === 1 ? `each 1 / (${constant} + its rank)` : `1 / (${constant} + rank) + ${fullWeight} / (${constant} + rank)`))
       : h("th", { title: "Relative score in this result list (0 to 1)" }, "Score"),
@@ -676,7 +696,7 @@ function mtDocumentParts(id) {
   if (!candidate && !result) return [];
   const last = mtSetting("candidates") || 100;
   const rows = [["Result", result ? `rank ${result.rank}` : candidate.score == null ? "dropped: none of the medical terms is in it" : "ranked, but below the limit"]];
-  if (candidate?.score != null) rows.push(["Rank fusion", `${candidate.metadataScore.toFixed(4)} metadata + ${candidate.fullTextScore.toFixed(4)} full text = ${candidate.score.toFixed(4)}`]);
+  if (candidate?.score != null) rows.push(["Rank fusion", `${candidate.metadataScore.toFixed(4)} metadata + ${candidate.fullTextScore.toFixed(4)} full text${candidate.proximityBonus == null ? "" : ` + ${candidate.proximityBonus.toFixed(4)} proximity`} = ${candidate.score.toFixed(4)}`]);
   if (candidate) rows.push(
     ["Metadata", `${candidate.metadataRank ? `rank ${candidate.metadataRank}, BM25 ${mtBm25(candidate.metadataBm25)}` : `not among the best ${last}`}${candidate.metadataTerms.length ? `; ${candidate.metadataTerms.join(", ")}` : "; no term"}`],
     ["Full text", !candidate.hasFullText ? "none indexed: the metadata rank stands in for it" : `${candidate.fullTextRank ? `rank ${candidate.fullTextRank}, BM25 ${mtBm25(candidate.fullTextBm25)}` : `not among the best ${last}`}${candidate.fullTextTerms.length ? `; ${candidate.fullTextTerms.join(", ")}` : "; no term"}`]);
@@ -737,8 +757,14 @@ $("#mt-mcp").addEventListener("change", async () => {
   mtRenderAlgorithm();
   mtRun(true);
 });
+$("#mt-proximity").addEventListener("change", (event) => {
+  $("#mt-proximity-settings").hidden = !event.target.checked;
+  mtRun(true);
+});
 $("#mt-tuning-reset").addEventListener("click", () => {
   mt.tuning = {};
-  for (const input of document.querySelectorAll("#mt-tuning input")) input.value = input.dataset.default;
+  $("#mt-proximity").checked = false;
+  $("#mt-proximity-settings").hidden = true;
+  for (const input of document.querySelectorAll("#mt-tuning input, #mt-proximity-fields input")) input.value = input.dataset.default;
   mtRun(true);
 });
