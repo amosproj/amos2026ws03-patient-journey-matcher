@@ -53,6 +53,15 @@
 .rr-notice-icon { display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: var(--pending); color: #16181d; font-weight: 700; font-size: 13px; }
 #rr-notice.bad .rr-notice-icon { background: var(--critical); color: #fff; }
 .rr-notice-detail { color: var(--muted); font-size: 12.5px; }
+/* Before the first match: what Match does, in the middle of the results area. */
+#rr-empty { display: grid; justify-items: center; gap: 10px; width: min(540px, calc(100% - 40px)); margin: auto; padding: 26px 28px 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--raised); text-align: center; }
+#rr-empty[hidden] { display: none; }
+#rr-empty h3 { margin: 2px 0 0; font-size: 18px; letter-spacing: -.01em; }
+#rr-empty > p { margin: 0; color: var(--muted); }
+.rr-empty-steps { display: grid; gap: 8px; margin: 6px 0 8px; padding: 0; list-style: none; counter-reset: rr-step; text-align: left; font-size: 13px; color: var(--muted); }
+.rr-empty-steps li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: center; counter-increment: rr-step; }
+.rr-empty-steps li::before { content: counter(rr-step); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--code); color: var(--text); font-size: 12px; font-weight: 600; }
+#rr-empty .buttons { width: 180px; }
 .rr-top { display: flex; flex: none; flex-direction: column; gap: 14px; padding: 14px 16px 6px; }
 .rerank-main > .table-wrap { flex: none; overflow-x: auto; }
 .rr-top h3 { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--muted); }

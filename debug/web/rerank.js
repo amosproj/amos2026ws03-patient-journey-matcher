@@ -613,4 +613,5 @@ window.addEventListener("resize", () => {
 // The card sits over the results in the grid cell of main, not inside main, which scrolls.
 $("#rerank-view").append($("#rr-progress"));
 $("#rr-run").addEventListener("click", () => rrRun());
+$("#rr-empty-run").addEventListener("click", () => rrRun());
 $("#rr-journey").addEventListener("change", () => { rr.ticket++; rr.result = null; rr.why = null; rr.failure = null; rrBusy(false); rrRender(); });

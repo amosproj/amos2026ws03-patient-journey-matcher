@@ -490,7 +490,16 @@
     <div class="rr-progress" id="rr-progress" hidden></div>
     <div class="stats" id="rr-stats"></div>
     <div class="notice" id="rr-notice" hidden></div>
-    <div class="empty" id="rr-empty"><b>Choose a journey and press Match.</b><br>Nothing runs before that. Then graph + keyword hands over its first 20 papers, the reranker reorders them, and this screen shows how.</div>
+    <div class="rr-empty" id="rr-empty">
+      <h3>Choose a journey and press Match</h3>
+      <p>Nothing runs before that. Then:</p>
+      <ol class="rr-empty-steps">
+        <li>Graph + keyword finds the first 20 papers for the journey.</li>
+        <li>The reranker scores each against the journey and reorders them.</li>
+        <li>This screen shows what moved and what the history adds.</li>
+      </ol>
+      <div class="buttons"><button type="button" class="primary" id="rr-empty-run">Match</button></div>
+    </div>
     <div class="rr-top" id="rr-top" hidden>
       <section class="rr-chart" aria-label="How the reranker reordered graph + keyword">
         <div class="rr-legend" id="rr-legend"></div>
