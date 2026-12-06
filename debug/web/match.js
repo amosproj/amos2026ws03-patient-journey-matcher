@@ -487,7 +487,7 @@ function mtRenderTuning() {
     const initial = weight ? 0.15 : setting.default;
     const target = proximity ? "#mt-proximity-fields" : "#mt-tuning";
     $(target).append(h("label", { class: "field" },
-    h("span", { title: `From ${setting.min} to ${setting.max}${setting.whole ? ", whole numbers" : ""}` }, weight ? "Proximity weight" : proximity ? "Proximity window" : setting.name, h("small", { class: "muted" }, ` (${initial})`)),
+    h("span", { title: `From ${setting.min} to ${setting.max}${setting.whole ? ", whole numbers" : ""}` }, weight ? "Proximity weight" : proximity ? "Proximity window" : setting.name, !proximity && h("small", { class: "muted" }, ` (${initial})`)),
     h("input", { type: "number", min: setting.min, max: setting.max, step: weight ? 0.05 : setting.whole ? 1 : "any", value: proximity ? initial : setting.value, "data-name": setting.name, "data-default": initial,
       oninput: (event) => {
         if (proximity) return;
@@ -600,8 +600,10 @@ function mtRenderResults() {
     h("span", { style: `left:${at(rank)}%;transform:translateX(${index === 0 ? 0 : index === ticks.length - 1 ? -100 : -50}%)` }, rank),
   ]));
   const hasExplanation = results.some((result) => result.explanation);
+  const showKeywordRank = traced && mtSetting("proximityWeight") > 0;
   head.replaceChildren(...[
     h("th", { class: "num" }, "#"),
+    showKeywordRank && h("th", { class: "num", title: "Keyword rank among all candidates before the proximity bonus and result limit" }, "Before", h("small", {}, "proximity")),
     traced
       ? h("th", { title: `What rank fusion adds up for the document, the order of the results: 1 / (${constant} + its rank) from the metadata index and ${fullWeight === 1 ? "1" : fullWeight} / (${constant} + its rank) from the full-text index. An index adds nothing where it finds none of the terms; without a full text, the metadata rank counts for both. The bar is the sum, scaled to the best hit.` },
         mtSetting("proximityWeight") ? "Rank fusion + proximity" : "Rank fusion",
@@ -626,6 +628,7 @@ function mtRenderResults() {
     };
     return h("tr", { class: db.selected?.id === result.source_id ? "selected" : null, onclick: () => dbOpenDocument(result.source_id) },
       h("td", { class: "num" }, result.rank),
+      showKeywordRank && h("td", { class: "num" }, candidates.get(result.source_id)?.keywordRank ?? "–"),
       traced
         ? mtFusion(candidates.get(result.source_id), ranked[0]?.score)
         : h("td", { class: "rank-numbers" }, result.score == null ? "–" : [h("span", { class: "meter" }, h("i", { style: `width:${100 * result.score}%` })), ` ${result.score.toFixed(2)}`]),
@@ -690,6 +693,35 @@ function mtRenderRaw() {
 }
 
 // What this match found of a document, for the top of its panel.
+function mtProximityParts(id, candidate) {
+  const data = mtStep("proximityDetails")?.[id];
+  if (!data) return mtStep("proximityPairs")?.length === 0 && candidate?.score != null
+    ? [h("p", { class: "muted" }, "Term proximity: no eligible focus pairs.")] : [];
+  const pairs = data.pairs.toSorted((a, b) => b.score - a.score);
+  const count = Math.min(3, pairs.length);
+  const panel = h("section", { class: "mt-pairs" },
+    h("strong", {}, "Term proximity"),
+    h("p", {}, `70% × top ${count} (${data.topMean.toFixed(3)}) + 30% × all ${pairs.length} (${data.allMean.toFixed(3)})`),
+    h("b", {}, `Proximity ${data.score.toFixed(3)} · Ranking bonus +${candidate.proximityBonus.toFixed(5)}`));
+  const more = h("details", {}, h("summary", {}, `Remaining pairs (${pairs.length - count})`));
+  pairs.forEach((pair, index) => {
+    const row = h("div", { class: "mt-pair" },
+      h("b", {}, pair.terms.join(" ↔ ")), h("strong", {}, pair.score.toFixed(3)));
+    if (pair.excerpt) {
+      const [a, b] = pair.highlights;
+      const text = pair.excerpt;
+      row.append(h("small", { class: "muted" }, [
+        pair.field === "title" ? "Title" : "Abstract / description",
+        `Gap: ${pair.distance} words`, pair.sentenceBreaks ? "Adjacent sentences × 0.5" : "Same sentence",
+        pair.negated ? "Negated · excluded" : "Not negated"].join(" · ")),
+        h("div", {}, pair.cue, h("mark", {}, text.slice(0, a)), text.slice(a, b), h("mark", {}, text.slice(b))));
+    } else row.append(h("small", { class: "muted" }, "No separate mentions within the window and sentence limit."));
+    (index < count ? panel : more).append(row);
+  });
+  if (pairs.length > count) panel.append(more);
+  return [panel];
+}
+
 function mtDocumentParts(id) {
   const candidate = (mtStep("candidates") || []).find((entry) => entry.id === id);
   const result = mt.result?.answer?.results.find((entry) => entry.source_id === id);
@@ -702,7 +734,7 @@ function mtDocumentParts(id) {
     ["Full text", !candidate.hasFullText ? "none indexed: the metadata rank stands in for it" : `${candidate.fullTextRank ? `rank ${candidate.fullTextRank}, BM25 ${mtBm25(candidate.fullTextBm25)}` : `not among the best ${last}`}${candidate.fullTextTerms.length ? `; ${candidate.fullTextTerms.join(", ")}` : "; no term"}`]);
   else if (result.matched_terms?.length) rows.push(["Terms", result.matched_terms.join(", ")]);
   if (result?.explanation) rows.push(["Why it matches", result.explanation]);
-  return [h("div", { class: "label" }, "In this match"), h("dl", {}, ...rows.flatMap(([label, value]) => [h("dt", {}, label), h("dd", {}, value)]))];
+  return [h("div", { class: "label" }, "In this match"), h("dl", {}, ...rows.flatMap(([label, value]) => [h("dt", {}, label), h("dd", {}, value)])), ...mtProximityParts(id, candidate)];
 }
 
 function mtSwitchTab(tab) {

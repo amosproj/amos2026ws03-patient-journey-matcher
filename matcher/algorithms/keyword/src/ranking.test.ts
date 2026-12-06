@@ -11,6 +11,7 @@ test("proximity can promote a runner-up before the limit while preserving keywor
     metadata_terms: ["psa", "radical prostatectomy"],
     full_text_terms: [],
   }));
+  const trace = vi.fn();
   const run = (tuning?: Record<string, number>, limit = 2) => {
     const query = vi
       .fn()
@@ -27,7 +28,7 @@ test("proximity can promote a runner-up before the limit while preserving keywor
         },
         context: [],
       },
-      { limit, tuning },
+      { limit, tuning, trace },
     );
   };
   const baseline = await run();
@@ -39,5 +40,10 @@ test("proximity can promote a runner-up before the limit while preserving keywor
   const tuning = { proximityWeight: 0.15 };
   const hits = await run(tuning);
   expect(hits[1].score).toBeCloseTo(1 / (baseline[1].score + 0.15 * 0.9));
+  trace.mockClear();
   expect(await run(tuning, 1)).toEqual([{ ...baseline[1], score: 1 }]);
+  expect(trace).toHaveBeenCalledWith("candidates", [
+    expect.objectContaining({ id: "b", keywordRank: 2 }),
+    expect.objectContaining({ id: "a", keywordRank: 1 }),
+  ]);
 });

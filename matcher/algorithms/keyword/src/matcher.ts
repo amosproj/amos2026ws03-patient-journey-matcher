@@ -178,6 +178,30 @@ export function createKeywordMatcher(db: Queryable): Matcher {
         })
         .sort((a, b) => b.score - a.score || (a.id < b.id ? -1 : 1));
       if (trace) {
+        const keywordRanks =
+          proximityWeight > 0
+            ? new Map(
+                matched
+                  .toSorted(
+                    (a, b) =>
+                      (fused.get(b.id) ?? 0) - (fused.get(a.id) ?? 0) ||
+                      (a.id < b.id ? -1 : 1),
+                  )
+                  .map(({ id }, index) => [id, index + 1]),
+              )
+            : undefined;
+        if (scale)
+          trace(
+            "proximityDetails",
+            Object.fromEntries(
+              ranked
+                .slice(0, limit)
+                .map((row) => [
+                  row.id,
+                  measureProximity(pairs, row, proximityWindow),
+                ]),
+            ),
+          );
         // what each ranking adds to `score`
         const [metadataScores, fullTextScores] = rankings.map((ranking) =>
           reciprocalRankFusion([ranking], rankConstant),
@@ -203,6 +227,7 @@ export function createKeywordMatcher(db: Queryable): Matcher {
                   score === null ? null : (fullTextScores?.get(row.id) ?? 0),
                 score,
                 proximityBonus: bonuses.get(row.id),
+                keywordRank: keywordRanks?.get(row.id),
               };
             },
           ),

@@ -386,7 +386,9 @@
       <label class="check"><input type="checkbox" id="mt-proximity"> Extension: Term Proximity matching</label>
       <div id="mt-proximity-settings" hidden>
         <div class="grid2" id="mt-proximity-fields"></div>
-        <small class="muted">0.15 adds up to 15% of the best keyword score. The bonus reaches zero at the selected number of intervening words. Press Enter to rerun.</small>
+        <small class="muted"><b>Proximity weight</b> sets the maximum bonus. A weight of 0.15 allows up to 15% of the best keyword score.<br>
+          <b>Proximity window</b> sets how many words can fall between two terms before their score drops to zero.<br>
+          Press Enter to rerun.</small>
       </div>
     </div>
     <details class="disclosure" id="mt-tuning-box" hidden>
