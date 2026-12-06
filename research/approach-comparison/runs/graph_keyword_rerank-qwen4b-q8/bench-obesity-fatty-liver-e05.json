@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:39223865",
+      "title": "Beneficial effect of oral semaglutide for type 2 diabetes mellitus in patients with metabolic dysfunction-associated steatotic liver disease: A prospective, multicentre, observational study"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:40072011",
+      "title": "Therapeutic Potential of GLP-1 Receptor Agonists in Metabolic Associated Steatotic Liver Disease"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:35879524",
+      "title": "The Potential of Semaglutide Once-Weekly in Patients Without Type 2 Diabetes with Weight Regain or Insufficient Weight Loss After Bariatric Surgery-a Retrospective Analysis"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:43064954",
+      "title": "Weight-loss interventions in gastrointestinal and liver diseases: a narrative review of GLP-1 based therapies, bariatric surgery, and endoscopic approaches"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:41201884",
+      "title": "Semaglutide therapy for metabolic dysfunction-associated steatohepatitis: November 2025 updates to AASLD Practice Guidance"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:38474208",
+      "title": "Semaglutide Improves Liver Steatosis and De Novo Lipogenesis Markers in Obese and Type-2-Diabetic Mice with Metabolic-Dysfunction-Associated Steatotic Liver Disease"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:34305810",
+      "title": "Safety of Semaglutide"
+    },
+    {
+      "rank": 8,
+      "source_id": "zenodo:21860169",
+      "title": "Ozempic (Semaglutide): Beyond Diabetes-An Emerging Role in Weight Loss"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:40022548",
+      "title": "The promise of glucagon-like peptide 1 receptor agonists (GLP-1RA) for the treatment of obesity: a look at phase 2 and 3 pipelines"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:38241775",
+      "title": "GLP-1 agonists: A review for emergency clinicians"
+    }
+  ]
+}

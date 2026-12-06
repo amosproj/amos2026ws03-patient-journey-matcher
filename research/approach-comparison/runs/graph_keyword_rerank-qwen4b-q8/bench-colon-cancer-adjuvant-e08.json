@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:30638100",
+      "title": "Long-term neuropathy and quality of life in colorectal cancer patients treated with oxaliplatin containing adjuvant chemotherapy"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:14981738",
+      "title": "Oxaliplatin-induced neurotoxicity: acute hyperexcitability and chronic neuropathy"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:29590544",
+      "title": "Duration of Adjuvant Chemotherapy for Stage III Colon Cancer"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:36252550",
+      "title": "Adjuvant Capecitabine and Oxaliplatin for Elderly Patients with Colorectal Cancer"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:33439695",
+      "title": "Duration of Adjuvant Doublet Chemotherapy (3 or 6 months) in Patients With High-Risk Stage II Colorectal Cancer"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:35512259",
+      "title": "Final Analysis of 3 Versus 6 Months of Adjuvant Oxaliplatin and Fluoropyrimidine-Based Therapy in Patients With Stage III Colon Cancer: The Randomized Phase III ACHIEVE Trial"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:31513248",
+      "title": "Efficacy and Long-term Peripheral Sensory Neuropathy of 3 vs 6 Months of Oxaliplatin-Based Adjuvant Chemotherapy for Colon Cancer: The ACHIEVE Phase 3 Randomized Clinical Trial"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:33121997",
+      "title": "Oxaliplatin-based adjuvant chemotherapy duration (3 versus 6 months) for high-risk stage II colon cancer: the randomized phase III ACHIEVE-2 trial"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:33271092",
+      "title": "Effect of duration of adjuvant chemotherapy for patients with stage III colon cancer (IDEA collaboration): final results from a prospective, pooled analysis of six randomised, phase 3 trials"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:20065174",
+      "title": "Phase II, randomized study of concomitant chemoradiotherapy followed by surgery and adjuvant capecitabine plus oxaliplatin (CAPOX) compared with induction CAPOX followed by concomitant chemoradiotherapy and surgery in magnetic resonance imaging-defined, locally advanced rectal cancer: Grupo cancer de recto 3 study"
+    }
+  ]
+}

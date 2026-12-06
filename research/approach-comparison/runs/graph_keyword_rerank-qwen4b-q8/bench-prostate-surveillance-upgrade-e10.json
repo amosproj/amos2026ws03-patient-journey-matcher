@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:28753811",
+      "title": "Risk of Upgrading and Upstaging Among 10 000 Patients with Gleason 3+4 Favorable Intermediate-risk Prostate Cancer"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:43100102",
+      "title": "[Side effects of treatments for localized prostate cancer]"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:16632187",
+      "title": "Is pelvic lymph node dissection necessary in patients with a serum PSA<10ng/ml undergoing radical prostatectomy for prostate cancer?"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:28267899",
+      "title": "Risk-stratification based on magnetic resonance imaging and prostate-specific antigen density may reduce unnecessary follow-up biopsy procedures in men on active surveillance for low-risk prostate cancer"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:27500389",
+      "title": "Value of 3-Tesla multiparametric magnetic resonance imaging and targeted biopsy for improved risk stratification in patients considered for active surveillance"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:39051893",
+      "title": "Ga68-PSMA PET for lymph node staging in intermediate and high-risk prostate cancer patients undergoing robotic assisted radical prostatectomy"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:11912387",
+      "title": "Extended pelvic lymphadenectomy in patients undergoing radical prostatectomy: high incidence of lymph node metastasis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:20825403",
+      "title": "Comparison of lymph node yield in robot-assisted laparoscopic prostatectomy with that in open radical retropubic prostatectomy"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:20418041",
+      "title": "Guided e-MRI prostate biopsy can solve the discordance between Gleason score biopsy and radical prostatectomy pathology"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:29767326",
+      "title": "Fluorescence-supported lymphography and extended pelvic lymph node dissection in robot-assisted radical prostatectomy: a prospective, randomized trial"
+    }
+  ]
+}

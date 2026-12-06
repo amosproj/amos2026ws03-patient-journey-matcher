@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:36302567",
+      "title": "Safety and Efficacy of Belimumab in Patients with Lupus Nephritis: Open-Label Extension of BLISS-LN Study"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:36058429",
+      "title": "Efficacy and Safety of Belimumab in Patients With Lupus Nephritis: Subgroup Analyses of a Phase 3 Randomized Trial in the East Asian Population"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:43080271",
+      "title": "Belimumab added to multi-target therapy in lupus nephritis: a retrospective cohort study of efficacy, divergent temporal response patterns, and safety"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:42389424",
+      "title": "Case Series of the Combination of Voclosporin and Belimumab Treatment of Lupus Nephritis"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:27793432",
+      "title": "New onset of lupus nephritis in two patients with SLE shortly after initiation of treatment with belimumab"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:26471017",
+      "title": "Lupus nephritis: an update"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:39037547",
+      "title": "[EULAR recommendations 2023 on the treatment of systemic lupus erythematosus -Implications for treatment in Germany]"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:38110196",
+      "title": "Efficacy of Voclosporin in Proliferative Lupus Nephritis with High Levels of Proteinuria"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:39980455",
+      "title": "Association of low-grade proteinuria with changes of lupus nephritis in kidney biopsy in SLE patients"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:35212719",
+      "title": "High incidence of proliferative and membranous nephritis in SLE patients with low proteinuria in the Accelerating Medicines Partnership"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:36253442",
+      "title": "Antidepressants for the treatment of adults with major depressive disorder in the maintenance phase: a systematic review and network meta-analysis"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:16554525",
+      "title": "Bupropion-SR, sertraline, or venlafaxine-XR after failure of SSRIs for depression"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:16816220",
+      "title": "A comparison of mirtazapine and nortriptyline following two consecutive failed medication treatments for depressed outpatients: a STAR*D report"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:40616802",
+      "title": "Antidepressant Therapy and Depression Disorder"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:40282849",
+      "title": "Pharmacological Monotherapy for Depressive Disorders: Current and Future-A Narrative Review"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:32512768",
+      "title": "Pharmacological Treatments for Patients with Treatment-Resistant Depression"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:40449742",
+      "title": "Consistent differential effects of bupropion and mirtazapine in major depression"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:16848675",
+      "title": "Major depressive disorder, antidepressants, and sexual dysfunction"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:1487473",
+      "title": "Bupropion in the treatment of bipolar disorders: the same old story?"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:20008946",
+      "title": "Combination of antidepressant medications from treatment initiation for major depressive disorder: a double-blind randomized study"
+    }
+  ]
+}

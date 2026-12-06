@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:36928494",
+      "title": "A Narrative Review of Real-World Data on the Safety of Nintedanib in Patients with Idiopathic Pulmonary Fibrosis"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:27544537",
+      "title": "Insights from the German Compassionate Use Program of Nintedanib for the Treatment of Idiopathic Pulmonary Fibrosis"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:30618768",
+      "title": "South-West of England's Experience of the Safety and Tolerability Pirfenidone and Nintedanib for the Treatment of Idiopathic Pulmonary Fibrosis (IPF)"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:32767182",
+      "title": "Safety of Nintedanib in Patients with Idiopathic Pulmonary Fibrosis: Global Pharmacovigilance Data"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:38963453",
+      "title": "Real-world safety and effectiveness of pirfenidone and nintedanib in the treatment of idiopathic pulmonary fibrosis: a systematic review and meta-analysis"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:33054319",
+      "title": "Systematic Review and Meta-analysis of Pirfenidone, Nintedanib, and Pamrevlumab for the Treatment of Idiopathic Pulmonary Fibrosis"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:31531619",
+      "title": "Safety and tolerability of nintedanib in patients with idiopathic pulmonary fibrosis in Brazil"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:29587263",
+      "title": "A Real-Life Multicenter National Study on Nintedanib in Severe Idiopathic Pulmonary Fibrosis"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:31670147",
+      "title": "Real-life comparison of pirfenidone and nintedanib in patients with idiopathic pulmonary fibrosis: A 24-month assessment"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:33102528",
+      "title": "Long-Term Follow-Up of Patients With Idiopathic Pulmonary Fibrosis Treated With Pirfenidone or Nintedanib: A Real-Life Comparison Study"
+    }
+  ]
+}

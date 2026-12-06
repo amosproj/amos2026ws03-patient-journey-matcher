@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:26917043",
+      "title": "Effectiveness and Safety of Vedolizumab Induction Therapy for Patients With Inflammatory Bowel Disease"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:36913311",
+      "title": "Effectiveness and Safety of Vedolizumab in Inflammatory Bowel Disease: A Comprehensive Meta-analysis of Observational Studies"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:28523450",
+      "title": "A Review of the Clinical Pharmacokinetics, Pharmacodynamics, and Immunogenicity of Vedolizumab"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:31553834",
+      "title": "Vedolizumab versus Adalimumab for Moderate-to-Severe Ulcerative Colitis"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:37803294",
+      "title": "Network meta-analysis on efficacy and safety of different biologics for ulcerative colitis"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:35676620",
+      "title": "Comparative efficacy and safety of infliximab and vedolizumab therapy in patients with inflammatory bowel disease: a systematic review and meta-analysis"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:40237360",
+      "title": "Disease Clearance in Ulcerative Colitis: A Narrative Review"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:35644343",
+      "title": "Superior Effectiveness of Tofacitinib Compared to Vedolizumab in Anti-TNF-experienced Ulcerative Colitis Patients: A Nationwide Dutch Registry Study"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:36401585",
+      "title": "Real-world comparison of effectiveness between tofacitinib and vedolizumab in patients with ulcerative colitis exposed to at least one anti-TNF agent"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:38742654",
+      "title": "Real-World Comparison of the Effectiveness between Ustekinumab and Vedolizumab in Patients with Ulcerative Colitis Exposed to at least One Anti-TNF Agent"
+    }
+  ]
+}

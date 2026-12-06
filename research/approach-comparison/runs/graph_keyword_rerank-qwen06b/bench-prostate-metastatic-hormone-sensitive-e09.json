@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:27417033",
+      "title": "Docetaxel for Metastatic Hormone-sensitive Prostate Cancer: Urgent Need to Minimize the Risk of Neutropenic Fever"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:20888992",
+      "title": "Prednisone plus cabazitaxel or mitoxantrone for metastatic castration-resistant prostate cancer progressing after docetaxel treatment: a randomised open-label trial"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:23306100",
+      "title": "Androgen-deprivation therapy alone or with docetaxel in non-castrate metastatic prostate cancer (GETUG-AFU 15): a randomised, open-label, phase 3 trial"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:39527466",
+      "title": "Darolutamide in Japanese patients with metastatic hormone-sensitive prostate cancer: Phase 3 ARASENS subgroup analysis"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:21448449",
+      "title": "Cabazitaxel: a novel second-line treatment for metastatic castration-resistant prostate cancer"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:35179323",
+      "title": "Darolutamide and Survival in Metastatic, Hormone-Sensitive Prostate Cancer"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:26244877",
+      "title": "Chemohormonal Therapy in Metastatic Hormone-Sensitive Prostate Cancer"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:23091116",
+      "title": "Cabazitaxel: more than a new taxane for metastatic castrate-resistant prostate cancer?"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:37542594",
+      "title": "Darolutamide: A Review in Metastatic Hormone-Sensitive Prostate Cancer"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:38644146",
+      "title": "Deep and Durable Prostate-specific Antigen Response to Darolutamide with Androgen Deprivation Therapy and Docetaxel, and Association with Clinical Outcomes for Patients with High- or Low-volume Metastatic Hormone-sensitive Prostate Cancer: Analyses of the Randomized Phase 3 ARASENS Study"
+    }
+  ]
+}

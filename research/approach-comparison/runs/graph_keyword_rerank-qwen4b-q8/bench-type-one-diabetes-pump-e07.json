@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:35255229",
+      "title": "Automated Insulin Delivery with SGLT2i Combination Therapy in Type 1 Diabetes"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:40903851",
+      "title": "Early insulin degludec with continuous intravenous insulin infusion in the management of diabetic ketoacidosis: A randomized controlled trial"
+    },
+    {
+      "rank": 3,
+      "source_id": "zenodo:14202465",
+      "title": "Recurrent Diabetic Ketoacidosis in Adolescents with Type 1 Diabetes Mellitus"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:28765134",
+      "title": "Incidence and prevalence of diabetic ketoacidosis (DKA) among adults with type 1 diabetes mellitus (T1D): a systematic literature review"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:39314201",
+      "title": "Continuous ketone monitoring: Exciting implications for clinical practice"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:37553930",
+      "title": "Precipitating Factors and Outcome of Diabetic Ketoacidosis among Children and Adolescents with Type-1 Diabetes Mellitus"
+    },
+    {
+      "rank": 7,
+      "source_id": "zenodo:24212942",
+      "title": "Hemolysis During Diabetic Ketoacidosis Revealing Glucose-6-Phosphate Dehydrogenase Deficiency in New-Onset Type 1 Diabetes Mellitus: A Case Report"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:37258468",
+      "title": "SGLT2i in Patients with Type 1 Diabetes: Benefits, Risks, and Preventive Strategies"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:35551290",
+      "title": "Empagliflozin add-on therapy to closed-loop insulin delivery in type 1 diabetes: a 2 × 2 factorial randomized crossover trial"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:26078479",
+      "title": "Euglycemic Diabetic Ketoacidosis: A Potential Complication of Treatment With Sodium-Glucose Cotransporter 2 Inhibition"
+    }
+  ]
+}

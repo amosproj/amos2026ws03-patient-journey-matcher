@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:29468374",
+      "title": "Fecal Calprotectin in Assessing Endoscopic and Histological Remission in Patients with Ulcerative Colitis"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:28523450",
+      "title": "A Review of the Clinical Pharmacokinetics, Pharmacodynamics, and Immunogenicity of Vedolizumab"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:36913311",
+      "title": "Effectiveness and Safety of Vedolizumab in Inflammatory Bowel Disease: A Comprehensive Meta-analysis of Observational Studies"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:27714831",
+      "title": "Vedolizumab provides clinical benefit over 1 year in patients with active inflammatory bowel disease - a prospective multicenter observational study"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:30835029",
+      "title": "Vedolizumab Concentrations Are Associated with Long-Term Endoscopic Remission in Patients with Inflammatory Bowel Diseases"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:36986833",
+      "title": "Therapeutic Drug Monitoring of Vedolizumab in Inflammatory Bowel Disease Patients during Maintenance Treatment-TUMMY Study"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:38742654",
+      "title": "Real-World Comparison of the Effectiveness between Ustekinumab and Vedolizumab in Patients with Ulcerative Colitis Exposed to at least One Anti-TNF Agent"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:35676620",
+      "title": "Comparative efficacy and safety of infliximab and vedolizumab therapy in patients with inflammatory bowel disease: a systematic review and meta-analysis"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:36401585",
+      "title": "Real-world comparison of effectiveness between tofacitinib and vedolizumab in patients with ulcerative colitis exposed to at least one anti-TNF agent"
+    },
+    {
+      "rank": 10,
+      "source_id": "zenodo:22792531",
+      "title": "Multicenter Spanish study on vedolizumab intravenous to subcutaneous switch in patients with inflammatory bowel disease in clinical remission."
+    }
+  ]
+}

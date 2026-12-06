@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:27390293",
+      "title": "Effects of Belimumab on Flare Rate and Expected Damage Progression in Patients With Active Systemic Lupus Erythematosus"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:31264525",
+      "title": "Effectiveness and safety of belimumab in patients with systemic lupus erythematosus in a real-world setting"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:39037547",
+      "title": "[EULAR recommendations 2023 on the treatment of systemic lupus erythematosus -Implications for treatment in Germany]"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:38587826",
+      "title": "Systemic Lupus Erythematosus: A Review"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:27365721",
+      "title": "Correlation between Systemic Lupus Erythematosus Disease Activity Index, C3, C4 and Anti-dsDNA Antibodies"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:36058429",
+      "title": "Efficacy and Safety of Belimumab in Patients With Lupus Nephritis: Subgroup Analyses of a Phase 3 Randomized Trial in the East Asian Population"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:39172013",
+      "title": "Belimumab in early systemic lupus erythematosus: A propensity score matching analysis"
+    },
+    {
+      "rank": 8,
+      "source_id": "zenodo:23881768",
+      "title": "Impact of belimumab on the utility of serological markers for assessing systemic lupus erythematosus activity"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:21706294",
+      "title": "Nonrenal and renal activity of systemic lupus erythematosus: a comparison of two anti-C1q and five anti-dsDNA assays and complement C3 and C4"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:38890752",
+      "title": "II Brazilian Society of Rheumatology consensus for lupus nephritis diagnosis and treatment"
+    }
+  ]
+}

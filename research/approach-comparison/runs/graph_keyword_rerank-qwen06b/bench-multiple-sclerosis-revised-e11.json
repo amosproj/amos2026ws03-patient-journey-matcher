@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:30844611",
+      "title": "Ocrelizumab infusion experience in patients with relapsing and primary progressive multiple sclerosis: Results from the phase 3 randomized OPERA I, OPERA II, and ORATORIO studies"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:40848619",
+      "title": "Efficacy and safety of ocrelizumab in pediatric multiple sclerosis"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:29205270",
+      "title": "Severe multiple sclerosis reactivation during prolonged lymphopenia after dimethyl fumarate discontinuation"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:40812373",
+      "title": "Anti-CD20 versus Dimethyl Fumarate as First-Line Treatment for Pediatric Multiple Sclerosis: A Retrospective Cohort Study"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:26394285",
+      "title": "Novel Agents for Relapsing Forms of Multiple Sclerosis"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:28130412",
+      "title": "Update on disease-modifying therapies for multiple sclerosis"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:35003758",
+      "title": "Infectious risk in multiple sclerosis patients treated with disease-modifying therapies: A three-year observational cohort study"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:41391386",
+      "title": "Therapeutic challenges in patients with multiple sclerosis and ankylosing spondylitis: A case series"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:42334795",
+      "title": "Anti-CD20 Therapies in Pediatric Acquired Demyelinating Syndromes: Evidence Across MS, AQP4-IgG-Positive NMOSD and MOGAD"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:34940954",
+      "title": "Multiple Sclerosis in Children: Differential Diagnosis, Prognosis, and Disease-Modifying Treatment"
+    }
+  ]
+}

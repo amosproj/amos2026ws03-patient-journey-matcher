@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:28523450",
+      "title": "A Review of the Clinical Pharmacokinetics, Pharmacodynamics, and Immunogenicity of Vedolizumab"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:27714831",
+      "title": "Vedolizumab provides clinical benefit over 1 year in patients with active inflammatory bowel disease - a prospective multicenter observational study"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:36306803",
+      "title": "Outcomes, dosing, and predictors of vedolizumab treatment in children with inflammatory bowel disease (VEDOKIDS): a prospective, multicentre cohort study"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:32668338",
+      "title": "Combination Therapy Does Not Improve Rate of Clinical or Endoscopic Remission in Patients with Inflammatory Bowel Diseases Treated With Vedolizumab or Ustekinumab"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:30835029",
+      "title": "Vedolizumab Concentrations Are Associated with Long-Term Endoscopic Remission in Patients with Inflammatory Bowel Diseases"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:35078235",
+      "title": "A Prospective Trial with Long Term Follow-up of Patients With Severe, Steroid-Resistant Ulcerative Colitis Who Received Induction Therapy With Cyclosporine and Were Maintained With Vedolizumab"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:28333288",
+      "title": "Exposure-efficacy Relationships for Vedolizumab Induction Therapy in Patients with Ulcerative Colitis or Crohn's Disease"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:38742654",
+      "title": "Real-World Comparison of the Effectiveness between Ustekinumab and Vedolizumab in Patients with Ulcerative Colitis Exposed to at least One Anti-TNF Agent"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:40836379",
+      "title": "Real-world efficacy of ustekinumab and vedolizumab in pediatric and young adult patients with inflammatory bowel disease"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:36913311",
+      "title": "Effectiveness and Safety of Vedolizumab in Inflammatory Bowel Disease: A Comprehensive Meta-analysis of Observational Studies"
+    }
+  ]
+}
