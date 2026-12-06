@@ -154,6 +154,18 @@ The open decision models themselves (Kev and others) were not run again: #92 had
 
 The zero-shot rows use a second version of the prompt. The first version left the guide's exception for lab work about a drug patients take to one example row, and the models dropped exactly those studies; stating it in the definition raised every model's AUC a little (Qwen3-30B-A3B: 0.905 to 0.918). No single model has a safe cut-off: each reaches its 2nd labeled keep within its 53 surest drops, so none gets to 100 drops at 1%. Only the combination passes the cut-off rule of #92 on the labels. That pass is optimistic: the prompt, the pair of models and the cut-off were all chosen on these same labels.
 
+**How accurate they are.** AUC is the chance that a model scores a random unhelpful document above a random keep document: 0.5 is guessing, 1 is perfect. The table below counts what each model gets right when it drops every document it rates more likely unhelpful than not (probability 0.5 or more); the combination uses its own cut-off. Precision is the safety side: of the dropped documents, the share that are unhelpful. Recall is the usefulness side: of the 470 unhelpful documents, the share that are dropped. Always answering keep is right for 64% of the labels.
+
+| Model | Accuracy | Precision | Recall | Labeled keep dropped |
+|---|---|---|---|---|
+| Qwen3-4B | 72% | 86% | 27% | 20 of 145 drops |
+| Qwen3-8B | 67% | 97% | 8% | 1 of 39 drops |
+| Qwen3-30B-A3B | 81% | 84% | 59% | 54 of 333 drops |
+| BiomedBERT | 87% | 82% | 82% | 84 of 468 drops |
+| Combination | 73% | 99% | 25% | 1 of 116 drops |
+
+BiomedBERT is the most accurate, but on its own it drops 84 keep documents. The combination trades recall for precision: it catches only a quarter of the unhelpful documents but drops almost no keep on the labels. On the whole table its precision is lower: 90% (270 of 300 checked drops, [below](#check-of-300-drops)).
+
 ### Whole table
 
 | | Qwen3-30B-A3B | BiomedBERT |
