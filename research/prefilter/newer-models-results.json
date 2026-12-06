@@ -305,5 +305,401 @@
       "top3": 0.987,
       "docs_per_s": 42.6
     }
+  },
+  "second_check": {
+    "checker": "Gemini 4 Neon, highest reasoning effort, four batches of 15, blind (no labels, no scores), same guide",
+    "sample": "the 30 checked drops labeled keep and 30 random ones of the 270 labeled unhelpful",
+    "first_keep": {
+      "second_keep": 13,
+      "second_unhelpful": 17
+    },
+    "first_unhelpful": {
+      "second_keep": 0,
+      "second_unhelpful": 30
+    },
+    "rules_on_the_300": {
+      "none": {
+        "dropped": 300,
+        "keep_first_check": 30,
+        "keep_both_checks": 13
+      },
+      "has_summary": {
+        "dropped": 251,
+        "keep_first_check": 17,
+        "keep_both_checks": 3
+      },
+      "has_summary_and_qwen4_0.95": {
+        "dropped": 226,
+        "keep_first_check": 12,
+        "keep_both_checks": 2
+      },
+      "jev_0.9": {
+        "dropped": 122,
+        "keep_first_check": 5,
+        "keep_both_checks": 0
+      }
+    },
+    "documents": [
+      {
+        "id": "pubmed:7972054",
+        "first_check": "keep",
+        "second_check": "unhelpful",
+        "reason": "Group 1 (animal studies and basic research without a patient drug or treatment) applies because this mouse study investigates spermatogonial cell transplantation as a technique for germline modification across species rather than a drug or treatment patients take or may soon take."
+      },
+      {
+        "id": "pubmed:17909240",
+        "first_check": "keep",
+        "second_check": "unhelpful",
+        "reason": "Group 2 (little information: comments that only react to another paper) applies because this record is tagged as a Comment with no summary and its past-tense title merely summarizes another paper's primary-care diagnostic accuracy finding."
+      },
+      {
+        "id": "arxiv:2305.16689",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "Group 1 (pure methods or statistics papers and work written only for researchers) applies because this preprint develops and mathematically analyzes a fractional-order compartmental epidemic model for infectious disease researchers and policymakers rather than patients."
+      },
+      {
+        "id": "pubmed:32451473",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "Group 1 (lab research on molecular mechanisms only without a patient drug or treatment) applies because this study uses a genome-wide screen to characterize gangliosides as cellular entry and uncoating receptors for hepatitis A virus without studying any drug or treatment."
+      },
+      {
+        "id": "pubmed:30087600",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "Group 1 (animal studies and molecular mechanisms without a patient drug or treatment) applies because this study investigates hippocampal neurogenesis and immediate early gene expression after noise-induced hearing loss in CBA mice with no drug or treatment tested."
+      },
+      {
+        "id": "pubmed:25080447",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "Group 1 (lab research on molecular mechanisms only without a patient drug or treatment) applies because this study investigates the molecular pathway by which Helicobacter pylori CagA degrades p53 via HDM2, ARF-BP1, and p14ARF in cultured cells and biopsies without involving any drug or treatment."
+      },
+      {
+        "id": "pubmed:31382038",
+        "first_check": "keep",
+        "second_check": "unhelpful",
+        "reason": "Group 1 (animal studies and lab research on molecular mechanisms without a patient drug or treatment) applies because this murine and cell-line study examines how Escherichia coli pneumonia activates TLR4 to promote lung cancer metastasis and only suggests TLR4 as a potential target without testing a drug or treatment."
+      },
+      {
+        "id": "pubmed:1512594",
+        "first_check": "keep",
+        "second_check": "unhelpful",
+        "reason": "Group 1 (animal studies and work written only for researchers, outside the drug-study exception) applies because this review characterizes and validates the GAERS rat strain as an experimental model of absence epilepsy and mentions established human anti-seizure drugs only to validate the rat model rather than studying a patient treatment."
+      },
+      {
+        "id": "pubmed:20855881",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "Group 1 (animal studies and molecular mechanisms without a patient drug or treatment) applies because this study examines how NK cell deficiency in RSV-infected BALB/c mice drives Th2 allergic lung inflammation via IL-25 and Jagged1 without studying any drug or treatment."
+      },
+      {
+        "id": "pubmed:36382507",
+        "first_check": "keep",
+        "second_check": "unhelpful",
+        "reason": "Group 2 (little information: comments that only react to another paper and documents whose title and summary say nothing usable) applies because this record is a Comment with no summary and only the generic two-word title 'Male Infertility'."
+      },
+      {
+        "id": "pubmed:30378252",
+        "first_check": "keep",
+        "second_check": "unhelpful",
+        "reason": "Group 1 (animal studies and basic mechanistic research without a patient drug or treatment, outside the exception) applies because this study focuses on establishing a mouse model of HSV1-induced acute exacerbation of pulmonary fibrosis and investigating IL-17A and ER stress, using TUDCA only as an experimental ER-stress inhibitor probe rather than evaluating a patient drug or treatment."
+      },
+      {
+        "id": "pubmed:4406789",
+        "first_check": "keep",
+        "second_check": "keep",
+        "reason": "The rules 'a missing summary alone does not make a document unhelpful' and 'in doubt, keep' apply because although this record is titled as a Letter with no summary, it is not tagged as a Comment and names a specific medication side effect (chlorthalidone-induced hypercalcemia) that may be a standalone clinical case report rather than merely reacting to another paper."
+      },
+      {
+        "id": "zenodo:8293986",
+        "first_check": "keep",
+        "second_check": "unhelpful",
+        "reason": "Group 1 (pure lab research on cancer cell lines and molecular mechanisms without a patient drug or treatment) and Group 2 (citation-only summary) apply because this phytochemistry paper tests plant triterpenoids for PI3K/AKT-mediated apoptosis in SMMC7721 cancer cells rather than a drug or treatment patients take or may soon take."
+      },
+      {
+        "id": "pubmed:19052621",
+        "first_check": "keep",
+        "second_check": "keep",
+        "reason": "The rules 'a good document for some patients is not unhelpful, even if it fits few of them' and 'in doubt, keep' apply because although the study relies heavily on model organisms and molecular biochemistry of dynein pre-assembly, it also identifies a novel causative gene (ktu) mutated in human primary ciliary dyskinesia patients from two affected families."
+      },
+      {
+        "id": "pubmed:27325577",
+        "first_check": "keep",
+        "second_check": "unhelpful",
+        "reason": "Group 1 (animal studies and basic mechanistic research without a patient drug or treatment, outside the exception) applies because this study pre-feeds healthy mice the experimental lab antigen ovalbumin before tape-stripped ovalbumin skin sensitization to study oral tolerance mechanisms and ILC2 regulation rather than testing a clinical drug or treatment patients take or may soon take."
+      },
+      {
+        "id": "arxiv:2009.12964",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "Group 1 (pure methods or statistics papers, work written only for clinicians or researchers): this preprint presents a mathematical SEIRS and graph-diffusion epidemic model with genetic algorithms to optimize airport closures for policymakers rather than anything usable by patients."
+      },
+      {
+        "id": "pubmed:36964334",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "Group 2 (letters, comments and editorials that only react to another paper): this is a Letter and Comment with no summary whose title shows it only critiques another paper's hypothetical pathophysiologic model."
+      },
+      {
+        "id": "pubmed:7916204",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "Group 1 (animal studies; basic research without a drug or treatment that patients take or may soon take): this NOD mouse study provides early preclinical proof-of-concept using experimental anti-LFA-1 and anti-ICAM-1 monoclonal antibodies to study autoimmune diabetes pathogenesis, so the drug/treatment exception does not apply."
+      },
+      {
+        "id": "arxiv:2601.00656",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "Group 1 (pure methods or statistics papers, work written only for clinicians or researchers): this preprint introduces a variational quantum algorithm for simulating protein fragment electronic structures aimed solely at computational researchers."
+      },
+      {
+        "id": "pubmed:12857911",
+        "first_check": "keep",
+        "second_check": "unhelpful",
+        "reason": "Group 1 (lab research on cell lines, pure methods papers, work written only for clinicians or researchers): although oseltamivir is used to validate the assay, this paper strictly evaluates engineered MDCK cells as an in-vitro laboratory testing method for virologists rather than studying a patient treatment."
+      },
+      {
+        "id": "arxiv:cond-mat/0009221",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "Group 1 (pure methods or statistics papers, work written only for clinicians or researchers): this physics preprint extends an abstract disordered elastic network model to explore theoretical relationships between bone density and strength with no clinical or patient-usable content."
+      },
+      {
+        "id": "pubmed:30308190",
+        "first_check": "keep",
+        "second_check": "keep",
+        "reason": "In doubt, keep (and a missing summary alone does not make a document unhelpful): although tagged Editorial and Comment with no summary, the title addresses a clinically important topic on Helicobacter pylori treatment and does not prove the article only reacts to another paper."
+      },
+      {
+        "id": "pubmed:32562037",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "Group 2 (comments and editorials that only react to another paper, and documents whose title and summary say nothing usable): this is an Editorial and Comment with no summary and a cryptic punny title that conveys nothing concretely usable on its own."
+      },
+      {
+        "id": "pubmed:24289885",
+        "first_check": "keep",
+        "second_check": "unhelpful",
+        "reason": "Group 1 (animal studies and molecular mechanisms only, without a drug or treatment patients take or may soon take): this BALB/c mouse study uses experimental brain injury and an LPS inflammatory challenge to investigate primed microglia as a mechanism of depressive-like behavior."
+      },
+      {
+        "id": "arxiv:2310.20292",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "Group 1 (pure methods or statistics papers, work written only for clinicians or researchers): this preprint proposes a deep-learning image segmentation architecture for computer-aided melanoma diagnosis written solely for machine-learning researchers."
+      },
+      {
+        "id": "pubmed:35717972",
+        "first_check": "keep",
+        "second_check": "keep",
+        "reason": "In doubt, keep (and a missing summary alone does not make a document unhelpful): although tagged Editorial and Comment with no summary, the title points to a broad, patient-relevant discussion on changing attitudes toward menopause rather than merely reacting to another paper."
+      },
+      {
+        "id": "pubmed:32983085",
+        "first_check": "keep",
+        "second_check": "keep",
+        "reason": "A missing summary alone does not make a document unhelpful and in doubt, keep: this is an Editorial and Introductory Journal Article rather than a Comment reacting to another paper, and its title indicates an overview of advances in autoimmune myasthenia gravis that could help patients."
+      },
+      {
+        "id": "pubmed:18483561",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "Group 1 (animal studies and basic lab research without a drug or treatment patients take or may soon take): this rat study characterizes light-induced retinal remodeling via molecular phenotyping to assess an animal model of age-related macular degeneration."
+      },
+      {
+        "id": "youtube:EDKlXlxXtus",
+        "first_check": "keep",
+        "second_check": "keep",
+        "reason": "A missing summary alone does not make a document unhelpful and in doubt, keep: this video of a pancreatitis abstracts session lacks a summary, so we cannot tell whether it is limited to basic lab work or includes clinical pancreatitis research useful to patients."
+      },
+      {
+        "id": "pubmed:9863856",
+        "first_check": "keep",
+        "second_check": "keep",
+        "reason": "In doubt, keep (and a missing summary alone does not make a document unhelpful): although tagged Comment and Editorial with no summary, the title points to a patient-relevant clinical topic on improving urinary incontinence treatment and does not prove the article only reacts to another paper."
+      },
+      {
+        "id": "pubmed:17174366",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "This falls under Group 2 (little information: documents whose title and summary say nothing usable) because it is a retracted publication whose summary is solely a retraction notice for image duplication."
+      },
+      {
+        "id": "pubmed:16330796",
+        "first_check": "keep",
+        "second_check": "unhelpful",
+        "reason": "This falls under Group 2 (little information: comments and editorials that only react to another paper) because it is tagged as both Comment and Editorial with no summary showing standalone patient-usable content."
+      },
+      {
+        "id": "arxiv:1307.4296",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "This falls under Group 1 (pure methods or statistics papers and molecular mechanisms only) because it develops static Bayesian network models of the Wnt signaling pathway for researchers with no patient drug or treatment."
+      },
+      {
+        "id": "pubmed:43134643",
+        "first_check": "keep",
+        "second_check": "keep",
+        "reason": "Under the rules that a missing summary alone does not make a document unhelpful and in doubt, keep, this editorial is not marked as a comment reacting to another paper and its title points to prevention and multimodal intervention in specific learning disorders."
+      },
+      {
+        "id": "pubmed:19190345",
+        "first_check": "keep",
+        "second_check": "unhelpful",
+        "reason": "This falls under Group 1 (lab research: cell lines and molecular mechanisms only) because it studies EGFR and Hedgehog/GLI signaling in mouse-derived cell lines without testing a specific drug or treatment that patients take or may soon take, so the exception does not apply."
+      },
+      {
+        "id": "pubmed:27934767",
+        "first_check": "keep",
+        "second_check": "unhelpful",
+        "reason": "This falls under Group 1 (lab research, animal studies, and pure methods papers) because it is an early proof-of-principle viral genetic-code-expansion method tested in transgenic cells and animal models rather than a drug or treatment that patients take or may soon take, so the exception does not apply."
+      },
+      {
+        "id": "arxiv:2006.05034",
+        "first_check": "keep",
+        "second_check": "unhelpful",
+        "reason": "This falls under Group 1 (pure methods or statistics papers and work written only for researchers) because it develops a reduced mathematical model of female endocrine dynamics using simulated parameter distributions rather than patient clinical data or treatment."
+      },
+      {
+        "id": "pubmed:30509510",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "This falls under Group 2 (little information: letters and comments that only react to another paper) because it is a Letter and Comment with no summary."
+      },
+      {
+        "id": "arxiv:2507.19282",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "This falls under Group 1 (pure methods papers and work written only for clinicians or researchers) because it evaluates an AI auto-segmentation augmentation method for radiation therapy planning rather than clinical outcomes or information usable by patients."
+      },
+      {
+        "id": "pubmed:22961107",
+        "first_check": "keep",
+        "second_check": "unhelpful",
+        "reason": "This falls under Group 1 (animal studies and molecular mechanisms only) because it examines RSV-induced Treg dysfunction in infant mice with no drug or treatment that patients take or may soon take."
+      },
+      {
+        "id": "pubmed:17292886",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "This falls under Group 1 (lab research: cell lines and molecular mechanisms only) because it investigates complement factor H synthesis in cultured and mouse retinal pigment epithelial cells without any drug or treatment."
+      },
+      {
+        "id": "pubmed:37310075",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "This falls under Group 2 (little information: documents whose title and summary say nothing usable) and Group 1 (work written only for clinicians or researchers) because it is a biographical news profile of a researcher with no summary or patient-relevant medical content."
+      },
+      {
+        "id": "pubmed:15956202",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "This falls under Group 1 (lab research: molecular mechanisms only) because it maps bacterial flagellin mutations mediating TLR5 evasion with no drug or treatment for patients."
+      },
+      {
+        "id": "arxiv:2307.14576",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "This falls under Group 1 (pure methods or statistics papers and work written only for researchers) because it presents a probabilistic cellular automata simulation model fitted to pandemic case counts rather than patient-usable medical information."
+      },
+      {
+        "id": "pubmed:10479151",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "This falls under Group 1 (animal studies and basic mechanism research without a patient drug or treatment) because it studies E. coli urinary tract infection and experimental neutrophil depletion in mice."
+      },
+      {
+        "id": "pubmed:12951238",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "Group 1 (animal studies and basic lab research without a drug or treatment) applies because this paper only develops a zebrafish infection model to study mycobacterial pathogenesis and genetics."
+      },
+      {
+        "id": "pubmed:28360267",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "Group 1 (lab research on molecular mechanisms only and work written only for researchers, without a drug or treatment) applies because this study uses single-cell and bulk RNA-seq to dissect glioma cell lineages and tumor microenvironment programs."
+      },
+      {
+        "id": "pubmed:17507914",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "Group 1 (animal studies and basic lab research without a drug or treatment) applies because this paper studies fear conditioning and lateral amygdala electrophysiology in a rat model of autism rather than evaluating a drug or treatment."
+      },
+      {
+        "id": "pubmed:36105403",
+        "first_check": "keep",
+        "second_check": "keep",
+        "reason": "The rules that a missing summary alone does not make a document unhelpful and 'in doubt, keep' apply because this standalone editorial on latent autoimmune diabetes in adults has no indication of being a comment that only reacts to another paper."
+      },
+      {
+        "id": "pubmed:26831077",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "Group 1 (animal studies and molecular mechanism lab research without a drug or treatment) applies because this study examines how keratin 14-expressing tumor cell clusters drive metastasis in a mouse model of breast cancer."
+      },
+      {
+        "id": "pubmed:12077400",
+        "first_check": "keep",
+        "second_check": "keep",
+        "reason": "The exception for lab or animal studies of a treatment patients take or may soon take and the 'in doubt, keep' rule apply because this review states that the testis cell transplantation technique is being used to correct male infertility alongside basic stem cell research."
+      },
+      {
+        "id": "pubmed:26847115",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "Group 2 (comments and editorials that only react to another paper) applies because this record is tagged as an Editorial and Comment with no summary and a title that does not provide standalone usable information."
+      },
+      {
+        "id": "pubmed:33664736",
+        "first_check": "keep",
+        "second_check": "keep",
+        "reason": "The exception for lab or animal studies of a drug or treatment that patients take or may soon take applies because this mouse and cell study evaluates bone marrow mesenchymal stem cell treatment for renal fibrosis caused by the chemotherapy drug cisplatin."
+      },
+      {
+        "id": "pubmed:36438446",
+        "first_check": "keep",
+        "second_check": "keep",
+        "reason": "The rule that a missing summary alone does not make a document unhelpful and 'in doubt, keep' apply because this standalone editorial's title indicates advances in patient assessment and clinical management of whiplash-associated disorder rather than merely reacting to another paper."
+      },
+      {
+        "id": "pubmed:43052555",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "Group 1 (basic lab research on molecular mechanisms without a drug or treatment patients take or may soon take) applies because this study characterizes phage-display antibody fragments and crystal structures against HIV-1 gp41 epitopes."
+      },
+      {
+        "id": "pubmed:18186028",
+        "first_check": "keep",
+        "second_check": "unhelpful",
+        "reason": "Group 1 (animal studies and basic lab research without a drug or treatment) applies because this paper maps CGRP receptor immunoreactivity in the rat trigeminovascular system without evaluating any therapy."
+      },
+      {
+        "id": "pubmed:35371080",
+        "first_check": "keep",
+        "second_check": "keep",
+        "reason": "The rule that a missing summary alone does not make a document unhelpful and 'in doubt, keep' apply because this standalone editorial's title shows a patient-relevant topic on targeting the immune system to treat hepatitis B virus infection rather than reacting only to another paper."
+      },
+      {
+        "id": "pubmed:27271770",
+        "first_check": "keep",
+        "second_check": "unhelpful",
+        "reason": "Group 1 (lab research on cells and molecular mechanisms only, without a drug or treatment) applies because this in vitro study investigates how stress granules sequester COX-2 mRNA in stimulated osteoarthritis chondrocytes."
+      },
+      {
+        "id": "pubmed:43105865",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "Group 2 (errata and corrections) applies because this record is a published erratum that only corrects a previously published article."
+      },
+      {
+        "id": "arxiv:2010.02897",
+        "first_check": "unhelpful",
+        "second_check": "unhelpful",
+        "reason": "Group 1 (pure methods or statistics papers written only for researchers) applies because this mathematical modeling preprint derives analytical solutions and chaos bifurcations for SIR and Richards epidemic equations."
+      }
+    ]
   }
 }
