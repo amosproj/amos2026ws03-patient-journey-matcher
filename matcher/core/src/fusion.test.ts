@@ -67,12 +67,12 @@ test("fuses the parts' rankings: a paper both rank comes first, terms merge, the
       documentId: "b",
       score: 1,
       matchedTerms: ["psa"],
-      explanation: undefined,
+      explanation: "Rank fusion combined graph rank 2, keyword rank 1.",
     },
     {
       documentId: "a",
       score: 1 / 61 / (1 / 62 + 1 / 61),
-      explanation: "Matches the diagnosis.",
+      explanation: "Rank fusion combined graph rank 1. Matches the diagnosis.",
     },
   ]);
   // Each part ranks at least 30 for the fusion.
@@ -87,8 +87,13 @@ test("fuses the parts' rankings: a paper both rank comes first, terms merge, the
         expect.objectContaining({
           documentId: "b",
           ranks: { graph: 2, keyword: 1 },
+          contributions: { graph: 1 / 62, keyword: 1 / 61 },
         }),
-        expect.objectContaining({ documentId: "a", ranks: { graph: 1 } }),
+        expect.objectContaining({
+          documentId: "a",
+          ranks: { graph: 1 },
+          contributions: { graph: 1 / 61 },
+        }),
       ],
     }),
   ]);

@@ -18,6 +18,7 @@ import {
   test,
   vi,
 } from "vitest";
+import { type KeywordQuery, keywordTermEvidence } from "./evidence.ts";
 import { indexFullTexts } from "./full-texts.ts";
 import { createKeywordMatcher } from "./matcher.ts";
 import { indexMetadata } from "./metadata.ts";
@@ -753,12 +754,15 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
     });
     expect(steps.get("terms")).toEqual({
       focus: ["olaparib"],
+      focusWeight: 2,
       generic: [],
       context: ["prostate cancer"],
       query: "olaparib olaparib prostate cancer",
       events: [
         {
           id: "Olaparib nach 3",
+          label: "Olaparib nach 3",
+          date: "2026-01-01",
           words: [
             { word: "olaparib", term: "olaparib" },
             { word: "nach", term: null },
@@ -767,6 +771,8 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
         },
         {
           id: "Prostatakarzinom",
+          label: "Prostatakarzinom",
+          date: "2026-01-01",
           words: [{ word: "prostatakarzinom", term: "prostate cancer" }],
         },
       ],
@@ -795,6 +801,19 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
     // BM25 of each index, positive; nothing from an index that did not return it.
     expect(first?.metadataBm25).toBeGreaterThan(0);
     expect(first?.fullTextBm25).toBeGreaterThan(0);
+    const query = steps.get("terms") as KeywordQuery;
+    const [drug, diagnosis] =
+      (await keywordTermEvidence(pool, "pubmed:1", query, [
+        "olaparib",
+        "prostate cancer",
+      ])) ?? [];
+    expect(drug).toMatchObject({ term: "olaparib", metadata: 0 });
+    expect(drug.fullText).toBeGreaterThan(0);
+    expect(diagnosis).toMatchObject({ term: "prostate cancer", metadata: 1 });
+    expect(diagnosis.fullText).toBeGreaterThan(0);
+    expect(
+      await keywordTermEvidence(pool, "pubmed:2", query, ["olaparib"]),
+    ).toEqual([{ term: "olaparib", metadata: 1, fullText: null }]);
     // Without a full text, the metadata rank counts for it too.
     const second = candidates.find(({ id }) => id === "pubmed:2");
     expect(second).toMatchObject({ hasFullText: false, fullTextBm25: null });

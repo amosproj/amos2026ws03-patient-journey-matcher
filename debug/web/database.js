@@ -383,12 +383,16 @@ function dbListDocuments(filters) {
   if (db.tab === "documents") { dbCloseDetail(); dbLoadDocs(); } else dbSwitchTab("documents");
 }
 
-// The Matcher screen shows documents in a panel of its own.
-const detailPanel = () => $(state.screen === "match" ? "#mt-detail" : "#db-detail");
+const detailPanel = () => $(({ match: "#mt-detail", fusion: "#fu-detail" })[state.screen] ?? "#db-detail");
+
+function documentMatchParts(id) {
+  const run = state.screen === "match" ? mt.result : state.screen === "fusion" ? fu.result : null;
+  return run ? matchExplain(run, id) : null;
+}
 
 function dbShowDetail(parts) {
   const panel = detailPanel();
-  panel.replaceChildren(h("button", { class: "close", title: "Close", onclick: dbCloseDetail }, "×"), ...parts);
+  panel.replaceChildren(h("button", { class: "close", type: "button", "aria-label": "Close details", onclick: dbCloseDetail }, "×"), ...parts.filter(Boolean));
   panel.classList.add("open");
   panel.scrollTop = 0;
 }
@@ -400,6 +404,7 @@ function dbCloseDetail() {
   if (db.tab === "documents") renderDbDocs();
   if (db.tab === "runs") renderDbRuns();
   if (state.screen === "match") mtRenderResults();
+  if (state.screen === "fusion") fuRender();
 }
 
 function copyButton(text) {
@@ -413,16 +418,21 @@ function dbDocLink(item) {
 }
 
 async function dbOpenDocument(id) {
-  db.selected = { id };
+  const selection = db.selected = { id };
+  const screen = state.screen;
+  const run = screen === "match" ? mt.result : screen === "fusion" ? fu.result : null;
+  const title = run?.answer?.results.find((result) => result.source_id === id)?.title ?? id;
+  const evidence = documentMatchParts(id);
   if (db.tab === "documents") renderDbDocs();
-  if (state.screen === "match") mtRenderResults();
+  if (screen === "match") mtRenderResults();
+  if (screen === "fusion") fuRender();
   // The panel opens at once: a document with many citations takes a moment to come.
-  dbShowDetail([h("h3", {}, id), loadingNote("Loading the document …")]);
+  dbShowDetail([h("h3", {}, title), evidence, loadingNote("Loading the document …")]);
   try {
     const data = await api(`/api/db/document?${queryString({ id })}`);
-    if (db.selected?.id === id) renderDbDocument(data);
+    if (db.selected === selection && state.screen === screen) renderDbDocument(data, evidence);
   } catch (error) {
-    if (db.selected?.id === id) dbShowDetail([h("h3", {}, id), h("div", { class: "note" }, error.message)]);
+    if (db.selected === selection && state.screen === screen) dbShowDetail([h("h3", {}, title), evidence, h("div", { class: "note" }, error.message)]);
   }
 }
 
@@ -463,14 +473,14 @@ function indexParts(doc, index) {
   if (fullText?.status === "indexed") rows.push(["Keywords", `${fmtCount(fullText.words)}, ${fmtCount(fullText.distinct_words)} different`]);
   parts.push(h("dl", {}, ...rows.flatMap(([label, value]) => [h("dt", {}, label), h("dd", {}, value)])));
   if (fullText?.top_words.length) parts.push(
-    h("div", { class: "label" }, "Most frequent keywords of the full text"),
+    h("div", { class: "label" }, "Most repeated words in the full text"),
     barList(fullText.top_words.map(({ word, count }) => ({ name: word, value: count }))));
   parts.push(termTest(doc.id));
   if (metadata) parts.push(h("details", {}, h("summary", {}, "Indexed metadata text"), h("pre", {}, metadata.content)));
   return parts;
 }
 
-function renderDbDocument({ document: doc, cited_by: citedBy, cites, index }) {
+function renderDbDocument({ document: doc, cited_by: citedBy, cites, index }, evidence) {
   const link = (href, text) => h("a", { href, target: "_blank", rel: "noopener" }, text);
   const rows = [
     ["ID", h("span", {}, h("span", { class: "mono" }, doc.id), copyButton(doc.id))],
@@ -500,7 +510,7 @@ function renderDbDocument({ document: doc, cited_by: citedBy, cites, index }) {
     h("h3", {}, doc.title || "Untitled"),
   ];
   if (doc.extra?.thumbnail) parts.push(h("img", { class: "thumb", src: doc.extra.thumbnail, alt: "", loading: "lazy" }));
-  if (state.screen === "match") parts.push(...mtDocumentParts(doc.id));
+  parts.push(evidence);
   parts.push(h("dl", {}, ...rows.flatMap(([label, value]) => [h("dt", {}, label), h("dd", {}, value)])));
   const matchResult = state.screen === "match" ? mt.result?.answer?.results.find(result => result.source_id === doc.id) : null;
   if (matchResult) parts.push(h("div", { class: "label" }, "Summary"), mtAbstract(matchResult, "abstract"));

@@ -185,6 +185,17 @@ def encode(body):
     if body["mode"] == "query" and "query" in model:
         texts = [model["query"].format(instruction=INSTRUCTION, text=text) for text in texts]
     with LOCK:
+        if body.get("offsets") is True:
+            if body["mode"] != "document" or len(texts) != 1:
+                raise ValueError("Offsets require one document")
+            tokenizer, _ = load(name)
+            if not tokenizer.is_fast:
+                return {"visibleEnd": None}
+            tokens = tokenizer(texts[0], truncation=True, max_length=MAX_TOKENS,
+                               return_offsets_mapping=True)
+            end = max((end for _, end in tokens["offset_mapping"]), default=0)
+            # The dashboard works in JavaScript UTF-16 offsets.
+            return {"visibleEnd": len(texts[0][:end].encode("utf-16-le")) // 2}
         return {"vectors": embed(name, texts)}
 
 
@@ -310,7 +321,7 @@ def interrupt(*_):
 
 
 def local_summaries(environment):
-    """Whether the matcher asks this worker for its summaries, not the Gemini API."""
+    """Whether the matcher uses this worker to generate summaries."""
     return (environment.get("SUMMARY_PROVIDER") or "local") == "local"
 
 
@@ -360,7 +371,7 @@ def run_application(command, ui_port, device="auto"):
                 "--locked",
                 "scripts/semantic.py",
                 "--prepare",
-                # Gemma only where it writes the summaries: not for the index, not beside Gemini.
+                # Only matching commands with the local summary provider need Gemma.
                 *(["--summaries"] if command != "index" and local_summaries(environment) else []),
                 "--device",
                 device,
