@@ -222,7 +222,7 @@ The 30 drops labeled keep decide the result, and no person has seen them. As a s
 | 30 labeled keep | 13 | 17 |
 | 30 of the 270 labeled unhelpful | 0 | 30 |
 
-- **The two checks disagree on 17 of the 30 wrong drops.** 13 of the 17 are lab or animal studies of a disease: the first check kept them for their link to patients with that disease, the second dropped them because no drug or treatment is studied. The others are 3 comments and 1 mathematical model.
+- **The two checks disagree on 17 of the 30 wrong drops.** 13 of the 17 are lab or animal studies of a disease: the first check kept them for their link to patients with that disease or to a treatment, the second dropped them as basic research (group 1). The others are 3 comments and 1 mathematical model.
 - **Both checks agree on 13 wrong drops (4.3% of the 300).** 10 of the 13 have no summary: 9 editorials, letters or comments whose title names a clinical topic, and 1 conference video.
 - **So the share of wrong drops lies between 4% and 10%**, depending on how strictly the exception for lab work is read. A person has to settle that, best together with the product owners. The 270 labeled unhelpful rest on the first check, apart from the 30 checked twice.
 
