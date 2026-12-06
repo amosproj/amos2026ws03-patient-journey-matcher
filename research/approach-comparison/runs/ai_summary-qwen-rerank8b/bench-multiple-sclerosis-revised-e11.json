@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:30844611",
+      "title": "Ocrelizumab infusion experience in patients with relapsing and primary progressive multiple sclerosis: Results from the phase 3 randomized OPERA I, OPERA II, and ORATORIO studies"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:37273217",
+      "title": "Comparison Between Dimethyl Fumarate, Fingolimod, and Ocrelizumab After Natalizumab Cessation"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:27552111",
+      "title": "Ocrelizumab for the treatment of relapsing-remitting multiple sclerosis"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:26788130",
+      "title": "The potential role for ocrelizumab in the treatment of multiple sclerosis: current evidence and future prospects"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:28130412",
+      "title": "Update on disease-modifying therapies for multiple sclerosis"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:33855897",
+      "title": "Switch from sequestering to anti-CD20 depleting treatment: disease activity outcomes during wash-out and in the first 6 months of ocrelizumab therapy"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:35003758",
+      "title": "Infectious risk in multiple sclerosis patients treated with disease-modifying therapies: A three-year observational cohort study"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:40848619",
+      "title": "Efficacy and safety of ocrelizumab in pediatric multiple sclerosis"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:40970353",
+      "title": "Finite-course ocrelizumab in relapsing multiple sclerosis: Results of two prospective open-label trials with matched controls"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:39879675",
+      "title": "Safety and Efficacy of Fingolimod and Ocrelizumab in Pediatric Patients With Multiple Sclerosis"
+    }
+  ]
+}

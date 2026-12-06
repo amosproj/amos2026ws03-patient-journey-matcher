@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:34211246",
+      "title": "Drugs in secondary stroke prevention"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:38686894",
+      "title": "Clinical Benefit of Fixed-Dose Combination of Amlodipine and Potent Atorvastatin in Patients With Concomitant Hypertension and Hypercholesterolemia"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:43062745",
+      "title": "Compared strategies of carotid revascularization periprocedural risks and long-term outcomes: a systematic review and meta-analysis of randomized trials of stenting versus endarterectomy"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:12531577",
+      "title": "Analysis of pooled data from the randomised controlled trials of endarterectomy for symptomatic carotid stenosis"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:20108992",
+      "title": "Amlodipine/Atorvastatin: a review of its use in the treatment of hypertension and dyslipidaemia and the prevention of cardiovascular disease"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:20189239",
+      "title": "Carotid artery stenting compared with endarterectomy in patients with symptomatic carotid stenosis (International Carotid Stenting Study): an interim analysis of a randomised controlled trial"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:27435392",
+      "title": "Ramipril + amlodipine and ramipril + hydrochlorothiazide fixed-dose combinations in relation to patient adherence"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:20505173",
+      "title": "Stenting versus endarterectomy for treatment of carotid-artery stenosis"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:35843791",
+      "title": "Impact of simultaneous management of hypertension and hypercholesterolemia with ACE inhibitors and statins on cardiovascular outcomes in the Brisighella Heart Study: A 8-year follow-up"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:41779342",
+      "title": "Challenges and Perspectives in Optimising the Treatment of Arterial Hypertension: Role of the Ramipril-Amlodipine-Hydrochlorothiazide Single-Pill Combination"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:33191081",
+      "title": "Implantable Cardioverter Defibrillator Therapy in Patients with Acute Decompensated Heart Failure with Reduced Ejection Fraction: An Observation from the KCHF Registry"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:39828108",
+      "title": "Sacubitril-valsartan in Cancer therapy-induced heart failure: A systematic review and meta-analysis of functional and hemodynamic parameters"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:35753058",
+      "title": "Prevention of sudden death in heart failure with reduced ejection fraction: do we still need an implantable cardioverter-defibrillator for primary prevention?"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:30415601",
+      "title": "Angiotensin-Neprilysin Inhibition in Acute Decompensated Heart Failure"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:32919916",
+      "title": "Sacubitril/Valsartan and Sudden Cardiac Death According to Implantable Cardioverter-Defibrillator Use and Heart Failure Cause: A PARADIGM-HF Analysis"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:25410653",
+      "title": "Protective effects of spironolactone against anthracycline-induced cardiomyopathy"
+    },
+    {
+      "rank": 7,
+      "source_id": "podcast:hfa_cardio_talk:7d5e922a-d8a5-47b5-88f8-2c43d2fed555",
+      "title": "Controversies in ICD/CRT implantation in non-ischemic cardiomyopathy for primary prevention"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:19723462",
+      "title": "Current status of implantable cardioverter-defibrillator therapy in heart failure"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:29146274",
+      "title": "Effects of angiotensin-neprilysin inhibition compared to angiotensin inhibition on ventricular arrhythmias in reduced ejection fraction patients under continuous remote monitoring of implantable defibrillator devices"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:39915204",
+      "title": "Reassessing the need for primary prevention implantable cardioverter-defibrillators in contemporary patients with heart failure"
+    }
+  ]
+}

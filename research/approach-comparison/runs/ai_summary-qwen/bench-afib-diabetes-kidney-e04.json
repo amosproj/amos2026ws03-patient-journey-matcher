@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:30758149",
+      "title": "[Atrial fibrillation in severe and end stage renal disease: from oral anticoagulation therapy to percutaneous left atrial appendage occlusion]"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:37778512",
+      "title": "Anticoagulation in chronic kidney disease: current status and future perspectives"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:23790601",
+      "title": "Stroke prevention in atrial fibrillation patients with chronic kidney disease"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:32200488",
+      "title": "Systematic DOACs oral anticoagulation in patients with atrial fibrillation and chronic kidney disease: the nephrologist's perspective"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:29785661",
+      "title": "Atrial fibrillation in dialysis patients: is there a place for non-vitamin K antagonist oral anticoagulants?"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:33647941",
+      "title": "Anticoagulation management in haemodialysis patients with atrial fibrillation: evidence and opinion"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:38035566",
+      "title": "Anticoagulation in Patients with Chronic Kidney Disease"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:18574273",
+      "title": "Antithrombotic therapy in atrial fibrillation: American College of Chest Physicians Evidence-Based Clinical Practice Guidelines (8th Edition)"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:32491434",
+      "title": "Rivaroxaban"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:26981569",
+      "title": "Emerging Tools for Stroke Prevention in Atrial Fibrillation"
+    }
+  ]
+}

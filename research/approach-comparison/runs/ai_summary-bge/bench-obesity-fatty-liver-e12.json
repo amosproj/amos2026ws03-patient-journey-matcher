@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:22051116",
+      "title": "Metabolic effects of bariatric surgery in type 2 diabetic patients with body mass index < 35 kg/m2"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:38015216",
+      "title": "Obesity Management in Adults: A Review"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:41826529",
+      "title": "Metabolic Bariatric Surgery versus GLP-1 Receptor Agonists for Obesity Management: A Systematic Review and Meta-Analysis"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:31564272",
+      "title": "Two Years Remission of Type 2 Diabetes Mellitus after Bariatric Surgery"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:43064954",
+      "title": "Weight-loss interventions in gastrointestinal and liver diseases: a narrative review of GLP-1 based therapies, bariatric surgery, and endoscopic approaches"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:20596790",
+      "title": "Does surgically induced weight loss improve daytime sleepiness?"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:28054298",
+      "title": "Obesity, Hypersomnolence, and Quality of Sleep: the Impact of Bariatric Surgery"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:28745245",
+      "title": "[Bariatric surgery: who, when and where?; an overview for the referring physician]"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:39134066",
+      "title": "Safety and efficacy of glucagon-like peptide-1 (GLP-1) receptor agonists in patients with weight regain or insufficient weight loss after metabolic bariatric surgery: A systematic review and meta-analysis"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:35879524",
+      "title": "The Potential of Semaglutide Once-Weekly in Patients Without Type 2 Diabetes with Weight Regain or Insufficient Weight Loss After Bariatric Surgery-a Retrospective Analysis"
+    }
+  ]
+}

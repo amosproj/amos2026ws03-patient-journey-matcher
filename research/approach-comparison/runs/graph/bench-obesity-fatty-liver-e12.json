@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:39592891",
+      "title": "Why does GLP-1 agonist combined with GIP and/or GCG agonist have greater weight loss effect than GLP-1 agonist alone in obese adults without type 2 diabetes?"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:39955702",
+      "title": "Effect of semaglutide with obesity or overweight individuals without diabetes: an Umbrella review of systematic reviews"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:38813830",
+      "title": "Role of lifestyle and glucagon-like peptide-1 receptor agonists for weight loss in obesity, type 2 diabetes and steatotic liver diseases"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:38923272",
+      "title": "Efficacy and safety of once-weekly subcutaneous semaglutide on weight loss in patients with overweight or obesity without diabetes mellitus-A systematic review and meta-analysis of randomized controlled trials"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:41066034",
+      "title": "Oral semaglutide for weight loss and liver fibrosis in overweight and obesity: A randomized controlled trial"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:38774967",
+      "title": "Semaglutide for management of obesity in adolescents: efficacy, safety, and considerations for clinical practice"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:22236411",
+      "title": "Effects of glucagon-like peptide-1 receptor agonists on weight loss: systematic review and meta-analyses of randomised controlled trials"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:41421448",
+      "title": "Effect of semaglutide with metformin for weight loss and fertility in polycystic ovary syndrome (PCOS) patients with obesity: A pilot prospective study"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:40712645",
+      "title": "Real-World Evidence of the Effect of Adjunctive Semaglutide on Weight Change, Glycemic Control, and Metabolic Dysfunction-Associated Steatotic Liver Disease in People with Type 1 Diabetes"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:35832567",
+      "title": "Once-Weekly Semaglutide for Weight Management: A Clinical Review"
+    }
+  ]
+}

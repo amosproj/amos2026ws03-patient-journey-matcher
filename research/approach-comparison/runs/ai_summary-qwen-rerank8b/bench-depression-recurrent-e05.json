@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:40449742",
+      "title": "Consistent differential effects of bupropion and mirtazapine in major depression"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:41679391",
+      "title": "Management of insomnia symptoms in depressed patients treated with agomelatine, mirtazapine and trazodone: A systematic review and meta-analysis"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:14658972",
+      "title": "Comparative effects of mirtazapine and fluoxetine on sleep physiology measures in patients with major depression and insomnia"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:22681161",
+      "title": "Sleep and antidepressant treatment"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:10235695",
+      "title": "Mirtazapine: a review of its use in major depression"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:18221624",
+      "title": "The STAR*D Project results: a comprehensive review of findings"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:15061154",
+      "title": "Sequenced treatment alternatives to relieve depression (STAR*D): rationale and design"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:15763121",
+      "title": "Correlates and consequences of chronic insomnia"
+    },
+    {
+      "rank": 9,
+      "source_id": "zenodo:20072331",
+      "title": "Pharmacological and Neuromodulatory Strategies Following SSRI Non-Response in Major Depressive Disorder: Divergent U.S. and European Treatment Pathways and the Emerging Role of Novel FDA Approved Interventions"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:28791566",
+      "title": "Effects of Antidepressants on Sleep"
+    }
+  ]
+}

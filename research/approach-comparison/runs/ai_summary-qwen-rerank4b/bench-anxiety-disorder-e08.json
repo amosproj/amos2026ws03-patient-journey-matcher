@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:40946318",
+      "title": "Integrative Systematic Review on Pharmacological, Psychotherapeutic, and Neurostimulatory Treatment Options in Treatment-Resistant Anxiety Disorders"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:18050245",
+      "title": "Randomized placebo-controlled trial of escitalopram and venlafaxine XR in the treatment of generalized anxiety disorder"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:22302014",
+      "title": "Adjunctive therapy with pregabalin in generalized anxiety disorder patients with partial response to SSRI or SNRI treatment"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:42444842",
+      "title": "Changes in Anxiety Severity and Acceptability of Venlafaxine in Generalized Anxiety Disorder in the United States: Results From a Real-World Study"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:15576000",
+      "title": "Evidence-based pharmacotherapy of Generalized Anxiety Disorder"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:34353051",
+      "title": "Higher baseline serum adiponectin predicts better treatment remission in patients with generalized anxiety disorder treated with escitalopram"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:24931538",
+      "title": "Generalized anxiety disorder: how to treat, and for how long?"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:19334042",
+      "title": "How long should a trial of escitalopram treatment be in patients with major depressive disorder, generalised anxiety disorder or social anxiety disorder? An exploration of the randomised controlled trial database"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:10865302",
+      "title": "Efficacy of venlafaxine extended-release capsules in nondepressed outpatients with generalized anxiety disorder: A 6-month randomized controlled trial"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:14767398",
+      "title": "WCA recommendations for the long-term treatment of generalized anxiety disorder"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:32716222",
+      "title": "Relapse prevention in recurrent major depressive disorder. A comparison of different treatment options based on clinical experience and a critical review of the literature"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:1522078",
+      "title": "Long-term treatments of recurrent depressive disorders"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:17146414",
+      "title": "Preventing relapse and recurrence of depression: a brief review of therapeutic options"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:11816867",
+      "title": "Efficacy of mirtazapine for prevention of depressive relapse: a placebo-controlled double-blind trial of recently remitted high-risk patients"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:21135325",
+      "title": "Antidepressant monotherapy vs sequential pharmacotherapy and mindfulness-based cognitive therapy, or placebo, for relapse prophylaxis in recurrent depression"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:20008946",
+      "title": "Combination of antidepressant medications from treatment initiation for major depressive disorder: a double-blind randomized study"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:8992518",
+      "title": "[Controlled long-term prevention of unipolar depression with antidepressive agents of the second generation (SSRI)]"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:19193343",
+      "title": "Evidence that patients with single versus recurrent depressive episodes are differentially sensitive to treatment discontinuation: a meta-analysis of placebo-controlled randomized trials"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:11310816",
+      "title": "Algorithm for the treatment of chronic depression"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:33225492",
+      "title": "Continuation phase treatment outcomes for switching, combining, or augmenting strategies for treatment-resistant major depressive disorder: A VAST-D report"
+    }
+  ]
+}

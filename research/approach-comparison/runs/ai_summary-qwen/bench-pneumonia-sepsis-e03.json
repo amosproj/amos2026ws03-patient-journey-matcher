@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:39320478",
+      "title": "[What is confirmed in the treatment of sepsis? : An update]"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:29119848",
+      "title": "Management of community-acquired pneumonia in immunocompetent adults: updated Swedish guidelines 2017"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:16550155",
+      "title": "[Non-infective treatments for septic shock]"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:24122034",
+      "title": "Pneumonia in immunocompetent patients: combination antibiotic therapy"
+    },
+    {
+      "rank": 5,
+      "source_id": "zenodo:1734638",
+      "title": "A Case of Acute Double Pneumonia Treated With Oxygen; Recovery."
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:38739397",
+      "title": "Mortality of Patients With Sepsis Administered Piperacillin-Tazobactam vs Cefepime"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:30741328",
+      "title": "Challenges in the management of septic shock: a narrative review"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:30704260",
+      "title": "Early Use of Norepinephrine in Septic Shock Resuscitation (CENSER). A Randomized Trial"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:16163419",
+      "title": "[Severe community-acquired pneumonia in adults]"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:18444850",
+      "title": "Effect of clarithromycin in patients with sepsis and ventilator-associated pneumonia"
+    }
+  ]
+}

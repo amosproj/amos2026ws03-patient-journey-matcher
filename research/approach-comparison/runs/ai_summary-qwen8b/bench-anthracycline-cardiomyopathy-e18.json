@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:33191081",
+      "title": "Implantable Cardioverter Defibrillator Therapy in Patients with Acute Decompensated Heart Failure with Reduced Ejection Fraction: An Observation from the KCHF Registry"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:39918486",
+      "title": "Reassessing the need for primary prevention implantable cardioverter-defibrillators in contemporary patients with heart failure"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:39915204",
+      "title": "Reassessing the need for primary prevention implantable cardioverter-defibrillators in contemporary patients with heart failure"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:15590950",
+      "title": "Prophylactic use of an implantable cardioverter-defibrillator after acute myocardial infarction"
+    },
+    {
+      "rank": 5,
+      "source_id": "podcast:hfa_cardio_talk:7d5e922a-d8a5-47b5-88f8-2c43d2fed555",
+      "title": "Controversies in ICD/CRT implantation in non-ischemic cardiomyopathy for primary prevention"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:32919916",
+      "title": "Sacubitril/Valsartan and Sudden Cardiac Death According to Implantable Cardioverter-Defibrillator Use and Heart Failure Cause: A PARADIGM-HF Analysis"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:19723462",
+      "title": "Current status of implantable cardioverter-defibrillator therapy in heart failure"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:35753058",
+      "title": "Prevention of sudden death in heart failure with reduced ejection fraction: do we still need an implantable cardioverter-defibrillator for primary prevention?"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:41123523",
+      "title": "Long-Term Effect of ICDs in Nonischemic Heart Failure With Reduced Ejection Fraction: Extended Follow-Up Analysis of DANISH"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:22426975",
+      "title": "The timing of implantable cardioverter-defibrillator implantation in patients with heart failure"
+    }
+  ]
+}

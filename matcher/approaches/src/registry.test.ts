@@ -1,6 +1,6 @@
 import type { Approach } from "@matcher/core";
 import { expect, test } from "vitest";
-import { selectApproaches } from "./registry.ts";
+import { createVariants, selectApproaches } from "./registry.ts";
 
 function approach(name: string): Approach {
   return {
@@ -22,6 +22,39 @@ test("selects the named approaches in the order of the list", () => {
 
 test("selects all approaches for no names", () => {
   expect(selectApproaches(approaches, [])).toEqual(approaches);
+});
+
+test("gives the matchers without an encoder once and what each encoder adds once per encoder", () => {
+  const { sets, variants } = createVariants(
+    { db: {} as never, downloader: {} as never },
+    ["qwen", "bge"],
+  );
+
+  expect(variants).toEqual([
+    { name: "keyword", algorithm: "keyword", set: 0 },
+    { name: "graph", algorithm: "graph", set: 0 },
+    { name: "graph_keyword", algorithm: "graph_keyword", set: 0 },
+    { name: "ai_summary-qwen", algorithm: "ai_summary", set: 1 },
+    { name: "ai_summary-bge", algorithm: "ai_summary", set: 2 },
+  ]);
+  expect(sets.map((set) => set.map(({ name }) => name))).toEqual([
+    ["keyword", "graph", "graph_keyword"],
+    ["keyword", "graph", "ai_summary", "graph_keyword"],
+    ["keyword", "graph", "ai_summary", "graph_keyword"],
+  ]);
+});
+
+test("gives only the matchers without an encoder for no encoder", () => {
+  const { variants } = createVariants(
+    { db: {} as never, downloader: {} as never },
+    [],
+  );
+
+  expect(variants.map(({ name }) => name)).toEqual([
+    "keyword",
+    "graph",
+    "graph_keyword",
+  ]);
 });
 
 test("refuses an unknown name and lists the known ones", () => {

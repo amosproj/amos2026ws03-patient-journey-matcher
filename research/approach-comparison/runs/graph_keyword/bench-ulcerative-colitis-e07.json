@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:37656880",
+      "title": "Tofacitinib Versus Oral Prednisolone for Induction of Remission in Moderately Active Ulcerative Colitis [ORCHID]: A Prospective, Open-Label, Randomized, Pilot Study"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:28523450",
+      "title": "A Review of the Clinical Pharmacokinetics, Pharmacodynamics, and Immunogenicity of Vedolizumab"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:37803294",
+      "title": "Network meta-analysis on efficacy and safety of different biologics for ulcerative colitis"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:10659481",
+      "title": "Role of azathioprine in severe ulcerative colitis: one-year, placebo-controlled, randomized trial"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:40237360",
+      "title": "Disease Clearance in Ulcerative Colitis: A Narrative Review"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:26917043",
+      "title": "Effectiveness and Safety of Vedolizumab Induction Therapy for Patients With Inflammatory Bowel Disease"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:15824513",
+      "title": "Mycophenolate mofetil for remission induction in severe lupus nephritis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:35676620",
+      "title": "Comparative efficacy and safety of infliximab and vedolizumab therapy in patients with inflammatory bowel disease: a systematic review and meta-analysis"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:38251484",
+      "title": "Impact of low disease activity, remission, and complete remission on flares following tapering of corticosteroids and immunosuppressive therapy in patients with systemic lupus erythematous: a multinational cohort study"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:28564619",
+      "title": "Repeated pulses of methyl-prednisolone with reduced doses of prednisone improve the outcome of class III, IV and V lupus nephritis: An observational comparative study of the Lupus-Cruces and lupus-Bordeaux cohorts"
+    }
+  ]
+}

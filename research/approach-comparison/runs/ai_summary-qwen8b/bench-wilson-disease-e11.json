@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:43065597",
+      "title": "Suspected Penicillamine-Associated Acquired Cutis Laxa With Ulceration in a Patient With Wilson's Disease: A Case Report"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:7342491",
+      "title": "The use of D-penicillamine in cystinuria: efficacy and untoward reactions"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:43105292",
+      "title": "D-Penicillamine Therapy and Aortic Root Dimensions in Wilson's Disease: A Cardiovascular Magnetic Resonance Study"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:3534301",
+      "title": "Management of cystine nephrolithiasis with alpha-mercaptopropionylglycine"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:795022",
+      "title": "Controlled trial of D-penicillamine in rheumatoid arthritis. Dose effect and the role of zinc"
+    },
+    {
+      "rank": 6,
+      "source_id": "podcast:easl_podcasts:Buzzsprout-19440179",
+      "title": "A joint EASL-ERN RARE-LIVER DeepDive – Wilson’s disease: a 2026 update"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:18951580",
+      "title": "Penicillamine therapy for pediatric cystinuria: experience from a cohort of American children"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:4216306",
+      "title": "Trial comparing D-penicillamine and gold in rheumatoid arthritis. Preliminary report"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:31838861",
+      "title": "[Liver transplantation in Wilson's disease patients, 1996-2017]"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:39151490",
+      "title": "Acute insomnia as the initial manifestation of Wilson' s disease: A Case Report"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:40449742",
+      "title": "Consistent differential effects of bupropion and mirtazapine in major depression"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:21764118",
+      "title": "Sertraline or mirtazapine for depression in dementia (HTA-SADD): a randomised, multicentre, double-blind, placebo-controlled trial"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:20008946",
+      "title": "Combination of antidepressant medications from treatment initiation for major depressive disorder: a double-blind randomized study"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:41679391",
+      "title": "Management of insomnia symptoms in depressed patients treated with agomelatine, mirtazapine and trazodone: A systematic review and meta-analysis"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:16554525",
+      "title": "Bupropion-SR, sertraline, or venlafaxine-XR after failure of SSRIs for depression"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:15575802",
+      "title": "Daytime sleepiness and insomnia as correlates of depression"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:16816220",
+      "title": "A comparison of mirtazapine and nortriptyline following two consecutive failed medication treatments for depressed outpatients: a STAR*D report"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:40616802",
+      "title": "Antidepressant Therapy and Depression Disorder"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:24239431",
+      "title": "Bupropion response on sleep quality in patients with depression: implications for increased cardiovascular disease risk"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:10235695",
+      "title": "Mirtazapine: a review of its use in major depression"
+    }
+  ]
+}

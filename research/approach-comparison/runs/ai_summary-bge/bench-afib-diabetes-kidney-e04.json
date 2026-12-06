@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:21873708",
+      "title": "Prevention of stroke and systemic embolism with rivaroxaban compared with warfarin in patients with non-valvular atrial fibrillation and moderate renal impairment"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:23030284",
+      "title": "Rivaroxaban for stroke prevention in atrial fibrillation: a critical review of the ROCKET AF trial"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:29169468",
+      "title": "Renal Outcomes in Anticoagulated Patients With Atrial Fibrillation"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:29882198",
+      "title": "Safety and effectiveness of rivaroxaban and warfarin in moderate-to-advanced CKD: real world data"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:33647941",
+      "title": "Anticoagulation management in haemodialysis patients with atrial fibrillation: evidence and opinion"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:24895454",
+      "title": "Efficacy and safety of rivaroxaban compared with warfarin among elderly patients with nonvalvular atrial fibrillation in the Rivaroxaban Once Daily, Oral, Direct Factor Xa Inhibition Compared With Vitamin K Antagonism for Prevention of Stroke and Embolism Trial in Atrial Fibrillation (ROCKET AF)"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:23212720",
+      "title": "Renal dysfunction as a predictor of stroke and systemic embolism in patients with nonvalvular atrial fibrillation: validation of the R(2)CHADS(2) index in the ROCKET AF (Rivaroxaban Once-daily, oral, direct factor Xa inhibition Compared with vitamin K antagonism for prevention of stroke and Embolism Trial in Atrial Fibrillation) and ATRIA (AnTicoagulation and Risk factors In Atrial fibrillation) study cohorts"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:27358434",
+      "title": "Impact of Renal Function on Outcomes With Edoxaban in the ENGAGE AF-TIMI 48 Trial"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:23790601",
+      "title": "Stroke prevention in atrial fibrillation patients with chronic kidney disease"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:31599871",
+      "title": "Drugs for atrial fibrillation"
+    }
+  ]
+}

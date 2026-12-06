@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:35994106",
+      "title": "Automated insulin delivery systems: from early research to routine care of type 1 diabetes"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:36734145",
+      "title": "The Artificial Pancreas and Type 1 Diabetes"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:35099302",
+      "title": "Current Status and Emerging Options for Automated Insulin Delivery Systems"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:32069100",
+      "title": "Where Do We Stand with Closed-Loop Systems and Their Challenges?"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:30292578",
+      "title": "Closed-loop insulin delivery in suboptimally controlled type 1 diabetes: a multicentre, 12-week randomised trial"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:27629148",
+      "title": "Safety of a Hybrid Closed-Loop Insulin Delivery System in Patients With Type 1 Diabetes"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:30875898",
+      "title": "Current Diabetes Technology: Striving for the Artificial Pancreas"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:33411096",
+      "title": "Artificial Pancreas Technology Offers Hope for Childhood Diabetes"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:29946127",
+      "title": "Technology in the management of type 1 diabetes mellitus - current status and future prospects"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:32569476",
+      "title": "Closed-loop control in insulin pumps for type-1 diabetes mellitus: safety and efficacy"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:18444850",
+      "title": "Effect of clarithromycin in patients with sepsis and ventilator-associated pneumonia"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:16163419",
+      "title": "[Severe community-acquired pneumonia in adults]"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:11680110",
+      "title": "Defining severe community-acquired pneumonia"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:30118377",
+      "title": "Severe community-acquired pneumonia: current management and future therapeutic alternatives"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:11355117",
+      "title": "Efficacy and tolerability of piperacillin/tazobactam versus ceftazidime in association with amikacin for treating nosocomial pneumonia in intensive care patients: a prospective randomized multicenter trial"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:31926637",
+      "title": "From a pressure-guided to a perfusion-centered resuscitation strategy in septic shock: Critical literature review and illustrative case"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:20160050",
+      "title": "Empiric combination antibiotic therapy is associated with improved outcome against sepsis due to Gram-negative bacteria: a retrospective analysis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:26765979",
+      "title": "Individualized antibiotic strategies"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:15343024",
+      "title": "Practice parameters for hemodynamic support of sepsis in adult patients: 2004 update"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:41305690",
+      "title": "Piperacillin-tazobactam-induced hemophagocytic lymphohistiocytosis in a patient with community-acquired pneumonia: A case report and literature review on diagnostic challenges of elevated procalcitonin"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "zenodo:17543600",
+      "title": "Evaluating the Predictive Value of Clinical Factors for Pembrolizumab Efficacy and Safety in Advanced NSCLC with High PD-L1 Expression (TPS ≥ 50%)"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:33513313",
+      "title": "Pembrolizumab Plus Ipilimumab or Placebo for Metastatic Non-Small-Cell Lung Cancer With PD-L1 Tumor Proportion Score ≥ 50%: Randomized, Double-Blind Phase III KEYNOTE-598 Study"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:28168303",
+      "title": "Pembrolizumab as first-line therapy for patients with PD-L1-positive advanced non-small cell lung cancer: a phase 1 trial"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:31446994",
+      "title": "Safety and efficacy of pembrolizumab monotherapy in elderly patients with PD-L1-positive advanced non-small-cell lung cancer: Pooled analysis from the KEYNOTE-010, KEYNOTE-024, and KEYNOTE-042 studies"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:43099908",
+      "title": "Pembrolizumab-Induced Pneumonitis in Esophageal Cancer: Three Clinical Scenarios and a Management Framework"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:29145737",
+      "title": "Pembrolizumab as first-line therapy for metastatic non-small-cell lung cancer"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:31436226",
+      "title": "Pembrolizumab for the treatment of nonsmall cell lung cancer: Current status and future directions"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:39072325",
+      "title": "Comparative long-term outcomes of pembrolizumab plus chemotherapy versus pembrolizumab monotherapy as first-line therapy for metastatic non-small-cell lung cancer: a systematic review and network meta-analysis"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:43055942",
+      "title": "Prognostic Impact of Checkpoint Inhibitor Pneumonitis: Results from a Multicenter Prospective Observational Study (CS-Lung004)"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:35464480",
+      "title": "Checkpoint Inhibitor Pneumonitis Induced by Anti-PD-1/PD-L1 Therapy in Non-Small-Cell Lung Cancer: Occurrence and Mechanism"
+    }
+  ]
+}

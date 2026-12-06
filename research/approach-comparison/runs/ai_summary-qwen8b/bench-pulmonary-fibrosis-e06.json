@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:37510750",
+      "title": "A Real-World Multicenter Retrospective Observational Study on Polish Experience with Nintedanib Therapy in Patients with Idiopathic Pulmonary Fibrosis: The PolExNIB Study"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:30249169",
+      "title": "Nintedanib in the management of idiopathic pulmonary fibrosis: clinical trial evidence and real-world experience"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:29101500",
+      "title": "Early clinical experiences with nintedanib in three UK tertiary interstitial lung disease centres"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:27544537",
+      "title": "Insights from the German Compassionate Use Program of Nintedanib for the Treatment of Idiopathic Pulmonary Fibrosis"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:27863518",
+      "title": "Safety and efficacy of bridging to lung transplantation with antifibrotic drugs in idiopathic pulmonary fibrosis: a case series"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:35113907",
+      "title": "Tolerability of nintedanib in the elderly with idiopathic pulmonary fibrosis: A single-center retrospective study"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:26400368",
+      "title": "Safety, tolerability and appropriate use of nintedanib in idiopathic pulmonary fibrosis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:31531619",
+      "title": "Safety and tolerability of nintedanib in patients with idiopathic pulmonary fibrosis in Brazil"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:30618768",
+      "title": "South-West of England's Experience of the Safety and Tolerability Pirfenidone and Nintedanib for the Treatment of Idiopathic Pulmonary Fibrosis (IPF)"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:31492155",
+      "title": "Antifibrotic therapy for idiopathic pulmonary fibrosis: time to treat"
+    }
+  ]
+}

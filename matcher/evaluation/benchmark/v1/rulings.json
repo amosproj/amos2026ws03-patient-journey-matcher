@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "benchmark": "v1",
+  "about": "What the fourth judge decided for the sources of benchmark v1 that came after its jury and that its three judges disputed. How they were made: research/approach-comparison.md.",
+  "points": {
+    "bench-afib-diabetes-kidney-e04": [
+      {
+        "source_id": "pubmed:29882198",
+        "grade": 1,
+        "adjudicator": "gemini-4-neon",
+        "reason": "Right disease, different situation: the study evaluates rivaroxaban for non-valvular atrial fibrillation in CKD, matching the patient's disease and newly started drug, but restricts its cohort to CKD stage 3b-4 rather than the patient's stable CKD stage 3a (eGFR 52, CrCl 54) receiving full-dose therapy."
+      }
+    ],
+    "bench-afib-diabetes-kidney-e10": [
+      {
+        "source_id": "pubmed:34619108",
+        "grade": 3,
+        "adjudicator": "claude-opus-5-5",
+        "reason": "Level 3, the treatment running at the focus: an SGLT2 inhibitor is running and was explicitly continued at e10 despite the eGFR fall, his eGFR 34 and UACR 286 lie inside the trial range, and a different molecule of the same class in his own setting is not capped by the rule on treatments not received."
+      }
+    ],
+    "bench-depression-recurrent-e05": [
+      {
+        "source_id": "pubmed:28697253",
+        "grade": 3,
+        "adjudicator": "claude-opus-5-5",
+        "reason": "Level 3, the current situation: the trial tests switching versus augmenting after non-response to an adequate antidepressant course, the very decision made at e05, and the cap for a treatment the patient did not get does not apply because he is in that setting."
+      }
+    ],
+    "bench-lung-cancer-copd-e07": [
+      {
+        "source_id": "pubmed:31446994",
+        "grade": 0,
+        "adjudicator": "gpt-6.1-sol",
+        "reason": "The wrong-population rule applies because the reported efficacy and safety analysis concerns patients aged at least 75, whereas this patient is 68."
+      }
+    ],
+    "bench-lupus-nephritis-e13": [
+      {
+        "source_id": "pubmed:26179016",
+        "grade": 2,
+        "adjudicator": "claude-opus-5-5",
+        "reason": "Level 2, the disease state in general at this phase: the title and abstract give a broad overview of SLE diagnosis and treatment, and this general content reaches the patient's current phase through the belimumab add-on indication for autoantibody-positive, highly active disease unresponsive to standard therapy."
+      },
+      {
+        "source_id": "pubmed:27670650",
+        "grade": 1,
+        "adjudicator": "gemini-4-neon",
+        "reason": "Right disease, but generic: judging only the title and abstract, this is a broad overview of general SLE management that mentions belimumab and MMF only in passing and does not address stopping hydroxychloroquine for retinopathy or escalating to belimumab in steroid-dependent post-nephritis SLE."
+      }
+    ],
+    "bench-obesity-fatty-liver-e05": [
+      {
+        "source_id": "pubmed:33185364",
+        "grade": 1,
+        "adjudicator": "gpt-6.1-sol",
+        "reason": "The different-situation rule applies because the trial concerns biopsy-confirmed NASH with staged fibrosis, whereas this patient has MASLD without established steatohepatitis or fibrosis stage."
+      },
+      {
+        "source_id": "pubmed:39412509",
+        "grade": 1,
+        "adjudicator": "gpt-6.1-sol",
+        "reason": "The different-situation rule applies because this design-and-baseline report concerns biopsy-proven MASH with F2–F3 fibrosis, neither of which is established in this patient."
+      },
+      {
+        "source_id": "pubmed:42805503",
+        "grade": 3,
+        "adjudicator": "gemini-4-neon",
+        "reason": "Fits the focus: the guidance directly addresses VCTE-based candidate selection, initiation, and monitoring of semaglutide 2.4 mg weekly alongside lifestyle therapy in obese adults with non-cirrhotic MASLD/MASH and suspected significant fibrosis, matching the treatment started at e05 without MASH or F2-F3 fibrosis being ruled out."
+      }
+    ],
+    "bench-pneumonia-sepsis-e03": [
+      {
+        "source_id": "pubmed:16608946",
+        "grade": 3,
+        "adjudicator": "claude-opus-5-5",
+        "reason": "Level 3, the current situation: the study follows hospitalized CAP patients for progression to severe sepsis and septic shock early in the hospital course, which is what happens at e03, so measuring the predictors at ED presentation does not make it a past phase."
+      },
+      {
+        "source_id": "pubmed:19953222",
+        "grade": 1,
+        "adjudicator": "gpt-6.1-sol",
+        "reason": "The different-setting rule applies because the abstract restricts its macrolide findings to invasively ventilated CAP patients, while this patient currently receives high-flow oxygen."
+      },
+      {
+        "source_id": "pubmed:26765979",
+        "grade": 3,
+        "adjudicator": "gpt-6.1-sol",
+        "reason": "The focus-fit rule applies because the abstract explicitly addresses combination antibiotics and individualized dosing in critically ill patients with septic shock, matching the current treatment escalation."
+      }
+    ],
+    "bench-prostate-metastatic-hormone-sensitive-e09": [
+      {
+        "source_id": "pubmed:37183160",
+        "grade": 1,
+        "adjudicator": "gemini-4-neon",
+        "reason": "Too vague rule: because this is a 'Re:' commentary with an empty abstract (Judges A and B omitted 'Re:' from their quotes), the text does not state what the commentary argues or whether it applies to this patient's high-volume disease or current toxicity, capping the grade at 1."
+      }
+    ],
+    "bench-prostate-surveillance-upgrade-e14": [
+      {
+        "source_id": "pubmed:19281468",
+        "grade": 2,
+        "adjudicator": "claude-opus-5-5",
+        "reason": "Fits the context: the paper reports continence and erectile recovery after bilateral nerve-sparing robotic prostatectomy, an older event (e11) whose effects continue, which rules out a past phase (1), but it says nothing on the focus's tadalafil rehabilitation, pelvic floor training or PSA follow-up, so it is not a 3."
+      },
+      {
+        "source_id": "pubmed:22840353",
+        "grade": 2,
+        "adjudicator": "claude-opus-5-5",
+        "reason": "Level 2, an older event whose effects continue: the trial compares approaches to the completed prostatectomy by continence and potency recovery, the effects the context lists as ongoing, and addresses nothing done at e14 such as penile rehabilitation, pelvic floor training or PSA follow-up."
+      }
+    ],
+    "bench-type-one-diabetes-pump-e04": [
+      {
+        "source_id": "pubmed:26740634",
+        "grade": 0,
+        "adjudicator": "claude-opus-5-5",
+        "reason": "Wrong population: the trial enrolled only adolescents (mean age 15.4 years, as the title says) while the patient is a 24-year-old adult, and the scale gives a wrong population a 0 even when disease and therapy match."
+      },
+      {
+        "source_id": "pubmed:27612500",
+        "grade": 0,
+        "adjudicator": "gpt-6.1-sol",
+        "reason": "The wrong-population rule applies because the study evaluates adolescents, whereas the patient is a 24-year-old adult."
+      },
+      {
+        "source_id": "pubmed:27629148",
+        "grade": 1,
+        "adjudicator": "gemini-4-neon",
+        "reason": "Too vague rule: because the abstract is empty, the title alone confirms type 1 diabetes and a hybrid closed-loop system but does not specify patient age/population, clinical setting, or outcomes, capping the grade at 1 when judging only what the title and abstract say."
+      },
+      {
+        "source_id": "pubmed:31953687",
+        "grade": 0,
+        "adjudicator": "gpt-6.1-sol",
+        "reason": "The wrong-population rule applies because the initiation protocol was evaluated in children aged 7–18, whereas the patient is 24."
+      }
+    ],
+    "bench-type-one-diabetes-pump-e07": [
+      {
+        "source_id": "pubmed:16774616",
+        "grade": 0,
+        "adjudicator": "gemini-4-neon",
+        "reason": "Wrong population rule: the review focuses on hypoglycemia and DKA with insulin pump therapy in children and adolescents, whereas this patient is a 24-year-old adult."
+      },
+      {
+        "source_id": "pubmed:22127748",
+        "grade": 0,
+        "adjudicator": "gemini-4-neon",
+        "reason": "Wrong population rule: the review specifically covers DKA management in children and adolescents, whereas this patient is a 24-year-old adult."
+      }
+    ]
+  }
+}

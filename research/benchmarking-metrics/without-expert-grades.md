@@ -61,9 +61,11 @@ What to use:
 Change one fact of a journey and check that the results move as they must. The check is a rule, not a grade, so anyone can verify it, and it needs a journey and no grades.
 
 ```sh
-node --env-file=.env scripts/controlled-pairs.mjs                         # all journeys, about 3 minutes
+node --env-file=.env scripts/controlled-pairs.mjs                         # all journeys
 node --env-file=.env scripts/controlled-pairs.mjs Patient-11 Patient-12
 ```
+
+It runs every matcher the server offers: keyword, graph, their fusion, and the AI summary approach when `SEMANTIC_MODEL` is set.
 
 [`scripts/controlled-pairs.mjs`](../../scripts/controlled-pairs.mjs) builds the pairs from the fields of an event in `timeline.json` and matches both versions with `as_of` at the date of that event:
 

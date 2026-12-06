@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:29490307",
+      "title": "Real-World Experience with Nintedanib in Patients with Idiopathic Pulmonary Fibrosis"
+    },
+    {
+      "rank": 2,
+      "source_id": "zenodo:20408365",
+      "title": "Idiopathic Pulmonary Fibrosis Disease Trajectory and Antifibrotic Therapy Outcomes: A Prospective Three-Year Cohort with Longitudinal Lung Function and Survival Analysis"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:29366978",
+      "title": "Safety and efficacy of nintedanib in idiopathic pulmonary fibrosis: A real-life observational study in Greece"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:27544537",
+      "title": "Insights from the German Compassionate Use Program of Nintedanib for the Treatment of Idiopathic Pulmonary Fibrosis"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:33098554",
+      "title": "Real-World Study Analysing Progression and Survival of Patients with Idiopathic Pulmonary Fibrosis with Preserved Lung Function on Antifibrotic Treatment"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:28889759",
+      "title": "Nintedanib with Add-on Pirfenidone in Idiopathic Pulmonary Fibrosis. Results of the INJOURNEY Trial"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:27863518",
+      "title": "Safety and efficacy of bridging to lung transplantation with antifibrotic drugs in idiopathic pulmonary fibrosis: a case series"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:31578210",
+      "title": "Antifibrotic therapy for fibrotic lung disease beyond idiopathic pulmonary fibrosis"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:31531619",
+      "title": "Safety and tolerability of nintedanib in patients with idiopathic pulmonary fibrosis in Brazil"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:36928494",
+      "title": "A Narrative Review of Real-World Data on the Safety of Nintedanib in Patients with Idiopathic Pulmonary Fibrosis"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:38890752",
+      "title": "II Brazilian Society of Rheumatology consensus for lupus nephritis diagnosis and treatment"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:34274543",
+      "title": "Eurolupus cyclophosphamide plus repeated pulses of methyl-prednisolone for the induction therapy of class III, IV and V lupus nephritis"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:43080271",
+      "title": "Belimumab added to multi-target therapy in lupus nephritis: a retrospective cohort study of efficacy, divergent temporal response patterns, and safety"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:36302567",
+      "title": "Safety and Efficacy of Belimumab in Patients with Lupus Nephritis: Open-Label Extension of BLISS-LN Study"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:26471017",
+      "title": "Lupus nephritis: an update"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:42389424",
+      "title": "Case Series of the Combination of Voclosporin and Belimumab Treatment of Lupus Nephritis"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:39980455",
+      "title": "Association of low-grade proteinuria with changes of lupus nephritis in kidney biopsy in SLE patients"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:39993749",
+      "title": "Severe Systemic Lupus Erythematosus with Anti-centromere Antibody"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:32353879",
+      "title": "Per-protocol repeat kidney biopsy portends relapse and long-term outcome in incident cases of proliferative lupus nephritis"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:35212719",
+      "title": "High incidence of proliferative and membranous nephritis in SLE patients with low proteinuria in the Accelerating Medicines Partnership"
+    }
+  ]
+}

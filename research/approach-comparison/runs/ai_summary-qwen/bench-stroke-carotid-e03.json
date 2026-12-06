@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:32105259",
+      "title": "[Carotid endarterectomy in acute period of ischemic stroke]"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:21743166",
+      "title": "Recent concepts in the management of extracranial carotid stenosis: carotid endarterectomy versus carotid artery stenting"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:7723155",
+      "title": "Endarterectomy for asymptomatic carotid artery stenosis. Executive Committee for the Asymptomatic Carotid Atherosclerosis Study"
+    },
+    {
+      "rank": 4,
+      "source_id": "zenodo:15798264",
+      "title": "Carotid Endarterectomy in Asymptomatic Carotid Stenosis"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:43062745",
+      "title": "Compared strategies of carotid revascularization periprocedural risks and long-term outcomes: a systematic review and meta-analysis of randomized trials of stenting versus endarterectomy"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:20505173",
+      "title": "Stenting versus endarterectomy for treatment of carotid-artery stenosis"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:1674060",
+      "title": "MRC European Carotid Surgery Trial: interim results for symptomatic patients with severe (70-99%) or with mild (0-29%) carotid stenosis. European Carotid Surgery Trialists' Collaborative Group"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:15135594",
+      "title": "Prevention of disabling and fatal strokes by successful carotid endarterectomy in patients without recent neurological symptoms: randomised controlled trial"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:1852179",
+      "title": "Beneficial effect of carotid endarterectomy in symptomatic patients with high-grade carotid stenosis"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:15470212",
+      "title": "Protected carotid-artery stenting versus endarterectomy in high-risk patients"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:20596790",
+      "title": "Does surgically induced weight loss improve daytime sleepiness?"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:33055387",
+      "title": "Change of respiratory functions, the STOP-Bang questionnaire, and Epworth sleepiness scale after bariatric surgery"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:31808119",
+      "title": "Roux-en-Y Gastric Bypass as a Treatment for Barrett's Esophagus after Sleeve Gastrectomy"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:25903074",
+      "title": "Utility of the STOP-BANG components to identify sleep apnea using home respiratory polygraphy"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:34642101",
+      "title": "Surgical, metabolic, and prognostic outcomes for Roux-en-Y gastric bypass versus sleeve gastrectomy: a systematic review"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:29340679",
+      "title": "Effect of Laparoscopic Sleeve Gastrectomy vs Laparoscopic Roux-en-Y Gastric Bypass on Weight Loss in Patients With Morbid Obesity: The SM-BOSS Randomized Clinical Trial"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:17968169",
+      "title": "Gut hormones as mediators of appetite and weight loss after Roux-en-Y gastric bypass"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:35028871",
+      "title": "Outcome of Sleeve Gastrectomy Converted to Roux-en-Y Gastric Bypass and One-Anastomosis Gastric Bypass"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:38908791",
+      "title": "Prevalence of obstructive sleep apnea in obese patients candidates for bariatric surgery and predictive questionnaires"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:15273546",
+      "title": "The early effect of the Roux-en-Y gastric bypass on hormones involved in body weight regulation and glucose metabolism"
+    }
+  ]
+}

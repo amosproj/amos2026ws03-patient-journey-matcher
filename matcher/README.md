@@ -14,7 +14,7 @@ Programs reach the approaches only through `approaches` and the contracts in `co
 
 ## Rules
 
-- **Files are named after their content** (`contracts.ts`, `downloader.ts`); programs start in `src/main.ts` (`evaluation`: `src/cli.ts`); `index.ts` only re-exports (`db`).
+- **Files are named after their content** (`contracts.ts`, `downloader.ts`); programs start in `src/main.ts` (`evaluation`: `src/cli.ts` and `src/compare-cli.ts`); `index.ts` only re-exports (`db`).
 - **Factories get their dependencies:** `createX(dependencies)`; only `main.ts` creates the database pool and the downloader.
 - **Tests sit next to the code** (`x.test.ts`); database tests use `createTestDatabase()`, skip without `TEST_DATABASE_URL` and must run on CI.
 - **Checks:** `pnpm lint`, `pnpm typecheck` (strict, no unused code) and `pnpm test`; `make test` and CI run them.

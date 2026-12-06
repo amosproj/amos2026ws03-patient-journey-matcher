@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:40903851",
+      "title": "Early insulin degludec with continuous intravenous insulin infusion in the management of diabetic ketoacidosis: A randomized controlled trial"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:23389397",
+      "title": "Diabetic ketoacidosis at the onset of type 1 diabetes is associated with future HbA1c levels"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:33318067",
+      "title": "Causes of diabetic ketoacidosis among adults with type 1 diabetes mellitus: insulin pump users and non-users"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:22127748",
+      "title": "The management of diabetic ketoacidosis in children"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:39314201",
+      "title": "Continuous ketone monitoring: Exciting implications for clinical practice"
+    },
+    {
+      "rank": 6,
+      "source_id": "zenodo:14227078",
+      "title": "Prospective Observational Assessment of the Clinic-Demographic and Outcome Profile of Diabetic Ketoacidosis in Children with Type 1 Diabetes Mellitus"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:26649321",
+      "title": "A Multicenter Retrospective Survey regarding Diabetic Ketoacidosis Management in Italian Children with Type 1 Diabetes"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:32449138",
+      "title": "Management of Diabetic Ketoacidosis in Children and Adolescents with Type 1 Diabetes Mellitus"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:28667128",
+      "title": "Diabetic Ketoacidosis at Diagnosis of Type 1 Diabetes Predicts Poor Long-term Glycemic Control"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:16774616",
+      "title": "Hypoglycemia and ketoacidosis with insulin pump therapy in children and adolescents"
+    }
+  ]
+}

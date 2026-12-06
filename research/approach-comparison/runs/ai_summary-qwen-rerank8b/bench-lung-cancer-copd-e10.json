@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:32554618",
+      "title": "Chronic immune checkpoint inhibitor pneumonitis"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:30429022",
+      "title": "Pre-existing pulmonary fibrosis is a risk factor for anti-PD-1-related pneumonitis in patients with non-small cell lung cancer: A retrospective analysis"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:35464480",
+      "title": "Checkpoint Inhibitor Pneumonitis Induced by Anti-PD-1/PD-L1 Therapy in Non-Small-Cell Lung Cancer: Occurrence and Mechanism"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:34122422",
+      "title": "Immune Checkpoint Inhibitor-Associated Pneumonitis in Non-Small Cell Lung Cancer: Current Understanding in Characteristics, Diagnosis, and Management"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:31446020",
+      "title": "Prognostic Impact and Risk Factors of Immune-Related Pneumonitis in Patients With Non-Small-Cell Lung Cancer Who Received Programmed Death 1 Inhibitors"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:27540850",
+      "title": "Incidence of Programmed Cell Death 1 Inhibitor-Related Pneumonitis in Patients With Advanced Cancer: A Systematic Review and Meta-analysis"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:28499515",
+      "title": "Incidence of Pneumonitis With Use of Programmed Death 1 and Programmed Death-Ligand 1 Inhibitors in Non-Small Cell Lung Cancer: A Systematic Review and Meta-Analysis of Trials"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:30267842",
+      "title": "Pneumonitis in Non-Small Cell Lung Cancer Patients Receiving Immune Checkpoint Immunotherapy: Incidence and Risk Factors"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:43099908",
+      "title": "Pembrolizumab-Induced Pneumonitis in Esophageal Cancer: Three Clinical Scenarios and a Management Framework"
+    },
+    {
+      "rank": 10,
+      "source_id": "zenodo:10597720",
+      "title": "Pembrolizumab-induced Takutsubo's, Pneumonitis, and Hypophysitis"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:29680952",
+      "title": "Functional outcomes of robot-assisted radical prostatectomy in patients eligible for active surveillance"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:21035248",
+      "title": "A prospective trial comparing consecutive series of open retropubic and robot-assisted laparoscopic radical prostatectomy in a centre with a limited caseload"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:17619732",
+      "title": "Histopathologic outcomes of robotic radical prostatectomy"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:19817747",
+      "title": "Short-term outcomes of the prospective multicentre 'Prostate Cancer Research International: Active Surveillance' study"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:23470027",
+      "title": "Long-term evaluation of survival, continence and potency (SCP) outcomes after robot-assisted radical prostatectomy (RARP)"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:19281468",
+      "title": "A prospective, non-randomized trial comparing robot-assisted laparoscopic and retropubic radical prostatectomy in one European institution"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:18501455",
+      "title": "Adjuvant radiotherapy following radical prostatectomy for pathologic T3 or margin-positive prostate cancer: a systematic review and meta-analysis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:24928375",
+      "title": "Predictors of short-term recovery of urinary continence after radical prostatectomy"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:25770484",
+      "title": "Urinary Incontinence and Erectile Dysfunction After Robotic Versus Open Radical Prostatectomy: A Prospective, Controlled, Nonrandomised Trial"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:26397171",
+      "title": "Systematic review of surgical treatment of post radical prostatectomy stress urinary incontinence"
+    }
+  ]
+}

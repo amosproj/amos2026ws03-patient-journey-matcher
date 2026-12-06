@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:31609930",
+      "title": "Switching to Fixed-Dose Bictegravir, Emtricitabine, and Tenofovir Alafenamide (B/F/TAF) in Virologically Suppressed HIV-1 Infected Women: A Randomized, Open-Label, Multicenter, Active-Controlled, Phase 3, Noninferiority Trial"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:31068270",
+      "title": "Bictegravir combined with emtricitabine and tenofovir alafenamide versus dolutegravir, abacavir, and lamivudine for initial treatment of HIV-1 infection: week 96 results from a randomised, double-blind, multicentre, phase 3, non-inferiority trial"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:30803969",
+      "title": "Resistance Analysis of Bictegravir-Emtricitabine-Tenofovir Alafenamide in HIV-1 Treatment-Naive Patients through 48 Weeks"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:30460547",
+      "title": "Bictegravir/Emtricitabine/Tenofovir Alafenamide: A Review in HIV-1 Infection"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:35527425",
+      "title": "Bictegravir/emtricitabine/tenofovir alafenamide in older individuals with HIV: Results of a 96-week, phase 3b, open-label, switch trial in virologically suppressed people ≥65 years of age"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:40284953",
+      "title": "Bictegravir/Emtricitabine/Tenofovir Alafenamide in Adults with HIV/HBV Coinfection: An Open-Label, Single-Arm, Safety and Efficacy Switch Study"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:32504574",
+      "title": "Fixed-dose combination bictegravir, emtricitabine, and tenofovir alafenamide versus dolutegravir-containing regimens for initial treatment of HIV-1 infection: week 144 results from two randomised, double-blind, multicentre, phase 3, non-inferiority trials"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:28867497",
+      "title": "Bictegravir, emtricitabine, and tenofovir alafenamide versus dolutegravir, abacavir, and lamivudine for initial treatment of HIV-1 infection (GS-US-380-1489): a double-blind, multicentre, phase 3, randomised controlled non-inferiority trial"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:37494942",
+      "title": "Bictegravir, emtricitabine, and tenofovir alafenamide versus dolutegravir, emtricitabine, and tenofovir disoproxil fumarate for initial treatment of HIV-1 and hepatitis B coinfection (ALLIANCE): a double-blind, multicentre, randomised controlled, phase 3 non-inferiority trial"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:41344350",
+      "title": "Fixed-dose combination bictegravir-emtricitabine-tenofovir alafenamide twice-daily for treatment of HIV during rifampicin-based tuberculosis treatment (INSIGHT Study): a phase 2b, open-label, randomised non-comparative trial"
+    }
+  ]
+}
