@@ -84,6 +84,8 @@ export async function explainSemantic(
       searchOptions: {
         limit: request.limit,
         contentTypes: request.content_types,
+        publishedFrom: request.published_from,
+        publishedTo: request.published_to,
       },
       variant,
       experiment,

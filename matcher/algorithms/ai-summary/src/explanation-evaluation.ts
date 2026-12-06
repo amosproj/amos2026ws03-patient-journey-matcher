@@ -53,11 +53,7 @@ export async function evaluateSemanticExplanation(
   const encode = embeddingBatch(encoder, model);
   const features = orderedEvents(state).slice(0, 4);
   const [whole] = await encode("query", [queryText(state)]);
-  const [resource] = await search.resources(
-    whole,
-    [target],
-    options.contentTypes,
-  );
+  const [resource] = await search.resources(whole, [target], options);
   if (!resource) throw new Error("Target resource is unavailable");
   const baseline = resource.similarity;
   const occlusionPhase = await measurePhase(async () =>

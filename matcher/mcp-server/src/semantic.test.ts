@@ -7,6 +7,7 @@ import {
   type Model,
   queryText,
 } from "@matcher/ai-summary";
+import type { MatchOptions } from "@matcher/core";
 import { createDocumentStore, type Queryable } from "@matcher/db";
 import {
   createTestDatabase,
@@ -21,6 +22,7 @@ import { beforeAll, describe, expect, test, vi } from "vitest";
 import { matchJourneyInputSchema, matchResultSchema } from "./contract.ts";
 import { createMcpHttpServer } from "./http.ts";
 import { createMatchService } from "./match.ts";
+import { explainSemantic } from "./semantic-explain.ts";
 
 const journey = {
   patient_id: "synthetic",
@@ -176,6 +178,95 @@ describe.skipIf(!testDatabaseUrl())(
         expect(encode.mock.calls[0][2][0]).not.toContain("Future treatment");
         await approach.indexer.index(() => {});
         expect(encode).toHaveBeenCalledTimes(1);
+      }
+    });
+
+    test("filters by publication date; undated documents drop out", async () => {
+      // known only to the month
+      await database.pool.query(
+        "UPDATE documents SET published_at = '2024-03-01', published_precision = 'month' WHERE id = 'pubmed:a'",
+      );
+      const { matcher } = createSemanticApproach({
+        db: database.pool,
+        model: "qwen",
+        encoder: { encode },
+      });
+      const ids = async (options: Omit<MatchOptions, "limit">) =>
+        (
+          await matcher.match(
+            { focus: journey.events[1], context: [] },
+            { limit: 10, ...options },
+          )
+        ).map((hit) => hit.documentId);
+
+      expect(await ids({})).toEqual(["pubmed:a", "youtube:v"]);
+      expect(await ids({ publishedFrom: "2024-03-15" })).toEqual(["pubmed:a"]);
+      expect(await ids({ publishedTo: "2024-02-29" })).toEqual([]);
+
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async (_url: unknown, init: { body: string }) => {
+          const { mode, offsets, texts } = JSON.parse(init.body) as {
+            mode: "query" | "document";
+            offsets?: boolean;
+            texts: string[];
+          };
+          return Response.json(
+            offsets
+              ? { visibleEnd: 5 }
+              : { vectors: await encode("qwen", mode, texts) },
+          );
+        }),
+      );
+      try {
+        const request = {
+          journey,
+          algorithm: "ai_summary",
+          published_from: "2024-03-15",
+          published_to: "2024-03-15",
+        };
+        expect(
+          await explainSemantic(database.pool, "qwen", {
+            request,
+            source_id: "pubmed:a",
+            sentences: true,
+          }),
+        ).toEqual({
+          kind: "sentences",
+          passages: [{ kind: "title", text: "Alpha", change: 1 }],
+        });
+        expect(
+          await explainSemantic(database.pool, "qwen", {
+            request,
+            source_id: "pubmed:a",
+            edits: [{ index: 0, label: "Edited focus" }],
+          }),
+        ).toMatchObject({
+          kind: "comparison",
+          rows: [
+            { id: "pubmed:a", original: { rank: 1 }, modified: { rank: 1 } },
+          ],
+        });
+        expect(
+          await explainSemantic(database.pool, "qwen", {
+            request,
+            source_id: "youtube:v",
+            sentences: true,
+          }),
+        ).toHaveProperty("error");
+        expect(
+          await explainSemantic(database.pool, "qwen", {
+            request: {
+              ...request,
+              published_from: undefined,
+              published_to: "2024-02-29",
+            },
+            source_id: "pubmed:a",
+            sentences: true,
+          }),
+        ).toHaveProperty("error");
+      } finally {
+        vi.unstubAllGlobals();
       }
     });
 

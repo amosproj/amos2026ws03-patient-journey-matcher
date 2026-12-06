@@ -12,7 +12,10 @@ export function createGraphMatcher(
   terminology: () => Promise<Terminology> = async () => defaultTerminology,
 ): Matcher {
   return {
-    async match(state, { contentTypes, limit, tuning, trace }) {
+    async match(
+      state,
+      { contentTypes, publishedFrom, publishedTo, limit, tuning, trace },
+    ) {
       const values = settings(tuning);
       const terms = await terminology();
       const query = patientQuery(state, queryWeights(values), terms);
@@ -50,13 +53,11 @@ export function createGraphMatcher(
         evidence: query.evidence,
       });
       if (!query.diagnoses.size) return [];
-      const rows = await shortlist(
-        db,
-        query,
-        values,
-        diagnosisOnly,
+      const rows = await shortlist(db, query, values, diagnosisOnly, {
         contentTypes,
-      );
+        publishedFrom,
+        publishedTo,
+      });
       // Not "candidates": the debug UI reads that step as keyword's list.
       trace?.("pool", {
         reranked: rows.length,

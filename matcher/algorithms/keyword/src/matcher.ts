@@ -6,7 +6,7 @@ import {
   RANK_CONSTANT,
   reciprocalRankFusion,
 } from "@matcher/core";
-import type { Queryable } from "@matcher/db";
+import { publishedBetween, type Queryable } from "@matcher/db";
 import {
   fullTextDistance,
   keywordQueryTerms,
@@ -29,7 +29,8 @@ const SETTINGS = {
 type Setting = keyof typeof SETTINGS;
 
 const FILTERS = `(d.expires_at IS NULL OR d.expires_at > now())
-  AND ($2::text[] IS NULL OR d.content_type = ANY ($2::text[]))`;
+  AND ($2::text[] IS NULL OR d.content_type = ANY ($2::text[]))
+  AND ${publishedBetween(3, 4)}`;
 const METADATA_BM25 = metadataDistance("$1");
 const FULL_TEXT_BM25 = fullTextDistance("$1");
 // `candidates`: whole number checked by `settings`; `scored`: trace only, ~2 ms per full text
@@ -64,7 +65,7 @@ export function createKeywordMatcher(db: Queryable): Matcher {
   return {
     async match(
       { focus, context },
-      { limit, contentTypes, tuning, trace },
+      { limit, contentTypes, publishedFrom, publishedTo, tuning, trace },
     ): Promise<Hit[]> {
       const {
         focusWeight,
@@ -100,7 +101,12 @@ export function createKeywordMatcher(db: Queryable): Matcher {
       });
       // generic terms alone say nothing about the patient
       if (focusTerms.length + contextTerms.length === 0) return [];
-      const parameters = [text, contentTypes ?? null];
+      const parameters = [
+        text,
+        contentTypes ?? null,
+        publishedFrom ?? null,
+        publishedTo ?? null,
+      ];
       const scored = trace !== undefined;
       const [
         { ranks: metadata, bm25: metadataBm25 },

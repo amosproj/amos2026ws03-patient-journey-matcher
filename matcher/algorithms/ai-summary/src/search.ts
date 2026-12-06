@@ -1,8 +1,16 @@
 import type { MatchOptions } from "@matcher/core";
-import type { DocumentRow, Queryable } from "@matcher/db";
+import {
+  type DocumentRow,
+  publishedBetween,
+  type Queryable,
+} from "@matcher/db";
 import { indexTable, type Model } from "./encoder.ts";
 
-export type SearchOptions = Pick<MatchOptions, "contentTypes" | "limit">;
+type SearchFilters = Pick<
+  MatchOptions,
+  "contentTypes" | "publishedFrom" | "publishedTo"
+>;
+export type SearchOptions = SearchFilters & Pick<MatchOptions, "limit">;
 type Resource = Pick<DocumentRow, "id" | "title" | "summary" | "subjects"> & {
   similarity: number;
   embedding: number[];
@@ -19,6 +27,7 @@ export function createSemanticSearch(db: Queryable, model: Model) {
     AND i.document_changed_at >= date_trunc('milliseconds', d.changed_at)
     AND (d.expires_at IS NULL OR d.expires_at > now())
     AND ($2::text[] IS NULL OR d.content_type = ANY($2))
+    AND ${publishedBetween(4, 5)}
   `;
   return {
     async ready() {
@@ -38,7 +47,11 @@ export function createSemanticSearch(db: Queryable, model: Model) {
           "Run make index-ai to build the semantic indexes.",
         );
     },
-    async rank(vector: number[], { limit, contentTypes }: SearchOptions) {
+    async rank(
+      vector: number[],
+      { limit, contentTypes, publishedFrom, publishedTo }: SearchOptions,
+    ) {
+      // OFFSET 0 keeps the distance calculation in the subquery so it runs once per row.
       const { rows } = await db.query<{
         document_id: string;
         similarity: number;
@@ -55,7 +68,13 @@ export function createSemanticSearch(db: Queryable, model: Model) {
         ORDER BY distance, document_id
         LIMIT $3
       `,
-        [JSON.stringify(vector), contentTypes ?? null, limit],
+        [
+          JSON.stringify(vector),
+          contentTypes ?? null,
+          limit,
+          publishedFrom ?? null,
+          publishedTo ?? null,
+        ],
       );
       const best = rows[0]?.similarity ?? 1;
       return rows.map(({ document_id, similarity }, index) => ({
@@ -68,7 +87,7 @@ export function createSemanticSearch(db: Queryable, model: Model) {
     async resources(
       vector: number[],
       ids: string[],
-      contentTypes: SearchOptions["contentTypes"],
+      { contentTypes, publishedFrom, publishedTo }: SearchFilters,
     ) {
       const { rows } = await db.query<Resource>(
         `
@@ -77,7 +96,13 @@ export function createSemanticSearch(db: Queryable, model: Model) {
         FROM ${table} AS i JOIN public.documents AS d ON d.id = i.document_id
         WHERE ${eligible} AND d.id = ANY($3::text[])
       `,
-        [JSON.stringify(vector), contentTypes ?? null, ids],
+        [
+          JSON.stringify(vector),
+          contentTypes ?? null,
+          ids,
+          publishedFrom ?? null,
+          publishedTo ?? null,
+        ],
       );
       return rows;
     },

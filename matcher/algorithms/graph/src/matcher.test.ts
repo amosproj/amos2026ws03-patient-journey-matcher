@@ -411,7 +411,7 @@ test("tuning sets ranking constants within range; the trace includes how each gr
       ],
     },
   ]);
-  expect(db.query.mock.calls[0][1]?.at(-1)).toBe(50);
+  expect(db.query.mock.calls[0][1]?.[16]).toBe(50);
   await expect(
     matcher.match(onOlaparib, { limit: 1, tuning: { candidates: 0.5 } }),
   ).rejects.toThrow(RangeError);
@@ -547,6 +547,27 @@ test.skipIf(!databaseUrl)(
         tuning: { candidates: 1 },
       });
       expect(order(first)).toEqual(["pubmed:1"]);
+
+      // pubmed:1 known only to the year, the others undated
+      await db.pool.query(
+        "UPDATE documents SET published_at = '2024-01-01', published_precision = 'year' WHERE id = 'pubmed:1'",
+      );
+      const dated = await matcher.match(sameQuery, {
+        limit: 10,
+        contentTypes: ["journal_article"],
+        publishedFrom: "2024-06-01",
+      });
+      expect(dated.map(({ documentId, score }) => [documentId, score])).toEqual(
+        [["pubmed:1", 1]],
+      );
+      const until = (publishedTo: string) =>
+        matcher.match(sameQuery, {
+          limit: 10,
+          contentTypes: ["journal_article"],
+          publishedTo,
+        });
+      expect(order(await until("2024-01-01"))).toEqual(["pubmed:1"]);
+      expect(await until("2023-12-31")).toEqual([]);
 
       // Patient-5 has a suspected diagnosis at referral, before the later confirmation.
       const graph = JSON.parse(

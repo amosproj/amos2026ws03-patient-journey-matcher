@@ -64,7 +64,7 @@ export function createSemanticExplanation(
           ...modified.map((hit) => hit.documentId),
         ]),
       ];
-      const details = await search.resources(vector, ids, options.contentTypes);
+      const details = await search.resources(vector, ids, searchOptions);
       const byId = new Map(details.map((resource) => [resource.id, resource]));
       const selected = byId.get(documentId);
       return {
@@ -96,7 +96,7 @@ export function createSemanticExplanation(
     const ids = [
       ...new Set([documentId, ...sample.map(({ documentId }) => documentId)]),
     ];
-    const resources = await search.resources(vector, ids, options.contentTypes);
+    const resources = await search.resources(vector, ids, searchOptions);
     const target = resources.find(({ id }) => id === documentId);
     if (!target)
       throw new Error(
