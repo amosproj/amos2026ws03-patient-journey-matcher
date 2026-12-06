@@ -306,6 +306,17 @@ def test_match_gives_the_rerank_screen_its_reranker(module, monkeypatch):
         matching.match({"request": request, "reranker": "qwen-4b"})
 
 
+def test_the_rerank_screen_starts_on_the_reranker_of_the_server(module, monkeypatch):
+    matching = part("matching")
+    monkeypatch.setattr(matching, "encoder_state", lambda: {"summary": None})
+    monkeypatch.setattr(matching, "mcp_running", lambda: False)
+    monkeypatch.setenv("RERANK_MODEL", "qwen-4b-q8")
+    meta = matching.match_meta()
+    assert (meta["reranker"], meta["rerankers"]) == ("qwen-4b-q8", ["qwen-4b", "qwen-4b-q8"])
+    monkeypatch.setenv("RERANK_MODEL", "other")
+    assert matching.match_meta()["reranker"] is None
+
+
 def test_mcp_matches_use_server_configuration(module, monkeypatch):
     matching = part("matching")
     call = Mock(return_value={"answer": {}})

@@ -53,10 +53,13 @@ def stored_patients(filename: str) -> list[str]:
 
 
 def match_meta() -> dict[str, Any]:
+    reranker = os.environ.get("RERANK_MODEL")
     return {
         "journeys": ["demo", *stored_patients("timeline.json")],
         "graphs": stored_patients("graph.json"),
         "rerankers": list(RERANKERS),
+        # what the Reranked screen starts on: the reranker of the MCP server, if one is set
+        "reranker": reranker if reranker in RERANKERS else None,
         "missing": matcher_missing(),
         "summary_threshold": int(os.environ.get("SUMMARY_THRESHOLD_CHARACTERS") or 2000),
         "summary_provider": summary_provider(),

@@ -76,7 +76,7 @@ test("adds the reranked fusion once, as a matcher without an encoder", () => {
   expect(sets[1].map(({ name }) => name)).toContain("graph_keyword_rerank");
   expect(() =>
     createVariants({ db: {} as never, downloader: {} as never }, [], "unknown"),
-  ).toThrow("RERANK_MODEL must be one of: qwen-4b");
+  ).toThrow("RERANK_MODEL must be one of: qwen-4b, qwen-4b-q8");
 });
 
 test("refuses an unknown name and lists the known ones", () => {

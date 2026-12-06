@@ -377,6 +377,91 @@ def test_a_closed_connection_is_told_apart_from_a_waiting_client(worker):
     assert worker.hung_up(server) is True  # closed here too
 
 
+def test_the_8_bit_reranker_runs_on_llama_cpp_with_the_prompt_of_bf16(worker, monkeypatch):
+    class Tokenizer:
+        def __call__(self, text, add_special_tokens):
+            return {"input_ids": text.split()}
+
+        def decode(self, ids):
+            return " ".join(ids)
+
+        def convert_tokens_to_ids(self, token):
+            return token
+
+    class Llama:
+        """llama.cpp: the last token of the prompt answers yes as often as the prompt says fits."""
+
+        def __init__(self, **options):
+            self.options, self.n_tokens, self.evaluated, self.prompt = options, 0, [], []
+            llamas.append(self)
+
+        def tokenize(self, text, add_bos):
+            return [text.decode()]
+
+        def eval(self, tokens):
+            self.evaluated.append(list(tokens))
+            self.prompt = self.prompt[: self.n_tokens] + list(tokens)
+
+    llamas, downloads = [], []
+    hub = SimpleNamespace(
+        hf_hub_download=lambda *args, **options: downloads.append((args, options)) or "q8.gguf",
+        snapshot_download=lambda *args, **options: downloads.append((args, options)) or "folder",
+    )
+    llama_cpp = SimpleNamespace(
+        Llama=Llama,
+        llama_supports_gpu_offload=lambda: True,
+        llama_get_logits_ith=lambda ctx, index: {
+            "no": 0.0,
+            "yes": float(llamas[-1].prompt.count("fits")),
+        },
+    )
+    monkeypatch.setattr(Llama, "ctx", None, raising=False)
+    monkeypatch.setitem(sys.modules, "huggingface_hub", hub)
+    monkeypatch.setitem(sys.modules, "llama_cpp", llama_cpp)
+    transformers = SimpleNamespace(
+        AutoModel=None,
+        AutoModelForCausalLM=None,
+        AutoTokenizer=SimpleNamespace(from_pretrained=lambda folder: Tokenizer()),
+    )
+    monkeypatch.setitem(sys.modules, "transformers", transformers)
+    # of PyTorch only what frees memory on mps: no tensors on this path
+    monkeypatch.setitem(sys.modules, "torch", fake_torch(emptied=[]))
+    monkeypatch.setattr(worker, "DEVICE", "mps")
+    steps = []
+    scores = worker.scores(
+        "qwen-4b-q8", "a journey", ["it fits", "it fits and it fits"], steps.append
+    )
+    assert scores == pytest.approx([1 / (1 + math.exp(-1)), 1 / (1 + math.exp(-2))])
+    assert steps == [0, 1, 2]
+    # the pinned file, and only the tokenizer of the bf16 repository
+    q8, bf16 = worker.RERANKERS["qwen-4b-q8"], worker.RERANKERS["qwen-4b"]
+    assert downloads == [
+        (
+            (bf16["repository"],),
+            {
+                "revision": bf16["revision"],
+                "allow_patterns": worker.TOKENIZER_FILES,
+                "local_files_only": True,
+            },
+        ),
+        (
+            (q8["repository"], q8["file"]),
+            {"revision": q8["revision"], "local_files_only": True},
+        ),
+    ]
+    (llama,) = llamas
+    assert llama.options["n_gpu_layers"] == -1  # Metal on a Mac
+    # the second prompt is read from where it leaves the first, which llama.cpp kept
+    first, second = llama.evaluated
+    assert first[0] == worker.RERANK_PREFIX.split()[0]
+    assert second[0] == "and" and len(second) < len(first)
+    # the processor, when it is named
+    worker.LOADED.clear()
+    monkeypatch.setattr(worker, "DEVICE", "cpu")
+    worker.load("qwen-4b-q8")
+    assert llamas[-1].options["n_gpu_layers"] == 0
+
+
 def test_the_models_and_settings_are_those_of_the_matcher(worker):
     matcher = (ROOT / "matcher/algorithms/ai-summary/src/encoder.ts").read_text(encoding="utf-8")
     assert "../models.json" in matcher  # the catalog the worker reads

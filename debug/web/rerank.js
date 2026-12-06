@@ -26,6 +26,7 @@ async function rrShow() {
     $("#rr-journey").replaceChildren(...[...new Set([...rr.meta.journeys, ...rr.meta.graphs])]
       .map((id) => h("option", { value: id }, id === "demo" ? "demo-1 (timeline example)" : id)));
     $("#rr-model").replaceChildren(...(rr.meta.rerankers || []).map((name) => h("option", { value: name }, name)));
+    if (rr.meta.reranker) $("#rr-model").value = rr.meta.reranker;
     if (rr.meta.missing) $("#rr-error").textContent = rr.meta.missing;
     rrRender();
   } catch (error) {

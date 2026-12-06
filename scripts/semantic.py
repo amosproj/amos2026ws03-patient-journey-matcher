@@ -34,6 +34,7 @@ import argparse
 import contextlib
 import gc
 import json
+import math
 import os
 import select
 import signal
@@ -70,6 +71,14 @@ FILES = [
     "merges.txt",
     "sentencepiece.bpe.model",
 ]
+TOKENIZER_FILES = [
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "special_tokens_map.json",
+    "vocab.json",
+    "merges.txt",
+]
+"""What a GGUF reranker needs of the repository of its tokenizer."""
 MAX_TOKENS = 512
 INSTRUCTION = (
     "Given a patient's current medical situation and history, "
@@ -143,6 +152,78 @@ def place(model):
         return model
 
 
+class GgufReranker:
+    """A reranker of the catalog in a GGUF file, run by llama.cpp. It reads one prompt at a time;
+    the prompts of a request share their start, which llama.cpp keeps from the prompt before."""
+
+    def __init__(self, llm):
+        self.llm = llm
+        self.past = []
+
+    def p_yes(self, ids, yes, no):
+        """P(yes) after the prompt `ids`: the softmax of the logits of `no` and `yes`."""
+        import llama_cpp
+
+        shared = 0
+        while shared < min(len(ids) - 1, len(self.past)) and ids[shared] == self.past[shared]:
+            shared += 1
+        self.past = []  # until llama.cpp holds the new prompt
+        self.llm.n_tokens = shared
+        self.llm.eval(ids[shared:])
+        self.past = ids
+        row = llama_cpp.llama_get_logits_ith(self.llm.ctx, -1)
+        return 1 / (1 + math.exp(row[no] - row[yes]))
+
+
+def load_gguf(entry, download):
+    """The tokenizer and the llama.cpp model of a GGUF reranker: the file of the pinned revision,
+    with the tokenizer of the catalog entry `tokenizer`. On the GPU that llama.cpp can use
+    (Metal on a Mac, CUDA where its bindings are built for it), unless the processor was named."""
+    from huggingface_hub import hf_hub_download, snapshot_download
+    from llama_cpp import Llama, llama_supports_gpu_offload
+    from transformers import AutoTokenizer
+
+    source = RERANKERS[entry["tokenizer"]]
+    folder = snapshot_download(
+        source["repository"],
+        revision=source["revision"],
+        allow_patterns=TOKENIZER_FILES,
+        local_files_only=not download,
+    )
+    tokenizer = AutoTokenizer.from_pretrained(folder)
+    path = hf_hub_download(
+        entry["repository"],
+        entry["file"],
+        revision=entry["revision"],
+        local_files_only=not download,
+    )
+
+    def read(gpu):
+        return Llama(
+            model_path=path,
+            n_ctx=4096,  # a prompt is at most two cuts of MAX_TOKENS and the template
+            n_batch=2048,
+            n_ubatch=512,
+            n_gpu_layers=-1 if gpu else 0,
+            logits_all=False,
+            verbose=False,
+        )
+
+    gpu = DEVICE != "cpu" and llama_supports_gpu_offload()
+    try:
+        llm = read(gpu)
+    except (ValueError, RuntimeError):  # what llama.cpp raises, also for a GPU that is full
+        if not gpu or not AUTOMATIC:
+            raise
+        print("The GPU cannot take the reranker: it runs on cpu.", flush=True)
+        llm = read(False)
+    # P(yes) reads the logits of these two tokens: the file must have the tokenizer's
+    for word in ("yes", "no"):
+        if llm.tokenize(word.encode(), add_bos=False) != [tokenizer.convert_tokens_to_ids(word)]:
+            raise RuntimeError(f"The GGUF reranker splits {word!r} unlike its tokenizer")
+    return tokenizer, GgufReranker(llm)
+
+
 def load(name, download=False):
     """The tokenizer and the model `name`, an encoder or a reranker. An NVIDIA GPU keeps every
     model it loaded; elsewhere only one model is kept in memory."""
@@ -154,6 +235,9 @@ def load(name, download=False):
             LOADED.clear()
             free(DEVICE)
         entry = MODELS.get(name) or RERANKERS[name]
+        if "file" in entry:
+            LOADED[name] = load_gguf(entry, download)
+            return LOADED[name]
         # Loaded from the folder of the pinned revision. Given the name of the repository,
         # transformers asks the hub about the model at every start, also with all files here.
         folder = snapshot_download(
@@ -213,8 +297,6 @@ def scores(name, query, documents, step=lambda done: None):
     """P(yes) of the reranker `name` for each document, with the query and each document cut to
     their first MAX_TOKENS tokens. `step` gets the number of documents done, 0 once the model is
     loaded; it can stop the work by raising."""
-    import torch
-
     tokenizer, model = load(name)
     step(0)
 
@@ -233,6 +315,14 @@ def scores(name, query, documents, step=lambda done: None):
         for document in documents
     ]
     yes, no = tokenizer.convert_tokens_to_ids("yes"), tokenizer.convert_tokens_to_ids("no")
+    if isinstance(model, GgufReranker):
+        result = []
+        for prompt in inputs:
+            result.append(model.p_yes(prompt, yes, no))
+            step(len(result))
+        return result
+    import torch
+
     size = len(inputs) if DEVICE == "cuda" else 1  # as in embed()
     result = []
     with torch.inference_mode():

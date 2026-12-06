@@ -25,6 +25,13 @@
         "label": "Qwen3-Reranker-4B",
         "repository": "Qwen/Qwen3-Reranker-4B",
         "revision": "22e683669bc0f0bd69640a1354a6d0aebcfeede5"
+      },
+      "qwen-4b-q8": {
+        "label": "Qwen3-Reranker-4B, 8-bit for llama.cpp",
+        "repository": "mradermacher/Qwen3-Reranker-4B-GGUF",
+        "revision": "c88ea1718e3275179e39601e60f850b2879ce1db",
+        "file": "Qwen3-Reranker-4B.Q8_0.gguf",
+        "tokenizer": "qwen-4b"
       }
     }
   },

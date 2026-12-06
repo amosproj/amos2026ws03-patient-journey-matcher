@@ -482,7 +482,7 @@
     <select id="rr-journey" aria-label="Patient journey"></select>
     <label class="field"><span>Reranker <i class="info" tabindex="0" data-tip="A reranker of the model catalog. A choice of this screen, not an argument of match_journey: the MCP server uses RERANK_MODEL.">i</i></span><select id="rr-model"></select></label>
     <div class="buttons"><button type="button" class="primary" id="rr-run">Match</button></div>
-    <p class="hint" id="rr-hint" hidden>Needs the encoder: start it under Index › AI or with make debug-ai. <i class="info" tabindex="0" data-tip="A GPU scores the 20 papers in about a second; without one it takes minutes.">i</i></p>
+    <p class="hint" id="rr-hint" hidden>Needs the encoder: start it under Index › AI or with make debug-ai. <i class="info" tabindex="0" data-tip="An NVIDIA GPU scores the 20 papers in about a second. On a Mac, qwen-4b-q8 takes about 25 s, the bf16 qwen-4b minutes.">i</i></p>
     <div class="error" id="rr-error"></div>
   </aside>
 
