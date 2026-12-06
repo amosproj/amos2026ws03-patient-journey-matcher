@@ -11,9 +11,9 @@ import type { SummarizeDocument } from "./summaries.ts";
 // are not kept.
 const CACHE_MS = 300_000;
 const CACHE_SIZE = 200;
-// How long an answer waits for all its summaries: less than the 60 s after which a client of the
-// MCP SDK gives up by default. A summary that is not ready by then is still finished and
-// stored, so the next answer has it.
+// How long an answer waits for all its summaries, counted from the start of the request: less
+// than the 60 s after which a client of the MCP SDK gives up by default. A summary that is not
+// ready by then is still finished and stored, so the next answer has it.
 const SUMMARY_WAIT_MS = 45_000;
 /** Instead of a summary: the answer stopped waiting for it. */
 const LATE = Symbol("late");
@@ -65,6 +65,7 @@ export function createMatchService(
   const cache = new Map<string, { expires: number; answer: MatchResult }>();
   return {
     async matchJourney(request, { summaries = true, ...debug } = {}) {
+      const started = Date.now();
       const {
         journey,
         graph,
@@ -139,7 +140,8 @@ export function createMatchService(
             hits,
             documents,
             summaryThreshold,
-            summaryWaitMs,
+            // what the search and the reranker left of the time
+            Math.max(0, summaryWaitMs - (Date.now() - started)),
             summaries ? summarize : undefined,
             (data) => {
               if (data.status === "failed") summaryFailed = true;

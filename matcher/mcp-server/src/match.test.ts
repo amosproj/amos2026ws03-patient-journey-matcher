@@ -538,6 +538,39 @@ test("answers when the time for summaries is over, and the summary being written
   expect(approach.matcher.match).toHaveBeenCalledTimes(2);
 });
 
+test("leaves the summaries only the time that the search did not use", async () => {
+  const doc = {
+    ...document("pubmed:1"),
+    summary: "Long source abstract.".repeat(150),
+  };
+  const approach = keyword([]);
+  approach.matcher.match.mockImplementationOnce(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 60));
+    return [{ documentId: doc.id, score: 1 }];
+  });
+  const summarize = vi.fn(
+    () =>
+      new Promise<string>((resolve) =>
+        setTimeout(() => resolve("Too late."), 40),
+      ),
+  );
+  const service = createMatchService(
+    [approach],
+    { ...store([]), getDocuments: async () => [doc] },
+    undefined,
+    summarize,
+    2000,
+    50,
+  );
+  const answer = await service.matchJourney({
+    journey,
+    algorithm: "keyword",
+    limit: 1,
+  });
+  // the search took the 50 ms: a summary that needs 40 ms more is not waited for
+  expect(answer.results[0].summary).toBe(doc.summary);
+});
+
 test("keeps the answer when the summarizer has no summary and reports no failure", async () => {
   const doc = {
     ...document("pubmed:1"),

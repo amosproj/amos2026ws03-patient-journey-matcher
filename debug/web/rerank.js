@@ -98,12 +98,17 @@ async function rrProgressStart(run) {
   else run.frame = requestAnimationFrame(frame);
 }
 
-// Stop: the server ends the matcher, which stops the encoder; the previous results stay.
+// Ends a running match: the server ends the matcher, which stops the encoder.
+function rrEnd(run) {
+  run.abort.abort();
+  api("/api/match/stop", { method: "POST", body: JSON.stringify({ run: run.id }) }).catch(() => {});
+}
+
+// Stop: the previous results stay.
 function rrStop(run) {
   if (rr.run !== run) return;
   rr.ticket++;
-  run.abort.abort();
-  api("/api/match/stop", { method: "POST", body: JSON.stringify({ run: run.id }) }).catch(() => {});
+  rrEnd(run);
   rrBusy(false);
   rrRender();
   $("#rr-run").focus();
@@ -211,7 +216,7 @@ function rrPhaseText(run) {
     case "wait": return ["Waiting for the encoder", `It finishes an earlier request first${run.other?.task === "rerank" ? ` (${run.other.done} of ${run.other.total} papers)` : ""}: it works on one at a time.`];
     case "search": return ["Getting the candidates from graph + keyword", "Their first 20 papers go to the reranker."];
     case "load": return ["Loading the reranker", `${model} goes from the disk into the memory of ${device}: once after the encoder starts, or after it ran another model.`];
-    case "rerank": return [`Reranking: ${run.done} of ${run.total} papers done`, `${model} on ${device}, ${["cpu", "mps"].includes(run.device) ? "one paper at a time" : "all papers in one pass"}${run.measured ? `, about ${run.pace.toFixed(1)} s each` : ""}.`];
+    case "rerank": return [`Reranking: ${run.done} of ${run.total} papers done`, `${model} on ${device}${run.measured ? `, one paper at a time, about ${run.pace.toFixed(1)} s each` : ""}.`];
     case "variants": return [`Scoring the paper without its history: ${pass} of ${run.variants.length}`, `Same focus event, without ${run.variants[pass - 1]?.label ?? "part of the history"}.`];
     default: return ["Sorting and returning the results", "The reranker is done; the matcher orders the papers by their score."];
   }
@@ -309,6 +314,7 @@ async function rrRun(explainDocument) {
   try {
     await rrProgressStart(run);
     const patient = await api(`/api/match/journey?${queryString({ id, kind })}`);
+    if (ticket !== rr.ticket) return; // another journey was chosen meanwhile
     if (explainDocument) run.variants = rrVariants(patient);
     // no summaries: this screen shows none, and Gemma would take minutes
     const request = { [kind]: patient, algorithm: "graph_keyword_rerank", limit: 10, summaries: false };
@@ -617,4 +623,4 @@ window.addEventListener("resize", () => {
 $("#rerank-view").append($("#rr-progress"));
 $("#rr-run").addEventListener("click", () => rrRun());
 $("#rr-empty-run").addEventListener("click", () => rrRun());
-$("#rr-journey").addEventListener("change", () => { rr.ticket++; rr.result = null; rr.why = null; rr.failure = null; rrBusy(false); rrRender(); });
+$("#rr-journey").addEventListener("change", () => { if (rr.run) rrEnd(rr.run); rr.ticket++; rr.result = null; rr.why = null; rr.failure = null; rrBusy(false); rrRender(); });
