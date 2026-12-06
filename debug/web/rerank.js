@@ -204,10 +204,10 @@ function rrPhaseText(run) {
     case "stopped": return ["The encoder does not answer", "It stopped or is restarting: the match goes on without the reranker if it does not come back."];
     case "unknown": return ["Matching and reranking", "This encoder reports no progress: it started before this version. Restart make debug-ai to see each step."];
     case "wait": return ["Waiting for the encoder", `It finishes an earlier request first${run.other?.task === "rerank" ? ` (${run.other.done} of ${run.other.total} papers)` : ""}: it works on one at a time.`];
-    case "search": return ["Searching graph and keyword", "They hand over their first 20 papers to the reranker."];
+    case "search": return ["Getting the candidates from graph + keyword", "Their first 20 papers go to the reranker."];
     case "load": return ["Loading the reranker", `${model} goes from the disk into the memory of ${device}: once after the encoder starts, or after it ran another model.`];
     case "rerank": return [`Reranking: ${run.done} of ${run.total} papers done`, `${model} on ${device}, ${["cpu", "mps"].includes(run.device) ? "one paper at a time" : "all papers in one pass"}${run.measured ? `, about ${run.pace.toFixed(1)} s each` : ""}.`];
-    case "variants": return [`Testing the history: pass ${pass} of ${run.variants.length}`, `The paper scored without ${run.variants[pass - 1]?.label ?? "part of the history"}.`];
+    case "variants": return [`Scoring the paper without its history: ${pass} of ${run.variants.length}`, `Same focus event, without ${run.variants[pass - 1]?.label ?? "part of the history"}.`];
     default: return ["Sorting and returning the results", "The reranker is done; the matcher orders the papers by their score."];
   }
 }
@@ -217,10 +217,10 @@ function rrSteps(run, now) {
   const at = (phase) => ({ wait: run.main == null ? "rerank" : run.done < run.total ? "rerank" : "variants", stopped: "rerank", unknown: "rerank" })[phase] ?? phase;
   const current = run.phase === "end" ? RR_ORDER.length : RR_ORDER.indexOf(at(run.phase));
   const steps = [
-    ["search", "Search graph and keyword"],
+    ["search", "Get the candidates from graph + keyword"],
     run.loads && ["load", "Load the reranker into memory"],
     ["rerank", `Rerank ${run.total ?? 20} papers`, run.total ? `${run.done} of ${run.total}` : ""],
-    run.kind === "test" && run.variants.length && ["variants", `Score the paper ${run.variants.length} more times`, `${run.passes} of ${run.variants.length}`],
+    run.kind === "test" && run.variants.length && ["variants", `Score the paper without the whole history${run.variants.length > 1 ? `, then without each of its ${run.variants.length - 1} events` : ""}`, `${run.passes} of ${run.variants.length}`],
     ["finish", "Sort and return the results"],
   ].filter(Boolean);
   return steps.map(([phase, label, count]) => {
@@ -579,7 +579,7 @@ function rrRenderWhy(rows, rerank) {
 // event (occlusion); the drop when a part is left out is what that part adds.
 function rrWhyTest(row, why) {
   const parts = [h("h4", {}, "What the history adds")];
-  if (!why) parts.push(h("p", { class: "muted small" }, "Scores the paper again with the journey's history left out, and without each history event in turn. Runs the match again, plus one reranker pass per event."));
+  if (!why) parts.push(h("p", { class: "muted small" }, "Scores this paper again for the same focus event: once without the whole history, then once without each history event. Where the score drops, that part of the history raised it."));
   else if (why.error) parts.push(h("div", { class: "notice" }, why.error));
   else if (!why.variants.length) parts.push(h("p", { class: "muted small" }, "The journey has no history before the focus event, so there is nothing to leave out."));
   else {
