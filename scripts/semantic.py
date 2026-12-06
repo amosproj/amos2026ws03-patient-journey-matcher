@@ -25,7 +25,7 @@
 # url = "https://abetlen.github.io/llama-cpp-python/whl/cpu"
 # explicit = true
 # ///
-"""Local embedding worker. Run with uv run scripts/semantic.py [--download].
+"""Local worker for embeddings, reranking and summaries: uv run scripts/semantic.py [--download].
 
 Only the pinned models of the catalog are accepted. Request texts are kept in memory.
 """
@@ -85,7 +85,7 @@ INSTRUCTION = (
     "retrieve resources relevant to the current situation."
 )
 MAX_TEXTS = 16
-"""Texts in one request: on a GPU they run through the model in one pass."""
+"""Texts in one request: with CUDA they run through the model in one pass."""
 MAX_DOCUMENTS = 50
 """Documents in one rerank request: the most results match_journey returns."""
 # prompt of the model card; score = P(yes)
@@ -109,8 +109,7 @@ AUTOMATIC = False
 
 
 def choose_device(requested):
-    """Sets DEVICE: `requested`, or for `auto` the GPU PyTorch can use, an NVIDIA one or that of
-    a Mac (mps), else the processor."""
+    """Sets DEVICE: `requested`, or for `auto` an NVIDIA GPU, else a Mac's (mps), else the cpu."""
     global DEVICE, AUTOMATIC
     AUTOMATIC = requested == "auto"
     if AUTOMATIC:
@@ -153,8 +152,7 @@ def place(model):
 
 
 class GgufReranker:
-    """A reranker of the catalog in a GGUF file, run by llama.cpp. It reads one prompt at a time;
-    the prompts of a request share their start, which llama.cpp keeps from the prompt before."""
+    """A GGUF reranker run by llama.cpp; it keeps the start that the prompts share."""
 
     def __init__(self, llm):
         self.llm = llm
@@ -176,9 +174,7 @@ class GgufReranker:
 
 
 def load_gguf(entry, download):
-    """The tokenizer and the llama.cpp model of a GGUF reranker: the file of the pinned revision,
-    with the tokenizer of the catalog entry `tokenizer`. On the GPU that llama.cpp can use
-    (Metal on a Mac, CUDA where its bindings are built for it), unless the processor was named."""
+    """The tokenizer and llama.cpp model of a GGUF reranker, on the GPU unless cpu is named."""
     from huggingface_hub import hf_hub_download, snapshot_download
     from llama_cpp import Llama, llama_supports_gpu_offload
     from transformers import AutoTokenizer
@@ -269,7 +265,7 @@ def embed(name, texts):
     import torch
 
     tokenizer, model = load(name)
-    # A GPU takes all texts in one pass, the shorter ones padded at their end: the model does not
+    # CUDA takes all texts in one pass, the shorter ones padded at their end: the model does not
     # look at the padding, so a text gets the vector it gets alone, but for rounding. A processor
     # is faster with one text at a time.
     size = len(texts) if DEVICE == "cuda" else 1
@@ -294,9 +290,8 @@ def embed(name, texts):
 
 
 def scores(name, query, documents, step=lambda done: None):
-    """P(yes) of the reranker `name` for each document, with the query and each document cut to
-    their first MAX_TOKENS tokens. `step` gets the number of documents done, 0 once the model is
-    loaded; it can stop the work by raising."""
+    """P(yes) of reranker `name` per document, both cut to MAX_TOKENS. `step` gets the documents
+    done, 0 once loaded, and can stop the work by raising."""
     tokenizer, model = load(name)
     step(0)
 
@@ -346,8 +341,7 @@ class ClientGone(Exception):
 
 
 def hung_up(connection):
-    """Whether the client closed `connection`. It sends nothing while it waits for the answer,
-    so a socket that can be read is at its end, or was reset."""
+    """Whether the client hung up: it sends nothing while it waits, so readable means closed."""
     try:
         readable, _, _ = select.select([connection], [], [], 0)
         return bool(readable) and connection.recv(1, socket.MSG_PEEK) == b""
@@ -392,8 +386,7 @@ def work_state():
         "done": work["done"],
         "total": work["total"],
         "seconds": round(now - work["started"], 2),
-        # of the last documents: the pace changes, as when the system swaps; and how long the one
-        # in work has taken so far
+        # pace of the last documents (it changes when the system swaps), time on the current one
         "per_document": round(sum(laps) / len(laps), 3) if laps else None,
         "step_seconds": round(now - moved, 2) if moved is not None else None,
     }
@@ -590,8 +583,7 @@ def interrupt(*_):
 
 
 def local_summaries(environment):
-    """Whether the matcher asks this worker for its summaries: not with the Gemini API, and not
-    with `none`, which loads no summary model."""
+    """Whether the matcher asks this worker for its summaries: not with the Gemini API or `none`."""
     return (environment.get("SUMMARY_PROVIDER") or "local") == "local"
 
 

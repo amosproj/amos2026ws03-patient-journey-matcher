@@ -22,10 +22,7 @@ export function parseRerankModel(value: string): RerankModel {
   );
 }
 
-/**
- * The reranker's score of `text` with the journey's history left out and, when there are several
- * history events, without each one: what each part of the history adds to the score.
- */
+/** The score of `text` without the history and, with several events, without each one. */
 async function scoresWithout(
   reranker: Reranker,
   model: RerankModel,
@@ -114,11 +111,8 @@ export function createReranker(
 }
 
 /**
- * A matcher that reorders the first `depth` hits of `matcher`, or `limit` if larger, by the
- * reranker's score of the journey and each document's text, and keeps `limit` of them. When the
- * reranker fails, it keeps the order of `matcher` and reports the reranker to `partFailed`.
- * Traces `rerank`, every candidate with its rank before and its score, or why the reranker
- * failed, and for `explainDocument` `rerank.why`.
+ * Reorders the first `depth` hits of `matcher`, or `limit` if larger, by the reranker's score;
+ * keeps `matcher`'s order when it fails. Traces `rerank` and, for `explainDocument`, `rerank.why`.
  */
 export function createRerankedMatcher({
   db,

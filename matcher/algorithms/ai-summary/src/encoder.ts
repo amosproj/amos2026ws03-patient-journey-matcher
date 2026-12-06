@@ -80,10 +80,7 @@ export const cut = (text: string) =>
 /** Why a request to the worker failed. */
 export type WorkerFailure = "unreachable" | "timeout" | "http" | "invalid";
 
-/**
- * A failed request to the worker. The message is for the developer and can name the worker's
- * address; `kind`, `status` and `timeoutMs` say what happened without it.
- */
+/** A failed worker request; `kind`, `status` and `timeoutMs` describe it without the address. */
 export class WorkerError extends Error {
   readonly kind: WorkerFailure;
   readonly status?: number;
@@ -114,11 +111,7 @@ function networkCode(error: unknown): string | undefined {
   return typeof found === "string" ? found : undefined;
 }
 
-/**
- * POSTs `body` as JSON and resolves the answer's status and text. By node:http, not fetch: fetch
- * gives up when the answer has not started after 300 s, and a reranker without an NVIDIA GPU can
- * take longer.
- */
+/** POSTs JSON by node:http, as fetch gives up on an answer that has not started after 300 s. */
 function postJson(url: URL, body: string, signal: AbortSignal) {
   return new Promise<{ status: number; statusText: string; text: string }>(
     (resolve, reject) => {
@@ -151,12 +144,7 @@ function postJson(url: URL, body: string, signal: AbortSignal) {
   );
 }
 
-/**
- * Posts JSON to the worker's `path` and resolves its answer; loopback hosts only. Fails with a
- * WorkerError that tells a worker that is not running from one that took too long, refused the
- * request or answered with something that is not JSON. `name` is the worker's part, such as
- * "the reranker".
- */
+/** POSTs JSON to the worker's `path` (loopback only); errors are WorkerErrors about `name`. */
 export function createWorkerPost(
   path: string,
   name: string,

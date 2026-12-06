@@ -101,8 +101,7 @@ export function createVariants(
 /**
  * Matchers that fuse the rankings of approaches, chosen by `algorithm` like an approach; they
  * have no index of their own. `graph_keyword` merges graph and keyword; `graph_keyword_rerank`
- * reorders its first 20, or `limit` if larger, with the reranker `reranker`, RERANK_MODEL by
- * default, and is left out without one.
+ * reranks its first 20 with `reranker` and is left out without one.
  */
 export function createFusions(
   approaches: readonly Approach[],

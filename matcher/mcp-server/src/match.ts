@@ -18,10 +18,7 @@ const SUMMARY_WAIT_MS = 45_000;
 /** Instead of a summary: the answer stopped waiting for it. */
 const LATE = Symbol("late");
 
-/**
- * Why the reranker failed, for `degraded_reason`: by the kind of the worker's failure, without
- * the worker's address.
- */
+/** Why the reranker failed, for `degraded_reason`, without the worker's address. */
 function rerankFailure(error: unknown): string {
   const { kind, status, timeoutMs } = (error ?? {}) as {
     kind?: unknown;

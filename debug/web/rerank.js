@@ -1,6 +1,5 @@
 "use strict";
-// ── Fusion › Reranked: graph_keyword_rerank, how the reranker reordered the candidates of graph +
-// keyword, and what the journey's history adds to a paper's score ─────────────────────────────
+// ── Fusion › Reranked: how the reranker reordered graph + keyword, and what the history adds ──
 const rr = { meta: null, result: null, ticket: 0, selected: null, why: null, rows: [], limit: 10, encoder: null, failure: null, run: null };
 const rrStep = (name) => rr.result?.steps?.find((entry) => entry.step === name)?.data;
 // The trace of a reranked list; a failed reranker traces why instead.
@@ -35,12 +34,8 @@ async function rrShow() {
   }
 }
 
-// ── Progress while a match runs ──────────────────────────────────────────────────────────────
-// The encoder reports in /health what it does (scripts/semantic.py); the card names each phase and
-// shows a bar that never goes back, never stands at 100% while work remains, and moves between
-// the encoder's reports by the measured time per paper, never past the next paper. Waits feel
-// shorter when they are explained and their end is known (Maister 1985); a bar that speeds up
-// toward the end and ribs that run backwards feel faster (Harrison et al. 2007, 2010).
+// ── Progress while a match runs, from the encoder's /health ─────────────────────────────────
+// The bar never goes back, never waits at 100% and speeds up near the end (Harrison et al. 2007).
 const RR_POLL_MS = 1000;
 const RR_SLOWER = 1.15; // the bar expects a paper to take this much longer: it catches up, rather than waits
 const RR_END = 0.97; // what the bar reaches when the reranker is done; the rest when the answer is there
@@ -103,8 +98,7 @@ async function rrProgressStart(run) {
   else run.frame = requestAnimationFrame(frame);
 }
 
-// Stop: the page stops waiting, the server ends the matcher, and the encoder stops scoring once
-// the matcher's connection is gone. The results stay those of the previous match.
+// Stop: the server ends the matcher, which stops the encoder; the previous results stay.
 function rrStop(run) {
   if (rr.run !== run) return;
   rr.ticket++;
@@ -156,8 +150,7 @@ async function rrPoll(run) {
   if (rr.run === run) run.poll = setTimeout(() => rrPoll(run), RR_POLL_MS);
 }
 
-// The phase from what the encoder works on: our passes are the reranker's requests after the
-// baseline, the first the match's 20 papers, each later one a pass of the test.
+// The phase: the encoder's first request after the baseline is the match, later ones test passes.
 function rrTrack(run, state) {
   const work = state.work, now = performance.now();
   const ours = work?.task === "rerank" && work.model === run.model && (run.baseline == null || work.number > run.baseline);
@@ -193,8 +186,7 @@ function rrTrack(run, state) {
   }
 }
 
-// Seconds per paper, papers done and left, and the part of the paper in work, or null while the
-// length of the work is not known (searching, loading, waiting for another request).
+// Pace, papers done and left and the current paper's part; null while the length is unknown.
 function rrEstimate(run, now) {
   const units = (run.total ?? 0) + (run.kind === "test" ? run.variants.length : 0);
   if (!run.pace || !run.total) return null;
@@ -339,8 +331,7 @@ async function rrRun(explainDocument) {
   }
 }
 
-// The candidates in the reranked order; without a reranked list (the reranker failed), the
-// answer in the order of graph + keyword.
+// The candidates in the reranked order, or graph + keyword's when the reranker failed.
 function rrRows() {
   const answer = rr.result?.answer, rerank = rrReranked();
   const ranks = new Map((rrStep("fusion")?.fused || []).map((hit) => [hit.documentId, hit.ranks]));
@@ -462,9 +453,7 @@ function rrFit(text, width) {
   return `${text.slice(0, low).trimEnd()}…`;
 }
 
-// A slopegraph: each candidate is a line from its rank in graph + keyword (left) to its rank after
-// reranking (right), coloured by whether it crossed the cut; the reranker's score beside the
-// new rank shows the gaps a rank hides.
+// Slopegraph: each candidate's rank before (left) and after reranking (right), with its score.
 function rrRenderSlope(rows, limit) {
   const svg = $("#rr-slope");
   const width = Math.max(560, svg.parentElement.clientWidth);
@@ -590,8 +579,7 @@ function rrRenderWhy(rows, rerank) {
         h("details", {}, h("summary", {}, "Paper: title, abstract, subjects"), h("pre", {}, row.text || "–")))));
 }
 
-// What the history adds: the paper scored with the history left out and without each history
-// event (occlusion); the drop when a part is left out is what that part adds.
+// Occlusion: the score drop without a part of the history is what that part adds.
 function rrWhyTest(row, why) {
   const parts = [h("h4", {}, "What the history adds")];
   if (!why) parts.push(h("p", { class: "muted small" }, "Scores this paper again for the same focus event: once without the whole history, then once without each history event. Where the score drops, that part of the history raised it."));

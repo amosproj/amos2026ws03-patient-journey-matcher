@@ -8,8 +8,7 @@ import {
 import { type MatchService, ToolError } from "./server.ts";
 
 // The arguments of `match_journey`, plus other values for the matcher's ranking constants, a
-// reranked candidate to score without each history event, and no summaries for a screen that
-// shows none.
+// paper to score without its history, and whether to write summaries.
 const explainInputSchema = matchJourneyInputSchema.and(
   z.object({
     tuning: z.record(z.string(), z.number()).optional(),

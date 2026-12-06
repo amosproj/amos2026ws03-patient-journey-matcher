@@ -67,8 +67,7 @@ ENCODER: Encoder | None = None
 
 
 def encoder_device() -> str:
-    """The device an encoder is started with; `auto` takes an NVIDIA GPU, else the GPU of a Mac,
-    else the processor."""
+    """The device an encoder is started with; `auto` takes an NVIDIA GPU, else a Mac's, else cpu."""
     device = os.environ.get("SEMANTIC_DEVICE") or "auto"
     if device not in ("auto", "cpu", "mps", "cuda"):
         raise ValueError("SEMANTIC_DEVICE must be auto, cpu, mps or cuda")
@@ -81,8 +80,7 @@ def device_in_use(health: dict[str, Any] | None, requested: str) -> str:
 
 
 def summary_provider() -> str:
-    """Who writes the matcher's summaries: the encoder (`local`), the Gemini API, or no one
-    (`none`: no summary model is loaded)."""
+    """Who writes the matcher's summaries: the encoder (`local`), the Gemini API, or none."""
     return os.environ.get("SUMMARY_PROVIDER") or "local"
 
 
@@ -99,8 +97,7 @@ def encoder_health(url: str) -> dict[str, Any] | None:
 
 
 def encoder_work(health: dict[str, Any] | None) -> dict[str, Any]:
-    """What the encoder works on, which the Reranked screen shows as its progress: the model work
-    under way, the models in memory and how many requests it took so far."""
+    """What the encoder works on, for the progress of the Reranked screen."""
     health = health or {}
     return {
         "work": health.get("work"),

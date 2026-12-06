@@ -1,5 +1,5 @@
-"""Index screen dispatch uses the selected technique even when both encoders are enabled, and
-the Index › AI screen starts and stops the local encoder."""
+"""Index screen dispatch uses the selected technique even when both encoders are enabled, the
+Index › AI screen starts and stops the local encoder, and the Reranked screen runs its matches."""
 
 import asyncio
 import importlib.util
@@ -311,7 +311,7 @@ def test_match_gives_the_rerank_screen_its_reranker(module, monkeypatch):
     request = {"journey": {"patient_id": "demo"}, "algorithm": "graph_keyword_rerank"}
     matching.match({"request": request, "reranker": "qwen-4b"})
     assert popen.call_args.kwargs["env"]["RERANK_MODEL"] == "qwen-4b"
-    # minutes without a GPU: the screen waits longer than an MCP client would
+    # minutes without an NVIDIA GPU: the screen waits longer than an MCP client would
     assert popen.call_args.kwargs["env"]["RERANK_TIMEOUT_MS"] == "900000"
     assert popen.return_value.communicate.call_args.kwargs["timeout"] > matching.RERANK_TIMEOUT
     for body in (

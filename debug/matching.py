@@ -1,5 +1,5 @@
-"""Matcher screen: match_journey for a journey with the steps of the match, and Index › Graph,
-the normalization of patient graphs and PubTator3 annotations."""
+"""Matcher and Fusion screens: match_journey for a journey with the steps of the match, and
+Index › Graph, the normalization of patient graphs and PubTator3 annotations."""
 
 import contextlib
 import json
@@ -147,8 +147,7 @@ def run_matcher(
 
 
 def stop_match(body: dict[str, Any]) -> dict[str, bool]:
-    """Stops a match of the Reranked screen: its matcher ends, and the encoder stops scoring once
-    the matcher's connection is gone."""
+    """Stops a Reranked-screen match; the encoder stops once the matcher's connection is gone."""
     run_id = body.get("run")
     if not isinstance(run_id, str):
         raise ValueError("Invalid run")

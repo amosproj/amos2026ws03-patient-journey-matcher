@@ -40,7 +40,7 @@ for (const icon of document.querySelectorAll(".info")) {
   icon.addEventListener("click", (event) => event.preventDefault());
 }
 
-// The Index screens: the overview, then one per approach (hash #index, #index-keyword, …).
+// The views of all screens; Index: the overview, then one per approach (#index, #index-keyword, …).
 const SCREENS = { runs: "#runs-view", db: "#db-view", index: "#index-view", keyword: "#keyword-view", graph: "#graph-view", ai: "#ai-view", match: "#match-view", fusion: "#fusion-view", rerank: "#rerank-view", info: "#info-view", doc: "#doc-view" };
 
 const narrowScreen = window.matchMedia("(max-width: 760px)");
