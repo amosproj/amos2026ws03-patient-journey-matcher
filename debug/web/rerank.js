@@ -240,7 +240,9 @@ function rrSteps(run, now) {
     const index = RR_ORDER.indexOf(phase), state = index < current ? "done" : index === current ? "current" : "pending";
     const next = RR_ORDER.slice(index + 1).map((later) => run.phases[later]).find(Boolean);
     const took = state === "done" && run.phases[phase] && next ? rrClock((next - run.phases[phase]) / 1000) : "";
-    return h("li", { class: state }, h("span", { class: "mark", "aria-hidden": "true" }), h("span", {}, label),
+    // redrawn each second: the spinner of the current step goes on at the page clock, not from the top
+    const turn = state === "current" && { style: `animation-delay: -${Math.round(now % 750)}ms` };
+    return h("li", { class: state }, h("span", { class: "mark", "aria-hidden": "true", ...turn }), h("span", {}, label),
       h("span", { class: "meta" }, state === "current" ? count || "" : took));
   });
 }
