@@ -82,6 +82,17 @@ test("takes a patient graph like match_journey does", async () => {
   );
 });
 
+test("passes a reranked candidate to take apart to the matcher", async () => {
+  const matching = service(async () => answer);
+
+  await explain(matching, { journey, explain_document: "pubmed:1" });
+
+  expect(matching.matchJourney).toHaveBeenCalledWith(
+    { journey, algorithm: "keyword", limit: 10 },
+    { trace: expect.any(Function), explainDocument: "pubmed:1" },
+  );
+});
+
 test("names what is wrong with a request the contract refuses", async () => {
   const matching = service(async () => answer);
 

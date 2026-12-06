@@ -37,7 +37,7 @@ function toToolError(error: unknown): ToolError {
 }
 
 /** A trace and other ranking constants for the matcher; only `explain` passes them. */
-type MatchDebug = Pick<MatchOptions, "trace" | "tuning">;
+type MatchDebug = Pick<MatchOptions, "trace" | "tuning" | "explainDocument">;
 
 export interface MatchService {
   matchJourney(

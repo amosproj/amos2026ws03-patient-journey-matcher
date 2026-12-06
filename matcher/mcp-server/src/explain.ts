@@ -7,9 +7,13 @@ import {
 } from "./contract.ts";
 import { type MatchService, ToolError } from "./server.ts";
 
-// The arguments of `match_journey`, plus other values for the matcher's ranking constants.
+// The arguments of `match_journey`, plus other values for the matcher's ranking constants and a
+// reranked candidate to score without each history event.
 const explainInputSchema = matchJourneyInputSchema.and(
-  z.object({ tuning: z.record(z.string(), z.number()).optional() }),
+  z.object({
+    tuning: z.record(z.string(), z.number()).optional(),
+    explain_document: z.string().min(1).optional(),
+  }),
 );
 
 export interface Explanation {
@@ -35,11 +39,12 @@ export async function explain(
     const message = z.prettifyError(request.error);
     return { error: { code: "INVALID_REQUEST", message }, steps };
   }
-  const { tuning, ...match } = request.data;
+  const { tuning, explain_document: explainDocument, ...match } = request.data;
   try {
     const answer = await service.matchJourney(match, {
       tuning,
       trace: (step, data) => steps.push({ step, data }),
+      ...(explainDocument !== undefined && { explainDocument }),
     });
     return { answer, steps };
   } catch (error) {

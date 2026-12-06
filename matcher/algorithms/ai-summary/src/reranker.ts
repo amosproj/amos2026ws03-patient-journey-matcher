@@ -1,4 +1,4 @@
-import type { Matcher } from "@matcher/core";
+import type { JourneyState, Matcher } from "@matcher/core";
 import { type DocumentRow, metadataText, type Queryable } from "@matcher/db";
 import catalog from "../models.json" with { type: "json" };
 import { createWorkerPost, cut, instruction, queryText } from "./encoder.ts";
@@ -16,6 +16,41 @@ export function parseRerankModel(value: string): RerankModel {
   );
 }
 
+/**
+ * The reranker's score of `text` with the journey's history left out and, when there are several
+ * history events, without each one: what each part of the history adds to the score.
+ */
+async function scoresWithout(
+  reranker: Reranker,
+  model: RerankModel,
+  state: JourneyState,
+  text: string,
+) {
+  if (state.context.length === 0) return [];
+  const variants = [
+    { without: "history", context: [] },
+    ...(state.context.length > 1
+      ? state.context.map((event) => ({
+          without: event.id,
+          date: event.date,
+          label: event.label,
+          context: state.context.filter((other) => other !== event),
+        }))
+      : []),
+  ];
+  const scored = [];
+  // one request at a time: the worker scores them one after another anyway
+  for (const { context, ...variant } of variants) {
+    const [score] = await reranker.rerank(
+      model,
+      queryText({ ...state, context }),
+      [text],
+    );
+    scored.push({ ...variant, score });
+  }
+  return scored;
+}
+
 export interface Reranker {
   /** The probability that each document fits the query, in the order of `documents`. */
   rerank(
@@ -25,7 +60,11 @@ export interface Reranker {
   ): Promise<number[]>;
 }
 
-export function createReranker(url?: string): Reranker {
+export function createReranker(
+  url?: string,
+  // match_journey answers within an MCP client's minute; the debug UI waits longer
+  timeoutMs = Number(process.env.RERANK_TIMEOUT_MS) || 45_000,
+): Reranker {
   const post = createWorkerPost("/rerank", "Reranker unavailable", url);
   return {
     async rerank(model, query, documents) {
@@ -40,7 +79,7 @@ export function createReranker(url?: string): Reranker {
           query: cut(query),
           documents: documents.map(cut),
         },
-        45_000,
+        timeoutMs,
       )) as { scores?: unknown };
       if (
         !Array.isArray(data.scores) ||
@@ -60,6 +99,8 @@ export function createReranker(url?: string): Reranker {
  * A matcher that reorders the first `depth` hits of `matcher`, or `limit` if larger, by the
  * reranker's score of the journey and each document's text, and keeps `limit` of them. When the
  * reranker fails, it keeps the order of `matcher` and reports the reranker to `partFailed`.
+ * Traces `rerank`, every candidate with its rank before and its score, and for `explainDocument`
+ * `rerank.why`.
  */
 export function createRerankedMatcher({
   db,
@@ -76,7 +117,7 @@ export function createRerankedMatcher({
 }): Matcher {
   return {
     async match(state, options) {
-      const { limit, trace, partFailed } = options;
+      const { limit, trace, partFailed, explainDocument } = options;
       const hits = await matcher.match(state, {
         ...options,
         limit: Math.max(limit, depth),
@@ -88,15 +129,28 @@ export function createRerankedMatcher({
         "SELECT id, title, summary, subjects FROM documents WHERE id = ANY($1)",
         [hits.map((hit) => hit.documentId)],
       );
-      const texts = new Map(rows.map((row) => [row.id, metadataText(row)]));
+      const documents = new Map(rows.map((row) => [row.id, row]));
       // deleted since the search: no text, and the server drops it anyway
-      const found = hits.filter((hit) => texts.has(hit.documentId));
+      const found = hits.flatMap((hit, index) => {
+        const row = documents.get(hit.documentId);
+        return row
+          ? [
+              {
+                hit,
+                before: index + 1,
+                title: row.title,
+                text: metadataText(row),
+              },
+            ]
+          : [];
+      });
+      const query = queryText(state);
       let scores: number[];
       try {
         scores = await reranker.rerank(
           model,
-          queryText(state),
-          found.map((hit) => texts.get(hit.documentId) ?? ""),
+          query,
+          found.map(({ text }) => text),
         );
       } catch (error) {
         partFailed?.("reranker", error);
@@ -104,20 +158,47 @@ export function createRerankedMatcher({
       }
       // tie: keep the matcher's order (bf16 scores often tie)
       const ranked = found
-        .map((hit, index) => ({ hit, index, score: scores[index] }))
-        .sort((a, b) => b.score - a.score || a.index - b.index)
-        .slice(0, limit);
+        .map((candidate, index) => ({ ...candidate, score: scores[index] }))
+        .sort((a, b) => b.score - a.score || a.before - b.before);
       trace?.("rerank", {
         model,
         depth,
-        ranked: ranked.map(({ hit, index, score }) => ({
+        limit,
+        query,
+        candidates: ranked.map(({ hit, before, score, title, text }) => ({
           documentId: hit.documentId,
+          before,
           score,
-          before: index + 1,
+          title,
+          text,
         })),
       });
-      const best = ranked[0]?.score || 1;
-      return ranked.map(({ hit, score }) => ({ ...hit, score: score / best }));
+      if (trace && explainDocument !== undefined) {
+        const candidate = ranked.find(
+          ({ hit }) => hit.documentId === explainDocument,
+        );
+        try {
+          if (!candidate) throw new Error("Not among the reranked candidates");
+          trace("rerank.why", {
+            documentId: explainDocument,
+            score: candidate.score,
+            variants: await scoresWithout(
+              reranker,
+              model,
+              state,
+              candidate.text,
+            ),
+          });
+        } catch (error) {
+          trace("rerank.why", {
+            documentId: explainDocument,
+            error: error instanceof Error ? error.message : String(error),
+          });
+        }
+      }
+      const kept = ranked.slice(0, limit);
+      const best = kept[0]?.score || 1;
+      return kept.map(({ hit, score }) => ({ ...hit, score: score / best }));
     },
   };
 }

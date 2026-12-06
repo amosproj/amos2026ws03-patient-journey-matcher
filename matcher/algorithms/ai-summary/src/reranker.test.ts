@@ -74,6 +74,82 @@ test("reorders the first hits of the matcher by the reranker's scores and keeps 
   ]);
 });
 
+test("traces every candidate and, for explainDocument, its score without each history event", async () => {
+  const history = {
+    ...state,
+    context: [
+      ...state.context,
+      { id: "e0", type: "operation", label: "Biopsie", date: "2025-12-01" },
+    ],
+  };
+  // one paper: a score from the history events in the query; three: their order
+  const rerank = vi.fn(
+    async (_model: string, query: string, documents: string[]) =>
+      documents.length > 1
+        ? [0.2, 0.8, 0.2]
+        : [
+            0.125 +
+              (query.includes("Prostatektomie") ? 0.5 : 0) +
+              (query.includes("Biopsie") ? 0.25 : 0),
+          ],
+  );
+  const steps: { step: string; data: unknown }[] = [];
+  const trace = (step: string, data: unknown) => steps.push({ step, data });
+  const matcher = createRerankedMatcher({
+    db,
+    matcher: inner,
+    model: "qwen-4b",
+    reranker: { rerank },
+  });
+
+  const hits = await matcher.match(history, {
+    limit: 2,
+    trace,
+    explainDocument: "b",
+  });
+  await matcher.match(history, { limit: 2, trace, explainDocument: "d" });
+
+  expect(hits.map((hit) => hit.documentId)).toEqual(["b", "a"]);
+  expect(steps[0]).toEqual({
+    step: "rerank",
+    data: {
+      model: "qwen-4b",
+      depth: 20,
+      limit: 2,
+      query: queryText(history),
+      candidates: ["b", "a", "c"].map((id) => ({
+        documentId: id,
+        before: ids.indexOf(id) + 1,
+        score: id === "b" ? 0.8 : 0.2,
+        title: `title ${id}`,
+        text: `title ${id}\nabstract ${id}\nsubject ${id}`,
+      })),
+    },
+  });
+  expect(steps[1]).toEqual({
+    step: "rerank.why",
+    data: {
+      documentId: "b",
+      score: 0.8,
+      variants: [
+        { without: "history", score: 0.125 },
+        {
+          without: "e1",
+          date: "2026-01-01",
+          label: "Prostatektomie",
+          score: 0.375,
+        },
+        { without: "e0", date: "2025-12-01", label: "Biopsie", score: 0.625 },
+      ],
+    },
+  });
+  // "d" was deleted after the search: nothing to take apart
+  expect(steps[3]).toEqual({
+    step: "rerank.why",
+    data: { documentId: "d", error: "Not among the reranked candidates" },
+  });
+});
+
 test("keeps the matcher's order and reports the reranker when it fails", async () => {
   const partFailed = vi.fn();
   const error = new Error("Reranker unavailable");
