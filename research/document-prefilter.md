@@ -2,7 +2,7 @@
 
 Can cheap rules or a small classifier drop documents that help no patient, before they are indexed? We tested both on the VM's `documents` table (612,527 documents, 28 November 2026). #117 then tested larger local models on the GPU VM ([GPU models](#gpu-models-117)).
 
-**Result: no.** No approach meets both bars at once. The only safe rule drops 0.04% of the table. Every rule that drops 2% or more also drops many documents that could help a patient. The classifier finds no safe cut-off at all, and a small local LLM, as we ran it, is far too slow for the whole table. Open decision models such as Kev are fast enough, but on a first sample they are not safe either. On the GPU (#117), speed is no longer the problem: the whole table takes about 1.5 hours. But in the best setup, 10% of the dropped documents should have been kept, ten times the bar. Two newer models, Qwen4-35B-A3B and Gemini Decision 1, bring that to about 5% as further votes, still five times the bar. So we recommend dropping nothing automatically. The `erratum` rule would be the only safe candidate.
+**Result: no.** No approach meets both bars at once. The only safe rule drops 0.04% of the table. Every rule that drops 2% or more also drops many documents that could help a patient. The classifier finds no safe cut-off at all, and a small local LLM, as we ran it, is far too slow for the whole table. Open decision models such as Kev are fast enough, but on a first sample they are not safe either. On the GPU (#117), speed is no longer the problem: the whole table takes about 1.5 hours. But in the best setup, 10% of the dropped documents should have been kept, ten times the bar. Three newer models, Qwen4-35B-A3B, Gemini Decision 1 and Jev 1.14, bring that to about 5% as further votes, still five times the bar. So we recommend dropping nothing automatically. The `erratum` rule would be the only safe candidate.
 
 ## Question and success criteria
 
@@ -172,12 +172,13 @@ Together about 1.5 hours, so a nightly pass, or one per crawl over new documents
 
 **Not safe: 10% wrong drops against a bar of about 1%.** Precision on the table is 90%, not the 99% measured on the labels. A stricter cut-off does not help: even the 25 surest drops hold 2 keep. The wrong drops are the cases #92 found hard: editorials with a usable topic, and lab or animal work about a disease or drug patients have. arXiv looks better (1 keep in 83), but 83 checked documents cannot show the bar.
 
-### Two newer models
+### Three newer models
 
-Two models that came out after the Qwen3 family ran on the same test sets, on 6 December 2026:
+Three models that came out after the Qwen3 family ran on the same test sets, on 6 December 2026:
 
 - **[Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8)** (Apache-2.0, released 3 December 2026) follows Qwen3-30B-A3B. It ran on the GPU VM like the Qwen3 models: the second prompt, and the probability of DROP against KEEP in one pass.
-- **[Gemini Decision 1](https://ai.google.dev/api/decisions)** (released 11 November 2026) is Google's decision model. Like Jev it returns a probability for each answer and generates no text, and like Jev it is closed: every document goes to an API. It got the definition, the exception and the examples of the second prompt as instructions for one yes-or-no question, and the same document fields as input. Public leaderboards list it about level with Jev; we did not check that ourselves. Jev itself was not run: we have no key for it yet.
+- **[Gemini Decision 1](https://ai.google.dev/api/decisions)** (released 11 November 2026) is Google's decision model. It returns a probability for each answer and generates no text. It is closed: every document goes to an API. It got the definition, the exception and the examples of the second prompt as instructions for one yes-or-no question, and the same document fields as input.
+- **[Jev 1.14](https://docs.typesafe.ai/models.md)** (TypeSafe, released 14 October 2026) is the decision model the partner asked about. It is closed too. It got the same question as Gemini Decision 1, word for word.
 
 **On the labels.** The columns are those of [the table above](#models-on-the-labels).
 
@@ -185,13 +186,15 @@ Two models that came out after the Qwen3 family ran on the same test sets, on 6 
 |---|---|---|---|---|---|---|---|
 | Qwen4-35B-A3B, FP8 | zero-shot, mixture of experts | 0.94 | 84% | 88% | 64% | 40 of 341 | 48 |
 | Gemini Decision 1 | decision model, API | 0.92 | 73% | 57% | 96% | 336 of 787 | 35, with 8 requests at once |
+| Jev 1.14 | decision model, API | 0.92 | 87% | 84% | 77% | 71 of 434 | 43, with 8 requests at once |
 
 - Qwen4-35B-A3B beats Qwen3-30B-A3B in every column but speed.
 - Gemini Decision 1 ranks the documents as well as Qwen3-30B-A3B, but its probability is not set to our bar: at 0.5 it drops 787 of the 1,317 documents, 336 of them labeled keep. It needs a much higher cut-off.
-- Both pass the cut-off rule of #92 on their own, which no model did before: the 106 surest drops of Qwen4-35B-A3B and the 110 surest of Gemini Decision 1 each hold 1 labeled keep. This is on the labels, so it is as optimistic as the combination was.
+- Jev 1.14 ranks them as well as Gemini Decision 1, and its probability fits our labels: at 0.5 it is as accurate as the fine-tuned BiomedBERT (87%) without any training on them.
+- All three pass the cut-off rule of #92 on their own, which no model did before: the 106 surest drops of Qwen4-35B-A3B, the 110 surest of Gemini Decision 1 and the 105 surest of Jev 1.14 each hold 1 labeled keep. This is on the labels, so it is as optimistic as the combination was.
 - With Qwen4-35B-A3B in place of Qwen3-30B-A3B, the combination with BiomedBERT drops 133 labeled documents instead of 116, again with 1 labeled keep.
 
-**As further votes on the 300 checked drops.** The 300 are a random sample of the 18,712 drops. So the ones a further model also rates unhelpful are a random sample of what a stricter combination would drop, and their labels can be reused. Qwen4-35B-A3B scored all 18,712 drops; Gemini Decision 1 scored only the 300, so its drops in the table are estimated from the sample.
+**As further votes on the 300 checked drops.** The 300 are a random sample of the 18,712 drops. So the ones a further model also rates unhelpful are a random sample of what a stricter combination would drop, and their labels can be reused. Qwen4-35B-A3B scored all 18,712 drops; the two decision models scored only the 300, so their drops in the table are estimated from the sample. Jev 1.14 gives lower probabilities than the other two (only 36 of the 300 reach 0.95), so the same cut-off is stricter for it.
 
 | A further model must also say unhelpful | Still dropped | Labeled keep | Share (95% upper bound) | Drops in the table |
 |---|---|---|---|---|
@@ -201,10 +204,14 @@ Two models that came out after the Qwen3 family ran on the same test sets, on 6 
 | Gemini Decision 1, 0.5 or more | 299 | 30 | 10% (13%) | about 18,650 (2.4%) |
 | Gemini Decision 1, 0.95 or more | 254 | 13 | 5.1% (8.0%) | about 15,800 (2.1%) |
 | both, 0.95 or more | 230 | 11 | **4.8% (7.8%)** | about 14,300 (1.9%) |
+| Jev 1.14, 0.5 or more | 287 | 20 | 7.0% (10%) | about 17,900 (2.3%) |
+| Jev 1.14, 0.9 or more | 122 | 5 | 4.1% (8.4%) | about 7,600 (1.0%) |
+| Jev 1.14, 0.95 or more | 36 | 0 | 0% (8.0%) | about 2,200 (0.3%) |
+| all three: 0.95, 0.95 and Jev 0.9 or more | 115 | 5 | 4.3% (8.9%) | about 7,200 (0.9%) |
 
-**Still not safe.** Two more votes halve the wrong drops, from 10% to about 5%, and no cut-off gets lower: at 0.99, Qwen4-35B-A3B still leaves 12 keep in 232. The 0.95 was picked after seeing these numbers, so 5% is optimistic too. Neither model separates the 30 wrong drops from the 270 right ones well (AUC 0.76 for each).
+**Still not safe.** More votes halve the wrong drops, from 10% to 4 to 5%, and stricter cut-offs do not get lower: at 0.99, Qwen4-35B-A3B still leaves 12 keep in 232. Only Jev 1.14 at 0.95 or more leaves none, but in 36 documents: that cannot show the bar (upper bound 8%), and it would drop only about 0.3% of the table, far below the usefulness bar. The cut-offs were picked after seeing these numbers, so the shares are optimistic too. No model separates the 30 wrong drops from the 270 right ones well (AUC 0.76 for Qwen4-35B-A3B and Gemini Decision 1, 0.79 for Jev 1.14).
 
-**Speed and cost.** Qwen4-35B-A3B scored 46 to 48 documents per second, so the whole table takes about 4.7 hours, three times as long as Qwen3-30B-A3B. It used the same share of GPU memory (about 58 GB, 69 GB with the production models). The run was not tuned for speed. Gemini Decision 1 answered 1,915 requests in 54 seconds. It costs 0.10 dollars per million input tokens, and a document takes about 790 tokens with the question, so this test cost about 0.15 dollars and the whole table would cost about 60 dollars.
+**Speed and cost.** Qwen4-35B-A3B scored 46 to 48 documents per second, so the whole table takes about 4.7 hours, three times as long as Qwen3-30B-A3B. It used the same share of GPU memory (about 58 GB, 69 GB with the production models). The run was not tuned for speed. Gemini Decision 1 answered 1,915 requests in 54 seconds. It costs 0.10 dollars per million input tokens, and a document takes about 790 tokens with the question, so this test cost about 0.15 dollars and the whole table would cost about 60 dollars. Jev 1.14 answered the same requests in 45 seconds. It costs 0.042 dollars per million input tokens and counts about 1,000 tokens per document, so this test cost about 0.08 dollars and the whole table would cost about 32 dollars.
 
 ### Disease areas, for next sprint
 
@@ -215,22 +222,23 @@ Each model was asked for the ICD-10 chapter of the same 300 PubMed papers.
 | Qwen3-30B-A3B | 74% | 83% | 146 |
 | Qwen4-35B-A3B | 89% | 93% | 61 |
 | Gemini Decision 1 | 92% | 99% | 35, with 8 requests at once |
+| Jev 1.14 | 88% | 99% | 43, with 8 requests at once |
 
-The reference is the chapter of each paper's major MeSH disease terms, through the matcher's ICD-10 to MeSH map; 134 of the 300 are about neoplasms. The two newer models are far better at this than at dropping. For the whole table, Qwen4-35B-A3B would take about 3.5 hours on the GPU VM, and Gemini Decision 1 would cost about 50 dollars (about 630 tokens per document).
+The reference is the chapter of each paper's major MeSH disease terms, through the matcher's ICD-10 to MeSH map; 134 of the 300 are about neoplasms. The three newer models are far better at this than at dropping. On the first chapter they are within the noise of 300 papers (about 3 points each way); within the top three, the two decision models are clearly ahead. For the whole table, Qwen4-35B-A3B would take about 3.5 hours on the GPU VM, Gemini Decision 1 would cost about 50 dollars (about 630 tokens per document) and Jev 1.14 about 30 dollars (about 925 tokens per document).
 
 ### Recommendation
 
-- **Drop nothing automatically.** Speed and cost no longer stand in the way, but no model or combination is safe, the two newer models included.
+- **Drop nothing automatically.** Speed and cost no longer stand in the way, but no model or combination is safe, the three newer models included.
 - **A filter, if wanted, needs a person:** the combination proposes and a person decides, as in the [reviewed drop list](#proposal-not-adopted-a-reviewed-drop-list). About 90% of its 18,712 proposals are unhelpful.
-- **Tag disease areas instead.** That is what the diagnosis-based repositories need, and it works: Qwen4-35B-A3B names the right chapter for 89% of the papers at no cost, with nothing leaving the VM. Gemini Decision 1 is a little better (92%) but sends every document to Google. Jev should be measured on the same 300 papers before one is chosen.
+- **Tag disease areas instead.** That is what the diagnosis-based repositories need, and it works: Qwen4-35B-A3B names the right chapter for 89% of the papers at no cost, with nothing leaving the VM. Jev 1.14 (88%) and Gemini Decision 1 (92%) are not clearly better on the first chapter, cost 30 to 50 dollars for the table and send every document to an outside API. They are the better choice only if a paper should carry several chapters with a probability each.
 - **Next:** a person-checked sample of 300 arXiv drops, and the disease-area tags for the diagnosis-based repositories.
 
 ### Limitations of #117
 
 - **The 300 drops were checked by an LLM**, the same kind that made the training labels, so blind spots they share stay unseen. A person would have to overturn 29 of the 30 keep labels to reach the bar.
 - **The labels come from the older table** of 612,527 documents.
-- **The two newer models were judged on the same LLM labels**, and their further votes on the same 300 drops. No new documents were labeled for them.
-- **Gemini Decision 1 is a closed model in beta.** Its answers can change when Google updates it, and its wording of the question differs from the Qwen prompt, since its API takes instructions and criteria, not one prompt.
+- **The three newer models were judged on the same LLM labels**, and their further votes on the same 300 drops. No new documents were labeled for them.
+- **Gemini Decision 1 and Jev 1.14 are closed models.** Their answers can change when the provider updates them (Gemini Decision 1 is in beta; Jev was pinned to `jev-1.14.0`). Their wording of the question differs from the Qwen prompt, since their APIs take instructions and criteria, not one prompt.
 - **The chapter reference is not checked by a person.** It comes from MeSH terms, and a paper about two disease areas counts as right for either.
 - **One document exceeded the 3,072-token context** of the Qwen run, which stopped the whole-table pass; it was resumed with shortened summaries for such documents. The labeled runs had none.
 
@@ -254,4 +262,4 @@ The Kev benchmark script is not in the repository. It used the [Kev runtime](htt
 
 The #117 scripts are not in the repository either. They ran with vLLM 0.34.0 and PyTorch 2.14.0 (CUDA 13.0), on Qwen3-4B at revision `1cfa9a7`, Qwen3-8B at `b968826`, Qwen3-30B-A3B-Instruct-2507-FP8 at `5a5a776` and BiomedBERT (`microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext`) at `e1354b7`. BiomedBERT was fine-tuned for 4 epochs at learning rate 2e-5 on title, publication types and summary, up to 512 tokens. The table was exported once, read only. The results are in [`prefilter/gpu-results.json`](prefilter/gpu-results.json).
 
-Qwen4-35B-A3B-FP8 ran at revision `4d35041` on a nightly build of vLLM (`0.35.0rc1.dev358+gb338d2085`), since vLLM 0.34.0 does not know the model. It used the tokenizer in the model's `tokenizer-compat` folder, thinking switched off, and at most 512 documents at once. Gemini Decision 1 was called as `gemini-decision-1` at `POST /v1beta/decisions`, one request per document, 8 at once: a `noul` question for unhelpful and a `choice` question over the 20 chapter names. Its results are in [`prefilter/newer-models-results.json`](prefilter/newer-models-results.json).
+Qwen4-35B-A3B-FP8 ran at revision `4d35041` on a nightly build of vLLM (`0.35.0rc1.dev358+gb338d2085`), since vLLM 0.34.0 does not know the model. It used the tokenizer in the model's `tokenizer-compat` folder, thinking switched off, and at most 512 documents at once. Gemini Decision 1 was called as `gemini-decision-1` at `POST /v1beta/decisions`, one request per document, 8 at once: a `noul` question for unhelpful and a `choice` question over the 20 chapter names. Jev 1.14 was called as `jev-1.14.0` at `POST https://api.typesafe.ai/v1/systemone` with the same two questions. The results are in [`prefilter/newer-models-results.json`](prefilter/newer-models-results.json).

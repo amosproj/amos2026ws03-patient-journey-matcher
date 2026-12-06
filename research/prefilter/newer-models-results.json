@@ -30,6 +30,22 @@
         "unhelpful_question": 788,
         "chapter_question": 632
       }
+    },
+    {
+      "model": "jev-1.14.0",
+      "released": "2026-10-14",
+      "license": "closed, TypeSafe System One API",
+      "how": "one request per document, with the two questions worded as for gemini-decision-1",
+      "requests": 1915,
+      "requests_at_once": 8,
+      "seconds": 45,
+      "input_tokens": 1898513,
+      "errors": 0,
+      "usd_per_million_input_tokens": 0.042,
+      "input_tokens_per_document": {
+        "unhelpful_question": 1003,
+        "chapter_question": 925
+      }
     }
   ],
   "labeled_set": {
@@ -74,13 +90,34 @@
       ],
       "labeled_drops": 146,
       "labeled_keep_dropped": 1
+    },
+    "jev-1.14.0": {
+      "auc": 0.921,
+      "drops": 434,
+      "accuracy": 0.865,
+      "precision": 0.836,
+      "recall": 0.772,
+      "keep_dropped": 71,
+      "safe_cut_on_labels": 0.84,
+      "labeled_drops_at_safe_cut": 105,
+      "labeled_keep_at_safe_cut": 1,
+      "docs_per_s": 42.6
+    },
+    "combination_biomedbert_jev": {
+      "cuts": [
+        0.8918,
+        0.75
+      ],
+      "labeled_drops": 121,
+      "labeled_keep_dropped": 1
     }
   },
   "checked_drops": {
     "note": "the 300 checked drops of the #117 combination (30 labeled keep); a further model must also rate a drop at or above the cut-off",
     "auc_keep_against_unhelpful": {
       "Qwen/Qwen4-35B-A3B-FP8": 0.758,
-      "gemini-decision-1": 0.756
+      "gemini-decision-1": 0.756,
+      "jev-1.14.0": 0.785
     },
     "qwen4": {
       "0.5": {
@@ -185,7 +222,71 @@
       "0.95": 15833,
       "0.99": 14827
     },
-    "qwen4_docs_per_s": 45.6
+    "qwen4_docs_per_s": 45.6,
+    "jev": {
+      "0.5": {
+        "checked": 287,
+        "keep": 20,
+        "keep_share": 0.07,
+        "upper_bound_95": 0.1
+      },
+      "0.7": {
+        "checked": 238,
+        "keep": 11,
+        "keep_share": 0.046,
+        "upper_bound_95": 0.075
+      },
+      "0.8": {
+        "checked": 200,
+        "keep": 9,
+        "keep_share": 0.045,
+        "upper_bound_95": 0.077
+      },
+      "0.9": {
+        "checked": 122,
+        "keep": 5,
+        "keep_share": 0.041,
+        "upper_bound_95": 0.084
+      },
+      "0.95": {
+        "checked": 36,
+        "keep": 0,
+        "keep_share": 0.0,
+        "upper_bound_95": 0.08
+      }
+    },
+    "qwen4_0.95_gemini_0.95_and_jev": {
+      "0.5": {
+        "checked": 230,
+        "keep": 11,
+        "keep_share": 0.048,
+        "upper_bound_95": 0.078
+      },
+      "0.7": {
+        "checked": 213,
+        "keep": 11,
+        "keep_share": 0.052,
+        "upper_bound_95": 0.084
+      },
+      "0.8": {
+        "checked": 185,
+        "keep": 9,
+        "keep_share": 0.049,
+        "upper_bound_95": 0.083
+      },
+      "0.9": {
+        "checked": 115,
+        "keep": 5,
+        "keep_share": 0.043,
+        "upper_bound_95": 0.089
+      },
+      "0.95": {
+        "checked": 36,
+        "keep": 0,
+        "keep_share": 0.0,
+        "upper_bound_95": 0.08
+      }
+    }
   },
   "icd_chapter": {
     "documents": 300,
@@ -198,6 +299,11 @@
       "top1": 0.917,
       "top3": 0.99,
       "docs_per_s": 35.3
+    },
+    "jev-1.14.0": {
+      "top1": 0.883,
+      "top3": 0.987,
+      "docs_per_s": 42.6
     }
   }
 }
