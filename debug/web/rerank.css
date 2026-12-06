@@ -41,6 +41,18 @@
 }
 /* small screens show main only with the controls hidden */
 @media (max-width: 760px) { body:not(.controls-hidden) #rerank-view > .rr-progress { display: none; } }
+
+/* The notice above the results: title, what happened, what it means for the list, what to do. */
+#rr-notice { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; margin: 14px 16px 0; padding: 14px 16px 18px; border: 1px solid color-mix(in srgb, var(--pending) 50%, transparent); border-left-width: 4px; border-radius: 10px; background: color-mix(in srgb, var(--pending) 9%, var(--panel)); font-size: 13.5px; line-height: 1.5; white-space: normal; }
+#rr-notice[hidden] { display: none; }
+#rr-notice.bad { border-color: color-mix(in srgb, var(--critical) 50%, transparent); background: color-mix(in srgb, var(--critical) 7%, var(--panel)); }
+#rr-notice h3 { margin: 0 0 2px; font-size: 15px; letter-spacing: -.01em; }
+#rr-notice p { margin: 4px 0 0; }
+#rr-notice b { font-weight: 600; }
+#rr-notice code { padding: 1px 5px; border-radius: 4px; background: var(--code); font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.rr-notice-icon { display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: var(--pending); color: #16181d; font-weight: 700; font-size: 13px; }
+#rr-notice.bad .rr-notice-icon { background: var(--critical); color: #fff; }
+.rr-notice-detail { color: var(--muted); font-size: 12.5px; }
 .rr-top { display: flex; flex: none; flex-direction: column; gap: 14px; padding: 14px 16px 6px; }
 .rerank-main > .table-wrap { flex: none; overflow-x: auto; }
 .rr-top h3 { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--muted); }

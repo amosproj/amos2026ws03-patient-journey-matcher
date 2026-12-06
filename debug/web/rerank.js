@@ -1,7 +1,7 @@
 "use strict";
 // ── Fusion › Reranked: graph_keyword_rerank, how the reranker reordered the candidates of graph +
 // keyword, and what the journey's history adds to a paper's score ─────────────────────────────
-const rr = { meta: null, result: null, ticket: 0, selected: null, why: null, rows: [], limit: 10, encoder: null, run: null };
+const rr = { meta: null, result: null, ticket: 0, selected: null, why: null, rows: [], limit: 10, encoder: null, failure: null, run: null };
 const rrStep = (name) => rr.result?.steps?.find((entry) => entry.step === name)?.data;
 // The trace of a reranked list; a failed reranker traces why instead.
 const rrReranked = () => { const trace = rrStep("rerank"); return trace?.candidates ? trace : null; };
@@ -295,6 +295,8 @@ async function rrRun(explainDocument) {
   const kind = rr.meta.graphs.includes(id) ? "graph" : "journey";
   const run = { ticket, kind: explainDocument ? "test" : "match", model: $("#rr-model").value, variants: explainDocument ? rrVariants() : [] };
   $("#rr-error").textContent = "";
+  rr.failure = null;
+  rrRenderNotice();
   rrBusy(true, run);
   try {
     await rrProgressStart(run);
@@ -309,11 +311,12 @@ async function rrRun(explainDocument) {
     await rrProgressDone(run);
     if (ticket !== rr.ticket) return;
     rr.result = result;
+    rr.failure = null;
     rr.why = explainDocument ? rrStep("rerank.why") ?? null : null;
     if (!explainDocument) rr.selected = null;
     rrRender();
   } catch (error) {
-    if (ticket === rr.ticket) $("#rr-error").textContent = error.message;
+    if (ticket === rr.ticket) { rr.failure = error.message; rrRenderNotice(); }
   } finally {
     if (ticket === rr.ticket) rrBusy(false);
     rrEncoderHint();
@@ -347,9 +350,7 @@ function rrRender() {
     card(answer?.degraded ? "Results (degraded)" : "Results", answer ? answer.results.length : "–", answer?.degraded || result.error ? "bad" : ""),
     card("Took, incl. starting the matcher", `${result.seconds.toFixed(2)} s`, "muted"),
   ] : []).filter(Boolean));
-  const notice = answer?.degraded_reason || result?.error?.message || "";
-  $("#rr-notice").hidden = !notice;
-  $("#rr-notice").textContent = notice;
+  rrRenderNotice();
   if (!rows.some((row) => row.id === rr.selected)) rr.selected = rows.find((row) => rrMove(row, limit) === "in")?.id ?? rows[0]?.id ?? null;
   $("#rr-top").hidden = !rerank;
   if (rerank) {
@@ -361,6 +362,69 @@ function rrRender() {
     rrRenderWhy(rows, rerank);
   }
   rrRenderTable(rows, limit, Boolean(rerank));
+}
+
+// ── The notice above the results: what failed, what it means for the list, what to do ─────────
+const rrCode = (text) => h("code", {}, text);
+
+// What to do about a reranker that took too long, by the device the encoder runs on.
+function rrSlowFix() {
+  const device = rr.encoder?.device;
+  if (device === "cpu") return ["The encoder runs on the processor (cpu), where this reranker needs minutes per paper. Restart ", rrCode("make debug-ai"), ": on a Mac it now takes the GPU (mps), or set ", rrCode("SEMANTIC_DEVICE=mps"), "."];
+  return [`The encoder runs on ${rrDevice(device)}. Another request may have held it, such as an index run or an earlier match: press Match again once it is free. A pass that needs longer than allowed needs a larger `, rrCode("RERANK_TIMEOUT"), " in debug/matching.py."];
+}
+
+function rrNoticeContent() {
+  const answer = rr.result?.answer, failure = rrStep("rerank")?.error;
+  const list = " keeps the order of graph + keyword: no paper was scored or moved.";
+  if (rr.failure) {
+    return { tone: "bad", title: "The match failed", what: rr.failure, list: rr.result ? " is still that of the previous match." : null,
+      fix: /did not answer within/.test(rr.failure) ? rrSlowFix() : null };
+  }
+  if (rr.result?.error) return { tone: "bad", title: `The request was refused (${rr.result.error.code})`, what: rr.result.error.message };
+  if (!answer?.degraded) return null;
+  // what else failed, such as the graph search, in the words of degraded_reason
+  const others = (answer.degraded_reason || "").split(/(?<=\.)\s+/).filter((reason) => reason && !reason.startsWith("The reranker"));
+  const also = others.length ? `Also: ${others.join(" ")}` : null;
+  if (!failure) return { tone: "warn", title: "Part of the search failed", what: answer.degraded_reason };
+  const message = failure.message || "";
+  const base = { tone: "warn", list, what: message, detail: also };
+  switch (failure.kind) {
+    case "unreachable":
+      if (/closed the connection/.test(message)) {
+        return { ...base, title: "The reranker stopped while it worked", fix: ["See the encoder's output under Index › AI or in the terminal of ", rrCode("make debug-ai"), ": it may have run out of memory."] };
+      }
+      return { ...base, title: "The reranker is not running", what: message.replace(/: the reranker is not running$/, ", where the matcher looks for the encoder (SEMANTIC_URL)."), fix: ["Start the encoder under Index › AI, or run ", rrCode("make debug-ai"), ", then press Match again."] };
+    case "timeout":
+      return { ...base, title: "The reranker took too long", what: `It did not finish one pass within ${rrClock(failure.timeoutMs / 1000)}.`, fix: rrSlowFix() };
+    case "http": {
+      const reason = message.replace(/^.*?answered HTTP \d+:?\s*/, "");
+      const fix = /not downloaded/i.test(reason) ? ["Download it with ", rrCode(`RERANK_MODEL=${rrStep("rerank")?.model || "qwen-4b"} uv run scripts/semantic.py --download`), ", then press Match again."]
+        : failure.status === 400 ? ["The encoder refused the request: it runs other code than the matcher. Restart ", rrCode("make debug-ai"), "."]
+          : ["See the encoder's output under Index › AI or in the terminal of ", rrCode("make debug-ai"), "."];
+      return { ...base, title: `The reranker failed (HTTP ${failure.status})`, what: reason || message, fix };
+    }
+    case "invalid":
+      return { ...base, title: "The reranker's answer was invalid", fix: ["Restart the encoder: it may run another version than the matcher."] };
+    default:
+      return { ...base, title: "The reranker failed" };
+  }
+}
+
+function rrRenderNotice() {
+  const box = $("#rr-notice"), notice = rrNoticeContent();
+  box.hidden = !notice;
+  if (!notice) { box.replaceChildren(); return; }
+  box.className = `notice rr-notice ${notice.tone}`;
+  box.setAttribute("role", "alert");
+  box.replaceChildren(
+    h("span", { class: "rr-notice-icon", "aria-hidden": "true" }, "!"),
+    h("div", {},
+      h("h3", {}, notice.title),
+      notice.what && h("p", {}, notice.what),
+      notice.list && h("p", {}, h("b", {}, "The list below"), notice.list),
+      notice.fix && h("p", {}, h("b", {}, "What to do: "), notice.fix),
+      notice.detail && h("p", { class: "rr-notice-detail" }, notice.detail)));
 }
 
 let rrCanvas;
@@ -544,4 +608,4 @@ window.addEventListener("resize", () => {
 // The card sits over the results in the grid cell of main, not inside main, which scrolls.
 $("#rerank-view").append($("#rr-progress"));
 $("#rr-run").addEventListener("click", () => rrRun());
-$("#rr-journey").addEventListener("change", () => { rr.ticket++; rr.result = null; rr.why = null; rrBusy(false); rrRender(); });
+$("#rr-journey").addEventListener("change", () => { rr.ticket++; rr.result = null; rr.why = null; rr.failure = null; rrBusy(false); rrRender(); });
