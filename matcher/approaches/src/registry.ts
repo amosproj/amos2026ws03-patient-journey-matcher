@@ -1,4 +1,9 @@
-import { createSemanticApproach, parseModel } from "@matcher/ai-summary";
+import {
+  createRerankedMatcher,
+  createSemanticApproach,
+  parseModel,
+  parseRerankModel,
+} from "@matcher/ai-summary";
 import { type Approach, createFusedMatcher } from "@matcher/core";
 import type { Queryable } from "@matcher/db";
 import type { Downloader } from "@matcher/download";
@@ -53,7 +58,7 @@ export type Matcher = Pick<Approach, "name" | "matcher">;
  * of matchers per encoder, as a server runs one encoder. A matcher that needs no encoder is one
  * variant; what an encoder adds, such as the AI summary approach, is one variant per encoder,
  * named `<matcher>-<encoder>`. A variant calls `algorithm` on the matchers `sets[set]`. The
- * encoders are SEMANTIC_MODELS by default, or SEMANTIC_MODEL alone.
+ * encoders are SEMANTIC_MODELS by default, or SEMANTIC_MODEL alone; the reranker is RERANK_MODEL.
  */
 export function createVariants(
   dependencies: Dependencies,
@@ -65,10 +70,14 @@ export function createVariants(
     .split(",")
     .map((name) => name.trim())
     .filter(Boolean),
+  reranker = process.env.RERANK_MODEL,
 ) {
   const matchers = (encoder: string): Matcher[] => {
     const approaches = createApproaches(dependencies, encoder);
-    return [...approaches, ...createFusions(approaches)];
+    return [
+      ...approaches,
+      ...createFusions(approaches, dependencies.db, reranker),
+    ];
   };
   const sets = [matchers(""), ...encoders.map(matchers)];
   const plain = new Set(sets[0].map(({ name }) => name));
@@ -91,17 +100,35 @@ export function createVariants(
 
 /**
  * Matchers that fuse the rankings of approaches, chosen by `algorithm` like an approach; they
- * have no index of their own. `graph_keyword` merges graph and keyword.
+ * have no index of their own. `graph_keyword` merges graph and keyword; `graph_keyword_rerank`
+ * reorders its first 20, or `limit` if larger, with the reranker `reranker`, RERANK_MODEL by
+ * default, and is left out without one.
  */
 export function createFusions(
   approaches: readonly Approach[],
-): Pick<Approach, "name" | "matcher">[] {
+  db: Queryable,
+  reranker = process.env.RERANK_MODEL,
+): Matcher[] {
   const parts = ["graph", "keyword"].flatMap(
     (name) => approaches.find((approach) => approach.name === name) ?? [],
   );
-  return parts.length === 2
-    ? [{ name: "graph_keyword", matcher: createFusedMatcher(parts) }]
-    : [];
+  if (parts.length !== 2) return [];
+  const fused = createFusedMatcher(parts);
+  return [
+    { name: "graph_keyword", matcher: fused },
+    ...(reranker
+      ? [
+          {
+            name: "graph_keyword_rerank",
+            matcher: createRerankedMatcher({
+              db,
+              matcher: fused,
+              model: parseRerankModel(reranker),
+            }),
+          },
+        ]
+      : []),
+  ];
 }
 
 /** The approaches with these names, in the order of the list; all of them for no names. */

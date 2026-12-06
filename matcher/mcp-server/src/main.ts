@@ -39,7 +39,7 @@ const answered = new AbortController();
 // Without a generator the server writes no summaries.
 const generator = createAbstractGenerator();
 const service = createMatchService(
-  [...approaches, ...createFusions(approaches)],
+  [...approaches, ...createFusions(approaches, pool)],
   createDocumentStore(pool),
   undefined,
   generator &&

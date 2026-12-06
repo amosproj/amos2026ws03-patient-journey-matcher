@@ -29,6 +29,13 @@ class SemanticNotReady extends Error {
 }
 
 export { type AbstractGenerator, createAbstractGenerator } from "./abstract.ts";
+export {
+  createRerankedMatcher,
+  createReranker,
+  parseRerankModel,
+  type Reranker,
+  type RerankModel,
+} from "./reranker.ts";
 
 /** Texts in one request to the encoder: the most its worker takes (scripts/semantic.py). */
 const REQUEST_SIZE = 16;

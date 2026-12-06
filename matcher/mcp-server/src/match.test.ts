@@ -198,6 +198,29 @@ test("answers degraded with the results of the parts that worked when one part o
   expect(fused.matcher.match).toHaveBeenCalledTimes(2);
 });
 
+test("says the results are not reranked when the reranker fails", async () => {
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  const reranked = {
+    name: "graph_keyword_rerank",
+    matcher: {
+      match: vi.fn<Matcher["match"]>(async (_state, { partFailed }) => {
+        partFailed?.("reranker", new Error("Reranker unavailable"));
+        return [{ documentId: "pubmed:1", score: 1 }];
+      }),
+    },
+  };
+  const result = await createMatchService(
+    [reranked],
+    store(["pubmed:1"]),
+  ).matchJourney({ journey, algorithm: "graph_keyword_rerank", limit: 10 });
+  expect(result).toMatchObject({
+    results: [{ source_id: "pubmed:1" }],
+    degraded: true,
+    degraded_reason:
+      "The reranker did not answer; the results are not reranked.",
+  });
+});
+
 test("answers a repeated request from memory, but searches again for a traced one", async () => {
   const approach = keyword([{ documentId: "pubmed:1", score: 1 }]);
   const service = createMatchService([approach], store(["pubmed:1"]));

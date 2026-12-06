@@ -47,15 +47,20 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-CATALOG = json.loads(
+CATALOGS = json.loads(
     (Path(__file__).resolve().parents[1] / "matcher/algorithms/ai-summary/models.json").read_text()
-)["encoders"]
+)
+CATALOG = CATALOGS["encoders"]
 MODELS = CATALOG["models"]
 """The encoders, shared with the matcher: a new one is an entry there."""
+RERANKERS = CATALOGS["rerankers"]["models"]
+"""The rerankers, shared with the matcher like the encoders."""
 # What a model needs of its repository: the configuration, the weights and the tokenizer.
 FILES = [
     "config.json",
     "model.safetensors",
+    "model-*.safetensors",
+    "model.safetensors.index.json",
     "pytorch_model.bin",
     "tokenizer.json",
     "tokenizer_config.json",
@@ -71,6 +76,15 @@ INSTRUCTION = (
 )
 MAX_TEXTS = 16
 """Texts in one request: on a GPU they run through the model in one pass."""
+MAX_DOCUMENTS = 50
+"""Documents in one rerank request: the most results match_journey returns."""
+# prompt of the model card; score = P(yes)
+RERANK_PREFIX = (
+    "<|im_start|>system\nJudge whether the Document meets the requirements based on the Query "
+    'and the Instruct provided. Note that the answer can only be "yes" or "no".<|im_end|>\n'
+    "<|im_start|>user\n"
+)
+RERANK_SUFFIX = "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
 LOCK = threading.Lock()
 LOADED = {}
 DEVICES = ("auto", "cpu", "mps", "cuda")
@@ -108,26 +122,37 @@ def place(model):
 
 
 def load(name, download=False):
-    """The tokenizer and the model `name`. A GPU keeps every model it loaded; without one, only
-    one model is kept in memory."""
+    """The tokenizer and the model `name`, an encoder or a reranker. A GPU keeps every model it
+    loaded; without one, only one model is kept in memory."""
     from huggingface_hub import snapshot_download
-    from transformers import AutoModel, AutoTokenizer
+    from transformers import AutoModel, AutoModelForCausalLM, AutoTokenizer
 
     if name not in LOADED:
         if DEVICE != "cuda":
             LOADED.clear()
             gc.collect()
+        entry = MODELS.get(name) or RERANKERS[name]
         # Loaded from the folder of the pinned revision. Given the name of the repository,
         # transformers asks the hub about the model at every start, also with all files here.
         folder = snapshot_download(
-            MODELS[name]["repository"],
-            revision=MODELS[name]["revision"],
+            entry["repository"],
+            revision=entry["revision"],
             allow_patterns=FILES,
             local_files_only=not download,
         )
         tokenizer = AutoTokenizer.from_pretrained(folder)
-        tokenizer.padding_side = "right"  # embed() finds the last token of a text by its length
-        model = place(AutoModel.from_pretrained(folder, attn_implementation="sdpa"))
+        if name in MODELS:
+            tokenizer.padding_side = "right"  # embed() finds the last token of a text by its length
+            model = place(AutoModel.from_pretrained(folder, attn_implementation="sdpa"))
+        else:
+            import torch
+
+            tokenizer.padding_side = "left"  # scores() reads the last position
+            model = place(
+                AutoModelForCausalLM.from_pretrained(
+                    folder, dtype=torch.bfloat16, attn_implementation="sdpa"
+                )
+            )
         LOADED[name] = (tokenizer, model)
     return LOADED[name]
 
@@ -160,6 +185,67 @@ def embed(name, texts):
                 pooled = states[:, 0]
             vectors += torch.nn.functional.normalize(pooled, dim=1).tolist()
     return vectors
+
+
+def scores(name, query, documents):
+    """P(yes) of the reranker `name` for each document, with the query and each document cut to
+    their first MAX_TOKENS tokens."""
+    import torch
+
+    tokenizer, model = load(name)
+
+    def ids(text):
+        return tokenizer(text, add_special_tokens=False)["input_ids"]
+
+    query = tokenizer.decode(ids(query)[:MAX_TOKENS])
+    prefix, suffix = ids(RERANK_PREFIX), ids(RERANK_SUFFIX)
+    inputs = [
+        prefix
+        + ids(
+            f"<Instruct>: {INSTRUCTION}\n<Query>: {query}\n"
+            f"<Document>: {tokenizer.decode(ids(document)[:MAX_TOKENS])}"
+        )
+        + suffix
+        for document in documents
+    ]
+    yes, no = tokenizer.convert_tokens_to_ids("yes"), tokenizer.convert_tokens_to_ids("no")
+    size = len(inputs) if DEVICE == "cuda" else 1  # as in embed()
+    result = []
+    with torch.inference_mode():
+        for start in range(0, len(inputs), size):
+            # MPS keeps memory per input length: pad to few lengths
+            tokens = tokenizer.pad(
+                {"input_ids": inputs[start : start + size]},
+                padding=True,
+                pad_to_multiple_of=128 if DEVICE == "mps" else None,
+                return_tensors="pt",
+            ).to(DEVICE)
+            # last position only: all logits take ~300 MB per 1,000 tokens
+            logits = model(**tokens, logits_to_keep=1).logits[:, -1, [no, yes]].float()
+            result += torch.softmax(logits, dim=1)[:, 1].tolist()
+    return result
+
+
+def rerank(body):
+    name = body["model"]
+    model = RERANKERS[name]
+    query = body["query"]
+    documents = body["documents"]
+    if (
+        body.get("repository") != model["repository"]
+        or body.get("revision") != model["revision"]
+        or body.get("maxTokens") != MAX_TOKENS
+        or body.get("instruction") != INSTRUCTION
+        or not isinstance(query, str)
+        or not query.strip()
+        or len(query) > 500_000
+        or not isinstance(documents, list)
+        or not 1 <= len(documents) <= MAX_DOCUMENTS
+        or not all(isinstance(text, str) and len(text) <= 500_000 for text in documents)
+    ):
+        raise ValueError("Invalid rerank request")
+    with LOCK:
+        return {"scores": scores(name, query, documents)}
 
 
 def encode(body):
@@ -204,7 +290,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_POST(self):
-        if self.path not in ("/encode", "/summarize"):
+        if self.path not in ("/encode", "/rerank", "/summarize"):
             self.send_error(404)
             return
         try:
@@ -220,6 +306,8 @@ class Handler(BaseHTTPRequestHandler):
                 except summarize.NoSummary:
                     self.send_error(503, "The model wrote no valid summary")
                     return
+            elif self.path == "/rerank":
+                answer = rerank(body)
             else:
                 answer = encode(body)
         except FileNotFoundError:
@@ -260,6 +348,7 @@ def worker_configuration():
         "max_tokens": MAX_TOKENS,
         "attention": "sdpa",
         "models": {name: [m["repository"], m["revision"]] for name, m in MODELS.items()},
+        "rerankers": {name: [m["repository"], m["revision"]] for name, m in RERANKERS.items()},
         "summary": {
             "model": summary.MODEL,
             "repository": summary.REPOSITORY,
@@ -375,7 +464,7 @@ def run_application(command, ui_port, device="auto"):
             # The worker chooses its device and loads Gemma itself; the rest is this version's.
             if status and all(
                 status.get(key) == expected[key]
-                for key in ("service", "max_tokens", "attention", "models")
+                for key in ("service", "max_tokens", "attention", "models", "rerankers")
             ):
                 break
             if worker.poll() is not None:
@@ -447,8 +536,15 @@ def main():
     choose_device(args.device)
     if args.download or args.prepare:
         # The models in use, as the matcher's programs are told; without that, the default ones.
-        for name in (os.environ.get("SEMANTIC_MODELS") or ",".join(CATALOG["default"])).split(","):
-            if name not in MODELS:
+        # reranker only with RERANK_MODEL
+        reranker = os.environ.get("RERANK_MODEL")
+        if reranker and reranker not in RERANKERS:
+            raise ValueError(f"RERANK_MODEL must name a model of: {', '.join(RERANKERS)}")
+        for name in [
+            *(os.environ.get("SEMANTIC_MODELS") or ",".join(CATALOG["default"])).split(","),
+            *([reranker] if reranker else []),
+        ]:
+            if name not in MODELS and name != reranker:
                 raise ValueError(f"SEMANTIC_MODELS must name models of: {', '.join(MODELS)}")
             try:
                 load(name)

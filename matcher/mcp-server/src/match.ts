@@ -107,7 +107,9 @@ export function createMatchService(
           partFailed: (part, error) => {
             report(part, error);
             missing.push(
-              `${failure(part, error).slice(0, -1)}; the results are without it.`,
+              part === "reranker"
+                ? "The reranker did not answer; the results are not reranked."
+                : `${failure(part, error).slice(0, -1)}; the results are without it.`,
             );
           },
         });

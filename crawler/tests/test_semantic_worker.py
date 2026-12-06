@@ -4,6 +4,7 @@ reaches the model, that its pins are the matcher's, and how it starts and stops 
 import contextlib
 import importlib.util
 import json
+import math
 import re
 import signal
 import socket
@@ -138,6 +139,66 @@ def test_the_vector_is_of_the_last_token_for_qwen_and_of_the_first_for_bge(worke
     assert [texts for texts, _ in tokenized[::2]] == [["a b c"], ["d e"]]
 
 
+def test_a_rerank_score_is_p_yes_at_the_last_real_token_of_each_prompt(worker, monkeypatch):
+    # two prompts in one pass: the shorter one is padded
+    class Tokenizer:
+        padding_side = None  # set by load()
+
+        def __call__(self, text, add_special_tokens):
+            return {"input_ids": text.split()}
+
+        def decode(self, ids):
+            return " ".join(ids)
+
+        def convert_tokens_to_ids(self, token):
+            return token
+
+        def pad(self, batch, padding, pad_to_multiple_of, return_tensors):
+            width = max(map(len, batch["input_ids"]))
+            rows = [
+                ["<pad>"] * (width - len(row)) + row
+                if self.padding_side == "left"
+                else row + ["<pad>"] * (width - len(row))
+                for row in batch["input_ids"]
+            ]
+            return SimpleNamespace(to=lambda device: {"input_ids": rows})
+
+    class Last(list):
+        """The logits at the last position of each row, by token."""
+
+        def __getitem__(self, key):
+            assert key[:2] == (slice(None), -1)
+            return SimpleNamespace(float=lambda: Rows([row[t] for t in key[2]] for row in self))
+
+    def model(input_ids, logits_to_keep):
+        assert logits_to_keep == 1
+        # yes logit = "fits" count; a padding token answers yes
+        return SimpleNamespace(
+            logits=Last(
+                {"no": 0.0, "yes": 9.0 if row[-1] == "<pad>" else float(row.count("fits"))}
+                for row in input_ids
+            )
+        )
+
+    def softmax(rows, dim):
+        return Rows([math.exp(x) / sum(map(math.exp, row)) for x in row] for row in rows)
+
+    transformers = SimpleNamespace(
+        AutoModel=None,
+        AutoTokenizer=SimpleNamespace(from_pretrained=lambda folder: Tokenizer()),
+        AutoModelForCausalLM=SimpleNamespace(from_pretrained=lambda folder, **options: model),
+    )
+    torch = SimpleNamespace(bfloat16=None, inference_mode=contextlib.nullcontext, softmax=softmax)
+    hub = SimpleNamespace(snapshot_download=lambda *args, **options: "a folder")
+    monkeypatch.setitem(sys.modules, "transformers", transformers)
+    monkeypatch.setitem(sys.modules, "torch", torch)
+    monkeypatch.setitem(sys.modules, "huggingface_hub", hub)
+    monkeypatch.setattr(worker, "place", lambda model: model)
+    monkeypatch.setattr(worker, "DEVICE", "cuda")
+    scores = worker.scores("qwen-4b", "a journey", ["it fits", "it fits and it fits"])
+    assert scores == pytest.approx([1 / (1 + math.exp(-1)), 1 / (1 + math.exp(-2))])
+
+
 @pytest.mark.parametrize(
     ("requested", "gpu", "device"),
     [("auto", True, "cuda"), ("auto", False, "cpu"), ("cpu", True, "cpu"), ("mps", False, "mps")],
@@ -184,6 +245,12 @@ def test_the_models_and_settings_are_those_of_the_matcher(worker):
         assert len(model["revision"]) == 40, f"{name} is not pinned to a commit"
         assert model["pooling"] in ("last-token", "cls")
     assert set(worker.CATALOG["default"]) <= set(worker.MODELS)
+    reranker = (ROOT / "matcher/algorithms/ai-summary/src/reranker.ts").read_text(encoding="utf-8")
+    assert "../models.json" in reranker and f"maxTokens: {worker.MAX_TOKENS}," in reranker
+    for name, model in worker.RERANKERS.items():
+        assert len(model["revision"]) == 40, f"{name} is not pinned to a commit"
+    contract = (ROOT / "matcher/mcp-server/src/contract.ts").read_text(encoding="utf-8")
+    assert f"limit: z.number().int().min(1).max({worker.MAX_DOCUMENTS})." in contract
 
 
 def test_health_reports_the_loaded_summary_model(worker, monkeypatch):
