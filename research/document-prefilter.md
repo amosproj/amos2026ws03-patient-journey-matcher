@@ -1,8 +1,8 @@
-# Document pre-filter (#92)
+# Document pre-filter (#92, #117)
 
-Can cheap rules or a small classifier drop documents that help no patient, before they are indexed? We tested both on the VM's `documents` table (612,527 documents, 28 November 2026).
+Can cheap rules or a small classifier drop documents that help no patient, before they are indexed? We tested both on the VM's `documents` table (612,527 documents, 28 November 2026). #117 then tested larger local models on the GPU VM ([GPU models](#gpu-models-117)).
 
-**Result: no.** No approach meets both bars at once. The only safe rule drops 0.04% of the table. Every rule that drops 2% or more also drops many documents that could help a patient. The classifier finds no safe cut-off at all, and a small local LLM, as we ran it, is far too slow for the whole table. Open decision models such as Kev are fast enough, but on a first sample they are not safe either. So we recommend dropping nothing automatically. The `erratum` rule would be the only safe candidate.
+**Result: no.** No approach meets both bars at once. The only safe rule drops 0.04% of the table. Every rule that drops 2% or more also drops many documents that could help a patient. The classifier finds no safe cut-off at all, and a small local LLM, as we ran it, is far too slow for the whole table. Open decision models such as Kev are fast enough, but on a first sample they are not safe either. On the GPU, speed is no longer the problem: the whole table takes about 1.5 hours. But the best setup still drops about 10% documents that should be kept, ten times the bar. So we recommend dropping nothing automatically. The `erratum` rule would be the only safe candidate.
 
 ## Question and success criteria
 
@@ -114,7 +114,7 @@ Sending 8 requests at once does not help: on MLX, Kev runs them one after anothe
 | NanoJev-0.6B | estimated: 5 to 13 | estimated: 13 to 34 hours | estimated: 100 to 200 | estimated: 1 to 2 hours |
 | Laya (421M encoder) | estimated: 7 to 19 | estimated: 9 to 24 hours | estimated: 150 to 300 | estimated: 0.5 to 1 hour |
 
-Both Kev measurements fall inside or just above the estimates. So speed alone does not rule out a decision model: Kev-0.8B fits into one night on the M5, and a 4B model would on a 24 GB GPU (estimated). On the VM's CPU, the bar of the study, only models under 1B would likely be fast enough; this was not measured.
+Both Kev measurements fall inside or just above the estimates. So speed alone does not rule out a decision model: Kev-0.8B fits into one night on the M5, and a 4B model would on a 24 GB GPU (estimated). On the VM's CPU, the bar of the study, only models under 1B would likely be fast enough; this was not measured. #117 measured Qwen3-4B with the logits readout on the GPU VM's larger GPU, with batching: 139 documents per second, well above these estimates ([GPU models](#gpu-models-117)).
 
 ### Open decision models
 
@@ -127,6 +127,76 @@ Jev (TypeSafe) is a closed decision model: it reads the question once and return
 The Kev measurements fix the speed, not the [safety](#question-and-success-criteria). Kev-0.8B is never sure: its probability of unhelpful stays between 0.28 and 0.63, and it catches 6 of 20 unhelpful documents. Its model card warns that it is markedly less accurate outside the tasks it was trained on, and medical literature is outside them. Kev-4B separates better but dropped 2 documents labeled keep among its 12 drops. Fine-tuning on our labels might help; that was not tried. The classifier failed because useful and unhelpful documents look alike without a patient, and a decision model has to judge from the same title and summary. Its probabilities also need calibrating before they can set a drop cut-off: of the pairs Jev scored above 0.9 on TREC DL21, only 66% were relevant ([Beyond Ranking](https://arxiv.org/abs/2611.11480)). The 1,317 labels in [`prefilter/labels.json`](prefilter/labels.json) are a ready test set for both questions. Overviews: [awesome-jev-family](https://github.com/notsointresting/awesome-jev-family), [JevK5](https://github.com/allebee/jevk5), [Jev alternatives](https://systemonemodels.org/examples/alternatives/).
 
 Redundant documents fit a decision model better, since "are these two documents the same work?" needs no patient. It cannot compare all pairs, so it would only judge the unclear pairs left after exact IDs (DOI, PMID, PMCID) and title or embedding similarity. Records from different sources are not grouped yet ([identity and duplicates](../Documentation/design/sources.md#identity-and-duplicates)).
+
+## GPU models (#117)
+
+#117 asked whether the GPU VM makes a safe pre-filter possible. It ran on 6 December 2026 on [the GPU VM](../Documentation/build-deploy/deployment.md#the-gpu-vm): an NVIDIA RTX PRO 6000 Blackwell with 96 GB, next to the production models, which use 10.7 GB and stayed on the GPU throughout. The `documents` table had grown to 770,346 documents. The bars are those of [#92](#question-and-success-criteria), except that speed is now judged on the GPU.
+
+### Who labels and who learns
+
+- **The labels** are the 1,317 of #92 (847 keep, 470 unhelpful), proposed by LLMs (Claude Opus 5.5 and Codex) under the guide. A person checked 2 of them.
+- **BiomedBERT**, a 110M encoder pre-trained on PubMed, is **trained on these labels**: it learns to label like them. Its scores on the labels come from 5 folds, each scored by a model that did not see it.
+- **The Qwen3 models are not trained.** Each reads the guide as a prompt and gives the probability of unhelpful from the probabilities of its two possible answers, KEEP and DROP, in one pass and without generating text. This is the readout that makes [decision models](#open-decision-models) such as Jev fast. We compare their scores with the labels.
+
+So every number on the labels measures agreement with LLM labels, not with a person.
+
+The open decision models themselves (Kev and others) were not run again: #92 had already found them not safe, and Kev's model card warns about medical text. Their results are [above](#open-decision-models); Kev was measured only on 40 documents, on a Mac.
+
+### Models on the labels
+
+| Model | Kind | AUC | Labeled drops before the 2nd labeled keep | Documents per second |
+|---|---|---|---|---|
+| Qwen3-4B | zero-shot | 0.82 | 42 | 139 |
+| Qwen3-8B | zero-shot | 0.89 | 51 | 79 |
+| Qwen3-30B-A3B-Instruct-2507, FP8 | zero-shot, mixture of experts | 0.92 | 27 | 198 |
+| BiomedBERT | fine-tuned on the labels | 0.94 | 53 | 1,415 |
+| BiomedBERT and Qwen3-30B-A3B, both must agree | combination | | 116 (1 keep, 0.9%) | 198 (the slower model) |
+
+The zero-shot rows use a second version of the prompt. The first version left the guide's exception for lab work about a drug patients take to one example row, and the models dropped exactly those studies; stating it in the definition raised every model's AUC a little (Qwen3-30B-A3B: 0.905 to 0.918). No single model has a safe cut-off: each reaches its 2nd labeled keep within its 53 surest drops, so none gets to 100 drops at 1%. Only the combination passes the cut-off rule of #92 on the labels. That pass is optimistic: the prompt, the pair of models and the cut-off were all chosen on these same labels.
+
+### Whole table
+
+| | Qwen3-30B-A3B | BiomedBERT |
+|---|---|---|
+| Time for 770,346 documents | about 88 minutes (147 per second) | 11 minutes (1,197 per second) |
+| GPU memory | about 58 GB (capped share; 68 GB on the GPU with the production models) | 4.7 GB |
+
+Both together take about 1.5 hours, so a nightly pass, or one pass per crawl over new documents only, fits easily.
+
+At the combination's cut-off, 18,712 documents are dropped (2.4% of the table): 12,415 from PubMed (1.9% of PubMed), 5,293 from arXiv (14.4%), 791 from Zenodo, 132 from YouTube and 81 podcast episodes. 2,942 of them have no summary. The share meets the usefulness bar.
+
+### Check of 300 drops
+
+300 random drops, excluding every labeled document, were labeled blind: without the models' scores, by Claude Opus 5.5 agents with the guide, as in #92. **No person has checked them.** They are in [`prefilter/labels.json`](prefilter/labels.json) as set `drops-gpu-combined`.
+
+| | Checked | Labeled keep |
+|---|---|---|
+| All drops | 300 | **30 (10%; 95% upper bound 13%)** |
+| PubMed | 203 | 27 |
+| arXiv | 83 | 1 |
+| Zenodo | 13 | 1 |
+| YouTube | 1 | 1 |
+| Without summary | 49 | 13 |
+
+**The combination is not safe: 10% wrong drops against a bar of about 1%.** A stricter cut-off does not help; even the 25 drops both models are surest of hold 2 keep. The wrong drops are the cases #92 found hard: editorials with a usable topic, and lab or animal work about a disease or drug that patients have. The models see the topic, not whether a patient could use it.
+
+arXiv is the exception: 1 keep in 83 drops. That is too few checked documents to show the 1% bar, which needs 300.
+
+### Disease areas, for next sprint
+
+The same Qwen3-30B-A3B can tag a document with a disease area. Asked for the ICD-10 chapter of 300 PubMed papers, its first answer was right for 74% and the right chapter was among its top three for 83%, at 146 documents per second. The reference is the chapter of each paper's major MeSH disease terms, through the matcher's ICD-10 to MeSH map, so it covers only papers with one of those terms. 134 of the 300 are about neoplasms.
+
+### Recommendation
+
+- **Do not drop documents automatically.** On the GPU, speed and cost no longer stand in the way, but no model or combination is safe.
+- **If the team wants a filter anyway**, the [reviewed drop list](#proposal-not-adopted-a-reviewed-drop-list) is the way: the combination proposes, a person decides. The proposals hold about 90% unhelpful documents, so review would be quick, but about 18,700 documents is still a lot to review.
+- **Worth a next look:** arXiv alone, with a person-checked sample of 300 arXiv drops, and the disease-area tags for the diagnosis-based repositories.
+
+### Limitations of #117
+
+- **The check of the drops is an LLM check.** The same kind of LLM made the training labels, so BiomedBERT may share its blind spots, and wrong drops that both miss stay unseen. A person check would hardly change the result: it would have to overturn 29 of the 30 keep labels to reach the bar (at most 1 in 300).
+- **The table grew** from 612,527 to 770,346 documents since #92; the labels were drawn from the older table.
+- **One document was too long** for the 3,072-token context of the Qwen run. The whole-table pass stopped there and was resumed with shortened summaries for such documents; the labeled runs had none.
 
 ## Limitations
 
@@ -145,3 +215,5 @@ It was not adopted. The only safe rule drops 269 documents (0.04%). That does no
 The study's script, the trained classifier, a screen for reading and changing the labels, and the drop list are in commit [`897f092`](https://github.com/amosproj/amos2026ws03-patient-journey-matcher/tree/897f0928d7509b9c7646c6f4d5c35127a8022b04). The measurements only read the VM's database, through the SSH tunnel. The labels and the results are in [`prefilter/`](prefilter/).
 
 The Kev benchmark script is not in the repository. It used the [Kev runtime](https://github.com/jaredpalmer/kev) at commit `556167b`, Kev-0.8B at revision `bf75a6a` (tag `v1.0`) and Kev-4B at revision `6cfce5c`, and took the 40 documents from PubMed's public API, not from the VM.
+
+The #117 scripts are not in the repository either. They ran with vLLM 0.34.0 and PyTorch 2.14.0 (CUDA 13.0), on Qwen3-4B at revision `1cfa9a7`, Qwen3-8B at `b968826`, Qwen3-30B-A3B-Instruct-2507-FP8 at `5a5a776` and BiomedBERT (`microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext`) at `e1354b7`. BiomedBERT was fine-tuned for 4 epochs at learning rate 2e-5 on title, publication types and summary, up to 512 tokens. The table was exported once, read only. The results are in [`prefilter/gpu-results.json`](prefilter/gpu-results.json).
