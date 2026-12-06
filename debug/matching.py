@@ -39,8 +39,8 @@ DEMO_JOURNEY = {
 }
 """The journey of the example arguments in Documentation/user/mcp-interface.md."""
 MATCH_TIMEOUT = 240
-RERANK_TIMEOUT = 300
-"""How long the Reranked screen lets one reranker pass take: minutes without a GPU."""
+RERANK_TIMEOUT = 900
+"""How long the Reranked screen waits for one reranker pass: bf16 takes minutes on a Mac."""
 
 
 def stored_patients(filename: str) -> list[str]:

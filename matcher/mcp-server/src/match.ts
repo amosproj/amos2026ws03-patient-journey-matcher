@@ -67,7 +67,7 @@ export function createMatchService(
   );
   const cache = new Map<string, { expires: number; answer: MatchResult }>();
   return {
-    async matchJourney(request, debug = {}) {
+    async matchJourney(request, { summaries = true, ...debug } = {}) {
       const {
         journey,
         graph,
@@ -143,7 +143,7 @@ export function createMatchService(
             documents,
             summaryThreshold,
             summaryWaitMs,
-            summarize,
+            summaries ? summarize : undefined,
             (data) => {
               if (data.status === "failed") summaryFailed = true;
               debug.trace?.("summary", data);

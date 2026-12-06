@@ -1,7 +1,7 @@
 "use strict";
 // ── Fusion › Reranked: graph_keyword_rerank, how the reranker reordered the candidates of graph +
 // keyword, and what the journey's history adds to a paper's score ─────────────────────────────
-const rr = { meta: null, result: null, ticket: 0, selected: null, why: null, rows: [], limit: 10 };
+const rr = { meta: null, result: null, ticket: 0, selected: null, why: null, rows: [], limit: 10, encoder: null, run: null };
 const rrStep = (name) => rr.result?.steps?.find((entry) => entry.step === name)?.data;
 // The trace of a reranked list; a failed reranker traces why instead.
 const rrReranked = () => { const trace = rrStep("rerank"); return trace?.candidates ? trace : null; };
@@ -12,7 +12,8 @@ const rrMove = (row, limit) => row.before > limit ? (row.after <= limit ? "in" :
 // The hint only while the encoder, which serves the reranker, is not running.
 async function rrEncoderHint() {
   try {
-    $("#rr-hint").hidden = (await api("/api/index/encoder")).status === "running";
+    rr.encoder = await api("/api/index/encoder");
+    $("#rr-hint").hidden = rr.encoder.status === "running";
   } catch {
     $("#rr-hint").hidden = false;
   }
@@ -34,31 +35,255 @@ async function rrShow() {
   }
 }
 
-// While a match runs: what it does and how long it has taken, so a slow reranker shows it is working.
-function rrProgress(kind) {
-  clearInterval(rr.timer);
-  const box = $("#rr-progress");
-  box.hidden = !kind;
-  if (!kind) return;
-  const started = Date.now(), time = h("span", { "aria-hidden": "true" });
-  const text = kind === "test"
-    ? "Scoring the paper without the history and without each history event"
-    : "Searching graph + keyword, then the reranker scores 20 papers";
-  box.replaceChildren(h("div", { class: "loading", role: "status" }, spinner(), h("span", {}, `${text}, minutes without a GPU:`), time));
-  const tick = () => { time.textContent = fmtSeconds((Date.now() - started) / 1000); };
-  tick();
-  rr.timer = setInterval(tick, 1000);
+// ── Progress while a match runs ──────────────────────────────────────────────────────────────
+// The encoder reports in /health what it does (scripts/semantic.py); the card names each phase and
+// shows a bar that never goes back, never stands at 100% while work remains, and moves between
+// the encoder's reports by the measured time per paper, never past the next paper. Waits feel
+// shorter when they are explained and their end is known (Maister 1985); a bar that speeds up
+// toward the end and ribs that run backwards feel faster (Harrison et al. 2007, 2010).
+const RR_POLL_MS = 1000;
+const RR_SLOWER = 1.15; // the bar expects a paper to take this much longer: it catches up, rather than waits
+const RR_END = 0.97; // what the bar reaches when the reranker is done; the rest when the answer is there
+const rrReduced = matchMedia("(prefers-reduced-motion: reduce)");
+const rrDevice = (device) => device === "cpu" ? "the processor (cpu)" : device === "mps" ? "the GPU of this Mac (mps)" : device || "the encoder";
+const rrClock = (s) => s < 60 ? `${Math.floor(s)} s` : `${Math.floor(s / 60)} min ${Math.floor(s % 60)} s`;
+const rrPaceKey = (run) => `rr-pace ${run.device} ${run.model}`;
+
+function rrLeft(seconds) {
+  if (seconds < 10) return "a few seconds left";
+  if (seconds < 60) return `about ${Math.ceil(seconds / 5) * 5} s left`;
+  const rounded = Math.ceil(seconds / 10) * 10, rest = rounded % 60;
+  return `about ${Math.floor(rounded / 60)} min${rest ? ` ${rest} s` : ""} left`;
 }
 
-function rrBusy(busy, kind) {
-  rrProgress(busy && kind);
+// The part of a paper done after `x` of its expected time: linear, then ever slower, never 1.
+const rrEase = (x) => x <= 0.85 ? x : 0.85 + 0.15 * (1 - Math.exp(-(x - 0.85) / 0.15));
+
+// What the reranker passes of "Test each history event" leave out: the history, then each event.
+function rrVariants(patient) {
+  const context = rrStep("journey")?.context || [];
+  if (!context.length) return [];
+  const events = new Map((patient?.events || []).map((event) => [event.id, event]));
+  return [{ label: "the whole history" }, ...(context.length > 1 ? context.map((id) => {
+    const event = events.get(id);
+    const label = event?.label?.length > 80 ? `${event.label.slice(0, 79).trimEnd()}…` : event?.label;
+    return { label: event ? `“${label}”${event.date ? ` (${event.date})` : ""}` : `history event ${id}` };
+  }) : [])];
+}
+
+async function rrProgressStart(run) {
+  const state = await api("/api/index/encoder").catch(() => null);
+  if (run.ticket !== rr.ticket) return;
+  Object.assign(run, {
+    started: performance.now(), shown: 0, phase: "search", total: null, done: 0, passes: 0,
+    baseline: state?.requests ?? null, reports: state?.requests != null, device: state?.device,
+    loads: Boolean(state && !(state.loaded || []).includes(run.model)), phases: { search: performance.now() },
+  });
+  run.pace = Number(localStorage.getItem(rrPaceKey(run))) || null;
+  const el = run.el = {
+    title: h("h3", { id: "rr-progress-title" }),
+    detail: h("p", { class: "rr-progress-detail" }),
+    fill: h("i"),
+    elapsed: h("span"),
+    left: h("span"),
+    steps: h("ol", { class: "rr-steps" }),
+    live: h("p", { class: "rr-live", "aria-live": "polite" }),
+  };
+  el.bar = h("div", { class: "rr-bar indeterminate", role: "progressbar", "aria-labelledby": "rr-progress-title", "aria-valuemin": 0, "aria-valuemax": 100 }, el.fill);
+  $("#rr-progress").replaceChildren(h("div", { class: "rr-progress-card" },
+    h("span", { class: "rr-progress-kind" }, run.kind === "test" ? "Test each history event" : "Match"),
+    el.title, el.detail, el.bar, h("div", { class: "rr-times" }, el.elapsed, el.left), el.steps, el.live));
+  $("#rr-progress").hidden = false;
+  rr.run = run;
+  rrDraw(run);
+  rrPoll(run);
+  const frame = () => { if (rr.run !== run) return; rrDraw(run); run.frame = requestAnimationFrame(frame); };
+  if (rrReduced.matches) run.ticker = setInterval(() => rrDraw(run), 1000);
+  else run.frame = requestAnimationFrame(frame);
+}
+
+function rrProgressStop() {
+  const run = rr.run;
+  rr.run = null;
+  if (run) { clearTimeout(run.poll); clearInterval(run.ticker); cancelAnimationFrame(run.frame); }
+  $("#rr-progress").hidden = true;
+}
+
+// The answer is there: the bar fills, then the results replace the card.
+async function rrProgressDone(run) {
+  if (rr.run !== run) return;
+  if (run.measured) localStorage.setItem(rrPaceKey(run), String(run.pace));
+  clearTimeout(run.poll); clearInterval(run.ticker); cancelAnimationFrame(run.frame);
+  const seconds = (performance.now() - run.started) / 1000;
+  run.el.bar.classList.remove("indeterminate", "waiting");
+  run.el.fill.style.width = "100%";
+  run.el.bar.setAttribute("aria-valuenow", 100);
+  run.el.bar.setAttribute("aria-valuetext", "Done");
+  run.el.title.textContent = "Done";
+  run.el.elapsed.textContent = `Took ${rrClock(seconds)}`;
+  run.el.left.textContent = "";
+  run.phases.finish ??= performance.now();
+  run.phase = "end";
+  run.done = run.total;
+  run.passes = run.variants.length;
+  run.el.steps.replaceChildren(...rrSteps(run, performance.now()));
+  run.el.live.textContent = `Done after ${rrClock(seconds)}`;
+  if (!rrReduced.matches) await new Promise((resolve) => setTimeout(resolve, 280));
+}
+
+async function rrPoll(run) {
+  if (rr.run !== run) return;
+  try {
+    const state = await api("/api/index/encoder");
+    if (rr.run !== run) return;
+    rr.encoder = state;
+    run.device = state.device || run.device;
+    rrTrack(run, state);
+  } catch { /* the next poll tries again */ }
+  if (rr.run === run) run.poll = setTimeout(() => rrPoll(run), RR_POLL_MS);
+}
+
+// The phase from what the encoder works on: our passes are the reranker's requests after the
+// baseline, the first the match's 20 papers, each later one a pass of the test.
+function rrTrack(run, state) {
+  const work = state.work, now = performance.now();
+  const ours = work?.task === "rerank" && work.model === run.model && (run.baseline == null || work.number > run.baseline);
+  let phase;
+  if (state.status !== "running") phase = "stopped";
+  else if (!run.reports) phase = "unknown";
+  else if (work && !ours) { phase = "wait"; run.other = work; }
+  else if (work) {
+    run.main ??= work.number;
+    if (work.number === run.main) {
+      run.total = work.total;
+      run.done = work.done;
+      if (work.per_document != null) Object.assign(run, { pace: work.per_document, measured: true });
+    } else {
+      run.done = run.total;
+      run.pass = work.number - run.main;
+      run.passes = run.pass - 1 + (work.done >= work.total ? 1 : 0);
+    }
+    if (work.loading) run.loads = true;
+    phase = work.loading ? "load" : work.number === run.main ? "rerank" : "variants";
+  } else if (run.main == null) phase = "search";
+  else {
+    // between two passes, or after the last
+    run.done = run.total;
+    if (run.pass) run.passes = run.pass;
+    phase = run.kind === "test" && run.passes < run.variants.length ? "variants" : "finish";
+  }
+  run.work = work && ours ? work : null;
+  run.polledAt = now;
+  if (phase !== run.phase) {
+    run.phases[phase] ??= now;
+    run.phase = phase;
+  }
+}
+
+// Seconds per paper, papers done and left, and the part of the paper in work, or null while the
+// length of the work is not known (searching, loading, waiting for another request).
+function rrEstimate(run, now) {
+  const units = (run.total ?? 0) + (run.kind === "test" ? run.variants.length : 0);
+  if (!run.pace || !run.total) return null;
+  let completed;
+  if (run.phase === "rerank") completed = run.done;
+  else if (run.phase === "variants") completed = run.total + run.passes;
+  else if (run.phase === "finish") completed = units;
+  else return null;
+  const since = run.work?.step_seconds != null ? run.work.step_seconds + (now - run.polledAt) / 1000 : null;
+  const partial = since != null && completed < units ? rrEase(since / (run.pace * RR_SLOWER)) : 0;
+  // the paper in work: what is left of its expected time; then the recent pace for the rest
+  const left = (completed < units ? Math.max(0, run.pace - (since ?? 0)) + (units - completed - 1) * run.pace : 0) + 1;
+  return { u: Math.min(units, completed + partial), units, left };
+}
+
+function rrPhaseText(run) {
+  const model = run.model || "The reranker", device = rrDevice(run.device);
+  const pass = Math.min(run.variants.length, (run.pass || run.passes) || 1);
+  switch (run.phase) {
+    case "stopped": return ["The encoder does not answer", "It stopped or is restarting: the match goes on without the reranker if it does not come back."];
+    case "unknown": return ["Matching and reranking", "This encoder reports no progress: it started before this version. Restart make debug-ai to see each step."];
+    case "wait": return ["Waiting for the encoder", `It finishes an earlier request first${run.other?.task === "rerank" ? ` (${run.other.done} of ${run.other.total} papers)` : ""}: it works on one at a time.`];
+    case "search": return ["Searching graph and keyword", "They hand over their first 20 papers to the reranker."];
+    case "load": return ["Loading the reranker", `${model} goes from the disk into the memory of ${device}: once after the encoder starts, or after it ran another model.`];
+    case "rerank": return [`Reranking: ${run.done} of ${run.total} papers done`, `${model} on ${device}, ${["cpu", "mps"].includes(run.device) ? "one paper at a time" : "all papers in one pass"}${run.measured ? `, about ${run.pace.toFixed(1)} s each` : ""}.`];
+    case "variants": return [`Testing the history: pass ${pass} of ${run.variants.length}`, `The paper scored without ${run.variants[pass - 1]?.label ?? "part of the history"}.`];
+    default: return ["Sorting and returning the results", "The reranker is done; the matcher orders the papers by their score."];
+  }
+}
+
+const RR_ORDER = ["search", "load", "rerank", "variants", "finish"];
+function rrSteps(run, now) {
+  const at = (phase) => ({ wait: run.main == null ? "rerank" : run.done < run.total ? "rerank" : "variants", stopped: "rerank", unknown: "rerank" })[phase] ?? phase;
+  const current = run.phase === "end" ? RR_ORDER.length : RR_ORDER.indexOf(at(run.phase));
+  const steps = [
+    ["search", "Search graph and keyword"],
+    run.loads && ["load", "Load the reranker into memory"],
+    ["rerank", `Rerank ${run.total ?? 20} papers`, run.total ? `${run.done} of ${run.total}` : ""],
+    run.kind === "test" && run.variants.length && ["variants", `Score the paper ${run.variants.length} more times`, `${run.passes} of ${run.variants.length}`],
+    ["finish", "Sort and return the results"],
+  ].filter(Boolean);
+  return steps.map(([phase, label, count]) => {
+    const index = RR_ORDER.indexOf(phase), state = index < current ? "done" : index === current ? "current" : "pending";
+    const next = RR_ORDER.slice(index + 1).map((later) => run.phases[later]).find(Boolean);
+    const took = state === "done" && run.phases[phase] && next ? rrClock((next - run.phases[phase]) / 1000) : "";
+    return h("li", { class: state }, h("span", { class: "mark", "aria-hidden": "true" }), h("span", {}, label),
+      h("span", { class: "meta" }, state === "current" ? count || "" : took));
+  });
+}
+
+function rrDraw(run) {
+  const now = performance.now(), el = run.el, estimate = rrEstimate(run, now);
+  let target = null;
+  if (run.phase === "finish") {
+    run.phases.finish ??= now;
+    target = RR_END + (0.995 - RR_END) * (1 - Math.exp(-(now - run.phases.finish) / 1500));
+  } else if (estimate) {
+    const elapsed = (now - run.started) / 1000;
+    // the first known length: the bar starts where the time waited so far puts it
+    if (!run.base || run.base.units !== estimate.units) {
+      run.base = { d: run.base ? run.shown : Math.min(0.6, Math.max(0.04, elapsed / (elapsed + estimate.left * RR_SLOWER))), u: estimate.u, units: estimate.units };
+    }
+    const x = Math.max(0, (estimate.u - run.base.u) / Math.max(1e-6, estimate.units - run.base.u));
+    target = run.base.d + (RR_END - run.base.d) * (0.75 * x + 0.25 * x * x); // speeds up toward the end
+  }
+  const known = target != null || run.base != null;
+  el.bar.classList.toggle("indeterminate", !known);
+  el.bar.classList.toggle("waiting", known && target == null);
+  if (target != null) {
+    const dt = Math.min(1, (now - (run.drawn ?? now)) / 1000);
+    run.shown = Math.max(run.shown, rrReduced.matches ? target : run.shown + (target - run.shown) * (1 - Math.exp(-dt / 0.35)));
+    el.fill.style.width = `${(100 * run.shown).toFixed(2)}%`;
+  }
+  run.drawn = now;
+  // the words once a second, or at once when the phase changes
+  if (run.texted && now - run.texted < 1000 && run.shownPhase === run.phase) return;
+  run.texted = now;
+  const [title, detail] = rrPhaseText(run);
+  const left = estimate && run.phase !== "finish" ? rrLeft(estimate.left) : "";
+  el.title.textContent = title;
+  el.title.title = title;
+  el.detail.textContent = detail;
+  el.detail.title = detail;
+  el.elapsed.textContent = `${rrClock((now - run.started) / 1000)} elapsed`;
+  el.left.textContent = left;
+  if (known) el.bar.setAttribute("aria-valuenow", Math.round(100 * run.shown));
+  else el.bar.removeAttribute("aria-valuenow");
+  el.bar.setAttribute("aria-valuetext", [title, left].filter(Boolean).join(", "));
+  el.steps.replaceChildren(...rrSteps(run, now));
+  if (run.shownPhase !== run.phase) el.live.textContent = `${title}. ${detail}`;
+  run.shownPhase = run.phase;
+}
+
+function rrBusy(busy, run) {
+  if (!busy) rrProgressStop();
   $(".rerank-main").setAttribute("aria-busy", String(busy));
   $("#rr-run").disabled = busy;
-  $("#rr-run").textContent = busy && kind === "match" ? "Matching …" : "Match";
+  $("#rr-run").textContent = busy && run?.kind === "match" ? "Matching …" : "Match";
   const test = $("#rr-test");
   if (test) {
     test.disabled = busy;
-    if (busy && kind === "test") test.textContent = "Testing …";
+    if (busy && run?.kind === "test") test.textContent = "Testing …";
   }
 }
 
@@ -68,14 +293,20 @@ async function rrRun(explainDocument) {
   if (!id || !rr.meta) return;
   const ticket = ++rr.ticket;
   const kind = rr.meta.graphs.includes(id) ? "graph" : "journey";
+  const run = { ticket, kind: explainDocument ? "test" : "match", model: $("#rr-model").value, variants: explainDocument ? rrVariants() : [] };
   $("#rr-error").textContent = "";
-  rrBusy(true, explainDocument ? "test" : "match");
+  rrBusy(true, run);
   try {
+    await rrProgressStart(run);
     const patient = await api(`/api/match/journey?${queryString({ id, kind })}`);
-    const request = { [kind]: patient, algorithm: "graph_keyword_rerank", limit: 10 };
+    if (explainDocument) run.variants = rrVariants(patient);
+    // no summaries: this screen shows none, and Gemma would take minutes
+    const request = { [kind]: patient, algorithm: "graph_keyword_rerank", limit: 10, summaries: false };
     if (explainDocument) request.explain_document = explainDocument;
-    const body = { request, via: "direct", reranker: $("#rr-model").value || undefined };
+    const body = { request, via: "direct", reranker: run.model || undefined };
     const result = await api("/api/match", { method: "POST", body: JSON.stringify(body) });
+    if (ticket !== rr.ticket) return;
+    await rrProgressDone(run);
     if (ticket !== rr.ticket) return;
     rr.result = result;
     rr.why = explainDocument ? rrStep("rerank.why") ?? null : null;
@@ -310,5 +541,7 @@ window.addEventListener("resize", () => {
   clearTimeout(rrResize);
   rrResize = setTimeout(() => { if (state.screen === "rerank" && rrReranked()) rrRenderSlope(rr.rows, rr.limit); }, 150);
 });
+// The card sits over the results in the grid cell of main, not inside main, which scrolls.
+$("#rerank-view").append($("#rr-progress"));
 $("#rr-run").addEventListener("click", () => rrRun());
 $("#rr-journey").addEventListener("change", () => { rr.ticket++; rr.result = null; rr.why = null; rrBusy(false); rrRender(); });

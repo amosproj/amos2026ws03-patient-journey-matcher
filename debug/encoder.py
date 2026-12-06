@@ -98,6 +98,17 @@ def encoder_health(url: str) -> dict[str, Any] | None:
     return data if isinstance(data, dict) and data.get("service") == ENCODER_SERVICE else None
 
 
+def encoder_work(health: dict[str, Any] | None) -> dict[str, Any]:
+    """What the encoder works on, which the Reranked screen shows as its progress: the model work
+    under way, the models in memory and how many requests it took so far."""
+    health = health or {}
+    return {
+        "work": health.get("work"),
+        "loaded": health.get("loaded") or [],
+        "requests": health.get("requests"),
+    }
+
+
 def encoder_state() -> dict[str, Any]:
     """The encoder the matcher's programs reach: the one this server started, else one that
     answers at SEMANTIC_URL, such as that of make debug-ai, which only that command stops."""
@@ -123,6 +134,7 @@ def encoder_state() -> dict[str, Any]:
             "code": code,
             "lines": lines,
             "summary": health.get("summary") if health else None,
+            **encoder_work(health),
         }
     url = os.environ.get("SEMANTIC_URL") or ENCODER_URL
     health = encoder_health(url)
@@ -133,6 +145,7 @@ def encoder_state() -> dict[str, Any]:
         "device": device_in_use(health, encoder_device()),
         "lines": [],
         "summary": health.get("summary") if health else None,
+        **encoder_work(health),
     }
 
 

@@ -265,6 +265,17 @@ def test_the_encoder_of_another_command_shows_but_stays(module, monkeypatch):
         module.stop_encoder()
 
 
+def test_the_encoder_tells_what_it_works_on(module, monkeypatch):
+    work = {"task": "rerank", "model": "qwen-4b", "number": 3, "done": 7, "total": 20}
+    health = {**HEALTH, "work": work, "loaded": ["qwen-4b"], "requests": 3}
+    monkeypatch.setattr(part("encoder"), "encoder_health", lambda url: health)
+    state = module.encoder_state()
+    assert (state["work"], state["loaded"], state["requests"]) == (work, ["qwen-4b"], 3)
+    monkeypatch.setattr(part("encoder"), "encoder_health", lambda url: None)
+    state = module.encoder_state()
+    assert (state["work"], state["loaded"], state["requests"]) == (None, [], None)
+
+
 def test_match_summary_threshold_is_passed_as_environment_configuration(module, monkeypatch):
     matching = part("matching")
     monkeypatch.setattr(matching, "matcher_environment", lambda: {"PATH": "/bin"})
@@ -294,7 +305,7 @@ def test_match_gives_the_rerank_screen_its_reranker(module, monkeypatch):
     matching.match({"request": request, "reranker": "qwen-4b"})
     assert run.call_args.kwargs["env"]["RERANK_MODEL"] == "qwen-4b"
     # minutes without a GPU: the screen waits longer than an MCP client would
-    assert run.call_args.kwargs["env"]["RERANK_TIMEOUT_MS"] == "300000"
+    assert run.call_args.kwargs["env"]["RERANK_TIMEOUT_MS"] == "900000"
     assert run.call_args.kwargs["timeout"] > matching.RERANK_TIMEOUT
     for body in (
         {"request": request, "reranker": "other"},

@@ -427,6 +427,25 @@ test.each([1000, 3000])(
   },
 );
 
+test("writes no summaries for a screen that turns them off", async () => {
+  const documents = [{ ...document("pubmed:1"), summary: "a".repeat(3000) }];
+  const summarize = vi.fn().mockResolvedValue("Selected sentences.");
+  const steps: string[] = [];
+  const answer = await createMatchService(
+    [keyword([{ documentId: "pubmed:1", score: 1 }])],
+    { ...store([]), getDocuments: async () => documents },
+    0,
+    summarize,
+    1000,
+  ).matchJourney(
+    { journey, algorithm: "keyword", limit: 1 },
+    { trace: (step) => steps.push(step), summaries: false },
+  );
+  expect(answer.results[0].summary).toBe(documents[0].summary);
+  expect(summarize).not.toHaveBeenCalled();
+  expect(steps).not.toContain("summary");
+});
+
 test("traces summary failures and retries failed generation instead of caching the source fallback", async () => {
   const doc = {
     ...document("pubmed:1"),

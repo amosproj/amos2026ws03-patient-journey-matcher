@@ -1,8 +1,46 @@
 /* Fusion › Reranked: the slopegraph of the reordering, what the history adds, the results. */
 #rerank-view { --rr-up: var(--meta); --rr-down: var(--full); }
 .layout > .rerank-main { display: flex; flex-direction: column; overflow-y: auto; overflow-anchor: none; }
-.rr-progress .loading { justify-content: flex-start; padding: 14px 16px 0; }
-.rerank-main[aria-busy="true"] > :not(.rr-progress) { opacity: .45; transition: opacity .2s ease; }
+.rerank-main[aria-busy="true"] > * { opacity: .35; transition: opacity .2s ease; }
+
+/* Progress (rerank.js): a card in the middle of the visible results area, over the faded old
+   results; it sits in main's grid cell, so it stays in view while main scrolls. */
+#rerank-view > .rerank-main { grid-column: -2 / -1; grid-row: 1; }
+#rerank-view > .rr-progress { grid-column: -2 / -1; grid-row: 1; z-index: 3; align-self: center; justify-self: center; width: min(540px, calc(100% - 40px)); }
+.rr-progress[hidden] { display: none; }
+.rr-progress-card { display: grid; gap: 10px; padding: 22px 24px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--raised); box-shadow: var(--shadow-pop); }
+.rr-progress-kind { font-size: 11.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.rr-progress-card h3 { margin: 0; overflow: hidden; font-size: 20px; line-height: 1.25; letter-spacing: -.02em; font-variant-numeric: tabular-nums; text-overflow: ellipsis; white-space: nowrap; }
+/* two lines, always: a longer step is cut, so the bar and the figures below never move */
+.rr-progress-detail { display: -webkit-box; height: 3em; margin: 0; overflow: hidden; color: var(--muted); font-size: 13px; line-height: 1.5; font-variant-numeric: tabular-nums; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+.rr-bar { position: relative; height: 10px; margin-top: 4px; border-radius: 999px; background: var(--code); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+/* ribs that run backwards, against the fill: the bar seems faster (Harrison et al. 2010) */
+.rr-bar > i {
+  position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--panel) 20%, transparent) 25%, transparent 25% 50%, color-mix(in srgb, var(--panel) 20%, transparent) 50% 75%, transparent 75%) 0 0 / 16px 16px, var(--accent);
+  animation: rr-ribs .8s linear infinite;
+}
+@keyframes rr-ribs { to { background-position: -16px 0, 0 0; } }
+/* while the length of the work is not known */
+.rr-bar.indeterminate > i { width: 30%; background: var(--series); animation: rr-sweep 1.5s cubic-bezier(.45, 0, .55, 1) infinite; }
+@keyframes rr-sweep { from { left: -30%; } to { left: 100%; } }
+/* waiting for another request, after the length was known: the bar keeps its place */
+.rr-bar.waiting > i { animation: pulse 1.6s ease-in-out infinite; }
+.rr-times { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rr-times span:last-child { color: var(--text); }
+.rr-steps { display: grid; gap: 7px; margin: 4px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); list-style: none; font-size: 12.5px; }
+.rr-steps li { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 9px; align-items: center; color: var(--muted); }
+.rr-steps li.current { color: var(--text); font-weight: 600; }
+.rr-steps .mark { width: 10px; height: 10px; justify-self: center; border-radius: 50%; border: 1.5px solid var(--line-strong); }
+.rr-steps .done .mark { border: 0; background: var(--good); box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--good) 40%, var(--panel)); }
+.rr-steps .current .mark { border-color: color-mix(in srgb, var(--text) 22%, transparent); border-top-color: var(--text); animation: spin .75s linear infinite; }
+.rr-steps .meta { font-weight: 400; font-variant-numeric: tabular-nums; color: var(--muted); }
+.rr-live { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .rr-bar.indeterminate > i { left: 0; width: 100%; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--series) 35%, transparent) 0 6px, transparent 6px 12px); }
+}
+/* small screens show main only with the controls hidden */
+@media (max-width: 760px) { body:not(.controls-hidden) #rerank-view > .rr-progress { display: none; } }
 .rr-top { display: flex; flex: none; flex-direction: column; gap: 14px; padding: 14px 16px 6px; }
 .rerank-main > .table-wrap { flex: none; overflow-x: auto; }
 .rr-top h3 { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--muted); }

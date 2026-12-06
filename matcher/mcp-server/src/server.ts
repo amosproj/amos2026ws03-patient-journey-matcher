@@ -36,8 +36,13 @@ function toToolError(error: unknown): ToolError {
   return new ToolError("INTERNAL_ERROR", "The request failed unexpectedly.");
 }
 
-/** A trace and other ranking constants for the matcher; only `explain` passes them. */
-type MatchDebug = Pick<MatchOptions, "trace" | "tuning" | "explainDocument">;
+/**
+ * A trace and other ranking constants for the matcher, and whether summaries are written for the
+ * answer (by default); only `explain` passes them.
+ */
+type MatchDebug = Pick<MatchOptions, "trace" | "tuning" | "explainDocument"> & {
+  summaries?: boolean;
+};
 
 export interface MatchService {
   matchJourney(
