@@ -2,7 +2,7 @@
 
 Can cheap rules or a small classifier drop documents that help no patient, before they are indexed? We tested both on the VM's `documents` table (612,527 documents, 28 November 2026). #117 then tested larger local models on the GPU VM ([GPU models](#gpu-models-117)).
 
-**Result: no.** No approach meets both bars at once. The only safe rule drops 0.04% of the table. Every rule that drops 2% or more also drops many documents that could help a patient. The classifier finds no safe cut-off at all, and a small local LLM, as we ran it, is far too slow for the whole table. Open decision models such as Kev are fast enough, but on a first sample they are not safe either. On the GPU (#117), speed is no longer the problem: the whole table takes about 1.5 hours. But in the best setup, 10% of the dropped documents should have been kept, ten times the bar. Three newer models, Qwen4-35B-A3B, Gemini Decision 1 and Jev 1.14, bring that to about 5% as further votes, still five times the bar. A second LLM check confirms only 13 of the 30 wrong drops, so a person has to settle the labels before any number here is final. So we recommend dropping nothing automatically. The `erratum` rule would be the only safe candidate.
+**Result: no.** No approach meets both bars at once. The only safe rule drops 0.04% of the table. Every rule that drops 2% or more also drops many documents that could help a patient. The classifier finds no safe cut-off at all, and a small local LLM, as we ran it, is far too slow for the whole table. Open decision models such as Kev are fast enough, but on a first sample they are not safe either. On the GPU (#117), speed is no longer the problem: the whole table takes about 1.5 hours. But in the best setup, 10% of the dropped documents should have been kept, ten times the bar. Three newer models, Qwen4-35B-A3B, Gemini Decision 1 and Jev 1.14, bring that to about 5% as further votes, still five times the bar. A second LLM check confirms only 13 of the 30 wrong drops, so a person has to settle the labels before any number here is final. A stricter rule, which asks two decision models three narrower questions, comes close to the safety bar: in a new sample of 300 of its drops, one LLM check finds no wrong drop and the other finds 2 in 205, both videos. But it drops only 0.6% of the table, far below the usefulness bar, and no person has checked it. So we recommend dropping nothing automatically. The `erratum` rule and the stricter rule are the only candidates.
 
 ## Question and success criteria
 
@@ -237,6 +237,54 @@ The 30 drops labeled keep decide the result, and no person has seen them. As a s
 
 On the stricter reading this is close to the safety bar with about 2% of the table. It is not shown: these rules were found on the same 300 documents, 2 or 3 wrong in about 230 to 250 still allow up to 3%, and the labels are from models. It needs a new random sample of 300 such drops, checked by a person.
 
+### A stricter rule with three narrower questions
+
+The second check showed where the one broad question fails. For lab and animal work, two careful readers disagree on whether a document is unhelpful, so no model can agree with both. On 7 December 2026 we tried narrower questions instead: they ask for the reasons a reader gives when keeping such a document. The aim was a rule that is safe, even if it drops less.
+
+**The rule.** A document is dropped only if all three hold:
+
+1. The combination drops it: BiomedBERT and Qwen3-30B-A3B both pass their cut-off.
+2. It has a summary. Without one only the title can be judged, and 10 of the 13 wrong drops that both checks agreed on had none.
+3. Jev 1.14 and Gemini Decision 1 both answer no to three questions, each with a probability of yes of at most 0.5:
+   - **Treatment studied:** does the document study, test or review a treatment that people take or may soon take? Its effect in animals or cells, its target, resistance to it and its side effects count.
+   - **Treatment named:** does the title or the summary name a drug, vaccine, test, diet or other intervention for people?
+   - **Cause or risk explained:** does it explain a cause, a risk, a complication or a consequence of a disease that a person with that disease could want to know?
+
+The full wording of the questions is in [`prefilter/stricter-rule-results.json`](prefilter/stricter-rule-results.json).
+
+**How it was found.** Eleven questions were tried on the 251 checked drops that have a summary; 17 of them are labeled keep. Questions about whether a disease is named did not help: nearly every document in the table names one. The three above separated best. The table gives the AUC of each model's keep signal on these 251 documents, for the one broad question of the sections above and for the three narrower ones:
+
+| Model | One broad question | Three narrower questions |
+|---|---|---|
+| Jev 1.14 | 0.68 | 0.80 |
+| Gemini Decision 1 | 0.63 | 0.85 |
+| Qwen4-35B-A3B | 0.65 | 0.79 |
+
+On the 300 checked drops the rule still drops 73, none of them labeled keep. The labeled keep closest to being dropped has 0.71 as its highest probability of yes, well above the cut-off of 0.5. This is optimistic, since the questions and the rule were chosen on these documents.
+
+**Whole table.** Both decision models answered the questions for all 15,770 drops of the combination that have a summary. The rule drops 4,509 documents, 0.59% of the table: 3,136 from arXiv, 888 from PubMed, 397 from Zenodo, 62 YouTube videos and 26 podcast episodes. Most are methods and modelling papers, and basic research with no treatment in sight.
+
+**Check of 300 new drops.** 300 random ones of the 4,509 were checked blind. None of them had been used to find the rule: the labeled documents and the 300 checked drops were excluded. Two LLM checkers got the guide of #92 and, per document, the title, source, content type, publication types and summary, without scores. **No person checked them.** The 17 earlier wrong drops with a summary were mixed in as a control.
+
+| Check | Checked | Labeled keep | Share (95% upper bound) |
+|---|---|---|---|
+| First: Claude Opus 5.5 agents, 25 documents per batch, as in the [check of 300 drops](#check-of-300-drops) | 205 of 300 | 2 | 1.0% (3.0%) |
+| Second: Gemini 4 Neon, highest reasoning effort | 300 of 300 | 0 | 0% (1.0%) |
+| First check, papers only (PubMed, arXiv, Zenodo) | 200 of 294 | 0 | 0% (1.5%) |
+| Second check, papers only | 294 of 294 | 0 | 0% (1.0%) |
+
+- **The first check is incomplete.** 4 of its 13 batches, with 95 of the 300 documents, got no answer: the safety filter of the model's provider refused them, as it sometimes does for biology abstracts. The second check covers these 95; the first does not.
+- **The two documents labeled keep are YouTube videos with a one-line description** ("Awareness Week 2024" and an advocacy day). The first check kept them in doubt; the second dropped them as saying nothing usable. No paper was labeled keep by either check. Leaving videos and podcasts out of the rule would cost 88 of the 4,509 drops, but this was seen on the test sample, so it is not shown.
+- **The checkers do not repeat their own keep labels.** Of the 17 earlier wrong drops, the first check reached 12 and labeled 7 of them keep again; the second labeled 6 of 17 keep, 3 of them differently than the day before. Where both checks answered, they agree on 10 of the 12 controls and on 203 of the 205 new documents. So the rule is checked against labels that are stable for clear documents and unstable at the edge, where lab work touches a treatment.
+
+**Against the bars.** Safety: the second check meets the bar of at most 1 wrong in 300 drops; the first check is at 1.0% on the 205 documents it reached and at 0% for papers. Usefulness: 0.59% of the table is far below the bar of 2 to 3%. So this is a safe candidate for a small share of the table, not a pre-filter that meets both bars.
+
+**The first stage is needed.** The questions alone are not safe. On the 920 labels with a summary and without the first stage, they would drop 33 documents, 15 of them labeled keep: mostly patient videos and podcasts, which name no treatment. A looser first stage does not raise the share safely either: with both of its cut-offs lowered to 0.8, the rule drops 8 labeled documents and 1 of them is labeled keep.
+
+**Without an API.** Qwen4-35B-A3B answered the same three questions on the GPU VM, as the probability of YES against NO in one pass per question. On the 300 checked drops it alone drops 81 of the 251 with a summary, none of them labeled keep (the closest keep is at 0.75), and 62 of the 81 are also dropped by the rule. So the result comes from the questions more than from the two closed models.
+
+**Speed and cost.** Only the combination's drops are sent to the two APIs, about 2% of the table. The 15,770 requests took about 6 minutes per model with 8 requests at once. They cost about 0.80 dollars for Jev 1.14 (18.9 million input tokens) and about 1.70 dollars for Gemini Decision 1 (17.2 million). Gemini Decision 1 gives the same answer every time. Jev 1.14 does not: between two identical runs over 1,617 documents, 9 to 27 answers per question crossed 0.5 (largest change 0.11), and the rule then dropped 74 instead of 73 of the 300 checked drops.
+
 ### Disease areas, for next sprint
 
 Each model was asked for the ICD-10 chapter of the same 300 PubMed papers.
@@ -252,16 +300,18 @@ The reference is the chapter of each paper's major MeSH disease terms, through t
 
 ### Recommendation
 
-- **Drop nothing automatically.** Speed and cost no longer stand in the way, but no model or combination is safe, the three newer models included.
+- **Drop nothing automatically.** Speed and cost no longer stand in the way, but nothing meets both bars. The combination is not safe, also not with the three newer models as further votes. The [stricter rule](#a-stricter-rule-with-three-narrower-questions) looks safe in two LLM checks but drops only 0.6% of the table.
+- **If a small filter is wanted, the stricter rule is the candidate,** for papers only: about 4,400 documents (0.57%), mostly arXiv methods papers and basic research. A person should first check its sample of 300 drops, at least the 95 the first check did not reach; they are listed in the results file.
 - **A filter, if wanted, needs a person:** the combination proposes and a person decides, as in the [reviewed drop list](#proposal-not-adopted-a-reviewed-drop-list). About 90% of its 18,712 proposals are unhelpful.
 - **Tag disease areas instead.** That is what the diagnosis-based repositories need, and it works: Qwen4-35B-A3B names the right chapter for 89% of the papers at no cost, with nothing leaving the VM. Jev 1.14 (88%) and Gemini Decision 1 (92%) are not clearly better on the first chapter, cost 30 to 50 dollars for the table and send every document to an outside API. They are the better choice only if a paper should carry several chapters with a probability each.
-- **Next:** a person-checked sample of 300 arXiv drops, and the disease-area tags for the diagnosis-based repositories. If dropping should be tried again: only documents with a summary, with a newer model as a further vote, and a person-checked sample of 300 of those drops (see [the second check](#second-check-of-60-drops)).
+- **Next:** a person checks the sample of the stricter rule, which covers most arXiv drops, and the disease-area tags for the diagnosis-based repositories. More volume needs a new idea, not looser cut-offs (see [the stricter rule](#a-stricter-rule-with-three-narrower-questions)).
 
 ### Limitations of #117
 
 - **The 300 drops were checked by an LLM**, the same kind that made the training labels, so blind spots they share stay unseen. A person would have to overturn 29 of the 30 keep labels to reach the bar.
 - **The labels come from the older table** of 612,527 documents.
 - **The three newer models were judged on the same LLM labels**, and their further votes on the same 300 drops. No new documents were labeled for them.
+- **The stricter rule was checked by LLMs only.** The first check reached 205 of the 300 new drops. Both checkers repeat only about half of the earlier keep labels, so a document near the edge can get either label. The questions and the cut-off were chosen on the 300 checked drops; only the new sample tests them.
 - **Gemini Decision 1 and Jev 1.14 are closed models.** Their answers can change when the provider updates them (Gemini Decision 1 is in beta; Jev was pinned to `jev-1.14.0`). Their wording of the question differs from the Qwen prompt, since their APIs take instructions and criteria, not one prompt.
 - **The chapter reference is not checked by a person.** It comes from MeSH terms, and a paper about two disease areas counts as right for either.
 - **One document exceeded the 3,072-token context** of the Qwen run, which stopped the whole-table pass; it was resumed with shortened summaries for such documents. The labeled runs had none.
@@ -287,3 +337,5 @@ The Kev benchmark script is not in the repository. It used the [Kev runtime](htt
 The #117 scripts are not in the repository either. They ran with vLLM 0.34.0 and PyTorch 2.14.0 (CUDA 13.0), on Qwen3-4B at revision `1cfa9a7`, Qwen3-8B at `b968826`, Qwen3-30B-A3B-Instruct-2507-FP8 at `5a5a776` and BiomedBERT (`microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext`) at `e1354b7`. BiomedBERT was fine-tuned for 4 epochs at learning rate 2e-5 on title, publication types and summary, up to 512 tokens. The table was exported once, read only. The results are in [`prefilter/gpu-results.json`](prefilter/gpu-results.json).
 
 Qwen4-35B-A3B-FP8 ran at revision `4d35041` on a nightly build of vLLM (`0.35.0rc1.dev358+gb338d2085`), since vLLM 0.34.0 does not know the model. It used the tokenizer in the model's `tokenizer-compat` folder, thinking switched off, and at most 512 documents at once. Gemini Decision 1 was called as `gemini-decision-1` at `POST /v1beta/decisions`, one request per document, 8 at once: a `noul` question for unhelpful and a `choice` question over the 20 chapter names. Jev 1.14 was called as `jev-1.14.0` at `POST https://api.typesafe.ai/v1/systemone` with the same two questions. The second check ran Gemini 4 Neon with its highest reasoning effort in four batches of 15 documents; each batch got the guide and, per document, the title, source, content type, publication types and summary, without labels or scores. The results, with the 60 decisions and their reasons, are in [`prefilter/newer-models-results.json`](prefilter/newer-models-results.json).
+
+The stricter rule sent four `noul` questions per document in one request to each decision model, the three of the rule and one about genetic causes that the rule does not use, with the same document fields as before. The new sample of 300 was drawn with a fixed seed from the rule's drops that are in neither the labels nor the 300 checked drops. The first check ran 13 batches of up to 25 documents, the second 7 batches of up to 46; both got the guide and no scores. Qwen4-35B-A3B got each question as a prompt that ends in "Answer with one word: YES or NO". The wording of the questions, the counts and both decisions for each of the 300 documents are in [`prefilter/stricter-rule-results.json`](prefilter/stricter-rule-results.json).
