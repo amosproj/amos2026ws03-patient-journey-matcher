@@ -198,28 +198,47 @@ test("answers degraded with the results of the parts that worked when one part o
   expect(fused.matcher.match).toHaveBeenCalledTimes(2);
 });
 
-test("says the results are not reranked when the reranker fails", async () => {
-  vi.spyOn(console, "error").mockImplementation(() => {});
-  const reranked = {
-    name: "graph_keyword_rerank",
-    matcher: {
-      match: vi.fn<Matcher["match"]>(async (_state, { partFailed }) => {
-        partFailed?.("reranker", new Error("Reranker unavailable"));
-        return [{ documentId: "pubmed:1", score: 1 }];
-      }),
+test.each([
+  [
+    {
+      kind: "unreachable",
+      message: "Nothing answers at http://127.0.0.1:8766",
     },
-  };
-  const result = await createMatchService(
-    [reranked],
-    store(["pubmed:1"]),
-  ).matchJourney({ journey, algorithm: "graph_keyword_rerank", limit: 10 });
-  expect(result).toMatchObject({
-    results: [{ source_id: "pubmed:1" }],
-    degraded: true,
-    degraded_reason:
-      "The reranker did not answer; the results are not reranked.",
-  });
-});
+    "The reranker is not reachable",
+  ],
+  [
+    { kind: "timeout", timeoutMs: 45_000 },
+    "The reranker did not answer within 45 s",
+  ],
+  [{ kind: "http", status: 503 }, "The reranker failed with HTTP 503"],
+  [{ kind: "invalid" }, "The reranker gave an invalid answer"],
+  [{ message: "anything else" }, "The reranker failed"],
+])(
+  "says why the results are not reranked when the reranker fails: %o",
+  async (failure, reason) => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const reranked = {
+      name: "graph_keyword_rerank",
+      matcher: {
+        match: vi.fn<Matcher["match"]>(async (_state, { partFailed }) => {
+          partFailed?.("reranker", Object.assign(new Error("failed"), failure));
+          return [{ documentId: "pubmed:1", score: 1 }];
+        }),
+      },
+    };
+    const result = await createMatchService(
+      [reranked],
+      store(["pubmed:1"]),
+    ).matchJourney({ journey, algorithm: "graph_keyword_rerank", limit: 10 });
+    expect(result).toMatchObject({
+      results: [{ source_id: "pubmed:1" }],
+      degraded: true,
+      degraded_reason: `${reason}; the results are not reranked.`,
+    });
+    // no address of the worker for an MCP client
+    expect(result.degraded_reason).not.toContain("127.0.0.1");
+  },
+);
 
 test("answers a repeated request from memory, but searches again for a traced one", async () => {
   const approach = keyword([{ documentId: "pubmed:1", score: 1 }]);

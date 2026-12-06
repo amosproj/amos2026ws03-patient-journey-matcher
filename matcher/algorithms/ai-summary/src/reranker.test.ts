@@ -1,7 +1,9 @@
+import { createServer, type RequestListener } from "node:http";
+import type { AddressInfo } from "node:net";
 import type { Hit, JourneyState, MatchOptions } from "@matcher/core";
 import type { Queryable } from "@matcher/db";
 import { afterEach, expect, test, vi } from "vitest";
-import { queryText } from "./encoder.ts";
+import { queryText, WorkerError } from "./encoder.ts";
 import { createRerankedMatcher, createReranker } from "./reranker.ts";
 
 const state: JourneyState = {
@@ -150,9 +152,15 @@ test("traces every candidate and, for explainDocument, its score without each hi
   });
 });
 
-test("keeps the matcher's order and reports the reranker when it fails", async () => {
+test("keeps the matcher's order, reports the reranker when it fails and traces why", async () => {
   const partFailed = vi.fn();
-  const error = new Error("Reranker unavailable");
+  const error = new WorkerError(
+    "The reranker did not answer within 45 s",
+    "timeout",
+    undefined,
+    45_000,
+  );
+  const steps: { step: string; data: unknown }[] = [];
   const matcher = createRerankedMatcher({
     db,
     matcher: inner,
@@ -160,30 +168,110 @@ test("keeps the matcher's order and reports the reranker when it fails", async (
     reranker: { rerank: vi.fn(async () => Promise.reject(error)) },
   });
 
-  const hits = await matcher.match(state, { limit: 2, partFailed });
+  const hits = await matcher.match(state, {
+    limit: 2,
+    partFailed,
+    trace: (step, data) => steps.push({ step, data }),
+  });
 
   expect(hits.map((hit) => hit.documentId)).toEqual(["a", "b"]);
   expect(partFailed).toHaveBeenCalledWith("reranker", error);
+  expect(steps).toEqual([
+    {
+      step: "rerank",
+      data: {
+        model: "qwen-4b",
+        depth: 20,
+        limit: 2,
+        query: queryText(state),
+        error: {
+          kind: "timeout",
+          message: "The reranker did not answer within 45 s",
+          timeoutMs: 45_000,
+        },
+      },
+    },
+  ]);
 });
 
 test("refuses scores that do not fit the documents", async () => {
-  const reranker = createReranker();
-  for (const scores of [[0.5], [0.5, 1.5], [0.5, Number.NaN], "0.5"]) {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async () => Response.json({ scores })),
-    );
+  let scores: unknown;
+  const answering = await worker((_request, response) =>
+    response.end(JSON.stringify({ scores })),
+  );
+  const reranker = createReranker(answering.url);
+  for (scores of [[0.5], [0.5, 1.5], [0.5, null], "0.5"]) {
     await expect(
       reranker.rerank("qwen-4b", "query", ["one", "two"]),
-    ).rejects.toThrow("Invalid reranker scores");
+    ).rejects.toMatchObject({
+      kind: "invalid",
+      message: "Invalid reranker scores",
+    });
   }
-  vi.stubGlobal(
-    "fetch",
-    vi.fn(async () => new Response("", { status: 503 })),
-  );
-  await expect(reranker.rerank("qwen-4b", "query", ["one"])).rejects.toThrow(
-    "Reranker unavailable",
-  );
+  await answering.close();
+});
+
+/** A worker on a free port of this machine that answers with `handler`. */
+async function worker(handler: RequestListener) {
+  const server = createServer(handler);
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const { port } = server.address() as AddressInfo;
+  return {
+    url: `http://127.0.0.1:${port}`,
+    close: () => {
+      server.closeAllConnections();
+      return new Promise((resolve) => server.close(resolve));
+    },
+  };
+}
+
+test("tells a reranker that is not running from one that is slow, fails or answers no JSON", async () => {
+  const rerank = (url: string, timeoutMs?: number) =>
+    createReranker(url, timeoutMs).rerank("qwen-4b", "query", ["one"]);
+  const stopped = await worker(() => {});
+  await stopped.close();
+  await expect(rerank(stopped.url)).rejects.toMatchObject({
+    name: "WorkerError",
+    kind: "unreachable",
+    message: `Nothing answers at ${stopped.url}: the reranker is not running`,
+  });
+
+  const slow = await worker(() => {});
+  await expect(rerank(slow.url, 50)).rejects.toMatchObject({
+    kind: "timeout",
+    timeoutMs: 50,
+    message: "The reranker did not answer within 0.05 s",
+  });
+  await slow.close();
+
+  const missing = await worker((_request, response) => {
+    response.writeHead(
+      503,
+      "Model not downloaded: run scripts/semantic.py with --download",
+    );
+    response.end();
+  });
+  await expect(rerank(missing.url)).rejects.toMatchObject({
+    kind: "http",
+    status: 503,
+    message:
+      "The reranker answered HTTP 503: Model not downloaded: run scripts/semantic.py with --download",
+  });
+  await missing.close();
+
+  const crashed = await worker((request) => request.socket.destroy());
+  await expect(rerank(crashed.url)).rejects.toMatchObject({
+    kind: "unreachable",
+    message: `The reranker at ${crashed.url} closed the connection before it answered (ECONNRESET)`,
+  });
+  await crashed.close();
+
+  const garbled = await worker((_request, response) => response.end("{"));
+  await expect(rerank(garbled.url)).rejects.toMatchObject({
+    kind: "invalid",
+    message: "The answer of the reranker is no JSON",
+  });
+  await garbled.close();
 });
 
 test("refuses a reranker outside this machine", () => {

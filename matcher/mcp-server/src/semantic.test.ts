@@ -1,3 +1,6 @@
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
+import { text } from "node:stream/consumers";
 import {
   configuration,
   createEncoder,
@@ -50,6 +53,20 @@ const journey = {
 const vector = (axis: number) =>
   Array.from({ length: 1024 }, (_, i) => Number(i === axis));
 
+/** An encoder worker on a free port of this machine that answers each request with `answer`. */
+async function worker(answer: (body: { texts: string[] }) => unknown) {
+  const server = createServer(async (request, response) => {
+    const body = JSON.parse(await text(request));
+    response.end(JSON.stringify(answer(body)));
+  });
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const { port } = server.address() as AddressInfo;
+  return {
+    url: `http://127.0.0.1:${port}`,
+    close: () => new Promise((resolve) => server.close(resolve)),
+  };
+}
+
 test("keeps negative findings and numeric values in the focus before history", () => {
   const text = queryText({
     focus: journey.events[1],
@@ -65,38 +82,30 @@ test("keeps negative findings and numeric values in the focus before history", (
 });
 
 test("refuses malformed or unnormalized inference responses", async () => {
-  vi.stubGlobal(
-    "fetch",
-    vi.fn(async () => Response.json({ vectors: [[NaN]] })),
-  );
+  let vectors: unknown;
+  const answering = await worker(() => ({ vectors }));
   try {
+    vectors = [[Number.NaN]];
     await expect(
-      createEncoder().encode("qwen", "query", ["test"]),
+      createEncoder(answering.url).encode("qwen", "query", ["test"]),
     ).rejects.toThrow("Invalid embedding");
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async () => Response.json({ vectors: [Array(1024).fill(0)] })),
-    );
+    vectors = [Array(1024).fill(0)];
     await expect(
-      createEncoder().encode("bge", "query", ["test"]),
+      createEncoder(answering.url).encode("bge", "query", ["test"]),
     ).rejects.toThrow("Invalid embedding");
   } finally {
-    vi.unstubAllGlobals();
+    await answering.close();
   }
 });
 
 test("sends only the start of a long text, and no half of a character pair", async () => {
   const sent: string[][] = [];
-  vi.stubGlobal(
-    "fetch",
-    vi.fn(async (_url: unknown, request: { body: string }) => {
-      const { texts } = JSON.parse(request.body) as { texts: string[] };
-      sent.push(texts);
-      return Response.json({ vectors: texts.map(() => vector(0)) });
-    }),
-  );
+  const answering = await worker(({ texts }) => {
+    sent.push(texts);
+    return { vectors: texts.map(() => vector(0)) };
+  });
   try {
-    await createEncoder().encode("qwen", "document", [
+    await createEncoder(answering.url).encode("qwen", "document", [
       "word ".repeat(120_000), // 600,000 characters: the worker refuses over 500,000
       `${"a".repeat(19_999)}\u{1F48A} and more`, // the cut lands inside the emoji
       "short",
@@ -104,7 +113,7 @@ test("sends only the start of a long text, and no half of a character pair", asy
     expect(sent[0].map((text) => text.length)).toEqual([20_000, 20_000, 5]);
     expect(sent[0].every((text) => text.isWellFormed())).toBe(true);
   } finally {
-    vi.unstubAllGlobals();
+    await answering.close();
   }
 });
 

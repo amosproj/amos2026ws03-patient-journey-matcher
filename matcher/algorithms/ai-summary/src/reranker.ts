@@ -1,7 +1,13 @@
 import type { JourneyState, Matcher } from "@matcher/core";
 import { type DocumentRow, metadataText, type Queryable } from "@matcher/db";
 import catalog from "../models.json" with { type: "json" };
-import { createWorkerPost, cut, instruction, queryText } from "./encoder.ts";
+import {
+  createWorkerPost,
+  cut,
+  instruction,
+  queryText,
+  WorkerError,
+} from "./encoder.ts";
 
 /** The rerankers, shared with their worker (scripts/semantic.py) like the encoders. */
 const rerankers = catalog.rerankers.models;
@@ -51,6 +57,18 @@ async function scoresWithout(
   return scored;
 }
 
+/** A failure of the reranker for the trace: the message, and with a WorkerError its kind. */
+function failure(error: unknown) {
+  return {
+    message: error instanceof Error ? error.message : String(error),
+    ...(error instanceof WorkerError && {
+      kind: error.kind,
+      status: error.status,
+      timeoutMs: error.timeoutMs,
+    }),
+  };
+}
+
 export interface Reranker {
   /** The probability that each document fits the query, in the order of `documents`. */
   rerank(
@@ -65,7 +83,7 @@ export function createReranker(
   // match_journey answers within an MCP client's minute; the debug UI waits longer
   timeoutMs = Number(process.env.RERANK_TIMEOUT_MS) || 45_000,
 ): Reranker {
-  const post = createWorkerPost("/rerank", "Reranker unavailable", url);
+  const post = createWorkerPost("/rerank", "the reranker", url);
   return {
     async rerank(model, query, documents) {
       const { repository, revision } = rerankers[model];
@@ -88,7 +106,7 @@ export function createReranker(
           (score) => typeof score === "number" && score >= 0 && score <= 1,
         )
       ) {
-        throw new Error("Invalid reranker scores");
+        throw new WorkerError("Invalid reranker scores", "invalid");
       }
       return data.scores as number[];
     },
@@ -99,8 +117,8 @@ export function createReranker(
  * A matcher that reorders the first `depth` hits of `matcher`, or `limit` if larger, by the
  * reranker's score of the journey and each document's text, and keeps `limit` of them. When the
  * reranker fails, it keeps the order of `matcher` and reports the reranker to `partFailed`.
- * Traces `rerank`, every candidate with its rank before and its score, and for `explainDocument`
- * `rerank.why`.
+ * Traces `rerank`, every candidate with its rank before and its score, or why the reranker
+ * failed, and for `explainDocument` `rerank.why`.
  */
 export function createRerankedMatcher({
   db,
@@ -154,6 +172,13 @@ export function createRerankedMatcher({
         );
       } catch (error) {
         partFailed?.("reranker", error);
+        trace?.("rerank", {
+          model,
+          depth,
+          limit,
+          query,
+          error: failure(error),
+        });
         return hits.slice(0, limit);
       }
       // tie: keep the matcher's order (bf16 scores often tie)
@@ -190,9 +215,11 @@ export function createRerankedMatcher({
             ),
           });
         } catch (error) {
+          const { message, ...details } = failure(error);
           trace("rerank.why", {
             documentId: explainDocument,
-            error: error instanceof Error ? error.message : String(error),
+            error: message,
+            ...details,
           });
         }
       }

@@ -3,6 +3,8 @@
 // keyword, and what the journey's history adds to a paper's score ─────────────────────────────
 const rr = { meta: null, result: null, ticket: 0, selected: null, why: null, rows: [], limit: 10 };
 const rrStep = (name) => rr.result?.steps?.find((entry) => entry.step === name)?.data;
+// The trace of a reranked list; a failed reranker traces why instead.
+const rrReranked = () => { const trace = rrStep("rerank"); return trace?.candidates ? trace : null; };
 const RR_ROW = 24, RR_TOP = 26;
 // Where a candidate went across the cut at the limit; also the order of the legend.
 const rrMove = (row, limit) => row.before > limit ? (row.after <= limit ? "in" : "below") : (row.after <= limit ? "kept" : "out");
@@ -89,7 +91,7 @@ async function rrRun(explainDocument) {
 // The candidates in the reranked order; without a reranked list (the reranker failed), the
 // answer in the order of graph + keyword.
 function rrRows() {
-  const answer = rr.result?.answer, rerank = rrStep("rerank");
+  const answer = rr.result?.answer, rerank = rrReranked();
   const ranks = new Map((rrStep("fusion")?.fused || []).map((hit) => [hit.documentId, hit.ranks]));
   const results = new Map((answer?.results || []).map((hit) => [hit.source_id, hit]));
   rr.limit = rerank?.limit ?? 10;
@@ -101,7 +103,7 @@ function rrRows() {
 }
 
 function rrRender() {
-  const result = rr.result, answer = result?.answer, rerank = rrStep("rerank");
+  const result = rr.result, answer = result?.answer, rerank = rrReranked();
   const rows = rr.rows = rrRows(), limit = rr.limit;
   const count = (move) => rows.filter((row) => rrMove(row, limit) === move).length;
   $("#rr-stats").replaceChildren(...(result ? [
@@ -305,7 +307,7 @@ function rrDivergeRow(variant, score, max) {
 let rrResize;
 window.addEventListener("resize", () => {
   clearTimeout(rrResize);
-  rrResize = setTimeout(() => { if (state.screen === "rerank" && rrStep("rerank")) rrRenderSlope(rr.rows, rr.limit); }, 150);
+  rrResize = setTimeout(() => { if (state.screen === "rerank" && rrReranked()) rrRenderSlope(rr.rows, rr.limit); }, 150);
 });
 $("#rr-run").addEventListener("click", () => rrRun());
 $("#rr-journey").addEventListener("change", () => { rr.ticket++; rr.result = null; rr.why = null; rrBusy(false); rrRender(); });

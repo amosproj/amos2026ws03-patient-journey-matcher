@@ -18,6 +18,25 @@ const SUMMARY_WAIT_MS = 45_000;
 /** Instead of a summary: the answer stopped waiting for it. */
 const LATE = Symbol("late");
 
+/**
+ * Why the reranker failed, for `degraded_reason`: by the kind of the worker's failure, without
+ * the worker's address.
+ */
+function rerankFailure(error: unknown): string {
+  const { kind, status, timeoutMs } = (error ?? {}) as {
+    kind?: unknown;
+    status?: unknown;
+    timeoutMs?: unknown;
+  };
+  if (kind === "unreachable") return "The reranker is not reachable";
+  if (kind === "timeout" && typeof timeoutMs === "number") {
+    return `The reranker did not answer within ${timeoutMs / 1000} s`;
+  }
+  if (kind === "http") return `The reranker failed with HTTP ${status}`;
+  if (kind === "invalid") return "The reranker gave an invalid answer";
+  return "The reranker failed";
+}
+
 /** Why `name` found nothing, for `degraded_reason`; SQLSTATE 57014 is the statement timeout. */
 function failure(name: string, error: unknown): string {
   return (error as { code?: unknown } | null | undefined)?.code === "57014"
@@ -108,7 +127,7 @@ export function createMatchService(
             report(part, error);
             missing.push(
               part === "reranker"
-                ? "The reranker did not answer; the results are not reranked."
+                ? `${rerankFailure(error)}; the results are not reranked.`
                 : `${failure(part, error).slice(0, -1)}; the results are without it.`,
             );
           },
