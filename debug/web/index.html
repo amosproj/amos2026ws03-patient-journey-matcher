@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="runs.css">
 <link rel="stylesheet" href="database.css">
 <link rel="stylesheet" href="match.css">
+<link rel="stylesheet" href="rerank.css">
 <link rel="stylesheet" href="info.css">
 <link rel="stylesheet" href="index-graph.css">
 <link rel="stylesheet" href="docs.css">
@@ -41,7 +42,11 @@
         <button type="button" data-screen="ai" title="Semantic indexing with Qwen and BGE-M3">AI</button>
       </div>
       <button type="button" data-screen="match">Matcher</button>
-      <button type="button" data-screen="fusion" title="Approaches fused into one ranking">Fusion</button>
+      <div class="view-group" role="group" aria-labelledby="view-group-fusion">
+        <span class="view-group-label" id="view-group-fusion">Fusion</span>
+        <button type="button" data-screen="fusion" title="Graph and keyword merged into one ranking by rank fusion">Merged</button>
+        <button type="button" data-screen="rerank" title="The first 20 of graph + keyword reordered by a local reranker">Reranked</button>
+      </div>
     </div>
     <div class="view-set" role="group" aria-label="Tools">
       <button type="button" data-screen="info">Info</button>
@@ -466,6 +471,37 @@
   </main>
 </div>
 
+<div class="layout" id="rerank-view" hidden>
+  <aside class="side" id="rerank-controls">
+    <div class="side-head">
+      <h2>Reranked <i class="info" tabindex="0" data-tip="The graph_keyword_rerank algorithm of match_journey: graph + keyword hands over its first 20 papers, a local reranker reads the journey with each paper's title, abstract and subjects, and the papers it scores highest come back. A score is the reranker's probability that the paper fits the journey.">i</i></h2>
+    </div>
+    <div class="side-head">
+      <h2>Journey <i class="info" tabindex="0" data-tip="A synthetic patient. One with a graph.json goes as its graph: the graph part reads its relationships, the keyword part the journey made from it.">i</i></h2>
+    </div>
+    <select id="rr-journey" aria-label="Patient journey"></select>
+    <label class="field"><span>Reranker <i class="info" tabindex="0" data-tip="A reranker of the model catalog. A choice of this screen, not an argument of match_journey: the MCP server uses RERANK_MODEL.">i</i></span><select id="rr-model"></select></label>
+    <div class="buttons"><button type="button" class="primary" id="rr-run">Match</button></div>
+    <p class="hint" id="rr-hint" hidden>Needs the encoder: start it under Index › AI or with make debug-ai. <i class="info" tabindex="0" data-tip="A GPU scores the 20 papers in about a second; without one it takes minutes.">i</i></p>
+    <div class="error" id="rr-error"></div>
+  </aside>
+
+  <main class="rerank-main" aria-label="Reranked matching">
+    <div class="rr-progress" id="rr-progress" hidden></div>
+    <div class="stats" id="rr-stats"></div>
+    <div class="notice" id="rr-notice" hidden></div>
+    <div class="rr-top" id="rr-top" hidden>
+      <section class="rr-chart" aria-labelledby="rr-chart-title">
+        <h3 id="rr-chart-title">How the reranker reordered graph + keyword</h3>
+        <div class="rr-legend" id="rr-legend"></div>
+        <svg id="rr-slope" role="group" aria-labelledby="rr-chart-title"></svg>
+      </section>
+      <section class="rr-why" id="rr-why" aria-live="polite" hidden></section>
+    </div>
+    <div class="table-wrap"><table><thead><tr id="rr-head"></tr></thead><tbody id="rr-results"></tbody></table></div>
+  </main>
+</div>
+
 <div class="layout" id="graph-view" hidden>
   <aside class="side" id="graph-controls">
     <div class="side-head"><h2>Graph index</h2></div>
@@ -637,6 +673,7 @@
 <script src="match-client.js"></script>
 <script src="match.js"></script>
 <script src="fusion.js"></script>
+<script src="rerank.js"></script>
 <script src="info.js"></script>
 <script src="markdown.js"></script>
 <script src="docs.js"></script>

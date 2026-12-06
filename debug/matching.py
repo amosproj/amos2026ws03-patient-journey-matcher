@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from common import LOCAL, MATCHER_DIR, ROOT, URL_PASSWORD, matcher_missing, mcp_port, mcp_running
-from encoder import CATALOG, encoder_state, summary_provider
+from encoder import CATALOG, RERANKERS, encoder_state, summary_provider
 from indexing import matcher_environment
 
 JOURNEYS_DIR = ROOT / "patientdata"
@@ -39,6 +39,8 @@ DEMO_JOURNEY = {
 }
 """The journey of the example arguments in Documentation/user/mcp-interface.md."""
 MATCH_TIMEOUT = 240
+RERANK_TIMEOUT = 300
+"""How long the Reranked screen lets one reranker pass take: minutes without a GPU."""
 
 
 def stored_patients(filename: str) -> list[str]:
@@ -54,6 +56,7 @@ def match_meta() -> dict[str, Any]:
     return {
         "journeys": ["demo", *stored_patients("timeline.json")],
         "graphs": stored_patients("graph.json"),
+        "rerankers": list(RERANKERS),
         "missing": matcher_missing(),
         "summary_threshold": int(os.environ.get("SUMMARY_THRESHOLD_CHARACTERS") or 2000),
         "summary_provider": summary_provider(),
@@ -78,6 +81,7 @@ def run_matcher(
     request: dict[str, Any],
     technique: str | None = None,
     summary_threshold: int | None = None,
+    reranker: str | None = None,
 ) -> dict[str, Any]:
     """A tool by the matcher's own code: `explain` is `match_journey` with the steps of the
     match, `get_source` is that tool."""
@@ -90,6 +94,11 @@ def run_matcher(
         if technique not in CATALOG["models"]:
             raise ValueError("Unknown semantic technique")
         environment["SEMANTIC_MODEL"] = technique
+    if reranker is not None:
+        environment["RERANK_MODEL"] = reranker
+        environment["RERANK_TIMEOUT_MS"] = str(RERANK_TIMEOUT * 1000)
+    # with a reranker: the match, then the passes of "Test each history event"
+    timeout = MATCH_TIMEOUT if reranker is None else 3 * RERANK_TIMEOUT
     try:
         done = subprocess.run(
             ["node", "src/main.ts", command],
@@ -99,10 +108,10 @@ def run_matcher(
             capture_output=True,
             text=True,
             encoding="utf-8",
-            timeout=MATCH_TIMEOUT,
+            timeout=timeout,
         )
     except subprocess.TimeoutExpired as error:
-        raise RuntimeError(f"The matcher did not answer within {MATCH_TIMEOUT} s") from error
+        raise RuntimeError(f"The matcher did not answer within {timeout} s") from error
     try:
         answer: dict[str, Any] = json.loads(done.stdout)
         return answer
@@ -188,9 +197,19 @@ def match(body: dict[str, Any]) -> dict[str, Any]:
             technique not in CATALOG["models"] or request.get("algorithm") != "ai_summary"
         ):
             raise ValueError("Invalid semantic technique")
+        reranker = body.get("reranker")
+        if reranker is not None and (
+            reranker not in RERANKERS or request.get("algorithm") != "graph_keyword_rerank"
+        ):
+            raise ValueError("Invalid reranker")
         if request.get("algorithm") == "ai_summary" and encoder_state()["status"] != "running":
             raise RuntimeError("The AI approach needs the encoder: start it under Index › AI")
-        result = run_matcher("explain", request, technique, body.get("summary_threshold"))
+        if (
+            request.get("algorithm") == "graph_keyword_rerank"
+            and encoder_state()["status"] != "running"
+        ):
+            raise RuntimeError("The reranker runs in the encoder: start it under Index › AI")
+        result = run_matcher("explain", request, technique, body.get("summary_threshold"), reranker)
     return {**result, "seconds": round(time.monotonic() - started, 2)}
 
 

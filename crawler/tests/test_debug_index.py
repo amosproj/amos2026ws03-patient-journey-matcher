@@ -283,6 +283,29 @@ def test_match_rejects_invalid_summary_threshold(module, monkeypatch, threshold)
         matching.match({"request": {"algorithm": "keyword"}, "summary_threshold": threshold})
 
 
+def test_match_gives_the_rerank_screen_its_reranker(module, monkeypatch):
+    matching = part("matching")
+    monkeypatch.setattr(matching, "matcher_environment", lambda: {"PATH": "/bin"})
+    monkeypatch.setattr(matching, "encoder_state", lambda: {"status": "running"})
+    run = Mock(return_value=SimpleNamespace(stdout='{"answer": {}}', returncode=0))
+    monkeypatch.setattr(matching.subprocess, "run", run)
+    request = {"journey": {"patient_id": "demo"}, "algorithm": "graph_keyword_rerank"}
+    matching.match({"request": request, "reranker": "qwen-4b"})
+    assert run.call_args.kwargs["env"]["RERANK_MODEL"] == "qwen-4b"
+    # minutes without a GPU: the screen waits longer than an MCP client would
+    assert run.call_args.kwargs["env"]["RERANK_TIMEOUT_MS"] == "300000"
+    assert run.call_args.kwargs["timeout"] > matching.RERANK_TIMEOUT
+    for body in (
+        {"request": request, "reranker": "other"},
+        {"request": {**request, "algorithm": "keyword"}, "reranker": "qwen-4b"},
+    ):
+        with pytest.raises(ValueError, match="Invalid reranker"):
+            matching.match(body)
+    monkeypatch.setattr(matching, "encoder_state", lambda: {"status": "stopped"})
+    with pytest.raises(RuntimeError, match="start it under Index"):
+        matching.match({"request": request, "reranker": "qwen-4b"})
+
+
 def test_mcp_matches_use_server_configuration(module, monkeypatch):
     matching = part("matching")
     call = Mock(return_value={"answer": {}})
