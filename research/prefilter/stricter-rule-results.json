@@ -101,12 +101,24 @@
   "share": 0.005853214010327827,
   "by_source": {
    "arxiv": 3136,
+   "zenodo": 397,
    "pubmed": 888,
    "youtube": 62,
-   "zenodo": 397,
    "podcast": 26
   },
-  "papers_only": 4421
+  "papers_only": 4421,
+  "qwen4_alone": {
+   "drops": 5053,
+   "share": 0.006559390196093703,
+   "by_source": {
+    "zenodo": 426,
+    "arxiv": 2916,
+    "pubmed": 1623,
+    "youtube": 65,
+    "podcast": 23
+   },
+   "also_dropped_by_the_rule": 3767
+  }
  },
  "new_sample": {
   "drawn_from": "the rule's drops that are neither in the labels nor in the 300 checked drops",
@@ -162,7 +174,8 @@
     "of": 17,
     "keep_again": 6
    }
-  }
+  },
+  "also_dropped_by_qwen4_alone": 254
  },
  "control": {
   "documents": "the 17 checked drops with a summary that the first check of 6 December labeled keep",
