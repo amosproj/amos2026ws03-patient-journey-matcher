@@ -2,7 +2,7 @@
 
 Can cheap rules or a small classifier drop documents that help no patient, before they are indexed? We tested both on the VM's `documents` table (612,527 documents, 28 November 2026). #117 then tested larger local models on the GPU VM ([GPU models](#gpu-models-117)).
 
-**Result: no.** No approach meets both bars at once. The only safe rule drops 0.04% of the table. Every rule that drops 2% or more also drops many documents that could help a patient. The classifier finds no safe cut-off at all, and a small local LLM, as we ran it, is far too slow for the whole table. Open decision models such as Kev are fast enough, but on a first sample they are not safe either. On the GPU, speed is no longer the problem: the whole table takes about 1.5 hours. But the best setup still drops about 10% documents that should be kept, ten times the bar. So we recommend dropping nothing automatically. The `erratum` rule would be the only safe candidate.
+**Result: no.** No approach meets both bars at once. The only safe rule drops 0.04% of the table. Every rule that drops 2% or more also drops many documents that could help a patient. The classifier finds no safe cut-off at all, and a small local LLM, as we ran it, is far too slow for the whole table. Open decision models such as Kev are fast enough, but on a first sample they are not safe either. On the GPU (#117), speed is no longer the problem: the whole table takes about 1.5 hours. But in the best setup, 10% of the dropped documents should have been kept, ten times the bar. So we recommend dropping nothing automatically. The `erratum` rule would be the only safe candidate.
 
 ## Question and success criteria
 
@@ -130,85 +130,63 @@ Redundant documents fit a decision model better, since "are these two documents 
 
 ## GPU models (#117)
 
-#117 asked whether the GPU VM makes a safe pre-filter possible. It ran on 6 December 2026 on [the GPU VM](../Documentation/build-deploy/deployment.md#the-gpu-vm): an NVIDIA RTX PRO 6000 Blackwell with 96 GB, next to the production models, which use 10.7 GB and stayed on the GPU throughout. The `documents` table had grown to 770,346 documents. The bars are those of [#92](#question-and-success-criteria), except that speed is now judged on the GPU.
+#117 repeated the question on [the GPU VM](../Documentation/build-deploy/deployment.md#the-gpu-vm) (NVIDIA RTX PRO 6000 Blackwell, 96 GB) on 6 December 2026, next to the production models (10.7 GB), which stayed on the GPU throughout. The table had grown to 770,346 documents. The bars are those of [#92](#question-and-success-criteria); speed is judged on the GPU.
 
-### Who labels and who learns
-
-- **The labels** are the 1,317 of #92 (847 keep, 470 unhelpful), proposed by LLMs (Claude Opus 5.5 and Codex) under the guide. A person checked 2 of them.
-- **BiomedBERT**, a 110M encoder pre-trained on PubMed, is **trained on these labels**: it learns to label like them. Its scores on the labels come from 5 folds, each scored by a model that did not see it.
-- **The Qwen3 models are not trained.** Each reads the guide as a prompt and gives the probability of unhelpful from the probabilities of its two possible answers, KEEP and DROP, in one pass and without generating text. This is the readout that makes [decision models](#open-decision-models) such as Jev fast. We compare their scores with the labels.
-
-So every number on the labels measures agreement with LLM labels, not with a person.
-
-The open decision models themselves (Kev and others) were not run again: #92 had already found them not safe, and Kev's model card warns about medical text. Their results are [above](#open-decision-models); Kev was measured only on 40 documents, on a Mac.
+**Labels and models.** The 1,317 labels of #92 (847 keep, 470 unhelpful) were proposed by LLMs (Claude Opus 5.5 and Codex); a person checked 2. BiomedBERT, a 110M encoder pre-trained on PubMed, is fine-tuned on them, so it learns to label like them; its scores come from 5 folds, each scored by a model that did not see it. The Qwen3 models are not trained: they read the guide as a prompt and give the probability of DROP against KEEP in one pass, without generating text. That readout is what makes [decision models](#open-decision-models) such as Jev fast. So every number on the labels measures agreement with LLM labels, not with a person. Kev and the other open decision models were not run again: #92 found them not safe, and Kev's model card warns about medical text.
 
 ### Models on the labels
 
-| Model | Kind | AUC | Labeled drops before the 2nd labeled keep | Documents per second |
-|---|---|---|---|---|
-| Qwen3-4B | zero-shot | 0.82 | 42 | 139 |
-| Qwen3-8B | zero-shot | 0.89 | 51 | 79 |
-| Qwen3-30B-A3B-Instruct-2507, FP8 | zero-shot, mixture of experts | 0.92 | 27 | 198 |
-| BiomedBERT | fine-tuned on the labels | 0.94 | 53 | 1,415 |
-| BiomedBERT and Qwen3-30B-A3B, both must agree | combination | | 116 (1 keep, 0.9%) | 198 (the slower model) |
+A model drops a document when it rates it unhelpful with probability 0.5 or more; the combination drops only when both models pass their own cut-off. AUC is the chance that a random unhelpful document scores above a random keep one (0.5 is guessing, 1 is perfect). Precision, the safety side, is the share of drops that are unhelpful. Recall, the usefulness side, is the share of the 470 unhelpful documents that are dropped. Always answering keep is 64% accurate.
 
-The zero-shot rows use a second version of the prompt. The first version left the guide's exception for lab work about a drug patients take to one example row, and the models dropped exactly those studies; stating it in the definition raised every model's AUC a little (Qwen3-30B-A3B: 0.905 to 0.918). No single model has a safe cut-off: each reaches its 2nd labeled keep within its 53 surest drops, so none gets to 100 drops at 1%. Only the combination passes the cut-off rule of #92 on the labels. That pass is optimistic: the prompt, the pair of models and the cut-off were all chosen on these same labels.
+| Model | Kind | AUC | Accuracy | Precision | Recall | Keep dropped | Documents per second |
+|---|---|---|---|---|---|---|---|
+| Qwen3-4B | zero-shot | 0.82 | 72% | 86% | 27% | 20 of 145 | 139 |
+| Qwen3-8B | zero-shot | 0.89 | 67% | 97% | 8% | 1 of 39 | 79 |
+| Qwen3-30B-A3B-Instruct-2507, FP8 | zero-shot, mixture of experts | 0.92 | 81% | 84% | 59% | 54 of 333 | 198 |
+| BiomedBERT | fine-tuned on the labels | 0.94 | 87% | 82% | 82% | 84 of 468 | 1,415 |
+| BiomedBERT and Qwen3-30B-A3B | both must agree | | 73% | 99% | 25% | 1 of 116 | 198 |
 
-**How accurate they are.** AUC is the chance that a model scores a random unhelpful document above a random keep document: 0.5 is guessing, 1 is perfect. The table below counts what each model gets right when it drops every document it rates more likely unhelpful than not (probability 0.5 or more); the combination uses its own cut-off. Precision is the safety side: of the dropped documents, the share that are unhelpful. Recall is the usefulness side: of the 470 unhelpful documents, the share that are dropped. Always answering keep is right for 64% of the labels.
-
-| Model | Accuracy | Precision | Recall | Labeled keep dropped |
-|---|---|---|---|---|
-| Qwen3-4B | 72% | 86% | 27% | 20 of 145 drops |
-| Qwen3-8B | 67% | 97% | 8% | 1 of 39 drops |
-| Qwen3-30B-A3B | 81% | 84% | 59% | 54 of 333 drops |
-| BiomedBERT | 87% | 82% | 82% | 84 of 468 drops |
-| Combination | 73% | 99% | 25% | 1 of 116 drops |
-
-BiomedBERT is the most accurate, but on its own it drops 84 keep documents. The combination trades recall for precision: it catches only a quarter of the unhelpful documents but drops almost no keep on the labels. On the whole table its precision is lower: 90% (270 of 300 checked drops, [below](#check-of-300-drops)).
+- The Qwen3 rows use a second prompt, which states the guide's exception in the definition: lab work about a drug patients take is keep. With the first prompt the models dropped exactly those studies (Qwen3-30B-A3B: AUC 0.905 instead of 0.918).
+- No single model passes the cut-off rule of #92 (at least 100 drops, at most 1% keep): each reaches its 2nd labeled keep within its 53 surest drops. Only the combination passes, and optimistically, since the prompt, the model pair and the cut-off were all chosen on these labels.
 
 ### Whole table
 
 | | Qwen3-30B-A3B | BiomedBERT |
 |---|---|---|
-| Time for 770,346 documents | about 88 minutes (147 per second) | 11 minutes (1,197 per second) |
-| GPU memory | about 58 GB (capped share; 68 GB on the GPU with the production models) | 4.7 GB |
+| Time for 770,346 documents | 88 minutes (147 per second) | 11 minutes (1,197 per second) |
+| GPU memory | about 58 GB | 4.7 GB |
 
-Both together take about 1.5 hours, so a nightly pass, or one pass per crawl over new documents only, fits easily.
-
-At the combination's cut-off, 18,712 documents are dropped (2.4% of the table): 12,415 from PubMed (1.9% of PubMed), 5,293 from arXiv (14.4%), 791 from Zenodo, 132 from YouTube and 81 podcast episodes. 2,942 of them have no summary. The share meets the usefulness bar.
+Together about 1.5 hours, so a nightly pass, or one per crawl over new documents, fits easily. The combination drops 18,712 documents (2.4%), which meets the usefulness bar: 12,415 from PubMed (1.9% of PubMed), 5,293 from arXiv (14.4%), 791 from Zenodo, 132 from YouTube and 81 podcast episodes; 2,942 have no summary.
 
 ### Check of 300 drops
 
-300 random drops, excluding every labeled document, were labeled blind: without the models' scores, by Claude Opus 5.5 agents with the guide, as in #92. **No person has checked them.** They are in [`prefilter/labels.json`](prefilter/labels.json) as set `drops-gpu-combined`.
+300 random drops, excluding every labeled document, were labeled blind (without the scores) by Claude Opus 5.5 agents with the guide, as in #92. **No person checked them.** They are in [`prefilter/labels.json`](prefilter/labels.json) as set `drops-gpu-combined`.
 
 | | Checked | Labeled keep |
 |---|---|---|
 | All drops | 300 | **30 (10%; 95% upper bound 13%)** |
 | PubMed | 203 | 27 |
 | arXiv | 83 | 1 |
-| Zenodo | 13 | 1 |
-| YouTube | 1 | 1 |
+| Zenodo and YouTube | 14 | 2 |
 | Without summary | 49 | 13 |
 
-**The combination is not safe: 10% wrong drops against a bar of about 1%.** A stricter cut-off does not help; even the 25 drops both models are surest of hold 2 keep. The wrong drops are the cases #92 found hard: editorials with a usable topic, and lab or animal work about a disease or drug that patients have. The models see the topic, not whether a patient could use it.
-
-arXiv is the exception: 1 keep in 83 drops. That is too few checked documents to show the 1% bar, which needs 300.
+**Not safe: 10% wrong drops against a bar of about 1%.** Precision on the table is 90%, not the 99% measured on the labels. A stricter cut-off does not help: even the 25 surest drops hold 2 keep. The wrong drops are the cases #92 found hard: editorials with a usable topic, and lab or animal work about a disease or drug patients have. arXiv looks better (1 keep in 83), but 83 checked documents cannot show the bar.
 
 ### Disease areas, for next sprint
 
-The same Qwen3-30B-A3B can tag a document with a disease area. Asked for the ICD-10 chapter of 300 PubMed papers, its first answer was right for 74% and the right chapter was among its top three for 83%, at 146 documents per second. The reference is the chapter of each paper's major MeSH disease terms, through the matcher's ICD-10 to MeSH map, so it covers only papers with one of those terms. 134 of the 300 are about neoplasms.
+Asked for the ICD-10 chapter of 300 PubMed papers, Qwen3-30B-A3B named the right chapter first for 74% and within its top three for 83%, at 146 documents per second. The reference is the chapter of each paper's major MeSH disease terms, through the matcher's ICD-10 to MeSH map; 134 of the 300 are about neoplasms.
 
 ### Recommendation
 
-- **Do not drop documents automatically.** On the GPU, speed and cost no longer stand in the way, but no model or combination is safe.
-- **If the team wants a filter anyway**, the [reviewed drop list](#proposal-not-adopted-a-reviewed-drop-list) is the way: the combination proposes, a person decides. The proposals hold about 90% unhelpful documents, so review would be quick, but about 18,700 documents is still a lot to review.
-- **Worth a next look:** arXiv alone, with a person-checked sample of 300 arXiv drops, and the disease-area tags for the diagnosis-based repositories.
+- **Drop nothing automatically.** Speed and cost no longer stand in the way, but no model or combination is safe.
+- **A filter, if wanted, needs a person:** the combination proposes and a person decides, as in the [reviewed drop list](#proposal-not-adopted-a-reviewed-drop-list). About 90% of its 18,712 proposals are unhelpful.
+- **Next:** a person-checked sample of 300 arXiv drops, and the disease-area tags for the diagnosis-based repositories.
 
 ### Limitations of #117
 
-- **The check of the drops is an LLM check.** The same kind of LLM made the training labels, so BiomedBERT may share its blind spots, and wrong drops that both miss stay unseen. A person check would hardly change the result: it would have to overturn 29 of the 30 keep labels to reach the bar (at most 1 in 300).
-- **The table grew** from 612,527 to 770,346 documents since #92; the labels were drawn from the older table.
-- **One document was too long** for the 3,072-token context of the Qwen run. The whole-table pass stopped there and was resumed with shortened summaries for such documents; the labeled runs had none.
+- **The 300 drops were checked by an LLM**, the same kind that made the training labels, so blind spots they share stay unseen. A person would have to overturn 29 of the 30 keep labels to reach the bar.
+- **The labels come from the older table** of 612,527 documents.
+- **One document exceeded the 3,072-token context** of the Qwen run, which stopped the whole-table pass; it was resumed with shortened summaries for such documents. The labeled runs had none.
 
 ## Limitations
 
