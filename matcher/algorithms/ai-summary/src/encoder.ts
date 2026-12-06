@@ -5,7 +5,7 @@ import catalog from "../models.json" with { type: "json" };
 /** The encoders, shared with their worker (scripts/semantic.py): a new one is an entry there. */
 const models = catalog.encoders.models;
 export type Model = keyof typeof models;
-const instruction =
+export const instruction =
   "Given a patient's current medical situation and history, retrieve resources relevant to the current situation.";
 /** The start of a text that is sent: several times what the encoder reads of it (`maxTokens`). */
 const MAX_CHARACTERS = 20_000;
@@ -72,31 +72,41 @@ export interface Encoder {
   ): Promise<number[][]>;
 }
 
-export function createEncoder(
+// the worker refuses longer texts and half character pairs
+export const cut = (text: string) =>
+  text.slice(0, MAX_CHARACTERS).toWellFormed();
+
+/** Posts JSON to the worker's `path` and resolves its answer; loopback hosts only. */
+export function createWorkerPost(
+  path: string,
+  unavailable: string,
   url = process.env.SEMANTIC_URL || "http://127.0.0.1:8766",
-): Encoder {
-  const endpoint = new URL("/encode", url);
+) {
+  const endpoint = new URL(path, url);
   if (!["127.0.0.1", "localhost", "[::1]"].includes(endpoint.hostname)) {
     throw new Error("SEMANTIC_URL must use a loopback host");
   }
+  return async (body: object, timeoutMs: number): Promise<unknown> => {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      redirect: "error",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (!response.ok) throw new Error(unavailable);
+    return response.json();
+  };
+}
+
+export function createEncoder(url?: string): Encoder {
+  const post = createWorkerPost("/encode", "Semantic encoder unavailable", url);
   return {
     async encode(model, mode, texts) {
-      const response = await fetch(endpoint, {
-        method: "POST",
-        redirect: "error",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...configuration(model),
-          mode,
-          // The worker refuses a longer text, and one with half a character pair after the cut.
-          texts: texts.map((text) =>
-            text.slice(0, MAX_CHARACTERS).toWellFormed(),
-          ),
-        }),
-        signal: AbortSignal.timeout(mode === "document" ? 180_000 : 45_000),
-      });
-      if (!response.ok) throw new Error("Semantic encoder unavailable");
-      const data = (await response.json()) as { vectors?: unknown };
+      const data = (await post(
+        { ...configuration(model), mode, texts: texts.map(cut) },
+        mode === "document" ? 180_000 : 45_000,
+      )) as { vectors?: unknown };
       if (
         !Array.isArray(data.vectors) ||
         data.vectors.length !== texts.length
