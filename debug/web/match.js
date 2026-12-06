@@ -42,7 +42,9 @@ function mtRenderSide() {
   const summary = mt.meta?.summary;
   $("#mt-summary-state").textContent = mt.meta?.summary_provider === "gemini"
     ? "Summaries by the Gemini API"
-    : summary?.loaded && summary.model && summary.device
+    : mt.meta?.summary_provider === "none"
+      ? "No summaries: SUMMARY_PROVIDER=none, results keep their abstracts"
+      : summary?.loaded && summary.model && summary.device
       ? `Gemma ready · ${summary.model} · ${summary.device}`
       : "Gemma readiness unconfirmed. Use the URL from the latest make debug-ai command.";
   for (const input of document.querySelectorAll("#mt-tuning input")) input.disabled = viaMcp;

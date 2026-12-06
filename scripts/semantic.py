@@ -590,7 +590,8 @@ def interrupt(*_):
 
 
 def local_summaries(environment):
-    """Whether the matcher asks this worker for its summaries, not the Gemini API."""
+    """Whether the matcher asks this worker for its summaries: not with the Gemini API, and not
+    with `none`, which loads no summary model."""
     return (environment.get("SUMMARY_PROVIDER") or "local") == "local"
 
 

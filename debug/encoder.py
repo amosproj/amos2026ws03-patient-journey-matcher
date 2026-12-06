@@ -81,7 +81,8 @@ def device_in_use(health: dict[str, Any] | None, requested: str) -> str:
 
 
 def summary_provider() -> str:
-    """Who writes the matcher's summaries: the encoder (`local`) or the Gemini API."""
+    """Who writes the matcher's summaries: the encoder (`local`), the Gemini API, or no one
+    (`none`: no summary model is loaded)."""
     return os.environ.get("SUMMARY_PROVIDER") or "local"
 
 

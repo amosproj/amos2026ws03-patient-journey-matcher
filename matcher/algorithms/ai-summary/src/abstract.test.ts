@@ -58,6 +58,10 @@ test("is only there with the address of a worker, or with Gemini", () => {
   vi.stubEnv("SUMMARY_URL", "");
   vi.stubEnv("SUMMARY_PROVIDER", "gemini");
   expect(createAbstractGenerator()).toBeDefined();
+  // none: no summary model at all, also beside a worker
+  vi.stubEnv("SUMMARY_PROVIDER", "none");
+  vi.stubEnv("SEMANTIC_URL", "http://127.0.0.1:8766");
+  expect(createAbstractGenerator()).toBeUndefined();
   vi.stubEnv("SUMMARY_PROVIDER", "other");
   expect(() => createAbstractGenerator()).toThrow("SUMMARY_PROVIDER");
 });

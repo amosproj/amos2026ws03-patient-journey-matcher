@@ -685,6 +685,7 @@ def test_a_command_ends_when_its_encoder_ends(worker, programs, monkeypatch, com
         ("debug", "local", True),
         ("index", None, False),  # the index needs only the encoders
         ("start", "gemini", False),  # the Gemini API writes the summaries
+        ("debug", "none", False),  # no summaries, no summary model in memory
     ],
 )
 def test_gemma_is_loaded_only_where_it_writes_the_summaries(
