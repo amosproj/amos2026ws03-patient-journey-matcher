@@ -1,0 +1,203 @@
+{
+  "generated_at": "2026-12-06",
+  "issue": 117,
+  "test_sets": "the 1,317 labels, the 300 checked drops and the 300 papers of the ICD-10 chapter test of gpu-results.json",
+  "models": [
+    {
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+      "released": "2026-12-03",
+      "license": "Apache-2.0",
+      "how": "zero-shot, option probability, prompt 2, thinking off",
+      "runtime": "vLLM 0.35.0rc1.dev358+gb338d2085 (nightly), PyTorch 2.14.0 (CUDA 13.0), GPU VM",
+      "vllm_gpu_memory_share": 0.6,
+      "max_sequences_at_once": 512,
+      "peak_gpu_memory_gb_with_production": 68.6
+    },
+    {
+      "model": "gemini-decision-1",
+      "released": "2026-11-11",
+      "license": "closed, Gemini Decisions API (beta)",
+      "how": "one request per document: a yes-or-no question (noul) with the definition, exception and examples of prompt 2; a choice question over the 20 chapter names",
+      "requests": 1915,
+      "requests_at_once": 8,
+      "seconds": 54,
+      "input_tokens": 1463860,
+      "errors": 0,
+      "blocked": 0,
+      "usd_per_million_input_tokens": 0.1,
+      "input_tokens_per_document": {
+        "unhelpful_question": 788,
+        "chapter_question": 632
+      }
+    }
+  ],
+  "labeled_set": {
+    "rule": "drop if probability of unhelpful >= 0.5",
+    "Qwen/Qwen4-35B-A3B-FP8": {
+      "auc": 0.936,
+      "drops": 341,
+      "accuracy": 0.841,
+      "precision": 0.883,
+      "recall": 0.64,
+      "keep_dropped": 40,
+      "safe_cut_on_labels": 0.9999,
+      "labeled_drops_at_safe_cut": 106,
+      "labeled_keep_at_safe_cut": 1,
+      "docs_per_s": 48.1
+    },
+    "gemini-decision-1": {
+      "auc": 0.921,
+      "drops": 787,
+      "accuracy": 0.73,
+      "precision": 0.573,
+      "recall": 0.96,
+      "keep_dropped": 336,
+      "safe_cut_on_labels": 0.9815,
+      "labeled_drops_at_safe_cut": 110,
+      "labeled_keep_at_safe_cut": 1,
+      "docs_per_s": 35.3
+    },
+    "combination_biomedbert_qwen4": {
+      "cuts": [
+        0.9466,
+        0.9047
+      ],
+      "labeled_drops": 133,
+      "labeled_keep_dropped": 1
+    },
+    "combination_biomedbert_qwen30b_qwen4": {
+      "cuts": [
+        0.8948,
+        0.6792,
+        0.6792
+      ],
+      "labeled_drops": 146,
+      "labeled_keep_dropped": 1
+    }
+  },
+  "checked_drops": {
+    "note": "the 300 checked drops of the #117 combination (30 labeled keep); a further model must also rate a drop at or above the cut-off",
+    "auc_keep_against_unhelpful": {
+      "Qwen/Qwen4-35B-A3B-FP8": 0.758,
+      "gemini-decision-1": 0.756
+    },
+    "qwen4": {
+      "0.5": {
+        "checked": 280,
+        "keep": 22,
+        "keep_share": 0.079,
+        "upper_bound_95": 0.11
+      },
+      "0.8": {
+        "checked": 263,
+        "keep": 17,
+        "keep_share": 0.065,
+        "upper_bound_95": 0.095
+      },
+      "0.9": {
+        "checked": 257,
+        "keep": 14,
+        "keep_share": 0.054,
+        "upper_bound_95": 0.084
+      },
+      "0.95": {
+        "checked": 250,
+        "keep": 13,
+        "keep_share": 0.052,
+        "upper_bound_95": 0.081
+      },
+      "0.99": {
+        "checked": 232,
+        "keep": 12,
+        "keep_share": 0.052,
+        "upper_bound_95": 0.082
+      }
+    },
+    "gemini_decision_1": {
+      "0.5": {
+        "checked": 299,
+        "keep": 30,
+        "keep_share": 0.1,
+        "upper_bound_95": 0.134
+      },
+      "0.8": {
+        "checked": 296,
+        "keep": 28,
+        "keep_share": 0.095,
+        "upper_bound_95": 0.127
+      },
+      "0.9": {
+        "checked": 282,
+        "keep": 19,
+        "keep_share": 0.067,
+        "upper_bound_95": 0.097
+      },
+      "0.95": {
+        "checked": 254,
+        "keep": 13,
+        "keep_share": 0.051,
+        "upper_bound_95": 0.08
+      },
+      "0.99": {
+        "checked": 87,
+        "keep": 4,
+        "keep_share": 0.046,
+        "upper_bound_95": 0.102
+      }
+    },
+    "both": {
+      "0.5": {
+        "checked": 279,
+        "keep": 22,
+        "keep_share": 0.079,
+        "upper_bound_95": 0.111
+      },
+      "0.8": {
+        "checked": 262,
+        "keep": 17,
+        "keep_share": 0.065,
+        "upper_bound_95": 0.096
+      },
+      "0.9": {
+        "checked": 253,
+        "keep": 13,
+        "keep_share": 0.051,
+        "upper_bound_95": 0.08
+      },
+      "0.95": {
+        "checked": 230,
+        "keep": 11,
+        "keep_share": 0.048,
+        "upper_bound_95": 0.078
+      },
+      "0.99": {
+        "checked": 83,
+        "keep": 4,
+        "keep_share": 0.048,
+        "upper_bound_95": 0.107
+      }
+    },
+    "qwen4_on_all_18712_drops": {
+      "0.5": 17413,
+      "0.8": 16648,
+      "0.9": 16260,
+      "0.95": 15833,
+      "0.99": 14827
+    },
+    "qwen4_docs_per_s": 45.6
+  },
+  "icd_chapter": {
+    "documents": 300,
+    "Qwen/Qwen4-35B-A3B-FP8": {
+      "top1": 0.887,
+      "top3": 0.933,
+      "docs_per_s": 61.394
+    },
+    "gemini-decision-1": {
+      "top1": 0.917,
+      "top3": 0.99,
+      "docs_per_s": 35.3
+    }
+  }
+}
