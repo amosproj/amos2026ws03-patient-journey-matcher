@@ -195,8 +195,15 @@ def test_a_rerank_score_is_p_yes_at_the_last_real_token_of_each_prompt(worker, m
     monkeypatch.setitem(sys.modules, "huggingface_hub", hub)
     monkeypatch.setattr(worker, "place", lambda model: model)
     monkeypatch.setattr(worker, "DEVICE", "cuda")
-    scores = worker.scores("qwen-4b", "a journey", ["it fits", "it fits and it fits"])
+    steps = []
+    scores = worker.scores("qwen-4b", "a journey", ["it fits", "it fits and it fits"], steps.append)
     assert scores == pytest.approx([1 / (1 + math.exp(-1)), 1 / (1 + math.exp(-2))])
+    assert steps == [0, 2]  # loaded, then one pass
+    # without cuda one document at a time, each a step
+    del steps[:]
+    monkeypatch.setattr(worker, "DEVICE", "cpu")
+    assert worker.scores("qwen-4b", "a journey", ["it fits", "it fits and it fits"], steps.append)
+    assert steps == [0, 1, 2]
 
 
 def fake_torch(cuda=False, mps=False, emptied=None):
@@ -271,6 +278,103 @@ def test_the_gpu_of_a_mac_gives_way_too_and_its_memory_is_given_back(worker, mon
     worker.free("mps")
     worker.free("cpu")
     assert emptied == [True, True]
+
+
+def rerank_body(worker, documents):
+    """What the matcher sends to /rerank: reranker.ts with the journey and the documents."""
+    pinned = worker.RERANKERS["qwen-4b"]
+    return {
+        "model": "qwen-4b",
+        "repository": pinned["repository"],
+        "revision": pinned["revision"],
+        "maxTokens": 512,
+        "instruction": worker.INSTRUCTION,
+        "query": "a journey",
+        "documents": list(documents),
+    }
+
+
+def test_health_tells_what_the_reranker_does_while_it_works(worker, monkeypatch):
+    clock = [100.0]
+    monkeypatch.setattr(worker.time, "monotonic", lambda: clock[0])
+    seen = []
+
+    def scores(name, query, documents, step):
+        seen.append(worker.worker_configuration()["work"])  # loading
+        clock[0] += 20
+        worker.LOADED[name] = "the reranker"
+        step(0)
+        for done in range(1, len(documents) + 1):
+            clock[0] += 5
+            step(done)
+            clock[0] += 1
+            seen.append(worker.worker_configuration()["work"])
+        return [0.5] * len(documents)
+
+    monkeypatch.setattr(worker, "scores", scores)
+    before = worker.worker_configuration()
+    assert (before["work"], before["requests"], before["loaded"]) == (None, 0, [])
+    assert worker.rerank(rerank_body(worker, ["one", "two"])) == {"scores": [0.5, 0.5]}
+    work = {"task": "rerank", "model": "qwen-4b", "number": 1, "total": 2}
+    assert seen == [
+        {**work, "loading": True, "done": 0, "seconds": 0.0}
+        | {"per_document": None, "step_seconds": None},
+        {**work, "loading": False, "done": 1, "seconds": 26.0}
+        | {"per_document": 5.0, "step_seconds": 1.0},
+        {**work, "loading": False, "done": 2, "seconds": 32.0}
+        | {"per_document": 5.5, "step_seconds": 1.0},
+    ]
+    # the pace of the last five documents
+    seen.clear()
+    assert worker.rerank(rerank_body(worker, ["text"] * 7))["scores"] == [0.5] * 7
+    assert seen[-1]["per_document"] == 6.0
+    after = worker.worker_configuration()
+    assert (after["work"], after["requests"], after["loaded"]) == (None, 2, ["qwen-4b"])
+
+
+def test_the_reranker_stops_between_documents_when_its_client_is_gone(worker, monkeypatch):
+    scored = []
+
+    def scores(name, query, documents, step):
+        step(0)
+        for done in range(1, len(documents) + 1):
+            scored.append(done)
+            step(done)
+        return [0.5] * len(documents)
+
+    monkeypatch.setattr(worker, "scores", scores)
+    with pytest.raises(worker.ClientGone):
+        worker.rerank(rerank_body(worker, ["one", "two", "three"]), lambda: len(scored) == 2)
+    assert scored == [1, 2]
+    assert not worker.LOCK.locked()
+    assert worker.worker_configuration()["work"] is None
+    # one that gave up while it waited for another request does not start
+    with pytest.raises(worker.ClientGone):
+        worker.rerank(rerank_body(worker, ["one"]), lambda: True)
+    assert scored == [1, 2]
+    # nothing is sent to a client that is gone
+    monkeypatch.setattr(worker, "hung_up", lambda connection: True)
+    data = json.dumps(rerank_body(worker, ["one"])).encode()
+    answered = []
+    handler = SimpleNamespace(
+        path="/rerank",
+        connection=None,
+        headers={"Content-Length": str(len(data))},
+        rfile=BytesIO(data),
+        send_error=lambda *answer: answered.append(answer),
+        send_response=answered.append,
+    )
+    worker.Handler.do_POST(handler)
+    assert answered == []
+
+
+def test_a_closed_connection_is_told_apart_from_a_waiting_client(worker):
+    client, server = socket.socketpair()
+    with client, server:
+        assert worker.hung_up(server) is False  # waits for its answer
+        client.close()
+        assert worker.hung_up(server) is True
+    assert worker.hung_up(server) is True  # closed here too
 
 
 def test_the_models_and_settings_are_those_of_the_matcher(worker):

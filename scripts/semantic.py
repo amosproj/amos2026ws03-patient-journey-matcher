@@ -35,6 +35,7 @@ import contextlib
 import gc
 import json
 import os
+import select
 import signal
 import socket
 import subprocess
@@ -87,6 +88,10 @@ RERANK_PREFIX = (
 RERANK_SUFFIX = "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
 LOCK = threading.Lock()
 LOADED = {}
+WORK = {}
+"""The model work that holds LOCK, for /health, which answers beside it."""
+REQUESTS = 0
+"""Model requests that got LOCK since the start; the number of each is in WORK."""
 DEVICES = ("auto", "cpu", "mps", "cuda")
 DEVICE = "auto"
 """Where the encoders run. `auto` becomes `cuda`, `mps` or `cpu` when the worker starts."""
@@ -204,12 +209,14 @@ def embed(name, texts):
     return vectors
 
 
-def scores(name, query, documents):
+def scores(name, query, documents, step=lambda done: None):
     """P(yes) of the reranker `name` for each document, with the query and each document cut to
-    their first MAX_TOKENS tokens."""
+    their first MAX_TOKENS tokens. `step` gets the number of documents done, 0 once the model is
+    loaded; it can stop the work by raising."""
     import torch
 
     tokenizer, model = load(name)
+    step(0)
 
     def ids(text):
         return tokenizer(text, add_special_tokens=False)["input_ids"]
@@ -240,10 +247,69 @@ def scores(name, query, documents):
             # last position only: all logits take ~300 MB per 1,000 tokens
             logits = model(**tokens, logits_to_keep=1).logits[:, -1, [no, yes]].float()
             result += torch.softmax(logits, dim=1)[:, 1].tolist()
+            step(len(result))
     return result
 
 
-def rerank(body):
+class ClientGone(Exception):
+    """The client closed its connection: no one waits for the answer."""
+
+
+def hung_up(connection):
+    """Whether the client closed `connection`. It sends nothing while it waits for the answer,
+    so a socket that can be read is at its end, or was reset."""
+    try:
+        readable, _, _ = select.select([connection], [], [], 0)
+        return bool(readable) and connection.recv(1, socket.MSG_PEEK) == b""
+    except (OSError, ValueError):
+        return True
+
+
+@contextlib.contextmanager
+def working(task, name, total):
+    """LOCK for the model work of one request, which /health reports while it runs."""
+    global REQUESTS
+    with LOCK:
+        REQUESTS += 1
+        now = time.monotonic()
+        WORK.update(
+            task=task,
+            model=name,
+            number=REQUESTS,
+            done=0,
+            total=total,
+            started=now,
+            moved=None,
+            laps=[],
+        )
+        try:
+            yield
+        finally:
+            WORK.clear()
+
+
+def work_state():
+    """WORK as /health shows it: its times in seconds, which a page on another clock can use."""
+    work = dict(WORK)
+    if not work:
+        return None
+    now, laps, moved = time.monotonic(), work["laps"], work["moved"]
+    return {
+        "task": work["task"],
+        "model": work["model"],
+        "number": work["number"],
+        "loading": work["model"] not in LOADED,
+        "done": work["done"],
+        "total": work["total"],
+        "seconds": round(now - work["started"], 2),
+        # of the last documents: the pace changes, as when the system swaps; and how long the one
+        # in work has taken so far
+        "per_document": round(sum(laps) / len(laps), 3) if laps else None,
+        "step_seconds": round(now - moved, 2) if moved is not None else None,
+    }
+
+
+def rerank(body, gone=lambda: False):
     name = body["model"]
     model = RERANKERS[name]
     query = body["query"]
@@ -261,8 +327,21 @@ def rerank(body):
         or not all(isinstance(text, str) and len(text) <= 500_000 for text in documents)
     ):
         raise ValueError("Invalid rerank request")
-    with LOCK:
-        return {"scores": scores(name, query, documents)}
+
+    def step(done):
+        now = time.monotonic()
+        if WORK["moved"] is not None and done > WORK["done"]:
+            lap = (now - WORK["moved"]) / (done - WORK["done"])
+            WORK["laps"] = [*WORK["laps"][-4:], lap]
+        WORK.update(done=done, moved=now)
+        # on cuda all documents go in one pass: only before it
+        if done < len(documents) and gone():
+            raise ClientGone
+
+    with working("rerank", name, len(documents)):
+        if gone():  # it waited for LOCK
+            raise ClientGone
+        return {"scores": scores(name, query, documents, step)}
 
 
 def encode(body):
@@ -287,7 +366,7 @@ def encode(body):
     # A query in the form the model was trained on, such as Qwen's with the task before it.
     if body["mode"] == "query" and "query" in model:
         texts = [model["query"].format(instruction=INSTRUCTION, text=text) for text in texts]
-    with LOCK:
+    with working("encode", name, len(texts)):
         return {"vectors": embed(name, texts)}
 
 
@@ -324,9 +403,11 @@ class Handler(BaseHTTPRequestHandler):
                     self.send_error(503, "The model wrote no valid summary")
                     return
             elif self.path == "/rerank":
-                answer = rerank(body)
+                answer = rerank(body, lambda: hung_up(self.connection))
             else:
                 answer = encode(body)
+        except ClientGone:
+            return
         except FileNotFoundError:
             # Before ValueError: huggingface-hub's error for a file it has not downloaded is both.
             flag = "--summaries" if self.path == "/summarize" else "--download"
@@ -366,6 +447,9 @@ def worker_configuration():
         "attention": "sdpa",
         "models": {name: [m["repository"], m["revision"]] for name, m in MODELS.items()},
         "rerankers": {name: [m["repository"], m["revision"]] for name, m in RERANKERS.items()},
+        "loaded": list(LOADED),
+        "requests": REQUESTS,
+        "work": work_state(),
         "summary": {
             "model": summary.MODEL,
             "repository": summary.REPOSITORY,
