@@ -277,6 +277,7 @@ function rrDraw(run) {
 
 function rrBusy(busy, run) {
   if (!busy) rrProgressStop();
+  rrEmpty(busy);
   $(".rerank-main").setAttribute("aria-busy", String(busy));
   $("#rr-run").disabled = busy;
   $("#rr-run").textContent = busy && run?.kind === "match" ? "Matching …" : "Match";
@@ -337,6 +338,12 @@ function rrRows() {
   return rows;
 }
 
+// Before the first match the screen is empty: nothing runs until Match is pressed.
+function rrEmpty(busy = false) {
+  $("#rr-empty").hidden = busy || Boolean(rr.result);
+  $("#rerank-view .table-wrap").hidden = !rr.result;
+}
+
 function rrRender() {
   const result = rr.result, answer = result?.answer, rerank = rrReranked();
   const rows = rr.rows = rrRows(), limit = rr.limit;
@@ -345,13 +352,11 @@ function rrRender() {
     card("Focus event", answer?.focus_event_id ?? "–", answer ? "" : "muted"),
     card("Reranker", rerank?.model ?? "–", rerank ? "" : "muted"),
     card("Candidates scored", rerank ? rerank.candidates.length : "–", rerank ? "" : "muted"),
-    rerank && card(`Moved into the top ${limit}`, count("in")),
-    rerank && card(`Moved out of the top ${limit}`, count("out")),
-    card(answer?.degraded ? "Results (degraded)" : "Results", answer ? answer.results.length : "–", answer?.degraded || result.error ? "bad" : ""),
     card("Took, incl. starting the matcher", `${result.seconds.toFixed(2)} s`, "muted"),
   ] : []).filter(Boolean));
   rrRenderNotice();
   if (!rows.some((row) => row.id === rr.selected)) rr.selected = rows.find((row) => rrMove(row, limit) === "in")?.id ?? rows[0]?.id ?? null;
+  rrEmpty();
   $("#rr-top").hidden = !rerank;
   if (rerank) {
     const labels = { in: `Moved into the top ${limit}`, out: `Moved out of the top ${limit}`, kept: `Stayed in the top ${limit}`, below: "Stayed below" };
