@@ -67,7 +67,8 @@ ENCODER: Encoder | None = None
 
 
 def encoder_device() -> str:
-    """The device an encoder is started with; `auto` takes an NVIDIA GPU if there is one."""
+    """The device an encoder is started with; `auto` takes an NVIDIA GPU, else the GPU of a Mac,
+    else the processor."""
     device = os.environ.get("SEMANTIC_DEVICE") or "auto"
     if device not in ("auto", "cpu", "mps", "cuda"):
         raise ValueError("SEMANTIC_DEVICE must be auto, cpu, mps or cuda")

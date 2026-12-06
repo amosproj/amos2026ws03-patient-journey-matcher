@@ -199,13 +199,29 @@ def test_a_rerank_score_is_p_yes_at_the_last_real_token_of_each_prompt(worker, m
     assert scores == pytest.approx([1 / (1 + math.exp(-1)), 1 / (1 + math.exp(-2))])
 
 
+def fake_torch(cuda=False, mps=False, emptied=None):
+    """PyTorch with an NVIDIA GPU, the GPU of a Mac, both or neither."""
+    return SimpleNamespace(
+        cuda=SimpleNamespace(is_available=lambda: cuda, get_device_name=lambda index: "A GPU"),
+        backends=SimpleNamespace(mps=SimpleNamespace(is_available=lambda: mps)),
+        mps=SimpleNamespace(empty_cache=lambda: emptied.append(True)),
+    )
+
+
 @pytest.mark.parametrize(
-    ("requested", "gpu", "device"),
-    [("auto", True, "cuda"), ("auto", False, "cpu"), ("cpu", True, "cpu"), ("mps", False, "mps")],
+    ("requested", "cuda", "mps", "device"),
+    [
+        ("auto", True, True, "cuda"),
+        ("auto", False, True, "mps"),
+        ("auto", False, False, "cpu"),
+        ("cpu", True, True, "cpu"),
+        ("mps", False, False, "mps"),
+    ],
 )
-def test_the_gpu_is_taken_unless_a_device_is_named(worker, monkeypatch, requested, gpu, device):
-    cuda = SimpleNamespace(is_available=lambda: gpu, get_device_name=lambda index: "A GPU")
-    monkeypatch.setitem(sys.modules, "torch", SimpleNamespace(cuda=cuda))
+def test_the_gpu_is_taken_unless_a_device_is_named(
+    worker, monkeypatch, requested, cuda, mps, device
+):
+    monkeypatch.setitem(sys.modules, "torch", fake_torch(cuda, mps))
     worker.choose_device(requested)
     health = worker.worker_configuration()
     assert (health["device"], health["gpu"]) == (device, "A GPU" if device == "cuda" else None)
@@ -222,8 +238,7 @@ def test_a_gpu_that_cannot_take_a_model_gives_way_to_the_processor(worker, monke
         def eval(self):
             return self
 
-    cuda = SimpleNamespace(is_available=lambda: True)
-    monkeypatch.setitem(sys.modules, "torch", SimpleNamespace(cuda=cuda))
+    monkeypatch.setitem(sys.modules, "torch", fake_torch(cuda=True))
     worker.choose_device("auto")
     worker.LOADED["qwen"] = "a model on the GPU"
     assert worker.place(Model()).device == "cpu"
@@ -233,6 +248,29 @@ def test_a_gpu_that_cannot_take_a_model_gives_way_to_the_processor(worker, monke
     worker.choose_device("cuda")
     with pytest.raises(RuntimeError, match="out of memory"):
         worker.place(Model())
+
+
+def test_the_gpu_of_a_mac_gives_way_too_and_its_memory_is_given_back(worker, monkeypatch):
+    class Model:
+        def to(self, device):
+            if device == "mps":
+                raise RuntimeError("MPS backend out of memory")
+            self.device = device
+            return self
+
+        def eval(self):
+            return self
+
+    emptied = []
+    monkeypatch.setitem(sys.modules, "torch", fake_torch(mps=True, emptied=emptied))
+    worker.choose_device("auto")
+    assert worker.DEVICE == "mps"
+    assert worker.place(Model()).device == "cpu"
+    assert emptied == [True]
+    # a model dropped for the next one leaves the cache of the GPU too
+    worker.free("mps")
+    worker.free("cpu")
+    assert emptied == [True, True]
 
 
 def test_the_models_and_settings_are_those_of_the_matcher(worker):

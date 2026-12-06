@@ -89,20 +89,36 @@ LOCK = threading.Lock()
 LOADED = {}
 DEVICES = ("auto", "cpu", "mps", "cuda")
 DEVICE = "auto"
-"""Where the encoders run. `auto` becomes `cuda` or `cpu` when the worker starts."""
+"""Where the encoders run. `auto` becomes `cuda`, `mps` or `cpu` when the worker starts."""
 AUTOMATIC = False
 """DEVICE was chosen here, not named: a GPU that cannot take a model gives way to the processor."""
 
 
 def choose_device(requested):
-    """Sets DEVICE: `requested`, or for `auto` an NVIDIA GPU if PyTorch can use one."""
+    """Sets DEVICE: `requested`, or for `auto` the GPU PyTorch can use, an NVIDIA one or that of
+    a Mac (mps), else the processor."""
     global DEVICE, AUTOMATIC
     AUTOMATIC = requested == "auto"
     if AUTOMATIC:
         import torch
 
-        requested = "cuda" if torch.cuda.is_available() else "cpu"
+        requested = (
+            "cuda"
+            if torch.cuda.is_available()
+            else "mps"
+            if torch.backends.mps.is_available()
+            else "cpu"
+        )
     DEVICE = requested
+
+
+def free(device):
+    """Gives back the memory of the models that were dropped; MPS keeps it cached otherwise."""
+    gc.collect()
+    if device == "mps":
+        import torch
+
+        torch.mps.empty_cache()
 
 
 def place(model):
@@ -116,21 +132,22 @@ def place(model):
             raise
         print(f"{DEVICE} cannot take the model: the encoders run on cpu.", flush=True)
         LOADED.clear()
-        gc.collect()
-        DEVICE = "cpu"
-        return model.to(DEVICE).eval()
+        gpu, DEVICE = DEVICE, "cpu"
+        model = model.to(DEVICE).eval()
+        free(gpu)
+        return model
 
 
 def load(name, download=False):
-    """The tokenizer and the model `name`, an encoder or a reranker. A GPU keeps every model it
-    loaded; without one, only one model is kept in memory."""
+    """The tokenizer and the model `name`, an encoder or a reranker. An NVIDIA GPU keeps every
+    model it loaded; elsewhere only one model is kept in memory."""
     from huggingface_hub import snapshot_download
     from transformers import AutoModel, AutoModelForCausalLM, AutoTokenizer
 
     if name not in LOADED:
         if DEVICE != "cuda":
             LOADED.clear()
-            gc.collect()
+            free(DEVICE)
         entry = MODELS.get(name) or RERANKERS[name]
         # Loaded from the folder of the pinned revision. Given the name of the repository,
         # transformers asks the hub about the model at every start, also with all files here.
@@ -515,7 +532,7 @@ def main():
     parser.add_argument(
         "--device",
         default=os.environ.get("SEMANTIC_DEVICE") or "auto",
-        help="auto (an NVIDIA GPU if there is one, else the processor), cpu, mps or cuda",
+        help="auto (an NVIDIA GPU, else the GPU of a Mac, else the processor), cpu, mps or cuda",
     )
     parser.add_argument("--port", type=int, default=8766)
     parser.add_argument(
@@ -558,7 +575,7 @@ def main():
         # Preparing weights must not keep an unused retrieval model beside Gemma in RAM.
         if DEVICE != "cuda":
             LOADED.clear()
-            gc.collect()
+            free(DEVICE)
         try:
             summarize.load()
         except OSError:
