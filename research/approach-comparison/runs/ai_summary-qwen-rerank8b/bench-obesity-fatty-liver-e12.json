@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:38908791",
+      "title": "Prevalence of obstructive sleep apnea in obese patients candidates for bariatric surgery and predictive questionnaires"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:26661105",
+      "title": "Laparoscopic Roux-en-Y Gastric Bypass Versus Laparoscopic Sleeve Gastrectomy to Treat Morbid Obesity-Related Comorbidities: a Systematic Review and Meta-analysis"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:39560894",
+      "title": "Metabolic-Associated Fatty Liver Disease and Weight Loss After Bariatric Surgery: A Systematic Review and Meta-Analysis"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:38813830",
+      "title": "Role of lifestyle and glucagon-like peptide-1 receptor agonists for weight loss in obesity, type 2 diabetes and steatotic liver diseases"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:33055387",
+      "title": "Change of respiratory functions, the STOP-Bang questionnaire, and Epworth sleepiness scale after bariatric surgery"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:28745245",
+      "title": "[Bariatric surgery: who, when and where?; an overview for the referring physician]"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:25381118",
+      "title": "Effect of Roux-en-Y gastric bypass on nonalcoholic fatty liver disease evaluated through NAFLD fibrosis score: a prospective study"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:23431426",
+      "title": "Bariatric surgery as potential treatment for nonalcoholic fatty liver disease: a future treatment by choice or by chance?"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:14555601",
+      "title": "The long-term results of gastric bypass on indexes of sleep apnea"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:34981313",
+      "title": "Bariatric Surgery in NAFLD"
+    }
+  ]
+}

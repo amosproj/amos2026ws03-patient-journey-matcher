@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:40834370",
+      "title": "Heart Failure With Reduced Ejection Fraction: Medical Management"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:39828108",
+      "title": "Sacubitril-valsartan in Cancer therapy-induced heart failure: A systematic review and meta-analysis of functional and hemodynamic parameters"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:34579775",
+      "title": "Rationale and design of the PRevention of cArdiac Dysfunction during Adjuvant breast cancer therapy (PRADA II) trial: a randomized, placebo-controlled, multicenter trial"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:27571284",
+      "title": "Cost-Effectiveness of Sacubitril-Valsartan in Patients With Heart Failure With Reduced Ejection Fraction"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:43071574",
+      "title": "Cardiorenal-Anaemia-Iron Deficiency Syndrome (CRAIDS) and the Progression of Cardiomyopathy With Mild or Without Heart Failure"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:37414918",
+      "title": "ACEI/ARB and beta-blocker therapies for preventing cardiotoxicity of antineoplastic agents in breast cancer: a systematic review and meta-analysis"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:31959034",
+      "title": "Changes in Cardiovascular Biomarkers With Breast Cancer Therapy and Associations With Cardiac Dysfunction"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:29771478",
+      "title": "The reverse remodeling response to sacubitril/valsartan therapy in heart failure with reduced ejection fraction"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:17950147",
+      "title": "Intravenous iron reduces NT-pro-brain natriuretic peptide in anemic patients with chronic heart failure and renal insufficiency"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:25410653",
+      "title": "Protective effects of spironolactone against anthracycline-induced cardiomyopathy"
+    }
+  ]
+}

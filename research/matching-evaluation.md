@@ -61,11 +61,12 @@ An older event stops counting when its phase is over and has no lasting effect, 
 
 ## Metrics
 
-The runner computes four numbers for every point and their mean over all points.
+The runner computes five numbers for every point and their mean over all points.
 
 | Metric | What it tells us |
 |---|---|
 | `ndcg_10` | Main score. Are the best sources at the top of the first 10? The grades 0, 1, 2, 3 count 0, 1, 3, 7; a score of 1 is perfect |
+| `ndcg_10_fixed` | The same score, divided by what ten sources of grade 3 would earn instead of by the best order of the graded sources. It does not change when more sources get a grade, so the comparison of the approaches uses it ([why](benchmarking-metrics.md#the-metric-we-use)) |
 | `precision_5` | Share of the first 5 places with grade 2 or 3, from 0 to 1. The "For you" section shows only a few cards |
 | `off_target_10` | Share of the returned first 10 with an explicit grade 0. Should be close to 0, because these confuse patients |
 | `judged_10` | Share of the returned first 10 that have a grade. Unjudged sources count as 0, so a low value means the scores are too low and we need to judge more |
@@ -88,7 +89,7 @@ On an indexed local database, run `make benchmark-graph` from the repository roo
    ```
 
 4. The runner lists the sources in the first 10 that have no grade yet ("Judge next"). Grade each one with the rules above and add it to `judgments.json`. If you are unsure, ask a second person.
-5. Run the evaluation again for all matchers, then compare the means.
+5. Run the evaluation again for all matchers, then compare the means. On benchmark v1, `pnpm compare` scores several matchers at once and tests their differences ([add a variant](approach-comparison.md#add-a-variant)).
 
 To grade many sources with an LLM, [`scripts/judge.py`](../scripts/judge.py) writes them into batches with the journey and the rules above, and merges the answers. The paths are read from the repository root:
 

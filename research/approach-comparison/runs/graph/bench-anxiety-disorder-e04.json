@@ -1,0 +1,25 @@
+{
+  "algorithm": "graph",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:39837398",
+      "title": "Desvenlafaxine with mindfulness-based cognitive therapy reduces Hamilton anxiety scores compared to escitalopram with mindfulness-based cognitive therapy in treatment-resistant generalized anxiety disorder"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:39352792",
+      "title": "A Proposed Algorithm for the Pharmacological Treatment of Generalized Anxiety Disorder in the Older Patient"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:40946318",
+      "title": "Integrative Systematic Review on Pharmacological, Psychotherapeutic, and Neurostimulatory Treatment Options in Treatment-Resistant Anxiety Disorders"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:41817039",
+      "title": "Clinical Potential of Mirtazapine in Anxiety and Trauma-Related Disorders: A Systematic Review and Meta-Analysis of Current Evidence"
+    }
+  ]
+}

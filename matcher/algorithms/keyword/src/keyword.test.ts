@@ -1,3 +1,4 @@
+import type { MatchOptions } from "@matcher/core";
 import {
   createTestDatabase,
   type TestDatabase,
@@ -17,6 +18,7 @@ import {
   test,
   vi,
 } from "vitest";
+import { type KeywordQuery, keywordTermEvidence } from "./evidence.ts";
 import { indexFullTexts } from "./full-texts.ts";
 import { createKeywordMatcher } from "./matcher.ts";
 import { indexMetadata } from "./metadata.ts";
@@ -659,6 +661,56 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
     expect(videos.map((hit) => hit.documentId)).toEqual(["youtube:a"]);
   });
 
+  test("filters by publication date, also with content type: a year counts if it overlaps, undated documents drop out", async () => {
+    await insert("pubmed:1", "Prostate cancer");
+    await insert("pubmed:2", "Prostate cancer screening");
+    await insert("pubmed:3", "Prostate cancer treatment");
+    await insert("youtube:a", "Prostate cancer explained", {
+      content_type: "video",
+      expires_at: FAR_AHEAD,
+    });
+    // pubmed:2 known only to the year, pubmed:3 undated
+    await pool.query(
+      `UPDATE documents SET published_at = v.published::date, published_precision = v.unit
+       FROM (VALUES ('pubmed:1', '2024-06-15', 'day'), ('pubmed:2', '2024-01-01', 'year'),
+                    ('youtube:a', '2024-06-20', 'day')) AS v(id, published, unit)
+       WHERE documents.id = v.id`,
+    );
+    await indexMetadata(pool);
+    const matcher = createKeywordMatcher(pool);
+    const state = { focus: event("Prostata"), context: [] };
+    const ids = async (options: Omit<MatchOptions, "limit">) =>
+      (await matcher.match(state, { limit: 10, ...options }))
+        .map((hit) => hit.documentId)
+        .sort();
+
+    expect(await ids({})).toEqual([
+      "pubmed:1",
+      "pubmed:2",
+      "pubmed:3",
+      "youtube:a",
+    ]);
+    expect(await ids({ publishedFrom: "2024-06-16" })).toEqual([
+      "pubmed:2",
+      "youtube:a",
+    ]);
+    expect(await ids({ publishedTo: "2024-06-15" })).toEqual([
+      "pubmed:1",
+      "pubmed:2",
+    ]);
+    expect(await ids({ publishedFrom: "2025-01-01" })).toEqual([]);
+    expect(
+      await ids({ contentTypes: ["video"], publishedTo: "2024-06-19" }),
+    ).toEqual([]);
+    expect(
+      await matcher.match(state, {
+        limit: 10,
+        contentTypes: ["video"],
+        publishedFrom: "2024-06-16",
+      }),
+    ).toMatchObject([{ documentId: "youtube:a", score: 1 }]);
+  });
+
   test("traces its settings, terms, rankings and candidates", async () => {
     await insert("pubmed:1", "Prostate cancer care", {
       full_text: ["https://example.org/1.xml"],
@@ -702,12 +754,15 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
     });
     expect(steps.get("terms")).toEqual({
       focus: ["olaparib"],
+      focusWeight: 2,
       generic: [],
       context: ["prostate cancer"],
       query: "olaparib olaparib prostate cancer",
       events: [
         {
           id: "Olaparib nach 3",
+          label: "Olaparib nach 3",
+          date: "2026-01-01",
           words: [
             { word: "olaparib", term: "olaparib" },
             { word: "nach", term: null },
@@ -716,6 +771,8 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
         },
         {
           id: "Prostatakarzinom",
+          label: "Prostatakarzinom",
+          date: "2026-01-01",
           words: [{ word: "prostatakarzinom", term: "prostate cancer" }],
         },
       ],
@@ -744,6 +801,17 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
     // BM25 of each index, positive; nothing from an index that did not return it.
     expect(first?.metadataBm25).toBeGreaterThan(0);
     expect(first?.fullTextBm25).toBeGreaterThan(0);
+    const query = steps.get("terms") as KeywordQuery;
+    const [drug, diagnosis] =
+      (await keywordTermEvidence(pool, "pubmed:1", query)) ?? [];
+    expect(drug).toMatchObject({ term: "olaparib", metadata: 0 });
+    expect(drug.fullText).toBeGreaterThan(0);
+    expect(diagnosis).toMatchObject({ term: "prostate cancer", metadata: 1 });
+    expect(diagnosis.fullText).toBeGreaterThan(0);
+    expect(await keywordTermEvidence(pool, "pubmed:2", query)).toEqual([
+      { term: "olaparib", metadata: 1, fullText: null },
+      { term: "prostate cancer", metadata: 0, fullText: null },
+    ]);
     // Without a full text, the metadata rank counts for it too.
     const second = candidates.find(({ id }) => id === "pubmed:2");
     expect(second).toMatchObject({ hasFullText: false, fullTextBm25: null });
@@ -752,6 +820,49 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
     expect(
       candidates.filter(({ score }) => score !== null).map(({ id }) => id),
     ).toEqual(hits.map((hit) => hit.documentId));
+  });
+
+  test("explains terms that contribute to BM25 even when only part of the term is present", async () => {
+    await insert("pubmed:1", "Olaparib for prostate", {
+      full_text: ["https://example.org/1.xml"],
+    });
+    await indexMetadata(pool);
+    await indexFullTexts(
+      pool,
+      fakeDownloader({
+        "https://example.org/1.xml": "Olaparib follow-up for prostate",
+      }),
+    );
+    const matcher = createKeywordMatcher(pool);
+    const state = {
+      focus: event("Olaparib"),
+      context: [event("Prostatakarzinom")],
+    };
+    const steps = new Map<string, unknown>();
+    const hits = await matcher.match(state, {
+      limit: 10,
+      trace: (step, data) => steps.set(step, data),
+    });
+    expect(hits).toMatchObject([
+      { documentId: "pubmed:1", score: 1, matchedTerms: ["olaparib"] },
+    ]);
+    expect(steps.get("candidates")).toMatchObject([
+      {
+        id: "pubmed:1",
+        metadataTerms: ["olaparib"],
+        fullTextTerms: ["olaparib"],
+      },
+    ]);
+
+    const evidence = await keywordTermEvidence(
+      pool,
+      "pubmed:1",
+      steps.get("terms") as KeywordQuery,
+    );
+    const partial = evidence?.find(({ term }) => term === "prostate cancer");
+    expect(partial?.metadata).toBeGreaterThan(0);
+    expect(partial?.fullText).toBeGreaterThan(0);
+    expect(await matcher.match(state, { limit: 10 })).toEqual(hits);
   });
 
   test("ranks by other constants when tuned, and refuses values out of range", async () => {

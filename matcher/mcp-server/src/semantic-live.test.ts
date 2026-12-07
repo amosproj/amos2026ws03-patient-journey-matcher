@@ -8,6 +8,7 @@ import { createDownloader } from "@matcher/download";
 import { expect, test } from "vitest";
 import { matchJourneyInputSchema } from "./contract.ts";
 import { createMatchService } from "./match.ts";
+import { explainSemantic } from "./semantic-explain.ts";
 
 test.skipIf(!process.env.SEMANTIC_SMOKE || !testDatabaseUrl())(
   "the managed indexer persists both real encoders and resumes incremental work",
@@ -111,27 +112,79 @@ test.skipIf(!process.env.SEMANTIC_SMOKE || !testDatabaseUrl())(
             }),
             createDocumentStore(database.pool),
           );
+          const request = {
+            algorithm: "ai_summary",
+            journey: {
+              patient_id: "synthetic",
+              events: [
+                {
+                  id: "e1",
+                  type: "followup",
+                  label: "Nachsorge nach Prostatektomie",
+                  date: "2026-01-01",
+                },
+              ],
+            },
+          };
           const result = await service.matchJourney(
-            matchJourneyInputSchema.parse({
-              algorithm: "ai_summary",
-              journey: {
-                patient_id: "synthetic",
-                events: [
-                  {
-                    id: "e1",
-                    type: "followup",
-                    label: "Nachsorge nach Prostatektomie",
-                    date: "2026-01-01",
-                  },
-                ],
-              },
-            }),
+            matchJourneyInputSchema.parse(request),
           );
           expect(result.degraded).toBe(false);
           expect(result.results.length).toBeGreaterThan(0);
           expect(
             result.results.every((r) => r.source_id !== "pubmed:empty"),
           ).toBe(true);
+          const target = result.results[0];
+          const inspection = await explainSemantic(database.pool, model, {
+            request,
+            source_id: target.source_id,
+          });
+          expect(inspection).toMatchObject({
+            kind: "inspection",
+            aligned: true,
+            model: { result: { rank: target.rank, score: target.score } },
+            events: [{ id: "e1", focus: true, change: expect.any(Number) }],
+            passages: expect.arrayContaining([
+              expect.objectContaining({
+                label: "Title",
+                inWindow: "full",
+                change: expect.any(Number),
+              }),
+            ]),
+            heatmap: [expect.arrayContaining([expect.any(Number)])],
+          });
+          expect(
+            await explainSemantic(database.pool, model, {
+              request,
+              source_id: target.source_id,
+              edits: [{ index: 0, remove: true }],
+            }),
+          ).toEqual({
+            error: "Keep at least one event at or before the journey date.",
+          });
+          expect(
+            await explainSemantic(database.pool, model, {
+              request,
+              source_id: target.source_id,
+              edits: [
+                {
+                  index: 0,
+                  label: "Hormontherapie",
+                  parameters: { context: "Knochengesundheit" },
+                },
+              ],
+            }),
+          ).toMatchObject({
+            kind: "comparison",
+            focus: "Hormontherapie",
+            rows: expect.arrayContaining([
+              expect.objectContaining({
+                id: target.source_id,
+                original: expect.objectContaining({ rank: target.rank }),
+                modifiedSimilarity: expect.any(Number),
+              }),
+            ]),
+          });
           console.log(
             configuration(model).repository +
               ": persisted vectors, repeat indexing, metadata update and matching passed",

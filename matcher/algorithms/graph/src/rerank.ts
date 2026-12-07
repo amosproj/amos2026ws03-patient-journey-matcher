@@ -52,6 +52,13 @@ const SEX_TAGS: Record<string, string> = {
   female: "mesh:D005260",
 };
 
+type TreatmentLink = {
+  treatment: string;
+  condition: string;
+  kind: "documented" | "source" | "planned" | "studied";
+  value: number;
+};
+
 /** All IDs the patient's own concepts go by, including his diagnoses and their forms. */
 function ownIds(query: GraphQuery): Set<string> {
   return new Set([
@@ -112,13 +119,12 @@ function rank(
   values: Values,
   terms: Terminology,
   diagnosisOnly: boolean,
-): {
-  score: number;
-  titleScore: number;
-  matchedTerms: string[];
-  explanation: string;
-} {
-  const contributions: { concept: QueryConcept; part: number }[] = [];
+) {
+  const contributions: {
+    concept: QueryConcept;
+    part: number;
+    inTitle: boolean;
+  }[] = [];
   // PubTator does not annotate procedures. Read the same curated concepts from the title
   // of each candidate, counting the stronger of title and indexed evidence once.
   const titleIds = new Set(terms.findConcepts(row.title).map(({ id }) => id));
@@ -137,11 +143,10 @@ function rank(
     query.histologies.some(({ conflicting }) => conflicting === id);
   let titleScore = 0;
   let mainTopic = 0;
-  const linked: string[] = [];
-  const exact: string[] = [];
-  const planned: string[] = [];
+  const links: TreatmentLink[] = [];
   const paperSubtypes = new Set<string>();
   let relation = 0;
+  let studiedBonus = 0;
   const studied =
     diagnosisOnly &&
     row.relations.find(
@@ -197,25 +202,37 @@ function rank(
                   diagnosis?.narrower?.includes(link.object) ||
                   diagnosis?.also?.includes(link.object),
               );
-        const pair = `${concept.name} → ${target?.name ?? paperDiagnosis}`;
         if (target?.narrower?.includes(link.object))
           paperSubtypes.add(paperDiagnosis);
-        if (!given.length) planned.push(pair);
-        else {
-          (concept.diagnoses ? exact : linked).push(pair);
-          relation += values.relation * worth * (concept.diagnoses ? 2 : 1);
-        }
+        const value = given.length
+          ? values.relation * worth * (concept.diagnoses ? 2 : 1)
+          : 0;
+        links.push({
+          treatment: concept.name,
+          condition: target?.name ?? paperDiagnosis,
+          kind: given.length
+            ? concept.diagnoses
+              ? "documented"
+              : "source"
+            : "planned",
+          value,
+        });
+        if (given.length) relation += value;
       }
     }
     if (inTitle) titleScore += worth * values.title;
     if (concept.role === "diagnosis") {
       mainTopic = Math.max(mainTopic, strength);
-      if (studied && concept.ids.includes(studied.object))
-        relation += values.relation * worth * strength;
+      if (studied && concept.ids.includes(studied.object)) {
+        const value = values.relation * worth * strength;
+        studiedBonus += value;
+        relation += value;
+      }
     }
     contributions.push({
       concept,
       part: worth * strength,
+      inTitle,
     });
   });
   // Each of the patient's profiles has rules for the papers on its disease (a paper on two of
@@ -265,24 +282,57 @@ function rank(
   const otherSex = otherSexOnly(row.mesh, query.sex);
   const topic =
     1 - values.mainTopic + values.mainTopic * Math.min(1, mainTopic);
-  const score =
-    (contributions.reduce((sum, term) => sum + term.part, 0) + relation) *
-    topic *
-    stage.factor *
-    (care ? values.stageFit : 1) *
-    (phase === undefined ? 1 : severity[phase]) *
-    (conflictingHistology ? severity.strong : 1) *
-    (lab ? values.research : 1) *
-    (otherSex ? values.population : 1) *
-    (foreign ? values.otherDisease : 1) *
-    (condition ? values.otherCondition : 1) *
-    (alternative ? values.otherTreatment : 1) *
-    formatFactor(row.publication_types ?? [], values.format);
+  const factors = [
+    { label: "Diagnosis as main topic", value: topic },
+    { label: "Disease state", value: stage.factor },
+    { label: "Care context", value: care ? values.stageFit : 1 },
+    {
+      label: "Phase of care",
+      value: phase === undefined ? 1 : severity[phase],
+    },
+    {
+      label: "Conflicting histology",
+      value: conflictingHistology ? severity.strong : 1,
+    },
+    { label: "Lab or animal research", value: lab ? values.research : 1 },
+    { label: "Population", value: otherSex ? values.population : 1 },
+    { label: "Other disease", value: foreign ? values.otherDisease : 1 },
+    { label: "Other condition", value: condition ? values.otherCondition : 1 },
+    {
+      label: "Alternative treatment",
+      value: alternative ? values.otherTreatment : 1,
+    },
+    {
+      label: "Publication type",
+      value: formatFactor(row.publication_types ?? [], values.format),
+    },
+  ];
+  const base =
+    contributions.reduce((sum, term) => sum + term.part, 0) + relation;
+  const score = factors.reduce((value, factor) => value * factor.value, base);
 
   const telling = contributions
     .filter(({ concept, part }) => part > 0 && concept.role !== "aspect")
     .sort((a, b) => b.part - a.part);
   const names = telling.slice(0, 4).map(({ concept }) => concept.name);
+  const pairs = (kind: TreatmentLink["kind"]) =>
+    links.flatMap((link) =>
+      link.kind === kind ? [`${link.treatment} → ${link.condition}`] : [],
+    );
+  const exact = pairs("documented");
+  const linked = pairs("source");
+  const planned = pairs("planned");
+  const studiedCondition =
+    studied && (terms.conceptOf(studied.object)?.name ?? studied.object);
+  if (studied && studiedCondition)
+    links.push({
+      treatment:
+        terms.conceptOf(studied.subject)?.name ??
+        "Treatment studied in this source",
+      condition: studiedCondition,
+      kind: "studied",
+      value: studiedBonus,
+    });
   const reasons = [
     names.length > 0
       ? `Matches ${names.join(", ")}.`
@@ -302,9 +352,7 @@ function rank(
     conflictingHistology
       ? "Studies a different histology from the patient's."
       : "",
-    studied
-      ? `Studies a treatment for ${terms.conceptOf(studied.object)?.name ?? studied.object}.`
-      : "",
+    studiedCondition ? `Studies a treatment for ${studiedCondition}.` : "",
     stage.fitting.length > 0
       ? `About the patient's disease state (${stage.fitting.join(", ").replaceAll("_", " ")}).`
       : "",
@@ -321,6 +369,10 @@ function rank(
   return {
     score,
     titleScore,
+    contributions,
+    relation,
+    links,
+    factors,
     matchedTerms: [
       ...new Set(
         contributions

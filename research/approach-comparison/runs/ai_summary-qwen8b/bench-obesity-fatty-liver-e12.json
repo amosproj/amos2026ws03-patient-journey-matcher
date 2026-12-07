@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:21365801",
+      "title": "[Bariatric surgery and sleep apnea syndrome]"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:38908791",
+      "title": "Prevalence of obstructive sleep apnea in obese patients candidates for bariatric surgery and predictive questionnaires"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:17728530",
+      "title": "Bariatric surgery in the treatment of obstructive sleep apnea in morbidly obese patients"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:20596790",
+      "title": "Does surgically induced weight loss improve daytime sleepiness?"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:30215551",
+      "title": "The Role of Weight Management in the Treatment of Adult Obstructive Sleep Apnea. An Official American Thoracic Society Clinical Practice Guideline"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:33055387",
+      "title": "Change of respiratory functions, the STOP-Bang questionnaire, and Epworth sleepiness scale after bariatric surgery"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:24871541",
+      "title": "STOP-Bang and the effect on patient outcome and length of hospital stay when patients are not using continuous positive airway pressure"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:43064954",
+      "title": "Weight-loss interventions in gastrointestinal and liver diseases: a narrative review of GLP-1 based therapies, bariatric surgery, and endoscopic approaches"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:19396070",
+      "title": "Best practice updates for pediatric/adolescent weight loss surgery"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:25386164",
+      "title": "Bariatric surgery and non-alcoholic Fatty liver disease: current and potential future treatments"
+    }
+  ]
+}

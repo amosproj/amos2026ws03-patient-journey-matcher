@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:28168303",
+      "title": "Pembrolizumab as first-line therapy for patients with PD-L1-positive advanced non-small cell lung cancer: a phase 1 trial"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:31446020",
+      "title": "Prognostic Impact and Risk Factors of Immune-Related Pneumonitis in Patients With Non-Small-Cell Lung Cancer Who Received Programmed Death 1 Inhibitors"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:28385353",
+      "title": "Single inhaler extrafine triple therapy versus long-acting muscarinic antagonist therapy for chronic obstructive pulmonary disease (TRINITY): a double-blind, parallel group, randomised controlled trial"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:27398650",
+      "title": "Pembrolizumab (Keytruda)"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:29145737",
+      "title": "Pembrolizumab as first-line therapy for metastatic non-small-cell lung cancer"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:30267842",
+      "title": "Pneumonitis in Non-Small Cell Lung Cancer Patients Receiving Immune Checkpoint Immunotherapy: Incidence and Risk Factors"
+    },
+    {
+      "rank": 7,
+      "source_id": "zenodo:10597720",
+      "title": "Pembrolizumab-induced Takutsubo's, Pneumonitis, and Hypophysitis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:28499515",
+      "title": "Incidence of Pneumonitis With Use of Programmed Death 1 and Programmed Death-Ligand 1 Inhibitors in Non-Small Cell Lung Cancer: A Systematic Review and Meta-Analysis of Trials"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:27540850",
+      "title": "Incidence of Programmed Cell Death 1 Inhibitor-Related Pneumonitis in Patients With Advanced Cancer: A Systematic Review and Meta-analysis"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:31436226",
+      "title": "Pembrolizumab for the treatment of nonsmall cell lung cancer: Current status and future directions"
+    }
+  ]
+}

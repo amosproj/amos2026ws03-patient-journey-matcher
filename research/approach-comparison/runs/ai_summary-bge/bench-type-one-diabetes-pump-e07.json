@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "zenodo:14202465",
+      "title": "Recurrent Diabetic Ketoacidosis in Adolescents with Type 1 Diabetes Mellitus"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:33318067",
+      "title": "Causes of diabetic ketoacidosis among adults with type 1 diabetes mellitus: insulin pump users and non-users"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:35196382",
+      "title": "Insulin Pump-related Inpatient Admissions in a National Sample of Youth With Type 1 Diabetes"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:43100916",
+      "title": "Case Report: Severe hypoxemia and bilateral pulmonary opacities during diabetic ketoacidosis in a young adult with type 1 diabetes"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:38700546",
+      "title": "Efficacy of automated insulin delivery in pregnant women with type 1 diabetes: a meta-analysis and trial sequential analysis of randomized controlled trials"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:39560155",
+      "title": "Immunotherapy-Induced Type 1 Diabetes Mellitus Causing Diabetic Ketoacidosis: A Case Report and Review of Current Guidelines"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:32449138",
+      "title": "Management of Diabetic Ketoacidosis in Children and Adolescents with Type 1 Diabetes Mellitus"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:40903851",
+      "title": "Early insulin degludec with continuous intravenous insulin infusion in the management of diabetic ketoacidosis: A randomized controlled trial"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:28568379",
+      "title": "Ketoacidosis at onset of type 1 diabetes is a predictor of long-term glycemic control"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:27532830",
+      "title": "Closed-Loop Insulin Delivery during Pregnancy in Women with Type 1 Diabetes"
+    }
+  ]
+}

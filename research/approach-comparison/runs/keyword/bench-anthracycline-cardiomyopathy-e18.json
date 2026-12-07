@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:29575435",
+      "title": "Implication of pulmonary hypertension in patients undergoing MitraClip therapy: results from the German transcatheter mitral valve interventions (TRAMI) registry"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:41229332",
+      "title": "Determinants of diuresis/natriuresis following ambulatory intravenous loop diuretics for worsening heart failure"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:30855999",
+      "title": "Sacubitril/Valsartan to Reduce Secondary Mitral Regurgitation"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:38721803",
+      "title": "Reduced congestion and improved response to a fluid/sodium challenge in chronic heart failure patients after initiation of sacubitril/valsartan: The NATRIUM-HF study"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:34751769",
+      "title": "Prognostic values of exercise echocardiography and cardiopulmonary exercise testing in patients with primary mitral regurgitation"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:33755653",
+      "title": "Vericiguat (Verquvo) for heart failure"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:23325017",
+      "title": "Patient selection criteria and midterm clinical outcome for MitraClip therapy in patients with severe mitral regurgitation and severe congestive heart failure"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:30741494",
+      "title": "Reduced loop diuretic use in patients taking sacubitril/valsartan compared with enalapril: the PARADIGM-HF trial"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:27056128",
+      "title": "Impact of percutaneous mitral valve repair using the MitraClip system on tricuspid regurgitation"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:30586756",
+      "title": "Angiotensin Receptor Neprilysin Inhibitor for Functional Mitral Regurgitation"
+    }
+  ]
+}

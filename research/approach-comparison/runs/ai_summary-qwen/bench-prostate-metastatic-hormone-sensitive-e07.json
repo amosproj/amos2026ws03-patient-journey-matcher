@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:38030379",
+      "title": "Darolutamide Added to Docetaxel Augments Antitumor Effect in Models of Prostate Cancer through Cell Cycle Arrest at the G1-S Transition"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:27417033",
+      "title": "Docetaxel for Metastatic Hormone-sensitive Prostate Cancer: Urgent Need to Minimize the Risk of Neutropenic Fever"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:35179323",
+      "title": "Darolutamide and Survival in Metastatic, Hormone-Sensitive Prostate Cancer"
+    },
+    {
+      "rank": 4,
+      "source_id": "zenodo:642140",
+      "title": "Phase II Study of Docetaxel with Radiation Therapy for Post Prostatectomy Rising PSA"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:37183160",
+      "title": "Re: Darolutamide plus Androgen-deprivation Therapy and Docetaxel in Metastatic Hormone-sensitive Prostate Cancer by Disease Volume and Risk Subgroups in the Phase III ARASENS Trial"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:26244877",
+      "title": "Chemohormonal Therapy in Metastatic Hormone-Sensitive Prostate Cancer"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:37542594",
+      "title": "Darolutamide: A Review in Metastatic Hormone-Sensitive Prostate Cancer"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:39279580",
+      "title": "Darolutamide in Combination With Androgen-Deprivation Therapy in Patients With Metastatic Hormone-Sensitive Prostate Cancer From the Phase III ARANOTE Trial"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:42232182",
+      "title": "The efficacy and safety of darolutamide combination therapy in advanced prostate cancer: a systematic review and meta-analysis of randomized controlled trials"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:9164195",
+      "title": "Phase II trial of docetaxel in patients with advanced or metastatic transitional-cell carcinoma"
+    }
+  ]
+}

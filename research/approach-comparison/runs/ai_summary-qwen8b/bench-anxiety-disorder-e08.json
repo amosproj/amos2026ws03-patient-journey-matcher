@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:42444842",
+      "title": "Changes in Anxiety Severity and Acceptability of Venlafaxine in Generalized Anxiety Disorder in the United States: Results From a Real-World Study"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:18050245",
+      "title": "Randomized placebo-controlled trial of escitalopram and venlafaxine XR in the treatment of generalized anxiety disorder"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:10865302",
+      "title": "Efficacy of venlafaxine extended-release capsules in nondepressed outpatients with generalized anxiety disorder: A 6-month randomized controlled trial"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:17414743",
+      "title": "Duloxetine as an SNRI treatment for generalized anxiety disorder: results from a placebo and active-controlled trial"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:18635722",
+      "title": "A non-inferiority comparison of duloxetine and venlafaxine in the treatment of adult patients with generalized anxiety disorder"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:16554525",
+      "title": "Bupropion-SR, sertraline, or venlafaxine-XR after failure of SSRIs for depression"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:15303242",
+      "title": "Efficacy of Venlafaxine ER in patients with social anxiety disorder: a double-blind, placebo-controlled, parallel-group comparison with paroxetine"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:11488362",
+      "title": "Efficacy of venlafaxine extended release in patients with major depressive disorder and comorbid generalized anxiety disorder"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:16533131",
+      "title": "Treatment of anxiety disorders with venlafaxine XR"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:14512125",
+      "title": "Venlafaxine: a 2003 update"
+    }
+  ]
+}

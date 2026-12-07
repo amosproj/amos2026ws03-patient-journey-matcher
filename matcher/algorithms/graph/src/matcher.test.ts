@@ -294,16 +294,38 @@ test("a guideline outranks a case report on the same concepts", async () => {
 
 test("PubTator3 linking the patient's drug to his diagnosis adds weight", async () => {
   const same = { [cancer]: 1, [olaparib]: 1 };
-  const hits = await rank([
-    { id: "mention", evidence: same },
-    {
-      id: "linked",
-      evidence: same,
-      relations: [{ subject: olaparib, predicate: "treats", object: cancer }],
-    },
-  ]);
+  const trace = vi.fn();
+  const hits = await rank(
+    [
+      { id: "mention", evidence: same },
+      {
+        id: "linked",
+        evidence: same,
+        relations: [{ subject: olaparib, predicate: "treats", object: cancer }],
+      },
+    ],
+    onOlaparib,
+    { trace },
+  );
   expect(order(hits)).toEqual(["linked", "mention"]);
   expect(hits[0].explanation).toContain("links the patient's drug");
+  expect(trace).toHaveBeenCalledWith(
+    "graph_hits",
+    expect.arrayContaining([
+      expect.objectContaining({
+        documentId: "linked",
+        links: [
+          {
+            treatment: "olaparib",
+            condition: "Prostatic Neoplasms",
+            kind: "source",
+            value: expect.any(Number),
+          },
+        ],
+      }),
+      expect.objectContaining({ documentId: "mention", links: [] }),
+    ]),
+  );
 });
 
 test("ties go to the older paper, then by ID", async () => {
@@ -356,17 +378,40 @@ test("without cancer, a paper about another disease ranks lower", async () => {
   expect(order(hits)).toEqual(["diabetes", "asthma"]);
 });
 
-test("tuning sets ranking constants within their range; the trace lists query and pool", async () => {
-  const steps: string[] = [];
-  const db = database([{ id: "a", evidence: { [cancer]: 1 } }]);
+test("tuning sets ranking constants within range; the trace includes how each graph hit scored", async () => {
+  const steps: [string, unknown][] = [];
+  const db = database([
+    {
+      id: "a",
+      evidence: { [cancer]: 1, [olaparib]: 0.4 },
+      mesh: { [cancer]: MESH_MAJOR },
+    },
+  ]);
   const matcher = createGraphMatcher(db);
   await matcher.match(onOlaparib, {
     limit: 1,
     tuning: { candidates: 50 },
-    trace: (step) => steps.push(step),
+    trace: (step, data) => steps.push([step, data]),
   });
-  expect(steps).toEqual(["query", "pool"]);
-  expect(db.query.mock.calls[0][1]?.at(-1)).toBe(50);
+  expect(steps.map(([step]) => step)).toEqual(["query", "pool", "graph_hits"]);
+  expect(steps.at(-1)?.[1]).toMatchObject([
+    {
+      documentId: "a",
+      score: expect.any(Number),
+      concepts: [
+        expect.objectContaining({
+          label: "olaparib",
+          evidence: ["annotation"],
+        }),
+        expect.objectContaining({
+          label: "Prostatic Neoplasms",
+          value: expect.any(Number),
+          evidence: ["main_topic"],
+        }),
+      ],
+    },
+  ]);
+  expect(db.query.mock.calls[0][1]?.[16]).toBe(50);
   await expect(
     matcher.match(onOlaparib, { limit: 1, tuning: { candidates: 0.5 } }),
   ).rejects.toThrow(RangeError);
@@ -434,12 +479,13 @@ test.skipIf(!databaseUrl)(
       for (const [pmid, entities, mesh, kind] of papers) {
         await db.pool.query(
           `INSERT INTO documents (id, source, native_id, content_type, title, canonical_url, retrieved_at, expires_at)
-           VALUES ($1, 'pubmed', $2, $3, 'Title', 'https://example.org', now(), $4)`,
+           VALUES ($1, 'pubmed', $2, $3, 'Title', 'https://example.org', now(),
+                   CASE WHEN $4::boolean THEN now() - interval '1 second' END)`,
           [
             `pubmed:${pmid}`,
             pmid,
             kind === "preprint" ? "preprint" : "journal_article",
-            kind === "expired" ? new Date(Date.now() - 1000) : null,
+            kind === "expired",
           ],
         );
         await db.pool.query(
@@ -501,6 +547,27 @@ test.skipIf(!databaseUrl)(
         tuning: { candidates: 1 },
       });
       expect(order(first)).toEqual(["pubmed:1"]);
+
+      // pubmed:1 known only to the year, the others undated
+      await db.pool.query(
+        "UPDATE documents SET published_at = '2024-01-01', published_precision = 'year' WHERE id = 'pubmed:1'",
+      );
+      const dated = await matcher.match(sameQuery, {
+        limit: 10,
+        contentTypes: ["journal_article"],
+        publishedFrom: "2024-06-01",
+      });
+      expect(dated.map(({ documentId, score }) => [documentId, score])).toEqual(
+        [["pubmed:1", 1]],
+      );
+      const until = (publishedTo: string) =>
+        matcher.match(sameQuery, {
+          limit: 10,
+          contentTypes: ["journal_article"],
+          publishedTo,
+        });
+      expect(order(await until("2024-01-01"))).toEqual(["pubmed:1"]);
+      expect(await until("2023-12-31")).toEqual([]);
 
       // Patient-5 has a suspected diagnosis at referral, before the later confirmation.
       const graph = JSON.parse(

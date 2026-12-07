@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:795022",
+      "title": "Controlled trial of D-penicillamine in rheumatoid arthritis. Dose effect and the role of zinc"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:3300834",
+      "title": "Combined D-penicillamine and chloroquine treatment of rheumatoid arthritis--a comparative study"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:7342491",
+      "title": "The use of D-penicillamine in cystinuria: efficacy and untoward reactions"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:19486178",
+      "title": "Fixed-dose sumatriptan and naproxen in poor responders to triptans with a short half-life"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:1895262",
+      "title": "Comparison of cyclosporine and D-penicillamine for rheumatoid arthritis: a randomized, double blind, multicenter study"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:43105292",
+      "title": "D-Penicillamine Therapy and Aortic Root Dimensions in Wilson's Disease: A Cardiovascular Magnetic Resonance Study"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:43065597",
+      "title": "Suspected Penicillamine-Associated Acquired Cutis Laxa With Ulceration in a Patient With Wilson's Disease: A Case Report"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:26418341",
+      "title": "Simvastatin and vitamin D for migraine prevention: A randomized, controlled trial"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:32220834",
+      "title": "2019 Update of the Joint European League Against Rheumatism and European Renal Association-European Dialysis and Transplant Association (EULAR/ERA-EDTA) recommendations for the management of lupus nephritis"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:4216306",
+      "title": "Trial comparing D-penicillamine and gold in rheumatoid arthritis. Preliminary report"
+    }
+  ]
+}

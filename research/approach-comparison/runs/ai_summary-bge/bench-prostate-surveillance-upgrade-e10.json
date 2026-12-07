@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:29196209",
+      "title": "Pathologic Outcomes of Gleason 6 Favorable Intermediate-Risk Prostate Cancer Treated With Radical Prostatectomy: Implications for Active Surveillance"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:27574819",
+      "title": "Adverse Disease Features in Gleason Score 3 + 4 \"Favorable Intermediate-Risk\" Prostate Cancer: Implications for Active Surveillance"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:25131660",
+      "title": "Can we expand active surveillance criteria to include biopsy Gleason 3+4 prostate cancer? A multi-institutional study of 2,323 patients"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:28753811",
+      "title": "Risk of Upgrading and Upstaging Among 10 000 Patients with Gleason 3+4 Favorable Intermediate-risk Prostate Cancer"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:19817747",
+      "title": "Short-term outcomes of the prospective multicentre 'Prostate Cancer Research International: Active Surveillance' study"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:17850361",
+      "title": "Active surveillance; a reasonable management alternative for patients with prostate cancer: the Miami experience"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:31158077",
+      "title": "Effects of Initial Gleason Grade on Outcomes during Active Surveillance for Prostate Cancer"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:17619732",
+      "title": "Histopathologic outcomes of robotic radical prostatectomy"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:27329565",
+      "title": "A Decade of Active Surveillance in the PRIAS Study: An Update and Evaluation of the Criteria Used to Recommend a Switch to Active Treatment"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:28267899",
+      "title": "Risk-stratification based on magnetic resonance imaging and prostate-specific antigen density may reduce unnecessary follow-up biopsy procedures in men on active surveillance for low-risk prostate cancer"
+    }
+  ]
+}

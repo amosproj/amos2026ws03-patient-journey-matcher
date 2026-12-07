@@ -13,7 +13,9 @@ import {
   type Model,
   queryText,
 } from "./encoder.ts";
+import { createSemanticSearch } from "./search.ts";
 
+export { type AbstractGenerator, createAbstractGenerator } from "./abstract.ts";
 export type { Model } from "./encoder.ts";
 export {
   configuration,
@@ -22,12 +24,10 @@ export {
   parseModel,
   queryText,
 } from "./encoder.ts";
-
-class SemanticNotReady extends Error {
-  readonly code = "NOT_AVAILABLE";
-}
-
-export { type AbstractGenerator, createAbstractGenerator } from "./abstract.ts";
+export {
+  createSemanticExplanation,
+  type SemanticProgress,
+} from "./explanation.ts";
 
 /** Texts in one request to the encoder: the most its worker takes (scripts/semantic.py). */
 const REQUEST_SIZE = 16;
@@ -45,7 +45,8 @@ export function createSemanticApproach({
   indexModels?: readonly Model[];
   encoder?: Encoder;
 }): Approach {
-  const table = indexTable(model);
+  const search = createSemanticSearch(db, model);
+  const modelSettings = configuration(model);
   return {
     name: "ai_summary",
     indexer: {
@@ -124,60 +125,25 @@ export function createSemanticApproach({
     },
     matcher: {
       async match(state, options) {
-        const ready = await db.query<{ ready: boolean }>(`
-          SELECT to_regclass('ai_summary.ready') IS NOT NULL AS ready
-        `);
-        if (!ready.rows[0]?.ready)
-          throw new SemanticNotReady(
-            "Run make index-ai to build the semantic indexes.",
-          );
-        const indexed = await db.query(
-          "SELECT 1 FROM ai_summary.ready WHERE index_table = $1",
-          [table],
-        );
-        if (!indexed.rows.length)
-          throw new SemanticNotReady(
-            "Run make index-ai to build the semantic indexes.",
-          );
+        const { trace } = options;
+        await search.ready();
         const started = performance.now();
         const [vector] = await encoder.encode(model, "query", [
           queryText(state),
         ]);
         const encoded = performance.now();
-        // shortcut: an exact search that reads every vector, about 0.25 s per 100,000 documents;
-        // add an HNSW index (with hnsw.iterative_scan, for the filters) before the VM corpus is served.
-        // OFFSET 0 keeps the subquery apart, so the distance is computed once per row, not three times.
-        const result = await db.query<{
-          document_id: string;
-          similarity: number;
-        }>(
-          `
-          SELECT document_id, 1 - distance AS similarity
-          FROM (
-            SELECT i.document_id, i.embedding <=> $1::vector AS distance
-            FROM ${table} AS i JOIN public.documents AS d ON d.id = i.document_id
-            WHERE i.embedding IS NOT NULL
-              AND i.document_changed_at >= date_trunc('milliseconds', d.changed_at)
-              AND (d.expires_at IS NULL OR d.expires_at > now())
-              AND ($2::text[] IS NULL OR d.content_type = ANY($2))
-            OFFSET 0
-          ) AS scored
-          WHERE distance < 1
-          ORDER BY distance, document_id
-          LIMIT $3
-        `,
-          [JSON.stringify(vector), options.contentTypes ?? null, options.limit],
-        );
-        options.trace?.("semantic", {
-          ...configuration(model),
+        const rows = await search.rank(vector, options);
+        trace?.("semantic", {
+          ...modelSettings,
           encoder_ms: encoded - started,
           search_ms: performance.now() - encoded,
-          hits: result.rows.length,
+          hits: rows.length,
         });
-        const best = result.rows[0]?.similarity ?? 1;
-        return result.rows.map((row) => ({
-          documentId: row.document_id,
-          score: Math.min(1, Math.max(0, row.similarity / best)),
+        trace?.("semantic_hits", rows);
+        return rows.map(({ documentId, score, similarity }) => ({
+          documentId,
+          score,
+          explanation: `Matched by ${modelSettings.repository} using cosine similarity ${similarity.toFixed(3)} between the journey and source metadata.`,
         }));
       },
     },

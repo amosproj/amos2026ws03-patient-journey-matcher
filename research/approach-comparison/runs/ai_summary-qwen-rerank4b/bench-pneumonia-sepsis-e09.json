@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:9858958",
+      "title": "Community-acquired pneumonia"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:15889358",
+      "title": "Management of nonsevere pneumonia in military trainees with the urinary antigen test for Streptococcus pneumoniae: an innovative approach to targeted therapy"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:35090707",
+      "title": "Community and Hospital Acquired Pneumonia"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:36554262",
+      "title": "Effects of Aerobic Training in Patients with Subacute COVID-19: A Randomized Controlled Feasibility Trial"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:30118377",
+      "title": "Severe community-acquired pneumonia: current management and future therapeutic alternatives"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:28537121",
+      "title": "[Not Available]"
+    },
+    {
+      "rank": 7,
+      "source_id": "zenodo:20127698",
+      "title": "RECENT ADVANCEMENT IN THE MANAGEMENT OF PNEUMONIA"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:24122034",
+      "title": "Pneumonia in immunocompetent patients: combination antibiotic therapy"
+    },
+    {
+      "rank": 9,
+      "source_id": "zenodo:1734638",
+      "title": "A Case of Acute Double Pneumonia Treated With Oxygen; Recovery."
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:29186746",
+      "title": "[Interdisciplinary Acute Medical Rehabilitation after Sepsis - A Retrospective Analysis]"
+    }
+  ]
+}

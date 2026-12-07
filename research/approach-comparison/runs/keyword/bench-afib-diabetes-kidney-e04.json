@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:27893331",
+      "title": "Multidisciplinary Approach to Novel Therapies in Cardio-Oncology Research (MANTICORE 101-Breast): A Randomized Trial for the Prevention of Trastuzumab-Associated Cardiotoxicity"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:34436523",
+      "title": "Cardioprotective Strategy for Patients With Nonmetastatic Breast Cancer Who Are Receiving an Anthracycline-Based Chemotherapy: A Randomized Clinical Trial"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:24763930",
+      "title": "Rivaroxaban for stroke prevention in East Asian patients from the ROCKET AF trial"
+    },
+    {
+      "rank": 4,
+      "source_id": "zenodo:14760602",
+      "title": "Comparison of carvedilol vs. bisoprolol for heart failure with reduced ejection fraction (HFrEF): A systematic review and meta-analysis from the Asian population"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:21895039",
+      "title": "Rivaroxaban: population pharmacokinetic analyses in patients treated for acute deep-vein thrombosis and exposure simulations in patients with atrial fibrillation treated for stroke prevention"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:31599871",
+      "title": "Drugs for atrial fibrillation"
+    },
+    {
+      "rank": 7,
+      "source_id": "zenodo:2534761",
+      "title": "CLINICAL EFFICACY OF A BETABLOCKERS THERAPY IN PATIENTS WITH CHRONIC HEART FAILURE ON THE BACKGROUND OF POSTINFARCTION CARDIOSCLEROSIS"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:23030284",
+      "title": "Rivaroxaban for stroke prevention in atrial fibrillation: a critical review of the ROCKET AF trial"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:23212720",
+      "title": "Renal dysfunction as a predictor of stroke and systemic embolism in patients with nonvalvular atrial fibrillation: validation of the R(2)CHADS(2) index in the ROCKET AF (Rivaroxaban Once-daily, oral, direct factor Xa inhibition Compared with vitamin K antagonism for prevention of stroke and Embolism Trial in Atrial Fibrillation) and ATRIA (AnTicoagulation and Risk factors In Atrial fibrillation) study cohorts"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:33766629",
+      "title": "Combination pharmacotherapies for cardiac reverse remodeling in heart failure patients with reduced ejection fraction: A systematic review and network meta-analysis of randomized clinical trials"
+    }
+  ]
+}

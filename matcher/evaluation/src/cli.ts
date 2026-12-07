@@ -1,16 +1,7 @@
-import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { z } from "zod";
 import { evaluate } from "./evaluate.ts";
 import { loadGrades, mergeGrades } from "./judgments.ts";
-
-// Only the fields the evaluation needs from a match_journey result.
-const matchResultSchema = z.object({
-  algorithm: z.string(),
-  results: z.array(
-    z.object({ rank: z.number().int().min(1), source_id: z.string() }),
-  ),
-});
+import { loadRun } from "./runs.ts";
 
 const [runDir, ...judgmentFiles] = process.argv.slice(2);
 if (runDir === undefined) {
@@ -32,19 +23,10 @@ const file = mergeGrades(
       : judgmentFiles.map((name) => loadGrades(path.resolve(cwd, name))),
   ),
 );
-const run = new Map<string, string[]>();
-for (const point of file.points) {
-  const text = await readFile(
-    path.join(base, `${point.id}.json`),
-    "utf8",
-  ).catch(() => undefined);
-  if (text === undefined) continue;
-  const result = matchResultSchema.parse(JSON.parse(text));
-  run.set(
-    point.id,
-    result.results.toSorted((a, b) => a.rank - b.rank).map((r) => r.source_id),
-  );
-}
+const run = await loadRun(
+  base,
+  file.points.map(({ id }) => id),
+);
 
 const report = evaluate(file, run);
 const round = (value: number) => Math.round(value * 1000) / 1000;

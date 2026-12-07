@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:26394285",
+      "title": "Novel Agents for Relapsing Forms of Multiple Sclerosis"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:27891572",
+      "title": "Safety concerns and risk management of multiple sclerosis therapies"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:29600441",
+      "title": "Efficacy and Safety of the Newer Multiple Sclerosis Drugs Approved Since 2010"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:37273217",
+      "title": "Comparison Between Dimethyl Fumarate, Fingolimod, and Ocrelizumab After Natalizumab Cessation"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:30844611",
+      "title": "Ocrelizumab infusion experience in patients with relapsing and primary progressive multiple sclerosis: Results from the phase 3 randomized OPERA I, OPERA II, and ORATORIO studies"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:23927662",
+      "title": "Dimethyl fumarate (BG-12) for the treatment of multiple sclerosis"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:29429031",
+      "title": "The changing multiple sclerosis treatment landscape: impact of new drugs and treatment recommendations"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:41196386",
+      "title": "Switch from intravenous anti-CD20 therapy to subcutaneous ofatumumab in patients with relapsing MS: results from the OLIKOS study"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:26563094",
+      "title": "Disease-modifying treatments for multiple sclerosis - a review of approved medications"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:37633033",
+      "title": "Real world study of ocrelizumab in multiple sclerosis: Kuwait experience"
+    }
+  ]
+}

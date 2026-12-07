@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:7342491",
+      "title": "The use of D-penicillamine in cystinuria: efficacy and untoward reactions"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:43065597",
+      "title": "Suspected Penicillamine-Associated Acquired Cutis Laxa With Ulceration in a Patient With Wilson's Disease: A Case Report"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:8863541",
+      "title": "Medical treatment of cystinuria: results of contemporary clinical practice"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:3534301",
+      "title": "Management of cystine nephrolithiasis with alpha-mercaptopropionylglycine"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:40981121",
+      "title": "Outcomes of Tiopronin and D-Penicillamine Therapy in Pediatric Cystinuria: A Clinical Comparison of Two Cases"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:43046544",
+      "title": "Life-Threatening Pancytopenia and Disseminated Intravascular Coagulation Associated With Hydralazine-Induced Lupus and Vasculitis Overlap: A Comprehensive Case Report"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:6378208",
+      "title": "Azathioprine versus D-penicillamine in rheumatoid arthritis patients who have been treated unsuccessfully with gold"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:43105292",
+      "title": "D-Penicillamine Therapy and Aortic Root Dimensions in Wilson's Disease: A Cardiovascular Magnetic Resonance Study"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:40097925",
+      "title": "Eye catching"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:18951580",
+      "title": "Penicillamine therapy for pediatric cystinuria: experience from a cohort of American children"
+    }
+  ]
+}

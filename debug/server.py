@@ -24,6 +24,7 @@ import json
 import logging
 import re
 import signal
+import sys
 import threading
 import warnings
 from collections.abc import Awaitable, Callable
@@ -31,6 +32,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, urlparse
+
+# Use the crawler from this checkout even if Python skips its editable install path.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "crawler" / "src"))
 
 import asyncpg
 import common
@@ -72,7 +76,10 @@ from indexing import (
     transcription_overview,
 )
 from info import info, probe, topic_detail
-from matching import graph_meta, graph_normalize, load_journey, match, match_meta, source
+from matching import (
+    graph_meta, graph_normalize, load_journey, match, match_meta, run_matcher,
+    semantic_explain, semantic_explain_stream, source,
+)
 from runs import (
     EventLogHandler,
     Run,
@@ -395,6 +402,8 @@ class Handler(BaseHTTPRequestHandler):
             "/api/db/titles",
             "/api/match",
             "/api/match/source",
+            "/api/match/semantic-explain",
+            "/api/match/keyword-explain",
         ):
             try:
                 body = self.read_json()
@@ -403,6 +412,13 @@ class Handler(BaseHTTPRequestHandler):
                 return
             if path == "/api/match":
                 self.send_result(lambda: match(body))
+            elif path == "/api/match/semantic-explain":
+                if "application/x-ndjson" in self.headers.get("Accept", ""):
+                    self.stream_semantic_explanation(body)
+                else:
+                    self.send_result(lambda: semantic_explain(body))
+            elif path == "/api/match/keyword-explain":
+                self.send_result(lambda: run_matcher("keyword_explain", body))
             elif path == "/api/index/run":
                 self.send_result(
                     lambda: start_indexer(
@@ -478,6 +494,37 @@ class Handler(BaseHTTPRequestHandler):
         )
         threading.Thread(target=execute, args=(run, seeds, options), daemon=True).start()
         self.send_json({"id": run.id, "command": run.command})
+
+    def stream_semantic_explanation(self, body: dict[str, Any]) -> None:
+        try:
+            events = semantic_explain_stream(body)
+        except ValueError as error:
+            self.send_json({"error": str(error)}, 400)
+            return
+        except RuntimeError as error:
+            self.send_json({"error": str(error)}, 409)
+            return
+        self.send_response(200)
+        self.send_header("Content-Type", "application/x-ndjson; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Connection", "close")
+        self.close_connection = True
+        self.end_headers()
+        def write_record(record: bytes) -> None:
+            self.wfile.write(record)
+            self.wfile.flush()
+
+        with contextlib.closing(events):
+            try:
+                for event in events:
+                    write_record(event)
+            except (BrokenPipeError, ConnectionResetError):
+                return
+            except (OSError, RuntimeError) as error:
+                message = str(error) if isinstance(error, RuntimeError) else "The explanation could not start."
+                record = json.dumps({"type": "error", "message": message}) + "\n"
+                with contextlib.suppress(BrokenPipeError, ConnectionResetError):
+                    write_record(record.encode())
 
     def stream_events(self, run: EventLog | None, query: dict[str, list[str]]) -> None:
         """Sends the events of `run`, a crawler run or an indexer run, until it is done."""

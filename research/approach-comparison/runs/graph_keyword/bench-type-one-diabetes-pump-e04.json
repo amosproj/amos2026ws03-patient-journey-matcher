@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:32453647",
+      "title": "Ultra-Rapid Lispro Improves Postprandial Glucose Control and Time in Range in Type 1 Diabetes Compared to Lispro: PRONTO-T1D Continuous Glucose Monitoring Substudy"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:35099302",
+      "title": "Current Status and Emerging Options for Automated Insulin Delivery Systems"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:33090016",
+      "title": "Fast Acting Insulin Aspart Compared with Insulin Aspart in the Medtronic 670G Hybrid Closed Loop System in Type 1 Diabetes: An Open Label Crossover Study"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:36734145",
+      "title": "The Artificial Pancreas and Type 1 Diabetes"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:33270531",
+      "title": "Anticipation of Historical Exercise Patterns by a Novel Artificial Pancreas System Reduces Hypoglycemia During and After Moderate-Intensity Physical Activity in People with Type 1 Diabetes"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:33411096",
+      "title": "Artificial Pancreas Technology Offers Hope for Childhood Diabetes"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:36755913",
+      "title": "Performance of a dual-hormone closed-loop system versus insulin-only closed-loop system in adolescents with type 1 diabetes. A single-blind, randomized, controlled, crossover trial"
+    },
+    {
+      "rank": 8,
+      "source_id": "zenodo:18610160",
+      "title": "Deep Insight in the Technologies Used in Diabetes Management"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:26049550",
+      "title": "Day and Night Closed-Loop Control Using the Integrated Medtronic Hybrid Closed-Loop System in Type 1 Diabetes at Diabetes Camp"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:40903851",
+      "title": "Early insulin degludec with continuous intravenous insulin infusion in the management of diabetic ketoacidosis: A randomized controlled trial"
+    }
+  ]
+}

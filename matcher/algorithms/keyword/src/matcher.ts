@@ -6,7 +6,12 @@ import {
   RANK_CONSTANT,
   reciprocalRankFusion,
 } from "@matcher/core";
-import type { Queryable } from "@matcher/db";
+import { publishedBetween, type Queryable } from "@matcher/db";
+import {
+  fullTextDistance,
+  keywordQueryTerms,
+  metadataDistance,
+} from "./evidence.ts";
 import { eventTermPairs, measureProximity } from "./proximity.ts";
 import { eventTerms, eventWords, isGeneric } from "./terms.ts";
 
@@ -27,10 +32,10 @@ const SETTINGS = {
 type Setting = keyof typeof SETTINGS;
 
 const FILTERS = `(d.expires_at IS NULL OR d.expires_at > now())
-  AND ($2::text[] IS NULL OR d.content_type = ANY ($2::text[]))`;
-// pg_textsearch's BM25 score, negated: best first
-const METADATA_BM25 = `k.content <@> to_bm25query($1, 'keyword.documents_content_idx')`;
-const FULL_TEXT_BM25 = `f.terms <@> to_bm25query($1, 'keyword.full_texts_terms_idx')`;
+  AND ($2::text[] IS NULL OR d.content_type = ANY ($2::text[]))
+  AND ${publishedBetween(3, 4)}`;
+const METADATA_BM25 = metadataDistance("$1");
+const FULL_TEXT_BM25 = fullTextDistance("$1");
 // `candidates`: whole number checked by `settings`; `scored`: trace only, ~2 ms per full text
 const metadataRanking = (candidates: number, scored: boolean) => `
   SELECT k.document_id AS id${scored ? `, ${METADATA_BM25} AS score` : ""}
@@ -65,7 +70,7 @@ export function createKeywordMatcher(db: Queryable): Matcher {
   return {
     async match(
       { focus, context },
-      { limit, contentTypes, tuning, trace },
+      { limit, contentTypes, publishedFrom, publishedTo, tuning, trace },
     ): Promise<Hit[]> {
       const {
         focusWeight,
@@ -84,25 +89,31 @@ export function createKeywordMatcher(db: Queryable): Matcher {
         contextLimit,
       );
       const terms = [...focusTerms, ...genericTerms, ...contextTerms];
-      // repeated focus terms = their weight
-      const text = [
-        ...Array.from({ length: focusWeight }, () => focusTerms).flat(),
-        ...genericTerms,
-        ...contextTerms,
-      ].join(" ");
-      trace?.("terms", {
+      const query = {
         focus: focusTerms,
         generic: genericTerms,
         context: contextTerms,
+        focusWeight,
+      };
+      const text = keywordQueryTerms(query).join(" ");
+      trace?.("terms", {
+        ...query,
         query: text,
         events: [focus, ...context].map((event) => ({
           id: event.id,
+          label: event.label,
+          date: event.date,
           words: eventWords(event),
         })),
       });
       // generic terms alone say nothing about the patient
       if (focusTerms.length + contextTerms.length === 0) return [];
-      const parameters = [text, contentTypes ?? null];
+      const parameters = [
+        text,
+        contentTypes ?? null,
+        publishedFrom ?? null,
+        publishedTo ?? null,
+      ];
       const scored = trace !== undefined;
       const [
         { ranks: metadata, bm25: metadataBm25 },

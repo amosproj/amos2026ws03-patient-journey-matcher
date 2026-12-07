@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:28860019",
+      "title": "Pooled analysis of Phase III trials indicate contrasting influences of renal function on blood pressure, body weight, and HbA1c reductions with empagliflozin"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:38939389",
+      "title": "Rivaroxaban vs Vitamin K Antagonist in Patients With Atrial Fibrillation and Advanced Chronic Kidney Disease"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:30314978",
+      "title": "Empagliflozin and Kidney Function Decline in Patients with Type 2 Diabetes: A Slope Analysis from the EMPA-REG OUTCOME Trial"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:34233928",
+      "title": "The Effect of Dapagliflozin on Albuminuria in DECLARE-TIMI 58"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:33181154",
+      "title": "Characterization and implications of the initial estimated glomerular filtration rate 'dip' upon sodium-glucose cotransporter-2 inhibition with empagliflozin in the EMPA-REG OUTCOME trial"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:24681017",
+      "title": "Improvement of albuminuria after renal denervation"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:27358435",
+      "title": "On-Treatment Outcomes in Patients With Worsening Renal Function With Rivaroxaban Compared With Warfarin: Insights From ROCKET AF"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:35977807",
+      "title": "Correlates and Consequences of an Acute Change in eGFR in Response to the SGLT2 Inhibitor Dapagliflozin in Patients with CKD"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:27647855",
+      "title": "Anti-TGF-β1 Antibody Therapy in Patients with Diabetic Nephropathy"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:32744354",
+      "title": "Consistent effects of empagliflozin on cardiovascular and kidney outcomes irrespective of diabetic kidney disease categories: Insights from the EMPA-REG OUTCOME trial"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:20531128",
+      "title": "Escitalopram for persistent symptoms of generalized anxiety disorder after CBT: a pilot study"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:36540519",
+      "title": "Escitalopram Induced Angioedema"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:32491666",
+      "title": "Escitalopram"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:16026227",
+      "title": "Escitalopram in the treatment of generalized anxiety disorder"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:19334042",
+      "title": "How long should a trial of escitalopram treatment be in patients with major depressive disorder, generalised anxiety disorder or social anxiety disorder? An exploration of the randomised controlled trial database"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:24457590",
+      "title": "Prevention of post-stroke generalized anxiety disorder, using escitalopram or problem-solving therapy"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:15576000",
+      "title": "Evidence-based pharmacotherapy of Generalized Anxiety Disorder"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:22346334",
+      "title": "Pharmacotherapy for Post-traumatic Stress Disorder In Combat Veterans: Focus on Antidepressants and Atypical Antipsychotic Agents"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:24931538",
+      "title": "Generalized anxiety disorder: how to treat, and for how long?"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:16316482",
+      "title": "Prevention of relapse in generalized anxiety disorder by escitalopram treatment"
+    }
+  ]
+}
