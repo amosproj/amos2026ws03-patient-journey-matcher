@@ -111,7 +111,7 @@ The server derives daily events for focus and context. With `algorithm` set to `
 | `algorithm` | string | yes | The approach that produced the list |
 | `focus_event_id` | string | yes | The event treated as most recent |
 | `results` | list | yes | Best match first. Empty if nothing fits |
-| `degraded` | boolean | yes | `true` if a search failed or timed out, so an empty list does not mean "nothing relevant"; with `graph_keyword` also if one part failed, and `results` hold the other's |
+| `degraded` | boolean | yes | `true` if a search failed or timed out, so an empty list does not mean "nothing relevant"; with `graph_keyword` also if one part failed, and `results` hold the other's; with `graph_keyword_rerank` also if the reranker failed, and `results` keep the order of `graph_keyword` |
 | `degraded_reason` | string | no | Why, such as `The graph search took longer than allowed.` |
 
 Each result holds the source reference and optional relevance information:
