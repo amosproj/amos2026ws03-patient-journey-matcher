@@ -77,7 +77,7 @@ def device_in_use(health: dict[str, Any] | None, requested: str) -> str:
 
 
 def summary_provider() -> str:
-    """Who writes the matcher's summaries: the encoder (`local`) or the Gemini API."""
+    """The configured summary provider for local matches."""
     return os.environ.get("SUMMARY_PROVIDER") or "local"
 
 
@@ -174,7 +174,6 @@ def start_encoder() -> dict[str, Any]:
                     "--locked",
                     "scripts/semantic.py",
                     "--prepare",
-                    # Gemma only where it writes the summaries: not beside the Gemini API.
                     *(["--summaries"] if summary_provider() == "local" else []),
                     "--device",
                     device,

@@ -2,6 +2,7 @@ import {
   configuration,
   createEncoder,
   createSemanticApproach,
+  createSemanticExplanation,
   indexTable,
   type Model,
   queryText,
@@ -21,6 +22,7 @@ import { beforeAll, describe, expect, test, vi } from "vitest";
 import { matchJourneyInputSchema, matchResultSchema } from "./contract.ts";
 import { createMcpHttpServer } from "./http.ts";
 import { createMatchService } from "./match.ts";
+import { explainSemantic } from "./semantic-explain.ts";
 
 const journey = {
   patient_id: "synthetic",
@@ -104,6 +106,103 @@ test("sends only the start of a long text, and no half of a character pair", asy
     expect(sent[0].map((text) => text.length)).toEqual([20_000, 20_000, 5]);
     expect(sent[0].every((text) => text.isWellFormed())).toBe(true);
   } finally {
+    vi.unstubAllGlobals();
+  }
+});
+
+test.each([
+  { device: "cpu", sizes: [4, 4, 4, 4] },
+  { device: "mps", sizes: [4, 4, 4, 4] },
+  { device: null, sizes: [4, 4, 4, 4] },
+  { device: "cuda", sizes: [16] },
+])(
+  "batches long query requests for worker device $device",
+  async ({ device, sizes }) => {
+    const batches: string[][] = [];
+    let healthChecks = 0;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: URL, init: { body: string }) => {
+        if (url.pathname === "/health") {
+          healthChecks++;
+          return Response.json({ device }, { status: device ? 200 : 503 });
+        }
+        const { texts } = JSON.parse(init.body) as { texts: string[] };
+        batches.push(texts);
+        return Response.json({
+          vectors: texts.map((text) => vector(Number(text))),
+        });
+      }),
+    );
+    try {
+      const texts = Array.from({ length: 16 }, (_, index) => String(index));
+      const encoder = createEncoder();
+      expect(await encoder.encode("qwen", "query", texts)).toEqual(
+        texts.map((text) => vector(Number(text))),
+      );
+      expect(batches.map(({ length }) => length)).toEqual(sizes);
+      batches.length = 0;
+      const report = vi.fn();
+      await encoder.encode("qwen", "document", texts, report);
+      expect(batches.map(({ length }) => length)).toEqual(sizes);
+      expect(report.mock.calls.flatMap(([vectors]) => vectors)).toEqual(
+        texts.map((text) => vector(Number(text))),
+      );
+      expect(healthChecks).toBe(device ? 1 : 2);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  },
+);
+
+test("shares a health check per encoder and refreshes the device after expiry", async () => {
+  let now = 0;
+  let device = "cuda";
+  let healthChecks = 0;
+  const sizes: number[] = [];
+  const clock = vi.spyOn(performance, "now").mockImplementation(() => now);
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: URL, init: { body: string }) => {
+      if (url.pathname === "/health") {
+        healthChecks++;
+        return Response.json({ device });
+      }
+      const { texts } = JSON.parse(init.body) as { texts: string[] };
+      sizes.push(texts.length);
+      return Response.json({ vectors: texts.map(() => vector(0)) });
+    }),
+  );
+  try {
+    const texts = Array<string>(8).fill("test");
+    const encoder = createEncoder();
+    await encoder.encode("qwen", "query", ["test"]);
+    await encoder.encode("qwen", "document", texts);
+    expect(healthChecks).toBe(0);
+
+    sizes.length = 0;
+    await Promise.all([
+      encoder.encode("qwen", "query", texts),
+      encoder.encode("qwen", "query", texts),
+    ]);
+    expect(healthChecks).toBe(1);
+    expect(sizes).toEqual([8, 8]);
+
+    device = "cpu";
+    now = 9_999;
+    sizes.length = 0;
+    await encoder.encode("qwen", "query", texts);
+    await createEncoder().encode("qwen", "query", texts);
+    expect(healthChecks).toBe(2);
+    expect(sizes).toEqual([8, 4, 4]);
+
+    now = 10_000;
+    sizes.length = 0;
+    await encoder.encode("qwen", "query", texts);
+    expect(healthChecks).toBe(3);
+    expect(sizes).toEqual([4, 4]);
+  } finally {
+    clock.mockRestore();
     vi.unstubAllGlobals();
   }
 });
@@ -200,6 +299,72 @@ describe.skipIf(!testDatabaseUrl())(
       expect(await ids({})).toEqual(["pubmed:a", "youtube:v"]);
       expect(await ids({ publishedFrom: "2024-03-15" })).toEqual(["pubmed:a"]);
       expect(await ids({ publishedTo: "2024-02-29" })).toEqual([]);
+
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async (_url: unknown, init: { body: string }) => {
+          const { mode, offsets, texts } = JSON.parse(init.body) as {
+            mode: "query" | "document";
+            offsets?: boolean;
+            texts: string[];
+          };
+          return Response.json(
+            offsets
+              ? { visibleEnd: 5 }
+              : { vectors: await encode("qwen", mode, texts) },
+          );
+        }),
+      );
+      try {
+        const request = {
+          journey,
+          algorithm: "ai_summary",
+          published_from: "2024-03-15",
+          published_to: "2024-03-15",
+        };
+        expect(
+          await explainSemantic(database.pool, "qwen", {
+            request,
+            source_id: "pubmed:a",
+            sentences: true,
+          }),
+        ).toEqual({
+          kind: "sentences",
+          passages: [{ kind: "title", text: "Alpha", change: 1 }],
+        });
+        expect(
+          await explainSemantic(database.pool, "qwen", {
+            request,
+            source_id: "pubmed:a",
+            edits: [{ index: 0, label: "Edited focus" }],
+          }),
+        ).toMatchObject({
+          kind: "comparison",
+          rows: [
+            { id: "pubmed:a", original: { rank: 1 }, modified: { rank: 1 } },
+          ],
+        });
+        expect(
+          await explainSemantic(database.pool, "qwen", {
+            request,
+            source_id: "youtube:v",
+            sentences: true,
+          }),
+        ).toHaveProperty("error");
+        expect(
+          await explainSemantic(database.pool, "qwen", {
+            request: {
+              ...request,
+              published_from: undefined,
+              published_to: "2024-02-29",
+            },
+            source_id: "pubmed:a",
+            sentences: true,
+          }),
+        ).toHaveProperty("error");
+      } finally {
+        vi.unstubAllGlobals();
+      }
     });
 
     test("both configured encoders accept the same request through MCP HTTP", async () => {
@@ -243,6 +408,103 @@ describe.skipIf(!testDatabaseUrl())(
           );
         }
       }
+    });
+
+    test("measures each event against the stored hit and preserves semantic ranks", async () => {
+      const encodeQuery = vi.fn(
+        async (_model: Model, mode: string, texts: string[]) =>
+          texts.map((text) =>
+            text.includes(mode === "query" ? "Keine Metastasen" : "Alpha")
+              ? vector(0)
+              : vector(1),
+          ),
+      );
+      const approach = createSemanticApproach({
+        db: database.pool,
+        model: "qwen",
+        encoder: { encode: encodeQuery },
+      });
+      const state = { focus: journey.events[1], context: [journey.events[0]] };
+      await approach.indexer.index(() => {});
+      encodeQuery.mockClear();
+      const ordinary = await approach.matcher.match(state, { limit: 1 });
+      expect(encodeQuery).toHaveBeenCalledTimes(1);
+      encodeQuery.mockClear();
+      const trace = vi.fn();
+      expect(await approach.matcher.match(state, { limit: 1, trace })).toEqual(
+        ordinary,
+      );
+      expect(encodeQuery).toHaveBeenCalledTimes(1);
+      expect(trace).toHaveBeenCalledWith("semantic_hits", [
+        {
+          documentId: ordinary[0].documentId,
+          rank: 1,
+          similarity: 1,
+          score: 1,
+        },
+      ]);
+      const diagnose = createSemanticExplanation(database.pool, "qwen", {
+        encode: encodeQuery,
+        visibleDocumentEnd: async () => 5,
+      });
+      const input = {
+        state,
+        documentId: ordinary[0].documentId,
+        searchOptions: { limit: 1 },
+      };
+      expect(await diagnose(input)).toMatchObject({
+        model: { result: { rank: 1, score: 1, similarity: 1 } },
+        events: [
+          { id: "e2", change: 1 },
+          { id: "e1", change: 0 },
+        ],
+        heatmap: [
+          [1, 0],
+          [0, 1],
+        ],
+        passages: [
+          { label: "Title", inWindow: "full", change: 1 },
+          { label: "Abstract 1", inWindow: "outside", change: null },
+        ],
+      });
+      encodeQuery.mockClear();
+      const onProgress = vi.fn();
+      expect(await diagnose({ ...input, sentences: true, onProgress })).toEqual(
+        {
+          kind: "sentences",
+          passages: [{ kind: "title", text: "Alpha", change: 1 }],
+        },
+      );
+      expect(onProgress).toHaveBeenLastCalledWith({
+        stage: "sentences",
+        completed: 1,
+        total: 1,
+        passages: [{ kind: "title", text: "Alpha", change: 1 }],
+      });
+      expect(
+        encodeQuery.mock.calls.map(([, mode, texts]) => [mode, texts.length]),
+      ).toEqual([
+        ["query", 1],
+        ["document", 1],
+        ["document", 1],
+      ]);
+      expect(await diagnose({ ...input, experiment: true })).toMatchObject({
+        baseline: 0,
+        full: 1,
+        events: [{ value: 1 }, { value: 0 }],
+      });
+      expect(
+        await diagnose({
+          ...input,
+          variant: { focus: state.context[0], context: [] },
+        }),
+      ).toMatchObject({
+        kind: "comparison",
+        rows: [
+          { id: "pubmed:a", original: { rank: 1 }, modifiedSimilarity: 0 },
+          { id: "pubmed:b", modified: { rank: 1, similarity: 1 } },
+        ],
+      });
     });
 
     test("updates changed rows and cascades document deletion", async () => {
