@@ -315,6 +315,33 @@ def rerank_body(worker, documents):
     }
 
 
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"revision": "0000"},
+        {"repository": "Qwen/Qwen3-Reranker-0.6B"},
+        {"maxTokens": 8192},
+        {"instruction": "another task"},
+        {"model": "other"},
+        {"model": "qwen"},  # an encoder
+        {"query": "  "},
+        {"query": 5},
+        {"query": "a" * 500_001},
+        {"documents": []},
+        {"documents": ["a"] * 51},
+        {"documents": ["a" * 500_001]},
+        {"documents": "a text"},
+        {"documents": [1]},
+    ],
+)
+def test_a_rerank_request_with_other_settings_or_too_much_text_is_refused(
+    worker, monkeypatch, changes
+):
+    monkeypatch.setattr(worker, "scores", lambda *arguments: pytest.fail("reached the model"))
+    with pytest.raises((ValueError, KeyError)):  # both answered with HTTP 400
+        worker.rerank({**rerank_body(worker, ["one"]), **changes})
+
+
 def test_health_tells_what_the_reranker_does_while_it_works(worker, monkeypatch):
     clock = [100.0]
     monkeypatch.setattr(worker.time, "monotonic", lambda: clock[0])
