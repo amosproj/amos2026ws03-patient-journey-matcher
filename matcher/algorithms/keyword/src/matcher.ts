@@ -201,16 +201,21 @@ export function createKeywordMatcher(db: Queryable): Matcher {
                   .map(({ id }, index) => [id, index + 1]),
               )
             : undefined;
+        // Per result, only the pairs found in it: a long event has thousands, most in no source.
         if (scale)
           trace(
             "proximityDetails",
             Object.fromEntries(
-              ranked
-                .slice(0, limit)
-                .map((row) => [
-                  row.id,
-                  measureProximity(pairs, row, proximityWindow),
-                ]),
+              ranked.slice(0, limit).map((row) => {
+                const { pairs: measured, ...scores } = measureProximity(
+                  pairs,
+                  row,
+                  proximityWindow,
+                );
+                const found = measured.filter((pair) => pair.field !== null);
+                const notFound = measured.length - found.length;
+                return [row.id, { ...scores, pairs: found, notFound }];
+              }),
             ),
           );
         // what each ranking adds to `score`

@@ -202,28 +202,28 @@ function proximityEvidence(step, candidate) {
   const data = step("proximityDetails")?.[candidate.id];
   if (!data) return step("proximityPairs")?.length === 0 && candidate.score != null
     ? matchNote("Term proximity: no eligible focus pairs.") : null;
+  // The trace holds the pairs found in the source; the others count as zero.
   const pairs = data.pairs.toSorted((a, b) => b.score - a.score);
+  const total = pairs.length + data.notFound;
   const count = Math.min(3, pairs.length);
   const panel = h("section", { class: "mt-pairs" },
     h("strong", {}, "Term proximity"),
-    h("p", {}, `70% × top ${count} (${data.topMean.toFixed(3)}) + 30% × all ${pairs.length} (${data.allMean.toFixed(3)})`),
+    h("p", {}, `70% × top ${Math.min(3, total)} (${data.topMean.toFixed(3)}) + 30% × all ${total} (${data.allMean.toFixed(3)})`),
     h("b", {}, `Proximity ${data.score.toFixed(3)} · Ranking bonus +${candidate.proximityBonus.toFixed(5)}`));
-  const more = h("details", {}, h("summary", {}, `Remaining pairs (${pairs.length - count})`));
+  const more = h("details", {}, h("summary", {}, `More pairs found (${pairs.length - count})`));
   pairs.forEach((pair, index) => {
-    const row = h("div", { class: "mt-pair" },
-      h("b", {}, pair.terms.join(" ↔ ")), h("strong", {}, pair.score.toFixed(3)));
-    if (pair.excerpt) {
-      const [a, b] = pair.highlights;
-      const text = pair.excerpt;
-      row.append(h("small", { class: "muted" }, [
+    const [a, b] = pair.highlights;
+    const text = pair.excerpt;
+    (index < count ? panel : more).append(h("div", { class: "mt-pair" },
+      h("b", {}, pair.terms.join(" ↔ ")), h("strong", {}, pair.score.toFixed(3)),
+      h("small", { class: "muted" }, [
         pair.field === "title" ? "Title" : "Abstract / description",
         `Gap: ${pair.distance} words`, pair.sentenceBreaks ? "Adjacent sentences × 0.5" : "Same sentence",
         pair.negated ? "Negated · excluded" : "Not negated"].join(" · ")),
-        h("div", {}, pair.cue, h("mark", {}, text.slice(0, a)), text.slice(a, b), h("mark", {}, text.slice(b))));
-    } else row.append(h("small", { class: "muted" }, "No separate mentions within the window and sentence limit."));
-    (index < count ? panel : more).append(row);
+      h("div", {}, pair.cue, h("mark", {}, text.slice(0, a)), text.slice(a, b), h("mark", {}, text.slice(b)))));
   });
   if (pairs.length > count) panel.append(more);
+  if (data.notFound) panel.append(matchNote(`${data.notFound} of the ${total} pairs have no mentions close together in this source.`));
   return panel;
 }
 
