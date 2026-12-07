@@ -59,7 +59,9 @@ function keywordEvidence(candidate, query, { defer = false } = {}) {
     { key: "fullText", name: "Full text", matched: new Set(fullTextTerms) },
   ];
   const matched = [...new Set([...metadataTerms, ...fullTextTerms])];
-  const events = new Map(matched.map((term) => [term, []]));
+  const searchedTerms = query ? [...query.focus, ...query.generic, ...query.context] : [];
+  const terms = [...new Set([...matched, ...searchedTerms])];
+  const events = new Map(terms.map((term) => [term, []]));
   for (const [index, event] of (query?.events ?? []).entries()) {
     const searched = index === 0 ? [...query.focus, ...query.generic] : query.context;
     for (const term of new Set(event.words.map(({ term }) => term))) {
@@ -76,15 +78,27 @@ function keywordEvidence(candidate, query, { defer = false } = {}) {
   scale.hidden = true;
   const panel = h("section", { class: "evidence-panel" },
     h("h5", {}, "Words that mattered"),
-    matched.length ? [matchNote("Select a cell to see where the search term came from in the journey."), status, grid, scale, detail]
+    terms.length ? [matchNote("Select a cell to see where the search term came from in the journey."), status, grid, scale, detail]
       : matchNote("No journey search terms were found in this source."));
   let values = new Map(), selected, showAll = false;
+  detail.hidden = true;
+  const hasEvidence = (term, field) => {
+    const value = values.get(term)?.[field.key];
+    return field.matched.has(term) || (Number.isFinite(value) && value !== 0);
+  };
+  const effect = (value) => value !== 0 && Math.abs(value) < 0.0005
+    ? "<0.1%" : matchPercent.format(Math.abs(value));
 
   function render() {
-    const ordered = matched.toSorted((a, b) => {
-      const peak = (term) => Math.max(-1, ...fields.map(({ key, matched }) => matched.has(term) ? values.get(term)?.[key] ?? -1 : -1));
+    const ordered = terms.filter((term) => fields.some((field) => hasEvidence(term, field))).sort((a, b) => {
+      const peak = (term) => Math.max(-1, ...fields.map((field) => hasEvidence(term, field) ? values.get(term)?.[field.key] ?? -1 : -1));
       return peak(b) - peak(a) || Number(query?.focus.includes(b) ?? false) - Number(query?.focus.includes(a) ?? false);
     });
+    if (!ordered.length) {
+      grid.replaceChildren(matchNote("No searched terms matched or changed the score."));
+      detail.hidden = true;
+      return;
+    }
     const visible = showAll ? ordered : ordered.slice(0, 8);
     const buttons = [];
     function select(cell, userSelected = false) {
@@ -96,7 +110,8 @@ function keywordEvidence(candidate, query, { defer = false } = {}) {
         h("strong", {}, term), " · ", field.name,
         matchNote(value == null ? "The search found this term here." :
           value === 0 ? "Leaving this term out of the search kept the text score the same." :
-            `Leaving this term out of the search ${value < 0 ? "raised" : "lowered"} the text score by ${matchPercent.format(Math.abs(value))}.`));
+            `Leaving this term out of the search ${value < 0 ? "raised" : "lowered"} the text score by ${effect(value)}.`));
+      if (cell.partial) detail.append(matchNote("The text score counted part of this term."));
       if (origins.length) detail.append(h("ul", {}, ...origins.map(({ label, id, date, words, focus }) => h("li", {},
         h("b", {}, label || id), h("span", {}, [date, focus && "Current event", words.join(", ")].filter(Boolean).join(" · "))))));
     }
@@ -105,17 +120,18 @@ function keywordEvidence(candidate, query, { defer = false } = {}) {
         ...fields.map(({ name }) => h("th", { scope: "col" }, name)))),
       h("tbody", {}, ...visible.map((term) => h("tr", {}, h("th", { scope: "row" }, term),
         ...fields.map((field) => {
-          if (!field.matched.has(term)) {
+          if (!hasEvidence(term, field)) {
             const unavailable = field.key === "fullText" && !hasFullText;
             return h("td", { class: "evidence-empty" }, unavailable ? "Unavailable" : "Not found");
           }
           const value = values.get(term)?.[field.key];
-          const label = value == null ? "Found" : value < 0 ? `↑ ${matchPercent.format(-value)}` : matchPercent.format(value);
-          const cell = { term, field, value, button: h("button", {
+          const label = value == null ? "Found" : value < 0 ? `↑ ${effect(value)}` : effect(value);
+          const partial = !field.matched.has(term);
+          const cell = { term, field, value, partial, button: h("button", {
             type: "button", class: `evidence-heat${value < 0 ? " evidence-negative" : ""}`,
-            style: evidenceHeat(value), "aria-label": `${term}, ${field.name}, ${label}`,
+            style: evidenceHeat(value), "aria-label": `${term}, ${field.name}, ${partial ? "partial match, " : ""}${label}`,
             onclick: () => select(cell, true),
-          }, label) };
+          }, label, partial && h("small", { class: "evidence-partial" }, "Partial match")) };
           buttons.push(cell);
           return h("td", {}, cell.button);
         })))));
@@ -130,21 +146,22 @@ function keywordEvidence(candidate, query, { defer = false } = {}) {
     }, showAll ? "Show fewer terms" : `Show all ${ordered.length} terms`));
     const first = buttons.find(({ term, field }) => term === selected?.term && field.key === selected.field.key)
       ?? buttons.reduce((best, cell) => (cell.value ?? -1) > (best?.value ?? -1) ? cell : best, buttons[0]);
+    detail.hidden = false;
     if (first) select(first);
   }
 
   async function load() {
-    if (!matched.length || !query) return;
+    if (!searchedTerms.length) return;
     status.replaceChildren(matchNote("Measuring how each term affects the text score…"));
     try {
       const { focus, generic, context, focusWeight } = query;
       const reply = await api("/api/match/keyword-explain", {
         method: "POST",
-        body: JSON.stringify({ source_id: candidate.id, query: { focus, generic, context, focusWeight }, matched }),
+        body: JSON.stringify({ source_id: candidate.id, query: { focus, generic, context, focusWeight } }),
       });
       if (reply.error) throw new Error(reply.error);
       values = new Map(reply.terms.map((row) => [row.term, row]));
-      const hasValues = reply.terms.some((row) => fields.some(({ key, matched }) => matched.has(row.term) && row[key] != null));
+      const hasValues = reply.terms.some((row) => fields.some((field) => hasEvidence(row.term, field) && row[field.key] != null));
       scale.hidden = !hasValues;
       status.replaceChildren(matchNote(hasValues
         ? "Each percentage shows how the text score changed when that word or phrase was left out of the search."

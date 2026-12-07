@@ -31,14 +31,11 @@ export async function keywordTermEvidence(
   db: Queryable,
   documentId: string,
   query: KeywordQuery,
-  matched: readonly string[],
 ) {
-  const searched = new Set([
-    ...query.focus,
-    ...query.generic,
-    ...query.context,
-  ]);
-  const terms = [...new Set(matched)].filter((term) => searched.has(term));
+  // BM25 can count part of a multiword term that failed the whole-term check.
+  const terms = [
+    ...new Set([...query.focus, ...query.generic, ...query.context]),
+  ];
   const { rows } = await db.query<{
     ordinal: number;
     metadata: number;

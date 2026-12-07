@@ -803,17 +803,15 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
     expect(first?.fullTextBm25).toBeGreaterThan(0);
     const query = steps.get("terms") as KeywordQuery;
     const [drug, diagnosis] =
-      (await keywordTermEvidence(pool, "pubmed:1", query, [
-        "olaparib",
-        "prostate cancer",
-      ])) ?? [];
+      (await keywordTermEvidence(pool, "pubmed:1", query)) ?? [];
     expect(drug).toMatchObject({ term: "olaparib", metadata: 0 });
     expect(drug.fullText).toBeGreaterThan(0);
     expect(diagnosis).toMatchObject({ term: "prostate cancer", metadata: 1 });
     expect(diagnosis.fullText).toBeGreaterThan(0);
-    expect(
-      await keywordTermEvidence(pool, "pubmed:2", query, ["olaparib"]),
-    ).toEqual([{ term: "olaparib", metadata: 1, fullText: null }]);
+    expect(await keywordTermEvidence(pool, "pubmed:2", query)).toEqual([
+      { term: "olaparib", metadata: 1, fullText: null },
+      { term: "prostate cancer", metadata: 0, fullText: null },
+    ]);
     // Without a full text, the metadata rank counts for it too.
     const second = candidates.find(({ id }) => id === "pubmed:2");
     expect(second).toMatchObject({ hasFullText: false, fullTextBm25: null });
@@ -822,6 +820,49 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
     expect(
       candidates.filter(({ score }) => score !== null).map(({ id }) => id),
     ).toEqual(hits.map((hit) => hit.documentId));
+  });
+
+  test("explains terms that contribute to BM25 even when only part of the term is present", async () => {
+    await insert("pubmed:1", "Olaparib for prostate", {
+      full_text: ["https://example.org/1.xml"],
+    });
+    await indexMetadata(pool);
+    await indexFullTexts(
+      pool,
+      fakeDownloader({
+        "https://example.org/1.xml": "Olaparib follow-up for prostate",
+      }),
+    );
+    const matcher = createKeywordMatcher(pool);
+    const state = {
+      focus: event("Olaparib"),
+      context: [event("Prostatakarzinom")],
+    };
+    const steps = new Map<string, unknown>();
+    const hits = await matcher.match(state, {
+      limit: 10,
+      trace: (step, data) => steps.set(step, data),
+    });
+    expect(hits).toMatchObject([
+      { documentId: "pubmed:1", score: 1, matchedTerms: ["olaparib"] },
+    ]);
+    expect(steps.get("candidates")).toMatchObject([
+      {
+        id: "pubmed:1",
+        metadataTerms: ["olaparib"],
+        fullTextTerms: ["olaparib"],
+      },
+    ]);
+
+    const evidence = await keywordTermEvidence(
+      pool,
+      "pubmed:1",
+      steps.get("terms") as KeywordQuery,
+    );
+    const partial = evidence?.find(({ term }) => term === "prostate cancer");
+    expect(partial?.metadata).toBeGreaterThan(0);
+    expect(partial?.fullText).toBeGreaterThan(0);
+    expect(await matcher.match(state, { limit: 10 })).toEqual(hits);
   });
 
   test("ranks by other constants when tuned, and refuses values out of range", async () => {

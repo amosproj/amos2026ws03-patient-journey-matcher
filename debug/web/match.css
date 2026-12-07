@@ -78,6 +78,7 @@ textarea:focus { outline: 3px solid color-mix(in srgb, var(--accent) 15%, transp
   font-variant-numeric: tabular-nums;
 }
 .evidence-heat.evidence-negative { --heat-color: var(--full); }
+.evidence-partial { display: block; font-size: 10px; font-weight: 500; }
 .evidence-heat:focus-visible, .evidence-heat[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: -2px; }
 .evidence-scale { display: flex; gap: 6px; align-items: center; justify-content: end; margin: 7px 0; color: var(--muted); font-size: 10px; }
 .evidence-scale[hidden] { display: none; }
