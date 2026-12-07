@@ -59,6 +59,10 @@ export function eventText(event: JourneyEvent): string {
   return [event.date, event.type, event.label, ...parameters].join("\n");
 }
 
+/** The history in the order of the query. */
+export const newestFirst = (events: readonly JourneyEvent[]) =>
+  events.toSorted((a, b) => b.date.localeCompare(a.date));
+
 export function queryText(
   state: JourneyState,
   include = (_event: JourneyEvent) => true,
@@ -67,10 +71,7 @@ export function queryText(
     "Current situation",
     ...(include(state.focus) ? [eventText(state.focus)] : []),
     "Medical history (newest first)",
-    ...state.context
-      .filter(include)
-      .toSorted((a, b) => b.date.localeCompare(a.date))
-      .map(eventText),
+    ...newestFirst(state.context.filter(include)).map(eventText),
   ].join("\n");
 }
 

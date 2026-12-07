@@ -342,6 +342,24 @@ def test_a_rerank_request_with_other_settings_or_too_much_text_is_refused(
         worker.rerank({**rerank_body(worker, ["one"]), **changes})
 
 
+def test_the_worker_tells_where_the_reranker_stops_reading_when_asked(worker, monkeypatch):
+    class Tokenizer:
+        """One token per word, with its place in the text."""
+
+        def __call__(self, text, add_special_tokens, return_offsets_mapping):
+            return {"offset_mapping": [word.span() for word in re.finditer(r"\S+", text)]}
+
+    monkeypatch.setattr(worker, "load", lambda name: (Tokenizer(), None))
+    monkeypatch.setattr(worker, "scores", lambda name, query, documents, step: [0.5])
+    body = rerank_body(worker, ["one"])
+    assert worker.rerank(body) == {"scores": [0.5]}
+    assert worker.rerank({**body, "offsets": True}) == {"scores": [0.5], "queryEnd": 9}
+    # the end of the last token it reads; JavaScript counts the pill as two characters
+    monkeypatch.setattr(worker, "MAX_TOKENS", 3)
+    assert worker.query_end("qwen-4b", "a \U0001f48a pill and more") == 9
+    assert worker.query_end("qwen-4b", "a pill") == 6
+
+
 def test_health_tells_what_the_reranker_does_while_it_works(worker, monkeypatch):
     clock = [100.0]
     monkeypatch.setattr(worker.time, "monotonic", lambda: clock[0])

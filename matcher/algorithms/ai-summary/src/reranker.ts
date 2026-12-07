@@ -4,7 +4,9 @@ import catalog from "../models.json" with { type: "json" };
 import {
   createWorkerPost,
   cut,
+  eventText,
   instruction,
+  newestFirst,
   queryText,
   WorkerError,
 } from "./encoder.ts";
@@ -22,34 +24,54 @@ export function parseRerankModel(value: string): RerankModel {
   );
 }
 
-/** The score of `text` without the history and, with several events, without each one. */
+/**
+ * The history as the reranker read it, newest first: the events that start in the first `end`
+ * characters of the query, each with the part of its text before that cut.
+ */
+function readHistory(state: JourneyState, end: number) {
+  let start = queryText({ ...state, context: [] }).length + 1;
+  return newestFirst(state.context).flatMap((event) => {
+    const text = eventText(event);
+    const from = start;
+    start += text.length + 1;
+    return from < end ? [{ event, text: text.slice(0, end - from) }] : [];
+  });
+}
+
+/**
+ * The score of `text` without the history and, with several events in `read`, without each one.
+ * Every query holds only what the reranker read of the journey: no other event moves into its cut.
+ */
 async function scoresWithout(
   reranker: Reranker,
   model: RerankModel,
   state: JourneyState,
   text: string,
+  read: ReturnType<typeof readHistory>,
 ) {
-  if (state.context.length === 0) return [];
+  if (read.length === 0) return [];
+  const head = queryText({ ...state, context: [] });
   const variants = [
-    { without: "history", context: [] },
-    ...(state.context.length > 1
-      ? state.context.map((event) => ({
+    { without: "history", query: head },
+    ...(read.length > 1
+      ? read.map(({ event }) => ({
           without: event.id,
           date: event.date,
           label: event.label,
-          context: state.context.filter((other) => other !== event),
+          query: [
+            head,
+            ...read.flatMap((other) =>
+              other.event === event ? [] : [other.text],
+            ),
+          ].join("\n"),
         }))
       : []),
   ];
   const scored = [];
   // one request at a time: the worker scores them one after another anyway
-  for (const { context, ...variant } of variants) {
-    const [score] = await reranker.rerank(
-      model,
-      queryText({ ...state, context }),
-      [text],
-    );
-    scored.push({ ...variant, score });
+  for (const { query, ...variant } of variants) {
+    const { scores } = await reranker.rerank(model, query, [text]);
+    scored.push({ ...variant, score: scores[0] });
   }
   return scored;
 }
@@ -67,12 +89,16 @@ function failure(error: unknown) {
 }
 
 export interface Reranker {
-  /** The probability that each document fits the query, in the order of `documents`. */
+  /**
+   * The probability that each document fits the query, in the order of `documents`; with
+   * `offsets` also where the reranker stopped reading the query, for the debug UI.
+   */
   rerank(
     model: RerankModel,
     query: string,
     documents: string[],
-  ): Promise<number[]>;
+    offsets?: boolean,
+  ): Promise<{ scores: number[]; queryEnd?: number }>;
 }
 
 export function createReranker(
@@ -82,7 +108,7 @@ export function createReranker(
 ): Reranker {
   const post = createWorkerPost("/rerank", "the reranker", url);
   return {
-    async rerank(model, query, documents) {
+    async rerank(model, query, documents, offsets = false) {
       const { repository, revision } = rerankers[model];
       const data = (await post(
         {
@@ -93,9 +119,10 @@ export function createReranker(
           instruction,
           query: cut(query),
           documents: documents.map(cut),
+          ...(offsets && { offsets: true }),
         },
         timeoutMs,
-      )) as { scores?: unknown };
+      )) as { scores?: unknown; queryEnd?: unknown };
       if (
         !Array.isArray(data.scores) ||
         data.scores.length !== documents.length ||
@@ -105,7 +132,12 @@ export function createReranker(
       ) {
         throw new WorkerError("Invalid reranker scores", "invalid");
       }
-      return data.scores as number[];
+      return {
+        scores: data.scores as number[],
+        ...(Number.isSafeInteger(data.queryEnd) && {
+          queryEnd: data.queryEnd as number,
+        }),
+      };
     },
   };
 }
@@ -157,12 +189,13 @@ export function createRerankedMatcher({
           : [];
       });
       const query = queryText(state);
-      let scores: number[];
+      let scored: Awaited<ReturnType<Reranker["rerank"]>>;
       try {
-        scores = await reranker.rerank(
+        scored = await reranker.rerank(
           model,
           query,
           found.map(({ text }) => text),
+          trace !== undefined,
         );
       } catch (error) {
         partFailed?.("reranker", error);
@@ -175,6 +208,9 @@ export function createRerankedMatcher({
         });
         return hits.slice(0, limit);
       }
+      const { scores, queryEnd } = scored;
+      const read =
+        queryEnd === undefined ? undefined : readHistory(state, queryEnd);
       // tie: keep the matcher's order (bf16 scores often tie)
       const ranked = found
         .map((candidate, index) => ({ ...candidate, score: scores[index] }))
@@ -184,6 +220,8 @@ export function createRerankedMatcher({
         depth,
         limit,
         query,
+        // what of the journey the reranker read: up to here, with these history events
+        ...(read && { queryEnd, read: read.map(({ event }) => event.id) }),
         candidates: ranked.map(({ hit, before, score, title, text }) => ({
           documentId: hit.documentId,
           before,
@@ -198,6 +236,11 @@ export function createRerankedMatcher({
         );
         try {
           if (!candidate) throw new Error("Not among the reranked candidates");
+          if (!read) {
+            throw new Error(
+              "The encoder did not say what the reranker read: restart it",
+            );
+          }
           trace("rerank.why", {
             documentId: explainDocument,
             score: candidate.score,
@@ -206,6 +249,7 @@ export function createRerankedMatcher({
               model,
               state,
               candidate.text,
+              read,
             ),
           });
         } catch (error) {

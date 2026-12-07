@@ -336,6 +336,15 @@ def scores(name, query, documents, step=lambda done: None):
     return result
 
 
+def query_end(name, query):
+    """Where reranker `name` stops reading `query`: the end of its MAX_TOKENS, as a JavaScript
+    UTF-16 offset like visibleEnd."""
+    tokenizer, _ = load(name)
+    spans = tokenizer(query, add_special_tokens=False, return_offsets_mapping=True)
+    end = spans["offset_mapping"][:MAX_TOKENS][-1][1]
+    return len(query[:end].encode("utf-16-le")) // 2
+
+
 class ClientGone(Exception):
     """The client closed its connection: no one waits for the answer."""
 
@@ -413,7 +422,11 @@ def rerank(body, gone=lambda: False):
     with working("rerank", name, len(documents)):
         if gone():  # it waited for LOCK
             raise ClientGone
-        return {"scores": scores(name, query, documents, step)}
+        answer = {"scores": scores(name, query, documents, step)}
+        # the debug UI asks what of the journey was read
+        if body.get("offsets") is True:
+            answer["queryEnd"] = query_end(name, query)
+        return answer
 
 
 def encode(body):

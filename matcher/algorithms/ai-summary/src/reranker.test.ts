@@ -1,5 +1,6 @@
 import { createServer, type RequestListener } from "node:http";
 import type { AddressInfo } from "node:net";
+import { text } from "node:stream/consumers";
 import type { Hit, JourneyState, MatchOptions } from "@matcher/core";
 import type { Queryable } from "@matcher/db";
 import { afterEach, expect, test, vi } from "vitest";
@@ -52,7 +53,7 @@ afterEach(() => {
 });
 
 test("reorders the first hits of the matcher by the reranker's scores and keeps the limit", async () => {
-  const rerank = vi.fn(async () => [0.2, 0.8, 0.2]);
+  const rerank = vi.fn(async () => ({ scores: [0.2, 0.8, 0.2] }));
   const matcher = createRerankedMatcher({
     db,
     matcher: inner,
@@ -64,11 +65,17 @@ test("reorders the first hits of the matcher by the reranker's scores and keeps 
   const hits = await matcher.match(state, { limit: 2 });
 
   expect(inner.match.mock.calls[0][1].limit).toBe(20);
-  expect(rerank).toHaveBeenCalledWith("qwen-4b", queryText(state), [
-    "title a\nabstract a\nsubject a",
-    "title b\nabstract b\nsubject b",
-    "title c\nabstract c\nsubject c",
-  ]);
+  // without a trace it does not ask what of the journey was read
+  expect(rerank).toHaveBeenCalledWith(
+    "qwen-4b",
+    queryText(state),
+    [
+      "title a\nabstract a\nsubject a",
+      "title b\nabstract b\nsubject b",
+      "title c\nabstract c\nsubject c",
+    ],
+    false,
+  );
   // a and c tie: a stays before c, as the matcher had them
   expect(hits).toEqual([
     { documentId: "b", score: 1, matchedTerms: ["b"] },
@@ -84,16 +91,19 @@ test("traces every candidate and, for explainDocument, its score without each hi
       { id: "e0", type: "operation", label: "Biopsie", date: "2025-12-01" },
     ],
   };
-  // one paper: a score from the history events in the query; three: their order
+  // one paper: a score from the history events in the query; three: their order, and the
+  // whole journey read
   const rerank = vi.fn(
     async (_model: string, query: string, documents: string[]) =>
       documents.length > 1
-        ? [0.2, 0.8, 0.2]
-        : [
-            0.125 +
-              (query.includes("Prostatektomie") ? 0.5 : 0) +
-              (query.includes("Biopsie") ? 0.25 : 0),
-          ],
+        ? { scores: [0.2, 0.8, 0.2], queryEnd: query.length }
+        : {
+            scores: [
+              0.125 +
+                (query.includes("Prostatektomie") ? 0.5 : 0) +
+                (query.includes("Biopsie") ? 0.25 : 0),
+            ],
+          },
   );
   const steps: { step: string; data: unknown }[] = [];
   const trace = (step: string, data: unknown) => steps.push({ step, data });
@@ -119,6 +129,8 @@ test("traces every candidate and, for explainDocument, its score without each hi
       depth: 20,
       limit: 2,
       query: queryText(history),
+      queryEnd: queryText(history).length,
+      read: ["e1", "e0"],
       candidates: ["b", "a", "c"].map((id) => ({
         documentId: id,
         before: ids.indexOf(id) + 1,
@@ -149,6 +161,63 @@ test("traces every candidate and, for explainDocument, its score without each hi
   expect(steps[3]).toEqual({
     step: "rerank.why",
     data: { documentId: "d", error: "Not among the reranked candidates" },
+  });
+});
+
+test("leaves out only history that the reranker read, and lets no other event into its cut", async () => {
+  const history = {
+    ...state,
+    context: [
+      {
+        id: "e00",
+        type: "visit",
+        label: "Erstvorstellung",
+        date: "2025-11-01",
+      },
+      ...state.context,
+      { id: "e0", type: "operation", label: "Biopsie", date: "2025-12-01" },
+    ],
+  };
+  const head = queryText({ ...history, context: [] });
+  // the reranker stops in the middle of e0, the second newest event: e00 is never read
+  const queryEnd = queryText(history).indexOf("Biopsie") + 3;
+  const rerank = vi.fn(
+    async (_model: string, _query: string, documents: string[]) =>
+      documents.length > 1
+        ? { scores: [0.2, 0.8, 0.2], queryEnd }
+        : { scores: [0.5] },
+  );
+  const steps: { step: string; data: unknown }[] = [];
+  const trace = (step: string, data: unknown) => steps.push({ step, data });
+  await createRerankedMatcher({
+    db,
+    matcher: inner,
+    model: "qwen-4b",
+    reranker: { rerank },
+  }).match(history, { limit: 2, trace, explainDocument: "b" });
+
+  expect(steps[0].data).toMatchObject({ queryEnd, read: ["e1", "e0"] });
+  expect(steps[1].data).toMatchObject({
+    variants: [{ without: "history" }, { without: "e1" }, { without: "e0" }],
+  });
+  expect(rerank.mock.calls.slice(1).map(([, query]) => query)).toEqual([
+    head,
+    `${head}\n2025-12-01\noperation\nBio`,
+    `${head}\n2026-01-01\noperation\nProstatektomie`,
+  ]);
+
+  // a worker that does not say where it stopped: no test, instead of one on the whole history
+  steps.length = 0;
+  await createRerankedMatcher({
+    db,
+    matcher: inner,
+    model: "qwen-4b",
+    reranker: { rerank: async () => ({ scores: [0.2, 0.8, 0.2] }) },
+  }).match(history, { limit: 2, trace, explainDocument: "b" });
+  expect(steps[0].data).not.toHaveProperty("read");
+  expect(steps[1].data).toEqual({
+    documentId: "b",
+    error: "The encoder did not say what the reranker read: restart it",
   });
 });
 
@@ -208,6 +277,26 @@ test("refuses scores that do not fit the documents", async () => {
       message: "Invalid reranker scores",
     });
   }
+  await answering.close();
+});
+
+test("asks where the reranker stopped reading only when told to, and passes the answer on", async () => {
+  const asked: unknown[] = [];
+  let queryEnd: unknown = 5;
+  const answering = await worker(async (request, response) => {
+    asked.push(JSON.parse(await text(request)).offsets);
+    response.end(JSON.stringify({ scores: [0.5], queryEnd }));
+  });
+  const reranker = createReranker(answering.url);
+  expect(await reranker.rerank("qwen-4b", "query", ["one"], true)).toEqual({
+    scores: [0.5],
+    queryEnd: 5,
+  });
+  queryEnd = null; // a worker that cannot tell
+  expect(await reranker.rerank("qwen-4b", "query", ["one"])).toEqual({
+    scores: [0.5],
+  });
+  expect(asked).toEqual([true, undefined]);
   await answering.close();
 });
 

@@ -40,12 +40,13 @@ const rrReduced = matchMedia("(prefers-reduced-motion: reduce)");
 const rrDevice = (device) => device === "cpu" ? "the processor (cpu)" : device === "mps" ? "the GPU of this Mac (mps)" : device || "the encoder";
 const rrClock = (s) => s < 60 ? `${Math.floor(s)} s` : `${Math.floor(s / 60)} min ${Math.floor(s % 60)} s`;
 
-// What the reranker passes of "Test each history event" leave out: the history, then each event.
+// What the reranker passes of "Test each history event" leave out: the history, then each event
+// the reranker read of it.
 function rrVariants(patient) {
-  const context = rrStep("journey")?.context || [];
-  if (!context.length) return [];
+  const read = rrReranked()?.read || [];
+  if (!read.length) return [];
   const events = new Map((patient?.events || []).map((event) => [event.id, event]));
-  return [{ label: "the whole history" }, ...(context.length > 1 ? context.map((id) => {
+  return [{ label: "the whole history" }, ...(read.length > 1 ? read.map((id) => {
     const event = events.get(id);
     const label = event?.label?.length > 80 ? `${event.label.slice(0, 79).trimEnd()}…` : event?.label;
     return { label: event ? `“${label}”${event.date ? ` (${event.date})` : ""}` : `history event ${id}` };
@@ -191,7 +192,7 @@ function rrSteps(run, now) {
     ["search", "Get the candidates from graph + keyword"],
     run.loads && ["load", "Load the reranker into memory"],
     ["rerank", `Rerank ${run.total ?? 20} papers`, run.total ? `${run.done} of ${run.total}` : ""],
-    run.kind === "test" && run.variants.length && ["variants", `Score the paper without the whole history${run.variants.length > 1 ? `, then without each of its ${run.variants.length - 1} events` : ""}`, `${run.passes} of ${run.variants.length}`],
+    run.kind === "test" && run.variants.length && ["variants", `Score the paper without the whole history${run.variants.length > 1 ? `, then without each of the ${run.variants.length - 1} events the reranker read` : ""}`, `${run.passes} of ${run.variants.length}`],
     ["finish", "Sort and return the results"],
   ].filter(Boolean);
   return steps.map(([phase, label, count]) => {
@@ -505,6 +506,7 @@ function rrRenderWhy(rows, rerank) {
   panel.hidden = !row;
   if (!row) return;
   const why = rr.why?.documentId === row.id ? rr.why : null;
+  const history = rrStep("journey")?.context?.length ?? 0;
   const figure = (value, label) => h("div", {}, h("b", {}, value), h("span", {}, label));
   panel.replaceChildren(
     h("div", { class: "rr-why-head" },
@@ -516,20 +518,20 @@ function rrRenderWhy(rows, rerank) {
         figure(row.ranks.graph ?? "–", "graph rank"),
         figure(row.ranks.keyword ?? "–", "keyword rank"))),
     h("div", { class: "rr-why-body" },
-      rrWhyTest(row, why),
+      rrWhyTest(row, why, history),
       h("div", { class: "rr-read" },
         h("h4", {}, "What the reranker read"),
-        h("p", { class: "muted small" }, "An instruction, then the journey and the paper, each cut to its first 512 tokens (about 2,000 characters)."),
-        h("details", {}, h("summary", {}, "Journey"), h("pre", {}, rerank.query)),
+        h("p", { class: "muted small" }, `An instruction, then the journey and the paper, each cut to its first 512 tokens (about 2,000 characters).${rerank.read && history ? ` Of this journey that is the focus event and ${rerank.read.length} of its ${plural(history, "history event")}.` : ""}`),
+        h("details", {}, h("summary", {}, rerank.queryEnd == null ? "Journey" : "Journey, as far as it was read"), h("pre", {}, rerank.query.slice(0, rerank.queryEnd ?? undefined))),
         h("details", {}, h("summary", {}, "Paper: title, abstract, subjects"), h("pre", {}, row.text || "–")))));
 }
 
 // Occlusion: the score drop without a part of the history is what that part adds.
-function rrWhyTest(row, why) {
+function rrWhyTest(row, why, history) {
   const parts = [h("h4", {}, "What the history adds")];
-  if (!why) parts.push(h("p", { class: "muted small" }, "Scores this paper again for the same focus event: once without the whole history, then once without each history event. Where the score drops, that part of the history raised it."));
+  if (!why) parts.push(h("p", { class: "muted small" }, "Scores this paper again for the same focus event: once without the whole history, then once without each history event that the reranker read. Where the score drops, that part of the history raised it."));
   else if (why.error) parts.push(h("div", { class: "notice" }, why.error));
-  else if (!why.variants.length) parts.push(h("p", { class: "muted small" }, "The journey has no history before the focus event, so there is nothing to leave out."));
+  else if (!why.variants.length) parts.push(h("p", { class: "muted small" }, history ? "The reranker read none of the history: the focus event fills its 512 tokens, so there is nothing to leave out." : "The journey has no history before the focus event, so there is nothing to leave out."));
   else {
     // the whole history first, then the events with the largest effect
     const variants = why.variants.map((variant) => ({ ...variant, delta: why.score - variant.score }))
