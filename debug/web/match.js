@@ -253,7 +253,8 @@ async function mtRun(fresh) {
   const fields = $("#mt-proximity").checked ? "#mt-tuning input, #mt-proximity-fields input" : "#mt-tuning input";
   const invalid = via === "direct" && mtAlgorithm() === "keyword" && [...document.querySelectorAll(fields)].find((input) => !input.checkValidity());
   if (invalid) {
-    mtFailed(`${invalid.dataset.name} must be ${invalid.step === "1" ? "a whole number" : "a number"} from ${invalid.min} to ${invalid.max}`);
+    const kind = invalid.step === "1" ? "a whole number" : invalid.step === "any" ? "a number" : `a multiple of ${invalid.step}`;
+    mtFailed(`${invalid.dataset.name} must be ${kind} from ${invalid.min} to ${invalid.max}`);
     return;
   }
   let result = mt.cache.get(key);
