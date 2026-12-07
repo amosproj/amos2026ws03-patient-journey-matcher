@@ -84,7 +84,10 @@ async function rrProgressStart(run) {
 // Ends a running match: the server ends the matcher, which stops the encoder.
 function rrEnd(run) {
   run.abort.abort();
-  api("/api/match/stop", { method: "POST", body: JSON.stringify({ run: run.id }) }).catch(() => {});
+  // a match that was only just sent has not started yet: ask again until it is there to stop
+  const stop = (tries) => api("/api/match/stop", { method: "POST", body: JSON.stringify({ run: run.id }) })
+    .then((answer) => { if (!answer.stopped && tries > 1) setTimeout(() => stop(tries - 1), 1000); }).catch(() => {});
+  stop(3);
 }
 
 // Stop: the previous results stay.
