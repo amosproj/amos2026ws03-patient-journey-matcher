@@ -110,6 +110,39 @@ test("sends only the start of a long text, and no half of a character pair", asy
   }
 });
 
+test.each([
+  { device: "cpu", sizes: [4, 4, 4, 4] },
+  { device: "mps", sizes: [4, 4, 4, 4] },
+  { device: null, sizes: [4, 4, 4, 4] },
+  { device: "cuda", sizes: [16] },
+])(
+  "batches long query requests for worker device $device",
+  async ({ device, sizes }) => {
+    const batches: string[][] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: URL, init: { body: string }) => {
+        if (url.pathname === "/health")
+          return Response.json({ device }, { status: device ? 200 : 503 });
+        const { texts } = JSON.parse(init.body) as { texts: string[] };
+        batches.push(texts);
+        return Response.json({
+          vectors: texts.map((text) => vector(Number(text))),
+        });
+      }),
+    );
+    try {
+      const texts = Array.from({ length: 16 }, (_, index) => String(index));
+      expect(await createEncoder().encode("qwen", "query", texts)).toEqual(
+        texts.map((text) => vector(Number(text))),
+      );
+      expect(batches.map(({ length }) => length)).toEqual(sizes);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  },
+);
+
 // The names of the indexes that exist: a change to what is hashed would leave them unused.
 test("the index tables keep their names, whatever device the worker runs on", () => {
   expect(indexTable("qwen")).toBe("ai_summary.qwen_c090b2ac8c6c4a46");

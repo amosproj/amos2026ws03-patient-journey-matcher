@@ -9,6 +9,8 @@ const instruction =
   "Given a patient's current medical situation and history, retrieve resources relevant to the current situation.";
 /** The start of a text that is sent: several times what the encoder reads of it (`maxTokens`). */
 const MAX_CHARACTERS = 20_000;
+// CPU and MPS encode texts in sequence. Keep query chunks short enough for their deadline.
+const SERIAL_QUERY_BATCH_SIZE = 4;
 
 export function parseModel(value: string): Model {
   if (Object.hasOwn(models, value)) return value as Model;
@@ -84,6 +86,20 @@ export function createEncoder(
   if (!["127.0.0.1", "localhost", "[::1]"].includes(endpoint.hostname)) {
     throw new Error("SEMANTIC_URL must use a loopback host");
   }
+  async function usesCuda(): Promise<boolean> {
+    try {
+      const response = await fetch(new URL("/health", endpoint), {
+        redirect: "error",
+        signal: AbortSignal.timeout(1_000),
+      });
+      if (!response.ok) return false;
+      const health = (await response.json()) as { device?: unknown } | null;
+      return health?.device === "cuda";
+    } catch {
+      return false;
+    }
+  }
+
   async function request(
     model: Model,
     mode: "query" | "document",
@@ -111,6 +127,30 @@ export function createEncoder(
       visibleEnd?: unknown;
     };
   }
+  async function encodeBatch(
+    model: Model,
+    mode: "query" | "document",
+    texts: string[],
+  ): Promise<number[][]> {
+    const data = await request(model, mode, texts);
+    if (!Array.isArray(data.vectors) || data.vectors.length !== texts.length) {
+      throw new Error("Invalid embedding count");
+    }
+    return data.vectors.map((vector: unknown) => {
+      if (
+        !Array.isArray(vector) ||
+        vector.length !== models[model].dimensions ||
+        !vector.every(
+          (value) => typeof value === "number" && Number.isFinite(value),
+        ) ||
+        Math.abs(Math.hypot(...vector) - 1) > 0.01
+      ) {
+        throw new Error("Invalid embedding vector");
+      }
+      return vector as number[];
+    });
+  }
+
   return {
     async visibleDocumentEnd(model, document) {
       const { visibleEnd } = await request(model, "document", [document], true);
@@ -122,26 +162,23 @@ export function createEncoder(
         : undefined;
     },
     async encode(model, mode, texts) {
-      const data = await request(model, mode, texts);
       if (
-        !Array.isArray(data.vectors) ||
-        data.vectors.length !== texts.length
+        mode === "document" ||
+        texts.length <= SERIAL_QUERY_BATCH_SIZE ||
+        (await usesCuda())
       ) {
-        throw new Error("Invalid embedding count");
+        return encodeBatch(model, mode, texts);
       }
-      return data.vectors.map((vector: unknown) => {
-        if (
-          !Array.isArray(vector) ||
-          vector.length !== models[model].dimensions ||
-          !vector.every(
-            (value) => typeof value === "number" && Number.isFinite(value),
-          ) ||
-          Math.abs(Math.hypot(...vector) - 1) > 0.01
-        ) {
-          throw new Error("Invalid embedding vector");
-        }
-        return vector as number[];
-      });
+      const vectors: number[][] = [];
+      for (
+        let start = 0;
+        start < texts.length;
+        start += SERIAL_QUERY_BATCH_SIZE
+      ) {
+        const batch = texts.slice(start, start + SERIAL_QUERY_BATCH_SIZE);
+        vectors.push(...(await encodeBatch(model, mode, batch)));
+      }
+      return vectors;
     },
   };
 }
