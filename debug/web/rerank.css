@@ -18,16 +18,13 @@
 .rr-bar > i {
   position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit;
   background: linear-gradient(135deg, color-mix(in srgb, var(--panel) 20%, transparent) 25%, transparent 25% 50%, color-mix(in srgb, var(--panel) 20%, transparent) 50% 75%, transparent 75%) 0 0 / 16px 16px, var(--accent);
-  animation: rr-ribs .8s linear infinite;
+  animation: rr-ribs .8s linear infinite; transition: width .25s ease-out;
 }
 @keyframes rr-ribs { to { background-position: -16px 0, 0 0; } }
 /* while the length of the work is not known */
 .rr-bar.indeterminate > i { width: 30%; background: var(--series); animation: rr-sweep 1.5s cubic-bezier(.45, 0, .55, 1) infinite; }
 @keyframes rr-sweep { from { left: -30%; } to { left: 100%; } }
-/* waiting for another request, after the length was known: the bar keeps its place */
-.rr-bar.waiting > i { animation: pulse 1.6s ease-in-out infinite; }
 .rr-times { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.rr-times span:last-child { color: var(--text); }
 .rr-steps { display: grid; gap: 7px; margin: 4px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); list-style: none; font-size: 12.5px; }
 .rr-steps li { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 9px; align-items: center; color: var(--muted); }
 .rr-steps li.current { color: var(--text); font-weight: 600; }

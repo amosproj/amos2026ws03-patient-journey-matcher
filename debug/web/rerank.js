@@ -35,24 +35,10 @@ async function rrShow() {
 }
 
 // ── Progress while a match runs, from the encoder's /health ─────────────────────────────────
-// The bar never goes back, never waits at 100% and speeds up near the end (Harrison et al. 2007).
 const RR_POLL_MS = 1000;
-const RR_SLOWER = 1.15; // the bar expects a paper to take this much longer: it catches up, rather than waits
-const RR_END = 0.97; // what the bar reaches when the reranker is done; the rest when the answer is there
 const rrReduced = matchMedia("(prefers-reduced-motion: reduce)");
 const rrDevice = (device) => device === "cpu" ? "the processor (cpu)" : device === "mps" ? "the GPU of this Mac (mps)" : device || "the encoder";
 const rrClock = (s) => s < 60 ? `${Math.floor(s)} s` : `${Math.floor(s / 60)} min ${Math.floor(s % 60)} s`;
-const rrPaceKey = (run) => `rr-pace ${run.device} ${run.model}`;
-
-function rrLeft(seconds) {
-  if (seconds < 10) return "a few seconds left";
-  if (seconds < 60) return `about ${Math.ceil(seconds / 5) * 5} s left`;
-  const rounded = Math.ceil(seconds / 10) * 10, rest = rounded % 60;
-  return `about ${Math.floor(rounded / 60)} min${rest ? ` ${rest} s` : ""} left`;
-}
-
-// The part of a paper done after `x` of its expected time: linear, then ever slower, never 1.
-const rrEase = (x) => x <= 0.85 ? x : 0.85 + 0.15 * (1 - Math.exp(-(x - 0.85) / 0.15));
 
 // What the reranker passes of "Test each history event" leave out: the history, then each event.
 function rrVariants(patient) {
@@ -70,32 +56,28 @@ async function rrProgressStart(run) {
   const state = await api("/api/index/encoder").catch(() => null);
   if (run.ticket !== rr.ticket) return;
   Object.assign(run, {
-    started: performance.now(), shown: 0, phase: "search", total: null, done: 0, passes: 0,
+    started: performance.now(), phase: "search", total: null, done: 0, passes: 0,
     baseline: state?.requests ?? null, reports: state?.requests != null, device: state?.device,
     loads: Boolean(state && !(state.loaded || []).includes(run.model)), phases: { search: performance.now() },
   });
-  run.pace = Number(localStorage.getItem(rrPaceKey(run))) || null;
   const el = run.el = {
     title: h("h3", { id: "rr-progress-title" }),
     detail: h("p", { class: "rr-progress-detail" }),
     fill: h("i"),
     elapsed: h("span"),
-    left: h("span"),
     steps: h("ol", { class: "rr-steps" }),
     live: h("p", { class: "rr-live", "aria-live": "polite" }),
   };
   el.bar = h("div", { class: "rr-bar indeterminate", role: "progressbar", "aria-labelledby": "rr-progress-title", "aria-valuemin": 0, "aria-valuemax": 100 }, el.fill);
   $("#rr-progress").replaceChildren(h("div", { class: "rr-progress-card" },
     h("span", { class: "rr-progress-kind" }, run.kind === "test" ? "Test each history event" : "Match"),
-    el.title, el.detail, el.bar, h("div", { class: "rr-times" }, el.elapsed, el.left), el.steps,
+    el.title, el.detail, el.bar, h("div", { class: "rr-times" }, el.elapsed), el.steps,
     h("div", { class: "buttons" }, h("button", { type: "button", onclick: () => rrStop(run) }, "Stop")), el.live));
   $("#rr-progress").hidden = false;
   rr.run = run;
   rrDraw(run);
   rrPoll(run);
-  const frame = () => { if (rr.run !== run) return; rrDraw(run); run.frame = requestAnimationFrame(frame); };
-  if (rrReduced.matches) run.ticker = setInterval(() => rrDraw(run), 1000);
-  else run.frame = requestAnimationFrame(frame);
+  run.ticker = setInterval(() => rrDraw(run), 1000);
 }
 
 // Ends a running match: the server ends the matcher, which stops the encoder.
@@ -117,23 +99,21 @@ function rrStop(run) {
 function rrProgressStop() {
   const run = rr.run;
   rr.run = null;
-  if (run) { clearTimeout(run.poll); clearInterval(run.ticker); cancelAnimationFrame(run.frame); }
+  if (run) { clearTimeout(run.poll); clearInterval(run.ticker); }
   $("#rr-progress").hidden = true;
 }
 
 // The answer is there: the bar fills, then the results replace the card.
 async function rrProgressDone(run) {
   if (rr.run !== run) return;
-  if (run.measured) localStorage.setItem(rrPaceKey(run), String(run.pace));
-  clearTimeout(run.poll); clearInterval(run.ticker); cancelAnimationFrame(run.frame);
+  clearTimeout(run.poll); clearInterval(run.ticker);
   const seconds = (performance.now() - run.started) / 1000;
-  run.el.bar.classList.remove("indeterminate", "waiting");
+  run.el.bar.classList.remove("indeterminate");
   run.el.fill.style.width = "100%";
   run.el.bar.setAttribute("aria-valuenow", 100);
   run.el.bar.setAttribute("aria-valuetext", "Done");
   run.el.title.textContent = "Done";
   run.el.elapsed.textContent = `Took ${rrClock(seconds)}`;
-  run.el.left.textContent = "";
   run.phases.finish ??= performance.now();
   run.phase = "end";
   run.done = run.total;
@@ -168,7 +148,6 @@ function rrTrack(run, state) {
     if (work.number === run.main) {
       run.total = work.total;
       run.done = work.done;
-      if (work.per_document != null) Object.assign(run, { pace: work.per_document, measured: true });
     } else {
       run.done = run.total;
       run.pass = work.number - run.main;
@@ -183,28 +162,10 @@ function rrTrack(run, state) {
     if (run.pass) run.passes = run.pass;
     phase = run.kind === "test" && run.passes < run.variants.length ? "variants" : "finish";
   }
-  run.work = work && ours ? work : null;
-  run.polledAt = now;
   if (phase !== run.phase) {
     run.phases[phase] ??= now;
     run.phase = phase;
   }
-}
-
-// Pace, papers done and left and the current paper's part; null while the length is unknown.
-function rrEstimate(run, now) {
-  const units = (run.total ?? 0) + (run.kind === "test" ? run.variants.length : 0);
-  if (!run.pace || !run.total) return null;
-  let completed;
-  if (run.phase === "rerank") completed = run.done;
-  else if (run.phase === "variants") completed = run.total + run.passes;
-  else if (run.phase === "finish") completed = units;
-  else return null;
-  const since = run.work?.step_seconds != null ? run.work.step_seconds + (now - run.polledAt) / 1000 : null;
-  const partial = since != null && completed < units ? rrEase(since / (run.pace * RR_SLOWER)) : 0;
-  // the paper in work: what is left of its expected time; then the recent pace for the rest
-  const left = (completed < units ? Math.max(0, run.pace - (since ?? 0)) + (units - completed - 1) * run.pace : 0) + 1;
-  return { u: Math.min(units, completed + partial), units, left };
 }
 
 function rrPhaseText(run) {
@@ -216,7 +177,7 @@ function rrPhaseText(run) {
     case "wait": return ["Waiting for the encoder", `It finishes an earlier request first${run.other?.task === "rerank" ? ` (${run.other.done} of ${run.other.total} papers)` : ""}: it works on one at a time.`];
     case "search": return ["Getting the candidates from graph + keyword", "Their first 20 papers go to the reranker."];
     case "load": return ["Loading the reranker", `${model} goes from the disk into the memory of ${device}: once after the encoder starts, or after it ran another model.`];
-    case "rerank": return [`Reranking: ${run.done} of ${run.total} papers done`, `${model} on ${device}${run.measured ? `, one paper at a time, about ${run.pace.toFixed(1)} s each` : ""}.`];
+    case "rerank": return [`Reranking: ${run.done} of ${run.total} papers done`, `${model} on ${device}.`];
     case "variants": return [`Scoring the paper without its history: ${pass} of ${run.variants.length}`, `Same focus event, without ${run.variants[pass - 1]?.label ?? "part of the history"}.`];
     default: return ["Sorting and returning the results", "The reranker is done; the matcher orders the papers by their score."];
   }
@@ -245,43 +206,21 @@ function rrSteps(run, now) {
 }
 
 function rrDraw(run) {
-  const now = performance.now(), el = run.el, estimate = rrEstimate(run, now);
-  let target = null;
-  if (run.phase === "finish") {
-    run.phases.finish ??= now;
-    target = RR_END + (0.995 - RR_END) * (1 - Math.exp(-(now - run.phases.finish) / 1500));
-  } else if (estimate) {
-    const elapsed = (now - run.started) / 1000;
-    // the first known length: the bar starts where the time waited so far puts it
-    if (!run.base || run.base.units !== estimate.units) {
-      run.base = { d: run.base ? run.shown : Math.min(0.6, Math.max(0.04, elapsed / (elapsed + estimate.left * RR_SLOWER))), u: estimate.u, units: estimate.units };
-    }
-    const x = Math.max(0, (estimate.u - run.base.u) / Math.max(1e-6, estimate.units - run.base.u));
-    target = run.base.d + (RR_END - run.base.d) * (0.75 * x + 0.25 * x * x); // speeds up toward the end
-  }
-  const known = target != null || run.base != null;
+  const now = performance.now(), el = run.el;
+  // the bar: the papers and test passes done, of all; not before the reranker has counted one
+  const done = run.done + run.passes, percent = Math.round((100 * done) / (run.total + run.variants.length));
+  const known = done > 0;
   el.bar.classList.toggle("indeterminate", !known);
-  el.bar.classList.toggle("waiting", known && target == null);
-  if (target != null) {
-    const dt = Math.min(1, (now - (run.drawn ?? now)) / 1000);
-    run.shown = Math.max(run.shown, rrReduced.matches ? target : run.shown + (target - run.shown) * (1 - Math.exp(-dt / 0.35)));
-    el.fill.style.width = `${(100 * run.shown).toFixed(2)}%`;
-  }
-  run.drawn = now;
-  // the words once a second, or at once when the phase changes
-  if (run.texted && now - run.texted < 1000 && run.shownPhase === run.phase) return;
-  run.texted = now;
+  if (known) el.fill.style.width = `${percent}%`;
   const [title, detail] = rrPhaseText(run);
-  const left = estimate && run.phase !== "finish" ? rrLeft(estimate.left) : "";
   el.title.textContent = title;
   el.title.title = title;
   el.detail.textContent = detail;
   el.detail.title = detail;
   el.elapsed.textContent = `${rrClock((now - run.started) / 1000)} elapsed`;
-  el.left.textContent = left;
-  if (known) el.bar.setAttribute("aria-valuenow", Math.round(100 * run.shown));
+  if (known) el.bar.setAttribute("aria-valuenow", percent);
   else el.bar.removeAttribute("aria-valuenow");
-  el.bar.setAttribute("aria-valuetext", [title, left].filter(Boolean).join(", "));
+  el.bar.setAttribute("aria-valuetext", title);
   el.steps.replaceChildren(...rrSteps(run, now));
   if (run.shownPhase !== run.phase) el.live.textContent = `${title}. ${detail}`;
   run.shownPhase = run.phase;

@@ -355,16 +355,13 @@ def working(task, name, total):
     global REQUESTS
     with LOCK:
         REQUESTS += 1
-        now = time.monotonic()
         WORK.update(
             task=task,
             model=name,
             number=REQUESTS,
             done=0,
             total=total,
-            started=now,
-            moved=None,
-            laps=[],
+            started=time.monotonic(),
         )
         try:
             yield
@@ -377,7 +374,6 @@ def work_state():
     work = dict(WORK)
     if not work:
         return None
-    now, laps, moved = time.monotonic(), work["laps"], work["moved"]
     return {
         "task": work["task"],
         "model": work["model"],
@@ -385,10 +381,7 @@ def work_state():
         "loading": work["model"] not in LOADED,
         "done": work["done"],
         "total": work["total"],
-        "seconds": round(now - work["started"], 2),
-        # pace of the last documents (it changes when the system swaps), time on the current one
-        "per_document": round(sum(laps) / len(laps), 3) if laps else None,
-        "step_seconds": round(now - moved, 2) if moved is not None else None,
+        "seconds": round(time.monotonic() - work["started"], 2),
     }
 
 
@@ -412,11 +405,7 @@ def rerank(body, gone=lambda: False):
         raise ValueError("Invalid rerank request")
 
     def step(done):
-        now = time.monotonic()
-        if WORK["moved"] is not None and done > WORK["done"]:
-            lap = (now - WORK["moved"]) / (done - WORK["done"])
-            WORK["laps"] = [*WORK["laps"][-4:], lap]
-        WORK.update(done=done, moved=now)
+        WORK["done"] = done
         # on cuda all documents go in one pass: only before it
         if done < len(documents) and gone():
             raise ClientGone

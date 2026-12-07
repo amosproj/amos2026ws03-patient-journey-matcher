@@ -365,19 +365,12 @@ def test_health_tells_what_the_reranker_does_while_it_works(worker, monkeypatch)
     assert worker.rerank(rerank_body(worker, ["one", "two"])) == {"scores": [0.5, 0.5]}
     work = {"task": "rerank", "model": "qwen-4b", "number": 1, "total": 2}
     assert seen == [
-        {**work, "loading": True, "done": 0, "seconds": 0.0}
-        | {"per_document": None, "step_seconds": None},
-        {**work, "loading": False, "done": 1, "seconds": 26.0}
-        | {"per_document": 5.0, "step_seconds": 1.0},
-        {**work, "loading": False, "done": 2, "seconds": 32.0}
-        | {"per_document": 5.5, "step_seconds": 1.0},
+        {**work, "loading": True, "done": 0, "seconds": 0.0},
+        {**work, "loading": False, "done": 1, "seconds": 26.0},
+        {**work, "loading": False, "done": 2, "seconds": 32.0},
     ]
-    # the pace of the last five documents
-    seen.clear()
-    assert worker.rerank(rerank_body(worker, ["text"] * 7))["scores"] == [0.5] * 7
-    assert seen[-1]["per_document"] == 6.0
     after = worker.worker_configuration()
-    assert (after["work"], after["requests"], after["loaded"]) == (None, 2, ["qwen-4b"])
+    assert (after["work"], after["requests"], after["loaded"]) == (None, 1, ["qwen-4b"])
 
 
 def test_the_reranker_stops_between_documents_when_its_client_is_gone(worker, monkeypatch):
