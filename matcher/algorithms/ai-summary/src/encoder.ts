@@ -11,6 +11,8 @@ const instruction =
 const MAX_CHARACTERS = 20_000;
 // CPU and MPS encode texts in sequence. Short explanation batches can report progress sooner.
 const SERIAL_BATCH_SIZE = 4;
+// The worker can switch to CPU during inference, so refresh its device periodically.
+const DEVICE_CACHE_MS = 10_000;
 export type EncodedBatch = (vectors: number[][], start: number) => void;
 
 export function parseModel(value: string): Model {
@@ -88,7 +90,10 @@ export function createEncoder(
   if (!["127.0.0.1", "localhost", "[::1]"].includes(endpoint.hostname)) {
     throw new Error("SEMANTIC_URL must use a loopback host");
   }
-  async function usesCuda(): Promise<boolean> {
+  let cachedDevice: { cuda: boolean; expiresAt: number } | undefined;
+  let healthCheck: Promise<boolean> | undefined;
+
+  async function checkCuda(): Promise<boolean> {
     try {
       const response = await fetch(new URL("/health", endpoint), {
         redirect: "error",
@@ -96,10 +101,26 @@ export function createEncoder(
       });
       if (!response.ok) return false;
       const health = (await response.json()) as { device?: unknown } | null;
-      return health?.device === "cuda";
+      const device = health?.device;
+      if (device !== "cuda" && device !== "cpu" && device !== "mps") {
+        return false;
+      }
+      const cuda = device === "cuda";
+      cachedDevice = { cuda, expiresAt: performance.now() + DEVICE_CACHE_MS };
+      return cuda;
     } catch {
       return false;
     }
+  }
+
+  async function usesCuda(): Promise<boolean> {
+    if (cachedDevice && performance.now() < cachedDevice.expiresAt) {
+      return cachedDevice.cuda;
+    }
+    healthCheck ??= checkCuda().finally(() => {
+      healthCheck = undefined;
+    });
+    return healthCheck;
   }
 
   async function request(

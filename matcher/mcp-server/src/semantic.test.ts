@@ -119,11 +119,14 @@ test.each([
   "batches long query requests for worker device $device",
   async ({ device, sizes }) => {
     const batches: string[][] = [];
+    let healthChecks = 0;
     vi.stubGlobal(
       "fetch",
       vi.fn(async (url: URL, init: { body: string }) => {
-        if (url.pathname === "/health")
+        if (url.pathname === "/health") {
+          healthChecks++;
           return Response.json({ device }, { status: device ? 200 : 503 });
+        }
         const { texts } = JSON.parse(init.body) as { texts: string[] };
         batches.push(texts);
         return Response.json({
@@ -145,11 +148,64 @@ test.each([
       expect(report.mock.calls.flatMap(([vectors]) => vectors)).toEqual(
         texts.map((text) => vector(Number(text))),
       );
+      expect(healthChecks).toBe(device ? 1 : 2);
     } finally {
       vi.unstubAllGlobals();
     }
   },
 );
+
+test("shares a health check per encoder and refreshes the device after expiry", async () => {
+  let now = 0;
+  let device = "cuda";
+  let healthChecks = 0;
+  const sizes: number[] = [];
+  const clock = vi.spyOn(performance, "now").mockImplementation(() => now);
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: URL, init: { body: string }) => {
+      if (url.pathname === "/health") {
+        healthChecks++;
+        return Response.json({ device });
+      }
+      const { texts } = JSON.parse(init.body) as { texts: string[] };
+      sizes.push(texts.length);
+      return Response.json({ vectors: texts.map(() => vector(0)) });
+    }),
+  );
+  try {
+    const texts = Array<string>(8).fill("test");
+    const encoder = createEncoder();
+    await encoder.encode("qwen", "query", ["test"]);
+    await encoder.encode("qwen", "document", texts);
+    expect(healthChecks).toBe(0);
+
+    sizes.length = 0;
+    await Promise.all([
+      encoder.encode("qwen", "query", texts),
+      encoder.encode("qwen", "query", texts),
+    ]);
+    expect(healthChecks).toBe(1);
+    expect(sizes).toEqual([8, 8]);
+
+    device = "cpu";
+    now = 9_999;
+    sizes.length = 0;
+    await encoder.encode("qwen", "query", texts);
+    await createEncoder().encode("qwen", "query", texts);
+    expect(healthChecks).toBe(2);
+    expect(sizes).toEqual([8, 4, 4]);
+
+    now = 10_000;
+    sizes.length = 0;
+    await encoder.encode("qwen", "query", texts);
+    expect(healthChecks).toBe(3);
+    expect(sizes).toEqual([4, 4]);
+  } finally {
+    clock.mockRestore();
+    vi.unstubAllGlobals();
+  }
+});
 
 // The names of the indexes that exist: a change to what is hashed would leave them unused.
 test("the index tables keep their names, whatever device the worker runs on", () => {
