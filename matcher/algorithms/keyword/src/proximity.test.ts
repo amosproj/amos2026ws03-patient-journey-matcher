@@ -88,6 +88,12 @@ test("excludes negated journey findings and does not repeat terms or reversed pa
   ).toEqual(psaSurgery);
 });
 
+test("leaves single letters out, such as the words of V. a. and i.v.", () => {
+  expect(
+    eventTermPairs({ label: "V. a. Prostatakarzinom, Docetaxel i.v." }),
+  ).toEqual([["prostate cancer", "docetaxel"]]);
+});
+
 test("has no pairs when fewer than two medical terms remain", () => {
   expect(eventTermPairs({ label: "Verlaufskontrolle" })).toEqual([]);
   expect(eventTermPairs({ label: "PSA" })).toEqual([]);

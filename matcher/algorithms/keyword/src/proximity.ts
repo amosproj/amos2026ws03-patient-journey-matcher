@@ -66,8 +66,9 @@ const MEASUREMENTS = new Map([
 export function eventTermPairs(
   event: Pick<JourneyEvent, "label" | "parameters">,
 ): TermPair[] {
+  // No single letters ("V. a.", "i.v."): "a" stands next to every term of an English text.
   const terms = eventTerms(event).filter(
-    (term) => !isGeneric(term) || MODIFIERS.has(term),
+    (term) => term.length > 1 && (!isGeneric(term) || MODIFIERS.has(term)),
   );
   for (const [key, value] of Object.entries(event.parameters ?? {})) {
     const concept = MEASUREMENTS.get(key);
