@@ -521,6 +521,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Connection", "close")
         self.close_connection = True
         self.end_headers()
+
         def write_record(record: bytes) -> None:
             self.wfile.write(record)
             self.wfile.flush()
@@ -532,7 +533,11 @@ class Handler(BaseHTTPRequestHandler):
             except (BrokenPipeError, ConnectionResetError):
                 return
             except (OSError, RuntimeError) as error:
-                message = str(error) if isinstance(error, RuntimeError) else "The explanation could not start."
+                message = (
+                    str(error)
+                    if isinstance(error, RuntimeError)
+                    else "The explanation could not start."
+                )
                 record = json.dumps({"type": "error", "message": message}) + "\n"
                 with contextlib.suppress(BrokenPipeError, ConnectionResetError):
                     write_record(record.encode())

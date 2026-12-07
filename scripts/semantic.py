@@ -456,8 +456,9 @@ def encode(body):
             tokenizer, _ = load(name)
             if not tokenizer.is_fast:
                 return {"visibleEnd": None}
-            tokens = tokenizer(texts[0], truncation=True, max_length=MAX_TOKENS,
-                               return_offsets_mapping=True)
+            tokens = tokenizer(
+                texts[0], truncation=True, max_length=MAX_TOKENS, return_offsets_mapping=True
+            )
             end = max((end for _, end in tokens["offset_mapping"]), default=0)
             # The dashboard works in JavaScript UTF-16 offsets.
             return {"visibleEnd": len(texts[0][:end].encode("utf-16-le")) // 2}
