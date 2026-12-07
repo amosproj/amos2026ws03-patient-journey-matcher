@@ -211,7 +211,9 @@ def test_the_encoder_starts_on_a_free_port_and_reaches_the_matcher(module, encod
 
 
 @pytest.mark.parametrize("provider", ["gemini", "none"])
-def test_the_encoder_starts_without_gemma_beside_the_gemini_api(module, monkeypatch, provider):
+def test_the_encoder_starts_without_gemma_when_the_provider_is_not_local(
+    module, monkeypatch, provider
+):
     monkeypatch.setenv("SUMMARY_PROVIDER", provider)
     monkeypatch.setattr(part("encoder").subprocess, "Popen", Process)
     monkeypatch.setattr(module.threading, "Thread", Thread)

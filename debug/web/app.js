@@ -83,6 +83,7 @@ systemDark.addEventListener("change", () => {
 });
 
 function showScreen(screen) {
+  if (state.screen !== screen && ["db", "match", "fusion"].includes(state.screen)) dbCloseDetail();
   state.screen = screen;
   controlsToggle.setAttribute("aria-controls", `${screen}-controls`);
   for (const button of document.querySelectorAll("#views button")) {

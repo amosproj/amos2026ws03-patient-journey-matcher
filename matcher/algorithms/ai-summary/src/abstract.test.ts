@@ -66,6 +66,15 @@ test("is only there with the address of a worker, or with Gemini", () => {
   expect(() => createAbstractGenerator()).toThrow("SUMMARY_PROVIDER");
 });
 
+test("disables generation even with a configured worker and stale model", () => {
+  vi.stubEnv("SUMMARY_PROVIDER", "none");
+  vi.stubEnv("SEMANTIC_URL", "http://127.0.0.1:8766");
+  vi.stubEnv("SUMMARY_MODEL", "gemma-3-270m-it");
+  expect(createAbstractGenerator()).toBeUndefined();
+  vi.stubEnv("SUMMARY_URL", "http://127.0.0.1:8767");
+  expect(createAbstractGenerator()).toBeUndefined();
+});
+
 test("sends source text to the pinned local Gemma generator and returns generated prose", async () => {
   vi.spyOn(Date, "now").mockReturnValue(1000);
   const fetch = vi.fn(async () =>

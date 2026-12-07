@@ -9,6 +9,10 @@ interface Ranking {
   weight: number;
 }
 
+function contribution(rank: number, weight: number, rankConstant: number) {
+  return weight / (rankConstant + rank);
+}
+
 /**
  * Reciprocal rank fusion (Cormack et al., SIGIR 2009): merges rankings whose scores cannot be
  * compared, such as two indexes or two approaches. Each ranking adds
@@ -21,7 +25,10 @@ export function reciprocalRankFusion(
   const fused = new Map<string, number>();
   for (const { ranks, weight } of rankings) {
     for (const [id, rank] of ranks) {
-      fused.set(id, (fused.get(id) ?? 0) + weight / (rankConstant + rank));
+      fused.set(
+        id,
+        (fused.get(id) ?? 0) + contribution(rank, weight, rankConstant),
+      );
     }
   }
   return fused;
@@ -58,29 +65,23 @@ export function createFusedMatcher(
       );
       if (failed.length === parts.length) throw failed[0]?.error;
       for (const { name, error } of failed) partFailed?.(name, error);
-      const rankings = answers.map((answer, index) => ({
-        name: parts[index].name,
-        hits: answer.status === "fulfilled" ? answer.value : [],
-      }));
-      const fused = [
-        ...reciprocalRankFusion(
-          rankings.map(({ hits }) => ({
-            ranks: new Map(
-              hits.map((hit, index) => [hit.documentId, index + 1]),
-            ),
-            weight: 1,
-          })),
-        ),
-      ]
+      const rankings = answers.map((answer, index) => {
+        const hits = answer.status === "fulfilled" ? answer.value : [];
+        return {
+          name: parts[index].name,
+          hits,
+          ranks: new Map(hits.map((hit, index) => [hit.documentId, index + 1])),
+          weight: 1,
+        };
+      });
+      const fused = [...reciprocalRankFusion(rankings)]
         .sort(([a, x], [b, y]) => y - x || (a < b ? -1 : 1))
         .slice(0, limit);
       const ranks = (documentId: string) =>
         Object.fromEntries(
-          rankings.flatMap(({ name, hits }) => {
-            const index = hits.findIndex(
-              (hit) => hit.documentId === documentId,
-            );
-            return index < 0 ? [] : [[name, index + 1]];
+          rankings.flatMap(({ name, ranks }) => {
+            const rank = ranks.get(documentId);
+            return rank === undefined ? [] : [[name, rank] as const];
           }),
         );
       trace?.("fusion", {
@@ -91,11 +92,20 @@ export function createFusedMatcher(
           hits: hits.length,
           failed: failed.some((part) => part.name === name),
         })),
-        fused: fused.map(([documentId, score]) => ({
-          documentId,
-          score,
-          ranks: ranks(documentId),
-        })),
+        fused: fused.map(([documentId, score]) => {
+          const partRanks = ranks(documentId);
+          return {
+            documentId,
+            score,
+            ranks: partRanks,
+            contributions: Object.fromEntries(
+              Object.entries(partRanks).map(([name, rank]) => [
+                name,
+                contribution(rank, 1, RANK_CONSTANT),
+              ]),
+            ),
+          };
+        }),
       });
       const best = fused[0]?.[1] ?? 1;
       return fused.map(([documentId, score]) => {
@@ -105,11 +115,19 @@ export function createFusedMatcher(
         const terms = [
           ...new Set(found.flatMap((hit) => hit.matchedTerms ?? [])),
         ];
+        const rankText = Object.entries(ranks(documentId))
+          .map(([name, rank]) => `${name} rank ${rank}`)
+          .join(", ");
         return {
           documentId,
           score: score / best,
           ...(terms.length > 0 && { matchedTerms: terms }),
-          explanation: found.find((hit) => hit.explanation)?.explanation,
+          explanation: [
+            `Rank fusion combined ${rankText}.`,
+            found.find((hit) => hit.explanation)?.explanation,
+          ]
+            .filter(Boolean)
+            .join(" "),
         } satisfies Hit;
       });
     },

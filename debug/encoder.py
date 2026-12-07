@@ -189,7 +189,6 @@ def start_encoder() -> dict[str, Any]:
                     "--locked",
                     "scripts/semantic.py",
                     "--prepare",
-                    # Gemma only where it writes the summaries: not beside the Gemini API.
                     *(["--summaries"] if summary_provider() == "local" else []),
                     "--device",
                     device,

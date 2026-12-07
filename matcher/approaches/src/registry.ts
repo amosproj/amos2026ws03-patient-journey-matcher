@@ -14,6 +14,7 @@ export {
   type AbstractGenerator,
   createAbstractGenerator,
 } from "@matcher/ai-summary";
+export { keywordTermEvidence } from "@matcher/keyword";
 
 /** What the approaches need from the process that runs them. */
 export interface Dependencies {

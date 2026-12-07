@@ -444,7 +444,7 @@
       <section class="mttab" id="mttab-rankings"><div class="rank-lists" id="mt-rankings"></div></section>
       <section class="mttab" id="mttab-answer"><div class="raw" id="mt-raw"></div></section>
       <section class="mttab" id="mttab-client"><div class="client" id="mt-client"></div></section>
-      <aside class="detail" id="mt-detail"></aside>
+      <aside class="detail" id="mt-detail" aria-label="Match result details"></aside>
     </div>
     <section class="mt-pending" id="mt-pending" aria-live="polite" hidden></section>
     <section class="mt-loading" id="mt-loading" aria-live="polite"></section>
@@ -468,6 +468,7 @@
     <div class="stats" id="fu-stats"></div>
     <div class="notice" id="fu-notice" hidden></div>
     <div class="table-wrap"><table><thead><tr id="fu-head"></tr></thead><tbody id="fu-results"></tbody></table></div>
+    <aside class="detail" id="fu-detail" aria-label="Match result details"></aside>
   </main>
 </div>
 
@@ -680,6 +681,8 @@
 <script src="index-ai.js"></script>
 <script src="match-graph.js"></script>
 <script src="match-client.js"></script>
+<script src="semantic-explain.js"></script>
+<script src="match-explain.js"></script>
 <script src="match.js"></script>
 <script src="fusion.js"></script>
 <script src="rerank.js"></script>

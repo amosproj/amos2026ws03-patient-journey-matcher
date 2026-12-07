@@ -115,8 +115,8 @@ export function createAbstractGenerator(
   url = process.env.SUMMARY_URL || process.env.SEMANTIC_URL,
 ): AbstractGenerator | undefined {
   const provider = process.env.SUMMARY_PROVIDER || "local";
-  if (provider === "gemini") return createGeminiGenerator();
   if (provider === "none") return undefined;
+  if (provider === "gemini") return createGeminiGenerator();
   if (provider !== "local") {
     throw new Error("SUMMARY_PROVIDER must be local, gemini or none");
   }

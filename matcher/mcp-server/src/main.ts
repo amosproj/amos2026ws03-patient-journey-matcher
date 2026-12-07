@@ -13,7 +13,9 @@ import {
 import { createDownloader } from "@matcher/download";
 import { explain, explainSource } from "./explain.ts";
 import { createMcpHttpServer } from "./http.ts";
+import { explainKeyword } from "./keyword-explain.ts";
 import { createMatchService } from "./match.ts";
+import { explainSemantic } from "./semantic-explain.ts";
 import { createDocumentSummarizer } from "./summaries.ts";
 
 const port = Number(process.env.MCP_PORT ?? 3000);
@@ -30,14 +32,18 @@ const approaches = createApproaches({
 // of the match, `node src/main.ts get_source` the one `get_source` request; both without a
 // server. The debug UI runs them (debug/README.md).
 const command = process.argv[2];
-const once = command === "explain" || command === "get_source";
+const streamSemantic =
+  command === "semantic_explain" && process.argv[3] === "--stream";
+const evidence =
+  command === "semantic_explain" || command === "keyword_explain";
+const once = command === "explain" || command === "get_source" || evidence;
 // Such a command has no next request that could get a summary written after its answer: it
 // waits for the summaries, as long as the debug UI allows (MATCH_TIMEOUT in debug/matching.py),
 // and ends one that is still being written.
 const ONCE_SUMMARY_WAIT_MS = 180_000;
 const answered = new AbortController();
 // Without a generator the server writes no summaries.
-const generator = createAbstractGenerator();
+const generator = evidence ? undefined : createAbstractGenerator();
 const service = createMatchService(
   [...approaches, ...createFusions(approaches, pool)],
   createDocumentStore(pool),
@@ -54,14 +60,30 @@ const service = createMatchService(
 );
 
 if (once) {
+  const writeRecord = (record: unknown) => console.log(JSON.stringify(record));
+  const heartbeat = streamSemantic
+    ? setInterval(() => writeRecord({ type: "heartbeat" }), 5_000).unref()
+    : undefined;
   try {
     const request: unknown = JSON.parse(await text(process.stdin));
     const answer =
       command === "explain"
         ? await explain(service, request)
-        : await explainSource(service, request);
-    console.log(JSON.stringify(answer));
+        : command === "semantic_explain"
+          ? await explainSemantic(
+              pool,
+              process.env.SEMANTIC_MODEL ?? "",
+              request,
+              streamSemantic
+                ? (data) => writeRecord({ type: "progress", data })
+                : undefined,
+            )
+          : command === "keyword_explain"
+            ? await explainKeyword(pool, request)
+            : await explainSource(service, request);
+    writeRecord(streamSemantic ? { type: "result", data: answer } : answer);
   } finally {
+    clearInterval(heartbeat);
     answered.abort();
     await pool.end();
   }

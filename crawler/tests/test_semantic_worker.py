@@ -60,6 +60,27 @@ def test_only_a_qwen_query_gets_the_instruction(worker, monkeypatch, model, mode
     assert answer == {"vectors": [[1.0]]}
 
 
+def test_document_token_coverage_uses_the_same_limit_and_utf16_offsets(worker, monkeypatch):
+    class Tokenizer:
+        is_fast = True
+
+        def __call__(self, value, **options):
+            assert value == "🧪 alpha trailing text"
+            assert options == {
+                "truncation": True,
+                "max_length": 512,
+                "return_offsets_mapping": True,
+            }
+            return {"offset_mapping": [(0, 0), (0, 1), (2, 7), (0, 0)]}
+
+    monkeypatch.setattr(worker, "load", lambda name: (Tokenizer(), None))
+    monkeypatch.setattr(worker, "embed", lambda *_: pytest.fail("coverage ran the encoder"))
+    request = body(worker, texts=["🧪 alpha trailing text"])
+    assert worker.encode({**request, "offsets": True}) == {"visibleEnd": 8}
+    with pytest.raises(ValueError, match="one document"):
+        worker.encode({**request, "offsets": True, "mode": "query"})
+
+
 @pytest.mark.parametrize(
     "changes",
     [
@@ -685,6 +706,7 @@ def test_a_command_ends_when_its_encoder_ends(worker, programs, monkeypatch, com
         ("debug", "local", True),
         ("index", None, False),  # the index needs only the encoders
         ("start", "gemini", False),  # the Gemini API writes the summaries
+        ("start", "none", False),
         ("debug", "none", False),  # no summaries, no summary model in memory
     ],
 )
