@@ -111,10 +111,10 @@ On the MacBook, median per request: `graph_keyword` and the 8-bit build on the s
 
 ## Reproduce
 
-With the worker serving the reranker (`RERANK_MODEL=qwen-4b`); the 0.6B model needs its entry in [`models.json`](../matcher/algorithms/ai-summary/models.json) back, with the revision above.
+With the worker serving the reranker, for the lists above its 8-bit build (`RERANK_MODEL=qwen-4b-q8`); the 0.6B model needs its entry in [`models.json`](../matcher/algorithms/ai-summary/models.json) back, with the revision above. `pool` writes the folder `graph_keyword_rerank` for every reranker: move it to [`approach-comparison/runs/`](approach-comparison/runs/) under the name of its model, such as `graph_keyword_rerank-qwen4b-q8`, before `compare` reads it.
 
 ```sh
-DATABASE_URL=<snapshot database> RERANK_MODEL=qwen-4b node scripts/benchmark-v1.mjs pool <folder> 10 graph_keyword_rerank
+DATABASE_URL=<snapshot database> RERANK_MODEL=qwen-4b-q8 node scripts/benchmark-v1.mjs pool <folder> 10 graph_keyword_rerank
 cd matcher
 pnpm --filter @matcher/evaluation compare ../research/approach-comparison/runs graph_keyword_rerank-qwen4b-q8 graph_keyword_rerank-qwen06b ai_summary-qwen graph_keyword keyword graph --votes evaluation/benchmark/v1/votes-claude-opus-5-5.json --votes evaluation/benchmark/v1/votes-gpt-6.1-sol.json --votes evaluation/benchmark/v1/votes-gemini-4-neon.json --rulings evaluation/benchmark/v1/rulings.json --json ../research/graph-keyword-reranking/comparison.json
 ```
