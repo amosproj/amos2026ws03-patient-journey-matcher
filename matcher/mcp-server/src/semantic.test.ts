@@ -133,10 +133,18 @@ test.each([
     );
     try {
       const texts = Array.from({ length: 16 }, (_, index) => String(index));
-      expect(await createEncoder().encode("qwen", "query", texts)).toEqual(
+      const encoder = createEncoder();
+      expect(await encoder.encode("qwen", "query", texts)).toEqual(
         texts.map((text) => vector(Number(text))),
       );
       expect(batches.map(({ length }) => length)).toEqual(sizes);
+      batches.length = 0;
+      const report = vi.fn();
+      await encoder.encode("qwen", "document", texts, report);
+      expect(batches.map(({ length }) => length)).toEqual(sizes);
+      expect(report.mock.calls.flatMap(([vectors]) => vectors)).toEqual(
+        texts.map((text) => vector(Number(text))),
+      );
     } finally {
       vi.unstubAllGlobals();
     }
@@ -404,8 +412,17 @@ describe.skipIf(!testDatabaseUrl())(
         ],
       });
       encodeQuery.mockClear();
-      expect(await diagnose({ ...input, sentences: true })).toEqual({
-        kind: "sentences",
+      const onProgress = vi.fn();
+      expect(await diagnose({ ...input, sentences: true, onProgress })).toEqual(
+        {
+          kind: "sentences",
+          passages: [{ kind: "title", text: "Alpha", change: 1 }],
+        },
+      );
+      expect(onProgress).toHaveBeenLastCalledWith({
+        stage: "sentences",
+        completed: 1,
+        total: 1,
         passages: [{ kind: "title", text: "Alpha", change: 1 }],
       });
       expect(

@@ -24,7 +24,10 @@ export {
   parseModel,
   queryText,
 } from "./encoder.ts";
-export { createSemanticExplanation } from "./explanation.ts";
+export {
+  createSemanticExplanation,
+  type SemanticProgress,
+} from "./explanation.ts";
 
 /** Texts in one request to the encoder: the most its worker takes (scripts/semantic.py). */
 const REQUEST_SIZE = 16;

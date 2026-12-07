@@ -1,4 +1,8 @@
-import { createSemanticExplanation, parseModel } from "@matcher/ai-summary";
+import {
+  createSemanticExplanation,
+  parseModel,
+  type SemanticProgress,
+} from "@matcher/ai-summary";
 import type { JourneyEvent } from "@matcher/core";
 import type { Queryable } from "@matcher/db";
 import { z } from "zod";
@@ -27,6 +31,7 @@ export async function explainSemantic(
   db: Queryable,
   model: string,
   input: unknown,
+  onProgress?: (progress: SemanticProgress) => void,
 ) {
   const validated = requestSchema.safeParse(input);
   if (!validated.success)
@@ -90,6 +95,7 @@ export async function explainSemantic(
       variant,
       experiment,
       sentences,
+      onProgress,
     });
   } catch {
     return {

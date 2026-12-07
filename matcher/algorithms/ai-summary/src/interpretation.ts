@@ -1,6 +1,6 @@
 import type { JourneyEvent, JourneyState } from "@matcher/core";
 import { metadataText } from "@matcher/db";
-import type { Encoder, Model } from "./encoder.ts";
+import type { EncodedBatch, Encoder, Model } from "./encoder.ts";
 
 export function dot(a: number[], b: number[]): number {
   return a.reduce((sum, value, index) => sum + value * b[index], 0);
@@ -18,15 +18,40 @@ export function embeddingBatch(encoder: Encoder, model: Model) {
     query: new Map<string, number[]>(),
     document: new Map<string, number[]>(),
   };
-  return async (mode: "query" | "document", texts: string[]) => {
+  return async (
+    mode: "query" | "document",
+    texts: string[],
+    onBatch?: EncodedBatch,
+  ) => {
     const known = cache[mode];
     const pending = [...new Set(texts.filter((text) => !known.has(text)))];
+    let completed = 0;
+    function report() {
+      if (!onBatch) return;
+      const start = completed;
+      const ready: number[][] = [];
+      while (completed < texts.length) {
+        const vector = known.get(texts[completed]);
+        if (!vector) break;
+        ready.push(vector);
+        completed++;
+      }
+      if (ready.length) onBatch(ready, start);
+    }
+
+    report();
     for (let start = 0; start < pending.length; start += 16) {
       const batch = pending.slice(start, start + 16);
-      const vectors = await encoder.encode(model, mode, batch);
-      batch.forEach((text, index) => {
-        known.set(text, vectors[index]);
-      });
+      const remember: EncodedBatch = (vectors, offset) => {
+        vectors.forEach((vector, index) => {
+          known.set(batch[offset + index], vector);
+        });
+        report();
+      };
+      const vectors = onBatch
+        ? await encoder.encode(model, mode, batch, remember)
+        : await encoder.encode(model, mode, batch);
+      remember(vectors, 0);
     }
     return texts.map((text) => known.get(text) as number[]);
   };

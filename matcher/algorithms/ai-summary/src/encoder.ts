@@ -9,8 +9,9 @@ const instruction =
   "Given a patient's current medical situation and history, retrieve resources relevant to the current situation.";
 /** The start of a text that is sent: several times what the encoder reads of it (`maxTokens`). */
 const MAX_CHARACTERS = 20_000;
-// CPU and MPS encode texts in sequence. Keep query chunks short enough for their deadline.
-const SERIAL_QUERY_BATCH_SIZE = 4;
+// CPU and MPS encode texts in sequence. Short explanation batches can report progress sooner.
+const SERIAL_BATCH_SIZE = 4;
+export type EncodedBatch = (vectors: number[][], start: number) => void;
 
 export function parseModel(value: string): Model {
   if (Object.hasOwn(models, value)) return value as Model;
@@ -75,6 +76,7 @@ export interface Encoder {
     model: Model,
     mode: "query" | "document",
     texts: string[],
+    onBatch?: EncodedBatch,
   ): Promise<number[][]>;
   visibleDocumentEnd?(model: Model, text: string): Promise<number | undefined>;
 }
@@ -161,22 +163,22 @@ export function createEncoder(
         ? visibleEnd
         : undefined;
     },
-    async encode(model, mode, texts) {
+    async encode(model, mode, texts, onBatch) {
       if (
-        mode === "document" ||
-        texts.length <= SERIAL_QUERY_BATCH_SIZE ||
+        (mode === "document" && !onBatch) ||
+        texts.length <= SERIAL_BATCH_SIZE ||
         (await usesCuda())
       ) {
-        return encodeBatch(model, mode, texts);
+        const vectors = await encodeBatch(model, mode, texts);
+        onBatch?.(vectors, 0);
+        return vectors;
       }
       const vectors: number[][] = [];
-      for (
-        let start = 0;
-        start < texts.length;
-        start += SERIAL_QUERY_BATCH_SIZE
-      ) {
-        const batch = texts.slice(start, start + SERIAL_QUERY_BATCH_SIZE);
-        vectors.push(...(await encodeBatch(model, mode, batch)));
+      for (let start = 0; start < texts.length; start += SERIAL_BATCH_SIZE) {
+        const batch = texts.slice(start, start + SERIAL_BATCH_SIZE);
+        const encoded = await encodeBatch(model, mode, batch);
+        vectors.push(...encoded);
+        onBatch?.(encoded, start);
       }
       return vectors;
     },

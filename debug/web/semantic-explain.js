@@ -2,45 +2,104 @@
 
 function semanticExplanation(match, model, trace) {
   const request = mt.request;
-  const post = async (extra = {}) => {
-    const data = await api("/api/match/semantic-explain", {
+  const post = async (extra = {}, onProgress) => {
+    const options = {
       method: "POST",
       body: JSON.stringify({ request, technique: model.model, source_id: match.source_id, ...extra }),
-    });
+    };
+    const data = onProgress ? await semanticStream(options, onProgress) : await api("/api/match/semantic-explain", options);
     if (data.error) throw new Error(data.error);
     return data;
   };
   return [semanticSentenceChart(post), semanticAdvanced(match, model, trace, post)];
 }
 
-function semanticSentenceChart(post) {
-  const box = h("div", { class: "semantic-chart", "aria-live": "polite" });
-  async function load() {
-    box.replaceChildren(loadingNote("Checking which sentences helped the match…"));
-    try {
-      const data = await post({ sentences: true });
-      const strongest = data.passages.filter(({ change }) => Number.isFinite(change) && change >= 0.0001)
-        .toSorted((a, b) => b.change - a.change).slice(0, 3);
+async function semanticStream(options, onProgress) {
+  const response = await fetch("/api/match/semantic-explain", {
+    ...options,
+    headers: { "Content-Type": "application/json", Accept: "application/x-ndjson" },
+  });
+  if (!response.ok || !response.headers.get("Content-Type")?.includes("application/x-ndjson")) {
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
+    return data;
+  }
 
-      if (!strongest.length) {
-        box.replaceChildren(matchNote(data.passages.length
-          ? "Leaving out individual pieces of text didn’t noticeably weaken this match."
-          : "We couldn’t verify which parts of the source text the matcher read."));
-        return;
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+  let pending = "";
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) throw new Error("The explanation stopped before it finished.");
+      pending += value;
+      const lines = pending.split("\n");
+      pending = lines.pop();
+      for (const line of lines) {
+        if (!line.trim()) continue;
+        const record = JSON.parse(line);
+        if (record.type === "progress") onProgress(record.data);
+        if (record.type === "result") return record.data;
+        if (record.type === "error") throw new Error(record.message);
       }
+    }
+  } finally {
+    await reader.cancel().catch(() => {});
+  }
+}
 
-      const titleOnly = strongest[0].kind === "title";
-      box.replaceChildren(
-        matchNote(titleOnly
-          ? "The title helped this match. There were no complete abstract or description sentences to test."
-          : "Sentences from the abstract or description. A longer bar means leaving that sentence out weakened the match more."),
-        h("ol", { class: "semantic-bars", "aria-label": "Text ranked by its effect on the match" },
-          ...strongest.map(({ text, change }) => h("li", {},
-            h("p", {}, text),
-            h("div", { class: "semantic-bar", "aria-hidden": "true" },
-              h("span", { style: `--effect:${100 * change / strongest[0].change}%` }))))));
+function semanticProgressText({ stage, completed, total }) {
+  const action = {
+    source: "Preparing source text",
+    sentences: "Checking source passages",
+    events: "Checking journey events",
+    groups: "Checking groups of events",
+    wording: "Comparing wording",
+    subsets: "Checking event combinations",
+  }[stage];
+  return `${action} · ${completed} of ${total} checked. Still working…`;
+}
+
+function semanticSentenceChart(post) {
+  const status = h("div");
+  const chart = h("div");
+  const box = h("div", { class: "semantic-chart" }, status, chart);
+  function render(passages, complete = false) {
+    const strongest = passages.filter(({ change }) => Number.isFinite(change) && change >= 0.0001)
+      .toSorted((a, b) => b.change - a.change).slice(0, 3);
+    if (!strongest.length) {
+      if (complete) chart.replaceChildren(matchNote(passages.length
+        ? "Leaving out individual pieces of text didn’t noticeably weaken this match."
+        : "We couldn’t verify which parts of the source text the matcher read."));
+      return;
+    }
+    chart.replaceChildren(
+      matchNote(strongest[0].kind === "title"
+        ? "The title helped this match. There were no complete abstract or description sentences to test."
+        : "Sentences from the abstract or description. A longer bar means leaving that sentence out weakened the match more."),
+      h("ol", { class: "semantic-bars", "aria-label": "Text ranked by its effect on the match" },
+        ...strongest.map(({ text, change }) => h("li", {},
+          h("p", {}, text),
+          h("div", { class: "semantic-bar", "aria-hidden": "true" },
+            h("span", { style: `--effect:${100 * change / strongest[0].change}%` }))))));
+  }
+
+  async function load() {
+    const checked = [];
+    chart.replaceChildren();
+    status.replaceChildren(loadingNote("Checking which sentences helped the match…"));
+    try {
+      const data = await post({ sentences: true }, (progress) => {
+        status.replaceChildren(loadingNote(semanticProgressText(progress)));
+        if (progress.passages?.length) {
+          checked.push(...progress.passages);
+          render(checked);
+        }
+      });
+      status.replaceChildren();
+      render(data.passages, true);
     } catch (error) {
-      box.replaceChildren(h("p", { class: "error" }, error.message),
+      status.replaceChildren(h("p", { class: "error", role: "status" },
+        checked.length ? `Results are partial. ${error.message}` : error.message),
         h("button", { type: "button", class: "semantic-retry", onclick: load }, "Retry"));
     }
   }
@@ -201,9 +260,22 @@ function semanticAdvanced(match, model, trace, post) {
   let started = false;
   const load = async () => {
     started = true;
-    box.replaceChildren(loadingNote("Computing advanced statistics…"));
+    const checkedEvents = [];
+    const status = h("div", {}, loadingNote("Computing advanced statistics…"));
+    const preview = h("div");
+    box.replaceChildren(status, preview);
     try {
-      const data = await post();
+      const data = await post({}, (progress) => {
+        status.replaceChildren(loadingNote(semanticProgressText(progress)));
+        if (progress.events?.length) {
+          checkedEvents.push(...progress.events);
+          preview.replaceChildren(h("h5", {}, "Journey events checked so far"),
+            matchNote(semanticDeletionNote),
+            matchBars("Event deletion sensitivity", checkedEvents.map(({ label, date, change }) => ({
+              name: label, note: date, value: change,
+            })), { signed: true }));
+        }
+      });
       const { result } = data.model;
       const changed = result.rank !== match.rank || Math.abs(result.score - match.score) > 0.0001 ||
         (trace && Math.abs(result.similarity - trace.similarity) > 0.0001);
@@ -260,7 +332,11 @@ function semanticAdvanced(match, model, trace, post) {
       const calculate = h("button", { type: "button", onclick: async () => {
         calculate.disabled = true;
         experiment.replaceChildren(loadingNote("Comparing all event subsets …"));
-        try { experiment.replaceChildren(...semanticShapley(await post({ experiment: true }))); }
+        try {
+          const result = await post({ experiment: true }, (progress) =>
+            experiment.replaceChildren(loadingNote(semanticProgressText(progress))));
+          experiment.replaceChildren(...semanticShapley(result));
+        }
         catch (error) { experiment.replaceChildren(h("p", { class: "error" }, error.message)); }
         finally { calculate.disabled = false; }
       } }, "Compute Shapley values");
@@ -272,7 +348,8 @@ function semanticAdvanced(match, model, trace, post) {
         h("details", { class: "semantic-panel" }, h("summary", {}, "Experimental event Shapley values"), calculate, experiment),
         matchNote(`Computed in ${fmtSeconds(data.milliseconds / 1000)}, excluding process startup. Scores measure model similarity.`));
     } catch (error) {
-      box.replaceChildren(h("p", { class: "error" }, error.message),
+      status.replaceChildren(h("p", { class: "error", role: "status" },
+        checkedEvents.length ? `Results are partial. ${error.message}` : error.message),
         h("button", { type: "button", class: "semantic-retry", onclick: load }, "Retry"));
     }
   };

@@ -32,6 +32,8 @@ const approaches = createApproaches({
 // of the match, `node src/main.ts get_source` the one `get_source` request; both without a
 // server. The debug UI runs them (debug/README.md).
 const command = process.argv[2];
+const streamSemantic =
+  command === "semantic_explain" && process.argv[3] === "--stream";
 const evidence =
   command === "semantic_explain" || command === "keyword_explain";
 const once = command === "explain" || command === "get_source" || evidence;
@@ -58,6 +60,10 @@ const service = createMatchService(
 );
 
 if (once) {
+  const writeRecord = (record: unknown) => console.log(JSON.stringify(record));
+  const heartbeat = streamSemantic
+    ? setInterval(() => writeRecord({ type: "heartbeat" }), 5_000).unref()
+    : undefined;
   try {
     const request: unknown = JSON.parse(await text(process.stdin));
     const answer =
@@ -68,12 +74,16 @@ if (once) {
               pool,
               process.env.SEMANTIC_MODEL ?? "",
               request,
+              streamSemantic
+                ? (data) => writeRecord({ type: "progress", data })
+                : undefined,
             )
           : command === "keyword_explain"
             ? await explainKeyword(pool, request)
             : await explainSource(service, request);
-    console.log(JSON.stringify(answer));
+    writeRecord(streamSemantic ? { type: "result", data: answer } : answer);
   } finally {
+    clearInterval(heartbeat);
     answered.abort();
     await pool.end();
   }

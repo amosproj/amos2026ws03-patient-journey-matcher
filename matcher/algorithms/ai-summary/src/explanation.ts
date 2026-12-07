@@ -23,6 +23,20 @@ const EVENT_LIMIT = 8;
 const OUTSIDE_TOP_K = 6;
 const EMBEDDING_TOLERANCE = 0.00001;
 
+type PassageChange = {
+  kind: "title" | "abstract" | "subjects";
+  text: string;
+  change: number;
+};
+
+export type SemanticProgress = {
+  stage: "source" | "sentences" | "events" | "groups" | "wording" | "subsets";
+  completed: number;
+  total: number;
+  passages?: PassageChange[];
+  events?: { label: string; date: string; focus: boolean; change: number }[];
+};
+
 export function createSemanticExplanation(
   db: Queryable,
   model: Model,
@@ -37,13 +51,41 @@ export function createSemanticExplanation(
     variant?: JourneyState;
     experiment?: boolean;
     sentences?: boolean;
+    onProgress?: (progress: SemanticProgress) => void;
   }) => {
     const start = performance.now();
-    const { state, documentId, searchOptions, variant, experiment, sentences } =
-      input;
+    const {
+      state,
+      documentId,
+      searchOptions,
+      variant,
+      experiment,
+      sentences,
+      onProgress,
+    } = input;
     const includeProjection = !sentences && !variant && !experiment;
     await search.ready();
     const encode = embeddingBatch(encoder, model);
+    function measure(
+      stage: SemanticProgress["stage"],
+      mode: "query" | "document",
+      texts: string[],
+      details?: (
+        vectors: number[][],
+        start: number,
+      ) => Pick<SemanticProgress, "events" | "passages">,
+    ) {
+      if (!onProgress || !texts.length) return encode(mode, texts);
+      onProgress({ stage, completed: 0, total: texts.length });
+      return encode(mode, texts, (vectors, start) =>
+        onProgress({
+          stage,
+          completed: start + vectors.length,
+          total: texts.length,
+          ...details?.(vectors, start),
+        }),
+      );
+    }
     const original = queryText(state);
     const [vector] = await encode("query", [original]);
     const options = {
@@ -121,7 +163,7 @@ export function createSemanticExplanation(
           return index < 0 || Boolean(mask & (1 << index));
         }),
       );
-      const values = (await encode("query", queries)).map((query) =>
+      const values = (await measure("subsets", "query", queries)).map((query) =>
         cosine(query, target.embedding),
       );
       return {
@@ -138,11 +180,29 @@ export function createSemanticExplanation(
       };
     }
 
+    const eventChange = (embedding: number[], index: number) => ({
+      label: shown[index].label,
+      date: shown[index].date,
+      focus: index === 0,
+      change: similarity - cosine(embedding, target.embedding),
+    });
+    const removed = sentences
+      ? []
+      : await measure(
+          "events",
+          "query",
+          shown.map((event) => queryText(state, (other) => event !== other)),
+          (vectors, start) => ({
+            events: vectors.map((embedding, index) =>
+              eventChange(embedding, start + index),
+            ),
+          }),
+        );
     const { source, passages } = metadataPassages(
       target,
       sentences ? Infinity : 5,
     );
-    const [fresh, ...passageVectors] = await encode("document", [
+    const [fresh, ...passageVectors] = await measure("source", "document", [
       source,
       ...(sentences ? [] : passages.map(({ text }) => text)),
     ]);
@@ -164,24 +224,32 @@ export function createSemanticExplanation(
     const alteredDocuments = indexedPassages.map(
       ({ start, end }) => source.slice(0, start) + source.slice(end),
     );
-    const alteredEmbeddings = await encode("document", alteredDocuments);
-    const documentChanges = alteredEmbeddings.map(
-      (embedding) => cosine(vector, fresh) - cosine(vector, embedding),
+    const sourceSimilarity = cosine(vector, fresh);
+    const passageChange = (embedding: number[], index: number) => ({
+      kind: indexedPassages[index].kind,
+      text: indexedPassages[index].text,
+      change: sourceSimilarity - cosine(vector, embedding),
+    });
+    const alteredEmbeddings = await measure(
+      "sentences",
+      "document",
+      alteredDocuments,
+      sentences
+        ? (vectors, start) => ({
+            passages: vectors.map((embedding, index) =>
+              passageChange(embedding, start + index),
+            ),
+          })
+        : undefined,
     );
+    const measuredPassages = alteredEmbeddings.map(passageChange);
     if (sentences)
       return {
         kind: "sentences" as const,
-        passages: indexedPassages.map(({ kind, text }, index) => ({
-          kind,
-          text,
-          change: documentChanges[index],
-        })),
+        passages: measuredPassages,
       };
 
-    const removed = await encode(
-      "query",
-      shown.map((event) => queryText(state, (other) => event !== other)),
-    );
+    const documentChanges = measuredPassages.map(({ change }) => change);
     const evidence = {
       model: metadata,
       events: events.map(({ id, label, date, type, parameters }, index) => ({
@@ -193,7 +261,7 @@ export function createSemanticExplanation(
         parameters,
         focus: index === 0,
         ...(index < shown.length && {
-          change: similarity - cosine(removed[index], target.embedding),
+          change: eventChange(removed[index], index).change,
         }),
       })),
       passages: passages.map((passage) => {
@@ -224,13 +292,15 @@ export function createSemanticExplanation(
           events: events.filter((event) => event.type === type),
         })),
     ].filter(({ events }) => events.length);
-    const removedGroups = await encode(
+    const removedGroups = await measure(
+      "groups",
       "query",
       groups.map(({ events }) =>
         queryText(state, (event) => !events.includes(event)),
       ),
     );
-    const standalone = await encode(
+    const standalone = await measure(
+      "wording",
       "query",
       shown.map((event) => queryText(state, (other) => event === other)),
     );

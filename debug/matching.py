@@ -7,9 +7,11 @@ import math
 import os
 import re
 import subprocess
+import threading
 import time
 import urllib.error
 import urllib.request
+from collections.abc import Generator
 from pathlib import Path
 from typing import Any
 
@@ -208,13 +210,61 @@ def source(body: dict[str, Any]) -> dict[str, Any]:
     return {**result, "seconds": round(time.monotonic() - started, 2)}
 
 
-def semantic_explain(body: dict[str, Any]) -> dict[str, Any]:
+def semantic_technique(body: dict[str, Any]) -> str:
     technique = body.get("technique")
     if not isinstance(technique, str) or technique not in CATALOG["models"]:
         raise ValueError("Select an encoder for the semantic match")
     if encoder_state()["status"] != "running":
         raise RuntimeError("Start the encoder under Index › AI")
-    return run_matcher("semantic_explain", body, technique)
+    return technique
+
+
+def semantic_explain(body: dict[str, Any]) -> dict[str, Any]:
+    return run_matcher("semantic_explain", body, semantic_technique(body))
+
+
+def semantic_explain_stream(body: dict[str, Any]) -> Generator[bytes, None, None]:
+    technique = semantic_technique(body)
+    environment = {**matcher_environment(), "SEMANTIC_MODEL": technique}
+    return stream_semantic_worker(body, environment)
+
+
+def stream_semantic_worker(
+    body: dict[str, Any], environment: dict[str, str]
+) -> Generator[bytes, None, None]:
+    """Forward each progress record and keep the same overall timeout as the JSON route."""
+    with subprocess.Popen(
+        ["node", "src/main.ts", "semantic_explain", "--stream"],
+        cwd=MATCHER_DIR / "mcp-server",
+        env=environment,
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+    ) as worker:
+        assert worker.stdin is not None and worker.stdout is not None
+        expired = threading.Event()
+
+        def stop_at_deadline() -> None:
+            expired.set()
+            worker.kill()
+
+        timeout = threading.Timer(MATCH_TIMEOUT, stop_at_deadline)
+        timeout.start()
+        try:
+            try:
+                worker.stdin.write(json.dumps(body).encode())
+                worker.stdin.close()
+            except BrokenPipeError as error:
+                raise RuntimeError("The semantic explanation could not start.") from error
+            yield from worker.stdout
+            if expired.is_set():
+                raise RuntimeError(f"The explanation took longer than {MATCH_TIMEOUT} s.")
+            if worker.wait() != 0:
+                raise RuntimeError("The semantic explanation stopped before it finished.")
+        finally:
+            timeout.cancel()
+            if worker.poll() is None:
+                worker.kill()
 
 
 # ── Index › Graph: the normalization of patient graphs and PubTator3 annotations (#80) ──

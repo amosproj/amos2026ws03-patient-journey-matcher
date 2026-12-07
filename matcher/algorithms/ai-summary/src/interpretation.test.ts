@@ -1,4 +1,5 @@
 import { expect, test, vi } from "vitest";
+import type { Encoder } from "./encoder.ts";
 import {
   embeddingBatch,
   exactShapley,
@@ -18,6 +19,30 @@ test("batches unique texts by encoder mode and reuses them within the request", 
   expect(encode).toHaveBeenCalledTimes(2);
   await batch("document", ["0"]);
   expect(encode).toHaveBeenCalledTimes(3);
+});
+
+test("reports newly completed items in input order, including cached and repeated texts", async () => {
+  const encode: Encoder["encode"] = async (_model, _mode, texts, report) => {
+    const vectors = texts.map((text) => [Number(text)]);
+    vectors.forEach((vector, index) => {
+      report?.([vector], index);
+    });
+    return vectors;
+  };
+  const batch = embeddingBatch({ encode }, "qwen");
+  await batch("query", ["0"]);
+  const report = vi.fn();
+  expect(await batch("query", ["0", "1", "1", "2"], report)).toEqual([
+    [0],
+    [1],
+    [1],
+    [2],
+  ]);
+  expect(report.mock.calls).toEqual([
+    [[[0]], 0],
+    [[[1], [1]], 1],
+    [[[2]], 3],
+  ]);
 });
 
 test("splits a two-feature interaction equally and reconstructs the baseline difference", () => {
