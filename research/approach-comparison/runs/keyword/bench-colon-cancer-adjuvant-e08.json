@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:35512259",
+      "title": "Final Analysis of 3 Versus 6 Months of Adjuvant Oxaliplatin and Fluoropyrimidine-Based Therapy in Patients With Stage III Colon Cancer: The Randomized Phase III ACHIEVE Trial"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:22473163",
+      "title": "Multicenter randomized phase II clinical trial comparing neoadjuvant oxaliplatin, capecitabine, and preoperative radiotherapy with or without cetuximab followed by total mesorectal excision in patients with high-risk rectal cancer (EXPERT-C)"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:20194850",
+      "title": "Comparison of two neoadjuvant chemoradiotherapy regimens for locally advanced rectal cancer: results of the phase III trial ACCORD 12/0405-Prodige 2"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:36252550",
+      "title": "Adjuvant Capecitabine and Oxaliplatin for Elderly Patients with Colorectal Cancer"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:33439695",
+      "title": "Duration of Adjuvant Doublet Chemotherapy (3 or 6 months) in Patients With High-Risk Stage II Colorectal Cancer"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:21444866",
+      "title": "Perioperative chemotherapy compared with surgery alone for resectable gastroesophageal adenocarcinoma: an FNCLCC and FFCD multicenter phase III trial"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:31513248",
+      "title": "Efficacy and Long-term Peripheral Sensory Neuropathy of 3 vs 6 Months of Oxaliplatin-Based Adjuvant Chemotherapy for Colon Cancer: The ACHIEVE Phase 3 Randomized Clinical Trial"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:20065174",
+      "title": "Phase II, randomized study of concomitant chemoradiotherapy followed by surgery and adjuvant capecitabine plus oxaliplatin (CAPOX) compared with induction CAPOX followed by concomitant chemoradiotherapy and surgery in magnetic resonance imaging-defined, locally advanced rectal cancer: Grupo cancer de recto 3 study"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:30638100",
+      "title": "Long-term neuropathy and quality of life in colorectal cancer patients treated with oxaliplatin containing adjuvant chemotherapy"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:37897532",
+      "title": "Does statin suppress oxaliplatin-induced peripheral neuropathy in patients with colorectal cancer? A single-center observational study"
+    }
+  ]
+}

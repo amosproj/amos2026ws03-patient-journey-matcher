@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:27552111",
+      "title": "Ocrelizumab for the treatment of relapsing-remitting multiple sclerosis"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:30844611",
+      "title": "Ocrelizumab infusion experience in patients with relapsing and primary progressive multiple sclerosis: Results from the phase 3 randomized OPERA I, OPERA II, and ORATORIO studies"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:28130412",
+      "title": "Update on disease-modifying therapies for multiple sclerosis"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:37236189",
+      "title": "Impact of extended interval dosing of ocrelizumab on immunoglobulin levels in multiple sclerosis"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:27891572",
+      "title": "Safety concerns and risk management of multiple sclerosis therapies"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:33855897",
+      "title": "Switch from sequestering to anti-CD20 depleting treatment: disease activity outcomes during wash-out and in the first 6 months of ocrelizumab therapy"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:26788130",
+      "title": "The potential role for ocrelizumab in the treatment of multiple sclerosis: current evidence and future prospects"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:35003758",
+      "title": "Infectious risk in multiple sclerosis patients treated with disease-modifying therapies: A three-year observational cohort study"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:37813071",
+      "title": "Ocrelizumab B-cell repopulation-guided extended interval dosing versus standard dosing - similar clinical efficacy with decreased immunoglobulin M deficiency rates"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:26394285",
+      "title": "Novel Agents for Relapsing Forms of Multiple Sclerosis"
+    }
+  ]
+}

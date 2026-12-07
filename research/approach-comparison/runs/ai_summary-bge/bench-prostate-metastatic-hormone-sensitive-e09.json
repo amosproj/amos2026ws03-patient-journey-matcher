@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:27417033",
+      "title": "Docetaxel for Metastatic Hormone-sensitive Prostate Cancer: Urgent Need to Minimize the Risk of Neutropenic Fever"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:26926681",
+      "title": "Docetaxel As Monotherapy or Combined With Ramucirumab or Icrucumab in Second-Line Treatment for Locally Advanced or Metastatic Urothelial Carcinoma: An Open-Label, Three-Arm, Randomized Controlled Phase II Trial"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:28753384",
+      "title": "Cabazitaxel Versus Docetaxel As First-Line Therapy for Patients With Metastatic Castration-Resistant Prostate Cancer: A Randomized Phase III Trial-FIRSTANA"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:23294853",
+      "title": "2-Weekly versus 3-weekly docetaxel to treat castration-resistant advanced prostate cancer: a randomised, phase 3 trial"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:9522971",
+      "title": "Out-patient management of febrile neutropenia in indigent paediatric patients"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:15117980",
+      "title": "Randomized phase III trial of pemetrexed versus docetaxel in patients with non-small-cell lung cancer previously treated with chemotherapy"
+    },
+    {
+      "rank": 7,
+      "source_id": "zenodo:642140",
+      "title": "Phase II Study of Docetaxel with Radiation Therapy for Post Prostatectomy Rising PSA"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:9164195",
+      "title": "Phase II trial of docetaxel in patients with advanced or metastatic transitional-cell carcinoma"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:34697189",
+      "title": "Docetaxel Rechallenge Improves Survival in Patients With Metastatic Castration-resistant Prostate Cancer: A Retrospective Study"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:17470860",
+      "title": "Phase III trial of infusional fluorouracil, leucovorin, oxaliplatin, and irinotecan (FOLFOXIRI) compared with infusional fluorouracil, leucovorin, and irinotecan (FOLFIRI) as first-line treatment for metastatic colorectal cancer: the Gruppo Oncologico Nord Ovest"
+    }
+  ]
+}

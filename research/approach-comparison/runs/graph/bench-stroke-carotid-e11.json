@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:43062745",
+      "title": "Compared strategies of carotid revascularization periprocedural risks and long-term outcomes: a systematic review and meta-analysis of randomized trials of stenting versus endarterectomy"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:12531577",
+      "title": "Analysis of pooled data from the randomised controlled trials of endarterectomy for symptomatic carotid stenosis"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:20189239",
+      "title": "Carotid artery stenting compared with endarterectomy in patients with symptomatic carotid stenosis (International Carotid Stenting Study): an interim analysis of a randomised controlled trial"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:20505173",
+      "title": "Stenting versus endarterectomy for treatment of carotid-artery stenosis"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:9593407",
+      "title": "Randomised trial of endarterectomy for recently symptomatic carotid stenosis: final results of the MRC European Carotid Surgery Trial (ECST)"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:15470212",
+      "title": "Protected carotid-artery stenting versus endarterectomy in high-risk patients"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:1852179",
+      "title": "Beneficial effect of carotid endarterectomy in symptomatic patients with high-grade carotid stenosis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:22857850",
+      "title": "Restenosis after carotid artery stenting and endarterectomy: a secondary analysis of CREST, a randomised controlled trial"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:33940954",
+      "title": "Carotid Stenosis and Recurrent Ischemic Stroke: A Post-Hoc Analysis of the POINT Trial"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:1674060",
+      "title": "MRC European Carotid Surgery Trial: interim results for symptomatic patients with severe (70-99%) or with mild (0-29%) carotid stenosis. European Carotid Surgery Trialists' Collaborative Group"
+    }
+  ]
+}

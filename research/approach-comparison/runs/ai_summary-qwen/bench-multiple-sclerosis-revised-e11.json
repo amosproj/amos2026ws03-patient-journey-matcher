@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:37236189",
+      "title": "Impact of extended interval dosing of ocrelizumab on immunoglobulin levels in multiple sclerosis"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:33855897",
+      "title": "Switch from sequestering to anti-CD20 depleting treatment: disease activity outcomes during wash-out and in the first 6 months of ocrelizumab therapy"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:25853765",
+      "title": "PML in a patient with lymphocytopenia treated with dimethyl fumarate"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:35636269",
+      "title": "Delayed and recurrent dimethyl fumarate induced-lymphopenia in patients with multiple sclerosis"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:29205270",
+      "title": "Severe multiple sclerosis reactivation during prolonged lymphopenia after dimethyl fumarate discontinuation"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:30844611",
+      "title": "Ocrelizumab infusion experience in patients with relapsing and primary progressive multiple sclerosis: Results from the phase 3 randomized OPERA I, OPERA II, and ORATORIO studies"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:26550483",
+      "title": "Dimethyl fumarate-associated lymphopenia: Risk factors and clinical significance"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:37273217",
+      "title": "Comparison Between Dimethyl Fumarate, Fingolimod, and Ocrelizumab After Natalizumab Cessation"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:32808554",
+      "title": "Progressive multifocal leukoencephalopathy in dimethyl fumarate-treated multiple sclerosis patients"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:35003758",
+      "title": "Infectious risk in multiple sclerosis patients treated with disease-modifying therapies: A three-year observational cohort study"
+    }
+  ]
+}

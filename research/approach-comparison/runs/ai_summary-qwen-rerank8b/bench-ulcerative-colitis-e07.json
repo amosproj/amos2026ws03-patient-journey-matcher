@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:26917043",
+      "title": "Effectiveness and Safety of Vedolizumab Induction Therapy for Patients With Inflammatory Bowel Disease"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:27038247",
+      "title": "Vedolizumab induction therapy for inflammatory bowel disease in clinical practice--a nationwide consecutive German cohort study"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:27714831",
+      "title": "Vedolizumab provides clinical benefit over 1 year in patients with active inflammatory bowel disease - a prospective multicenter observational study"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:28523450",
+      "title": "A Review of the Clinical Pharmacokinetics, Pharmacodynamics, and Immunogenicity of Vedolizumab"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:30285104",
+      "title": "Deep Remission With Vedolizumab in Patients With Moderately to Severely Active Ulcerative Colitis: A GEMINI 1 post hoc Analysis"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:31553834",
+      "title": "Vedolizumab versus Adalimumab for Moderate-to-Severe Ulcerative Colitis"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:25844963",
+      "title": "Vedolizumab for induction and maintenance of remission in ulcerative colitis: a Cochrane systematic review and meta-analysis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:35078235",
+      "title": "A Prospective Trial with Long Term Follow-up of Patients With Severe, Steroid-Resistant Ulcerative Colitis Who Received Induction Therapy With Cyclosporine and Were Maintained With Vedolizumab"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:31470005",
+      "title": "Efficacy and Safety of Vedolizumab Subcutaneous Formulation in a Randomized Trial of Patients With Ulcerative Colitis"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:26288002",
+      "title": "Efficacy of Vedolizumab as Induction Therapy in Refractory IBD Patients: A Multicenter Cohort"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:19953222",
+      "title": "Combination antibiotic therapy with macrolides improves survival in intubated patients with community-acquired pneumonia"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:39320478",
+      "title": "[What is confirmed in the treatment of sepsis? : An update]"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:11355117",
+      "title": "Efficacy and tolerability of piperacillin/tazobactam versus ceftazidime in association with amikacin for treating nosocomial pneumonia in intensive care patients: a prospective randomized multicenter trial"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:38739397",
+      "title": "Mortality of Patients With Sepsis Administered Piperacillin-Tazobactam vs Cefepime"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:38823453",
+      "title": "Empiric antibiotic regimens in adults with non-ventilator-associated hospital-acquired pneumonia: a systematic review and network meta-analysis of randomized controlled trials"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:16608946",
+      "title": "Severe sepsis in community-acquired pneumonia: when does it happen, and do systemic inflammatory response syndrome criteria help predict course?"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:23830654",
+      "title": "Severe community-acquired pneumonia"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:11680110",
+      "title": "Defining severe community-acquired pneumonia"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:38051381",
+      "title": "Corticosteroids in sepsis and community-acquired pneumonia"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:30706119",
+      "title": "Challenges in severe community-acquired pneumonia: a point-of-view review"
+    }
+  ]
+}

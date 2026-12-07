@@ -63,6 +63,14 @@ as_app make -C "$APP_DIR" test || echo "=== matcher-setup: TESTS FAILED, see abo
 # configuration of $APP_USER, the local models run there instead of on the processors of this VM.
 gpu=""
 if grep -qs '^Host gpu$' "/home/$APP_USER/.ssh/config"; then gpu=yes; fi
+# Semantic matching needs an encoder for every query, so it is on with a GPU VM: with the default
+# encoders of the model catalog, as the GPU VM loads them, and the first of them for matching.
+# A SEMANTIC_MODEL in .env wins over this line.
+semantic=""
+if [ -n "$gpu" ]; then
+  encoders=$(as_app node -p "require('$APP_DIR/matcher/algorithms/ai-summary/models.json').encoders.default.join(',')")
+  semantic="Environment=SEMANTIC_MODEL=${encoders%%,*} SEMANTIC_MODELS=$encoders"
+fi
 
 step "mcp server as a service"
 cat > /etc/systemd/system/matcher-mcp.service <<UNIT
@@ -74,6 +82,7 @@ Wants=docker.service
 [Service]
 User=$APP_USER
 WorkingDirectory=$APP_DIR
+$semantic
 ExecStart=/usr/bin/make start
 Restart=on-failure
 RestartSec=5
@@ -214,6 +223,25 @@ WorkingDirectory=$APP_DIR
 ExecStart=/usr/bin/make index
 UNIT
 timer matcher-index "*-*-* 06:00:00 UTC" matcher-index.service "Daily index update after the crawls"
+
+if [ -n "$gpu" ]; then
+  # The AI index has a run of its own: on the GPU it takes minutes, and it must not wait for the
+  # full texts that `make index` reads before it, for days after a large crawl.
+  cat > /etc/systemd/system/matcher-index-ai.service <<UNIT
+[Unit]
+Description=Patient Journey Matcher AI index update
+After=docker.service matcher-gpu.service
+Wants=docker.service matcher-gpu.service
+
+[Service]
+Type=oneshot
+User=$APP_USER
+WorkingDirectory=$APP_DIR
+$semantic
+ExecStart=/usr/bin/make index APPROACHES=ai_summary
+UNIT
+  timer matcher-index-ai "*-*-* 06:10:00 UTC" matcher-index-ai.service "Daily AI index update after the crawls"
+fi
 
 install -d -o "$APP_USER" -m 700 /var/backups/matcher
 cat > /etc/systemd/system/matcher-backup.service <<UNIT

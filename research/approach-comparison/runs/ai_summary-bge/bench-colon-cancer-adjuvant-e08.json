@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:33439695",
+      "title": "Duration of Adjuvant Doublet Chemotherapy (3 or 6 months) in Patients With High-Risk Stage II Colorectal Cancer"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:29590544",
+      "title": "Duration of Adjuvant Chemotherapy for Stage III Colon Cancer"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:20194850",
+      "title": "Comparison of two neoadjuvant chemoradiotherapy regimens for locally advanced rectal cancer: results of the phase III trial ACCORD 12/0405-Prodige 2"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:20676676",
+      "title": "Phase II study of short-course capecitabine plus oxaliplatin (XELOX) followed by maintenance capecitabine in advanced colorectal cancer: XelQuali study"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:20089559",
+      "title": "Capecitabine combined with oxaliplatin (CapOx) in clinical practice: how significant is peripheral neuropathy?"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:33121997",
+      "title": "Oxaliplatin-based adjuvant chemotherapy duration (3 versus 6 months) for high-risk stage II colon cancer: the randomized phase III ACHIEVE-2 trial"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:17548840",
+      "title": "Phase III study of capecitabine plus oxaliplatin compared with fluorouracil and leucovorin plus oxaliplatin in metastatic colorectal cancer: a final report of the AIO Colorectal Study Group"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:25956750",
+      "title": "Randomized phase III clinical trial comparing the combination of capecitabine and oxaliplatin (CAPOX) with the combination of 5-fluorouracil, leucovorin and oxaliplatin (modified FOLFOX6) as adjuvant therapy in patients with operated high-risk stage II or stage III colorectal cancer"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:17194911",
+      "title": "Phase III trial of capecitabine plus oxaliplatin as adjuvant therapy for stage III colon cancer: a planned safety analysis in 1,864 patients"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:36252550",
+      "title": "Adjuvant Capecitabine and Oxaliplatin for Elderly Patients with Colorectal Cancer"
+    }
+  ]
+}

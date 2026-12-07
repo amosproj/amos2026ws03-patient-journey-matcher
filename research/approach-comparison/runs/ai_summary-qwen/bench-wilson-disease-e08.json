@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:43085460",
+      "title": "ATP7B-Hepatic Stellate Cell Axis in Wilson Disease: From copper-induced hepatocyte injury to fibrosis and cirrhosis"
+    },
+    {
+      "rank": 2,
+      "source_id": "zenodo:18277979",
+      "title": "An Elusive Case of Wilson Disease: No KF Rings, Multiple Atypical Features"
+    },
+    {
+      "rank": 3,
+      "source_id": "zenodo:23666791",
+      "title": "Undiagnosed wilson disease in cryptogenic cirrhosis: a genetic study"
+    },
+    {
+      "rank": 4,
+      "source_id": "zenodo:23501508",
+      "title": "Integrated multiomics analysis reveals metabolic and microbiome alterations in Wilson disease"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:39151490",
+      "title": "Acute insomnia as the initial manifestation of Wilson' s disease: A Case Report"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:38627672",
+      "title": "Construction of a nomogram for predicting compensated cirrhosis with Wilson's disease based on non-invasive indicators"
+    },
+    {
+      "rank": 7,
+      "source_id": "podcast:easl_podcasts:Buzzsprout-19440179",
+      "title": "A joint EASL-ERN RARE-LIVER DeepDive – Wilson’s disease: a 2026 update"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:25369181",
+      "title": "Hepatobiliary malignancies in Wilson disease"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:28433112",
+      "title": "Wilson disease - liver pathology"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:30686905",
+      "title": "Differential hepatic features presenting in Wilson disease-associated cirrhosis and hepatitis B-associated cirrhosis"
+    }
+  ]
+}

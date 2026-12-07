@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "zenodo:18277979",
+      "title": "An Elusive Case of Wilson Disease: No KF Rings, Multiple Atypical Features"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:41950980",
+      "title": "Updated Global Consensus Recommendations for Risk Stratification, Treatment Initiation, and Response Monitoring in Metabolic Dysfunction-Associated Steatotic Liver Disease"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:31838861",
+      "title": "[Liver transplantation in Wilson's disease patients, 1996-2017]"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:25583754",
+      "title": "Combination of empagliflozin and linagliptin as second-line therapy in subjects with type 2 diabetes inadequately controlled on metformin"
+    },
+    {
+      "rank": 5,
+      "source_id": "zenodo:23501508",
+      "title": "Integrated multiomics analysis reveals metabolic and microbiome alterations in Wilson disease"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:40122817",
+      "title": "Wilson disease combined with polycystic ovary syndrome-clinical features, treatment, and outcome in Chinese patients"
+    },
+    {
+      "rank": 7,
+      "source_id": "zenodo:23666791",
+      "title": "Undiagnosed wilson disease in cryptogenic cirrhosis: a genetic study"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:1325076",
+      "title": "Subcutaneous low molecular weight heparin versus subcutaneous unfractionated heparin in the treatment of deep vein thrombosis: a Polish multicenter trial"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:24722494",
+      "title": "Empagliflozin as add-on to metformin in patients with type 2 diabetes: a 24-week, randomized, double-blind, placebo-controlled trial"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:27762093",
+      "title": "Linagliptin as add-on to empagliflozin and metformin in patients with type 2 diabetes: Two 24-week randomized, double-blind, double-dummy, parallel-group trials"
+    }
+  ]
+}

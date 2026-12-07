@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:26712500",
+      "title": "Case report: successful treatment of membranous lupus nephritis with belimumab in an African female immigrant"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:27793432",
+      "title": "New onset of lupus nephritis in two patients with SLE shortly after initiation of treatment with belimumab"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:32002799",
+      "title": "Belimumab may decrease flare rate and allow glucocorticoid withdrawal in lupus nephritis (including dialysis and transplanted patient)"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:24014569",
+      "title": "Successful treatment of a mycophenolate mofetil-refractory proliferative lupus nephritis with Belimumab in a 19-year-old woman"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:29514612",
+      "title": "Belimumab and low-doses of mycophenolate mofetil as induction therapy of class IV lupus nephritis: case series and literature review"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:31264525",
+      "title": "Effectiveness and safety of belimumab in patients with systemic lupus erythematosus in a real-world setting"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:30342482",
+      "title": "Efficacy of Belimumab for active lupus nephritis in a young Hispanic woman intolerant to standard treatment: a case report"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:27390293",
+      "title": "Effects of Belimumab on Flare Rate and Expected Damage Progression in Patients With Active Systemic Lupus Erythematosus"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:42389424",
+      "title": "Case Series of the Combination of Voclosporin and Belimumab Treatment of Lupus Nephritis"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:34560137",
+      "title": "A secondary analysis of the Belimumab International Study in Lupus Nephritis trial examined effects of belimumab on kidney outcomes and preservation of kidney function in patients with lupus nephritis"
+    }
+  ]
+}

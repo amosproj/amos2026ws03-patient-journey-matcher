@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:41201884",
+      "title": "Semaglutide therapy for metabolic dysfunction-associated steatohepatitis: November 2025 updates to AASLD Practice Guidance"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:42273973",
+      "title": "Clinical evidence of semaglutide for metabolic dysfunction-associated steatotic liver disease (MASLD): An updated meta-analysis"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:39223865",
+      "title": "Beneficial effect of oral semaglutide for type 2 diabetes mellitus in patients with metabolic dysfunction-associated steatotic liver disease: A prospective, multicentre, observational study"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:42805503",
+      "title": "EASL-EASD-EASO guidance on the use of resmetirom and semaglutide as MASH-targeted therapy"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:39609879",
+      "title": "Similar weight loss with semaglutide regardless of diabetes and cardiometabolic risk parameters in individuals with metabolic dysfunction-associated steatotic liver disease: Post hoc analysis of three randomised controlled trials"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:40712645",
+      "title": "Real-World Evidence of the Effect of Adjunctive Semaglutide on Weight Change, Glycemic Control, and Metabolic Dysfunction-Associated Steatotic Liver Disease in People with Type 1 Diabetes"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:41066034",
+      "title": "Oral semaglutide for weight loss and liver fibrosis in overweight and obesity: A randomized controlled trial"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:36549643",
+      "title": "Effect of semaglutide on fatty liver disease biomarkers in patients with diabetes and obesity"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:40072011",
+      "title": "Therapeutic Potential of GLP-1 Receptor Agonists in Metabolic Associated Steatotic Liver Disease"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:33185364",
+      "title": "A Placebo-Controlled Trial of Subcutaneous Semaglutide in Nonalcoholic Steatohepatitis"
+    }
+  ]
+}

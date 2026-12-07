@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:29468374",
+      "title": "Fecal Calprotectin in Assessing Endoscopic and Histological Remission in Patients with Ulcerative Colitis"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:26917043",
+      "title": "Effectiveness and Safety of Vedolizumab Induction Therapy for Patients With Inflammatory Bowel Disease"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:27714831",
+      "title": "Vedolizumab provides clinical benefit over 1 year in patients with active inflammatory bowel disease - a prospective multicenter observational study"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:25844963",
+      "title": "Vedolizumab for induction and maintenance of remission in ulcerative colitis: a Cochrane systematic review and meta-analysis"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:28523450",
+      "title": "A Review of the Clinical Pharmacokinetics, Pharmacodynamics, and Immunogenicity of Vedolizumab"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:36913311",
+      "title": "Effectiveness and Safety of Vedolizumab in Inflammatory Bowel Disease: A Comprehensive Meta-analysis of Observational Studies"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:26140337",
+      "title": "Consecutive monitoring of faecal calprotectin during mesalazine suppository therapy for active rectal inflammation in ulcerative colitis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:34144047",
+      "title": "Histologic Outcomes With Vedolizumab Versus Adalimumab in Ulcerative Colitis: Results From An Efficacy and Safety Study of Vedolizumab Intravenous Compared to Adalimumab Subcutaneous in Participants With Ulcerative Colitis (VARSITY)"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:28362144",
+      "title": "Long-term effectiveness of vedolizumab in inflammatory bowel disease: a national study based on the Swedish National Quality Registry for Inflammatory Bowel Disease (SWIBREG)"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:27038247",
+      "title": "Vedolizumab induction therapy for inflammatory bowel disease in clinical practice--a nationwide consecutive German cohort study"
+    }
+  ]
+}

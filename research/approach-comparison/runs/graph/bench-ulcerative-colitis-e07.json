@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:37656880",
+      "title": "Tofacitinib Versus Oral Prednisolone for Induction of Remission in Moderately Active Ulcerative Colitis [ORCHID]: A Prospective, Open-Label, Randomized, Pilot Study"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:35676620",
+      "title": "Comparative efficacy and safety of infliximab and vedolizumab therapy in patients with inflammatory bowel disease: a systematic review and meta-analysis"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:36913311",
+      "title": "Effectiveness and Safety of Vedolizumab in Inflammatory Bowel Disease: A Comprehensive Meta-analysis of Observational Studies"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:35644343",
+      "title": "Superior Effectiveness of Tofacitinib Compared to Vedolizumab in Anti-TNF-experienced Ulcerative Colitis Patients: A Nationwide Dutch Registry Study"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:32668338",
+      "title": "Combination Therapy Does Not Improve Rate of Clinical or Endoscopic Remission in Patients with Inflammatory Bowel Diseases Treated With Vedolizumab or Ustekinumab"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:36401585",
+      "title": "Real-world comparison of effectiveness between tofacitinib and vedolizumab in patients with ulcerative colitis exposed to at least one anti-TNF agent"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:38742654",
+      "title": "Real-World Comparison of the Effectiveness between Ustekinumab and Vedolizumab in Patients with Ulcerative Colitis Exposed to at least One Anti-TNF Agent"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:36306803",
+      "title": "Outcomes, dosing, and predictors of vedolizumab treatment in children with inflammatory bowel disease (VEDOKIDS): a prospective, multicentre cohort study"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:40836379",
+      "title": "Real-world efficacy of ustekinumab and vedolizumab in pediatric and young adult patients with inflammatory bowel disease"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:32695231",
+      "title": "Good efficacy and safety of vedolizumab in Crohn's disease and ulcerative colitis in a real-world scenario"
+    }
+  ]
+}

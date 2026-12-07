@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:26917043",
+      "title": "Effectiveness and Safety of Vedolizumab Induction Therapy for Patients With Inflammatory Bowel Disease"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:36652279",
+      "title": "Rescue Therapies for Steroid-refractory Acute Severe Ulcerative Colitis: A Review"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:27038247",
+      "title": "Vedolizumab induction therapy for inflammatory bowel disease in clinical practice--a nationwide consecutive German cohort study"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:27714831",
+      "title": "Vedolizumab provides clinical benefit over 1 year in patients with active inflammatory bowel disease - a prospective multicenter observational study"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:36913311",
+      "title": "Effectiveness and Safety of Vedolizumab in Inflammatory Bowel Disease: A Comprehensive Meta-analysis of Observational Studies"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:25844963",
+      "title": "Vedolizumab for induction and maintenance of remission in ulcerative colitis: a Cochrane systematic review and meta-analysis"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:28523450",
+      "title": "A Review of the Clinical Pharmacokinetics, Pharmacodynamics, and Immunogenicity of Vedolizumab"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:26288002",
+      "title": "Efficacy of Vedolizumab as Induction Therapy in Refractory IBD Patients: A Multicenter Cohort"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:31553834",
+      "title": "Vedolizumab versus Adalimumab for Moderate-to-Severe Ulcerative Colitis"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:30063077",
+      "title": "Real-world clinical, endoscopic and radiographic efficacy of vedolizumab for the treatment of inflammatory bowel disease"
+    }
+  ]
+}

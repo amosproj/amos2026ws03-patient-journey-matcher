@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "evaluate": "node src/cli.ts"
+    "evaluate": "node src/cli.ts",
+    "compare": "node src/compare-cli.ts"
   },
   "dependencies": {
     "zod": "^4.6.7"

@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:17146414",
+      "title": "Preventing relapse and recurrence of depression: a brief review of therapeutic options"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:1522078",
+      "title": "Long-term treatments of recurrent depressive disorders"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:12832239",
+      "title": "Impact of antidepressant discontinuation after acute bipolar depression remission on rates of depressive relapse at 1-year follow-up"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:11816867",
+      "title": "Efficacy of mirtazapine for prevention of depressive relapse: a placebo-controlled double-blind trial of recently remitted high-risk patients"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:33225492",
+      "title": "Continuation phase treatment outcomes for switching, combining, or augmenting strategies for treatment-resistant major depressive disorder: A VAST-D report"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:25754289",
+      "title": "A lifetime approach to major depressive disorder: The contributions of psychological interventions in preventing relapse and recurrence"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:21135325",
+      "title": "Antidepressant monotherapy vs sequential pharmacotherapy and mindfulness-based cognitive therapy, or placebo, for relapse prophylaxis in recurrent depression"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:32716222",
+      "title": "Relapse prevention in recurrent major depressive disorder. A comparison of different treatment options based on clinical experience and a critical review of the literature"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:19200424",
+      "title": "Maintenance therapy for bipolar disorder"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:18221624",
+      "title": "The STAR*D Project results: a comprehensive review of findings"
+    }
+  ]
+}

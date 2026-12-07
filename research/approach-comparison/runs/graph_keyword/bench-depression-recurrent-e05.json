@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:41679391",
+      "title": "Management of insomnia symptoms in depressed patients treated with agomelatine, mirtazapine and trazodone: A systematic review and meta-analysis"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:15491244",
+      "title": "Response acceleration with mirtazapine augmentation of citalopram in obsessive-compulsive disorder patients without comorbid depression: a pilot study"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:15575802",
+      "title": "Daytime sleepiness and insomnia as correlates of depression"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:26115513",
+      "title": "COMBINED MIRTAZAPINE AND SSRI TREATMENT OF PTSD: A PLACEBO-CONTROLLED TRIAL"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:17310868",
+      "title": "Insomnia and hypersomnia associated with depressive phenomenology and comorbidity in childhood depression"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:11743835",
+      "title": "Similar effectiveness of paroxetine, fluoxetine, and sertraline in primary care: a randomized trial"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:36253442",
+      "title": "Antidepressants for the treatment of adults with major depressive disorder in the maintenance phase: a systematic review and network meta-analysis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:11642476",
+      "title": "A naturalistic open-label study of mirtazapine in autistic and other pervasive developmental disorders"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:15378676",
+      "title": "Efficacy and tolerability of mirtazapine and sertraline in Korean veterans with posttraumatic stress disorder: a randomized open label trial"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:22681161",
+      "title": "Sleep and antidepressant treatment"
+    }
+  ]
+}

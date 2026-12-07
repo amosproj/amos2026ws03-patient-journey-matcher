@@ -21,25 +21,73 @@ export interface Dependencies {
 /**
  * Every matching approach, in the order the indexer job runs them. The MCP server and the
  * indexer job know the approaches only through this list: a new approach (AI summary #9,
- * graph #10) is one more entry here.
+ * graph #10) is one more entry here. `semanticModel` is the encoder of the AI summary approach,
+ * SEMANTIC_MODEL by default; without one that approach is left out.
  */
-export function createApproaches(dependencies: Dependencies): Approach[] {
+export function createApproaches(
+  dependencies: Dependencies,
+  semanticModel = process.env.SEMANTIC_MODEL,
+): Approach[] {
   const approaches = [
     createKeywordApproach(dependencies),
     createGraphApproach(dependencies),
   ];
-  if (process.env.SEMANTIC_MODEL) {
+  if (semanticModel) {
     approaches.push(
       createSemanticApproach({
         db: dependencies.db,
-        model: parseModel(process.env.SEMANTIC_MODEL),
-        indexModels: (process.env.SEMANTIC_MODELS || process.env.SEMANTIC_MODEL)
+        model: parseModel(semanticModel),
+        indexModels: (process.env.SEMANTIC_MODELS || semanticModel)
           .split(",")
           .map(parseModel),
       }),
     );
   }
   return approaches;
+}
+
+/** What `match_journey` chooses by `algorithm`: an approach or a fusion. */
+export type Matcher = Pick<Approach, "name" | "matcher">;
+
+/**
+ * Every variant for a comparison of the matchers (research/approach-comparison.md), with one set
+ * of matchers per encoder, as a server runs one encoder. A matcher that needs no encoder is one
+ * variant; what an encoder adds, such as the AI summary approach, is one variant per encoder,
+ * named `<matcher>-<encoder>`. A variant calls `algorithm` on the matchers `sets[set]`. The
+ * encoders are SEMANTIC_MODELS by default, or SEMANTIC_MODEL alone.
+ */
+export function createVariants(
+  dependencies: Dependencies,
+  encoders: readonly string[] = (
+    process.env.SEMANTIC_MODELS ||
+    process.env.SEMANTIC_MODEL ||
+    ""
+  )
+    .split(",")
+    .map((name) => name.trim())
+    .filter(Boolean),
+) {
+  const matchers = (encoder: string): Matcher[] => {
+    const approaches = createApproaches(dependencies, encoder);
+    return [...approaches, ...createFusions(approaches)];
+  };
+  const sets = [matchers(""), ...encoders.map(matchers)];
+  const plain = new Set(sets[0].map(({ name }) => name));
+  const variants = [...plain].map((name) => ({
+    name,
+    algorithm: name,
+    set: 0,
+  }));
+  encoders.forEach((encoder, index) => {
+    for (const { name } of sets[index + 1])
+      if (!plain.has(name))
+        variants.push({
+          name: `${name}-${encoder}`,
+          algorithm: name,
+          set: index + 1,
+        });
+  });
+  return { sets, variants };
 }
 
 /**

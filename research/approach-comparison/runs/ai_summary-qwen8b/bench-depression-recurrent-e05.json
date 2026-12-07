@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:16816220",
+      "title": "A comparison of mirtazapine and nortriptyline following two consecutive failed medication treatments for depressed outpatients: a STAR*D report"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:10235695",
+      "title": "Mirtazapine: a review of its use in major depression"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:16554525",
+      "title": "Bupropion-SR, sertraline, or venlafaxine-XR after failure of SSRIs for depression"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:10549683",
+      "title": "Zolpidem for persistent insomnia in SSRI-treated depressed patients"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:41679391",
+      "title": "Management of insomnia symptoms in depressed patients treated with agomelatine, mirtazapine and trazodone: A systematic review and meta-analysis"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:40616802",
+      "title": "Antidepressant Therapy and Depression Disorder"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:11816867",
+      "title": "Efficacy of mirtazapine for prevention of depressive relapse: a placebo-controlled double-blind trial of recently remitted high-risk patients"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:14658972",
+      "title": "Comparative effects of mirtazapine and fluoxetine on sleep physiology measures in patients with major depression and insomnia"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:28697253",
+      "title": "Effect of Antidepressant Switching vs Augmentation on Remission Among Patients With Major Depressive Disorder Unresponsive to Antidepressant Treatment: The VAST-D Randomized Clinical Trial"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:16946177",
+      "title": "Tranylcypromine versus venlafaxine plus mirtazapine following three failed antidepressant medication trials for depression: a STAR*D report"
+    }
+  ]
+}

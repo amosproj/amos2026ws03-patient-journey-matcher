@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:27174332",
+      "title": "Benefits of Fixed Dose Combination of Ramipril/Amlodipine in Hypertensive Diabetic Patients: A Subgroup Analysis of RAMONA Trial"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:22728905",
+      "title": "Sequential nephron blockade versus sequential renin-angiotensin system blockade in resistant hypertension: a prospective, randomized, open blinded endpoint study"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:30354704",
+      "title": "Hypertension Treatment Effects on Orthostatic Hypotension and Its Relationship With Cardiovascular Disease"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:12746751",
+      "title": "Rhythm or rate control in atrial fibrillation: insights from the randomized controlled trials"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:15886529",
+      "title": "Single-pill therapy in the treatment of concomitant hypertension and dyslipidemia (the amlodipine/atorvastatin gemini study)"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:36182594",
+      "title": "Efficacy and Tolerability of Ezetimibe/Atorvastatin Fixed-dose Combination Versus Atorvastatin Monotherapy in Hypercholesterolemia: A Phase III, Randomized, Active-controlled Study in Chinese Patients"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:25212574",
+      "title": "Triple combination therapy in hypertension: the antihypertensive efficacy of treatment with perindopril, amlodipine, and indapamide SR"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:27435392",
+      "title": "Ramipril + amlodipine and ramipril + hydrochlorothiazide fixed-dose combinations in relation to patient adherence"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:23144048",
+      "title": "Resistant hypertension: a frequent and ominous finding among hypertensive patients with atherothrombosis"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:38686894",
+      "title": "Clinical Benefit of Fixed-Dose Combination of Amlodipine and Potent Atorvastatin in Patients With Concomitant Hypertension and Hypercholesterolemia"
+    }
+  ]
+}

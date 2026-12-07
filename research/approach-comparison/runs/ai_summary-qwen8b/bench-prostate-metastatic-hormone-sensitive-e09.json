@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:27417033",
+      "title": "Docetaxel for Metastatic Hormone-sensitive Prostate Cancer: Urgent Need to Minimize the Risk of Neutropenic Fever"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:43077626",
+      "title": "Serum procalcitonin in the assessment of febrile neutropenia in hematological patients"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:37648306",
+      "title": "FOLFIRINOX in Pancreatic Cancer: Risk Factors for Febrile Neutropenia and Severe Neutropenia - Nationwide Study Analysis"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:26244877",
+      "title": "Chemohormonal Therapy in Metastatic Hormone-Sensitive Prostate Cancer"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:26169616",
+      "title": "Recommendations for the Use of WBC Growth Factors: American Society of Clinical Oncology Clinical Practice Guideline Update"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:23294853",
+      "title": "2-Weekly versus 3-weekly docetaxel to treat castration-resistant advanced prostate cancer: a randomised, phase 3 trial"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:29261442",
+      "title": "Seven-Month Prostate-Specific Antigen Is Prognostic in Metastatic Hormone-Sensitive Prostate Cancer Treated With Androgen Deprivation With or Without Docetaxel"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:17251531",
+      "title": "Posaconazole vs. fluconazole or itraconazole prophylaxis in patients with neutropenia"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:9522971",
+      "title": "Out-patient management of febrile neutropenia in indigent paediatric patients"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:9164195",
+      "title": "Phase II trial of docetaxel in patients with advanced or metastatic transitional-cell carcinoma"
+    }
+  ]
+}

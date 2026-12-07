@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:10773059",
+      "title": "Fatigue during acute isovolemic anemiain healthy, resting humans"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:24780615",
+      "title": "Randomized trial comparing ferric carboxymaltose vs oral ferrous glycine sulphate for postoperative anaemia after total knee arthroplasty"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:35179323",
+      "title": "Darolutamide and Survival in Metastatic, Hormone-Sensitive Prostate Cancer"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:41328986",
+      "title": "Red blood cell transfusion in brain-injured patients: a paradigm shift?"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:37542594",
+      "title": "Darolutamide: A Review in Metastatic Hormone-Sensitive Prostate Cancer"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:37055323",
+      "title": "Triplet or Doublet Therapy in Metastatic Hormone-sensitive Prostate Cancer: Updated Network Meta-analysis Stratified by Disease Volume"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:36795843",
+      "title": "Darolutamide Plus Androgen-Deprivation Therapy and Docetaxel in Metastatic Hormone-Sensitive Prostate Cancer by Disease Volume and Risk Subgroups in the Phase III ARASENS Trial"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:37183160",
+      "title": "Re: Darolutamide plus Androgen-deprivation Therapy and Docetaxel in Metastatic Hormone-sensitive Prostate Cancer by Disease Volume and Risk Subgroups in the Phase III ARASENS Trial"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:39527466",
+      "title": "Darolutamide in Japanese patients with metastatic hormone-sensitive prostate cancer: Phase 3 ARASENS subgroup analysis"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:35964470",
+      "title": "Triplet therapy with androgen deprivation, docetaxel, and androgen receptor signalling inhibitors in metastatic castration-sensitive prostate cancer: A meta-analysis"
+    }
+  ]
+}

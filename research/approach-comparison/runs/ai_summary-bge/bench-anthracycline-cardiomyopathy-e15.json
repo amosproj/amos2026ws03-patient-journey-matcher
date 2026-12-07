@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:34579775",
+      "title": "Rationale and design of the PRevention of cArdiac Dysfunction during Adjuvant breast cancer therapy (PRADA II) trial: a randomized, placebo-controlled, multicenter trial"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:38721803",
+      "title": "Reduced congestion and improved response to a fluid/sodium challenge in chronic heart failure patients after initiation of sacubitril/valsartan: The NATRIUM-HF study"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:39510399",
+      "title": "Transforming pediatric heart failure: Efficacy of low-dose sacubitril/valsartan"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:39828108",
+      "title": "Sacubitril-valsartan in Cancer therapy-induced heart failure: A systematic review and meta-analysis of functional and hemodynamic parameters"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:40834370",
+      "title": "Heart Failure With Reduced Ejection Fraction: Medical Management"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:31475295",
+      "title": "Association of Change in N-Terminal Pro-B-Type Natriuretic Peptide Following Initiation of Sacubitril-Valsartan Treatment With Cardiac Structure and Function in Patients With Heart Failure With Reduced Ejection Fraction"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:41870675",
+      "title": "ANSWER-HF: sacubitril-valsartan reduces NT-proBNP in heart failure due to Chagas cardiomyopathy despite no reverse remodeling"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:34392331",
+      "title": "Sacubitril-valsartan as a treatment for apparent resistant hypertension in patients with heart failure and preserved ejection fraction"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:32739172",
+      "title": "Effects of sacubitril/valsartan in patients with heart failure and chronic kidney disease: A meta-analysis"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:1997853",
+      "title": "Late cardiac effects of doxorubicin therapy for acute lymphoblastic leukemia in childhood"
+    }
+  ]
+}

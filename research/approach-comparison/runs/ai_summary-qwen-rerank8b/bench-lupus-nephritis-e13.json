@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "zenodo:23881768",
+      "title": "Impact of belimumab on the utility of serological markers for assessing systemic lupus erythematosus activity"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:28935492",
+      "title": "Clinical predictors of response and discontinuation of belimumab in patients with systemic lupus erythematosus in real life setting. Results of a large, multicentric, nationwide study"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:36058429",
+      "title": "Efficacy and Safety of Belimumab in Patients With Lupus Nephritis: Subgroup Analyses of a Phase 3 Randomized Trial in the East Asian Population"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:34560137",
+      "title": "A secondary analysis of the Belimumab International Study in Lupus Nephritis trial examined effects of belimumab on kidney outcomes and preservation of kidney function in patients with lupus nephritis"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:27390293",
+      "title": "Effects of Belimumab on Flare Rate and Expected Damage Progression in Patients With Active Systemic Lupus Erythematosus"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:43080271",
+      "title": "Belimumab added to multi-target therapy in lupus nephritis: a retrospective cohort study of efficacy, divergent temporal response patterns, and safety"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:36302567",
+      "title": "Safety and Efficacy of Belimumab in Patients with Lupus Nephritis: Open-Label Extension of BLISS-LN Study"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:37705915",
+      "title": "Effect of Belimumab on Preventing de novo Renal Lupus Flares"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:27793432",
+      "title": "New onset of lupus nephritis in two patients with SLE shortly after initiation of treatment with belimumab"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:31264525",
+      "title": "Effectiveness and safety of belimumab in patients with systemic lupus erythematosus in a real-world setting"
+    }
+  ]
+}

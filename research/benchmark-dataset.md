@@ -1,6 +1,6 @@
 # Benchmark dataset
 
-Benchmark v1 (#90) is a fixed test set for comparing the matching approaches: new synthetic journeys, a frozen snapshot of the corpus and graded sources for each evaluation point. It follows the [matching evaluation](matching-evaluation.md): the same evaluation points, grades 0 to 3 and metrics. Comparing the approaches on it is a separate step (#89).
+Benchmark v1 (#90) is a fixed test set for comparing the matching approaches: new synthetic journeys, a frozen snapshot of the corpus and graded sources for each evaluation point. It follows the [matching evaluation](matching-evaluation.md): the same evaluation points, grades 0 to 3 and metrics. The approaches are compared on it in the [approach comparison](approach-comparison.md) (#70).
 
 | Part | Where |
 |---|---|
@@ -8,6 +8,7 @@ Benchmark v1 (#90) is a fixed test set for comparing the matching approaches: ne
 | Evaluation points and grades | [`matcher/evaluation/benchmark/v1/benchmark.json`](../matcher/evaluation/benchmark/v1/benchmark.json) |
 | Corpus snapshot | [`corpus.tsv`](../matcher/evaluation/benchmark/v1/corpus.tsv): the documents, each with a hash of what the matchers read |
 | What the judges were asked | [`judge-prompt.md`](../matcher/evaluation/benchmark/v1/judge-prompt.md) |
+| Grades for later variants | `votes-<judge>.json`, one file per judge, and [`rulings.json`](../matcher/evaluation/benchmark/v1/rulings.json), next to `benchmark.json` |
 | Scripts | [`scripts/benchmark-v1.mjs`](../scripts/benchmark-v1.mjs) (pool, snapshot), [`scripts/benchmark-jury.mjs`](../scripts/benchmark-jury.mjs) (grades) |
 
 ## Journeys
@@ -46,12 +47,22 @@ The grades only hold for a fixed corpus: the crawler adds and updates documents,
 
 By source: 9,048 PubMed, 593 Zenodo, 295 podcast episodes, 64 arXiv preprints.
 
-**Build it.** On an empty database with `db/init/` applied, `copy` takes the documents of `corpus.tsv` from the full database, with their transcripts and the full texts and embeddings the indexes hold of their current version, and checks every hash. Then the normal indexers build the rest: no full text is downloaded, and only the documents without an embedding are encoded.
+**Build it.** On an empty database with `db/init/` applied, `copy` takes the documents of `corpus.tsv` with their transcripts and what the indexes hold of their current version: the full texts, the graph index and the embeddings of every encoder of `models.json`. It checks every hash. The source is a snapshot, or the full database while its documents still equal `corpus.tsv` (on 2026-12-05 one podcast episode differed). From a snapshot the copy is complete: only the keyword index is built after it, without a download, and nothing is asked of PubTator3 or an encoder. `check` compares the first 10 of every variant with the lists in `approach-comparison/runs/`, and `freeze` makes the database read-only. A copy of the matcher VM's snapshot on another machine, with the GPU VM's encoder for the queries, gave the lists of all five variants byte for byte (2026-12-05).
 
 ```sh
-DATABASE_URL=<full database> node scripts/benchmark-v1.mjs copy <snapshot database>
-DATABASE_URL=<snapshot database> make index
-DATABASE_URL=<snapshot database> SEMANTIC_MODEL=qwen SEMANTIC_MODELS=qwen make index-ai
+DATABASE_URL=<snapshot or full database> node scripts/benchmark-v1.mjs copy <new database>
+DATABASE_URL=<new database> make index APPROACHES=keyword
+DATABASE_URL=<new database> SEMANTIC_MODELS=qwen,bge node scripts/benchmark-v1.mjs check research/approach-comparison/runs
+DATABASE_URL=<new database> node scripts/benchmark-v1.mjs freeze
+```
+
+`check` encodes the queries of the AI summary approach with the encoder at `SEMANTIC_URL`; a variant without an index in the database is named and left out, any other difference fails. From the full database `copy` names what it could not take: the graph index of the rest comes from `make index APPROACHES=graph`, which asks PubTator3, the embeddings of the rest from `make index-ai`.
+
+**Add an index.** The one run that adds the index of a new encoder or approach to the read-only snapshot allows writes in its own connection; the database stays read-only for every other. Then `check` shows the earlier lists unchanged. On the matcher VM `make index-ai` would start an encoder of its own on the processors, so the indexer there uses the encoder of the GPU VM. BGE-M3 was added this way on 2026-12-05:
+
+```sh
+cd matcher/indexer
+DATABASE_URL="<snapshot database>?options=-c%20default_transaction_read_only%3Doff" SEMANTIC_MODEL=<model> SEMANTIC_MODELS=<model> node src/main.ts ai_summary
 ```
 
 To open the snapshot in the [debug UI](../debug/README.md): `DATABASE_URL=<snapshot database> make debug-ai`.
@@ -78,7 +89,19 @@ cd matcher
 pnpm --filter @matcher/evaluation evaluate ../runs/keyword evaluation/benchmark/v1/benchmark.json
 ```
 
-`DATABASE_URL=<snapshot database> node scripts/benchmark-v1.mjs pool OUT` writes these files for every matcher.
+`DATABASE_URL=<snapshot database> node scripts/benchmark-v1.mjs pool OUT` writes these files for every variant, one folder each; with `SEMANTIC_MODELS` the AI summary approach gets one folder per encoder, named after it. To compare several matchers at once, see [add a variant](approach-comparison.md#add-a-variant).
+
+### Grades for later variants
+
+A matcher that comes after the jury returns sources without a grade. The three judges of the jury grade them later, each on its own, and the rule of the jury turns their votes into a grade. BGE-M3 got its grades this way ([results](approach-comparison.md#later-variants)).
+
+1. `blind` on a folder whose `pool/` holds the lists of every variant, the new one included: each judge grades the whole pool of each point again, not only the new sources.
+2. One call of the judge per point with [`judge-prompt.md`](../matcher/evaluation/benchmark/v1/judge-prompt.md), from a fresh context that sees only this point; its answers as one judge file, as for the jury.
+3. `node scripts/benchmark-jury.mjs alone OUT JUDGE.json` adds the votes for the new sources to `votes-<judge>.json`, with the flags the judge set. The sources the judge graded before show how far it agrees with itself: under a weighted kappa of 0.88, the lowest between two judges of the jury, it writes nothing.
+4. With the votes files of all three judges, `disputed OUT` writes the new sources that need the fourth judge, split over the three models, and `rulings OUT ANSWER.json...` keeps what it decided in `rulings.json`. Rulings of an earlier round stay.
+5. `pnpm compare` with `--votes` once for each votes file and `--rulings` scores with the grades of the jury and the later ones ([add a variant](approach-comparison.md#add-a-variant)). `benchmark.json` stays as it is: a source the jury graded keeps its grade.
+
+A cheaper round grades only the new sources, with a sample of graded ones in the batches; `alone` then checks the judge on that sample, and the reading with new grades for all sources is missing ([an example](ai-model-candidates.md#grading-round)). With one votes file, `pnpm compare --votes` scores with the grades of that judge alone.
 
 ## Limitations
 
