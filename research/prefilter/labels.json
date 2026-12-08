@@ -22430,6 +22430,5106 @@
       "group": null,
       "note": "",
       "checked_at": null
+    },
+    {
+      "id": "pubmed:35717972",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Editorial on attitudes towards menopause; the title shows a general topic relevant to patients, so keep in doubt.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:33831114",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Lab virology work on RSV glycoprotein in cell cultures.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:43119893",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Pure methods paper on a spatial transcriptomics software framework.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:43112983",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Molecular mechanism study of HBV RNA splicing in cell models.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:18996125",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Cell line and mouse mechanism study of H. pylori and tight junctions.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2012.15245",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Pure computer vision method for polyp segmentation.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:32459996",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Lab study building iPSC-derived cardiac microtissue models.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2303.00318",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Pure statistics paper on Bayesian mixture models.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:43137761",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Letter to the editor that only reacts to another paper, with no summary.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2501.01959",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Pure methods paper on EEG signal analysis.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:21451029",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Transgenic mouse study of neurogenesis after brain injury.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:26831077",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mouse model mechanism study of breast cancer metastasis.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:24290359",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Stem cell model mechanism study of Parkinson's disease pathways.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:43060340",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Protein structure study of influenza D virus NS1.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:43052555",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Structural lab study of HIV-1 cross-reactive antibody fragments.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:22622501",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Knockout mouse study of beta-catenin in acute kidney injury.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:21704658",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Rat model study of concussion.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:31678349",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Electrophysiology study in anesthetized rats on oxytocin signaling, not a standard migraine treatment.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:1112.3166",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Pure mathematical image registration method.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:43134643",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Topic editorial on prevention and intervention in learning disorders; title is usable, keep in doubt.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:26719384",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mouse study of alpha-synuclein propagation mechanisms.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:19587445",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mouse mechanism study of CSF-1 in renal repair.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:19359588",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Molecular mechanism study of IDH1 mutations in cultured cells.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:29118119",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Molecular mechanism study of influenza A polymerase replication.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2608.20935",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mathematical modeling method for predicting infarct growth from imaging.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2101.09306",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Pure machine learning methods paper on neural network certification.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:43111024",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Erratum to a lab paper.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2307.14903",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Biophysical lab study on model membranes.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:33777725",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Molecular mechanism lab study in leiomyoma cells.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2310.08868",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Network modelling method for epidemiologists.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2311.09846",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Pure deep learning methods paper for histopathology images.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:1805.02858",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Formal verification of robotic lab equipment.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2006.12322",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mathematical modelling of glioma invasion for researchers.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:32430472",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Microbiology lab work describing a new bacterial serotype.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2307.14576",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Simulation methods paper on epidemic spread.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "zenodo:24619197",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Cognitive science review aimed at AI design, not patients.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:31259005",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Deep learning image grading method for researchers.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:26329286",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Rodent mechanism study of fear learning.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:17292886",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Cell culture study of complement factor H regulation.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:36973610",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Editorial comment reacting to another paper, no summary.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:24581498",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Molecular mechanism lab study of brain metastasis.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:1591217",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mouse immunology study of RSV proteins.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:25080447",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Molecular mechanism lab study of H. pylori CagA and p53.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2608.13914",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Machine learning methods paper on federated ECG classification.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:16123756",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mouse study of opioid mechanisms in pain-induced anxiety.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:39528100",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mouse mechanism study of cancer pain signalling.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:22887854",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Cell line mechanism study of ovarian cancer stem-like cells.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2012.12013",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Data compression benchmark on viral sequences.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2207.00449",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Computer vision methods paper for surgical video.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:25587963",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Letter commenting on another paper, no summary.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:1703.00703",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Pure clustering algorithm paper, no patient-usable content.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2104.11405",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Network percolation analysis of mobility data, methods work for policy, not patients.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:22792357",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Animal study of immune mechanisms in pregnant mice.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:cond-mat/0009221",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Theoretical elastic network model of bone, pure modelling.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:12185272",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Cell-culture virology of a viral replicon, mechanism only.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:43084132",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Editorial comment on another paper with no summary content.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2311.06956",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Image segmentation method for treatment planning, technical only.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:266734",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "In vitro receptor degradation mechanism in cultured rat myotubes.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:23922736",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Ex vivo animal assay model, pure methods.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2305.16689",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Fractional-order epidemic modelling, mathematics only.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:7972054",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Spermatogonial transplantation as a possible fertility treatment route, relevant to infertility patients.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:43104126",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Spatial omics analysis framework for researchers.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:8367470",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "In vitro protein binding biochemistry, molecular mechanism only.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2309.13083",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "New signal analysis technique for brain imaging data.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2212.01893",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Self-supervised learning method for medical images.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:1808.03741",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mathematical network theory proofs about immune networks.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:43104732",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Biosensor validation in zebrafish, animal methods work.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:11119545",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Cell-line study of immune cell activation, mechanism only.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2107.11003",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Machine learning model selection pipeline, pure methods.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:19052621",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Identifies a gene mutated in primary ciliary dyskinesia patients, useful for that rare patient group.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:20855881",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mouse study of immune pathways behind virus-induced asthma.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:26384413",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Enzymatic characterisation of viral proteins, lab mechanism.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2611.12236",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Quantum error correction theory, no medical content.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2411.02644",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Stochastic simulation methodology for protein spread, modelling only.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2505.23839",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "AI model safety evaluation framework, nothing for patients.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:30509510",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Letter and comment on a clinician-level troponin biomarker question with no usable content.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:16210530",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Reverse-genetics virology in cells, mice and eggs, no patient-usable information.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:43110372",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Preclinical nanoparticle photothermal therapy in cell lines and tumor-bearing mice, not a treatment patients receive.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:36382507",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Title names a patient condition, male infertility, so keep in doubt despite the missing summary.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2601.13481",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Pure method: prompt-optimization framework for LLM emotion classification.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:31211773",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Rodent mechanism study of noise-induced tinnitus with no therapy patients use.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2610.35763",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Pure mathematics: existence and uniqueness proofs for a glioma model.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2609.01971",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Research tooling for neuroscience data analysis, written for researchers only.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:1603.08631",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Pure methods paper on CNN classification of fMRI data.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:9693900",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Editorial comment reacting to another paper, no usable content.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:12951238",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Development of a zebrafish animal model for research use.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:43139693",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Corrigendum with no content of its own.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:36336507",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Letter that only replies to another paper, no usable content.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2508.04368",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Pure machine-learning method for continual learning in diagnostic models.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:32451473",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Molecular cell-entry mechanism of hepatitis A virus, lab work only.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2207.09389",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Pure method: synthetic image generation for detector training.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2409.10890",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Pure segmentation architecture paper for developers of imaging models.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:43080809",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Correction notice for a mouse study, no content.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:28360267",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Single-cell transcriptomic tumor biology for researchers, no patient-level guidance.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "zenodo:19043024",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Speculative electromagnetic mechanism framework with no usable patient information.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "zenodo:8293986",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Lab work on a herbal remedy patients take, which the guide keeps.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:23603404",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Protein expression analysis in an epileptic rat strain, pure animal mechanism.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:33209908",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Editorial comment on a diagnostic procedure, reacting to another paper only.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:16330796",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Title points at managing myeloma kidney, a usable topic for those patients.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2505.12887",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Pure method for synthesizing retinal images to train models.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:28339476",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Transgenic mouse study of cardiomyopathy mechanisms.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:16527849",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mouse immunization model to map a thyroid peroxidase epitope.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:9810249",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Comment/letter with only a one-word title and no summary.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:10479151",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mouse study of neutrophil role in UTI defense.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "zenodo:8292900",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Phytochemistry isolation of plant compounds with lab assays.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2104.14779",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Anthropological modelling of kinship rules, not usable for patients.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:17174366",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Retracted cell-line mechanism study.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:29741419",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Editorial introduction with no usable content.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2507.19282",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Technical segmentation method for radiotherapy planning.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:21849672",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Molecular T cell receptor mechanism study in celiac disease.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:19509469",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mouse immunology study of pneumococcal clearance.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:43103698",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Letter responding to another paper, no summary.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2204.05199",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Financial market analysis, not about patients.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2302.00901",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Machine learning classification method for MRI.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:26482993",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mouse study of TLR9 signaling in thrombosis.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:20739515",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mouse study of interferon response to influenza.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2009.12964",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Epidemic spread modelling method for policy makers.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2605.24066",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Machine learning method for fMRI-based depression diagnosis.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:8603818",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Nude mouse model of liver cancer metastasis.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:38237587",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Organoid and single-cell mechanism study of placentation.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:37037942",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mouse epigenetic mechanism study of recurrent UTI.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:43105865",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Erratum to another article.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2308.15386",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Deep learning method for thyroid nodule segmentation.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "zenodo:14301971",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Animal and in vitro immunology study of melanoma antigen cross-priming.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:37021575",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Knockout mouse study of aortic aneurysm mechanisms.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:24012003",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Molecular mechanism of amyloid-beta signaling in cells, oocytes and mice.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2204.04746",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Computer vision benchmark for recognizing surgical actions, methods for surgeons and researchers.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2209.03041",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Deep learning method for histology image classification.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:39567770",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mouse model study of molecular vulnerability in Loeys-Dietz syndrome.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:37310075",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "News biography of a researcher with no patient information.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2407.13492",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Text-mining framework and datasets for researchers.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:1508.01509",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Statistical feature selection method on microarray data.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:20613723",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Optogenetic circuit study in mice.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:15802266",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mouse genetics study of Wnt signaling in bone.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:19902483",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Immunological mechanism study of tumor microenvironment cells.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:38598298",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Lens cell signaling mechanism study.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:1691865",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Molecular study of amyloid precursor protein processing.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:43121468",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Knockout mouse study of stroke mechanisms.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:28745326",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Immunology study of T cells in infected macaques.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:39004634",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Structural virology of RSV proteins by cryo-electron tomography.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:43138762",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "In vitro study of matrix stiffness and macrophage polarization.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:36652532",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Editorial comment reacting to another paper, no summary.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2007.13044",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Neural network architecture search for classifying cell lines.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:16024626",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Cell and molecular mechanism study of glypican-3 in liver cancer.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:35371080",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Editorial overview of immune-based treatments for hepatitis B, not only a reaction to one paper.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:43132857",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Author reply to a letter about another paper.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2108.00384",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Image segmentation method for pathology slides.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:21320698",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Antigen screening in mice for an experimental vaccine not available to patients.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2508.20256",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Deep learning MRI segmentation method.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:18186028",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Lab work on CGRP receptors, the target of migraine drugs patients take; in doubt, keep.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:11560996",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Transgenic mouse and molecular mechanism study of IL-13 and TGF-beta, no patient-usable content.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:30308190",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Editorial, but the title states that antibiotic resistance drives H. pylori treatment, which patients can use.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:41125337",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Development of an in vitro organoid infection model, pure lab work.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2604.17451",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Pure image segmentation method for medical imaging models.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:23851308",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Animal study of an experimental protein treatment that patients do not take.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:15579900",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Cell-level signalling mechanism of TLR3 in lung epithelial cells.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:21411733",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Immune cell phenotyping in a mouse lupus nephritis model only.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:22961107",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Explains how early RSV infection raises later asthma risk, relevant to patients and parents.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:19246366",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Editorial comment with no summary and no usable information.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:12077400",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Review on germ cell transplantation to correct male infertility, of interest to infertility patients.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2111.06398",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Generative model for synthesizing histopathology images, pure method.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2010.02897",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mathematical epidemic modelling and forecasting methods.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:30378252",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Addresses why pulmonary fibrosis patients worsen after a viral infection.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2006.05034",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Model of menstrual cycle hormones suggesting ovulatory problems can be missed by hormone tests.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:31382038",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Links postoperative pneumonia to lung cancer metastasis risk, relevant to surgery patients.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2108.09451",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Machine learning framework for Alzheimer diagnosis models, pure method.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:43068932",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Corrigendum with no content.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:28513594",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mouse immunology of resident memory T cells, mechanism only.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:4406789",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Reports a drug side effect (hypercalcemia from chlorthalidone) that patients taking it can use.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "zenodo:14608382",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Bovine cell model with gene expression analysis, pure lab work.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:43131112",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Enzymatic post-translational modification mechanism in mice.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:43074891",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Calcium channel mechanism in immune cells during mycobacterial infection in vitro.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:24289885",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Explains the raised depression risk after traumatic brain injury, useful to those patients.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:35133431",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Molecular mechanism of tubular injury in cell and mouse models of diabetic nephropathy.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:18977329",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Transgenic mouse model of gastric carcinogenesis, mechanism only.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:24777482",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Development of mouse xenograft models, a lab caveat with no patient use.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:34446727",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Imaging method and crystal-growth mechanism of stone proteins, pure lab work.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:1809.04410",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mathematical optimal control theory for an epidemic model, pure methods.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:37971921",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Machine learning method for intraoperative surgical assessment, for engineers and surgeons only.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:15956202",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Molecular bacteriology of flagellin and TLR5 evasion, no patient-facing content.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:43047690",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Biophysical model of membrane potential in a cancer cell line.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:21056975",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Kinetic spectroscopy of troponin C mutants in reconstituted filaments, pure lab mechanism.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:8252704",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Electrophysiology of isolated canine heart tissue, animal lab study.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:27271770",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Lab work on COX-2 regulation in human osteoarthritis cartilage, relevant to anti-inflammatory treatment patients take.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:23924232",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Cell lineage tracing of fibrosis in mice, animal mechanism work.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:22692158",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Letter and comment reacting to another paper, no content of its own.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:9707614",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Signaling mechanism in cultured myocytes and transgenic mice.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "zenodo:24026892",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Political analysis of a speech, nothing usable for any patient.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:43135454",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Retraction notice with no information.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:27934767",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Preclinical work on a live influenza vaccine, a treatment patients receive.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:28776601",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Erratum correcting another article.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "zenodo:13361674",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Spectral and in vitro characterization of fruit peel extracts, pure lab chemistry.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2503.00975",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Generative model for molecule design, a pure computational method.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:17909240",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Title reports that a short two-question anxiety screen works well, useful to patients.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:27889319",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Chromatin and transcriptional profiling of mouse tumor-initiating cells.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:22734715",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "In vitro protein aggregation experiments, molecular mechanism only.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:43074483",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Gene overexpression experiments in Alzheimer mouse models, animal mechanism work.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2403.07513",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Representation learning method for medical image time series, pure methods paper.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:315777",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Genetics of autoimmunity in an inbred mouse strain.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:37838433",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Letter and comment reacting to another paper, no content of its own.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:11100118",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Knockout mouse study of an enzyme's role in cholesterol metabolism, no treatment patients take.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2602.24138",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Machine learning method for surgical video segmentation, written for engineers and surgeons.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:24670035",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mouse brain injury study of glial cell proliferation, pure mechanism.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:35297121",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Editorial comment that only reacts to another paper, no summary content.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:32983085",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Introductory editorial on advances in myasthenia gravis may orient patients with that disease.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:39529086",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Immunohistochemistry and cell line work on a transcription factor, no patient-usable content.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:1512594",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Covers which antiepileptic drugs patients take suppress absence seizures, despite the rat model.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:23062737",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Laboratory reverse genetics platform for making recombinant virus, pure methods.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2408.02097",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mathematical epidemic policy optimization, no information for an individual patient.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2608.14847",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Graph learning architecture for EEG classification, pure methods paper.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2112.06826",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Neural network architecture for link prediction, pure methods.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:1806.08978",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Network inference and modeling method for epidemic spread, not patient-usable.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:15664964",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mouse immunogenicity study of an experimental attenuated TB strain, no treatment patients receive.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:21482736",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mouse immunology of signaling pathways in virus infection, pure mechanism.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:20639320",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Cloning and biochemical characterization of a bacterial enzyme, pure lab work.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:43139264",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mathematical modeling of viral kinetics from animal experiments, methods only.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:27325577",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Mouse work on oral tolerance, a treatment approach allergy patients receive.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:22844493",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mutant mouse lines characterizing an obesity candidate gene, pure mechanism.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:25461668",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Cancer cell line study of protein localization and mismatch repair, pure lab work.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:17804499",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Cell line study of hepatitis B viral DNA intermediates, pure molecular mechanism.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "zenodo:20181941",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Speculative philosophical treatise with nothing usable for any patient.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:2155510",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Duck hepatocyte culture study of viral DNA amplification, pure lab mechanism.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "youtube:EDKlXlxXtus",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Conference session video on pancreatitis may hold information for those patients.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2004.04463",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Technical report on a modeling protocol for epidemic forecasting, methods only.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:30087600",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mouse study of hippocampal mechanisms after noise exposure, pure mechanism.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2310.20292",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Pure deep learning method for melanoma image segmentation.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:29928692",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mouse and molecular mechanism study of sex disparity in bladder cancer.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:17122771",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Lab study of colon cancer stem cells in mice and culture.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:30192910",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Author reply letter with no summary or usable title.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:8510204",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Molecular lab study of hepatitis B virus replication.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:26043820",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "In vitro study of HIV latency in astrocytes with a lab agent, not a patient drug.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:1907.12742",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Microfluidic lab device for studying metastasis in cell lines.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:43140124",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Cell line study of a molecular autophagy mechanism.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:17507914",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Rat model study of amygdala processing in autism.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2601.00656",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Quantum computing method for protein simulation.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:7916204",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mouse study of experimental antibodies in autoimmune diabetes.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:8536638",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Transgenic mouse study of a thyroid cancer oncogene.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:18449355",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Rat lens protein study on cataract mechanism.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:23599965",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Editorial comment without summary reacting to another paper.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:43121123",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Erratum or editor's note on a lab paper.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:36964334",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Letter that only reacts to another paper's model.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:21565192",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mouse mechanism study of MuSK myasthenia gravis.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2606.20703",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Lab analytics method for phenotyping ovarian cells in microchannels.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2602.18663",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "In vitro robotics method for autonomous catheter navigation.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:1307.4296",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Computational Bayesian modeling method of the Wnt pathway.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:12857911",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Lab work on influenza sensitivity to oseltamivir, a drug patients take.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:39198404",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Single-cell mechanism study of prostate cancer microenvironment in mice and tissue.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2301.08648",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Deep learning method for estimating population mobility, not patient care.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:27872290",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mouse immunology mechanism study of liver metastasis.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2507.20205",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Pure machine learning method for fMRI-based diagnosis.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:37552499",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Reply letter to another paper with no summary.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "zenodo:8230620",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Phytochemistry lab work on plant compounds, not a drug patients take.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:22142810",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mouse model of disease mechanism only.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:14525980",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Transgenic mouse and cell mechanism study.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2609.30115",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Pure machine learning methods paper.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:26341400",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mouse tumor immunology mechanism study.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:21245375",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Knockout mouse mechanism study.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:32941599",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Stem cell-derived cell line multi-omics mechanism work.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:29980365",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Editorial comment on another paper about a clinician technique, no summary.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:26416908",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Macrophage infection mechanism lab study.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "zenodo:7174943",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Wildlife conservation study, not about patients.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2102.08239",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Deep learning interpretability methods paper.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2002.09809",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Segmentation ensembling methods paper.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2304.11041",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Theoretical model of virus evolution.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2505.02033",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Quantum classifier methods paper.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:26847115",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Editorial comment reacting to another paper, no summary.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:11342578",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Knockout mouse mechanism study.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:18483561",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Rodent retinal damage model study.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:30855761",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Reply letter to another paper with no summary.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:36438446",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Editorial overview of assessment and management of whiplash disorder; in doubt keep.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:43056312",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Editorial note on another paper, like a correction notice.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2606.20250",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Histopathology segmentation methods paper.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:12594291",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Cell culture mechanism study.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:35033492",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Editorial comment reacting to another paper, no summary.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "zenodo:24425788",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Theoretical statistics and causal inference methods paper.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:1509.00801",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Epidemic network modelling paper, pure methods with no patient use.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:33664736",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Animal work on kidney damage from cisplatin, a drug patients take.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:34817555",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Reply to another paper with no summary.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:30575896",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Molecular mechanism study of lncRNA in chondrocytes.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:36105403",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Editorial overview of LADA, a rare diabetes subtype; in doubt keep.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:10073957",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "In vitro receptor binding study in cell lines.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2208.06066",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Image model architecture paper, pure methods.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:35953141",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Letter commenting on another paper with no summary.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:30012871",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Rat model mechanism study of preeclampsia.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2510.17406",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Deep learning ECG classification method paper.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2007.16041",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Self-supervised learning method for fMRI, pure methods.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:37403625",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Editorial comment with no summary reacting to other work.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:27798150",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Epigenetic mechanism study in rats and cell lines.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:26409216",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Molecular mechanism of a viral-human transcript in cells and mice.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "zenodo:14414167",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Pure transcription factor mechanism study.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:43138287",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Mouse model mechanism study of Tau phosphorylation.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2506.22342",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Privacy-preserving epidemic modelling framework, pure methods.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:32562037",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Editorial comment with no summary reacting to another paper.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:9863856",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Title points to treatment of urinary incontinence; in doubt keep.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "arxiv:2611.32952",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Federated learning system for edge devices, pure methods.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:31768885",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Deep learning classification method for radiologists.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:16505246",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "Transgenic mouse mechanism study.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:10192602",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 2,
+        "reason": "Editorial comment with no summary.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:12480361",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "unhelpful",
+        "group": 1,
+        "reason": "In vitro cytokine mechanism study in macrophages.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
+    },
+    {
+      "id": "pubmed:19190345",
+      "sets": [
+        "drops-gpu-combined"
+      ],
+      "proposal": {
+        "label": "keep",
+        "group": null,
+        "reason": "Lab work on combined EGFR and Hedgehog inhibition, drug classes patients take; in doubt keep.",
+        "model": "claude-opus-5-5"
+      },
+      "proposal_raw": null,
+      "label": null,
+      "group": null,
+      "note": "",
+      "checked_at": null
     }
   ]
 }
