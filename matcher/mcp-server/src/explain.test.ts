@@ -82,6 +82,25 @@ test("takes a patient graph like match_journey does", async () => {
   );
 });
 
+test("passes a reranked candidate to take apart to the matcher", async () => {
+  const matching = service(async () => answer);
+
+  await explain(matching, { journey, explain_document: "pubmed:1" });
+  await explain(matching, { journey, summaries: false });
+
+  expect(matching.matchJourney).toHaveBeenNthCalledWith(
+    1,
+    { journey, algorithm: "keyword", limit: 10 },
+    { trace: expect.any(Function), explainDocument: "pubmed:1" },
+  );
+  // the Reranked screen shows no summaries: none are written
+  expect(matching.matchJourney).toHaveBeenNthCalledWith(
+    2,
+    { journey, algorithm: "keyword", limit: 10 },
+    { trace: expect.any(Function), summaries: false },
+  );
+});
+
 test("names what is wrong with a request the contract refuses", async () => {
   const matching = service(async () => answer);
 

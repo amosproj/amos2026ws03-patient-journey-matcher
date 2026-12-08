@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:19173371",
+      "title": "Current considerations in the treatment of generalized anxiety disorder"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:34353051",
+      "title": "Higher baseline serum adiponectin predicts better treatment remission in patients with generalized anxiety disorder treated with escitalopram"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:40946318",
+      "title": "Integrative Systematic Review on Pharmacological, Psychotherapeutic, and Neurostimulatory Treatment Options in Treatment-Resistant Anxiety Disorders"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:22302014",
+      "title": "Adjunctive therapy with pregabalin in generalized anxiety disorder patients with partial response to SSRI or SNRI treatment"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:18050245",
+      "title": "Randomized placebo-controlled trial of escitalopram and venlafaxine XR in the treatment of generalized anxiety disorder"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:16533131",
+      "title": "Treatment of anxiety disorders with venlafaxine XR"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:16736393",
+      "title": "[Cost-effectiveness of venlafaxine for the treatment of depression and anxiety. Bibliographic review]"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:17414743",
+      "title": "Duloxetine as an SNRI treatment for generalized anxiety disorder: results from a placebo and active-controlled trial"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:39352792",
+      "title": "A Proposed Algorithm for the Pharmacological Treatment of Generalized Anxiety Disorder in the Older Patient"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:20806989",
+      "title": "Escitalopram: a review of its use in the management of major depressive disorder in adults"
+    }
+  ]
+}

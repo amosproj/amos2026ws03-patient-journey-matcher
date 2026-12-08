@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:35099302",
+      "title": "Current Status and Emerging Options for Automated Insulin Delivery Systems"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:36734145",
+      "title": "The Artificial Pancreas and Type 1 Diabetes"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:30183096",
+      "title": "Is an artificial pancreas (closed-loop system) for Type 1 diabetes effective?"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:33411096",
+      "title": "Artificial Pancreas Technology Offers Hope for Childhood Diabetes"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:29946127",
+      "title": "Technology in the management of type 1 diabetes mellitus - current status and future prospects"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:27191182",
+      "title": "Automated hybrid closed-loop control with a proportional-integral-derivative based system in adolescents and adults with type 1 diabetes: individualizing settings for optimal performance"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:35727409",
+      "title": "Closed-Loop Artificial Pancreas Therapy for Type 1 Diabetes"
+    },
+    {
+      "rank": 8,
+      "source_id": "zenodo:18610160",
+      "title": "Deep Insight in the Technologies Used in Diabetes Management"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:29431513",
+      "title": "Safety and Feasibility of the OmniPod Hybrid Closed-Loop System in Adult, Adolescent, and Pediatric Patients with Type 1 Diabetes Using a Personalized Model Predictive Control Algorithm"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:20393188",
+      "title": "A bihormonal closed-loop artificial pancreas for type 1 diabetes"
+    }
+  ]
+}

@@ -48,6 +48,8 @@ export interface MatchOptions {
   tuning?: Readonly<Record<string, number>>;
   /** Gets what the matcher works out on the way; only the debug UI passes one. */
   trace?: Trace;
+  /** A reranked candidate to score again without the history and each event; debug UI only. */
+  explainDocument?: string;
   /** Told when a matcher made of others answers without the part `part`, which failed. */
   partFailed?: (part: string, error: unknown) => void;
 }

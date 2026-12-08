@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:18444850",
+      "title": "Effect of clarithromycin in patients with sepsis and ventilator-associated pneumonia"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:15889358",
+      "title": "Management of nonsevere pneumonia in military trainees with the urinary antigen test for Streptococcus pneumoniae: an innovative approach to targeted therapy"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:11355117",
+      "title": "Efficacy and tolerability of piperacillin/tazobactam versus ceftazidime in association with amikacin for treating nosocomial pneumonia in intensive care patients: a prospective randomized multicenter trial"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:39320478",
+      "title": "[What is confirmed in the treatment of sepsis? : An update]"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:28169944",
+      "title": "Increased Time to Initial Antimicrobial Administration Is Associated With Progression to Septic Shock in Severe Sepsis Patients"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:9502454",
+      "title": "Treatment of ventilator-associated pneumonia with piperacillin-tazobactam/amikacin versus ceftazidime/amikacin: a multicenter, randomized controlled trial. VAP Study Group"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:38051381",
+      "title": "Corticosteroids in sepsis and community-acquired pneumonia"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:15086042",
+      "title": "Atypical pathogens and challenges in community-acquired pneumonia"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:31926637",
+      "title": "From a pressure-guided to a perfusion-centered resuscitation strategy in septic shock: Critical literature review and illustrative case"
+    },
+    {
+      "rank": 10,
+      "source_id": "zenodo:14599349",
+      "title": "To Study the Microbiological Profile and Antibiotic Sensitivity Patterns in Neonatal Sepsis in a Tertiary Care Hospital"
+    }
+  ]
+}

@@ -28,6 +28,7 @@ test("gives the matchers without an encoder once and what each encoder adds once
   const { sets, variants } = createVariants(
     { db: {} as never, downloader: {} as never },
     ["qwen", "bge"],
+    "",
   );
 
   expect(variants).toEqual([
@@ -48,6 +49,7 @@ test("gives only the matchers without an encoder for no encoder", () => {
   const { variants } = createVariants(
     { db: {} as never, downloader: {} as never },
     [],
+    "",
   );
 
   expect(variants.map(({ name }) => name)).toEqual([
@@ -55,6 +57,26 @@ test("gives only the matchers without an encoder for no encoder", () => {
     "graph",
     "graph_keyword",
   ]);
+});
+
+test("adds the reranked fusion once, as a matcher without an encoder", () => {
+  const { sets, variants } = createVariants(
+    { db: {} as never, downloader: {} as never },
+    ["qwen"],
+    "qwen-4b",
+  );
+
+  expect(variants.map(({ name }) => name)).toEqual([
+    "keyword",
+    "graph",
+    "graph_keyword",
+    "graph_keyword_rerank",
+    "ai_summary-qwen",
+  ]);
+  expect(sets[1].map(({ name }) => name)).toContain("graph_keyword_rerank");
+  expect(() =>
+    createVariants({ db: {} as never, downloader: {} as never }, [], "unknown"),
+  ).toThrow("RERANK_MODEL must be one of: qwen-4b, qwen-4b-q8");
 });
 
 test("refuses an unknown name and lists the known ones", () => {

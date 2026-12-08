@@ -1,3 +1,6 @@
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
+import { text } from "node:stream/consumers";
 import {
   configuration,
   createEncoder,
@@ -52,6 +55,28 @@ const journey = {
 const vector = (axis: number) =>
   Array.from({ length: 1024 }, (_, i) => Number(i === axis));
 
+/** An encoder worker on a free port of this machine that answers each request with `answer`. */
+async function worker(
+  answer: (
+    body: { texts: string[]; mode: "query" | "document"; offsets?: boolean },
+    path?: string,
+  ) => unknown,
+) {
+  const server = createServer(async (request, response) => {
+    const sent = await text(request);
+    const answered = await answer(sent ? JSON.parse(sent) : {}, request.url);
+    // no answer: HTTP 503, as from a worker that is not ready
+    response.statusCode = answered === undefined ? 503 : 200;
+    response.end(JSON.stringify(answered ?? null));
+  });
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const { port } = server.address() as AddressInfo;
+  return {
+    url: `http://127.0.0.1:${port}`,
+    close: () => new Promise((resolve) => server.close(resolve)),
+  };
+}
+
 test("keeps negative findings and numeric values in the focus before history", () => {
   const text = queryText({
     focus: journey.events[1],
@@ -67,38 +92,30 @@ test("keeps negative findings and numeric values in the focus before history", (
 });
 
 test("refuses malformed or unnormalized inference responses", async () => {
-  vi.stubGlobal(
-    "fetch",
-    vi.fn(async () => Response.json({ vectors: [[NaN]] })),
-  );
+  let vectors: unknown;
+  const answering = await worker(() => ({ vectors }));
   try {
+    vectors = [[Number.NaN]];
     await expect(
-      createEncoder().encode("qwen", "query", ["test"]),
+      createEncoder(answering.url).encode("qwen", "query", ["test"]),
     ).rejects.toThrow("Invalid embedding");
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async () => Response.json({ vectors: [Array(1024).fill(0)] })),
-    );
+    vectors = [Array(1024).fill(0)];
     await expect(
-      createEncoder().encode("bge", "query", ["test"]),
+      createEncoder(answering.url).encode("bge", "query", ["test"]),
     ).rejects.toThrow("Invalid embedding");
   } finally {
-    vi.unstubAllGlobals();
+    await answering.close();
   }
 });
 
 test("sends only the start of a long text, and no half of a character pair", async () => {
   const sent: string[][] = [];
-  vi.stubGlobal(
-    "fetch",
-    vi.fn(async (_url: unknown, request: { body: string }) => {
-      const { texts } = JSON.parse(request.body) as { texts: string[] };
-      sent.push(texts);
-      return Response.json({ vectors: texts.map(() => vector(0)) });
-    }),
-  );
+  const answering = await worker(({ texts }) => {
+    sent.push(texts);
+    return { vectors: texts.map(() => vector(0)) };
+  });
   try {
-    await createEncoder().encode("qwen", "document", [
+    await createEncoder(answering.url).encode("qwen", "document", [
       "word ".repeat(120_000), // 600,000 characters: the worker refuses over 500,000
       `${"a".repeat(19_999)}\u{1F48A} and more`, // the cut lands inside the emoji
       "short",
@@ -106,7 +123,7 @@ test("sends only the start of a long text, and no half of a character pair", asy
     expect(sent[0].map((text) => text.length)).toEqual([20_000, 20_000, 5]);
     expect(sent[0].every((text) => text.isWellFormed())).toBe(true);
   } finally {
-    vi.unstubAllGlobals();
+    await answering.close();
   }
 });
 
@@ -120,23 +137,17 @@ test.each([
   async ({ device, sizes }) => {
     const batches: string[][] = [];
     let healthChecks = 0;
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async (url: URL, init: { body: string }) => {
-        if (url.pathname === "/health") {
-          healthChecks++;
-          return Response.json({ device }, { status: device ? 200 : 503 });
-        }
-        const { texts } = JSON.parse(init.body) as { texts: string[] };
-        batches.push(texts);
-        return Response.json({
-          vectors: texts.map((text) => vector(Number(text))),
-        });
-      }),
-    );
+    const answering = await worker(({ texts }, path) => {
+      if (path === "/health") {
+        healthChecks++;
+        return device ? { device } : undefined;
+      }
+      batches.push(texts);
+      return { vectors: texts.map((text) => vector(Number(text))) };
+    });
     try {
       const texts = Array.from({ length: 16 }, (_, index) => String(index));
-      const encoder = createEncoder();
+      const encoder = createEncoder(answering.url);
       expect(await encoder.encode("qwen", "query", texts)).toEqual(
         texts.map((text) => vector(Number(text))),
       );
@@ -150,7 +161,7 @@ test.each([
       );
       expect(healthChecks).toBe(device ? 1 : 2);
     } finally {
-      vi.unstubAllGlobals();
+      await answering.close();
     }
   },
 );
@@ -161,21 +172,17 @@ test("shares a health check per encoder and refreshes the device after expiry", 
   let healthChecks = 0;
   const sizes: number[] = [];
   const clock = vi.spyOn(performance, "now").mockImplementation(() => now);
-  vi.stubGlobal(
-    "fetch",
-    vi.fn(async (url: URL, init: { body: string }) => {
-      if (url.pathname === "/health") {
-        healthChecks++;
-        return Response.json({ device });
-      }
-      const { texts } = JSON.parse(init.body) as { texts: string[] };
-      sizes.push(texts.length);
-      return Response.json({ vectors: texts.map(() => vector(0)) });
-    }),
-  );
+  const answering = await worker(({ texts }, path) => {
+    if (path === "/health") {
+      healthChecks++;
+      return { device };
+    }
+    sizes.push(texts.length);
+    return { vectors: texts.map(() => vector(0)) };
+  });
   try {
     const texts = Array<string>(8).fill("test");
-    const encoder = createEncoder();
+    const encoder = createEncoder(answering.url);
     await encoder.encode("qwen", "query", ["test"]);
     await encoder.encode("qwen", "document", texts);
     expect(healthChecks).toBe(0);
@@ -192,7 +199,7 @@ test("shares a health check per encoder and refreshes the device after expiry", 
     now = 9_999;
     sizes.length = 0;
     await encoder.encode("qwen", "query", texts);
-    await createEncoder().encode("qwen", "query", texts);
+    await createEncoder(answering.url).encode("qwen", "query", texts);
     expect(healthChecks).toBe(2);
     expect(sizes).toEqual([8, 4, 4]);
 
@@ -203,7 +210,7 @@ test("shares a health check per encoder and refreshes the device after expiry", 
     expect(sizes).toEqual([4, 4]);
   } finally {
     clock.mockRestore();
-    vi.unstubAllGlobals();
+    await answering.close();
   }
 });
 
@@ -300,21 +307,14 @@ describe.skipIf(!testDatabaseUrl())(
       expect(await ids({ publishedFrom: "2024-03-15" })).toEqual(["pubmed:a"]);
       expect(await ids({ publishedTo: "2024-02-29" })).toEqual([]);
 
-      vi.stubGlobal(
-        "fetch",
-        vi.fn(async (_url: unknown, init: { body: string }) => {
-          const { mode, offsets, texts } = JSON.parse(init.body) as {
-            mode: "query" | "document";
-            offsets?: boolean;
-            texts: string[];
-          };
-          return Response.json(
-            offsets
-              ? { visibleEnd: 5 }
-              : { vectors: await encode("qwen", mode, texts) },
-          );
-        }),
+      const answering = await worker(async ({ mode, offsets, texts }, path) =>
+        path === "/health"
+          ? undefined
+          : offsets
+            ? { visibleEnd: 5 }
+            : { vectors: await encode("qwen", mode, texts) },
       );
+      vi.stubEnv("SEMANTIC_URL", answering.url);
       try {
         const request = {
           journey,
@@ -363,7 +363,8 @@ describe.skipIf(!testDatabaseUrl())(
           }),
         ).toHaveProperty("error");
       } finally {
-        vi.unstubAllGlobals();
+        vi.unstubAllEnvs();
+        await answering.close();
       }
     });
 

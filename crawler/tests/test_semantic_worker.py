@@ -4,6 +4,7 @@ reaches the model, that its pins are the matcher's, and how it starts and stops 
 import contextlib
 import importlib.util
 import json
+import math
 import re
 import signal
 import socket
@@ -159,13 +160,96 @@ def test_the_vector_is_of_the_last_token_for_qwen_and_of_the_first_for_bge(worke
     assert [texts for texts, _ in tokenized[::2]] == [["a b c"], ["d e"]]
 
 
+def test_a_rerank_score_is_p_yes_at_the_last_real_token_of_each_prompt(worker, monkeypatch):
+    # two prompts in one pass: the shorter one is padded
+    class Tokenizer:
+        padding_side = None  # set by load()
+
+        def __call__(self, text, add_special_tokens):
+            return {"input_ids": text.split()}
+
+        def decode(self, ids):
+            return " ".join(ids)
+
+        def convert_tokens_to_ids(self, token):
+            return token
+
+        def pad(self, batch, padding, pad_to_multiple_of, return_tensors):
+            width = max(map(len, batch["input_ids"]))
+            rows = [
+                ["<pad>"] * (width - len(row)) + row
+                if self.padding_side == "left"
+                else row + ["<pad>"] * (width - len(row))
+                for row in batch["input_ids"]
+            ]
+            return SimpleNamespace(to=lambda device: {"input_ids": rows})
+
+    class Last(list):
+        """The logits at the last position of each row, by token."""
+
+        def __getitem__(self, key):
+            assert key[:2] == (slice(None), -1)
+            return SimpleNamespace(float=lambda: Rows([row[t] for t in key[2]] for row in self))
+
+    def model(input_ids, logits_to_keep):
+        assert logits_to_keep == 1
+        # yes logit = "fits" count; a padding token answers yes
+        return SimpleNamespace(
+            logits=Last(
+                {"no": 0.0, "yes": 9.0 if row[-1] == "<pad>" else float(row.count("fits"))}
+                for row in input_ids
+            )
+        )
+
+    def softmax(rows, dim):
+        return Rows([math.exp(x) / sum(map(math.exp, row)) for x in row] for row in rows)
+
+    transformers = SimpleNamespace(
+        AutoModel=None,
+        AutoTokenizer=SimpleNamespace(from_pretrained=lambda folder: Tokenizer()),
+        AutoModelForCausalLM=SimpleNamespace(from_pretrained=lambda folder, **options: model),
+    )
+    torch = SimpleNamespace(bfloat16=None, inference_mode=contextlib.nullcontext, softmax=softmax)
+    hub = SimpleNamespace(snapshot_download=lambda *args, **options: "a folder")
+    monkeypatch.setitem(sys.modules, "transformers", transformers)
+    monkeypatch.setitem(sys.modules, "torch", torch)
+    monkeypatch.setitem(sys.modules, "huggingface_hub", hub)
+    monkeypatch.setattr(worker, "place", lambda model: model)
+    monkeypatch.setattr(worker, "DEVICE", "cuda")
+    steps = []
+    scores = worker.scores("qwen-4b", "a journey", ["it fits", "it fits and it fits"], steps.append)
+    assert scores == pytest.approx([1 / (1 + math.exp(-1)), 1 / (1 + math.exp(-2))])
+    assert steps == [0, 2]  # loaded, then one pass
+    # without cuda one document at a time, each a step
+    del steps[:]
+    monkeypatch.setattr(worker, "DEVICE", "cpu")
+    assert worker.scores("qwen-4b", "a journey", ["it fits", "it fits and it fits"], steps.append)
+    assert steps == [0, 1, 2]
+
+
+def fake_torch(cuda=False, mps=False, emptied=None):
+    """PyTorch with an NVIDIA GPU, the GPU of a Mac, both or neither."""
+    return SimpleNamespace(
+        cuda=SimpleNamespace(is_available=lambda: cuda, get_device_name=lambda index: "A GPU"),
+        backends=SimpleNamespace(mps=SimpleNamespace(is_available=lambda: mps)),
+        mps=SimpleNamespace(empty_cache=lambda: emptied.append(True)),
+    )
+
+
 @pytest.mark.parametrize(
-    ("requested", "gpu", "device"),
-    [("auto", True, "cuda"), ("auto", False, "cpu"), ("cpu", True, "cpu"), ("mps", False, "mps")],
+    ("requested", "cuda", "mps", "device"),
+    [
+        ("auto", True, True, "cuda"),
+        ("auto", False, True, "mps"),
+        ("auto", False, False, "cpu"),
+        ("cpu", True, True, "cpu"),
+        ("mps", False, False, "mps"),
+    ],
 )
-def test_the_gpu_is_taken_unless_a_device_is_named(worker, monkeypatch, requested, gpu, device):
-    cuda = SimpleNamespace(is_available=lambda: gpu, get_device_name=lambda index: "A GPU")
-    monkeypatch.setitem(sys.modules, "torch", SimpleNamespace(cuda=cuda))
+def test_the_gpu_is_taken_unless_a_device_is_named(
+    worker, monkeypatch, requested, cuda, mps, device
+):
+    monkeypatch.setitem(sys.modules, "torch", fake_torch(cuda, mps))
     worker.choose_device(requested)
     health = worker.worker_configuration()
     assert (health["device"], health["gpu"]) == (device, "A GPU" if device == "cuda" else None)
@@ -182,8 +266,7 @@ def test_a_gpu_that_cannot_take_a_model_gives_way_to_the_processor(worker, monke
         def eval(self):
             return self
 
-    cuda = SimpleNamespace(is_available=lambda: True)
-    monkeypatch.setitem(sys.modules, "torch", SimpleNamespace(cuda=cuda))
+    monkeypatch.setitem(sys.modules, "torch", fake_torch(cuda=True))
     worker.choose_device("auto")
     worker.LOADED["qwen"] = "a model on the GPU"
     assert worker.place(Model()).device == "cpu"
@@ -193,6 +276,249 @@ def test_a_gpu_that_cannot_take_a_model_gives_way_to_the_processor(worker, monke
     worker.choose_device("cuda")
     with pytest.raises(RuntimeError, match="out of memory"):
         worker.place(Model())
+
+
+def test_the_gpu_of_a_mac_gives_way_too_and_its_memory_is_given_back(worker, monkeypatch):
+    class Model:
+        def to(self, device):
+            if device == "mps":
+                raise RuntimeError("MPS backend out of memory")
+            self.device = device
+            return self
+
+        def eval(self):
+            return self
+
+    emptied = []
+    monkeypatch.setitem(sys.modules, "torch", fake_torch(mps=True, emptied=emptied))
+    worker.choose_device("auto")
+    assert worker.DEVICE == "mps"
+    assert worker.place(Model()).device == "cpu"
+    assert emptied == [True]
+    # a model dropped for the next one leaves the cache of the GPU too
+    worker.free("mps")
+    worker.free("cpu")
+    assert emptied == [True, True]
+
+
+def rerank_body(worker, documents):
+    """What the matcher sends to /rerank: reranker.ts with the journey and the documents."""
+    pinned = worker.RERANKERS["qwen-4b"]
+    return {
+        "model": "qwen-4b",
+        "repository": pinned["repository"],
+        "revision": pinned["revision"],
+        "maxTokens": 512,
+        "instruction": worker.INSTRUCTION,
+        "query": "a journey",
+        "documents": list(documents),
+    }
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"revision": "0000"},
+        {"repository": "Qwen/Qwen3-Reranker-0.6B"},
+        {"maxTokens": 8192},
+        {"instruction": "another task"},
+        {"model": "other"},
+        {"model": "qwen"},  # an encoder
+        {"query": "  "},
+        {"query": 5},
+        {"query": "a" * 500_001},
+        {"documents": []},
+        {"documents": ["a"] * 51},
+        {"documents": ["a" * 500_001]},
+        {"documents": "a text"},
+        {"documents": [1]},
+    ],
+)
+def test_a_rerank_request_with_other_settings_or_too_much_text_is_refused(
+    worker, monkeypatch, changes
+):
+    monkeypatch.setattr(worker, "scores", lambda *arguments: pytest.fail("reached the model"))
+    with pytest.raises((ValueError, KeyError)):  # both answered with HTTP 400
+        worker.rerank({**rerank_body(worker, ["one"]), **changes})
+
+
+def test_the_worker_tells_where_the_reranker_stops_reading_when_asked(worker, monkeypatch):
+    class Tokenizer:
+        """One token per word, with its place in the text."""
+
+        def __call__(self, text, add_special_tokens, return_offsets_mapping):
+            return {"offset_mapping": [word.span() for word in re.finditer(r"\S+", text)]}
+
+    monkeypatch.setattr(worker, "load", lambda name: (Tokenizer(), None))
+    monkeypatch.setattr(worker, "scores", lambda name, query, documents, step: [0.5])
+    body = rerank_body(worker, ["one"])
+    assert worker.rerank(body) == {"scores": [0.5]}
+    assert worker.rerank({**body, "offsets": True}) == {"scores": [0.5], "queryEnd": 9}
+    # the end of the last token it reads; JavaScript counts the pill as two characters
+    monkeypatch.setattr(worker, "MAX_TOKENS", 3)
+    assert worker.query_end("qwen-4b", "a \U0001f48a pill and more") == 9
+    assert worker.query_end("qwen-4b", "a pill") == 6
+
+
+def test_health_tells_what_the_reranker_does_while_it_works(worker, monkeypatch):
+    clock = [100.0]
+    monkeypatch.setattr(worker.time, "monotonic", lambda: clock[0])
+    seen = []
+
+    def scores(name, query, documents, step):
+        seen.append(worker.worker_configuration()["work"])  # loading
+        clock[0] += 20
+        worker.LOADED[name] = "the reranker"
+        step(0)
+        for done in range(1, len(documents) + 1):
+            clock[0] += 5
+            step(done)
+            clock[0] += 1
+            seen.append(worker.worker_configuration()["work"])
+        return [0.5] * len(documents)
+
+    monkeypatch.setattr(worker, "scores", scores)
+    before = worker.worker_configuration()
+    assert (before["work"], before["requests"], before["loaded"]) == (None, 0, [])
+    assert worker.rerank(rerank_body(worker, ["one", "two"])) == {"scores": [0.5, 0.5]}
+    work = {"task": "rerank", "model": "qwen-4b", "number": 1, "total": 2}
+    assert seen == [
+        {**work, "loading": True, "done": 0, "seconds": 0.0},
+        {**work, "loading": False, "done": 1, "seconds": 26.0},
+        {**work, "loading": False, "done": 2, "seconds": 32.0},
+    ]
+    after = worker.worker_configuration()
+    assert (after["work"], after["requests"], after["loaded"]) == (None, 1, ["qwen-4b"])
+
+
+def test_the_reranker_stops_between_documents_when_its_client_is_gone(worker, monkeypatch):
+    scored = []
+
+    def scores(name, query, documents, step):
+        step(0)
+        for done in range(1, len(documents) + 1):
+            scored.append(done)
+            step(done)
+        return [0.5] * len(documents)
+
+    monkeypatch.setattr(worker, "scores", scores)
+    with pytest.raises(worker.ClientGone):
+        worker.rerank(rerank_body(worker, ["one", "two", "three"]), lambda: len(scored) == 2)
+    assert scored == [1, 2]
+    assert not worker.LOCK.locked()
+    assert worker.worker_configuration()["work"] is None
+    # one that gave up while it waited for another request does not start
+    with pytest.raises(worker.ClientGone):
+        worker.rerank(rerank_body(worker, ["one"]), lambda: True)
+    assert scored == [1, 2]
+    # nothing is sent to a client that is gone
+    monkeypatch.setattr(worker, "hung_up", lambda connection: True)
+    data = json.dumps(rerank_body(worker, ["one"])).encode()
+    answered = []
+    handler = SimpleNamespace(
+        path="/rerank",
+        connection=None,
+        headers={"Content-Length": str(len(data))},
+        rfile=BytesIO(data),
+        send_error=lambda *answer: answered.append(answer),
+        send_response=answered.append,
+    )
+    worker.Handler.do_POST(handler)
+    assert answered == []
+
+
+def test_a_closed_connection_is_told_apart_from_a_waiting_client(worker):
+    client, server = socket.socketpair()
+    with client, server:
+        assert worker.hung_up(server) is False  # waits for its answer
+        client.close()
+        assert worker.hung_up(server) is True
+    assert worker.hung_up(server) is True  # closed here too
+
+
+def test_the_8_bit_reranker_runs_on_llama_cpp_with_the_prompt_of_bf16(worker, monkeypatch):
+    class Tokenizer:
+        def __call__(self, text, add_special_tokens):
+            return {"input_ids": text.split()}
+
+        def decode(self, ids):
+            return " ".join(ids)
+
+        def convert_tokens_to_ids(self, token):
+            return token
+
+    class Llama:
+        """llama.cpp: the last token of the prompt answers yes as often as the prompt says fits."""
+
+        def __init__(self, **options):
+            self.options, self.n_tokens, self.evaluated, self.prompt = options, 0, [], []
+            llamas.append(self)
+
+        def tokenize(self, text, add_bos):
+            return [text.decode()]
+
+        def eval(self, tokens):
+            self.evaluated.append(list(tokens))
+            self.prompt = self.prompt[: self.n_tokens] + list(tokens)
+
+    llamas, downloads = [], []
+    hub = SimpleNamespace(
+        hf_hub_download=lambda *args, **options: downloads.append((args, options)) or "q8.gguf",
+        snapshot_download=lambda *args, **options: downloads.append((args, options)) or "folder",
+    )
+    llama_cpp = SimpleNamespace(
+        Llama=Llama,
+        llama_supports_gpu_offload=lambda: True,
+        llama_get_logits_ith=lambda ctx, index: {
+            "no": 0.0,
+            "yes": float(llamas[-1].prompt.count("fits")),
+        },
+    )
+    monkeypatch.setattr(Llama, "ctx", None, raising=False)
+    monkeypatch.setitem(sys.modules, "huggingface_hub", hub)
+    monkeypatch.setitem(sys.modules, "llama_cpp", llama_cpp)
+    transformers = SimpleNamespace(
+        AutoModel=None,
+        AutoModelForCausalLM=None,
+        AutoTokenizer=SimpleNamespace(from_pretrained=lambda folder: Tokenizer()),
+    )
+    monkeypatch.setitem(sys.modules, "transformers", transformers)
+    # of PyTorch only what frees memory on mps: no tensors on this path
+    monkeypatch.setitem(sys.modules, "torch", fake_torch(emptied=[]))
+    monkeypatch.setattr(worker, "DEVICE", "mps")
+    steps = []
+    scores = worker.scores(
+        "qwen-4b-q8", "a journey", ["it fits", "it fits and it fits"], steps.append
+    )
+    assert scores == pytest.approx([1 / (1 + math.exp(-1)), 1 / (1 + math.exp(-2))])
+    assert steps == [0, 1, 2]
+    # the pinned file, and only the tokenizer of the bf16 repository
+    q8, bf16 = worker.RERANKERS["qwen-4b-q8"], worker.RERANKERS["qwen-4b"]
+    assert downloads == [
+        (
+            (bf16["repository"],),
+            {
+                "revision": bf16["revision"],
+                "allow_patterns": worker.TOKENIZER_FILES,
+                "local_files_only": True,
+            },
+        ),
+        (
+            (q8["repository"], q8["file"]),
+            {"revision": q8["revision"], "local_files_only": True},
+        ),
+    ]
+    (llama,) = llamas
+    assert llama.options["n_gpu_layers"] == -1  # Metal on a Mac
+    # the second prompt is read from where it leaves the first, which llama.cpp kept
+    first, second = llama.evaluated
+    assert first[0] == worker.RERANK_PREFIX.split()[0]
+    assert second[0] == "and" and len(second) < len(first)
+    # the processor, when it is named
+    worker.LOADED.clear()
+    monkeypatch.setattr(worker, "DEVICE", "cpu")
+    worker.load("qwen-4b-q8")
+    assert llamas[-1].options["n_gpu_layers"] == 0
 
 
 def test_the_models_and_settings_are_those_of_the_matcher(worker):
@@ -205,6 +531,12 @@ def test_the_models_and_settings_are_those_of_the_matcher(worker):
         assert len(model["revision"]) == 40, f"{name} is not pinned to a commit"
         assert model["pooling"] in ("last-token", "cls")
     assert set(worker.CATALOG["default"]) <= set(worker.MODELS)
+    reranker = (ROOT / "matcher/algorithms/ai-summary/src/reranker.ts").read_text(encoding="utf-8")
+    assert "../models.json" in reranker and f"maxTokens: {worker.MAX_TOKENS}," in reranker
+    for name, model in worker.RERANKERS.items():
+        assert len(model["revision"]) == 40, f"{name} is not pinned to a commit"
+    contract = (ROOT / "matcher/mcp-server/src/contract.ts").read_text(encoding="utf-8")
+    assert f"limit: z.number().int().min(1).max({worker.MAX_DOCUMENTS})." in contract
 
 
 def test_health_reports_the_loaded_summary_model(worker, monkeypatch):
@@ -413,7 +745,7 @@ def test_a_command_ends_when_its_encoder_ends(worker, programs, monkeypatch, com
         ("index", None, False),  # the index needs only the encoders
         ("start", "gemini", False),  # the Gemini API writes the summaries
         ("start", "none", False),
-        ("debug", "none", False),
+        ("debug", "none", False),  # no summaries, no summary model in memory
     ],
 )
 def test_gemma_is_loaded_only_where_it_writes_the_summaries(

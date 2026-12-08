@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:26770595",
+      "title": "Assessment of second-line treatments for patients with uncontrolled moderate asthma"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:29420077",
+      "title": "Tiotropium added to low- to medium-dose inhaled corticosteroids (ICS) versus low- to medium-dose ICS alone for adults with mild to moderate uncontrolled persistent asthma: A systematic review and meta-analysis"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:26031392",
+      "title": "Long-acting muscarinic antagonists (LAMA) added to inhaled corticosteroids (ICS) versus addition of long-acting beta2-agonists (LABA) for adults with asthma"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:40050074",
+      "title": "[Guidelines for the prevention and management of bronchial asthma (2024 edition)]"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:26798035",
+      "title": "Long-acting muscarinic antagonists (LAMA) added to combination long-acting beta2-agonists and inhaled corticosteroids (LABA/ICS) versus LABA/ICS for adults with asthma"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:26301488",
+      "title": "Long-acting muscarinic antagonists (LAMA) added to inhaled corticosteroids (ICS) versus the same dose of ICS alone for adults with asthma"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:26563670",
+      "title": "The Effect of Tiotropium in Symptomatic Asthma Despite Low- to Medium-Dose Inhaled Corticosteroids: A Randomized Controlled Trial"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:31435830",
+      "title": "Burden of Asthma and Role of 2.5 µg Tiotropium Respimat® as an Add-On Therapy: A Systematic Review of Phase 2/3 Trials"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:29174062",
+      "title": "Tiotropium Respimat Add-on Is Efficacious in Symptomatic Asthma, Independent of T2 Phenotype"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:32896185",
+      "title": "Tiotropium in asthma - perspectives for the primary care physician"
+    }
+  ]
+}

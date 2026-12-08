@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:18050245",
+      "title": "Randomized placebo-controlled trial of escitalopram and venlafaxine XR in the treatment of generalized anxiety disorder"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:39837398",
+      "title": "Desvenlafaxine with mindfulness-based cognitive therapy reduces Hamilton anxiety scores compared to escitalopram with mindfulness-based cognitive therapy in treatment-resistant generalized anxiety disorder"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:22302014",
+      "title": "Adjunctive therapy with pregabalin in generalized anxiety disorder patients with partial response to SSRI or SNRI treatment"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:23271894",
+      "title": "Escitalopram for the management of major depressive disorder: a review of its efficacy, safety, and patient acceptability"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:34353051",
+      "title": "Higher baseline serum adiponectin predicts better treatment remission in patients with generalized anxiety disorder treated with escitalopram"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:19173371",
+      "title": "Current considerations in the treatment of generalized anxiety disorder"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:11488362",
+      "title": "Efficacy of venlafaxine extended release in patients with major depressive disorder and comorbid generalized anxiety disorder"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:12755657",
+      "title": "Venlafaxine in treatment-resistant obsessive-compulsive disorder"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:16533131",
+      "title": "Treatment of anxiety disorders with venlafaxine XR"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:19393384",
+      "title": "[Severe forms of depression: the efficacy of escitalopram]"
+    }
+  ]
+}

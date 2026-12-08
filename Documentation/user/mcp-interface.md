@@ -63,7 +63,7 @@ Set `algorithm` to choose an approach. It defaults to `keyword`.
 |---|---|---|---|
 | `journey` | object | one of the two | The patient as a list of events, see below |
 | `graph` | object | one of the two | The patient as the patient graph, see [graph input](#graph-input) |
-| `algorithm` | `keyword`, `graph`, `ai_summary`, `graph_keyword` | no | One approach, or graph and keyword merged by rank fusion; without it the server chooses, today `keyword` |
+| `algorithm` | `keyword`, `graph`, `ai_summary`, `graph_keyword`, `graph_keyword_rerank` | no | One approach, or graph and keyword merged by rank fusion, and for `graph_keyword_rerank` its first 20, or `limit` if larger, reordered by a local reranker (`RERANK_MODEL`); without it the server chooses, today `keyword` |
 | `limit` | integer, 1 to 50 | no | Default 10 |
 | `content_types` | list of `content_type` values, at least one, see [output](#match_journey-output) | no | Default: all types |
 | `published_from`, `published_to` | ISO date | no | Only sources published in this range, both days included. A date known only to the month or year counts if that month or year overlaps the range. With either field set, sources without a publication date are left out |
@@ -111,7 +111,7 @@ The server derives daily events for focus and context. With `algorithm` set to `
 | `algorithm` | string | yes | The approach that produced the list |
 | `focus_event_id` | string | yes | The event treated as most recent |
 | `results` | list | yes | Best match first. Empty if nothing fits |
-| `degraded` | boolean | yes | `true` if a search failed or timed out, so an empty list does not mean "nothing relevant"; with `graph_keyword` also if one part failed, and `results` hold the other's |
+| `degraded` | boolean | yes | `true` if a search failed or timed out, so an empty list does not mean "nothing relevant"; with `graph_keyword` also if one part failed, and `results` hold the other's; with `graph_keyword_rerank` also if the reranker failed, and `results` keep the order of `graph_keyword` |
 | `degraded_reason` | string | no | Why, such as `The graph search took longer than allowed.` |
 
 Each result holds the source reference and optional relevance information:
@@ -124,7 +124,7 @@ Each result holds the source reference and optional relevance information:
 | `source` | string | yes | Where the entry comes from, for example `pubmed`, `arxiv`, `zenodo`, `youtube` |
 | `content_type` | `journal_article`, `preprint`, `conference_paper`, `poster`, `presentation`, `report`, `book`, `video`, `podcast_episode` | yes | As stored, see [storage](../design/storage.md#documents) |
 | `url` | URL | yes | Link to the original |
-| `summary` | string | no | Abstract or description of the source, cut after 5,000 characters. Where summaries are switched on ([setup](../../matcher/README.md#semantic-matching)), a language model writes about 200 words instead: for a text over the threshold (2,000 characters by default), starting with `Abstract AI summarized: `, and for a source without abstract from its full text, starting with `Abstract AI generated from full text: `. A call waits at most 45 seconds for its summaries; one that is not ready is written afterwards, and a later call returns it. Missing if the source has no abstract and no summary |
+| `summary` | string | no | Abstract or description of the source, cut after 5,000 characters. Where summaries are switched on ([setup](../../matcher/README.md#semantic-matching)), a language model writes about 200 words instead: for a text over the threshold (2,000 characters by default), starting with `Abstract AI summarized: `, and for a source without abstract from its full text, starting with `Abstract AI generated from full text: `. A call waits for its summaries until 45 seconds after its start; one that is not ready is written afterwards, and a later call returns it. Missing if the source has no abstract and no summary |
 | `image_url` | URL | no | Picture for the card. So far only YouTube videos have one, their thumbnail |
 | `published_date` | string | no | As precise as the source provides it |
 | `authors` | list of strings | no | |

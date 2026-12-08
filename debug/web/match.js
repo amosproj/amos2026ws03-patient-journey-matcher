@@ -42,7 +42,7 @@ function mtRenderSide() {
   $("#mt-summary-threshold").disabled = viaMcp || provider === "none";
   const summary = mt.meta?.summary;
   if (provider === "none") {
-    $("#mt-summary-state").textContent = "Local summary generation is off.";
+    $("#mt-summary-state").textContent = "No summaries: SUMMARY_PROVIDER=none, results keep their abstracts";
   } else if (provider === "gemini") {
     $("#mt-summary-state").textContent = "Summaries by the Gemini API";
   } else {

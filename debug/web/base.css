@@ -250,12 +250,14 @@ td.found { min-width: 190px; }
 /* Two sets of screens: the pipeline in the order the data takes it, then the tools beside it. */
 .views { display: flex; gap: 12px; }
 .view-set { display: flex; gap: 3px; padding: 3px; border-radius: 10px; background: var(--code); }
-.views button { border: 1px solid transparent; background: transparent; border-radius: 7px; padding: 6px 14px; cursor: pointer; color: var(--muted); font-weight: 600; }
+.views button { border: 1px solid transparent; background: transparent; border-radius: 7px; padding: 6px 14px; cursor: pointer; color: var(--muted); font-weight: 600; white-space: nowrap; }
 .views button:hover { color: var(--text); }
 .views button.active { background: var(--raised); color: var(--text); border-color: var(--line); box-shadow: var(--shadow); }
-/* The index screens: the overview of what every index shares, then one screen per approach. */
-.view-group { display: flex; align-items: center; gap: 3px; margin-inline: 3px; padding-inline: 3px; border-inline: 1px solid var(--line-strong); }
-.view-group-label { padding-inline: 7px 3px; font-size: 10.5px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+/* A group of screens (Index, Fusion): its name in line with its tabs but not a tab, a divider only between it and its neighbours. */
+.view-group { display: flex; align-items: center; gap: 3px; }
+.view-group:not(:first-child)::before, .view-group:not(:last-child)::after { content: ""; flex: none; width: 1px; height: 18px; margin-inline: 3px; background: var(--line-strong); }
+.view-group-label { padding: 6px 2px 6px 12px; border: 1px solid transparent; font-weight: 500; color: var(--muted); white-space: nowrap; cursor: default; }
+.view-group-label::after { content: "›" / ""; margin-left: 8px; opacity: .7; }
 .check { display: flex; align-items: center; gap: 7px; font-size: 12.5px; cursor: pointer; }
 .check:has(input:disabled) { opacity: .5; cursor: default; }
 /* A switch for a mode of a screen: its name and what it does on the left, the toggle on the right. */
@@ -390,16 +392,21 @@ tr.loading-row > td { border: 0; }
   border: 1.5px solid color-mix(in srgb, currentColor 25%, transparent); border-top-color: currentColor; animation: spin .75s linear infinite;
 }
 /* The screens stay in one row with the brand as long as they fit, then get a row of their own. */
-@media (max-width: 1390px) { .views button { padding-inline: 10px; } }
-@media (max-width: 1310px) { .brand h1 { display: none; } }
-@media (max-width: 1150px) {
+@media (max-width: 1755px) { .views button { padding-inline: 10px; } }
+@media (max-width: 1665px) { .brand h1 { display: none; } }
+@media (max-width: 1515px) {
   header { flex-wrap: wrap; gap: 6px 12px; padding-block: 8px; }
   .brand h1 { display: block; }
   .views { order: 1; width: 100%; overflow-x: auto; gap: 8px; }
-  .view-set:first-child { flex: 4 0 auto; }
-  .view-set:last-child { flex: 1 0 auto; }
-  .views button { flex: 1; padding: 6px 4px; }
-  .view-group { flex: 4 1 auto; }
+  /* each part grows by its number of tabs, so every tab gets the same extra width */
+  .view-set:first-child { flex: 9 0 auto; }
+  .view-set:last-child { flex: 2 0 auto; }
+  .views button { flex: 1 0 auto; padding: 6px 3px; }
+  .view-group { flex: 4 0 auto; }
+  .view-group:last-child { flex-grow: 2; }
+  .view-group-label { padding-left: 8px; }
+  .view-group-label::after { margin-left: 5px; }
+  .view-group:not(:first-child)::before, .view-group:not(:last-child)::after { margin-inline: 2px; }
 }
 @media (max-width: 840px) {
   .controls-toggle { font-size: 12px; padding: 6px 8px; }

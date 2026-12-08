@@ -1,7 +1,7 @@
 .PHONY: build test start debug sbom db seed index benchmark-graph transcribe graph
 
 PORT ?= 8765
-export SEMANTIC_MODEL SEMANTIC_MODELS SEMANTIC_URL SEMANTIC_DEVICE SUMMARY_URL SUMMARY_MODEL SUMMARY_DEVICE SUMMARY_PROVIDER GEMINI_MODEL SUMMARY_THRESHOLD_CHARACTERS
+export SEMANTIC_MODEL SEMANTIC_MODELS SEMANTIC_URL SEMANTIC_DEVICE RERANK_MODEL SUMMARY_URL SUMMARY_MODEL SUMMARY_DEVICE SUMMARY_PROVIDER GEMINI_MODEL SUMMARY_THRESHOLD_CHARACTERS
 
 # With the root .env, `make test` runs the database tests against the database from `make db`
 # instead of skipping them, and `make seed`, `make index`, `make transcribe` and `make start` use

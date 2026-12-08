@@ -1,0 +1,125 @@
+/* Fusion › Reranked: the slopegraph of the reordering, what the history adds, the results. */
+#rerank-view { --rr-up: var(--meta); --rr-down: var(--full); }
+.layout > .rerank-main { display: flex; flex-direction: column; overflow-y: auto; overflow-anchor: none; }
+.rerank-main[aria-busy="true"] > * { opacity: .35; transition: opacity .2s ease; }
+
+/* Progress (rerank.js): a card in the middle of the visible results area, over the faded old
+   results; it sits in main's grid cell, so it stays in view while main scrolls. */
+#rerank-view > .rerank-main { grid-column: -2 / -1; grid-row: 1; }
+#rerank-view > .rr-progress { grid-column: -2 / -1; grid-row: 1; z-index: 3; align-self: center; justify-self: center; width: min(540px, calc(100% - 40px)); }
+.rr-progress[hidden] { display: none; }
+.rr-progress-card { display: grid; gap: 10px; padding: 22px 24px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--raised); box-shadow: var(--shadow-pop); }
+.rr-progress-kind { font-size: 11.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.rr-progress-card h3 { margin: 0; overflow: hidden; font-size: 20px; line-height: 1.25; letter-spacing: -.02em; font-variant-numeric: tabular-nums; text-overflow: ellipsis; white-space: nowrap; }
+/* two lines, always: a longer step is cut, so the bar and the figures below never move */
+.rr-progress-detail { display: -webkit-box; height: 3em; margin: 0; overflow: hidden; color: var(--muted); font-size: 13px; line-height: 1.5; font-variant-numeric: tabular-nums; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+.rr-bar { position: relative; height: 10px; margin-top: 4px; border-radius: 999px; background: var(--code); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+/* ribs that run backwards, against the fill: the bar seems faster (Harrison et al. 2010) */
+.rr-bar > i {
+  position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--panel) 20%, transparent) 25%, transparent 25% 50%, color-mix(in srgb, var(--panel) 20%, transparent) 50% 75%, transparent 75%) 0 0 / 16px 16px, var(--accent);
+  animation: rr-ribs .8s linear infinite; transition: width .25s ease-out;
+}
+@keyframes rr-ribs { to { background-position: -16px 0, 0 0; } }
+/* while the length of the work is not known */
+.rr-bar.indeterminate > i { width: 30%; background: var(--series); animation: rr-sweep 1.5s cubic-bezier(.45, 0, .55, 1) infinite; }
+@keyframes rr-sweep { from { left: -30%; } to { left: 100%; } }
+.rr-times { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rr-steps { display: grid; gap: 7px; margin: 4px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); list-style: none; font-size: 12.5px; }
+.rr-steps li { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 9px; align-items: center; color: var(--muted); }
+.rr-steps li.current { color: var(--text); font-weight: 600; }
+.rr-steps .mark { width: 10px; height: 10px; justify-self: center; border-radius: 50%; border: 1.5px solid var(--line-strong); }
+.rr-steps .done .mark { border: 0; background: var(--good); box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--good) 40%, var(--panel)); }
+.rr-steps .current .mark { border-color: color-mix(in srgb, var(--text) 22%, transparent); border-top-color: var(--text); animation: spin .75s linear infinite; }
+.rr-steps .meta { font-weight: 400; font-variant-numeric: tabular-nums; color: var(--muted); }
+.rr-live { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .rr-bar.indeterminate > i { left: 0; width: 100%; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--series) 35%, transparent) 0 6px, transparent 6px 12px); }
+}
+/* small screens show main only with the controls hidden */
+@media (max-width: 760px) { body:not(.controls-hidden) #rerank-view > .rr-progress { display: none; } }
+
+/* The notice above the results: title, what happened, what it means for the list, what to do. */
+#rr-notice { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; margin: 14px 16px 0; padding: 14px 16px 18px; border: 1px solid color-mix(in srgb, var(--pending) 50%, transparent); border-left-width: 4px; border-radius: 10px; background: color-mix(in srgb, var(--pending) 9%, var(--panel)); font-size: 13.5px; line-height: 1.5; white-space: normal; }
+#rr-notice[hidden] { display: none; }
+#rr-notice.bad { border-color: color-mix(in srgb, var(--critical) 50%, transparent); background: color-mix(in srgb, var(--critical) 7%, var(--panel)); }
+#rr-notice h3 { margin: 0 0 2px; font-size: 15px; letter-spacing: -.01em; }
+#rr-notice p { margin: 4px 0 0; }
+#rr-notice b { font-weight: 600; }
+#rr-notice code { padding: 1px 5px; border-radius: 4px; background: var(--code); font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.rr-notice-icon { display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: var(--pending); color: #16181d; font-weight: 700; font-size: 13px; }
+#rr-notice.bad .rr-notice-icon { background: var(--critical); color: #fff; }
+.rr-notice-detail { color: var(--muted); font-size: 12.5px; }
+/* Before the first match: what Match does, in the middle of the results area. */
+#rr-empty { display: grid; justify-items: center; gap: 10px; width: min(540px, calc(100% - 40px)); margin: auto; padding: 26px 28px 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--raised); text-align: center; }
+#rr-empty[hidden] { display: none; }
+#rr-empty h3 { margin: 2px 0 0; font-size: 18px; letter-spacing: -.01em; }
+#rr-empty > p { margin: 0; color: var(--muted); }
+.rr-empty-steps { display: grid; gap: 8px; margin: 6px 0 8px; padding: 0; list-style: none; counter-reset: rr-step; text-align: left; font-size: 13px; color: var(--muted); }
+.rr-empty-steps li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: center; counter-increment: rr-step; }
+.rr-empty-steps li::before { content: counter(rr-step); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--code); color: var(--text); font-size: 12px; font-weight: 600; }
+#rr-empty .buttons { width: 180px; }
+.rr-progress-card .buttons { justify-content: flex-end; }
+.rr-progress-card .buttons button { flex: none; min-width: 96px; }
+.rr-top { display: flex; flex: none; flex-direction: column; gap: 14px; padding: 14px 16px 6px; }
+.rerank-main > .table-wrap { flex: none; overflow-x: auto; }
+.rr-top h3 { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.rr-top h4 { margin: 0 0 6px; font-size: 12px; font-weight: 600; }
+.rr-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 8px; font-size: 12px; color: var(--muted); }
+.rr-key { display: inline-block; width: 16px; height: 2px; margin-right: 6px; vertical-align: 3px; border-radius: 1px; background: var(--series); }
+.rr-key.in, .rr-key.up { background: var(--rr-up); }
+.rr-key.out, .rr-key.down { background: var(--rr-down); }
+.rr-key.below { background: var(--dropped); }
+.rr-key.cut { height: 1px; background: var(--line-strong); }
+.rr-key.up, .rr-key.down { height: 8px; width: 12px; border-radius: 2px; vertical-align: -1px; }
+
+#rr-slope { display: block; width: 100%; font-size: 12px; }
+#rr-slope text { fill: var(--text); }
+#rr-slope .rank, #rr-slope .value, #rr-slope .head { fill: var(--muted); font-variant-numeric: tabular-nums; }
+#rr-slope .head { font-size: 11.5px; font-weight: 600; }
+#rr-slope .hit { fill: transparent; stroke: transparent; stroke-width: 14px; }
+#rr-slope .link { stroke: var(--series); stroke-width: 2px; stroke-linecap: round; }
+#rr-slope .dot { fill: var(--series); stroke: var(--panel); stroke-width: 2px; }
+#rr-slope .in :is(.link) { stroke: var(--rr-up); }
+#rr-slope .in .dot { fill: var(--rr-up); }
+#rr-slope .out .link { stroke: var(--rr-down); }
+#rr-slope .out .dot { fill: var(--rr-down); }
+#rr-slope .below .link { stroke: var(--dropped); }
+#rr-slope .below .dot { fill: var(--dropped); }
+#rr-slope .below text.title, #rr-slope .out text.title { fill: var(--muted); }
+#rr-slope .track { fill: var(--code); }
+#rr-slope .fill { fill: var(--series); }
+#rr-slope .cut { stroke: var(--line-strong); stroke-width: 1px; }
+#rr-slope .rr-item { cursor: pointer; outline: none; transition: opacity .12s ease; }
+#rr-slope.focusing .rr-item:not(.on) { opacity: .22; }
+#rr-slope .rr-item.selected text.title { font-weight: 600; }
+#rr-slope .rr-item.selected .link { stroke-width: 3px; }
+#rr-slope .rr-item:focus-visible text.title { text-decoration: underline; }
+
+.rr-why { border-top: 1px solid var(--line); padding-top: 12px; }
+.rr-why-title { font-weight: 600; }
+.rr-figures { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 10px 0 12px; }
+.rr-figures b { display: block; font-size: 18px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.rr-figures span { font-size: 11.5px; color: var(--muted); }
+.rr-why-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+.rr-test p, .rr-read p { margin: 0 0 8px; }
+.rr-diverge { display: grid; gap: 6px; margin: 4px 0 8px; }
+.rr-diverge-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(120px, 200px) 44px; gap: 10px; align-items: center; font-size: 12px; }
+.rr-diverge-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rr-diverge-track { position: relative; height: 10px; background: linear-gradient(var(--line-strong), var(--line-strong)) center / 1px 100% no-repeat; }
+.rr-diverge-track i { position: absolute; top: 1px; height: 8px; }
+.rr-diverge-track i.up { background: var(--rr-up); border-radius: 0 4px 4px 0; }
+.rr-diverge-track i.down { background: var(--rr-down); border-radius: 4px 0 0 4px; }
+.rr-diverge-value { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rr-read details { margin-top: 6px; }
+.rr-read summary { cursor: pointer; font-size: 12.5px; }
+.rr-read pre { margin: 6px 0 0; max-height: 240px; overflow: auto; padding: 8px 10px; border-radius: 8px; background: var(--code); font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+#rerank-view tr[data-id] { cursor: pointer; }
+#rerank-view tr.below td { color: var(--muted); }
+#rerank-view tr.hover td { background: var(--hover); }
+#rerank-view tr.selected td { background: var(--selected); }
+#rerank-view .rr-cut-row td { padding: 5px 10px; font-size: 11.5px; color: var(--muted); background: var(--code); }
+.rr-move { white-space: nowrap; font-variant-numeric: tabular-nums; }
+#tip { white-space: pre-line; }
+@media (max-width: 1000px) { .rr-why-body { grid-template-columns: minmax(0, 1fr); } }

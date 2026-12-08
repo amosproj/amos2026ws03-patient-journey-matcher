@@ -106,10 +106,10 @@ function createGeminiGenerator(): AbstractGenerator {
 }
 
 /**
- * The generator of the configured provider, or none. The local one needs the address of its
- * worker, which the AI commands set: without it the server writes no summaries, instead of
- * downloading full texts for a worker that is not there. Retrieval still uses the separate
- * Qwen/BGE encoder.
+ * The generator of the configured provider, or none, also for `none`. The local one needs the
+ * address of its worker, which the AI commands set: without it the server writes no summaries,
+ * instead of downloading full texts for a worker that is not there. Retrieval still uses the
+ * separate Qwen/BGE encoder.
  */
 export function createAbstractGenerator(
   url = process.env.SUMMARY_URL || process.env.SEMANTIC_URL,

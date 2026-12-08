@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:15274172",
+      "title": "Escitalopram in the treatment of generalized anxiety disorder: double-blind, placebo controlled, flexible-dose study"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:20531128",
+      "title": "Escitalopram for persistent symptoms of generalized anxiety disorder after CBT: a pilot study"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:16026227",
+      "title": "Escitalopram in the treatment of generalized anxiety disorder"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:15982747",
+      "title": "Treatment of generalized anxiety disorder with escitalopram: pooled results from double-blind, placebo-controlled trials"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:32140351",
+      "title": "Efficacy and Safety of Escitalopram Oral Drops to Treat Major Depressive Disorder and Generalized Anxiety Disorder in Adolescent, Adult and Geriatric Patients: A Prospective Multicenter Observational Study in Pakistan"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:32857933",
+      "title": "Escitalopram in Adolescents With Generalized Anxiety Disorder: A Double-Blind, Randomized, Placebo-Controlled Study"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:37074330",
+      "title": "A Multicenter Double-Blind, Placebo-Controlled Trial of Escitalopram in Children and Adolescents with Generalized Anxiety Disorder"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:37724946",
+      "title": "Re: \"A Multicenter Double-Blind, Placebo-Controlled Trial of Escitalopram in Children and Adolescents with Generalized Anxiety Disorder\" by Strawn et al.-Concerning Harm-Benefit Ratio in a Recent Trial About Escitalopram for Generalized Anxiety Disorder"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:39471716",
+      "title": "Impact of comorbid sleep-disordered breathing on escitalopram treatment in patients newly diagnosed with generalized anxiety disorder: A 12-week prospective observational study"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:16075659",
+      "title": "Escitalopram for the treatment of GAD: efficacy across different subgroups and outcomes"
+    }
+  ]
+}

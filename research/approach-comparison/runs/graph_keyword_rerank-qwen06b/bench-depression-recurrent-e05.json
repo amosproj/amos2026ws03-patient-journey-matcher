@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:40616802",
+      "title": "Antidepressant Therapy and Depression Disorder"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:10549683",
+      "title": "Zolpidem for persistent insomnia in SSRI-treated depressed patients"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:38019131",
+      "title": "Sertraline with desvenlafaxine and sertraline with mirtazapine as treatment initiation in MDD patients with moderate to severe depression and effect on inflammatory markers"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:20393946",
+      "title": "Sertraline versus other antidepressive agents for depression"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:40282849",
+      "title": "Pharmacological Monotherapy for Depressive Disorders: Current and Future-A Narrative Review"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:41817039",
+      "title": "Clinical Potential of Mirtazapine in Anxiety and Trauma-Related Disorders: A Systematic Review and Meta-Analysis of Current Evidence"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:40449742",
+      "title": "Consistent differential effects of bupropion and mirtazapine in major depression"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:41679391",
+      "title": "Management of insomnia symptoms in depressed patients treated with agomelatine, mirtazapine and trazodone: A systematic review and meta-analysis"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:26115513",
+      "title": "COMBINED MIRTAZAPINE AND SSRI TREATMENT OF PTSD: A PLACEBO-CONTROLLED TRIAL"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:15491244",
+      "title": "Response acceleration with mirtazapine augmentation of citalopram in obsessive-compulsive disorder patients without comorbid depression: a pilot study"
+    }
+  ]
+}

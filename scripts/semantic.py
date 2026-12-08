@@ -25,7 +25,7 @@
 # url = "https://abetlen.github.io/llama-cpp-python/whl/cpu"
 # explicit = true
 # ///
-"""Local embedding worker. Run with uv run scripts/semantic.py [--download].
+"""Local worker for embeddings, reranking and summaries: uv run scripts/semantic.py [--download].
 
 Only the pinned models of the catalog are accepted. Request texts are kept in memory.
 """
@@ -34,7 +34,9 @@ import argparse
 import contextlib
 import gc
 import json
+import math
 import os
+import select
 import signal
 import socket
 import subprocess
@@ -47,15 +49,20 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-CATALOG = json.loads(
+CATALOGS = json.loads(
     (Path(__file__).resolve().parents[1] / "matcher/algorithms/ai-summary/models.json").read_text()
-)["encoders"]
+)
+CATALOG = CATALOGS["encoders"]
 MODELS = CATALOG["models"]
 """The encoders, shared with the matcher: a new one is an entry there."""
+RERANKERS = CATALOGS["rerankers"]["models"]
+"""The rerankers, shared with the matcher like the encoders."""
 # What a model needs of its repository: the configuration, the weights and the tokenizer.
 FILES = [
     "config.json",
     "model.safetensors",
+    "model-*.safetensors",
+    "model.safetensors.index.json",
     "pytorch_model.bin",
     "tokenizer.json",
     "tokenizer_config.json",
@@ -64,31 +71,67 @@ FILES = [
     "merges.txt",
     "sentencepiece.bpe.model",
 ]
+TOKENIZER_FILES = [
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "special_tokens_map.json",
+    "vocab.json",
+    "merges.txt",
+]
+"""What a GGUF reranker needs of the repository of its tokenizer."""
 MAX_TOKENS = 512
 INSTRUCTION = (
     "Given a patient's current medical situation and history, "
     "retrieve resources relevant to the current situation."
 )
 MAX_TEXTS = 16
-"""Texts in one request: on a GPU they run through the model in one pass."""
+"""Texts in one request: with CUDA they run through the model in one pass."""
+MAX_DOCUMENTS = 50
+"""Documents in one rerank request: the most results match_journey returns."""
+# prompt of the model card; score = P(yes)
+RERANK_PREFIX = (
+    "<|im_start|>system\nJudge whether the Document meets the requirements based on the Query "
+    'and the Instruct provided. Note that the answer can only be "yes" or "no".<|im_end|>\n'
+    "<|im_start|>user\n"
+)
+RERANK_SUFFIX = "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
 LOCK = threading.Lock()
 LOADED = {}
+WORK = {}
+"""The model work that holds LOCK, for /health, which answers beside it."""
+REQUESTS = 0
+"""Model requests that got LOCK since the start; the number of each is in WORK."""
 DEVICES = ("auto", "cpu", "mps", "cuda")
 DEVICE = "auto"
-"""Where the encoders run. `auto` becomes `cuda` or `cpu` when the worker starts."""
+"""Where the encoders run. `auto` becomes `cuda`, `mps` or `cpu` when the worker starts."""
 AUTOMATIC = False
 """DEVICE was chosen here, not named: a GPU that cannot take a model gives way to the processor."""
 
 
 def choose_device(requested):
-    """Sets DEVICE: `requested`, or for `auto` an NVIDIA GPU if PyTorch can use one."""
+    """Sets DEVICE: `requested`, or for `auto` an NVIDIA GPU, else a Mac's (mps), else the cpu."""
     global DEVICE, AUTOMATIC
     AUTOMATIC = requested == "auto"
     if AUTOMATIC:
         import torch
 
-        requested = "cuda" if torch.cuda.is_available() else "cpu"
+        requested = (
+            "cuda"
+            if torch.cuda.is_available()
+            else "mps"
+            if torch.backends.mps.is_available()
+            else "cpu"
+        )
     DEVICE = requested
+
+
+def free(device):
+    """Gives back the memory of the models that were dropped; MPS keeps it cached otherwise."""
+    gc.collect()
+    if device == "mps":
+        import torch
+
+        torch.mps.empty_cache()
 
 
 def place(model):
@@ -102,32 +145,116 @@ def place(model):
             raise
         print(f"{DEVICE} cannot take the model: the encoders run on cpu.", flush=True)
         LOADED.clear()
-        gc.collect()
-        DEVICE = "cpu"
-        return model.to(DEVICE).eval()
+        gpu, DEVICE = DEVICE, "cpu"
+        model = model.to(DEVICE).eval()
+        free(gpu)
+        return model
+
+
+class GgufReranker:
+    """A GGUF reranker run by llama.cpp; it keeps the start that the prompts share."""
+
+    def __init__(self, llm):
+        self.llm = llm
+        self.past = []
+
+    def p_yes(self, ids, yes, no):
+        """P(yes) after the prompt `ids`: the softmax of the logits of `no` and `yes`."""
+        import llama_cpp
+
+        shared = 0
+        while shared < min(len(ids) - 1, len(self.past)) and ids[shared] == self.past[shared]:
+            shared += 1
+        self.past = []  # until llama.cpp holds the new prompt
+        self.llm.n_tokens = shared
+        self.llm.eval(ids[shared:])
+        self.past = ids
+        row = llama_cpp.llama_get_logits_ith(self.llm.ctx, -1)
+        return 1 / (1 + math.exp(row[no] - row[yes]))
+
+
+def load_gguf(entry, download):
+    """The tokenizer and llama.cpp model of a GGUF reranker, on the GPU unless cpu is named."""
+    from huggingface_hub import hf_hub_download, snapshot_download
+    from llama_cpp import Llama, llama_supports_gpu_offload
+    from transformers import AutoTokenizer
+
+    source = RERANKERS[entry["tokenizer"]]
+    folder = snapshot_download(
+        source["repository"],
+        revision=source["revision"],
+        allow_patterns=TOKENIZER_FILES,
+        local_files_only=not download,
+    )
+    tokenizer = AutoTokenizer.from_pretrained(folder)
+    path = hf_hub_download(
+        entry["repository"],
+        entry["file"],
+        revision=entry["revision"],
+        local_files_only=not download,
+    )
+
+    def read(gpu):
+        return Llama(
+            model_path=path,
+            n_ctx=4096,  # a prompt is at most two cuts of MAX_TOKENS and the template
+            n_batch=2048,
+            n_ubatch=512,
+            n_gpu_layers=-1 if gpu else 0,
+            logits_all=False,
+            verbose=False,
+        )
+
+    gpu = DEVICE != "cpu" and llama_supports_gpu_offload()
+    try:
+        llm = read(gpu)
+    except (ValueError, RuntimeError):  # what llama.cpp raises, also for a GPU that is full
+        if not gpu or not AUTOMATIC:
+            raise
+        print("The GPU cannot take the reranker: it runs on cpu.", flush=True)
+        llm = read(False)
+    # P(yes) reads the logits of these two tokens: the file must have the tokenizer's
+    for word in ("yes", "no"):
+        if llm.tokenize(word.encode(), add_bos=False) != [tokenizer.convert_tokens_to_ids(word)]:
+            raise RuntimeError(f"The GGUF reranker splits {word!r} unlike its tokenizer")
+    return tokenizer, GgufReranker(llm)
 
 
 def load(name, download=False):
-    """The tokenizer and the model `name`. A GPU keeps every model it loaded; without one, only
-    one model is kept in memory."""
+    """The tokenizer and the model `name`, an encoder or a reranker. An NVIDIA GPU keeps every
+    model it loaded; elsewhere only one model is kept in memory."""
     from huggingface_hub import snapshot_download
-    from transformers import AutoModel, AutoTokenizer
+    from transformers import AutoModel, AutoModelForCausalLM, AutoTokenizer
 
     if name not in LOADED:
         if DEVICE != "cuda":
             LOADED.clear()
-            gc.collect()
+            free(DEVICE)
+        entry = MODELS.get(name) or RERANKERS[name]
+        if "file" in entry:
+            LOADED[name] = load_gguf(entry, download)
+            return LOADED[name]
         # Loaded from the folder of the pinned revision. Given the name of the repository,
         # transformers asks the hub about the model at every start, also with all files here.
         folder = snapshot_download(
-            MODELS[name]["repository"],
-            revision=MODELS[name]["revision"],
+            entry["repository"],
+            revision=entry["revision"],
             allow_patterns=FILES,
             local_files_only=not download,
         )
         tokenizer = AutoTokenizer.from_pretrained(folder)
-        tokenizer.padding_side = "right"  # embed() finds the last token of a text by its length
-        model = place(AutoModel.from_pretrained(folder, attn_implementation="sdpa"))
+        if name in MODELS:
+            tokenizer.padding_side = "right"  # embed() finds the last token of a text by its length
+            model = place(AutoModel.from_pretrained(folder, attn_implementation="sdpa"))
+        else:
+            import torch
+
+            tokenizer.padding_side = "left"  # scores() reads the last position
+            model = place(
+                AutoModelForCausalLM.from_pretrained(
+                    folder, dtype=torch.bfloat16, attn_implementation="sdpa"
+                )
+            )
         LOADED[name] = (tokenizer, model)
     return LOADED[name]
 
@@ -138,7 +265,7 @@ def embed(name, texts):
     import torch
 
     tokenizer, model = load(name)
-    # A GPU takes all texts in one pass, the shorter ones padded at their end: the model does not
+    # CUDA takes all texts in one pass, the shorter ones padded at their end: the model does not
     # look at the padding, so a text gets the vector it gets alone, but for rounding. A processor
     # is faster with one text at a time.
     size = len(texts) if DEVICE == "cuda" else 1
@@ -160,6 +287,146 @@ def embed(name, texts):
                 pooled = states[:, 0]
             vectors += torch.nn.functional.normalize(pooled, dim=1).tolist()
     return vectors
+
+
+def scores(name, query, documents, step=lambda done: None):
+    """P(yes) of reranker `name` per document, both cut to MAX_TOKENS. `step` gets the documents
+    done, 0 once loaded, and can stop the work by raising."""
+    tokenizer, model = load(name)
+    step(0)
+
+    def ids(text):
+        return tokenizer(text, add_special_tokens=False)["input_ids"]
+
+    query = tokenizer.decode(ids(query)[:MAX_TOKENS])
+    prefix, suffix = ids(RERANK_PREFIX), ids(RERANK_SUFFIX)
+    inputs = [
+        prefix
+        + ids(
+            f"<Instruct>: {INSTRUCTION}\n<Query>: {query}\n"
+            f"<Document>: {tokenizer.decode(ids(document)[:MAX_TOKENS])}"
+        )
+        + suffix
+        for document in documents
+    ]
+    yes, no = tokenizer.convert_tokens_to_ids("yes"), tokenizer.convert_tokens_to_ids("no")
+    if isinstance(model, GgufReranker):
+        result = []
+        for prompt in inputs:
+            result.append(model.p_yes(prompt, yes, no))
+            step(len(result))
+        return result
+    import torch
+
+    size = len(inputs) if DEVICE == "cuda" else 1  # as in embed()
+    result = []
+    with torch.inference_mode():
+        for start in range(0, len(inputs), size):
+            # MPS keeps memory per input length: pad to few lengths
+            tokens = tokenizer.pad(
+                {"input_ids": inputs[start : start + size]},
+                padding=True,
+                pad_to_multiple_of=128 if DEVICE == "mps" else None,
+                return_tensors="pt",
+            ).to(DEVICE)
+            # last position only: all logits take ~300 MB per 1,000 tokens
+            logits = model(**tokens, logits_to_keep=1).logits[:, -1, [no, yes]].float()
+            result += torch.softmax(logits, dim=1)[:, 1].tolist()
+            step(len(result))
+    return result
+
+
+def query_end(name, query):
+    """Where reranker `name` stops reading `query`: the end of its MAX_TOKENS, as a JavaScript
+    UTF-16 offset like visibleEnd."""
+    tokenizer, _ = load(name)
+    spans = tokenizer(query, add_special_tokens=False, return_offsets_mapping=True)
+    end = spans["offset_mapping"][:MAX_TOKENS][-1][1]
+    return len(query[:end].encode("utf-16-le")) // 2
+
+
+class ClientGone(Exception):
+    """The client closed its connection: no one waits for the answer."""
+
+
+def hung_up(connection):
+    """Whether the client hung up: it sends nothing while it waits, so readable means closed."""
+    try:
+        readable, _, _ = select.select([connection], [], [], 0)
+        return bool(readable) and connection.recv(1, socket.MSG_PEEK) == b""
+    except (OSError, ValueError):
+        return True
+
+
+@contextlib.contextmanager
+def working(task, name, total):
+    """LOCK for the model work of one request, which /health reports while it runs."""
+    global REQUESTS
+    with LOCK:
+        REQUESTS += 1
+        WORK.update(
+            task=task,
+            model=name,
+            number=REQUESTS,
+            done=0,
+            total=total,
+            started=time.monotonic(),
+        )
+        try:
+            yield
+        finally:
+            WORK.clear()
+
+
+def work_state():
+    """WORK as /health shows it: its times in seconds, which a page on another clock can use."""
+    work = dict(WORK)
+    if not work:
+        return None
+    return {
+        "task": work["task"],
+        "model": work["model"],
+        "number": work["number"],
+        "loading": work["model"] not in LOADED,
+        "done": work["done"],
+        "total": work["total"],
+        "seconds": round(time.monotonic() - work["started"], 2),
+    }
+
+
+def rerank(body, gone=lambda: False):
+    name = body["model"]
+    model = RERANKERS[name]
+    query = body["query"]
+    documents = body["documents"]
+    if (
+        body.get("repository") != model["repository"]
+        or body.get("revision") != model["revision"]
+        or body.get("maxTokens") != MAX_TOKENS
+        or body.get("instruction") != INSTRUCTION
+        or not isinstance(query, str)
+        or not query.strip()
+        or len(query) > 500_000
+        or not isinstance(documents, list)
+        or not 1 <= len(documents) <= MAX_DOCUMENTS
+        or not all(isinstance(text, str) and len(text) <= 500_000 for text in documents)
+    ):
+        raise ValueError("Invalid rerank request")
+
+    def step(done):
+        WORK["done"] = done
+        # on cuda all documents go in one pass: only before it
+        if done < len(documents) and gone():
+            raise ClientGone
+
+    with working("rerank", name, len(documents)):
+        if gone():  # it waited for LOCK
+            raise ClientGone
+        answer = {"scores": scores(name, query, documents, step)}
+        # the debug UI asks what of the journey was read
+        if body.get("offsets") is True:
+            answer["queryEnd"] = query_end(name, query)
+        return answer
 
 
 def encode(body):
@@ -184,15 +451,16 @@ def encode(body):
     # A query in the form the model was trained on, such as Qwen's with the task before it.
     if body["mode"] == "query" and "query" in model:
         texts = [model["query"].format(instruction=INSTRUCTION, text=text) for text in texts]
-    with LOCK:
+    with working("encode", name, len(texts)):
         if body.get("offsets") is True:
             if body["mode"] != "document" or len(texts) != 1:
                 raise ValueError("Offsets require one document")
             tokenizer, _ = load(name)
             if not tokenizer.is_fast:
                 return {"visibleEnd": None}
-            tokens = tokenizer(texts[0], truncation=True, max_length=MAX_TOKENS,
-                               return_offsets_mapping=True)
+            tokens = tokenizer(
+                texts[0], truncation=True, max_length=MAX_TOKENS, return_offsets_mapping=True
+            )
             end = max((end for _, end in tokens["offset_mapping"]), default=0)
             # The dashboard works in JavaScript UTF-16 offsets.
             return {"visibleEnd": len(texts[0][:end].encode("utf-16-le")) // 2}
@@ -215,7 +483,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_POST(self):
-        if self.path not in ("/encode", "/summarize"):
+        if self.path not in ("/encode", "/rerank", "/summarize"):
             self.send_error(404)
             return
         try:
@@ -231,8 +499,12 @@ class Handler(BaseHTTPRequestHandler):
                 except summarize.NoSummary:
                     self.send_error(503, "The model wrote no valid summary")
                     return
+            elif self.path == "/rerank":
+                answer = rerank(body, lambda: hung_up(self.connection))
             else:
                 answer = encode(body)
+        except ClientGone:
+            return
         except FileNotFoundError:
             # Before ValueError: huggingface-hub's error for a file it has not downloaded is both.
             flag = "--summaries" if self.path == "/summarize" else "--download"
@@ -271,6 +543,10 @@ def worker_configuration():
         "max_tokens": MAX_TOKENS,
         "attention": "sdpa",
         "models": {name: [m["repository"], m["revision"]] for name, m in MODELS.items()},
+        "rerankers": {name: [m["repository"], m["revision"]] for name, m in RERANKERS.items()},
+        "loaded": list(LOADED),
+        "requests": REQUESTS,
+        "work": work_state(),
         "summary": {
             "model": summary.MODEL,
             "repository": summary.REPOSITORY,
@@ -321,7 +597,7 @@ def interrupt(*_):
 
 
 def local_summaries(environment):
-    """Whether the matcher uses this worker to generate summaries."""
+    """Whether the matcher asks this worker for its summaries: not with the Gemini API or `none`."""
     return (environment.get("SUMMARY_PROVIDER") or "local") == "local"
 
 
@@ -386,7 +662,7 @@ def run_application(command, ui_port, device="auto"):
             # The worker chooses its device and loads Gemma itself; the rest is this version's.
             if status and all(
                 status.get(key) == expected[key]
-                for key in ("service", "max_tokens", "attention", "models")
+                for key in ("service", "max_tokens", "attention", "models", "rerankers")
             ):
                 break
             if worker.poll() is not None:
@@ -437,7 +713,7 @@ def main():
     parser.add_argument(
         "--device",
         default=os.environ.get("SEMANTIC_DEVICE") or "auto",
-        help="auto (an NVIDIA GPU if there is one, else the processor), cpu, mps or cuda",
+        help="auto (an NVIDIA GPU, else the GPU of a Mac, else the processor), cpu, mps or cuda",
     )
     parser.add_argument("--port", type=int, default=8766)
     parser.add_argument(
@@ -458,8 +734,15 @@ def main():
     choose_device(args.device)
     if args.download or args.prepare:
         # The models in use, as the matcher's programs are told; without that, the default ones.
-        for name in (os.environ.get("SEMANTIC_MODELS") or ",".join(CATALOG["default"])).split(","):
-            if name not in MODELS:
+        # reranker only with RERANK_MODEL
+        reranker = os.environ.get("RERANK_MODEL")
+        if reranker and reranker not in RERANKERS:
+            raise ValueError(f"RERANK_MODEL must name a model of: {', '.join(RERANKERS)}")
+        for name in [
+            *(os.environ.get("SEMANTIC_MODELS") or ",".join(CATALOG["default"])).split(","),
+            *([reranker] if reranker else []),
+        ]:
+            if name not in MODELS and name != reranker:
                 raise ValueError(f"SEMANTIC_MODELS must name models of: {', '.join(MODELS)}")
             try:
                 load(name)
@@ -473,7 +756,7 @@ def main():
         # Preparing weights must not keep an unused retrieval model beside Gemma in RAM.
         if DEVICE != "cuda":
             LOADED.clear()
-            gc.collect()
+            free(DEVICE)
         try:
             summarize.load()
         except OSError:

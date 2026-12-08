@@ -16,10 +16,13 @@ from urllib.parse import urlsplit
 import common
 from common import LOCAL, ROOT, describe_error
 
-CATALOG = json.loads(
+CATALOGS = json.loads(
     (ROOT / "matcher/algorithms/ai-summary/models.json").read_text(encoding="utf-8")
-)["encoders"]
+)
+CATALOG = CATALOGS["encoders"]
 """The models of the AI approach, as the matcher and the encoder read them."""
+RERANKERS = CATALOGS["rerankers"]["models"]
+"""The rerankers of graph_keyword_rerank, which the encoder serves too."""
 ENCODER_URL = "http://127.0.0.1:8766"
 """Where the matcher looks for the encoder without SEMANTIC_URL."""
 ENCODER_SERVICE = "patient-journey-semantic"
@@ -64,7 +67,7 @@ ENCODER: Encoder | None = None
 
 
 def encoder_device() -> str:
-    """The device an encoder is started with; `auto` takes an NVIDIA GPU if there is one."""
+    """The device an encoder is started with; `auto` takes an NVIDIA GPU, else a Mac's, else cpu."""
     device = os.environ.get("SEMANTIC_DEVICE") or "auto"
     if device not in ("auto", "cpu", "mps", "cuda"):
         raise ValueError("SEMANTIC_DEVICE must be auto, cpu, mps or cuda")
@@ -77,7 +80,7 @@ def device_in_use(health: dict[str, Any] | None, requested: str) -> str:
 
 
 def summary_provider() -> str:
-    """The configured summary provider for local matches."""
+    """Who writes the matcher's summaries: the encoder (`local`), the Gemini API, or none."""
     return os.environ.get("SUMMARY_PROVIDER") or "local"
 
 
@@ -91,6 +94,16 @@ def encoder_health(url: str) -> dict[str, Any] | None:
     except (OSError, ValueError, http.client.HTTPException):
         return None
     return data if isinstance(data, dict) and data.get("service") == ENCODER_SERVICE else None
+
+
+def encoder_work(health: dict[str, Any] | None) -> dict[str, Any]:
+    """What the encoder works on, for the progress of the Reranked screen."""
+    health = health or {}
+    return {
+        "work": health.get("work"),
+        "loaded": health.get("loaded") or [],
+        "requests": health.get("requests"),
+    }
 
 
 def encoder_state() -> dict[str, Any]:
@@ -118,6 +131,7 @@ def encoder_state() -> dict[str, Any]:
             "code": code,
             "lines": lines,
             "summary": health.get("summary") if health else None,
+            **encoder_work(health),
         }
     url = os.environ.get("SEMANTIC_URL") or ENCODER_URL
     health = encoder_health(url)
@@ -128,6 +142,7 @@ def encoder_state() -> dict[str, Any]:
         "device": device_in_use(health, encoder_device()),
         "lines": [],
         "summary": health.get("summary") if health else None,
+        **encoder_work(health),
     }
 
 

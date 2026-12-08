@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:33766629",
+      "title": "Combination pharmacotherapies for cardiac reverse remodeling in heart failure patients with reduced ejection fraction: A systematic review and network meta-analysis of randomized clinical trials"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:39828108",
+      "title": "Sacubitril-valsartan in Cancer therapy-induced heart failure: A systematic review and meta-analysis of functional and hemodynamic parameters"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:34783839",
+      "title": "Effect of Sacubitril/Valsartan vs Standard Medical Therapies on Plasma NT-proBNP Concentration and Submaximal Exercise Capacity in Patients With Heart Failure and Preserved Ejection Fraction: The PARALLAX Randomized Clinical Trial"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:33581182",
+      "title": "Sacubitril-valsartan treatment is associated with decrease in central apneas in patients with heart failure with reduced ejection fraction"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:41870675",
+      "title": "ANSWER-HF: sacubitril-valsartan reduces NT-proBNP in heart failure due to Chagas cardiomyopathy despite no reverse remodeling"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:38721803",
+      "title": "Reduced congestion and improved response to a fluid/sodium challenge in chronic heart failure patients after initiation of sacubitril/valsartan: The NATRIUM-HF study"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:31475295",
+      "title": "Association of Change in N-Terminal Pro-B-Type Natriuretic Peptide Following Initiation of Sacubitril-Valsartan Treatment With Cardiac Structure and Function in Patients With Heart Failure With Reduced Ejection Fraction"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:34579775",
+      "title": "Rationale and design of the PRevention of cArdiac Dysfunction during Adjuvant breast cancer therapy (PRADA II) trial: a randomized, placebo-controlled, multicenter trial"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:25410653",
+      "title": "Protective effects of spironolactone against anthracycline-induced cardiomyopathy"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:34436523",
+      "title": "Cardioprotective Strategy for Patients With Nonmetastatic Breast Cancer Who Are Receiving an Anthracycline-Based Chemotherapy: A Randomized Clinical Trial"
+    }
+  ]
+}

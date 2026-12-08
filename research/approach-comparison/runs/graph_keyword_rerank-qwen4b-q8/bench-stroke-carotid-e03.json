@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:43085635",
+      "title": "Efficacy and safety of variable perioperative antiplatelet regimens in patients undergoing carotid endarterectomy"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:43062745",
+      "title": "Compared strategies of carotid revascularization periprocedural risks and long-term outcomes: a systematic review and meta-analysis of randomized trials of stenting versus endarterectomy"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:20505173",
+      "title": "Stenting versus endarterectomy for treatment of carotid-artery stenosis"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:35021240",
+      "title": "[Anesthetic and Perioperative Management in Carotid Endarterectomy (CEA), Part 1: Anesthetic Procedures]"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:11977704",
+      "title": "Carotid endarterectomy"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:7723155",
+      "title": "Endarterectomy for asymptomatic carotid artery stenosis. Executive Committee for the Asymptomatic Carotid Atherosclerosis Study"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:38477243",
+      "title": "[Advisability of carotid endarterectomy in asymptomatic patients]"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:21307169",
+      "title": "Safety of stenting and endarterectomy by symptomatic status in the Carotid Revascularization Endarterectomy Versus Stenting Trial (CREST)"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:21743166",
+      "title": "Recent concepts in the management of extracranial carotid stenosis: carotid endarterectomy versus carotid artery stenting"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:20189239",
+      "title": "Carotid artery stenting compared with endarterectomy in patients with symptomatic carotid stenosis (International Carotid Stenting Study): an interim analysis of a randomised controlled trial"
+    }
+  ]
+}

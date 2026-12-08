@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:28818019",
+      "title": "Pembrolizumab in the treatment of metastatic non-small cell lung cancer: a review of current evidence"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:30955977",
+      "title": "Pembrolizumab versus chemotherapy for previously untreated, PD-L1-expressing, locally advanced or metastatic non-small-cell lung cancer (KEYNOTE-042): a randomised, open-label, controlled, phase 3 trial"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:31446994",
+      "title": "Safety and efficacy of pembrolizumab monotherapy in elderly patients with PD-L1-positive advanced non-small-cell lung cancer: Pooled analysis from the KEYNOTE-010, KEYNOTE-024, and KEYNOTE-042 studies"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:28168303",
+      "title": "Pembrolizumab as first-line therapy for patients with PD-L1-positive advanced non-small cell lung cancer: a phase 1 trial"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:33183972",
+      "title": "Differential Efficacy of Pembrolizumab According to Metastatic Sites in Patients With PD-L1 Strongly Positive (TPS ≥ 50%) NSCLC"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:33513313",
+      "title": "Pembrolizumab Plus Ipilimumab or Placebo for Metastatic Non-Small-Cell Lung Cancer With PD-L1 Tumor Proportion Score ≥ 50%: Randomized, Double-Blind Phase III KEYNOTE-598 Study"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:30587953",
+      "title": "Triple therapy (ICS/LABA/LAMA) in COPD: time for a reappraisal"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:33929661",
+      "title": "Efficacy and Safety of Budesonide/Glycopyrronium/Formoterol Fumarate versus Other Triple Combinations in COPD: A Systematic Literature Review and Network Meta-analysis"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:33757520",
+      "title": "Efficacy and safety of single-inhaler extrafine triple therapy versus inhaled corticosteroid plus long-acting beta2 agonist in eastern Asian patients with COPD: the TRIVERSYTI randomised controlled trial"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:36510486",
+      "title": "Benefits of Budesonide/Glycopyrronium/Formoterol Fumarate Dihydrate on COPD Exacerbations, Lung Function, Symptoms, and Quality of Life Across Blood Eosinophil Ranges: A Post-Hoc Analysis of Data from ETHOS"
+    }
+  ]
+}

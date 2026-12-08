@@ -33,6 +33,7 @@ const algorithmSchema = z.enum([
   "graph",
   "ai_summary",
   "graph_keyword",
+  "graph_keyword_rerank",
 ]);
 
 const contentTypeSchema = z.enum([

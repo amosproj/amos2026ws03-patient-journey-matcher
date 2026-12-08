@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:32808554",
+      "title": "Progressive multifocal leukoencephalopathy in dimethyl fumarate-treated multiple sclerosis patients"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:28900067",
+      "title": "[Dimethyl Fumarate in Multiple Sclerosis]"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:32543241",
+      "title": "An evaluation of dimethyl fumarate for the treatment of relapsing remitting multiple sclerosis"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:26394704",
+      "title": "Risk of progressive multifocal leukoencephalopathy in patients with multiple sclerosis"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:24061646",
+      "title": "Dimethyl fumarate for treatment of multiple sclerosis: mechanism of action, effectiveness, and side effects"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:26150206",
+      "title": "Progressive neurologic dysfunction in a psoriasis patient treated with dimethyl fumarate"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:37956521",
+      "title": "Discontinuation of dimethyl fumarate in multiple sclerosis - a nationwide study"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:35636269",
+      "title": "Delayed and recurrent dimethyl fumarate induced-lymphopenia in patients with multiple sclerosis"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:29205270",
+      "title": "Severe multiple sclerosis reactivation during prolonged lymphopenia after dimethyl fumarate discontinuation"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:33473248",
+      "title": "Delayed-Release Dimethyl Fumarate Safety and Efficacy in Pediatric Patients With Relapsing-Remitting Multiple Sclerosis"
+    }
+  ]
+}

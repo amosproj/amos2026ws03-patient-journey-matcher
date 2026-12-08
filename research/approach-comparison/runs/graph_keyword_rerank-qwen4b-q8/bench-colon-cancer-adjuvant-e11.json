@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:27038553",
+      "title": "Oxaliplatin-Induced Neuropathy: A Long-Term Clinical and Neurophysiologic Follow-Up Study"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:20089559",
+      "title": "Capecitabine combined with oxaliplatin (CapOx) in clinical practice: how significant is peripheral neuropathy?"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:14981738",
+      "title": "Oxaliplatin-induced neurotoxicity: acute hyperexcitability and chronic neuropathy"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:30638100",
+      "title": "Long-term neuropathy and quality of life in colorectal cancer patients treated with oxaliplatin containing adjuvant chemotherapy"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:37988949",
+      "title": "The association of clinical and patient factors with chemotherapy-induced peripheral neuropathy (CIPN) in colorectal cancer: secondary analysis of the SCOT trial"
+    },
+    {
+      "rank": 6,
+      "source_id": "zenodo:21623098",
+      "title": "Toxicological Evaluation of Capox Regimen in Colorectal Cancer Therapy"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:31513248",
+      "title": "Efficacy and Long-term Peripheral Sensory Neuropathy of 3 vs 6 Months of Oxaliplatin-Based Adjuvant Chemotherapy for Colon Cancer: The ACHIEVE Phase 3 Randomized Clinical Trial"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:25012613",
+      "title": "Incidence of cold-induced peripheral neuropathy and dose modification of adjuvant oxaliplatin-based chemotherapy for patients with colorectal cancer"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:11919232",
+      "title": "Phase II study of capecitabine and oxaliplatin in first- and second-line treatment of advanced or metastatic colorectal cancer"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:33121997",
+      "title": "Oxaliplatin-based adjuvant chemotherapy duration (3 versus 6 months) for high-risk stage II colon cancer: the randomized phase III ACHIEVE-2 trial"
+    }
+  ]
+}

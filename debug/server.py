@@ -77,8 +77,16 @@ from indexing import (
 )
 from info import info, probe, topic_detail
 from matching import (
-    graph_meta, graph_normalize, load_journey, match, match_meta, run_matcher,
-    semantic_explain, semantic_explain_stream, source,
+    graph_meta,
+    graph_normalize,
+    load_journey,
+    match,
+    match_meta,
+    run_matcher,
+    semantic_explain,
+    semantic_explain_stream,
+    source,
+    stop_match,
 )
 from runs import (
     EventLogHandler,
@@ -402,6 +410,7 @@ class Handler(BaseHTTPRequestHandler):
             "/api/db/titles",
             "/api/match",
             "/api/match/source",
+            "/api/match/stop",
             "/api/match/semantic-explain",
             "/api/match/keyword-explain",
         ):
@@ -432,6 +441,8 @@ class Handler(BaseHTTPRequestHandler):
                 )
             elif path == "/api/match/source":
                 self.send_result(lambda: source(body))
+            elif path == "/api/match/stop":
+                self.send_result(lambda: stop_match(body))
             elif path == "/api/db/titles":
                 self.send_db(
                     lambda connection: db_titles(connection, string_list(body, "ids", 5000))
@@ -510,6 +521,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Connection", "close")
         self.close_connection = True
         self.end_headers()
+
         def write_record(record: bytes) -> None:
             self.wfile.write(record)
             self.wfile.flush()
@@ -521,7 +533,11 @@ class Handler(BaseHTTPRequestHandler):
             except (BrokenPipeError, ConnectionResetError):
                 return
             except (OSError, RuntimeError) as error:
-                message = str(error) if isinstance(error, RuntimeError) else "The explanation could not start."
+                message = (
+                    str(error)
+                    if isinstance(error, RuntimeError)
+                    else "The explanation could not start."
+                )
                 record = json.dumps({"type": "error", "message": message}) + "\n"
                 with contextlib.suppress(BrokenPipeError, ConnectionResetError):
                     write_record(record.encode())

@@ -198,6 +198,48 @@ test("answers degraded with the results of the parts that worked when one part o
   expect(fused.matcher.match).toHaveBeenCalledTimes(2);
 });
 
+test.each([
+  [
+    {
+      kind: "unreachable",
+      message: "Nothing answers at http://127.0.0.1:8766",
+    },
+    "The reranker is not reachable",
+  ],
+  [
+    { kind: "timeout", timeoutMs: 45_000 },
+    "The reranker did not answer within 45 s",
+  ],
+  [{ kind: "http", status: 503 }, "The reranker failed with HTTP 503"],
+  [{ kind: "invalid" }, "The reranker gave an invalid answer"],
+  [{ message: "anything else" }, "The reranker failed"],
+])(
+  "says why the results are not reranked when the reranker fails: %o",
+  async (failure, reason) => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const reranked = {
+      name: "graph_keyword_rerank",
+      matcher: {
+        match: vi.fn<Matcher["match"]>(async (_state, { partFailed }) => {
+          partFailed?.("reranker", Object.assign(new Error("failed"), failure));
+          return [{ documentId: "pubmed:1", score: 1 }];
+        }),
+      },
+    };
+    const result = await createMatchService(
+      [reranked],
+      store(["pubmed:1"]),
+    ).matchJourney({ journey, algorithm: "graph_keyword_rerank", limit: 10 });
+    expect(result).toMatchObject({
+      results: [{ source_id: "pubmed:1" }],
+      degraded: true,
+      degraded_reason: `${reason}; the results are not reranked.`,
+    });
+    // no address of the worker for an MCP client
+    expect(result.degraded_reason).not.toContain("127.0.0.1");
+  },
+);
+
 test("answers a repeated request from memory, but searches again for a traced one", async () => {
   const approach = keyword([{ documentId: "pubmed:1", score: 1 }]);
   const service = createMatchService([approach], store(["pubmed:1"]));
@@ -385,6 +427,25 @@ test.each([1000, 3000])(
   },
 );
 
+test("writes no summaries for a screen that turns them off", async () => {
+  const documents = [{ ...document("pubmed:1"), summary: "a".repeat(3000) }];
+  const summarize = vi.fn().mockResolvedValue("Selected sentences.");
+  const steps: string[] = [];
+  const answer = await createMatchService(
+    [keyword([{ documentId: "pubmed:1", score: 1 }])],
+    { ...store([]), getDocuments: async () => documents },
+    0,
+    summarize,
+    1000,
+  ).matchJourney(
+    { journey, algorithm: "keyword", limit: 1 },
+    { trace: (step) => steps.push(step), summaries: false },
+  );
+  expect(answer.results[0].summary).toBe(documents[0].summary);
+  expect(summarize).not.toHaveBeenCalled();
+  expect(steps).not.toContain("summary");
+});
+
 test("traces summary failures and retries failed generation instead of caching the source fallback", async () => {
   const doc = {
     ...document("pubmed:1"),
@@ -475,6 +536,39 @@ test("answers when the time for summaries is over, and the summary being written
     "Abstract AI summarized: Written meanwhile.",
   ]);
   expect(approach.matcher.match).toHaveBeenCalledTimes(2);
+});
+
+test("leaves the summaries only the time that the search did not use", async () => {
+  const doc = {
+    ...document("pubmed:1"),
+    summary: "Long source abstract.".repeat(150),
+  };
+  const approach = keyword([]);
+  approach.matcher.match.mockImplementationOnce(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 60));
+    return [{ documentId: doc.id, score: 1 }];
+  });
+  const summarize = vi.fn(
+    () =>
+      new Promise<string>((resolve) =>
+        setTimeout(() => resolve("Too late."), 40),
+      ),
+  );
+  const service = createMatchService(
+    [approach],
+    { ...store([]), getDocuments: async () => [doc] },
+    undefined,
+    summarize,
+    2000,
+    50,
+  );
+  const answer = await service.matchJourney({
+    journey,
+    algorithm: "keyword",
+    limit: 1,
+  });
+  // the search took the 50 ms: a summary that needs 40 ms more is not waited for
+  expect(answer.results[0].summary).toBe(doc.summary);
 });
 
 test("keeps the answer when the summarizer has no summary and reports no failure", async () => {

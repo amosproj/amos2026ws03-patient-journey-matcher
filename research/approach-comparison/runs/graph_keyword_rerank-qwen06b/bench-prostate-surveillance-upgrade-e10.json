@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:28753811",
+      "title": "Risk of Upgrading and Upstaging Among 10 000 Patients with Gleason 3+4 Favorable Intermediate-risk Prostate Cancer"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:39710841",
+      "title": "[Clinical Study of Lymph Node Dissection in Robot-Assisted Radical Prostatectomy for High-Risk Prostate Cancer]"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:41206286",
+      "title": "Radiotherapy plus Long-term Adjuvant Androgen Deprivation with a Luteinizing Hormone-releasing Hormone Antagonist Versus Agonist in Patients with Very High-risk Localized or Locally Advanced Prostate Cancer: The EORTC GUCG-1414 Phase 3 Randomized Trial"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:39051893",
+      "title": "Ga68-PSMA PET for lymph node staging in intermediate and high-risk prostate cancer patients undergoing robotic assisted radical prostatectomy"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:28267899",
+      "title": "Risk-stratification based on magnetic resonance imaging and prostate-specific antigen density may reduce unnecessary follow-up biopsy procedures in men on active surveillance for low-risk prostate cancer"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:16632187",
+      "title": "Is pelvic lymph node dissection necessary in patients with a serum PSA<10ng/ml undergoing radical prostatectomy for prostate cancer?"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:23647296",
+      "title": "Radiotherapy in the management of prostate cancer after radical prostatectomy"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:20418041",
+      "title": "Guided e-MRI prostate biopsy can solve the discordance between Gleason score biopsy and radical prostatectomy pathology"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:28901630",
+      "title": "Role of robot-assisted radical prostatectomy in locally advanced prostate cancer"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:37248105",
+      "title": "Mid-term oncologic outcomes of radical prostatectomy in lymph node metastatic prostate cancer patients"
+    }
+  ]
+}

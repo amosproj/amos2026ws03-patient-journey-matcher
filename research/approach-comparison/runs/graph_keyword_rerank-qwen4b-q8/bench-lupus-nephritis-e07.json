@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:39037547",
+      "title": "[EULAR recommendations 2023 on the treatment of systemic lupus erythematosus -Implications for treatment in Germany]"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:26471017",
+      "title": "Lupus nephritis: an update"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:36302567",
+      "title": "Safety and Efficacy of Belimumab in Patients with Lupus Nephritis: Open-Label Extension of BLISS-LN Study"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:24300780",
+      "title": "Prognosis of proliferative lupus nephritis subsets in the Louvain Lupus Nephritis inception Cohort"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:36058429",
+      "title": "Efficacy and Safety of Belimumab in Patients With Lupus Nephritis: Subgroup Analyses of a Phase 3 Randomized Trial in the East Asian Population"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:43080271",
+      "title": "Belimumab added to multi-target therapy in lupus nephritis: a retrospective cohort study of efficacy, divergent temporal response patterns, and safety"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:38110196",
+      "title": "Efficacy of Voclosporin in Proliferative Lupus Nephritis with High Levels of Proteinuria"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:38890752",
+      "title": "II Brazilian Society of Rheumatology consensus for lupus nephritis diagnosis and treatment"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:28564619",
+      "title": "Repeated pulses of methyl-prednisolone with reduced doses of prednisone improve the outcome of class III, IV and V lupus nephritis: An observational comparative study of the Lupus-Cruces and lupus-Bordeaux cohorts"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:36752895",
+      "title": "Hydroxychloroquine in children with proliferative lupus nephritis: a randomized clinical trial"
+    }
+  ]
+}
