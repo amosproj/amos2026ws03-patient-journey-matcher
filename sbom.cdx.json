@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:fc145527-9277-4c53-b74d-5acbc97fbce2",
+  "serialNumber": "urn:uuid:40216757-b3b1-47e1-a2b1-1437f67b14a5",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-02T00:18:41Z",
+    "timestamp": "2026-12-07T19:57:20Z",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       "bom-ref": "98b1806d64fda9a2",
       "type": "application",
       "name": "patient-journey-matcher",
-      "version": "mid-project-release-140-gb24cef5",
+      "version": "sprint-07-release-72-g9e65689",
       "supplier": {
         "name": "The AMOS Projects"
       },
@@ -112,6 +112,27 @@
         }
       ],
       "purl": "pkg:npm/%40modelcontextprotocol/server@2.4.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "matcher/pnpm-lock.yaml"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "pkg:npm/%40orama/stemmers@3.1.18?package-id=Package-npm--orama-stemmers-128b6607931da99e",
+      "type": "library",
+      "name": "@orama/stemmers",
+      "version": "3.1.18",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40orama/stemmers@3.1.18",
       "evidence": {
         "occurrences": [
           {
@@ -3348,11 +3369,11 @@
       "hashes": [
         {
           "alg": "SHA-1",
-          "content": "0edfd921246bb3ee5698d01f067f33b4cbd3ceff"
+          "content": "87c26646b1a6c4783436d444cc7997f5d9c94a7e"
         },
         {
           "alg": "SHA-256",
-          "content": "130f3591bbffef9c72036bf73a1ec7a2ed728d4de274fc91744c819e1ca65caa"
+          "content": "7c75a238c2369958d947a2c30b123e3c55365cea686b27575f72317000810c75"
         }
       ]
     },

@@ -53,7 +53,7 @@ function evidenceHeat(value) {
 }
 
 function keywordEvidence(candidate, query, { defer = false } = {}) {
-  const { metadataRank, fullTextRank, metadataScore, fullTextScore, metadataTerms, fullTextTerms, hasFullText } = candidate;
+  const { metadataRank, fullTextRank, metadataScore, fullTextScore, metadataTerms, fullTextTerms, hasFullText, proximityBonus } = candidate;
   const fields = [
     { key: "metadata", name: "Title, summary & tags", matched: new Set(metadataTerms) },
     { key: "fullText", name: "Full text", matched: new Set(fullTextTerms) },
@@ -191,9 +191,40 @@ function keywordEvidence(candidate, query, { defer = false } = {}) {
             ? fullTextScore > 0 ? `Rank ${fullTextRank}` : "No score added from this list"
             : metadataScore > 0 ? `Full text was unavailable. The title and summary rank (#${metadataRank}) stood in for it.`
               : "Full text was unavailable.", color: "full-text" },
-        ])),
+          proximityBonus != null && { name: "Term proximity", value: proximityBonus, note: "Bonus for search terms that stand close together in the title or summary", color: "proximity" },
+        ].filter(Boolean))),
     ],
   };
+}
+
+// The pairs behind the proximity bonus of a keyword match (tuning `proximityWeight`), best first.
+function proximityEvidence(step, candidate) {
+  const data = step("proximityDetails")?.[candidate.id];
+  if (!data) return step("proximityPairs")?.length === 0 && candidate.score != null
+    ? matchNote("Term proximity: no eligible focus pairs.") : null;
+  // The trace holds the pairs found in the source; the others count as zero.
+  const pairs = data.pairs.toSorted((a, b) => b.score - a.score);
+  const total = pairs.length + data.notFound;
+  const count = Math.min(3, pairs.length);
+  const panel = h("section", { class: "mt-pairs" },
+    h("strong", {}, "Term proximity"),
+    h("p", {}, `70% × top ${Math.min(3, total)} (${data.topMean.toFixed(3)}) + 30% × all ${total} (${data.allMean.toFixed(3)})`),
+    h("b", {}, `Proximity ${data.score.toFixed(3)} · Ranking bonus +${candidate.proximityBonus.toFixed(5)}`));
+  const more = h("details", {}, h("summary", {}, `More pairs found (${pairs.length - count})`));
+  pairs.forEach((pair, index) => {
+    const [a, b] = pair.highlights;
+    const text = pair.excerpt;
+    (index < count ? panel : more).append(h("div", { class: "mt-pair" },
+      h("b", {}, pair.terms.join(" ↔ ")), h("strong", {}, pair.score.toFixed(3)),
+      h("small", { class: "muted" }, [
+        pair.field === "title" ? "Title" : "Abstract / description",
+        `Gap: ${pair.distance} words`, pair.sentenceBreaks ? "Adjacent sentences × 0.5" : "Same sentence",
+        pair.negated ? "Negated · excluded" : "Not negated"].join(" · ")),
+      h("div", {}, pair.cue, h("mark", {}, text.slice(0, a)), text.slice(a, b), h("mark", {}, text.slice(b)))));
+  });
+  if (pairs.length > count) panel.append(more);
+  if (data.notFound) panel.append(matchNote(`${data.notFound} of the ${total} pairs have no mentions close together in this source.`));
+  return panel;
 }
 
 function graphEvidence(hit) {
@@ -303,7 +334,7 @@ function matchExplain(run, id) {
   const fusion = step("fusion");
   const fused = fusion?.fused.find(({ documentId }) => documentId === id);
   let evidence;
-  if (keyword) evidence = keywordEvidence(keyword, step("terms")).sections;
+  if (keyword) evidence = [...keywordEvidence(keyword, step("terms")).sections, proximityEvidence(step, keyword)];
   else if (graph) evidence = graphEvidence(graph);
   else if (fused) evidence = fusionEvidence(fusion, fused, step);
   else evidence = [

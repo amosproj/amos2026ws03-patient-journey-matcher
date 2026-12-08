@@ -12,10 +12,13 @@ import {
   keywordQueryTerms,
   metadataDistance,
 } from "./evidence.ts";
+import { eventTermPairs, measureProximity } from "./proximity.ts";
 import { eventTerms, eventWords, isGeneric } from "./terms.ts";
 
 // ranking constants; `tuning` sets others within min..max (debug UI)
 const SETTINGS = {
+  proximityWeight: { value: 0, min: 0, max: 1, whole: false },
+  proximityWindow: { value: 10, min: 1, max: 100, whole: true },
   // BM25 counts repeated query terms: this alone puts focus hits first; 3 to 30 ranked alike (#58)
   focusWeight: { value: 12, min: 1, max: 20, whole: true },
   // weightiest first; none ranked worse, 20 no better (#58)
@@ -49,13 +52,15 @@ const fullTextRanking = (candidates: number, scored: boolean) => `
   ORDER BY ${FULL_TEXT_BM25}
   LIMIT ${candidates}`;
 // MATERIALIZED: terms parsed once, not per candidate
-const CANDIDATE_DETAILS = `
+const candidateDetails = (proximity: boolean) => `
   WITH terms AS MATERIALIZED (
     SELECT term, plainto_tsquery('english', term) AS query FROM unnest($2::text[]) AS term)
   SELECT k.document_id AS id, f.document_id IS NOT NULL AS has_full_text,
+         ${proximity ? "d.title, d.summary," : ""}
          ARRAY(SELECT term FROM terms WHERE metadata @@ query) AS metadata_terms,
          ARRAY(SELECT term FROM terms WHERE f.lexemes @@ query) AS full_text_terms
   FROM keyword.documents AS k
+  ${proximity ? "JOIN public.documents AS d ON d.id = k.document_id" : ""}
   LEFT JOIN keyword.full_texts AS f ON f.document_id = k.document_id AND f.status = 'indexed'
   CROSS JOIN LATERAL to_tsvector('english', k.content) AS metadata
   WHERE k.document_id = ANY ($1::text[])`;
@@ -72,14 +77,16 @@ export function createKeywordMatcher(db: Queryable): Matcher {
         fullTextWeight,
         candidates,
         rankConstant,
-        ...limits
+        proximityWeight,
+        proximityWindow,
+        contextTerms: contextLimit,
       } = settings(tuning, trace);
       const focusTerms = eventTerms(focus).filter((term) => !isGeneric(term));
       // generic terms: once, focus only ("initial", "follow up")
       const genericTerms = eventTerms(focus).filter(isGeneric);
       const contextTerms = weightiestTerms(context, focusTerms).slice(
         0,
-        limits.contextTerms,
+        contextLimit,
       );
       const terms = [...focusTerms, ...genericTerms, ...contextTerms];
       const query = {
@@ -121,12 +128,16 @@ export function createKeywordMatcher(db: Queryable): Matcher {
       });
       const ids = [...new Set([...metadata.keys(), ...fullTexts.keys()])];
       if (ids.length === 0) return [];
+      const pairs = proximityWeight > 0 ? eventTermPairs(focus) : [];
+      if (proximityWeight > 0) trace?.("proximityPairs", pairs);
       const { rows } = await db.query<{
+        title?: string;
+        summary?: string | null;
         id: string;
         has_full_text: boolean;
         metadata_terms: string[];
         full_text_terms: string[];
-      }>(CANDIDATE_DETAILS, [ids, terms]);
+      }>(candidateDetails(pairs.length > 0), [ids, terms]);
       const details = rows.map((row) => ({
         ...row,
         matchedTerms: terms.filter(
@@ -161,10 +172,52 @@ export function createKeywordMatcher(db: Queryable): Matcher {
       ];
       // no title rule: it buried the metadata index's best hit in 39 of 129 calls (#58)
       const fused = reciprocalRankFusion(rankings, rankConstant);
+      // Scale the bonus to the best keyword hit so the fusion contributions stay comparable.
+      const scale = pairs.length
+        ? proximityWeight *
+          Math.max(0, ...matched.map(({ id }) => fused.get(id) ?? 0))
+        : 0;
+      const bonuses = new Map<string, number>();
       const ranked = matched
-        .map((row) => ({ ...row, score: fused.get(row.id) ?? 0 }))
+        .map((row) => {
+          const score = fused.get(row.id) ?? 0;
+          if (!scale) return { ...row, score };
+          const proximity = measureProximity(pairs, row, proximityWindow);
+          const bonus = scale * proximity.score;
+          if (trace) bonuses.set(row.id, bonus);
+          return { ...row, score: score + bonus };
+        })
         .sort((a, b) => b.score - a.score || (a.id < b.id ? -1 : 1));
       if (trace) {
+        const keywordRanks =
+          proximityWeight > 0
+            ? new Map(
+                matched
+                  .toSorted(
+                    (a, b) =>
+                      (fused.get(b.id) ?? 0) - (fused.get(a.id) ?? 0) ||
+                      (a.id < b.id ? -1 : 1),
+                  )
+                  .map(({ id }, index) => [id, index + 1]),
+              )
+            : undefined;
+        // Per result, only the pairs found in it: a long event has thousands, most in no source.
+        if (scale)
+          trace(
+            "proximityDetails",
+            Object.fromEntries(
+              ranked.slice(0, limit).map((row) => {
+                const { pairs: measured, ...scores } = measureProximity(
+                  pairs,
+                  row,
+                  proximityWindow,
+                );
+                const found = measured.filter((pair) => pair.field !== null);
+                const notFound = measured.length - found.length;
+                return [row.id, { ...scores, pairs: found, notFound }];
+              }),
+            ),
+          );
         // what each ranking adds to `score`
         const [metadataScores, fullTextScores] = rankings.map((ranking) =>
           reciprocalRankFusion([ranking], rankConstant),
@@ -189,6 +242,8 @@ export function createKeywordMatcher(db: Queryable): Matcher {
                 fullTextScore:
                   score === null ? null : (fullTextScores?.get(row.id) ?? 0),
                 score,
+                proximityBonus: bonuses.get(row.id),
+                keywordRank: keywordRanks?.get(row.id),
               };
             },
           ),

@@ -1,0 +1,2099 @@
+{
+ "generated_at": "2026-12-07",
+ "issue": 117,
+ "rule": "dropped by the #117 combination, has a summary, and Jev 1.14 and Gemini Decision 1 both give every question of drop_rule a probability of yes of at most 0.5",
+ "drop_rule": [
+  "treatment_studied",
+  "names_treatment",
+  "explains_patient_risk"
+ ],
+ "cut": 0.5,
+ "questions": {
+  "treatment_studied": {
+   "instructions": "You screen documents for an app that shows patients research papers, videos and podcasts about their disease. Judge by the title and the summary. Does the document study, test or review a drug, vaccine, herbal or dietary remedy, cell or gene therapy, transplantation, operation, device or other treatment that people take or may soon take? Its effect in animals or cells, its target in the body, resistance to it and its side effects all count.",
+   "true": "A treatment that people take or may soon take is studied, or its target, resistance or side effects. In doubt, true.",
+   "false": "No treatment for people is studied: the work is about mechanisms, methods or other topics only."
+  },
+  "names_treatment": {
+   "instructions": "You screen documents for an app that shows patients research papers, videos and podcasts about their disease. Judge by the title and the summary. Does the title or the summary name a drug, vaccine, therapy, operation, medical device, diagnostic test, screening, diet, supplement or other intervention that people receive or may soon receive? Lab and animal studies of such an intervention count.",
+   "true": "Such an intervention for people is named or studied. In doubt, true.",
+   "false": "No drug, treatment, test or other intervention for people is named."
+  },
+  "explains_patient_risk": {
+   "instructions": "You screen documents for an app that shows patients research papers, videos and podcasts about their disease. Judge by the title and the summary. Does the document explain a cause, a risk, a complication or a later consequence of a human disease that a person with that disease, or at risk of it, could want to know? For example why an infection worsens a lung disease, or why a brain injury raises the risk of depression. Findings in animals or cells count when they are about such a cause or risk in people.",
+   "true": "It explains a cause, risk, complication or consequence of a disease that matters to people who have it. In doubt, true.",
+   "false": "It does not: it describes molecular or technical detail without a cause or risk a patient could want to know."
+  },
+  "disease_gene": {
+   "instructions": "You screen documents for an app that shows patients research papers, videos and podcasts about their disease. Judge by the title and the summary. Does the document identify a gene, a mutation or an inherited cause of a human disease, or describe a rare group of patients?",
+   "true": "A gene, mutation or inherited cause of a human disease, or a rare patient group, is described. In doubt, true.",
+   "false": "Neither a genetic cause of a human disease nor a rare patient group is described."
+  }
+ },
+ "document_fields": "title, source, content type, publication types, summary (first 4,000 characters)",
+ "models": {
+  "jev": "jev-1.14.0",
+  "gemini": "gemini-decision-1",
+  "qwen4": "Qwen/Qwen4-35B-A3B-FP8, probability of YES against NO"
+ },
+ "found_on": {
+  "documents": "the 300 checked drops of gpu-results.json that have a summary",
+  "questions_tried": 11,
+  "with_summary": 251,
+  "labeled_keep": 17,
+  "auc": {
+   "jev_one_question": 0.6818753142282554,
+   "jev_three_questions": 0.7992709904474611,
+   "gemini_one_question": 0.6256913021618904,
+   "gemini_three_questions": 0.8489190548014077,
+   "qwen4_one_question": 0.6494469582704877,
+   "qwen4_three_questions": 0.7942433383609854,
+   "jev_and_gemini_three_questions": 0.8333333333333334
+  },
+  "rules": {
+   "jev_and_gemini": {
+    "dropped": 73,
+    "labeled_keep": 0,
+    "by_source": {
+     "arxiv": 46,
+     "pubmed": 20,
+     "zenodo": 7
+    },
+    "lowest_signal_of_a_keep": 0.71
+   },
+   "jev": {
+    "dropped": 80,
+    "labeled_keep": 0,
+    "by_source": {
+     "arxiv": 51,
+     "pubmed": 22,
+     "zenodo": 7
+    },
+    "lowest_signal_of_a_keep": 0.54
+   },
+   "gemini": {
+    "dropped": 150,
+    "labeled_keep": 3,
+    "by_source": {
+     "arxiv": 65,
+     "pubmed": 77,
+     "zenodo": 8
+    },
+    "lowest_signal_of_a_keep": 0.15194433643623192
+   },
+   "qwen4": {
+    "dropped": 81,
+    "labeled_keep": 0,
+    "by_source": {
+     "arxiv": 46,
+     "pubmed": 29,
+     "zenodo": 6
+    },
+    "lowest_signal_of_a_keep": 0.7549149868676283
+   }
+  }
+ },
+ "table": {
+  "documents": 770346,
+  "combination_drops": 18712,
+  "with_summary": 15770,
+  "rule_drops": 4509,
+  "share": 0.005853214010327827,
+  "by_source": {
+   "arxiv": 3136,
+   "zenodo": 397,
+   "pubmed": 888,
+   "youtube": 62,
+   "podcast": 26
+  },
+  "papers_only": 4421,
+  "qwen4_alone": {
+   "drops": 5053,
+   "share": 0.006559390196093703,
+   "by_source": {
+    "zenodo": 426,
+    "arxiv": 2916,
+    "pubmed": 1623,
+    "youtube": 65,
+    "podcast": 23
+   },
+   "also_dropped_by_the_rule": 3767
+  }
+ },
+ "new_sample": {
+  "drawn_from": "the rule's drops that are neither in the labels nor in the 300 checked drops",
+  "first_check": "Claude Opus 5.5 agents, 13 batches of up to 25, blind; 4 batches (95 documents) got no answer because the provider's safety filter refused them",
+  "second_check": "Gemini 4 Neon, highest reasoning effort, 7 batches of up to 46, blind",
+  "documents": 300,
+  "by_source": {
+   "pubmed": 60,
+   "arxiv": 204,
+   "youtube": 6,
+   "zenodo": 30
+  },
+  "checks": {
+   "first_all": {
+    "checked": 205,
+    "of": 300,
+    "keep": 2,
+    "unsure": 0,
+    "share": 0.00975609756097561,
+    "upper_95": 0.030390988550337894
+   },
+   "first_papers": {
+    "checked": 200,
+    "of": 294,
+    "keep": 0,
+    "unsure": 0,
+    "share": 0.0,
+    "upper_95": 0.01486703923127203
+   },
+   "first_control": {
+    "checked": 12,
+    "of": 17,
+    "keep_again": 7
+   },
+   "second_all": {
+    "checked": 300,
+    "of": 300,
+    "keep": 0,
+    "unsure": 0,
+    "share": 0.0,
+    "upper_95": 0.009936081944457666
+   },
+   "second_papers": {
+    "checked": 294,
+    "of": 294,
+    "keep": 0,
+    "unsure": 0,
+    "share": 0.0,
+    "upper_95": 0.010137827810691448
+   },
+   "second_control": {
+    "checked": 17,
+    "of": 17,
+    "keep_again": 6
+   }
+  },
+  "also_dropped_by_qwen4_alone": 254
+ },
+ "control": {
+  "documents": "the 17 checked drops with a summary that the first check of 6 December labeled keep",
+  "decisions": [
+   {
+    "id": "arxiv:2006.05034",
+    "first_check_again": null,
+    "second_check_again": "unhelpful",
+    "second_check_6_december": "unhelpful"
+   },
+   {
+    "id": "pubmed:12077400",
+    "first_check_again": "keep",
+    "second_check_again": "keep",
+    "second_check_6_december": "keep"
+   },
+   {
+    "id": "pubmed:12857911",
+    "first_check_again": "keep",
+    "second_check_again": "keep",
+    "second_check_6_december": "unhelpful"
+   },
+   {
+    "id": "pubmed:1512594",
+    "first_check_again": "keep",
+    "second_check_again": "unhelpful",
+    "second_check_6_december": "unhelpful"
+   },
+   {
+    "id": "pubmed:18186028",
+    "first_check_again": null,
+    "second_check_again": "unhelpful",
+    "second_check_6_december": "unhelpful"
+   },
+   {
+    "id": "pubmed:19052621",
+    "first_check_again": "keep",
+    "second_check_again": "keep",
+    "second_check_6_december": "keep"
+   },
+   {
+    "id": "pubmed:19190345",
+    "first_check_again": null,
+    "second_check_again": "unhelpful",
+    "second_check_6_december": "unhelpful"
+   },
+   {
+    "id": "pubmed:22961107",
+    "first_check_again": "unhelpful",
+    "second_check_again": "unhelpful",
+    "second_check_6_december": "unhelpful"
+   },
+   {
+    "id": "pubmed:24289885",
+    "first_check_again": "unhelpful",
+    "second_check_again": "unhelpful",
+    "second_check_6_december": "unhelpful"
+   },
+   {
+    "id": "pubmed:27271770",
+    "first_check_again": "unhelpful",
+    "second_check_again": "unhelpful",
+    "second_check_6_december": "unhelpful"
+   },
+   {
+    "id": "pubmed:27325577",
+    "first_check_again": "keep",
+    "second_check_again": "keep",
+    "second_check_6_december": "unhelpful"
+   },
+   {
+    "id": "pubmed:27934767",
+    "first_check_again": null,
+    "second_check_again": "keep",
+    "second_check_6_december": "unhelpful"
+   },
+   {
+    "id": "pubmed:30378252",
+    "first_check_again": "keep",
+    "second_check_again": "unhelpful",
+    "second_check_6_december": "unhelpful"
+   },
+   {
+    "id": "pubmed:31382038",
+    "first_check_again": "unhelpful",
+    "second_check_again": "unhelpful",
+    "second_check_6_december": "unhelpful"
+   },
+   {
+    "id": "pubmed:33664736",
+    "first_check_again": "keep",
+    "second_check_again": "keep",
+    "second_check_6_december": "keep"
+   },
+   {
+    "id": "pubmed:7972054",
+    "first_check_again": "unhelpful",
+    "second_check_again": "unhelpful",
+    "second_check_6_december": "unhelpful"
+   },
+   {
+    "id": "zenodo:8293986",
+    "first_check_again": null,
+    "second_check_again": "unhelpful",
+    "second_check_6_december": "unhelpful"
+   }
+  ]
+ },
+ "labeled_keep_reasons": {
+  "youtube:To5xi8qf1zc": {
+   "first": "In doubt, keep: an awareness week video may be patient-facing, and a short summary alone does not make it unhelpful.",
+   "second": "Under Group 2 (documents whose title and summary say nothing usable), the title and summary mention only an unnamed Awareness Week 2024 kick-off video with no disease, topic, or usable health information."
+  },
+  "youtube:9wbczhRv9pI": {
+   "first": "A patient advocacy video from a research foundation may help some patients, and by the rule in doubt, keep.",
+   "second": "Group 2 (documents whose title and summary say nothing usable): the title and summary only name an advocacy event, an undefined acronym, and two individuals without conveying any disease, topic, or patient-usable content."
+  }
+ },
+ "documents": [
+  {
+   "id": "pubmed:1760846",
+   "source": "pubmed",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:21081124",
+   "source": "pubmed",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2207.06283",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:1711.02739",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2403.10674",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:22286983",
+   "source": "pubmed",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:1304.5603",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2604.17291",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:32165541",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "youtube:3G9vOEPodJg",
+   "source": "youtube",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:43108353",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2506.09205",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2007.08714",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2301.01642",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:1895397",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:23252486",
+   "source": "zenodo",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2606.02877",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2506.15748",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2309.16645",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:33278629",
+   "source": "pubmed",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2512.10147",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2003.12290",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2311.07603",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:1704.02351",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2307.02984",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2012.13424",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "youtube:To5xi8qf1zc",
+   "source": "youtube",
+   "first_check": "keep",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:18187541",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:15578270",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2608.01370",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:11074806",
+   "source": "zenodo",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2303.08303",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2509.02482",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2004.00940",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2511.22001",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:9052841",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2602.08101",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2501.11276",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:21902775",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2108.10709",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "youtube:6NtefaP_LBM",
+   "source": "youtube",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:13628044",
+   "source": "zenodo",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2507.17996",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:25008914",
+   "source": "pubmed",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:1712.00003",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2512.01526",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:43108473",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2605.21502",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2012.12169",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:18934501",
+   "source": "zenodo",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2611.01913",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2205.02805",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2507.23652",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:1212.1135",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2107.04805",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2305.00067",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2607.17345",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:15047804",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:24053185",
+   "source": "zenodo",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2607.25244",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:43122781",
+   "source": "pubmed",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2104.05321",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:29595293",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2202.00087",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2108.00158",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:29363185",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:q-bio/0507034",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2610.10238",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:19602151",
+   "source": "pubmed",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2409.12844",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2307.13947",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:1656072",
+   "source": "pubmed",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2105.01840",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2209.01822",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:12550168",
+   "source": "zenodo",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:37668902",
+   "source": "pubmed",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2610.08802",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:25531402",
+   "source": "pubmed",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:24768732",
+   "source": "zenodo",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2607.26090",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2510.10682",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:18182088",
+   "source": "pubmed",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:10981609",
+   "source": "zenodo",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2507.05011",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2412.10918",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:21023230",
+   "source": "zenodo",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:19686800",
+   "source": "zenodo",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:43113998",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2611.19075",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2102.09099",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2302.07243",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2303.11019",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:1603.09397",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2509.05322",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2604.07722",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2504.19176",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:22936357",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:5265339",
+   "source": "zenodo",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:21931545",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2310.07633",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2602.14615",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:1508.05317",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2509.06503",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:23094125",
+   "source": "zenodo",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:24391860",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2504.06328",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:18032511",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2304.00741",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2611.32384",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2012.15564",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:43137549",
+   "source": "pubmed",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2005.07656",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2608.25766",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2404.01679",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:43090367",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2208.06435",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2307.05800",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:1111.6306",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:14684500",
+   "source": "zenodo",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2605.16387",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:17903920",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:43051511",
+   "source": "pubmed",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2408.01897",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2504.05784",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2210.07310",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:8235594",
+   "source": "zenodo",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:36102648",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:43058161",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:24467034",
+   "source": "zenodo",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:1309.3075",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2604.14755",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2605.23992",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:15890906",
+   "source": "pubmed",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:17036206",
+   "source": "zenodo",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2206.14928",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2606.20390",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2508.05572",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2104.03895",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2601.12826",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2406.18054",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2209.08612",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2102.13223",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2406.12002",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2006.11280",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:43124249",
+   "source": "pubmed",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2605.01240",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2208.11052",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2608.18238",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "youtube:akzI0lzXUdw",
+   "source": "youtube",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:10490644",
+   "source": "zenodo",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2210.16898",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2504.13599",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2306.17116",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2601.19365",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2303.15569",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2609.34280",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2207.11221",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:23869536",
+   "source": "zenodo",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:1602535",
+   "source": "pubmed",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:43061965",
+   "source": "pubmed",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2604.18548",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:12725747",
+   "source": "zenodo",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2607.07753",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2603.27916",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2008.04526",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:43115873",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2608.29553",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:30566875",
+   "source": "pubmed",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2209.14378",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2203.11740",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:17264199",
+   "source": "zenodo",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:43120538",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2010.01916",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2409.11817",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2602.22387",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:21775444",
+   "source": "pubmed",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2008.12020",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2506.15309",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:43125386",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2504.01561",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2003.07063",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2106.07432",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2408.08527",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2102.11948",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2405.18387",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:1801.06594",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2507.17134",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:14423285",
+   "source": "zenodo",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2504.00150",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2105.14258",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:7892228",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2406.02125",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:1307.3712",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:1512.06559",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2311.06702",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:1310759",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:1612.02965",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2603.24801",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:3711269",
+   "source": "zenodo",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2408.07292",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2405.01715",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:14757032",
+   "source": "zenodo",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2012.13623",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2512.19180",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:1706.08500",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2606.25390",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2205.06672",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2507.22092",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2205.08878",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:13645783",
+   "source": "zenodo",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2305.01807",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2005.02034",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:42194952",
+   "source": "pubmed",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:42028566",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:10020875",
+   "source": "zenodo",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2412.01203",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2409.07779",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2505.22108",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2110.06962",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2203.05573",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:22995058",
+   "source": "zenodo",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2303.14986",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2209.02887",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2611.17586",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2601.00908",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:23776214",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2509.18998",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2505.17982",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:q-bio/0310014",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2408.14087",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2507.05063",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2108.07189",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2111.08298",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2206.10033",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2109.00622",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2603.08328",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2510.11982",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2608.26208",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:9971786",
+   "source": "pubmed",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2207.03450",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:17139831",
+   "source": "zenodo",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:1408.4140",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2008.13546",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2508.00639",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:1906.01796",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:1209.3189",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2301.06337",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2502.16160",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2511.20793",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:37387872",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2605.07838",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:1512.08101",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2404.08917",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:24994996",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2606.09605",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "youtube:9wbczhRv9pI",
+   "source": "youtube",
+   "first_check": "keep",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:17475660",
+   "source": "pubmed",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2608.08949",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:43089331",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2608.00086",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2310.14017",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:8523527",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2211.00880",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:43101553",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2412.12315",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:1803.02287",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2611.17820",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2412.18849",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2412.07193",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2303.10824",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "youtube:uvOzReFRr9M",
+   "source": "youtube",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2012.03827",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:21518691",
+   "source": "zenodo",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2607.14410",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2610.02744",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:1402.4047",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:12432093",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:nlin/0308002",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2608.01518",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2411.11116",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2512.24214",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2301.02925",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2604.27277",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2411.00036",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:20225402",
+   "source": "zenodo",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2010.12530",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2508.16054",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2306.10905",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2106.08998",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:43120144",
+   "source": "pubmed",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:22322095",
+   "source": "pubmed",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "zenodo:10271220",
+   "source": "zenodo",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2206.08861",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2010.00398",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2203.02083",
+   "source": "arxiv",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:6315783",
+   "source": "pubmed",
+   "first_check": null,
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2508.12410",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:43106922",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "arxiv:2405.14113",
+   "source": "arxiv",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  },
+  {
+   "id": "pubmed:27275775",
+   "source": "pubmed",
+   "first_check": "unhelpful",
+   "second_check": "unhelpful"
+  }
+ ]
+}

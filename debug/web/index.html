@@ -387,6 +387,17 @@
       <textarea aria-label="Arguments of match_journey" id="mt-json" spellcheck="false" autocomplete="off" placeholder='{"journey": {"patient_id": "…", "events": [{"id": "e1", "type": "…", "label": "…", "date": "2026-01-31"}]}, "algorithm": "keyword", "limit": 10}'></textarea>
     </details>
     <div class="error" id="mt-json-error"></div>
+    <section class="extension" id="mt-extension" hidden>
+      <label class="switch-row" title="A bonus on top of the keyword score, for local matches: the green part of the score bars">
+        <span><i class="swatch proximity" aria-hidden="true"></i>Term proximity<small>Bonus for focus terms close together</small></span>
+        <input type="checkbox" class="switch" role="switch" id="mt-proximity">
+      </label>
+      <div class="extension-body">
+        <div class="sliders" id="mt-proximity-fields"></div>
+        <p class="proximity-example" id="mt-proximity-example"></p>
+        <button type="button" class="link-button" id="mt-proximity-reset" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.6 3.3v3.5h3.5M3 9.8a5.25 5.25 0 1 0 1.3-5.5L1.6 6.8"/></svg>Reset to defaults</button>
+      </div>
+    </section>
     <details class="disclosure" id="mt-tuning-box" hidden>
       <summary title="These values apply to local matches. The MCP server uses its own settings.">Ranking constants</summary>
       <div class="tuning-body">

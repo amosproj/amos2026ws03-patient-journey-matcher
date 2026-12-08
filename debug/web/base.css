@@ -1,13 +1,13 @@
 /* What every screen uses: the theme, the page layout and the shared parts. */
-/* Graphite: the interface is ink on grey. Colour marks only data (--meta, --full, --cited,
-   --seed) and states (--good, --pending, --critical). */
+/* Graphite: the interface is ink on grey. Colour marks only data (--meta, --full, --proximity,
+   --cited, --seed) and states (--good, --pending, --critical). */
 :root {
   color-scheme: light;
   --bg: #f3f4f6; --panel: #ffffff; --raised: #ffffff; --text: #16181d; --muted: #5d6470;
   --line: #e2e4e9; --line-strong: #cdd1d8; --hover: #f4f5f7; --selected: #e9ebef; --code: #f1f3f5;
   --accent: #16181d; --action: #16181d; --action-text: #ffffff; --action-hover: #2e323a; --series: #4d5461;
   --error: #c4302b; --warn: #9a5b00; --danger: #c9302c;
-  --meta: #2556cf; --full: #e0662c; --cited: var(--meta); --seed: var(--full); --dropped: #a1a7b3;
+  --meta: #2556cf; --full: #e0662c; --cited: var(--meta); --seed: var(--full); --dropped: #a1a7b3; --proximity: #16836b;
   --good: #1a9a55; --pending: #e8a200; --critical: #d33b3b;
   --shadow: 0 1px 2px rgb(16 18 24 / .05); --shadow-pop: 0 12px 32px rgb(16 18 24 / .14), 0 2px 6px rgb(16 18 24 / .06);
   --gutter: clamp(12px, 2vw, 32px);
@@ -22,7 +22,7 @@
   --line: #2a2c31; --line-strong: #3b3e45; --hover: #1f2125; --selected: #26282d; --code: #1c1e22;
   --accent: #e9eaed; --action: #e9eaed; --action-text: #16171a; --action-hover: #ffffff; --series: #aeb3bc;
   --error: #ff9690; --warn: #eab35a; --danger: #d23a3a;
-  --meta: #4a86f0; --full: #d9692f; --dropped: #575d69;
+  --meta: #4a86f0; --full: #d9692f; --dropped: #575d69; --proximity: #2fa58a;
   --good: #2fa968; --pending: #e6ad2e; --critical: #e05252;
   --shadow: 0 1px 2px rgb(0 0 0 / .4); --shadow-pop: 0 16px 40px rgb(0 0 0 / .55);
   --t-disease: #e2689f; --t-chemical: #5f92f2; --t-gene: #3fbb74; --t-variant: #2fb3ba;
@@ -300,7 +300,7 @@ td.when { white-space: nowrap; color: var(--muted); font-size: 12px; }
 .db-down-box p { margin: 6px 0; word-break: break-word; }
 .db-down-box button { margin-top: 8px; padding: 6px 14px; border-radius: 7px; border: 1px solid var(--line-strong); background: var(--panel); cursor: pointer; font-weight: 600; }
 /* Index and Matcher screens. Chart colours: graphite (--series) for single series; --meta and
-   --full tell the two keyword indexes apart; --good, --pending and --critical are states and
+   --full tell the two keyword indexes apart, --proximity the bonus on top of them; --good, --pending and --critical are states and
    always come with a label. */
 .db-tables li.plain { cursor: default; }
 .db-tables li.plain:hover { background: none; }
@@ -328,6 +328,7 @@ td.when { white-space: nowrap; color: var(--muted); font-size: 12px; }
 .s-skipped, .swatch.neutral { background: var(--dropped); }
 .swatch.meta { background: var(--meta); }
 .swatch.full { background: var(--full); }
+.swatch.proximity { background: var(--proximity); }
 /* One whole split into its states: thin, the figures stand beside it in the table. */
 .seg-bar { display: flex; gap: 2px; height: 8px; min-width: 180px; border-radius: 999px; overflow: hidden; }
 .seg-bar i { min-width: 3px; }

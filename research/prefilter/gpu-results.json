@@ -1,0 +1,231 @@
+{
+  "generated_at": "2026-12-06",
+  "issue": 117,
+  "hardware": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 96 GB",
+    "runtime": "vLLM 0.34.0, PyTorch 2.14.0 (CUDA 13.0)",
+    "vllm_gpu_memory_share": 0.6
+  },
+  "table": {
+    "documents": 770346,
+    "exported": "2026-12-06"
+  },
+  "labeled_set": {
+    "documents": 1317,
+    "keep": 847,
+    "unhelpful": 470,
+    "models": [
+      {
+        "model": "Qwen/Qwen3-4B",
+        "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+        "how": "zero-shot, option probability",
+        "prompt": 1,
+        "auc": 0.815,
+        "safe_cut_on_labels": null,
+        "labeled_drops_before_second_keep": 61,
+        "docs_per_s": 131.5
+      },
+      {
+        "model": "Qwen/Qwen3-4B",
+        "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+        "how": "zero-shot, option probability",
+        "prompt": 2,
+        "auc": 0.822,
+        "safe_cut_on_labels": null,
+        "labeled_drops_before_second_keep": 42,
+        "docs_per_s": 139.4
+      },
+      {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "how": "zero-shot, option probability",
+        "prompt": 1,
+        "auc": 0.877,
+        "safe_cut_on_labels": null,
+        "labeled_drops_before_second_keep": 42,
+        "docs_per_s": 74.5
+      },
+      {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "how": "zero-shot, option probability",
+        "prompt": 2,
+        "auc": 0.886,
+        "safe_cut_on_labels": null,
+        "labeled_drops_before_second_keep": 51,
+        "docs_per_s": 79.4
+      },
+      {
+        "model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+        "revision": "5a5a776300a41aaa681dd7ff0106608ef2bc90db",
+        "how": "zero-shot, option probability",
+        "prompt": 1,
+        "auc": 0.905,
+        "safe_cut_on_labels": null,
+        "labeled_drops_before_second_keep": 12,
+        "docs_per_s": 187.7
+      },
+      {
+        "model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+        "revision": "5a5a776300a41aaa681dd7ff0106608ef2bc90db",
+        "how": "zero-shot, option probability",
+        "prompt": 2,
+        "auc": 0.918,
+        "safe_cut_on_labels": null,
+        "labeled_drops_before_second_keep": 27,
+        "docs_per_s": 198.1
+      },
+      {
+        "model": "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext",
+        "revision": "e1354b7a3a09615f6aba48dfad4b7a613eef7062",
+        "how": "fine-tuned, 5-fold out-of-fold",
+        "prompt": null,
+        "auc": 0.935,
+        "safe_cut_on_labels": null,
+        "labeled_drops_before_second_keep": 53,
+        "docs_per_s": 1415.0
+      }
+    ],
+    "accuracy": {
+      "rule": "drop if probability of unhelpful >= 0.5 (prompt 2 for Qwen3); combination at its own cut-off",
+      "always_keep_accuracy": 0.643,
+      "models": [
+        {
+          "model": "Qwen/Qwen3-4B",
+          "drops": 145,
+          "accuracy": 0.723,
+          "precision": 0.862,
+          "recall": 0.266,
+          "keep_dropped": 20
+        },
+        {
+          "model": "Qwen/Qwen3-8B",
+          "drops": 39,
+          "accuracy": 0.671,
+          "precision": 0.974,
+          "recall": 0.081,
+          "keep_dropped": 1
+        },
+        {
+          "model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+          "drops": 333,
+          "accuracy": 0.814,
+          "precision": 0.838,
+          "recall": 0.594,
+          "keep_dropped": 54
+        },
+        {
+          "model": "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext",
+          "drops": 468,
+          "accuracy": 0.871,
+          "precision": 0.821,
+          "recall": 0.817,
+          "keep_dropped": 84
+        },
+        {
+          "model": "combination",
+          "drops": 116,
+          "accuracy": 0.73,
+          "precision": 0.991,
+          "recall": 0.245,
+          "keep_dropped": 1
+        }
+      ]
+    }
+  },
+  "combination": {
+    "rule": "drop only if BiomedBERT and Qwen3-30B-A3B (prompt 2) both score at or above their cut-off",
+    "cut_biomedbert": 0.9478,
+    "cut_qwen30b": 0.9526,
+    "labeled_drops": 116,
+    "labeled_keep_dropped": 1
+  },
+  "whole_table": {
+    "drops": 18712,
+    "share": 0.0243,
+    "drops_without_summary": 2942,
+    "by_source": {
+      "arxiv": [
+        5293,
+        0.1439
+      ],
+      "podcast": [
+        81,
+        0.0037
+      ],
+      "pubmed": [
+        12415,
+        0.0194
+      ],
+      "youtube": [
+        132,
+        0.0051
+      ],
+      "zenodo": [
+        791,
+        0.0174
+      ]
+    },
+    "runtime": {
+      "qwen30b_minutes": 88,
+      "qwen30b_docs_per_s": 147,
+      "biomedbert_seconds": 643,
+      "biomedbert_docs_per_s": 1197,
+      "biomedbert_peak_gb": 4.7,
+      "gpu_memory_used_total_gb_during_qwen30b": 68,
+      "production_models_gb": 10.7
+    }
+  },
+  "drop_sample": {
+    "size": 300,
+    "labeled_by": "claude-opus-5-5 (LLM, not a person), blind",
+    "keep": 30,
+    "keep_share": 0.1,
+    "upper_bound_95": 0.133,
+    "by_source": {
+      "arxiv": {
+        "keep": 1,
+        "checked": 83
+      },
+      "pubmed": {
+        "keep": 27,
+        "checked": 203
+      },
+      "youtube": {
+        "keep": 1,
+        "checked": 1
+      },
+      "zenodo": {
+        "keep": 1,
+        "checked": 13
+      }
+    },
+    "without_summary": {
+      "keep": 13,
+      "checked": 49
+    },
+    "precision": 0.9
+  },
+  "icd_chapter": {
+    "model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "documents": 300,
+    "top1": 0.737,
+    "top3": 0.83,
+    "docs_per_s": 146,
+    "reference": "ICD-10 chapter of the major MeSH disease terms, through the matcher's ICD-10 to MeSH map",
+    "reference_chapters": {
+      "II": 134,
+      "IX": 16,
+      "XIV": 9,
+      "VI": 31,
+      "XIII": 25,
+      "IV": 37,
+      "X": 19,
+      "V": 9,
+      "VII": 3,
+      "XII": 12,
+      "XI": 8,
+      "XV": 1
+    }
+  }
+}
