@@ -23,7 +23,7 @@ textarea:focus { outline: 3px solid color-mix(in srgb, var(--accent) 15%, transp
 /* Fusion: the fused ranking with the rank each part gave. */
 .layout > .fusion-main { display: flex; flex-direction: column; overflow-y: auto; }
 /* The import icon sits on the text baseline of the link. */
-#mt-open svg { width: 13px; height: 13px; margin-right: 4px; vertical-align: -2px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+#mt-open svg, #mt-proximity-reset svg { width: 13px; height: 13px; margin-right: 4px; vertical-align: -2px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 /* A document opens beside the column, wherever it is scrolled. */
 #mt-detail, #fu-detail { position: fixed; }
 .match-result-title { border: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
@@ -171,6 +171,29 @@ td.title { min-width: 260px; max-width: 460px; }
 .tuning-body { padding: 0 12px 12px; }
 .tuning-body .link-button { margin: 8px 0; }
 .tuning-body input:invalid { border-color: var(--error); }
+.mt-pairs { margin: 14px 0; padding: 12px; border: 1px solid var(--line); border-radius: 9px; font-size: 13px; }
+.mt-pairs summary { cursor: pointer; color: var(--accent); padding-top: 10px; }
+.mt-pair { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; border-top: 1px solid var(--line); padding: 10px 0; margin-top: 8px; overflow-wrap: anywhere; }
+.mt-pair small, .mt-pair div { grid-column: 1 / -1; line-height: 1.5; }
+.mt-pair mark, .proximity-example mark { background: color-mix(in srgb, var(--proximity) 22%, transparent); color: inherit; border-radius: 3px; }
+.match-bar-track .proximity { background: var(--proximity); }
+/* Term proximity: a switch row like the example client, with its sliders below while it is on. */
+.extension { border: 1px solid var(--line); border-radius: 10px; }
+.extension > .switch-row { border: 0; border-radius: 9px; }
+.extension:has(.switch:checked) { border-color: var(--line-strong); }
+.extension:has(.switch:checked) > .switch-row { border-radius: 9px 9px 0 0; border-bottom: 1px solid var(--line-strong); }
+.extension-body { display: none; gap: 14px; padding: 12px; }
+.extension:has(.switch:checked) > .extension-body { display: grid; }
+.sliders { display: grid; gap: 14px; }
+.slider { display: grid; gap: 5px; }
+.slider > span { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.slider b { color: var(--text); font-variant-numeric: tabular-nums; }
+.slider input { width: 100%; margin: 0; }
+.proximity-example { margin: 0; padding: 8px 10px; border-radius: 7px; background: var(--code); font-size: 12.5px; line-height: 1.7; }
+.proximity-example .gap { text-decoration: underline dotted var(--muted); text-underline-offset: 3px; }
+.proximity-example small { display: block; color: var(--muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+#mt-proximity-reset { justify-self: end; }
+#mt-proximity-reset:disabled { opacity: .45; cursor: default; color: var(--muted); text-decoration: none; }
 .request-editor textarea { margin: 0 10px 10px; width: calc(100% - 20px); background: var(--code); }
 .terms-disclosure { margin: 0 16px 6px; }
 .terms { display: grid; gap: 7px; padding: 4px 12px 12px; }
@@ -207,6 +230,7 @@ td.title { min-width: 260px; max-width: 460px; }
 .meter.split i { border-radius: 0; }
 .meter i.m { background: var(--meta); }
 .meter i.f { background: var(--full); }
+.meter i.p { background: var(--proximity); }
 /* Where a hit stands in each index: one axis for all rows, rank 1 on the left, on a log
    scale, as the first ranks count most. */
 .ranks { position: relative; width: 132px; height: 14px; }

@@ -899,6 +899,49 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
     );
   });
 
+  test("adds the proximity bonus from title and summary when tuned, and traces the pairs found", async () => {
+    // Shorter, so first by BM25; its two terms stand in different fields.
+    await insert("pubmed:1", "PSA", { summary: "Radical prostatectomy" });
+    await insert("pubmed:2", "PSA after radical prostatectomy", {
+      summary:
+        "A long report on diet, sleep, exercise, travel, work and family life of older men in three countries.",
+    });
+    await indexMetadata(pool);
+    const matcher = createKeywordMatcher(pool);
+    const state = { focus: event("PSA nach RPE"), context: [] };
+    const steps = new Map<string, unknown>();
+    const ids = async (tuning?: Record<string, number>) =>
+      (
+        await matcher.match(state, {
+          limit: 10,
+          tuning,
+          trace: (step, data) => steps.set(step, data),
+        })
+      ).map((hit) => hit.documentId);
+
+    expect(await ids()).toEqual(["pubmed:1", "pubmed:2"]);
+    expect(steps.has("proximityPairs")).toBe(false);
+    expect(await ids({ proximityWeight: 1 })).toEqual(["pubmed:2", "pubmed:1"]);
+    expect(steps.get("proximityPairs")).toEqual([
+      ["psa", "radical prostatectomy"],
+    ]);
+    // Per result only the pairs found in it, and how many were not.
+    expect(steps.get("proximityDetails")).toMatchObject({
+      "pubmed:1": { score: 0, pairs: [], notFound: 1 },
+      "pubmed:2": {
+        score: 0.9,
+        notFound: 0,
+        pairs: [
+          {
+            field: "title",
+            distance: 1,
+            excerpt: "PSA after radical prostatectomy",
+          },
+        ],
+      },
+    });
+  });
+
   test("finds nothing for an event without search terms", async () => {
     await insert("pubmed:1", "Prostate cancer");
     await indexMetadata(pool);
