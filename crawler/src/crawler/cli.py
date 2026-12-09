@@ -15,6 +15,7 @@ from typing import Any, NamedTuple, NoReturn
 from asyncpg import PostgresError
 from pydantic import ValidationError
 
+from crawler.classify import classify_documents, settings
 from crawler.harvest import FIRST_DATESTAMP, Harvester, months
 from crawler.language import with_metadata_language
 from crawler.models import (
@@ -281,6 +282,15 @@ def parser() -> argparse.ArgumentParser:
     refresh.add_argument("--source", dest="refresh_source", choices=[s.value for s in SourceName])
     refresh.add_argument("--limit", type=whole_number(1), help="maximum stored documents to scan")
     refresh.add_argument("--batch-size", type=whole_number(1, 50), default=50)
+
+    classify = subcommands.add_parser(
+        "classify", help="sort stored documents into the crawl topics with a decision model"
+    )
+    classify.set_defaults(subcommand=classify)
+    classify.add_argument("--limit", type=whole_number(1), help="maximum documents in this run")
+    classify.add_argument(
+        "--concurrency", type=whole_number(1, 64), default=16, help="requests at once"
+    )
     return command
 
 
@@ -603,6 +613,30 @@ def harvest_summary(result: CollectionResult) -> str:
     return "\n".join(lines)
 
 
+def _classify(arguments: argparse.Namespace) -> int:
+    url, model, key = settings()
+    try:
+        report = asyncio.run(
+            classify_documents(
+                database_url(),
+                url=url,
+                model=model,
+                key=key,
+                limit=arguments.limit,
+                concurrency=arguments.concurrency,
+            )
+        )
+    except (StoreError, ValueError, OSError, PostgresError, TopicFileError) as error:
+        print(f"classify failed: {redact_secrets(str(error))}", file=sys.stderr)
+        return 1
+    print(
+        f"classified: {report.classified} documents with {model}, {report.failed} failed, "
+        f"in {report.seconds:.0f} s",
+        file=sys.stderr,
+    )
+    return int(report.failed > 0)
+
+
 def store_summary(report: StoreReport) -> str:
     return (
         f"stored (run {report.run_id}): {report.inserted} new, {report.changed} changed, "
@@ -641,6 +675,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             file=sys.stderr,
         )
         return int(bool(refresh_report.conflicts or refresh_report.lookup_failures))
+    if arguments.source == "classify":
+        return _classify(arguments)
     if arguments.source == HARVEST:
         return _harvest(command, arguments, list(sys.argv[1:] if argv is None else argv))
     if arguments.source == PUBMED_REFRESH:

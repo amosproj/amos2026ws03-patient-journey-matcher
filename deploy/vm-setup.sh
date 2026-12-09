@@ -135,7 +135,8 @@ if [ -n "$gpu" ]; then
   step "tunnel to the local models on the gpu vm"
   # The encoders and the summary model answer on the GPU VM only. Through this tunnel they are
   # at 127.0.0.1:8766 here, where the matcher looks for its encoder: no setting is needed, and no
-  # text of a patient journey crosses the network unencrypted. The tunnel waits for the port
+  # text of a patient journey crosses the network unencrypted. The document classifier is at
+  # 127.0.0.1:8009, where `make classify` looks for it. The tunnel waits for the port
   # while an encoder of this VM holds it.
   cat > /etc/systemd/system/matcher-gpu.service <<UNIT
 [Unit]
@@ -145,7 +146,7 @@ Wants=network-online.target
 
 [Service]
 User=$APP_USER
-ExecStart=/usr/bin/ssh -N -o BatchMode=yes -o ExitOnForwardFailure=yes -o ServerAliveInterval=15 -L 127.0.0.1:8766:127.0.0.1:8766 gpu
+ExecStart=/usr/bin/ssh -N -o BatchMode=yes -o ExitOnForwardFailure=yes -o ServerAliveInterval=15 -L 127.0.0.1:8766:127.0.0.1:8766 -L 127.0.0.1:8009:127.0.0.1:8009 gpu
 Restart=always
 RestartSec=10
 
@@ -241,6 +242,22 @@ $semantic
 ExecStart=/usr/bin/make index APPROACHES=ai_summary
 UNIT
   timer matcher-index-ai "*-*-* 06:10:00 UTC" matcher-index-ai.service "Daily AI index update after the crawls"
+
+  # The document classes of the new documents (research/document-classes.md). The first run
+  # classifies the whole table, about 18.5 hours; a run that is still going is not started again.
+  cat > /etc/systemd/system/matcher-classes.service <<UNIT
+[Unit]
+Description=Patient Journey Matcher document classes
+After=docker.service matcher-gpu.service
+Wants=docker.service matcher-gpu.service
+
+[Service]
+Type=oneshot
+User=$APP_USER
+WorkingDirectory=$APP_DIR
+ExecStart=/usr/bin/make classify
+UNIT
+  timer matcher-classes "*-*-* 06:20:00 UTC" matcher-classes.service "Daily document classes after the crawls"
 fi
 
 install -d -o "$APP_USER" -m 700 /var/backups/matcher

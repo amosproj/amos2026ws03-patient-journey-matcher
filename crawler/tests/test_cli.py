@@ -11,6 +11,7 @@ from typing import Any
 import pytest
 
 from crawler import cli, seeds
+from crawler.classify import ClassifyReport
 from crawler.cli import main, parser, requests_from_args
 from crawler.models import (
     CollectionResult,
@@ -73,6 +74,24 @@ def test_refresh_command_backfills_stored_enrichment_without_crawling(
     assert main(["refresh", "--source", "pubmed", "--limit", "2", "--batch-size", "1"]) == 0
     assert calls == [("test-db", {"source": SourceName.PUBMED, "limit": 2, "batch_size": 1})]
     assert "2 scanned, 1 changed, 1 unchanged" in capsys.readouterr().err
+
+
+def test_classify_command_uses_the_classifier_settings(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    calls = []
+
+    async def classify(database_url: str, **options: object) -> ClassifyReport:
+        calls.append((database_url, options))
+        return ClassifyReport(classified=3, failed=1, seconds=2)
+
+    monkeypatch.setattr(cli, "database_url", lambda: "test-db")
+    monkeypatch.setattr(cli, "settings", lambda: ("http://model", "kev-9b", None))
+    monkeypatch.setattr(cli, "classify_documents", classify)
+    assert main(["classify", "--limit", "4", "--concurrency", "2"]) == 1
+    options = {"url": "http://model", "model": "kev-9b", "key": None, "limit": 4, "concurrency": 2}
+    assert calls == [("test-db", options)]
+    assert "3 documents with kev-9b, 1 failed" in capsys.readouterr().err
 
 
 def test_refresh_command_reports_partial_lookup_failures(monkeypatch: pytest.MonkeyPatch) -> None:

@@ -9,6 +9,7 @@ The crawler stores what it collects in PostgreSQL; the indexer and the MCP serve
 | `transcripts` | transcription job; the indexer drops the text once every index has read it | indexer (as a full text), transcription job |
 | `transcription` | transcription job (its report), debug UI (how many files at once) | transcription job, debug UI |
 | `document_summaries` | MCP server | MCP server; generated summaries are reused until the source input or model and prompt change |
+| `document_classes` | `crawler classify` ([document classes](#document-classes)) | people; the matcher does not use them yet |
 | index tables, e.g. `keyword.documents` and `keyword.full_texts` ([keyword matching](keyword-matching.md)) | indexer, transcription job | MCP server |
 
 ## Storing
@@ -61,6 +62,27 @@ Storing is tried again for two minutes, so a database that restarts costs nothin
 | `created_at`, `changed_at` | First stored; last change of any column except `found_by`, `retrieved_at` and `expires_at` |
 
 Lists and objects are `[]` or `{}`, never null. The crawler's JSON Lines use other names for some fields: `source_id` → `native_id`, `journal` → `venue`, `abstract` (else `description`) → `summary`, `url` → `canonical_url`, `published_on` → `published_at`, `refresh_after` → `expires_at`, `channel_id` → `external_ids`.
+
+## Document classes
+
+[`db/init/06-document-classes.sql`](../../db/init/06-document-classes.sql) defines `document_classes`: the disease classes of a document, which `crawler classify` (`make classify`, nightly on the VM) asks a decision model for. The model, the question and the threshold were chosen in [research](../../research/document-classes.md).
+
+| Column | Content |
+|---|---|
+| `document_id` | The document; deleting it removes its classes |
+| `class` | The ID of a topic file in [`crawler/topics/`](../../crawler/topics/), or `none` for a document about no disease |
+| `probability` | The model's probability for the class |
+| `classifier` | Model and question, e.g. `kev-9b short-none-1` |
+
+A document gets every class with at least 1% of the probability of its most likely class, at most 8; on the study's sample that is about 5. A document without rows has not been classified yet. When the model or the question changes, the next run classifies every document again and replaces its rows. Nothing is dropped: `none` is stored like any other class. As a low class next to others it means little; a document is about no disease only when `none` is its most likely class.
+
+```sql
+-- the documents of a class (routing)
+SELECT document_id FROM document_classes WHERE class = 'lung_cancer';
+-- documents whose most likely class is none
+SELECT DISTINCT ON (document_id) document_id, class FROM document_classes
+ORDER BY document_id, probability DESC;  -- then keep class = 'none'
+```
 
 ## Languages
 

@@ -85,6 +85,13 @@ The option does not change the PubMed results of any model by more than a point.
 - **No disease:** stored as the class `none` with its probability, like any other class. Nothing is dropped. Kev-9B sent one disease document of 82 there, so dropping on it would miss the safety bar of #117 by far. Dropping needs a new random sample of 300 such documents, checked by a person.
 - **Changing the model or the rule** means classifying the documents again; the stored rows name the classifier.
 
+## Classification job and routing
+
+- **Job:** [`crawler classify`](../crawler/src/crawler/classify.py) (`make classify`) asks the model about every document that has no classes from the current classifier, 16 at a time, and stores the classes it keeps in `document_classes` ([storage](../Documentation/design/storage.md#document-classes)). On the VM a timer runs it every morning at 06:20 UTC after the crawls; Kev-9B runs on the GPU VM as the service `matcher-classifier` ([deployment](../Documentation/build-deploy/deployment.md#the-gpu-vm)). The first run classifies the whole table, about 18.5 hours.
+- **Routing:** a document belongs to the scope of every class it keeps, so a paper on diabetes and kidney disease is in both. `SELECT document_id FROM document_classes WHERE class = 'lung_cancer'` gives the documents of a class. The classes of a patient's diagnoses and the narrowing of the matcher's search to their documents are a follow-up; the matcher does not read the classes yet.
+- **No disease:** `none` is kept like any other class. It often comes as a low class next to diseases: on 77 of the 300 PubMed papers, none of them with `none` first. A document is about no disease only when `none` is its most likely class.
+- **Same question as the study:** the job builds the same request as [`classify.py`](document-classes/classify.py) for all 400 documents of both samples, byte for byte. Run end to end on them, with the 400 documents in a database and Kev installed as `deploy/gpu-setup.sh` installs it, it gives the numbers above again: 97.7% first class right, 93.2% of the right classes kept with 4.84 classes per paper, and a right class for every disease document from the other sources, at 10.9 documents per second.
+
 ## Limitations
 
 - The right classes of the PubMed sample come from MeSH, not from a person. Where MeSH files a paper under another disease, a right answer counts as wrong, and a minor MeSH topic can count as a second disease that the paper hardly touches.
