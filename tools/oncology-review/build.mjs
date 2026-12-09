@@ -1,0 +1,94 @@
+// Run from any directory: node tools/oncology-review/build.mjs
+import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+
+const root = new URL('../../', import.meta.url);
+const read = async (path) => JSON.parse(await readFile(new URL(path, root), 'utf8'));
+const benchmark = await read('matcher/evaluation/benchmark/v1/benchmark.json');
+const variants = ['graph_keyword_rerank-qwen4b-q8', 'keyword'];
+const definitions = [
+  {
+    id: 'prostate', journey: 'Bench-Prostate-Metastatic-Hormone-Sensitive', event: 'e09',
+    name: 'Metastasiertes Prostatakarzinom', shortName: 'Prostata', age: '64 Jahre · männlich',
+    headline: 'Febrile Neutropenie unter Dreifachtherapie',
+    summary: 'De novo metastasiertes, hormonsensitives Prostatakarzinom mit hoher Tumorlast. Unter ADT, Darolutamid und Docetaxel sinkt der PSA-Wert und die Schmerzen nehmen ab. Nach dem zweiten Docetaxel-Zyklus tritt eine febrile Neutropenie auf. Zum Bewertungszeitpunkt ist der Patient nach stationärer Behandlung entlassen; eine Anpassung der Chemotherapie ist empfohlen.',
+    facts: [
+      ['Tumorerkrankung', 'cT3b cN1 cM1b · Gleason 4+5=9 · ISUP 5'],
+      ['Ausbreitung', 'Knochen- und pelvine Lymphknotenmetastasen; keine viszeralen Metastasen'],
+      ['Systemtherapie', 'Degarelix + Darolutamid + Docetaxel; bisher zwei Docetaxel-Zyklen'],
+      ['Ansprechen bisher', 'PSA 192 → 104 → 31 ng/ml; Rückenschmerzen rückläufig'],
+      ['Aktuelles Ereignis', 'Febrile Neutropenie nach Zyklus 2, Neutropenie CTCAE Grad 4; kein Erregernachweis'],
+      ['Empfohlener nächster Schritt', 'Docetaxel auf 60 mg/m² reduzieren, Pegfilgrastim zur Sekundärprophylaxe; Zyklus 3 verschieben'],
+    ],
+    current: 'Nach Piperacillin/Tazobactam und Filgrastim entfiebert; Neutrophile bei Entlassung 3,4 /nl. Darolutamid und Degarelix werden fortgeführt. Die empfohlene Anpassung ab Zyklus 3 ist an diesem Stichtag noch nicht erfolgt.',
+    context: 'Arterielle Hypertonie, Hypercholesterinämie; ECOG 1 vor Therapiebeginn. Keimbahn-Panel ohne pathogene Variante in BRCA1/2, ATM, CHEK2 oder PALB2.',
+    highlights: ['e03', 'e04', 'e05', 'e06', 'e07', 'e08', 'e09'],
+  },
+  {
+    id: 'lung', journey: 'Bench-Lung-Cancer-COPD', event: 'e10',
+    name: 'Lungenkarzinom mit schwerer COPD', shortName: 'Lunge / COPD', age: '68 Jahre · männlich',
+    headline: 'Immunvermittelte Pneumonitis unter Pembrolizumab',
+    summary: 'Metastasiertes Lungenadenokarzinom im Stadium IVB bei schwerer COPD GOLD 3. Hohe PD-L1-Expression ohne nachgewiesene zielgerichtet behandelbare Treibermutation. Unter Pembrolizumab zunächst partielle Tumorremission. Nach fünf Zyklen treten zunehmende Dyspnoe und trockener Husten auf. Zum Bewertungszeitpunkt ist eine immunvermittelte Pneumonitis Grad 2 diagnostiziert und Pembrolizumab pausiert.',
+    facts: [
+      ['Tumorerkrankung', 'Adenokarzinom · Stadium IVB · cT3 cN2b cM1c2'],
+      ['Ausbreitung / Marker', 'Knochen und linke Nebenniere; keine Hirnmetastasen. PD-L1 TPS 80 %, Treiberpanel negativ'],
+      ['Relevante Begleiterkrankung', 'COPD GOLD 3 · FEV1 41 % Soll · Ex-Raucher (45 pack years)'],
+      ['Therapie / Ansprechen', 'Pembrolizumab-Monotherapie, fünf Zyklen; partielle Remission, auch bei aktueller Abklärung anhaltend'],
+      ['Aktuelles Ereignis', 'Immunvermittelte Pneumonitis CTCAE Grad 2; Infekt und COPD-Exazerbation differenzialdiagnostisch abgegrenzt'],
+      ['Aktuelle Anpassung', 'Pembrolizumab pausiert; Prednisolon 80 mg/Tag begonnen, PjP-Prophylaxe und Kontrolle in 7 Tagen'],
+    ],
+    current: 'HRCT mit neuen bilateralen Milchglastrübungen und Konsolidierungen; BAL mit lymphozytärer Alveolitis und negativen mikrobiologischen Befunden. Bei Akutvorstellung SpO₂ 90 % unter Raumluft (zuvor 94 %). Der weitere Verlauf unter Steroiden ist am Stichtag noch nicht bekannt.',
+    context: 'COPD-Triple-Inhalationstherapie wird fortgeführt. Zusätzlich Denosumab bei Knochenmetastasen sowie Kalzium/Vitamin D. ECOG 1 bei Therapieentscheidung.',
+    highlights: ['e01', 'e04', 'e06', 'e07', 'e08', 'e09', 'e10'],
+  },
+];
+
+const papers = {};
+const key = { warning: 'Nur für das Projektteam. Nicht an den verblindeten Reviewer weitergeben.', variants: {}, cases: {} };
+const cases = [];
+for (const [index, definition] of definitions.entries()) {
+  const point = benchmark.points.find((p) => p.journey === definition.journey && p.focus_event_id === definition.event);
+  if (!point) throw new Error(`Missing benchmark point: ${definition.journey}`);
+  const timeline = await read(`patientdata/${definition.journey}/timeline.json`);
+  const groups = {};
+  const mapping = index === 0 ? variants : [...variants].reverse();
+  key.cases[definition.id] = { pointId: point.id, asOf: point.as_of, groups: {}, references: [] };
+  for (const [groupIndex, variant] of mapping.entries()) {
+    const name = ['A', 'B'][groupIndex];
+    const run = await read(`research/approach-comparison/runs/${variant}/${point.id}.json`);
+    const top = [...run.results].sort((a, b) => a.rank - b.rank).slice(0, 4);
+    if (top.length !== 4 || new Set(top.map((r) => r.source_id)).size !== 4) throw new Error(`Invalid run: ${variant}/${point.id}`);
+    groups[name] = top.map((r) => r.source_id);
+    key.cases[definition.id].groups[name] = variant;
+    key.variants[variant] = { path: `research/approach-comparison/runs/${variant}`, model: variant.includes('rerank') ? 'Qwen3-Reranker-4B, 8-bit (q8), benchmark run 2026-12-06' : null };
+    for (const r of top) papers[r.source_id] = { id: r.source_id, title: r.title, summary: null, fullTextUrl: null };
+  }
+  const references = [...point.judgments].sort((a, b) => a.rank - b.rank).slice(0, 4);
+  key.cases[definition.id].references = references;
+  for (const r of references) papers[r.source_id] ??= { id: r.source_id, title: r.title, summary: null, fullTextUrl: null };
+  // Display reference papers without retaining the benchmark's tie order or grades.
+  const referenceIds = references.map((r) => r.source_id).sort();
+  const { journey, event, ...editorial } = definition;
+  cases.push({ ...editorial, asOf: point.as_of, groups, references: referenceIds,
+    events: timeline.events.filter((e) => e.date <= point.as_of).map((e) => ({ ...e, highlighted: definition.highlights.includes(e.id), current: e.id === event })) });
+}
+const identity = cases.map((c) => ({ id: c.id, asOf: c.asOf, groups: c.groups, references: c.references }));
+const datasetId = 'oncology-' + createHash('sha256').update(JSON.stringify(identity)).digest('hex').slice(0, 12);
+const data = { datasetId, version: 1, title: 'Onkologische Relevanzprüfung', draft: true, cases, papers };
+key.datasetId = datasetId;
+const local = (file) => readFile(new URL(file, import.meta.url), 'utf8');
+const [template, style, core, client] = await Promise.all(['template.html', 'review.css', 'state.mjs', 'review.js'].map(local));
+const html = template.replace('/* REVIEW_CSS */', style)
+  .replace('/* REVIEW_DATA */', JSON.stringify(data).replaceAll('<', '\\u003c'))
+  .replace('/* REVIEW_CORE */', core.replace(/^export /gm, ''))
+  .replace('/* REVIEW_CLIENT */', client);
+const out = new URL('out/oncology-review/', root);
+await mkdir(out, { recursive: true });
+await writeFile(new URL('onkologie-review.html', out), html, 'utf8');
+await writeFile(new URL('auswertungsschluessel-intern.json', out), JSON.stringify(key, null, 2) + '\n', 'utf8');
+const manifest = Object.values(papers).map((p) => ({ source_id: p.id, title: p.title, url: p.id.startsWith('pubmed:') ? `https://pubmed.ncbi.nlm.nih.gov/${p.id.split(':')[1]}/` : null, fulltext_received: false }));
+await writeFile(new URL('paper-liste.json', out), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+await writeFile(new URL('paper-liste.txt', out), manifest.map((p) => `${p.source_id}\n${p.title}\n${p.url ?? ''}`).join('\n\n') + '\n', 'utf8');
+console.log(`Created ${fileURLToPath(new URL('onkologie-review.html', out))}`);
+console.log(`${cases.length} cases; ${manifest.length} unique papers; no external assets; dataset ${datasetId}`);

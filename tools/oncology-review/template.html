@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Onkologische Relevanzprüfung · Entwurf</title>
+  <style>/* REVIEW_CSS */</style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Zum Inhalt</a>
+  <div id="app"></div>
+  <div id="print-report"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="import-dialog" aria-labelledby="import-title">
+    <h2 id="import-title">Bearbeitungsstand übernehmen?</h2>
+    <p>Der aktuelle Stand wird durch die ausgewählte Datei ersetzt. Sie können vorher eine Sicherung exportieren.</p>
+    <div class="actions"><button id="import-backup">Aktuellen Stand exportieren</button><button id="import-cancel">Abbrechen</button><button id="import-confirm" class="primary">Datei übernehmen</button></div>
+  </dialog>
+  <input type="file" id="import-file" accept=".json,application/json" hidden>
+  <noscript>Bitte öffnen Sie diese Datei in einem Browser mit aktiviertem JavaScript.</noscript>
+  <script>
+    'use strict';
+    const DATA = /* REVIEW_DATA */;
+    /* REVIEW_CORE */
+    /* REVIEW_CLIENT */
+  </script>
+</body>
+</html>
