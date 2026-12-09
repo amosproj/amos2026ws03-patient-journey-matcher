@@ -100,13 +100,13 @@ test("gives only the matchers without an encoder for no encoder", () => {
     { db: {} as never, downloader: {} as never },
     [],
     "",
+    [],
   );
 
   expect(variants.map(({ name }) => name)).toEqual([
     "keyword",
     "graph",
     "graph_keyword",
-    "keyword-proximity",
   ]);
 });
 
@@ -115,6 +115,7 @@ test("adds the reranked fusion once, as a matcher without an encoder", () => {
     { db: {} as never, downloader: {} as never },
     ["qwen"],
     "qwen-4b",
+    [],
   );
 
   expect(variants.map(({ name }) => name)).toEqual([
@@ -123,7 +124,6 @@ test("adds the reranked fusion once, as a matcher without an encoder", () => {
     "graph_keyword",
     "graph_keyword_rerank",
     "ai_summary-qwen",
-    "keyword-proximity",
   ]);
   expect(sets[1].map(({ name }) => name)).toContain("graph_keyword_rerank");
   expect(() =>

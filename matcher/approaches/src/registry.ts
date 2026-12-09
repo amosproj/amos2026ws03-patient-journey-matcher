@@ -119,8 +119,7 @@ export function createVariants(
         });
   });
   for (const { name, algorithm, tuning } of tuned) {
-    const { matcher } =
-      sets[0].find((plainMatcher) => plainMatcher.name === algorithm) ?? {};
+    const matcher = sets[0].find((plain) => plain.name === algorithm)?.matcher;
     if (!matcher)
       throw new Error(`${name}: no matcher ${algorithm} without an encoder`);
     sets.push([
