@@ -1,0 +1,1153 @@
+{
+ "gemini-short-none": {
+  "disease_top1": 1.0,
+  "disease_top3": 1.0,
+  "weak_top1": 1.0,
+  "by_source": {
+   "arxiv": 1.0,
+   "podcast": 1.0,
+   "youtube": 1.0,
+   "zenodo": 1.0
+  },
+  "median_top_p": {
+   "disease": 0.9839574943288272,
+   "weak": 0.8813419503876466,
+   "none": 0.4761430206668231
+  },
+  "none_below_0.5": 0.6666666666666666,
+  "disease_below_0.5": 0.036585365853658534,
+  "none_topics": [
+   [
+    "none",
+    0.49820364908681797
+   ],
+   [
+    "general_neurology",
+    0.41324292673208307
+   ],
+   [
+    "none",
+    0.4761430206668231
+   ],
+   [
+    "none",
+    0.45740649582744336
+   ],
+   [
+    "general_neurology",
+    0.444721171859219
+   ],
+   [
+    "none",
+    0.5407082389921808
+   ],
+   [
+    "general_pediatrics",
+    0.5177886167563266
+   ],
+   [
+    "none",
+    0.9991153790092273
+   ],
+   [
+    "none",
+    0.40014453204649714
+   ]
+  ],
+  "tokens_per_doc": 1355.16,
+  "docs_per_s": 20.546772319686543,
+  "errors": 0,
+  "misses": []
+ },
+ "gemini-short": {
+  "disease_top1": 1.0,
+  "disease_top3": 1.0,
+  "weak_top1": 1.0,
+  "by_source": {
+   "arxiv": 1.0,
+   "podcast": 1.0,
+   "youtube": 1.0,
+   "zenodo": 1.0
+  },
+  "median_top_p": {
+   "disease": 0.9807663704246685,
+   "weak": 0.8828822777270622,
+   "none": 0.5187602959577452
+  },
+  "none_below_0.5": 0.4444444444444444,
+  "disease_below_0.5": 0.04878048780487805,
+  "none_topics": [
+   [
+    "general_cancer",
+    0.46796036621724013
+   ],
+   [
+    "general_neurology",
+    0.5187602959577452
+   ],
+   [
+    "stroke",
+    0.6242098537057413
+   ],
+   [
+    "lung_cancer",
+    0.452562919323438
+   ],
+   [
+    "general_neurology",
+    0.6703067435117648
+   ],
+   [
+    "general_medicine",
+    0.6540760651891684
+   ],
+   [
+    "general_pediatrics",
+    0.7289226879557398
+   ],
+   [
+    "general_medicine",
+    0.2610201755443794
+   ],
+   [
+    "general_mental_health",
+    0.47011193218759567
+   ]
+  ],
+  "tokens_per_doc": 1338.16,
+  "docs_per_s": 25.449826381121586,
+  "errors": 0,
+  "misses": []
+ },
+ "gemini-single": {
+  "disease_top1": 1.0,
+  "disease_top3": 1.0,
+  "weak_top1": 1.0,
+  "by_source": {
+   "arxiv": 1.0,
+   "podcast": 1.0,
+   "youtube": 1.0,
+   "zenodo": 1.0
+  },
+  "median_top_p": {
+   "disease": 0.98296203766992,
+   "weak": 0.9603103721257823,
+   "none": 0.5356695923737691
+  },
+  "none_below_0.5": 0.2222222222222222,
+  "disease_below_0.5": 0.036585365853658534,
+  "none_topics": [
+   [
+    "general_cancer",
+    0.42603788950689664
+   ],
+   [
+    "dementia",
+    0.5198891759064379
+   ],
+   [
+    "general_medicine",
+    0.6202174499191622
+   ],
+   [
+    "lung_cancer",
+    0.5356695923737691
+   ],
+   [
+    "general_neurology",
+    0.6369548207064313
+   ],
+   [
+    "general_medicine",
+    0.5095416464475399
+   ],
+   [
+    "general_pediatrics",
+    0.7711631281406668
+   ],
+   [
+    "general_medicine",
+    0.2500543789348907
+   ],
+   [
+    "general_mental_health",
+    0.6424933118987683
+   ]
+  ],
+  "tokens_per_doc": 3583.16,
+  "docs_per_s": 25.20583343195769,
+  "errors": 0,
+  "misses": []
+ },
+ "gemini-twostep": {
+  "disease_top1": 1.0,
+  "disease_top3": 1.0,
+  "weak_top1": 1.0,
+  "by_source": {
+   "arxiv": 1.0,
+   "podcast": 1.0,
+   "youtube": 1.0,
+   "zenodo": 1.0
+  },
+  "median_top_p": {
+   "disease": 0.9812231239129856,
+   "weak": 0.9913713806097562,
+   "none": 0.7456740163942048
+  },
+  "none_below_0.5": 0.1111111111111111,
+  "disease_below_0.5": 0.024390243902439025,
+  "none_topics": [
+   [
+    "general_cancer",
+    0.5902287114740238
+   ],
+   [
+    "general_neurology",
+    0.7456740163942048
+   ],
+   [
+    "stroke",
+    0.5141959159747097
+   ],
+   [
+    "lung_cancer",
+    0.3178524049036468
+   ],
+   [
+    "general_neurology",
+    0.8321731013981711
+   ],
+   [
+    "general_medicine",
+    1.0
+   ],
+   [
+    "general_pediatrics",
+    0.6135169862568737
+   ],
+   [
+    "general_medicine",
+    1.0
+   ],
+   [
+    "general_mental_health",
+    0.8821332021754296
+   ]
+  ],
+  "tokens_per_doc": 2044.66,
+  "docs_per_s": 13.560342622979526,
+  "errors": 0,
+  "misses": []
+ },
+ "jev-short-none": {
+  "disease_top1": 1.0,
+  "disease_top3": 1.0,
+  "weak_top1": 0.8888888888888888,
+  "by_source": {
+   "arxiv": 1.0,
+   "podcast": 1.0,
+   "youtube": 1.0,
+   "zenodo": 1.0
+  },
+  "median_top_p": {
+   "disease": 1.0,
+   "weak": 0.99,
+   "none": 0.85
+  },
+  "none_below_0.5": 0.0,
+  "disease_below_0.5": 0.024390243902439025,
+  "none_topics": [
+   [
+    "none",
+    0.71
+   ],
+   [
+    "dementia",
+    0.89
+   ],
+   [
+    "stroke",
+    0.83
+   ],
+   [
+    "lung_cancer",
+    0.74
+   ],
+   [
+    "none",
+    0.6
+   ],
+   [
+    "none",
+    0.9
+   ],
+   [
+    "none",
+    0.85
+   ],
+   [
+    "none",
+    1.0
+   ],
+   [
+    "none",
+    0.94
+   ]
+  ],
+  "tokens_per_doc": 2693.68,
+  "docs_per_s": 42.33232390420501,
+  "errors": 0,
+  "misses": [
+   [
+    "The Future of Child Neurology Residency Training - Part 1",
+    "none",
+    0.97,
+    [
+     "general_neurology",
+     "general_pediatrics"
+    ]
+   ]
+  ]
+ },
+ "jev-short": {
+  "disease_top1": 1.0,
+  "disease_top3": 1.0,
+  "weak_top1": 1.0,
+  "by_source": {
+   "arxiv": 1.0,
+   "podcast": 1.0,
+   "youtube": 1.0,
+   "zenodo": 1.0
+  },
+  "median_top_p": {
+   "disease": 1.0,
+   "weak": 1.0,
+   "none": 0.59
+  },
+  "none_below_0.5": 0.0,
+  "disease_below_0.5": 0.012195121951219513,
+  "none_topics": [
+   [
+    "general_cancer",
+    0.59
+   ],
+   [
+    "dementia",
+    0.96
+   ],
+   [
+    "stroke",
+    0.94
+   ],
+   [
+    "lung_cancer",
+    0.92
+   ],
+   [
+    "general_neurology",
+    0.55
+   ],
+   [
+    "general_medicine",
+    0.53
+   ],
+   [
+    "general_pediatrics",
+    0.94
+   ],
+   [
+    "general_medicine",
+    0.59
+   ],
+   [
+    "general_mental_health",
+    0.59
+   ]
+  ],
+  "tokens_per_doc": 2670.68,
+  "docs_per_s": 39.34027380526991,
+  "errors": 0,
+  "misses": []
+ },
+ "jev-single": {
+  "disease_top1": 1.0,
+  "disease_top3": 1.0,
+  "weak_top1": 1.0,
+  "by_source": {
+   "arxiv": 1.0,
+   "podcast": 1.0,
+   "youtube": 1.0,
+   "zenodo": 1.0
+  },
+  "median_top_p": {
+   "disease": 1.0,
+   "weak": 1.0,
+   "none": 0.86
+  },
+  "none_below_0.5": 0.1111111111111111,
+  "disease_below_0.5": 0.012195121951219513,
+  "none_topics": [
+   [
+    "general_cancer",
+    0.38
+   ],
+   [
+    "dementia",
+    0.93
+   ],
+   [
+    "stroke",
+    0.94
+   ],
+   [
+    "lung_cancer",
+    0.93
+   ],
+   [
+    "general_neurology",
+    0.69
+   ],
+   [
+    "general_medicine",
+    0.6
+   ],
+   [
+    "general_pediatrics",
+    0.89
+   ],
+   [
+    "general_medicine",
+    0.81
+   ],
+   [
+    "general_mental_health",
+    0.86
+   ]
+  ],
+  "tokens_per_doc": 5459.68,
+  "docs_per_s": 37.23606431106447,
+  "errors": 0,
+  "misses": []
+ },
+ "jev-twostep": {
+  "disease_top1": 1.0,
+  "disease_top3": 1.0,
+  "weak_top1": 0.8888888888888888,
+  "by_source": {
+   "arxiv": 1.0,
+   "podcast": 1.0,
+   "youtube": 1.0,
+   "zenodo": 1.0
+  },
+  "median_top_p": {
+   "disease": 1.0,
+   "weak": 1.0,
+   "none": 0.92
+  },
+  "none_below_0.5": 0.0,
+  "disease_below_0.5": 0.012195121951219513,
+  "none_topics": [
+   [
+    "general_medicine",
+    0.65
+   ],
+   [
+    "dementia",
+    0.75
+   ],
+   [
+    "stroke",
+    0.87
+   ],
+   [
+    "lung_cancer",
+    0.93
+   ],
+   [
+    "general_neurology",
+    0.92
+   ],
+   [
+    "general_medicine",
+    1.0
+   ],
+   [
+    "general_pediatrics",
+    1.0
+   ],
+   [
+    "general_medicine",
+    1.0
+   ],
+   [
+    "general_mental_health",
+    0.74
+   ]
+  ],
+  "tokens_per_doc": 2960.68,
+  "docs_per_s": 21.734209294783405,
+  "errors": 0,
+  "misses": [
+   [
+    "Femtomolar and Sub-Femtomolar Cooperative Inhibition of Mutational Esc",
+    "general_medicine",
+    0.48,
+    [
+     "general_cancer",
+     "dementia",
+     "general_infectious_diseases",
+     "general_neurology"
+    ]
+   ]
+  ]
+ },
+ "kev-9b-short-none": {
+  "disease_top1": 0.9878048780487805,
+  "disease_top3": 1.0,
+  "weak_top1": 1.0,
+  "by_source": {
+   "arxiv": 1.0,
+   "podcast": 1.0,
+   "youtube": 1.0,
+   "zenodo": 0.9545454545454546
+  },
+  "median_top_p": {
+   "disease": 0.8149,
+   "weak": 0.6962,
+   "none": 0.3656
+  },
+  "none_below_0.5": 0.6666666666666666,
+  "disease_below_0.5": 0.2073170731707317,
+  "none_topics": [
+   [
+    "pneumonia",
+    0.1734
+   ],
+   [
+    "dementia",
+    0.3656
+   ],
+   [
+    "stroke",
+    0.6575
+   ],
+   [
+    "lung_cancer",
+    0.72
+   ],
+   [
+    "stroke",
+    0.3998
+   ],
+   [
+    "none",
+    0.1882
+   ],
+   [
+    "general_pediatrics",
+    0.2716
+   ],
+   [
+    "none",
+    0.8487
+   ],
+   [
+    "none",
+    0.3167
+   ]
+  ],
+  "tokens_per_doc": 1305.39,
+  "docs_per_s": 12.254948900597588,
+  "errors": 0,
+  "misses": [
+   [
+    "Anaesthetic Management in a Patient with Fontan Circulation Posted for",
+    "none",
+    0.18,
+    [
+     "general_cardiology"
+    ]
+   ]
+  ]
+ },
+ "kev-9b-short": {
+  "disease_top1": 1.0,
+  "disease_top3": 1.0,
+  "weak_top1": 1.0,
+  "by_source": {
+   "arxiv": 1.0,
+   "podcast": 1.0,
+   "youtube": 1.0,
+   "zenodo": 1.0
+  },
+  "median_top_p": {
+   "disease": 0.80345,
+   "weak": 0.731,
+   "none": 0.3679
+  },
+  "none_below_0.5": 0.7777777777777778,
+  "disease_below_0.5": 0.1951219512195122,
+  "none_topics": [
+   [
+    "pneumonia",
+    0.2278
+   ],
+   [
+    "dementia",
+    0.3913
+   ],
+   [
+    "stroke",
+    0.7849
+   ],
+   [
+    "lung_cancer",
+    0.7964
+   ],
+   [
+    "stroke",
+    0.4405
+   ],
+   [
+    "general_infectious_diseases",
+    0.1365
+   ],
+   [
+    "general_pediatrics",
+    0.3679
+   ],
+   [
+    "general_endocrinology",
+    0.0301
+   ],
+   [
+    "general_mental_health",
+    0.2728
+   ]
+  ],
+  "tokens_per_doc": 1289.39,
+  "docs_per_s": 12.166375892464137,
+  "errors": 0,
+  "misses": []
+ },
+ "kev-9b-single": {
+  "disease_top1": 0.9878048780487805,
+  "disease_top3": 1.0,
+  "weak_top1": 1.0,
+  "by_source": {
+   "arxiv": 1.0,
+   "podcast": 0.9545454545454546,
+   "youtube": 1.0,
+   "zenodo": 1.0
+  },
+  "median_top_p": {
+   "disease": 0.84165,
+   "weak": 0.7725,
+   "none": 0.4301
+  },
+  "none_below_0.5": 0.7777777777777778,
+  "disease_below_0.5": 0.18292682926829268,
+  "none_topics": [
+   [
+    "pneumonia",
+    0.172
+   ],
+   [
+    "dementia",
+    0.3803
+   ],
+   [
+    "stroke",
+    0.66
+   ],
+   [
+    "lung_cancer",
+    0.8382
+   ],
+   [
+    "stroke",
+    0.4756
+   ],
+   [
+    "general_infectious_diseases",
+    0.2151
+   ],
+   [
+    "general_pediatrics",
+    0.4301
+   ],
+   [
+    "insomnia",
+    0.0285
+   ],
+   [
+    "general_mental_health",
+    0.4381
+   ]
+  ],
+  "tokens_per_doc": 3901.39,
+  "docs_per_s": 4.786765177435457,
+  "errors": 0,
+  "misses": [
+   [
+    "Circulation March 25, 2025 Issue",
+    "coronary_artery_disease",
+    0.29,
+    [
+     "general_cardiology",
+     "substance_use_disorders"
+    ]
+   ]
+  ]
+ },
+ "kev-9b-twostep": {
+  "disease_top1": 0.9878048780487805,
+  "disease_top3": 0.9878048780487805,
+  "weak_top1": 1.0,
+  "by_source": {
+   "arxiv": 1.0,
+   "podcast": 1.0,
+   "youtube": 1.0,
+   "zenodo": 0.9545454545454546
+  },
+  "median_top_p": {
+   "disease": 0.93535,
+   "weak": 0.8276,
+   "none": 0.4052
+  },
+  "none_below_0.5": 0.5555555555555556,
+  "disease_below_0.5": 0.10975609756097561,
+  "none_topics": [
+   [
+    "general_cancer",
+    0.2205
+   ],
+   [
+    "dementia",
+    0.6102
+   ],
+   [
+    "stroke",
+    0.7871
+   ],
+   [
+    "lung_cancer",
+    0.9159
+   ],
+   [
+    "general_neurology",
+    0.3906
+   ],
+   [
+    "general_infectious_diseases",
+    0.3549
+   ],
+   [
+    "general_pediatrics",
+    0.6913
+   ],
+   [
+    "stroke",
+    0.0834
+   ],
+   [
+    "general_mental_health",
+    0.4052
+   ]
+  ],
+  "tokens_per_doc": 2150.61,
+  "docs_per_s": 7.293829914578889,
+  "errors": 0,
+  "misses": [
+   [
+    "Anaesthetic Management in a Patient with Fontan Circulation Posted for",
+    "general_medicine",
+    0.29,
+    [
+     "general_cardiology"
+    ]
+   ]
+  ]
+ },
+ "qwen4-short-none": {
+  "disease_top1": 0.9512195121951219,
+  "disease_top3": 0.975609756097561,
+  "weak_top1": 0.6666666666666666,
+  "by_source": {
+   "arxiv": 0.9333333333333333,
+   "podcast": 0.8636363636363636,
+   "youtube": 1.0,
+   "zenodo": 1.0
+  },
+  "median_top_p": {
+   "disease": 0.999950855308821,
+   "weak": 0.9962774916366155,
+   "none": 0.9977645181581554
+  },
+  "none_below_0.5": 0.0,
+  "disease_below_0.5": 0.036585365853658534,
+  "none_topics": [
+   [
+    "none",
+    0.9997860312526634
+   ],
+   [
+    "none",
+    0.9977645181581554
+   ],
+   [
+    "none",
+    0.7685079013596441
+   ],
+   [
+    "none",
+    0.9630689150510487
+   ],
+   [
+    "none",
+    0.9997973494963203
+   ],
+   [
+    "none",
+    0.9856604026705059
+   ],
+   [
+    "none",
+    0.9010259023789716
+   ],
+   [
+    "none",
+    0.9998053384092005
+   ],
+   [
+    "none",
+    0.9992406314535068
+   ]
+  ],
+  "tokens_per_doc": 1443.39,
+  "docs_per_s": 74.86744202934632,
+  "errors": 0,
+  "misses": [
+   [
+    "Evaluating Large Language Models on Historical Health Crisis Knowledge",
+    "none",
+    0.98,
+    [
+     "covid_19",
+     "general_infectious_diseases"
+    ]
+   ],
+   [
+    "In Dialogue: Icons of Family Therapy - Rama Rao Gogineni, MD, MFT",
+    "none",
+    1.0,
+    [
+     "general_mental_health"
+    ]
+   ],
+   [
+    "The Future of Child Neurology Residency Training - Part 1",
+    "none",
+    1.0,
+    [
+     "general_neurology",
+     "general_pediatrics"
+    ]
+   ],
+   [
+    "Effect of Colchicine on Left Atrial Mechanics in Rheumatic Heart Disea",
+    "hernia",
+    0.25,
+    [
+     "heart_valve_disease",
+     "general_cardiology"
+    ]
+   ],
+   [
+    "Interview with Fiona Fox, Chief Executive of Science Media Centre",
+    "none",
+    0.8,
+    [
+     "covid_19"
+    ]
+   ],
+   [
+    "Kadia Petricca and Joyce Kambugu on access to essential cancer medicin",
+    "colorectal_cancer",
+    0.63,
+    [
+     "general_cancer",
+     "general_pediatrics"
+    ]
+   ],
+   [
+    "Jordan Whatley - GI Issues in Children with Tracheostomy and Ventilato",
+    "cardiomyopathy",
+    0.38,
+    [
+     "general_gastroenterology",
+     "general_pediatrics",
+     "gerd"
+    ]
+   ]
+  ]
+ },
+ "qwen4-short": {
+  "disease_top1": 0.975609756097561,
+  "disease_top3": 1.0,
+  "weak_top1": 1.0,
+  "by_source": {
+   "arxiv": 1.0,
+   "podcast": 0.9545454545454546,
+   "youtube": 1.0,
+   "zenodo": 0.9545454545454546
+  },
+  "median_top_p": {
+   "disease": 0.9999824977516953,
+   "weak": 0.9990110411630001,
+   "none": 0.991268865536297
+  },
+  "none_below_0.5": 0.0,
+  "disease_below_0.5": 0.024390243902439025,
+  "none_topics": [
+   [
+    "general_cancer",
+    0.5865711929635308
+   ],
+   [
+    "general_neurology",
+    0.9341001159310846
+   ],
+   [
+    "stroke",
+    0.9999718189554645
+   ],
+   [
+    "general_cancer",
+    0.6352833951816376
+   ],
+   [
+    "general_neurology",
+    0.9994554820462714
+   ],
+   [
+    "general_infectious_diseases",
+    0.9767385331442058
+   ],
+   [
+    "general_pediatrics",
+    0.9999893447357937
+   ],
+   [
+    "general_medicine",
+    0.9999285931490054
+   ],
+   [
+    "general_mental_health",
+    0.991268865536297
+   ]
+  ],
+  "tokens_per_doc": 1425.39,
+  "docs_per_s": 78.69459244164662,
+  "errors": 0,
+  "misses": [
+   [
+    "Effect of Colchicine on Left Atrial Mechanics in Rheumatic Heart Disea",
+    "cardiomyopathy",
+    0.28,
+    [
+     "heart_valve_disease",
+     "general_cardiology"
+    ]
+   ],
+   [
+    "Antenatal intimate partner violence screening and postpartum trauma-re",
+    "pregnancy_complications",
+    0.85,
+    [
+     "ptsd",
+     "general_mental_health",
+     "general_womens_health"
+    ]
+   ]
+  ]
+ },
+ "qwen4-single": {
+  "disease_top1": 1.0,
+  "disease_top3": 1.0,
+  "weak_top1": 1.0,
+  "by_source": {
+   "arxiv": 1.0,
+   "podcast": 1.0,
+   "youtube": 1.0,
+   "zenodo": 1.0
+  },
+  "median_top_p": {
+   "disease": 0.999924790971427,
+   "weak": 0.9983483057783112,
+   "none": 0.991418464673165
+  },
+  "none_below_0.5": 0.0,
+  "disease_below_0.5": 0.012195121951219513,
+  "none_topics": [
+   [
+    "general_cancer",
+    0.5584999427707618
+   ],
+   [
+    "general_neurology",
+    0.6484310508658162
+   ],
+   [
+    "stroke",
+    0.991418464673165
+   ],
+   [
+    "general_cancer",
+    0.9953749037761171
+   ],
+   [
+    "general_neurology",
+    0.9950366923883365
+   ],
+   [
+    "general_medicine",
+    0.8647720615833362
+   ],
+   [
+    "general_pediatrics",
+    0.9999743029840509
+   ],
+   [
+    "general_medicine",
+    0.9996945654705525
+   ],
+   [
+    "general_mental_health",
+    0.9363226739514579
+   ]
+  ],
+  "tokens_per_doc": 4233.39,
+  "docs_per_s": 27.61517743478004,
+  "errors": 0,
+  "misses": []
+ },
+ "qwen4-twostep": {
+  "disease_top1": 0.9512195121951219,
+  "disease_top3": 0.9878048780487805,
+  "weak_top1": 0.7777777777777778,
+  "by_source": {
+   "arxiv": 0.9333333333333333,
+   "podcast": 1.0,
+   "youtube": 1.0,
+   "zenodo": 0.8636363636363636
+  },
+  "median_top_p": {
+   "disease": 0.9999550804559877,
+   "weak": 0.9999964278537252,
+   "none": 1.0
+  },
+  "none_below_0.5": 0.0,
+  "disease_below_0.5": 0.0,
+  "none_topics": [
+   [
+    "general_medicine",
+    1.0
+   ],
+   [
+    "general_neurology",
+    0.9220734284940485
+   ],
+   [
+    "general_medicine",
+    1.0
+   ],
+   [
+    "general_medicine",
+    1.0
+   ],
+   [
+    "general_neurology",
+    0.9988675670886761
+   ],
+   [
+    "general_medicine",
+    1.0
+   ],
+   [
+    "general_pediatrics",
+    0.9996970655077829
+   ],
+   [
+    "general_medicine",
+    1.0
+   ],
+   [
+    "general_mental_health",
+    0.5127302226726376
+   ]
+  ],
+  "tokens_per_doc": 2044.74,
+  "docs_per_s": 17.23163843728935,
+  "errors": 0,
+  "misses": [
+   [
+    "The Brain Tumor Segmentation in Pediatrics (BraTS-PEDs) Challenge: Foc",
+    "general_pediatrics",
+    1.0,
+    [
+     "brain_tumor"
+    ]
+   ],
+   [
+    "The Future of Child Neurology Residency Training - Part 1",
+    "general_medicine",
+    0.59,
+    [
+     "general_neurology",
+     "general_pediatrics"
+    ]
+   ],
+   [
+    "Sensibilidade ao gl\u00faten e tireoidite de Hashimoto: uma intera\u00e7\u00e3o vi\u00e1ve",
+    "general_gastroenterology",
+    0.65,
+    [
+     "thyroid_disease",
+     "celiac_disease"
+    ]
+   ],
+   [
+    "A Rare Case of Chylous Ascites: A Case Report",
+    "diverticular_disease",
+    0.53,
+    [
+     "general_gastroenterology",
+     "general_medicine",
+     "tuberculosis"
+    ]
+   ],
+   [
+    "Femtomolar and Sub-Femtomolar Cooperative Inhibition of Mutational Esc",
+    "general_medicine",
+    1.0,
+    [
+     "general_cancer",
+     "dementia",
+     "general_infectious_diseases",
+     "general_neurology"
+    ]
+   ],
+   [
+    "Antenatal intimate partner violence screening and postpartum trauma-re",
+    "pregnancy_complications",
+    0.62,
+    [
+     "ptsd",
+     "general_mental_health",
+     "general_womens_health"
+    ]
+   ]
+  ]
+ }
+}

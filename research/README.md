@@ -10,6 +10,7 @@ The team's internal investigations: methods, experiments, measured results and o
 | Semantic explainability | [Architecture, methods and evaluation](semantic-explainability.md) |
 | Additional matching approaches | [Retrieval, rank fusion and local decision models](additional-matching-approaches.md) (#37), [reranking graph and keyword](graph-keyword-reranking.md) (#116) |
 | Document pre-filter | [Rules and classifier, not adopted](document-prefilter.md) (#92) |
+| Document classes | [Decision models that sort documents into the crawl topics](document-classes.md) (#133) |
 | Data sources | [Coverage and proposals](sources/README.md); API research per source: [PubMed](sources/pubmed.md), [PMC](sources/pmc.md), [OpenAlex](sources/openalex.md), [arXiv](sources/arxiv.md), [Zenodo](sources/zenodo.md), [YouTube](sources/youtube.md), [podcasts](sources/podcasts.md) |
 | Crawler choice | [Crawler evaluation](../Deliverables/sprint-02/crawler-evaluation.md) (sprint 2 deliverable) |
 | Reuse of the SS26 code | [Plan](ss26-reuse.md) |
