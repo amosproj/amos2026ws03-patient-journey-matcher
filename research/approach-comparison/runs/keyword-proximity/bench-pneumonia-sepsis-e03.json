@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:16550155",
+      "title": "[Non-infective treatments for septic shock]"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:15086042",
+      "title": "Atypical pathogens and challenges in community-acquired pneumonia"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:28940011",
+      "title": "Guidelines for the diagnosis and management of critical illness-related corticosteroid insufficiency (CIRCI) in critically ill patients (Part I): Society of Critical Care Medicine (SCCM) and European Society of Intensive Care Medicine (ESICM) 2017"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:28169944",
+      "title": "Increased Time to Initial Antimicrobial Administration Is Associated With Progression to Septic Shock in Severe Sepsis Patients"
+    },
+    {
+      "rank": 5,
+      "source_id": "zenodo:14599349",
+      "title": "To Study the Microbiological Profile and Antibiotic Sensitivity Patterns in Neonatal Sepsis in a Tertiary Care Hospital"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:22408203",
+      "title": "Severity assessment of healthcare-associated pneumonia and pneumonia in immunosuppression"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:31677537",
+      "title": "Early Use of Norepinephrine Improves Survival in Septic Shock: Earlier than Early"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:40705318",
+      "title": "Diverticulitis: A Review"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:20595152",
+      "title": "Factors associated with inflammatory cytokine patterns in community-acquired pneumonia"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:14665508",
+      "title": "The effect of vasopressin on gastric perfusion in catecholamine-dependent patients in septic shock"
+    }
+  ]
+}

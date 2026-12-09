@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:39828108",
+      "title": "Sacubitril-valsartan in Cancer therapy-induced heart failure: A systematic review and meta-analysis of functional and hemodynamic parameters"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:34579775",
+      "title": "Rationale and design of the PRevention of cArdiac Dysfunction during Adjuvant breast cancer therapy (PRADA II) trial: a randomized, placebo-controlled, multicenter trial"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:17950147",
+      "title": "Intravenous iron reduces NT-pro-brain natriuretic peptide in anemic patients with chronic heart failure and renal insufficiency"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:43071574",
+      "title": "Cardiorenal-Anaemia-Iron Deficiency Syndrome (CRAIDS) and the Progression of Cardiomyopathy With Mild or Without Heart Failure"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:30051186",
+      "title": "Iron deficiency in patients with heart failure with preserved ejection fraction and its association with reduced exercise capacity, muscle strength and quality of life"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:25410653",
+      "title": "Protective effects of spironolactone against anthracycline-induced cardiomyopathy"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:38039515",
+      "title": "Preventing broken hearts in women with breast cancer: a concise review on chemotherapy-mediated cardiotoxicity"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:34436523",
+      "title": "Cardioprotective Strategy for Patients With Nonmetastatic Breast Cancer Who Are Receiving an Anthracycline-Based Chemotherapy: A Randomized Clinical Trial"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:33766629",
+      "title": "Combination pharmacotherapies for cardiac reverse remodeling in heart failure patients with reduced ejection fraction: A systematic review and network meta-analysis of randomized clinical trials"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:29876677",
+      "title": "Cardiac Toxicity from Breast Cancer Treatment: Can We Avoid This?"
+    }
+  ]
+}

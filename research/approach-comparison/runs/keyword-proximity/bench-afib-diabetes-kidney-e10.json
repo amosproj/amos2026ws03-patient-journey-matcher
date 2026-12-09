@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:24948511",
+      "title": "Comparison of empagliflozin and glimepiride as add-on to metformin in patients with type 2 diabetes: a 104-week randomised, active-controlled, double-blind, phase 3 trial"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:27493136",
+      "title": "Initial Combination of Empagliflozin and Metformin in Patients With Type 2 Diabetes"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:30866088",
+      "title": "Effects of empagliflozin on metabolic parameters in polycystic ovary syndrome: A randomized controlled study"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:41417560",
+      "title": "Efficacy and safety of combining empagliflozin in people with type 2 diabetes mellitus uncontrolled with metformin and sitagliptin: A randomised, double-blind, multicentre, therapeutic confirmatory phase 3 clinical trial"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:26324220",
+      "title": "Empagliflozin as add-on to metformin plus sulphonylurea in patients with type 2 diabetes"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:27762093",
+      "title": "Linagliptin as add-on to empagliflozin and metformin in patients with type 2 diabetes: Two 24-week randomized, double-blind, double-dummy, parallel-group trials"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:24186878",
+      "title": "Long-term safety and efficacy of empagliflozin, sitagliptin, and metformin: an active-controlled, parallel-group, randomized, 78-week open-label extension study in patients with type 2 diabetes"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:23906374",
+      "title": "Efficacy and safety of empagliflozin, a sodium glucose cotransporter 2 (SGLT2) inhibitor, as add-on to metformin in type 2 diabetes with mild hyperglycaemia"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:23963895",
+      "title": "Empagliflozin as add-on to metformin plus sulfonylurea in patients with type 2 diabetes: a 24-week, randomized, double-blind, placebo-controlled trial"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:33084149",
+      "title": "Empagliflozin treatment effects across categories of baseline HbA1c, body weight and blood pressure as an add-on to metformin in patients with type 2 diabetes"
+    }
+  ]
+}

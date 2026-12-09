@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:28753811",
+      "title": "Risk of Upgrading and Upstaging Among 10 000 Patients with Gleason 3+4 Favorable Intermediate-risk Prostate Cancer"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:39710841",
+      "title": "[Clinical Study of Lymph Node Dissection in Robot-Assisted Radical Prostatectomy for High-Risk Prostate Cancer]"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:37248105",
+      "title": "Mid-term oncologic outcomes of radical prostatectomy in lymph node metastatic prostate cancer patients"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:39051893",
+      "title": "Ga68-PSMA PET for lymph node staging in intermediate and high-risk prostate cancer patients undergoing robotic assisted radical prostatectomy"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:21851536",
+      "title": "Analysis of regional lymph nodes in periprostatic fat following robot-assisted radical prostatectomy"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:16632187",
+      "title": "Is pelvic lymph node dissection necessary in patients with a serum PSA<10ng/ml undergoing radical prostatectomy for prostate cancer?"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:33423938",
+      "title": "A novel nomogram predicting lymph node invasion among patients with prostate cancer: The importance of extracapsular extension at multiparametric magnetic resonance imaging"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:42214858",
+      "title": "ISUP 2 prostate cancer with suspicion of extraprostatic extension on MRI: Prostatectomy results and oncologic outcomes"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:41076397",
+      "title": "Optimizing Unilateral Pelvic Lymph Node Dissection in the PSMA Era: Balancing Oncological Safety, Contralateral Involvement Risk, and Overtreatment in Prostate Cancer: A Multicenter Study of the Turkish Urooncology Association"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:20825403",
+      "title": "Comparison of lymph node yield in robot-assisted laparoscopic prostatectomy with that in open radical retropubic prostatectomy"
+    }
+  ]
+}

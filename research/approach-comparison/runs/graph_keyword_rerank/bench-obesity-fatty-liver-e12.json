@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:38908791",
+      "title": "Prevalence of obstructive sleep apnea in obese patients candidates for bariatric surgery and predictive questionnaires"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:25903074",
+      "title": "Utility of the STOP-BANG components to identify sleep apnea using home respiratory polygraphy"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:38813830",
+      "title": "Role of lifestyle and glucagon-like peptide-1 receptor agonists for weight loss in obesity, type 2 diabetes and steatotic liver diseases"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:20596790",
+      "title": "Does surgically induced weight loss improve daytime sleepiness?"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:35832567",
+      "title": "Once-Weekly Semaglutide for Weight Management: A Clinical Review"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:33055387",
+      "title": "Change of respiratory functions, the STOP-Bang questionnaire, and Epworth sleepiness scale after bariatric surgery"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:41066034",
+      "title": "Oral semaglutide for weight loss and liver fibrosis in overweight and obesity: A randomized controlled trial"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:38923272",
+      "title": "Efficacy and safety of once-weekly subcutaneous semaglutide on weight loss in patients with overweight or obesity without diabetes mellitus-A systematic review and meta-analysis of randomized controlled trials"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:22236411",
+      "title": "Effects of glucagon-like peptide-1 receptor agonists on weight loss: systematic review and meta-analyses of randomised controlled trials"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:39955702",
+      "title": "Effect of semaglutide with obesity or overweight individuals without diabetes: an Umbrella review of systematic reviews"
+    }
+  ]
+}

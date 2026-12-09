@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:27995906",
+      "title": "ACG Clinical Guideline: Evaluation of Abnormal Liver Chemistries"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:26707029",
+      "title": "Liver function tests in patients with acute heart failure and associated outcomes: insights from ASCEND-HF"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:17362303",
+      "title": "Liver dysfunction in patients with acute pulmonary embolism"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:22071641",
+      "title": "Role of liver function enzymes in diagnosis of choledocholithiasis in biliary colic patients"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:16461840",
+      "title": "Renal function as a predictor of outcome in a broad spectrum of patients with heart failure"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:15571585",
+      "title": "Prophylactic lamivudine administration prevents exacerbation of liver damage in HBe antigen positive patients with hepatocellular carcinoma undergoing transhepatic arterial infusion chemotherapy"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:8465712",
+      "title": "Alcoholic hepatitis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:20531349",
+      "title": "Obese boys at increased risk for nonalcoholic liver disease: evaluation of 16,390 overweight or obese children and adolescents"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:19844213",
+      "title": "Morbid obesity exposes the association between PNPLA3 I148M (rs738409) and indices of hepatic injury in individuals of European descent"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:24939964",
+      "title": "Utilization of baclofen in maintenance of alcohol abstinence in patients with alcohol dependence and alcoholic hepatitis with or without cirrhosis"
+    }
+  ]
+}

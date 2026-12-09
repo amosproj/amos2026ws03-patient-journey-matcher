@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:7723155",
+      "title": "Endarterectomy for asymptomatic carotid artery stenosis. Executive Committee for the Asymptomatic Carotid Atherosclerosis Study"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:31847750",
+      "title": "Nationwide Trends in Carotid Endarterectomy and Carotid Artery Stenting in the Post-CREST Era"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:43085635",
+      "title": "Efficacy and safety of variable perioperative antiplatelet regimens in patients undergoing carotid endarterectomy"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:35772895",
+      "title": "Monitoring in carotid endarterectomy"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:20505173",
+      "title": "Stenting versus endarterectomy for treatment of carotid-artery stenosis"
+    },
+    {
+      "rank": 6,
+      "source_id": "zenodo:4063814",
+      "title": "Three-year outcomes after carotid artery revascularization: Gender-related differences"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:33871697",
+      "title": "How I do it: endarterectomy for carotid web"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:20189239",
+      "title": "Carotid artery stenting compared with endarterectomy in patients with symptomatic carotid stenosis (International Carotid Stenting Study): an interim analysis of a randomised controlled trial"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:43062745",
+      "title": "Compared strategies of carotid revascularization periprocedural risks and long-term outcomes: a systematic review and meta-analysis of randomized trials of stenting versus endarterectomy"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:29571754",
+      "title": "Carotid Intraplaque Hemorrhage in Patients with Embolic Stroke of Undetermined Source"
+    }
+  ]
+}
