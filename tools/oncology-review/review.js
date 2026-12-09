@@ -5,6 +5,8 @@ let storageBlocked = false;
 let saveMessage = 'Noch keine Eingaben. Änderungen werden automatisch gespeichert.';
 let importCandidate = null;
 let toastTimer;
+const expandedRankings = new Set();
+const canReviewReferences = (c) => Boolean(review.cases[c.id].preference || review.cases[c.id].comparisonSkipped);
 try {
   const saved = localStorage.getItem(storageKey);
   if (saved) { review = validateReview(JSON.parse(saved), DATA); saveMessage = 'Vorhandener Bearbeitungsstand geladen.'; }
@@ -38,7 +40,7 @@ function updateStatus() {
   const progress = completion(review, DATA);
   document.querySelectorAll('[data-save-status]').forEach((el) => { el.textContent = saveMessage; el.classList.toggle('error', storageBlocked); });
   document.querySelectorAll('[data-progress]').forEach((el) => { el.max = progress.total; el.value = progress.answered; });
-  document.querySelectorAll('[data-progress-label]').forEach((el) => el.textContent = `${progress.answered} von ${progress.total} Bewertungen / Entscheidungen`);
+  document.querySelectorAll('[data-progress-label]').forEach((el) => el.textContent = `${progress.answered} von ${progress.total} Paper bewertet`);
   for (const c of DATA.cases) document.querySelectorAll(`[data-case-progress="${c.id}"]`).forEach((el) => { const p = progress.perCase[c.id]; el.textContent = `${p.answered} / ${p.total} bearbeitet`; });
 }
 function navButton(page, number, title, sub) {
@@ -47,10 +49,10 @@ function navButton(page, number, title, sub) {
 function toolsMarkup() { return '<button data-action="export">JSON exportieren</button><button data-action="import">JSON importieren</button><button data-action="print">PDF / Drucken</button>'; }
 function render(focus = false) {
   const c = currentCase();
-  if (c && review.view.tab === 'reference' && !review.cases[c.id].preference) review.view.tab = 'compare';
+  if (c && review.view.tab === 'reference' && !canReviewReferences(c)) review.view.tab = 'compare';
   app.innerHTML = `<header class="header"><div class="brand"><div class="brand-mark" aria-hidden="true">+</div><div><strong>Onkologische Relevanzprüfung</strong><span>Patient Journeys & Literatur · AIlixir</span></div></div><span class="draft">Erster Entwurf</span></header>
     <div class="layout"><aside class="sidebar" aria-label="Fragebogen-Navigation"><div><div class="eyebrow">Ihr Review</div><nav aria-label="Fälle">${navButton('intro', '•', 'Einführung', 'Ablauf & Bewertungsskala')}${navButton('prostate', '1', 'Prostatakarzinom', '')}${navButton('lung', '2', 'Lunge / COPD', '')}${navButton('finish', '✓', 'Abschluss', 'Prüfen & exportieren')}</nav></div>
-    <div class="sidebar-progress"><div class="small muted" data-progress-label></div><progress data-progress aria-label="Bearbeitungsfortschritt"></progress><p class="small muted">„Nicht beurteilbar“ zählt als bearbeitet. Kommentare sind optional.</p></div>
+    <div class="sidebar-progress"><div class="small muted" data-progress-label></div><progress data-progress aria-label="Bearbeitungsfortschritt"></progress><p class="small muted">„Nicht beurteilbar“ zählt als bearbeitet. Gruppenvergleich, Rangfolgen und Kommentare sind optional.</p></div>
     <div class="save-box"><div data-save-status class="save-status" role="status" aria-live="polite"></div>${toolsMarkup()}<p class="small muted">Keine Übertragung. JSON dient als Sicherung und zum Fortsetzen auf einem anderen Gerät.</p></div></aside>
     <main class="main" id="content" tabindex="-1"><div class="topline"><span class="eyebrow">Klinische Begutachtung</span><span class="local-label">Synthetische Fälle · Benchmark v1</span><div class="mobile-tools">${toolsMarkup()}</div></div><p class="mobile-save small muted" data-save-status role="status" aria-live="polite"></p>
     <div class="draft-note"><strong>Entwurf zur Abstimmung.</strong> Paper-Zusammenfassungen und Volltexte werden noch ergänzt. Aktuell stehen Titel, IDs und PubMed-Links zur Verfügung.</div>
@@ -64,22 +66,26 @@ function scaleMarkup() {
   return `<div class="scale">${descriptions.map((d, i) => `<div class="scale-item scale-${i}"><span class="scale-number">${i}</span><strong>${gradeLabels[i]}</strong><p>${d}</p></div>`).join('')}</div><p class="small muted"><strong>Nicht beurteilbar:</strong> Nutzen Sie diese Option, wenn Angaben oder Textgrundlage für ein Urteil nicht ausreichen. Die Skala bewertet die medizinische Passung; sie verlangt keine bestimmte Rangfolge zwischen gleich passenden Papern.</p>`;
 }
 function intro() {
-  return `<section class="hero"><div class="eyebrow">Zwei Fälle. Ihre medizinische Einschätzung.</div><h1>Welche Literatur hilft<br>diesem Patienten weiter?</h1><p class="lead">Bitte beurteilen Sie, ob ein Paper angesichts der medizinischen Vorgeschichte sinnvoll angezeigt werden sollte: zum besseren Verständnis der eigenen Situation oder als relevante Forschung zu neuen Behandlungsansätzen.</p><div class="hero-facts"><span class="tag">2 onkologische Fälle</span><span class="tag">4 Ergebnisse je Gruppe</span><span class="tag">Verblindeter Vergleich</span><span class="tag">Jederzeit unterbrechbar</span></div></section>
-    <div class="panel"><h2>So gehen Sie vor</h2><div class="steps"><div class="step"><span class="step-number">PATIENTENSTAND</span><h3>Verlauf verstehen</h3><p class="small">Kurzprofil und farbige Zeitleiste lesen. Originalangaben lassen sich je Ereignis aufklappen.</p></div><div class="step"><span class="step-number">ERGEBNISSE A / B</span><h3>Paper bewerten & ordnen</h3><p class="small">Je Gruppe vier Ergebnisse beurteilen, eine eigene Reihenfolge festlegen und die bevorzugte Gruppe wählen.</p></div><div class="step"><span class="step-number">REFERENZPRÜFUNG</span><h3>Bewertungsgrundlage prüfen</h3><p class="small">Anschließend zusätzliche Referenz-Paper ohne vorgegebene Rangfolge prüfen und fehlende Themen benennen.</p></div></div><p class="callout">Taucht ein Paper mehrfach für denselben Patienten auf, wird Ihre Bewertung übernommen. Bewertungen für die zwei Patienten bleiben voneinander unabhängig.</p></div>
+  return `<section class="hero"><div class="eyebrow">Zwei Fälle. Ihre medizinische Einschätzung.</div><h1>Welche Literatur hilft<br>diesem Patienten weiter?</h1><p class="lead">Bitte beurteilen Sie, ob ein Paper angesichts der medizinischen Vorgeschichte sinnvoll angezeigt werden sollte: zum besseren Verständnis der eigenen Situation oder als relevante Forschung zu neuen Behandlungsansätzen.</p></section>
+    <div class="panel"><h2>Was bedeutet „Gruppe A“ oder „Gruppe B“?</h2><p>Eine Gruppe enthält die vier bestplatzierten Paper eines Matching-Ansatzes für denselben Patienten und Stichtag. Gruppe A und Gruppe B stammen von zwei unterschiedlichen Ansätzen. Welcher Ansatz dahintersteht, bleibt verborgen, damit Sie die Ergebnisse unvoreingenommen bewerten können.</p><p class="small muted">Die Buchstaben können zwischen den Patienten unterschiedlich zugeordnet sein. Beide Gruppen können dasselbe Paper enthalten; dafür ist nur eine Bewertung pro Patient nötig.</p></div>
+    <div class="panel"><h2>So gehen Sie vor</h2><div class="steps"><div class="step"><span class="step-number">PATIENTENSTAND</span><h3>Verlauf verstehen</h3><p class="small">Kurzprofil und farbige Zeitleiste lesen. Originalangaben lassen sich je Ereignis aufklappen.</p></div><div class="step"><span class="step-number">ERGEBNISSE A / B</span><h3>Paper bewerten</h3><p class="small">Je Gruppe vier Ergebnisse beurteilen. Optional können Sie eine Gesamtpräferenz angeben und die Paper per Drag-and-drop ordnen.</p></div><div class="step"><span class="step-number">REFERENZPRÜFUNG</span><h3>Bewertungsgrundlage prüfen</h3><p class="small">Anschließend zusätzliche Referenz-Paper ohne vorgegebene Rangfolge prüfen und fehlende Themen benennen.</p></div></div><p class="callout">Taucht ein Paper mehrfach für denselben Patienten auf, wird Ihre Bewertung übernommen. Bewertungen für die zwei Patienten bleiben voneinander unabhängig.</p></div>
     <section class="panel"><h2>Einheitliche Bewertungsskala</h2>${scaleMarkup()}<p class="small">Ein Paper zu einem neuen Therapieansatz kann passend sein, wenn Erkrankung, Stadium und Behandlungssituation zum Patienten passen. Die Bewertung ist keine individuelle Therapieempfehlung.</p></section>
     <section class="panel"><h2>Speichern & später fortsetzen</h2><p>Ihre Eingaben werden automatisch im selben Browser gespeichert, soweit der Browser dies für lokale Dateien erlaubt. Bewahren Sie zusätzlich eine JSON-Sicherung auf: Damit lässt sich der Stand auch in einem anderen Browser oder auf einem anderen Gerät wiederherstellen.</p><p class="small muted">Eine kopierte HTML-Datei enthält Ihre Antworten nicht. Zum Weitergeben der ausgefüllten Bewertung nutzen Sie JSON und/oder die PDF-Druckansicht. Die PDF dient zum Lesen, die JSON-Datei zum Weiterbearbeiten. In privaten Browserfenstern ist die automatische Speicherung nicht dauerhaft.</p><label class="field" for="reviewer">Name oder Kürzel (optional)</label><input id="reviewer" type="text" maxlength="200" autocomplete="off" data-scope="review" data-field="reviewer" value="${esc(review.reviewer)}"></section>
     <div class="actions spread"><span class="small muted">Sie können alle Eingaben später ändern.</span><button class="primary" data-action="page" data-page="prostate">Mit Fall 1 beginnen</button></div>`;
 }
-function factsMarkup(c) { return `<dl class="facts">${c.facts.map(([key, value]) => `<div class="fact"><dt>${esc(key)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>`; }
+function factsMarkup(c) { return `<dl class="facts"><div class="fact"><dt>Alter / Geschlecht</dt><dd>${esc(c.age)}</dd></div>${c.facts.map(([key, value]) => `<div class="fact"><dt>${esc(key)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>`; }
 function compactCase(c) {
-  return `<div class="compact-case"><strong>Fall ${c.id === 'prostate' ? '1' : '2'} · ${esc(c.name)} · Stand ${date(c.asOf)}</strong><p><strong>Im Fokus:</strong> ${esc(c.headline)}.</p><details><summary>Kurzprofil erneut ansehen</summary><p>${esc(c.summary)}</p>${factsMarkup(c)}<p>${esc(c.context)}</p></details></div>`;
+  return `<div class="compact-case"><strong>${esc(c.age)} · Stand ${date(c.asOf)}</strong><p><strong>Im Fokus:</strong> ${esc(c.headline)}.</p></div>`;
+}
+function journeyCompanion(c) {
+  return `<aside class="journey-companion" aria-label="Patientenübersicht beim Lesen"><details ${window.matchMedia?.('(min-width:1100px)')?.matches ? 'open' : ''}><summary>Patient im Blick · ${esc(c.age)}</summary><div class="companion-content"><div class="eyebrow">Stand ${date(c.asOf)}</div><h2>${esc(c.shortName)}</h2><p class="companion-focus">${esc(c.headline)}</p><dl class="companion-facts">${c.facts.filter(([label]) => !['Aktuelles Ereignis', 'Empfohlener nächster Schritt', 'Aktuelle Anpassung'].includes(label)).map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl><h3>Wichtigste Ereignisse</h3><ol class="mini-journey">${c.events.filter((e) => c.milestones[e.id]).map((e) => `<li class="${e.current ? 'current' : ''}"><time>${date(e.date)}</time><span>${esc(c.milestones[e.id])}</span></li>`).join('')}</ol><details><summary>Aktueller Stand & Begleiterkrankungen</summary><p>${esc(c.current)}</p><p>${esc(c.context)}</p></details></div></details></aside>`;
 }
 function patientPage(c) {
-  const tabs = { overview: 'Patientenverlauf', A: 'Gruppe A', B: 'Gruppe B', compare: 'Vergleich', reference: 'Referenzprüfung' };
+  const tabs = { overview: 'Patientenverlauf', A: 'Gruppe A', B: 'Gruppe B', compare: 'Gesamtvergleich (optional)', reference: 'Referenzprüfung' };
   const r = review.cases[c.id];
   return `<div class="title-row"><h1>${esc(c.name)}</h1><span class="subtle-number" aria-hidden="true">0${c.id === 'prostate' ? '1' : '2'}</span></div><div class="patient-meta">${esc(c.age)} · Bewertungsstichtag <strong>${date(c.asOf)}</strong> · <span data-case-progress="${c.id}"></span></div>
-    <nav class="tabs" aria-label="Bewertungsschritte">${Object.entries(tabs).map(([id, label]) => `<button data-action="tab" data-tab="${id}" class="${review.view.tab === id ? 'active' : ''}" ${id === 'reference' && !r.preference ? 'disabled title="Bitte zuerst im Vergleich eine Präferenz angeben, auch nicht beurteilbar ist möglich."' : ''} ${review.view.tab === id ? 'aria-current="step"' : ''}>${label}</button>`).join('')}</nav>
-    ${review.view.tab === 'overview' ? overview(c) : review.view.tab === 'compare' ? comparison(c) : review.view.tab === 'reference' ? references(c) : groupPage(c, review.view.tab)}`;
+    <nav class="tabs" aria-label="Bewertungsschritte">${Object.entries(tabs).map(([id, label]) => `<button data-action="tab" data-tab="${id}" class="${review.view.tab === id ? 'active' : ''}" ${id === 'reference' && !canReviewReferences(c) ? 'disabled title="Im Gesamtvergleich eine Präferenz angeben oder den optionalen Schritt überspringen."' : ''} ${review.view.tab === id ? 'aria-current="step"' : ''}>${label}</button>`).join('')}</nav>
+    <div class="case-workspace"><div class="case-content">${review.view.tab === 'overview' ? overview(c) : review.view.tab === 'compare' ? comparison(c) : review.view.tab === 'reference' ? references(c) : groupPage(c, review.view.tab)}</div>${journeyCompanion(c)}</div>`;
 }
 function overview(c) {
   return `<section class="panel"><div class="eyebrow">Patientenprofil am Stichtag</div><h2 style="margin-top:.7rem">${esc(c.headline)}</h2><p>${esc(c.summary)}</p>${factsMarkup(c)}<p class="context"><strong>Weitere relevante Vorgeschichte:</strong> ${esc(c.context)}</p><div class="case-focus"><strong>Aktueller Stand · ${date(c.asOf)}</strong><p>${esc(c.current)}</p></div><p class="small muted">Zusammenfassung aus der synthetischen Journey; noch nicht klinisch validiert. Spätere Ereignisse sind für dieses Review ausgeblendet.</p></section>
@@ -95,7 +101,8 @@ function paperCard(c, id, context, index) {
   const token = `${c.id}-${context}-${index}`;
   const url = paperUrl(id);
   const repeated = context === 'reference' ? [...c.groups.A, ...c.groups.B].includes(id) : c.groups[context === 'A' ? 'B' : 'A'].includes(id);
-  return `<article class="paper-card" data-paper="${esc(id)}"><div class="paper-header"><span class="rank-badge">${context === 'reference' ? 'Referenz-Paper · ohne Rangfolge' : `Gruppe ${context} · ursprünglicher Rang ${index + 1}`}</span>${repeated ? '<span class="repeat-badge">Bewertung wird gemeinsam verwendet</span>' : ''}</div><h3 class="paper-title">${esc(paper.title)}</h3><div class="paper-source"><span>${esc(id)}</span>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">PubMed öffnen (Abstract / Volltextlinks)</a>` : ''}${paper.fullTextUrl ? `<a href="${esc(paper.fullTextUrl)}" target="_blank" rel="noopener noreferrer">Volltext lesen</a>` : ''}</div>
+  const elsewhere = context === 'reference' ? ['A', 'B'].filter((g) => c.groups[g].includes(id)).map((g) => 'Gruppe ' + g).join(' / ') : 'Gruppe ' + (context === 'A' ? 'B' : 'A');
+  return `<article class="paper-card" data-paper="${esc(id)}"><div class="paper-header"><span class="rank-badge">${context === 'reference' ? 'Referenz-Paper · ohne Rangfolge' : `Gruppe ${context} · ursprünglicher Rang ${index + 1}`}</span>${repeated ? `<span class="repeat-badge">Auch in ${elsewhere}. ${response.grade ? 'Bereits bewertet – keine erneute Bewertung nötig.' : 'Einmal bewerten genügt.'}</span>` : ''}</div><h3 class="paper-title">${esc(paper.title)}</h3><div class="paper-source"><span>${esc(id)}</span>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">PubMed öffnen (Abstract / Volltextlinks)</a>` : ''}${paper.fullTextUrl ? `<a href="${esc(paper.fullTextUrl)}" target="_blank" rel="noopener noreferrer">Volltext lesen</a>` : ''}</div>
     ${paper.summary ? `<div class="paper-summary"><p>${esc(paper.summary)}</p></div>` : '<div class="paper-pending"><strong class="small">Paper-Zusammenfassung folgt</strong><p>Studienpopulation, Studiendesign, zentrale Ergebnisse und Grenzen werden nach Bereitstellung des Volltexts ergänzt. Aus dem Titel allein wird keine inhaltliche Bewertung abgeleitet.</p></div>'}
     <fieldset><legend>Wie passend ist dieses Paper für den Patienten am Stichtag?</legend><div class="grade-options">${Object.entries(gradeLabels).map(([grade, label]) => `<label class="grade-choice" for="${token}-grade-${grade}"><span class="choice-top"><input type="radio" id="${token}-grade-${grade}" name="${token}-grade" value="${grade}" data-scope="paper" data-field="grade"${checked(response.grade === grade)}>${grade === 'na' ? '—' : grade}</span><span>${label}</span></label>`).join('')}</div><button class="quiet small" style="margin-top:.6rem;padding:.3rem .6rem" data-action="clear-grade" data-id="${esc(id)}">Bewertung zurücknehmen</button></fieldset>
     <details><summary>Bewertungsskala nachlesen</summary>${scaleMarkup()}</details>
@@ -103,18 +110,19 @@ function paperCard(c, id, context, index) {
     <label class="field" for="${token}-comment">Kommentar zum Paper (optional)</label><textarea id="${token}-comment" maxlength="12000" data-scope="paper" data-field="comment" placeholder="Zum Beispiel: entscheidender Bezug zum aktuellen Ereignis oder ein Grund gegen die Anzeige.">${esc(response.comment)}</textarea></article>`;
 }
 function groupPage(c, group) {
-  return `${compactCase(c)}<div class="section-heading"><h2>Ergebnisgruppe ${group}</h2><span class="tag">4 Paper</span></div><p class="muted">Die Paper stehen in der Reihenfolge des anonymisierten Matching-Ansatzes. Bitte bewerten Sie jedes Paper unabhängig. Ihre eigene Rangfolge können Sie anschließend im Vergleich festlegen.</p>${c.groups[group].map((id, i) => paperCard(c, id, group, i)).join('')}<div class="actions spread"><button data-action="tab" data-tab="${group === 'A' ? 'overview' : 'A'}">${group === 'A' ? 'Zum Patientenverlauf' : 'Zur Gruppe A'}</button><button class="primary" data-action="tab" data-tab="${group === 'A' ? 'B' : 'compare'}">${group === 'A' ? 'Gruppe B ansehen' : 'Gruppen vergleichen'}</button></div>`;
+  return `${compactCase(c)}<div class="section-heading"><h2>Ergebnisgruppe ${group}</h2><span class="tag">4 Paper</span></div><p class="muted">Die Paper stehen in der Reihenfolge des anonymisierten Matching-Ansatzes. Bitte bewerten Sie jedes Paper unabhängig. Eine eigene Rangfolge und eine Gesamtpräferenz sind anschließend optional möglich.</p>${c.groups[group].map((id, i) => paperCard(c, id, group, i)).join('')}<div class="actions spread"><button data-action="tab" data-tab="${group === 'A' ? 'overview' : 'A'}">${group === 'A' ? 'Zum Patientenverlauf' : 'Zur Gruppe A'}</button><button class="primary" data-action="tab" data-tab="${group === 'A' ? 'B' : 'compare'}">${group === 'A' ? 'Gruppe B ansehen' : 'Zum optionalen Gesamtvergleich'}</button></div>`;
 }
 function ranking(c, group) {
   const r = review.cases[c.id].rankings[group];
-  return `<section class="panel" data-group="${group}"><h3>Ihre Reihenfolge · Gruppe ${group}</h3><p class="${r.confirmed ? 'confirmed' : 'incomplete'}">${r.confirmed ? 'Eigene Reihenfolge festgelegt / bestätigt.' : 'Noch nicht bestätigt: aktuell ursprüngliche Ergebnisreihenfolge.'}</p><ol class="ranking-list">${r.order.map((id, i) => `<li class="ranking-item"><div><p>${esc(DATA.papers[id].title)}</p><p class="small muted">${esc(id)} · Bewertung: ${esc(gradeLabels[review.cases[c.id].papers[id].grade] ?? 'noch offen')}</p><div class="ranking-controls"><button data-action="move" data-group="${group}" data-id="${esc(id)}" data-offset="-1" ${i === 0 ? 'disabled' : ''} aria-label="${esc(DATA.papers[id].title)} früher einordnen">Früher</button><button data-action="move" data-group="${group}" data-id="${esc(id)}" data-offset="1" ${i === 3 ? 'disabled' : ''} aria-label="${esc(DATA.papers[id].title)} später einordnen">Später</button></div></div></li>`).join('')}</ol><button data-action="confirm-ranking" data-group="${group}">${r.confirmed ? 'Diese Reihenfolge erneut bestätigen' : 'Diese Reihenfolge übernehmen'}</button><label class="field" for="ranking-${group}">Begründung zur Reihenfolge (optional)</label><textarea id="ranking-${group}" data-scope="ranking" data-group="${group}" data-field="reason" maxlength="12000">${esc(r.reason)}</textarea></section>`;
+  return `<section class="panel" data-group="${group}"><h3>Ihre Reihenfolge · Gruppe ${group}</h3><p class="${r.confirmed ? 'confirmed' : 'muted'}">${r.confirmed ? 'Eigene Reihenfolge festgelegt / bestätigt.' : 'Optional; aktuell wird die ursprüngliche Reihenfolge angezeigt.'}</p><ol class="ranking-list" data-ranking="${group}">${r.order.map((id, i) => `<li class="ranking-item" data-drag-id="${esc(id)}" data-group="${group}"><button class="drag-handle" draggable="false" data-drag-handle="${esc(id)}" data-group="${group}" aria-label="${esc(DATA.papers[id].title)} verschieben. Mit Alt und Pfeiltaste nach oben oder unten ordnen." title="Ziehen oder Alt + Pfeiltaste nach oben / unten"><span aria-hidden="true">⠿</span><span class="drag-position">${i + 1}</span></button><div><p>${esc(DATA.papers[id].title)}</p><p class="small muted">${esc(id)} · Bewertung: ${esc(gradeLabels[review.cases[c.id].papers[id].grade] ?? 'noch offen')}</p></div></li>`).join('')}</ol><details class="keyboard-ranking"><summary>Ohne Ziehen ordnen</summary><p class="small muted">Am Ziehgriff funktionieren auch Alt + Pfeiltaste nach oben / unten.</p>${r.order.map((id, i) => `<div class="keyboard-rank-row"><span>${i + 1}. ${esc(id)}</span><button data-action="move" data-group="${group}" data-id="${esc(id)}" data-offset="-1" ${i === 0 ? 'disabled' : ''} aria-label="${esc(DATA.papers[id].title)} früher einordnen">Früher</button><button data-action="move" data-group="${group}" data-id="${esc(id)}" data-offset="1" ${i === 3 ? 'disabled' : ''} aria-label="${esc(DATA.papers[id].title)} später einordnen">Später</button></div>`).join('')}</details><button data-action="confirm-ranking" data-group="${group}">${r.confirmed ? 'Diese Reihenfolge erneut bestätigen' : 'Ursprüngliche Reihenfolge übernehmen'}</button><label class="field" for="ranking-${group}">Begründung zur Reihenfolge (optional)</label><textarea id="ranking-${group}" data-scope="ranking" data-group="${group}" data-field="reason" maxlength="12000">${esc(r.reason)}</textarea></section>`;
 }
 function comparison(c) {
   const r = review.cases[c.id];
   const unanswered = [...new Set([...c.groups.A, ...c.groups.B])].filter((id) => !r.papers[id].grade).length;
-  return `${compactCase(c)}<h2>Welche Ergebnisse würden Sie dem Patienten zeigen?</h2><p class="muted">Ordnen Sie jede Vierergruppe von am ehesten bis am wenigsten passend. Gleich passende Paper dürfen eine beliebige Reihenfolge haben; vermerken Sie Gleichstände bei Bedarf in der Begründung.</p>${unanswered ? `<p class="callout">Für ${unanswered} unterschiedliche Paper aus den Ergebnisgruppen ist die Einzelbewertung noch offen. Sie können jederzeit zu den Gruppen zurückkehren.</p>` : ''}<div class="ranking-grid">${ranking(c, 'A')}${ranking(c, 'B')}</div>
-    <section class="panel soft"><fieldset><legend>Welche Ergebnisgruppe ist insgesamt hilfreicher für diesen Patienten?</legend><div class="preference-options">${Object.entries(preferences).map(([value, label]) => `<label><input type="radio" name="preference" value="${value}" data-scope="case" data-field="preference"${checked(r.preference === value)}>${label}</label>`).join('')}</div></fieldset><label class="field" for="preference-reason">Warum bevorzugen Sie diese Gruppe? (optional)</label><textarea id="preference-reason" maxlength="12000" data-scope="case" data-field="preferenceReason">${esc(r.preferenceReason)}</textarea></section>
-    <div class="actions spread"><button data-action="tab" data-tab="B">Zur Gruppe B</button><button class="primary" data-action="tab" data-tab="reference" ${!r.preference ? 'disabled' : ''}>Referenz-Paper prüfen</button></div><p class="small muted">Die Referenzprüfung wird nach Ihrer Gruppenentscheidung freigeschaltet, damit die Referenzauswahl diese erste Einschätzung möglichst wenig beeinflusst. „Nicht beurteilbar“ ist ebenfalls eine mögliche Entscheidung.</p>`;
+  return `${compactCase(c)}<h2>Gesamteindruck (optional)</h2><p>Ihre Einzelbewertungen sind die Grundlage des Vergleichs. Wenn Sie möchten, ergänzen Sie Ihren Gesamteindruck: Welche Auswahl hilft dem Patienten als Ganzes mehr, etwa durch Themenvielfalt oder weniger Wiederholungen?</p>${unanswered ? `<p class="callout">Für ${unanswered} unterschiedliche Paper aus den Ergebnisgruppen ist die Einzelbewertung noch offen. Sie können jederzeit zu den Gruppen zurückkehren.</p>` : ''}
+    <section class="panel soft"><fieldset><legend>Welche Ergebnisgruppe ist insgesamt hilfreicher? (optional)</legend><div class="preference-options">${Object.entries(preferences).map(([value, label]) => `<label><input type="radio" name="preference" value="${value}" data-scope="case" data-field="preference"${checked(r.preference === value)}>${label}</label>`).join('')}</div></fieldset><label class="field" for="preference-reason">Begründung zur Gesamtpräferenz (optional)</label><textarea id="preference-reason" maxlength="12000" data-scope="case" data-field="preferenceReason">${esc(r.preferenceReason)}</textarea></section>
+    <details class="optional-ranking" data-ranking-details ${expandedRankings.has(c.id) || ['A','B'].some((g) => r.rankings[g].confirmed) ? 'open' : ''}><summary>Eigene Reihenfolge per Drag-and-drop festlegen (optional)</summary><p class="small muted">Am Griff ziehen und auf dem gewünschten Listenplatz ablegen. Es wird nur innerhalb derselben Gruppe sortiert. Bei gleicher Einzelnote können Sie hier eine feinere Präferenz ausdrücken; Gleichstände lassen sich in der Begründung vermerken.</p><div class="ranking-grid">${ranking(c, 'A')}${ranking(c, 'B')}</div></details>
+    <div class="actions spread"><button data-action="tab" data-tab="B">Zur Gruppe B</button>${r.preference ? '<button class="primary" data-action="tab" data-tab="reference">Referenz-Paper prüfen</button>' : '<button class="primary" data-action="skip-compare">Ohne Gesamtvergleich zu Referenzen</button>'}</div><p class="small muted">Die Referenzauswahl folgt nach dieser optionalen Ersteinschätzung. Sie können den Gesamtvergleich überspringen, ohne dass Bewertungen als fehlend zählen.</p>`;
 }
 function references(c) {
   const r = review.cases[c.id];
@@ -123,16 +131,16 @@ function references(c) {
 }
 function finish() {
   const p = completion(review, DATA);
-  return `<div class="hero"><div class="eyebrow">Abschluss & Sicherung</div><h1>Ihre Einschätzung festhalten.</h1><p class="lead">Prüfen Sie offene Angaben und sichern Sie Ihre Antworten. Es wird nichts automatisch an das Projektteam übermittelt.</p></div><section class="panel"><h2>Bearbeitungsstand</h2><p><strong>${p.answered} von ${p.total}</strong> Bewertungen / Entscheidungen bearbeitet.</p><progress value="${p.answered}" max="${p.total}" aria-label="Gesamtfortschritt"></progress><table class="summary-table"><thead><tr><th>Fall</th><th>Stand</th><th>Präferenz</th><th></th></tr></thead><tbody>${DATA.cases.map((c) => `<tr><td>${esc(c.shortName)}</td><td>${p.perCase[c.id].answered} / ${p.perCase[c.id].total}</td><td>${esc(preferences[review.cases[c.id].preference] ?? 'Noch offen')}</td><td><button data-action="page" data-page="${c.id}">Prüfen</button></td></tr>`).join('')}</tbody></table><p class="small muted">Auch ein unvollständiger Stand kann exportiert werden. Im PDF bleiben fehlende Bewertungen als „Noch offen“ sichtbar.</p></section>
+  return `<div class="hero"><div class="eyebrow">Abschluss & Sicherung</div><h1>Ihre Einschätzung festhalten.</h1><p class="lead">Prüfen Sie offene Angaben und sichern Sie Ihre Antworten. Es wird nichts automatisch an das Projektteam übermittelt.</p></div><section class="panel"><h2>Bearbeitungsstand</h2><p><strong>${p.answered} von ${p.total}</strong> Paper bewertet.</p><progress value="${p.answered}" max="${p.total}" aria-label="Gesamtfortschritt"></progress><table class="summary-table"><thead><tr><th>Fall</th><th>Stand</th><th>Präferenz</th><th></th></tr></thead><tbody>${DATA.cases.map((c) => `<tr><td>${esc(c.shortName)}</td><td>${p.perCase[c.id].answered} / ${p.perCase[c.id].total}</td><td>${esc(preferences[review.cases[c.id].preference] ?? 'Optional nicht angegeben')}</td><td><button data-action="page" data-page="${c.id}">Prüfen</button></td></tr>`).join('')}</tbody></table><p class="small muted">Auch ein unvollständiger Stand kann exportiert werden. Im PDF bleiben fehlende Bewertungen als „Noch offen“ sichtbar.</p></section>
     <section class="panel"><label class="field" for="final-reviewer">Name oder Kürzel (optional)</label><input id="final-reviewer" type="text" maxlength="200" data-scope="review" data-field="reviewer" value="${esc(review.reviewer)}"><label class="field" for="general-comment">Übergreifende Anmerkungen zum Matching oder Fragebogen (optional)</label><textarea id="general-comment" maxlength="12000" data-scope="review" data-field="generalComment">${esc(review.generalComment)}</textarea></section>
     <section class="panel soft"><h2>Ergebnisse sichern und weitergeben</h2><p><strong>JSON exportieren:</strong> enthält alle Antworten, Kommentare und Rangfolgen. Zum Weiterbearbeiten später importieren; für die Auswertung an das Projektteam weitergeben.</p><p><strong>PDF / Drucken:</strong> öffnet die vollständige Druckansicht beider Fälle, unabhängig von der aktuell sichtbaren Seite. Im Druckdialog „Als PDF speichern“ wählen. Diese PDF ist ein lesbarer Bericht und kann nicht als Bearbeitungsstand importiert werden.</p><div class="actions">${toolsMarkup()}</div><p class="small muted" data-save-status></p></section>`;
 }
 function report() {
   const progress = completion(review, DATA);
   const line = (label, value) => `<p><strong>${esc(label)}:</strong> <span class="report-text">${esc(value || 'Keine Angabe')}</span></p>`;
-  return `<h1>Onkologische Relevanzprüfung</h1><p>Entwurf · Synthetische Fälle · Benchmark v1</p><p class="print-warning">Paper-Zusammenfassungen und Volltexte sind in diesem Entwurf noch nicht ergänzt.</p>${line('Reviewer', review.reviewer)}${line('Exportzeitpunkt', new Date().toLocaleString('de-DE'))}<p>${progress.answered} von ${progress.total} Bewertungen / Entscheidungen bearbeitet.</p>${line('Übergreifende Anmerkungen', review.generalComment)}<h2>Bewertungsskala</h2><p>0 = unpassend; 1 = eingeschränkt relevant; 2 = relevanter Kontext; 3 = aktuell passend; nicht beurteilbar = keine ausreichende Grundlage.</p><p>Bewertet wird die Eignung zur Anzeige für den Patienten: Verständnis seiner Situation oder relevante Forschung zu neuen Behandlungsansätzen.</p>
+  return `<h1>Onkologische Relevanzprüfung</h1><p>Entwurf · Synthetische Fälle · Benchmark v1</p><p class="print-warning">Paper-Zusammenfassungen und Volltexte sind in diesem Entwurf noch nicht ergänzt.</p>${line('Reviewer', review.reviewer)}${line('Exportzeitpunkt', new Date().toLocaleString('de-DE'))}<p>${progress.answered} von ${progress.total} Paper bewertet.</p>${line('Übergreifende Anmerkungen', review.generalComment)}<h2>Bewertungsskala</h2><p>0 = unpassend; 1 = eingeschränkt relevant; 2 = relevanter Kontext; 3 = aktuell passend; nicht beurteilbar = keine ausreichende Grundlage.</p><p>Bewertet wird die Eignung zur Anzeige für den Patienten: Verständnis seiner Situation oder relevante Forschung zu neuen Behandlungsansätzen.</p>
     ${DATA.cases.map((c) => { const r = review.cases[c.id]; const ids = [...new Set([...c.groups.A, ...c.groups.B, ...c.references])]; return `<section class="report-case"><h1>${esc(c.name)}</h1><p>${esc(c.age)} · Stichtag ${date(c.asOf)}</p><h2>${esc(c.headline)}</h2><p>${esc(c.summary)}</p>${factsMarkup(c)}<p>${esc(c.current)}</p><p>${esc(c.context)}</p><h2>Verlauf bis zum Stichtag</h2><table class="report-table"><tbody>${c.events.map((e) => `<tr><td>${date(e.date)}</td><td>${esc(e.label)}${e.current ? ' (Bewertungszeitpunkt)' : ''}</td></tr>`).join('')}</tbody></table>${line('Kommentar zum Patientenprofil', r.journeyComment)}
-      <h2>Gruppenvergleich</h2>${line('Bevorzugte Gruppe', preferences[r.preference] ?? 'Noch offen')}${line('Begründung', r.preferenceReason)}${['A', 'B'].map((g) => `<h3>Gruppe ${g}</h3><p>Ursprüngliche Reihenfolge: ${c.groups[g].map(esc).join(' · ')}</p><p><strong>Eigene Reihenfolge: ${r.rankings[g].confirmed ? 'Bestätigt' : 'Noch nicht bestätigt; ursprüngliche Reihenfolge angezeigt'}</strong></p><ol>${r.rankings[g].order.map((id) => `<li>${esc(DATA.papers[id].title)} (${esc(id)})</li>`).join('')}</ol>${line('Begründung zur Reihenfolge', r.rankings[g].reason)}`).join('')}
+      <h2>Gruppenvergleich</h2>${line('Bevorzugte Gruppe', preferences[r.preference] ?? (r.comparisonSkipped ? 'Optional übersprungen' : 'Optional nicht angegeben'))}${line('Begründung', r.preferenceReason)}${['A', 'B'].map((g) => `<h3>Gruppe ${g}</h3><p>Ursprüngliche Reihenfolge: ${c.groups[g].map(esc).join(' · ')}</p><p><strong>Eigene Reihenfolge: ${r.rankings[g].confirmed ? 'Bestätigt' : 'Optional nicht angegeben; ursprüngliche Reihenfolge angezeigt'}</strong></p><ol>${r.rankings[g].order.map((id) => `<li>${esc(DATA.papers[id].title)} (${esc(id)})</li>`).join('')}</ol>${line('Begründung zur Reihenfolge', r.rankings[g].reason)}`).join('')}
       <h2>Referenzprüfung</h2><p>Referenzen ohne vorgegebene Rangfolge: ${c.references.map(esc).join(' · ')}</p>${line('Eignung der Referenzauswahl', r.referenceComment)}${line('Fehlende Themen / Quellen', r.missingTopics)}<h2>Einzelbewertungen</h2><p>Identische Paper werden pro Patient einmal aufgeführt. Die Herkunft und ursprünglichen Positionen sind angegeben.</p>${ids.map((id) => { const p = DATA.papers[id]; const answer = r.papers[id]; const origins = ['A', 'B'].filter((g) => c.groups[g].includes(id)).map((g) => `Gruppe ${g}, Rang ${c.groups[g].indexOf(id) + 1}`); if (c.references.includes(id)) origins.push('Referenzauswahl (ohne Rangfolge)'); return `<article class="report-paper"><div class="report-title">${esc(p.title)}</div><p>${esc(id)} · ${origins.map(esc).join('; ')}</p>${paperUrl(id) ? `<p>${esc(paperUrl(id))}</p>` : ''}<p>${esc(p.summary ?? 'Paper-Zusammenfassung noch nicht verfügbar.')}</p><p><strong>Bewertung: ${answer.grade === '' ? 'Noch offen' : answer.grade === 'na' ? 'Nicht beurteilbar' : `${answer.grade} – ${gradeLabels[answer.grade]}`}</strong></p>${line('Gründe', answer.reasons.map((v) => reasonLabels[v]).join('; '))}${line('Kommentar', answer.comment)}</article>`; }).join('')}</section>`; }).join('')}`;
 }
 function downloadReview() {
@@ -155,9 +163,10 @@ app.addEventListener('click', (event) => {
   if (action === 'print') { save(); document.getElementById('print-report').innerHTML = report(); window.print(); return; }
   if (action === 'page') { review.view = { page: button.dataset.page, tab: 'overview' }; save(); render(true); }
   if (action === 'tab') {
-    if (button.dataset.tab === 'reference' && !review.cases[c.id].preference) return;
+    if (button.dataset.tab === 'reference' && !canReviewReferences(c)) return;
     review.view.tab = button.dataset.tab; save(); render(true);
   }
+  if (action === 'skip-compare') { review.cases[c.id].comparisonSkipped = true; review.view.tab = 'reference'; save(); render(true); }
   if (action === 'move') {
     movePaper(review, c.id, button.dataset.group, button.dataset.id, Number(button.dataset.offset));
     const scrollPosition = window.scrollY; save(); render(); window.scrollTo({ top: scrollPosition });
@@ -167,6 +176,69 @@ app.addEventListener('click', (event) => {
   if (action === 'confirm-ranking') { review.cases[c.id].rankings[button.dataset.group].confirmed = true; save(); const scrollPosition = window.scrollY; render(); window.scrollTo({ top: scrollPosition }); toast('Reihenfolge bestätigt.'); }
   if (action === 'clear-grade') { review.cases[c.id].papers[button.dataset.id].grade = ''; save(); const scrollPosition = window.scrollY; render(); window.scrollTo({ top: scrollPosition }); }
 });
+function finishReorder(group, id, targetId) {
+  const c = currentCase();
+  if (!c || !reorderPaper(review, c.id, group, id, targetId)) return;
+  const position = window.scrollY;
+  expandedRankings.add(c.id);
+  save(); render(); window.scrollTo({ top: position });
+  [...app.querySelectorAll('[data-drag-handle]')].find((el) => el.dataset.dragHandle === id && el.dataset.group === group)?.focus({ preventScroll: true });
+  toast(`Gruppe ${group}: neue Reihenfolge gespeichert.`);
+}
+function clearDrag() {
+  app.querySelectorAll('.dragging,.drop-target').forEach((el) => el.classList.remove('dragging', 'drop-target'));
+}
+let pointerDrag = null;
+function updateDropTarget() {
+  if (!pointerDrag) return;
+  const target = document.elementFromPoint(pointerDrag.x, pointerDrag.y)?.closest('[data-drag-id]');
+  app.querySelectorAll('.drop-target').forEach((el) => el.classList.remove('drop-target'));
+  pointerDrag.targetId = target?.dataset.group === pointerDrag.group ? target.dataset.dragId : null;
+  if (pointerDrag.targetId && pointerDrag.targetId !== pointerDrag.id) target.classList.add('drop-target');
+}
+function scrollWhileDragging() {
+  if (!pointerDrag) return;
+  if (pointerDrag.y < 70) window.scrollBy(0, -12);
+  else if (pointerDrag.y > window.innerHeight - 70) window.scrollBy(0, 12);
+  updateDropTarget();
+  pointerDrag.frame = requestAnimationFrame(scrollWhileDragging);
+}
+app.addEventListener('pointerdown', (event) => {
+  const handle = event.target.closest('[data-drag-handle]');
+  if (!handle || event.button !== 0) return;
+  event.preventDefault();
+  pointerDrag = { pointerId: event.pointerId, id: handle.dataset.dragHandle, group: handle.dataset.group, targetId: null, x: event.clientX, y: event.clientY, frame: null };
+  handle.closest('[data-drag-id]').classList.add('dragging');
+  handle.setPointerCapture(event.pointerId);
+  pointerDrag.frame = requestAnimationFrame(scrollWhileDragging);
+});
+app.addEventListener('pointermove', (event) => {
+  if (!pointerDrag || pointerDrag.pointerId !== event.pointerId) return;
+  pointerDrag.x = event.clientX; pointerDrag.y = event.clientY;
+  updateDropTarget();
+});
+app.addEventListener('pointerup', (event) => {
+  if (!pointerDrag || pointerDrag.pointerId !== event.pointerId) return;
+  const drag = pointerDrag; cancelAnimationFrame(drag.frame); pointerDrag = null; clearDrag();
+  if (drag.targetId) finishReorder(drag.group, drag.id, drag.targetId);
+});
+app.addEventListener('pointercancel', () => { if (pointerDrag) cancelAnimationFrame(pointerDrag.frame); pointerDrag = null; clearDrag(); });
+app.addEventListener('keydown', (event) => {
+  const handle = event.target.closest('[data-drag-handle]');
+  if (!handle || !event.altKey || !['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+  event.preventDefault();
+  const c = currentCase();
+  if (!movePaper(review, c.id, handle.dataset.group, handle.dataset.dragHandle, event.key === 'ArrowUp' ? -1 : 1)) return;
+  const group = handle.dataset.group, id = handle.dataset.dragHandle, position = window.scrollY;
+  expandedRankings.add(c.id); save(); render(); window.scrollTo({ top: position });
+  [...app.querySelectorAll('[data-drag-handle]')].find((el) => el.dataset.dragHandle === id && el.dataset.group === group)?.focus({ preventScroll: true });
+  toast('Neue Reihenfolge gespeichert.');
+});
+app.addEventListener('toggle', (event) => {
+  if (!event.target.matches('[data-ranking-details]')) return;
+  const c = currentCase();
+  if (c) event.target.open ? expandedRankings.add(c.id) : expandedRankings.delete(c.id);
+}, true);
 function recordInput(event) {
   const input = event.target;
   const scope = input.dataset.scope;

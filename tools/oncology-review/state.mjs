@@ -11,7 +11,7 @@ export function newReview(data) {
     cases: Object.fromEntries(data.cases.map((c) => [c.id, {
       papers: Object.fromEntries([...new Set([...c.groups.A, ...c.groups.B, ...c.references])].map((id) => [id, { grade: '', reasons: [], comment: '' }])),
       rankings: Object.fromEntries(['A', 'B'].map((g) => [g, { order: [...c.groups[g]], confirmed: false, reason: '' }])),
-      preference: '', preferenceReason: '', referenceComment: '', missingTopics: '', journeyComment: '',
+      preference: '', preferenceReason: '', comparisonSkipped: false, referenceComment: '', missingTopics: '', journeyComment: '',
     }])) };
 }
 
@@ -40,6 +40,8 @@ export function validateReview(value, data) {
     }
     if (!['', ...Object.keys(preferences)].includes(source.preference)) throw new Error('Ungültige Gruppenpräferenz.');
     target.preference = source.preference;
+    if (source.comparisonSkipped !== undefined && typeof source.comparisonSkipped !== 'boolean') throw new Error('Ungültiger Vergleichsstatus.');
+    target.comparisonSkipped = source.comparisonSkipped ?? false;
     for (const name of ['preferenceReason', 'referenceComment', 'missingTopics', 'journeyComment']) target[name] = text(source[name]);
   }
   return fresh;
@@ -55,15 +57,27 @@ export function movePaper(review, caseId, group, id, offset) {
   return true;
 }
 
+export function reorderPaper(review, caseId, group, id, targetId) {
+  const ranking = review.cases[caseId]?.rankings[group];
+  if (!ranking || id === targetId) return false;
+  const sourceIndex = ranking.order.indexOf(id);
+  const targetIndex = ranking.order.indexOf(targetId);
+  if (sourceIndex < 0 || targetIndex < 0) return false;
+  ranking.order.splice(sourceIndex, 1);
+  ranking.order.splice(targetIndex, 0, id);
+  ranking.confirmed = true;
+  return true;
+}
+
 export function completion(review, data) {
   let answered = 0, total = 0;
   const perCase = {};
   for (const c of data.cases) {
     const r = review.cases[c.id];
     const ids = [...new Set([...c.groups.A, ...c.groups.B, ...c.references])];
-    const done = ids.filter((id) => r.papers[id].grade !== '').length + ['A', 'B'].filter((g) => r.rankings[g].confirmed).length + Number(r.preference !== '');
-    perCase[c.id] = { answered: done, total: ids.length + 3 };
-    answered += done; total += ids.length + 3;
+    const done = ids.filter((id) => r.papers[id].grade !== '').length;
+    perCase[c.id] = { answered: done, total: ids.length };
+    answered += done; total += ids.length;
   }
   return { answered, total, perCase };
 }

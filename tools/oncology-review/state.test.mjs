@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { Script } from 'node:vm';
-import { newReview, validateReview, movePaper, completion } from './state.mjs';
+import { newReview, validateReview, movePaper, reorderPaper, completion } from './state.mjs';
 
 const root = new URL('../../', import.meta.url);
 const html = await readFile(new URL('out/oncology-review/onkologie-review.html', root), 'utf8');
@@ -45,7 +45,7 @@ test('JSON round trip preserves responses, ranking decisions, long comments and 
   state.savedAt = new Date().toISOString();
   assert.deepEqual(validateReview(JSON.parse(JSON.stringify(state)), data), state);
   assert.equal(state.cases.lung.papers['pubmed:27417033'], undefined);
-  assert.equal(completion(state, data).answered, 3);
+  assert.equal(completion(state, data).answered, 1);
 });
 
 test('invalid imports cannot inject paper IDs, grades, rankings or another dataset', () => {
@@ -83,7 +83,32 @@ test('completion counts shared papers only once per patient and includes not-ass
   }
   const progress = completion(state, data);
   assert.equal(progress.answered, progress.total);
-  assert.equal(progress.total, 25);
+  assert.equal(progress.total, 19);
+});
+
+test('drag reorder supports both directions and rejects another group or unknown IDs', () => {
+  const state = newReview(data);
+  const original = [...state.cases.prostate.rankings.A.order];
+  assert.equal(reorderPaper(state, 'prostate', 'A', original[0], original[3]), true);
+  assert.deepEqual(state.cases.prostate.rankings.A.order, [...original.slice(1), original[0]]);
+  assert.equal(reorderPaper(state, 'prostate', 'A', original[0], original[1]), true);
+  assert.deepEqual(state.cases.prostate.rankings.A.order, original);
+  assert.equal(reorderPaper(state, 'prostate', 'A', original[0], original[0]), false);
+  assert.equal(reorderPaper(state, 'prostate', 'A', original[0], 'pubmed:19821012'), false);
+  assert.equal(reorderPaper(state, 'prostate', 'C', original[0], original[1]), false);
+});
+
+test('optional comparison can be skipped and old JSON backups remain valid', () => {
+  const state = newReview(data);
+  state.cases.prostate.comparisonSkipped = true;
+  assert.equal(validateReview(state, data).cases.prostate.comparisonSkipped, true);
+  delete state.cases.prostate.comparisonSkipped;
+  assert.equal(validateReview(state, data).cases.prostate.comparisonSkipped, false);
+  state.cases.prostate.comparisonSkipped = 'yes';
+  assert.throws(() => validateReview(state, data));
+  const full = newReview(data);
+  for (const c of Object.values(full.cases)) for (const p of Object.values(c.papers)) p.grade = '3';
+  assert.equal(completion(full, data).answered, completion(full, data).total);
 });
 
 test('the print report includes answers from both cases and escapes reviewer text', () => {

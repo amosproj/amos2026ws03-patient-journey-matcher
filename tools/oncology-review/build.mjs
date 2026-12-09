@@ -24,6 +24,7 @@ const definitions = [
     current: 'Nach Piperacillin/Tazobactam und Filgrastim entfiebert; Neutrophile bei Entlassung 3,4 /nl. Darolutamid und Degarelix werden fortgeführt. Die empfohlene Anpassung ab Zyklus 3 ist an diesem Stichtag noch nicht erfolgt.',
     context: 'Arterielle Hypertonie, Hypercholesterinämie; ECOG 1 vor Therapiebeginn. Keimbahn-Panel ohne pathogene Variante in BRCA1/2, ATM, CHEK2 oder PALB2.',
     highlights: ['e03', 'e04', 'e05', 'e06', 'e07', 'e08', 'e09'],
+    milestones: { e03: 'Biopsie: Gleason 4+5=9', e05: 'mHSPC mit hoher Tumorlast; ADT begonnen', e07: 'Darolutamid + Docetaxel begonnen', e08: 'Zyklus 2; PSA 31 ng/ml', e09: 'Entlassung nach febriler Neutropenie' },
   },
   {
     id: 'lung', journey: 'Bench-Lung-Cancer-COPD', event: 'e10',
@@ -41,6 +42,7 @@ const definitions = [
     current: 'HRCT mit neuen bilateralen Milchglastrübungen und Konsolidierungen; BAL mit lymphozytärer Alveolitis und negativen mikrobiologischen Befunden. Bei Akutvorstellung SpO₂ 90 % unter Raumluft (zuvor 94 %). Der weitere Verlauf unter Steroiden ist am Stichtag noch nicht bekannt.',
     context: 'COPD-Triple-Inhalationstherapie wird fortgeführt. Zusätzlich Denosumab bei Knochenmetastasen sowie Kalzium/Vitamin D. ECOG 1 bei Therapieentscheidung.',
     highlights: ['e01', 'e04', 'e06', 'e07', 'e08', 'e09', 'e10'],
+    milestones: { e01: 'COPD GOLD 3; neuer Tumorverdacht', e04: 'Adenokarzinom; PD-L1 80 %', e07: 'Pembrolizumab begonnen', e08: 'Partielle Tumorremission', e10: 'Pneumonitis Grad 2; Immuntherapie pausiert' },
   },
 ];
 
