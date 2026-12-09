@@ -37,12 +37,62 @@ test("gives the matchers without an encoder once and what each encoder adds once
     { name: "graph_keyword", algorithm: "graph_keyword", set: 0 },
     { name: "ai_summary-qwen", algorithm: "ai_summary", set: 1 },
     { name: "ai_summary-bge", algorithm: "ai_summary", set: 2 },
+    { name: "keyword-proximity", algorithm: "keyword", set: 3 },
   ]);
   expect(sets.map((set) => set.map(({ name }) => name))).toEqual([
     ["keyword", "graph", "graph_keyword"],
     ["keyword", "graph", "ai_summary", "graph_keyword"],
     ["keyword", "graph", "ai_summary", "graph_keyword"],
+    ["keyword"],
   ]);
+});
+
+test("gives a tuned variant a set of its own, in which its matcher passes the tuning", async () => {
+  const { sets, variants } = createVariants(
+    // no rows: the keyword matcher traces its settings and finds nothing
+    {
+      db: { query: async () => ({ rows: [] }) } as never,
+      downloader: {} as never,
+    },
+    [],
+    "",
+  );
+  const proximity = async (set: number, tuning?: Record<string, number>) => {
+    const steps: { step: string; data: unknown }[] = [];
+    const keyword = sets[set].find(({ name }) => name === "keyword");
+    await keyword?.matcher.match(
+      {
+        focus: {
+          id: "e1",
+          type: "diagnosis",
+          label: "Prostatakarzinom",
+          date: "2024-01-01",
+        },
+        context: [],
+      },
+      { limit: 10, tuning, trace: (step, data) => steps.push({ step, data }) },
+    );
+    const settings = steps.find(({ step }) => step === "settings")?.data as {
+      name: string;
+      value: number;
+    }[];
+    return settings.find(({ name }) => name === "proximityWeight")?.value;
+  };
+  const tuned = variants.find(({ name }) => name === "keyword-proximity");
+
+  expect(tuned).toEqual({
+    name: "keyword-proximity",
+    algorithm: "keyword",
+    set: 1,
+  });
+  expect(await proximity(1)).toBe(0.15);
+  expect(await proximity(0)).toBe(0);
+  expect(await proximity(1, { proximityWeight: 0.3 })).toBe(0.3);
+  expect(() =>
+    createVariants({ db: {} as never, downloader: {} as never }, [], "", [
+      { name: "ai_summary-tuned", algorithm: "ai_summary", tuning: {} },
+    ]),
+  ).toThrow("ai_summary-tuned: no matcher ai_summary without an encoder");
 });
 
 test("gives only the matchers without an encoder for no encoder", () => {
@@ -56,6 +106,7 @@ test("gives only the matchers without an encoder for no encoder", () => {
     "keyword",
     "graph",
     "graph_keyword",
+    "keyword-proximity",
   ]);
 });
 
@@ -72,6 +123,7 @@ test("adds the reranked fusion once, as a matcher without an encoder", () => {
     "graph_keyword",
     "graph_keyword_rerank",
     "ai_summary-qwen",
+    "keyword-proximity",
   ]);
   expect(sets[1].map(({ name }) => name)).toContain("graph_keyword_rerank");
   expect(() =>
