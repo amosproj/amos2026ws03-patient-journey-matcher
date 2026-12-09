@@ -77,7 +77,7 @@ const STYLE = `svg{${variables(LIGHT, RAMP)};font-family:system-ui,-apple-system
 @media (prefers-color-scheme:dark){svg{${variables(DARK, RAMP.toReversed())}}}
 .surface{fill:var(--surface)}.border{fill:none;stroke:var(--border)}
 .t{fill:var(--ink)}.t2{fill:var(--ink2)}
-.title{font-size:15px;font-weight:600}.sub{font-size:12.5px}.lab{font-size:12.5px}.head{font-size:12.5px;font-weight:600}
+.title{font-size:15px;font-weight:600}.sub{font-size:12.5px}.lab{font-size:12.5px}.head{font-size:12.5px;font-weight:600}.dense{font-size:11px}.denser{font-size:10px}
 .small{font-size:11.5px}.val{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}.tick{font-size:11px;font-variant-numeric:tabular-nums}
 .grid{stroke:var(--grid)}.axis{stroke:var(--axis)}.link{stroke:var(--axis);stroke-width:2;stroke-linecap:round}
 .s1{fill:var(--s1)}.soft{fill:var(--soft)}.s2{fill:var(--s2)}.neg{fill:var(--neg)}.neutral{fill:var(--neutral)}.ink{fill:var(--ink)}
@@ -198,7 +198,9 @@ const NAMES = {
   "ai_summary-qwen-rerank4b": "AI summary (Qwen) + reranker 4B",
   "ai_summary-qwen-rerank8b": "AI summary (Qwen) + reranker 8B",
   "ai_summary-qwen8b": "AI summary (Qwen 8B)",
+  graph_keyword_rerank: "Graph + keyword + reranker",
   graph_keyword: "Graph + keyword",
+  "keyword-proximity": "Keyword + term proximity",
   keyword: "Keyword",
   graph: "Graph",
 };
@@ -300,7 +302,25 @@ function quality(jury, juryFirst) {
   // Only next to a later variant does its judge get a dot of its own; otherwise all dots are alike.
   const alone = later.length > 0;
   const others = alone ? jury.judges.filter((judge) => judge !== one) : [];
-  const top = alone ? 120 : 100;
+  const leads =
+    rows[0].jury !== undefined &&
+    jury.judges.every((judge) =>
+      rows.every(
+        (row) =>
+          !(judge in row.judges) || row.judges[judge] <= rows[0].judges[judge],
+      ),
+    );
+  // A lead the test does not carry is no lead: then the first two are named together.
+  const second = rows.slice(1).find((row) => row.jury !== undefined);
+  const tie =
+    second &&
+    jury.pairs.find(
+      ({ a, b }) =>
+        (a === rows[0].name && b === second.name) ||
+        (a === second.name && b === rows[0].name),
+    )?.ndcg_10_fixed;
+  const level = leads && tie && tie.q >= 0.05;
+  const top = (alone ? 120 : 100) + (level ? 17 : 0);
   const step = 46;
   const bottom = top + step * rows.length;
   const x0 = LEFT + NAME_COLUMN;
@@ -311,14 +331,6 @@ function quality(jury, juryFirst) {
   const scale = (value) => x0 + (value / limit) * (W - 90 - x0);
   const ticks = [];
   for (let tick = 0; tick < limit - 0.05; tick += 0.2) ticks.push(tick);
-  const leads =
-    rows[0].jury !== undefined &&
-    jury.judges.every((judge) =>
-      rows.every(
-        (row) =>
-          !(judge in row.judges) || row.judges[judge] <= rows[0].judges[judge],
-      ),
-    );
   const body = rows
     .map((row, i) => {
       const y = top + step * i + step / 2;
@@ -359,14 +371,21 @@ function quality(jury, juryFirst) {
       : `A variant without a bar came after the jury: only ${judgeName(one)} graded it.`;
   return figure({
     id: "quality",
-    title: leads
-      ? `${name(rows[0].name)} ranks best, for the jury and for each judge alone`
-      : "Ranking quality by variant",
+    title: level
+      ? `${name(rows[0].name)} and ${name(second.name)} score highest`
+      : leads
+        ? `${name(rows[0].name)} ranks best, for the jury and for each judge alone`
+        : "Ranking quality by variant",
     subtitle: [
       `nDCG@10 on the ${jury.points} points of benchmark v1; 1 would be ten sources of grade 3.`,
       alone
         ? came
         : "Bar and number: the grades of the jury. Dots: the same score with the votes of one judge alone.",
+      ...(level
+        ? [
+            `The first two cannot be told apart: ${chance(tie.q)}, corrected, over the journeys.`,
+          ]
+        : []),
     ],
     desc: rows
       .map((row) =>
@@ -378,7 +397,7 @@ function quality(jury, juryFirst) {
     height: bottom + 44,
     body:
       (alone
-        ? legend(LEFT, 100, [
+        ? legend(LEFT, 100 + (level ? 17 : 0), [
             { cls: "s1", label: "bar and number: the jury" },
             {
               cls: "ink",
@@ -568,7 +587,20 @@ function areas(jury) {
   );
   const x0 = LEFT + NAME_COLUMN;
   const cell = (W - LEFT - x0 - 2 * (rows.length - 1)) / rows.length;
-  const heads = rows.map((row) => wrapped(name(row.name), 12.5, cell, 4, true));
+  // Many columns are narrow: the largest head in which every word of every name fits, and one
+  // more line at the smallest.
+  const sizes = { 12.5: "t head", 11: "t head dense", 10: "t head denser" };
+  const size =
+    [12.5, 11].find((candidate) =>
+      rows.every((row) =>
+        name(row.name)
+          .split(" ")
+          .every((word) => textWidth(word, candidate, true) <= cell),
+      ),
+    ) ?? 10;
+  const heads = rows.map((row) =>
+    wrapped(name(row.name), size, cell, size === 10 ? 5 : 4, true),
+  );
   const top = 92 + 16 * Math.max(...heads.map((head) => head.length));
   const height = 30;
   const limit =
@@ -584,7 +616,7 @@ function areas(jury) {
           x0 + c * (cell + 2) + cell / 2,
           top - 12 - 16 * (head.length - 1 - n),
           part,
-          "t head",
+          sizes[size],
           "middle",
         ),
       ),
