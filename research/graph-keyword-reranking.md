@@ -9,7 +9,6 @@ For #116: `graph_keyword_rerank` takes the first 20 of `graph_keyword`, has a lo
 - **Qwen3-Reranker-0.6B helps less:** 0.515, ahead of `graph_keyword` beyond chance (+0.105, corrected p 0.003) but behind the 4B model (−0.069, corrected p 0.012; for each judge alone 0.011 to 0.043).
 - **No preference for prostate cancer.** The 4B model gains in all nine disease areas, in prostate cancer less than the median area (+0.109 against +0.162). Of what the best order of the 20 candidates would gain, it reaches 64 % in prostate cancer and 25 to 80 % elsewhere. What favours prostate cancer are the candidates: `graph_keyword` brings 13 fitting sources among its 20 there, 6 to 10 elsewhere ([bias](#is-the-reranker-biased)).
 - **It needs a GPU.** On the MacBook a request takes 27 s with the 8-bit build, against 81 ms for `graph_keyword`. With the bf16 model on the GPU VM, `match_journey` takes 1.0 s on the snapshot and 1.2 s on the full database ([response time](approach-comparison.md#response-time)).
-- **Settled on 2026-12-09** in the [approach comparison](approach-comparison.md#what-the-reranker-adds): the results that had no grade were graded by the three judges of the jury (the numbers here include them), the bf16 model of the GPU VM scores 0.582 with lists close to the 8-bit ones, and its response time and controlled pairs were measured on the VMs (it passes all 18 pairs).
 
 ## Graded results
 
@@ -95,18 +94,12 @@ On the MacBook, median per request: `graph_keyword` and the 8-bit build on the s
 | With the 4B model, bf16 (PyTorch, MPS) | 100 to 190 s, the machine swaps |
 | With the 0.6B model, bf16 | about 19 s |
 
-With the bf16 model on the GPU VM it takes 1.0 s on the snapshot and 1.2 s on the full database ([approach comparison](approach-comparison.md#response-time)).
-
 ## Limitations
 
 - **8 bits for bf16.** The GPU VM runs the bf16 weights. The two agree closely (above), and the lists of the GPU VM score 0.582 against 0.584 for the 8-bit ones ([approach comparison](approach-comparison.md#what-the-reranker-adds)).
 - **LLM judges and an LLM reranker.** The lead holds for each judge alone, but a preference for such results that all three share would not show there.
 - **Controlled pairs for the bf16 model only.** They ran in the [approach comparison](approach-comparison.md#controlled-pairs), not for these two builds.
 - **Nothing was tuned on the benchmark.** The depth of 20, the prompt and the two models were fixed before the runs, so the result on `holdout` is not fitted to it.
-
-## Open steps
-
-Done on 2026-12-09 in the [approach comparison](approach-comparison.md#what-the-reranker-adds): the grades, the lists and the response time of the bf16 model with `RERANK_MODEL=qwen-4b` on the VMs, and the controlled pairs.
 
 ## Reproduce
 
