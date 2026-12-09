@@ -134,7 +134,7 @@ The PubMed run does not follow references (`--max-depth 0`): on a first crawl it
 
 | Task | Command |
 |---|---|
-| Next and last runs | `systemctl list-timers 'crawler-*' 'matcher-index*' matcher-classes` |
+| Next and last runs | `systemctl list-timers 'crawler-*' 'matcher-index*' 'matcher-classes*'` |
 | Log of a run | `journalctl -u crawler@pubmed`, `journalctl -u matcher-index`, `journalctl -u matcher-classes` |
 | Crawl a source now | `sudo systemctl start --no-block crawler@pubmed` |
 | Fill in a topic | `cd /opt/patient-journey-matcher && docker compose run --rm --build crawler-pubmed pubmed --topic prostate_cancer --store --max-results 50 --max-depth 0` |

@@ -128,7 +128,8 @@ Wants=network-online.target
 [Service]
 User=$APP_USER
 WorkingDirectory=$GPU_DIR/kev
-Environment=PYTHONUNBUFFERED=1
+# A document over Kev's 65,536 tokens is read up to there instead of refused.
+Environment=PYTHONUNBUFFERED=1 KEV_TRUNCATE_STATES=1
 ExecStart=$GPU_DIR/classifier/bin/python -m kev.serve --run jaredpalmer/kev-9b --port 8009 --device cuda
 Restart=always
 RestartSec=10
@@ -161,12 +162,14 @@ case $health in
   *'"device": "cuda"'*'"device": "gpu"'*) ;;
   *) echo "=== gpu-setup: THE LOCAL MODELS DO NOT RUN ON THE GPU, see journalctl -u matcher-models ===" ;;
 esac
-# Without its kernels Kev still answers, but at a third of the speed.
+# Without its kernels Kev still answers, but at a third of the speed. Triton compiles them at the
+# first question, so the check asks one.
 for _ in $(seq 1 600); do
   curl -s -o /dev/null http://127.0.0.1:8009/v1/models && break
   sleep 2
 done
-if ! curl -s -o /dev/null http://127.0.0.1:8009/v1/models; then
+question='{"model": "kev-9b", "state": "Title: Lung cancer screening", "questions": {"topic": {"type": "choice", "instructions": "Which topic?", "criteria": {"Lung cancer": "", "Asthma": ""}}}}'
+if ! curl -sf -o /dev/null -H "Content-Type: application/json" -d "$question" http://127.0.0.1:8009/v1/systemone; then
   echo "=== gpu-setup: THE DOCUMENT CLASSIFIER DOES NOT ANSWER, see journalctl -u matcher-classifier ==="
 elif journalctl -u matcher-classifier --since "-30 min" | grep -q -i "falling back\|kernels off"; then
   echo "=== gpu-setup: THE DOCUMENT CLASSIFIER RUNS WITHOUT ITS KERNELS, see journalctl -u matcher-classifier ==="

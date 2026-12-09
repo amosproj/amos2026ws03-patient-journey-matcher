@@ -80,7 +80,7 @@ The option does not change the PubMed results of any model by more than a point.
 
 ## Chosen model and thresholds
 
-- **Model:** Kev-9B with its own kernels, the short list and the "No disease topic" option, on the GPU VM next to the production models (about 29 GB of the GPU's 96 GB). It is the most accurate on the first class, second only to Gemini on the second disease, needs no paid API, and keeps every document on our VMs.
+- **Model:** Kev-9B with its own kernels, the short list and the "No disease topic" option, on the GPU VM next to the production models (about 27 GB of the GPU's 96 GB). It is the most accurate on the first class, second only to Gemini on the second disease, needs no paid API, and keeps every document on our VMs.
 - **Classes per document:** every class with at least 1% of the probability of the most likely class, at most 8. On the PubMed sample this keeps 93% of the right classes with 4.8 classes per paper on average, and the right class of every disease document from the other sources. A document the model is unsure about gets more classes: the threshold is relative, so uncertainty widens the set instead of losing a class. Stricter rules keep fewer classes and lose more: 1 in 50 of the top probability with at most 8 classes keeps 90% with 3.5 classes; the top class alone keeps 71%. The same rule on Jev or Gemini keeps 83 to 86%, below the bar, because they give the other classes almost no probability.
 - **No disease:** stored as the class `none` with its probability, like any other class. Nothing is dropped. Kev-9B sent one disease document of 82 there, so dropping on it would miss the safety bar of #117 by far. Dropping needs a new random sample of 300 such documents, checked by a person.
 - **Changing the model or the rule** means classifying the documents again; the stored rows name the classifier.
@@ -97,7 +97,7 @@ The option does not change the PubMed results of any model by more than a point.
 - The right classes of the PubMed sample come from MeSH, not from a person. Where MeSH files a paper under another disease, a right answer counts as wrong, and a minor MeSH topic can count as a second disease that the paper hardly touches.
 - The labels of the other sources are from one person, and four were changed after seeing the answers. 100 documents, and only 9 about no disease, are too few for a safety claim.
 - The classes are the crawl topics. A disease without a topic, such as measles, can only get its field.
-- Documents are classified once. If a source changes a title or summary later, the class is not updated.
+- Documents are classified once. If a source changes a title or summary later, the class is not updated. A new topic file reaches the documents stored before it only when `QUESTION` in the job is changed, which classifies every document again.
 - Times for the whole table assume the sample's document length.
 
 ## Files
