@@ -95,6 +95,7 @@ The option does not change the PubMed results of any model by more than a point.
 ## Limitations
 
 - The right classes of the PubMed sample come from MeSH, not from a person. Where MeSH files a paper under another disease, a right answer counts as wrong, and a minor MeSH topic can count as a second disease that the paper hardly touches.
+- The 1% threshold rule was chosen by trying rules on the same 300 PubMed papers, so 93% (385 of 413 right classes; about 90% to 95% by chance alone) is optimistic, and 29 of the 134 classes never appear as a right class in either sample. After the first full run, `reference.py` can score every stored PubMed paper from its MeSH terms to measure the true share.
 - The labels of the other sources are from one person, and four were changed after seeing the answers. 100 documents, and only 9 about no disease, are too few for a safety claim.
 - The classes are the crawl topics. A disease without a topic, such as measles, can only get its field.
 - Documents are classified once. If a source changes a title or summary later, the class is not updated. A new topic file reaches the documents stored before it only when `QUESTION` in the job is changed, which classifies every document again.
@@ -102,4 +103,12 @@ The option does not change the PubMed results of any model by more than a point.
 
 ## Files
 
-In [`document-classes/`](document-classes/): the scripts named above, the MeSH mapping (`topic-mesh.json`), the right classes of the PubMed sample (`reference.json`) and the results. The documents themselves are not stored here: `sample.jsonl` and `nonpubmed.jsonl` are exported from the `documents` table by their IDs, and the per-document answers go to `runs/`, which is not committed.
+In [`document-classes/`](document-classes/): the scripts named above, the MeSH mapping (`topic-mesh.json`), the right classes of the PubMed sample (`reference.json`) and the results (`results-pubmed.json` and `results-nonpubmed.json` are copies of `runs/summary.json` and `runs/summary-nonpubmed.json` written by `analyze.py` and `analyze_nonpubmed.py`). The documents themselves are not stored here, and the per-document answers go to `runs/`, which is not committed. Export `sample.jsonl` (IDs from `sample-ids.txt`) and `nonpubmed.jsonl` (keys of `nonpubmed-labels.json`) from the `documents` table as one JSON object per line with the columns `id, source, content_type, publication_types, title, summary, subjects`, for example:
+
+```sql
+SELECT row_to_json(t) FROM (
+  SELECT id, source, content_type, publication_types, title, summary, subjects
+  FROM documents
+  WHERE id = ANY(ARRAY[...])
+) t;
+```
