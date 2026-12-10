@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:36418528",
+      "title": "Diabetes in HIV: the Link to Weight Gain"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:26216031",
+      "title": "Short-term weight gain after antiretroviral therapy initiation and subsequent risk of cardiovascular disease and diabetes: the D:A:D study"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:37437159",
+      "title": "Weight Gain After HIV Therapy Initiation: Pathophysiology and Implications"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:38871568",
+      "title": "Weight Gain and Antiretroviral Therapy"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:42770279",
+      "title": "Population health and epidemiologic trends in weight gain among people with HIV"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:33060420",
+      "title": "Metabolic Changes Associated With the Use of Integrase Strand Transfer Inhibitors Among Virally Controlled Women"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:31606734",
+      "title": "Weight Gain Following Initiation of Antiretroviral Therapy: Risk Factors in Randomized Comparative Clinical Trials"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:26352511",
+      "title": "Rising Obesity Prevalence and Weight Gain Among Adults Starting Antiretroviral Therapy in the United States and Canada"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:36343575",
+      "title": "Antiretroviral therapy and weight gain in naive HIV-1 infected patient: a narrative review"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:25761868",
+      "title": "Weight change after antiretroviral therapy and mortality"
+    }
+  ]
+}

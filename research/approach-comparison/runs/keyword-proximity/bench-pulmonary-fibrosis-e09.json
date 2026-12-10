@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:31670147",
+      "title": "Real-life comparison of pirfenidone and nintedanib in patients with idiopathic pulmonary fibrosis: A 24-month assessment"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:27544537",
+      "title": "Insights from the German Compassionate Use Program of Nintedanib for the Treatment of Idiopathic Pulmonary Fibrosis"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:33054319",
+      "title": "Systematic Review and Meta-analysis of Pirfenidone, Nintedanib, and Pamrevlumab for the Treatment of Idiopathic Pulmonary Fibrosis"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:31531619",
+      "title": "Safety and tolerability of nintedanib in patients with idiopathic pulmonary fibrosis in Brazil"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:30618768",
+      "title": "South-West of England's Experience of the Safety and Tolerability Pirfenidone and Nintedanib for the Treatment of Idiopathic Pulmonary Fibrosis (IPF)"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:8465712",
+      "title": "Alcoholic hepatitis"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:29587263",
+      "title": "A Real-Life Multicenter National Study on Nintedanib in Severe Idiopathic Pulmonary Fibrosis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:38963453",
+      "title": "Real-world safety and effectiveness of pirfenidone and nintedanib in the treatment of idiopathic pulmonary fibrosis: a systematic review and meta-analysis"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:27863518",
+      "title": "Safety and efficacy of bridging to lung transplantation with antifibrotic drugs in idiopathic pulmonary fibrosis: a case series"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:27995906",
+      "title": "ACG Clinical Guideline: Evaluation of Abnormal Liver Chemistries"
+    }
+  ]
+}

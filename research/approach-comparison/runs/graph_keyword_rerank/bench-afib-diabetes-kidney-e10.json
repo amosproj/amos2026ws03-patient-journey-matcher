@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:38061371",
+      "title": "Effects of empagliflozin on progression of chronic kidney disease: a prespecified secondary analysis from the empa-kidney trial"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:37839687",
+      "title": "Comparative Safety and Effectiveness of Warfarin or Rivaroxaban Versus Apixaban in Patients With Advanced CKD and Atrial Fibrillation: Nationwide US Cohort Study"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:32744354",
+      "title": "Consistent effects of empagliflozin on cardiovascular and kidney outcomes irrespective of diabetic kidney disease categories: Insights from the EMPA-REG OUTCOME trial"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:33181154",
+      "title": "Characterization and implications of the initial estimated glomerular filtration rate 'dip' upon sodium-glucose cotransporter-2 inhibition with empagliflozin in the EMPA-REG OUTCOME trial"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:42802896",
+      "title": "Effectiveness and Safety of Fixed-Dose Combination Metformin and Empagliflozin in Type 2 Diabetes: A Prospective, Multicenter, Real-World Study From China"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:27493136",
+      "title": "Initial Combination of Empagliflozin and Metformin in Patients With Type 2 Diabetes"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:32998143",
+      "title": "A Prospective Single-Blind Randomized Trial of Ramipril, Eplerenone and Their Combination in Type 2 Diabetic Nephropathy"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:24948511",
+      "title": "Comparison of empagliflozin and glimepiride as add-on to metformin in patients with type 2 diabetes: a 104-week randomised, active-controlled, double-blind, phase 3 trial"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:26324220",
+      "title": "Empagliflozin as add-on to metformin plus sulphonylurea in patients with type 2 diabetes"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:33084149",
+      "title": "Empagliflozin treatment effects across categories of baseline HbA1c, body weight and blood pressure as an add-on to metformin in patients with type 2 diabetes"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:15889358",
+      "title": "Management of nonsevere pneumonia in military trainees with the urinary antigen test for Streptococcus pneumoniae: an innovative approach to targeted therapy"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:26221044",
+      "title": "Pulmonary Rehabilitation in COPD: Effect of 2 Aerobic Exercise Intensities on Subject-Centered Outcomes--A Randomized Controlled Trial"
+    },
+    {
+      "rank": 3,
+      "source_id": "arxiv:2005.11856",
+      "title": "Predicting COVID-19 Pneumonia Severity on Chest X-ray with Deep Learning"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:27798219",
+      "title": "Impact of antibiotic de-escalation on clinical outcomes in community-acquired pneumococcal pneumonia"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:15086042",
+      "title": "Atypical pathogens and challenges in community-acquired pneumonia"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:41358774",
+      "title": "Community-acquired pneumonia-causing bacteria and antibiotic resistance rate among Syrian patients"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:18444850",
+      "title": "Effect of clarithromycin in patients with sepsis and ventilator-associated pneumonia"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:11355117",
+      "title": "Efficacy and tolerability of piperacillin/tazobactam versus ceftazidime in association with amikacin for treating nosocomial pneumonia in intensive care patients: a prospective randomized multicenter trial"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:32538857",
+      "title": "Neurobiology of COVID-19"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:24052464",
+      "title": "Pneumonia in hemodialysis patients: a challenging diagnosis in the emergency room"
+    }
+  ]
+}

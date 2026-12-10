@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:43105292",
+      "title": "D-Penicillamine Therapy and Aortic Root Dimensions in Wilson's Disease: A Cardiovascular Magnetic Resonance Study"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:22922372",
+      "title": "Transient elastography is a useful noninvasive tool for the evaluation of fibrosis in paediatric chronic liver disease"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:25678388",
+      "title": "Hepatic steatosis in Wilson disease--Role of copper and PNPLA3 mutations"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:16970597",
+      "title": "Validation and comparison of indexes for fibrosis and cirrhosis prediction in chronic hepatitis C patients: proposal for a pragmatic approach classification without liver biopsies"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:30269605",
+      "title": "Renal complications of liver diseases"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:27496472",
+      "title": "Profile of Gut Microbiota Associated With the Presence of Hepatocellular Cancer in Patients With Liver Cirrhosis"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:12707065",
+      "title": "Chronic parkinsonism associated with cirrhosis: a distinct subset of acquired hepatocerebral degeneration"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:39151490",
+      "title": "Acute insomnia as the initial manifestation of Wilson' s disease: A Case Report"
+    },
+    {
+      "rank": 9,
+      "source_id": "podcast:easl_podcasts:Buzzsprout-19440179",
+      "title": "A joint EASL-ERN RARE-LIVER DeepDive – Wilson’s disease: a 2026 update"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:31838861",
+      "title": "[Liver transplantation in Wilson's disease patients, 1996-2017]"
+    }
+  ]
+}

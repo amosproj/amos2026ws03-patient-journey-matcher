@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:28818019",
+      "title": "Pembrolizumab in the treatment of metastatic non-small cell lung cancer: a review of current evidence"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:39691156",
+      "title": "Triple Therapy with Budesonide/Glycopyrronium/Formoterol Fumarate Dihydrate versus Dual Therapies for Patients with COPD and Phenotypic Features of Asthma: A Pooled Post Hoc Analysis of KRONOS and ETHOS"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:33513313",
+      "title": "Pembrolizumab Plus Ipilimumab or Placebo for Metastatic Non-Small-Cell Lung Cancer With PD-L1 Tumor Proportion Score ≥ 50%: Randomized, Double-Blind Phase III KEYNOTE-598 Study"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:30955977",
+      "title": "Pembrolizumab versus chemotherapy for previously untreated, PD-L1-expressing, locally advanced or metastatic non-small-cell lung cancer (KEYNOTE-042): a randomised, open-label, controlled, phase 3 trial"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:36725331",
+      "title": "Budesonide/formoterol maintenance and reliever therapy versus fluticasone/salmeterol fixed-dose treatment in patients with COPD"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:41301796",
+      "title": "Combined Pulmonary Fibrosis and Emphysema (CPFE): A \"New\" Smoking-Related Interstitial Lung Disease (ILD)"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:22466512",
+      "title": "Chronic hypersensitivity pneumonitis: high resolution computed tomography patterns and pulmonary function indices as prognostic determinants"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:39072325",
+      "title": "Comparative long-term outcomes of pembrolizumab plus chemotherapy versus pembrolizumab monotherapy as first-line therapy for metastatic non-small-cell lung cancer: a systematic review and network meta-analysis"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:32150489",
+      "title": "Updated Analysis From KEYNOTE-189: Pembrolizumab or Placebo Plus Pemetrexed and Platinum for Previously Untreated Metastatic Nonsquamous Non-Small-Cell Lung Cancer"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:33838467",
+      "title": "Prognostic impact of KRAS mutation status for patients with stage IV adenocarcinoma of the lung treated with first-line pembrolizumab monotherapy"
+    }
+  ]
+}

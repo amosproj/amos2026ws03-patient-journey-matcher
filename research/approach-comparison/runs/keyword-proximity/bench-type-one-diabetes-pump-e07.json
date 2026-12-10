@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:28441163",
+      "title": "Recognizing type 1 diabetes mellitus in children & adolescents"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:25667022",
+      "title": "Diabetic gastroparesis"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:36689144",
+      "title": "Euglycemic Diabetic Ketoacidosis Caused by Alcoholic Pancreatitis and Starvation Ketosis"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:40097925",
+      "title": "Eye catching"
+    },
+    {
+      "rank": 5,
+      "source_id": "zenodo:14202465",
+      "title": "Recurrent Diabetic Ketoacidosis in Adolescents with Type 1 Diabetes Mellitus"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:26537317",
+      "title": "Effect of the EndoBarrier Gastrointestinal Liner on obesity and type 2 diabetes: a systematic review and meta-analysis"
+    },
+    {
+      "rank": 7,
+      "source_id": "zenodo:19330410",
+      "title": "PANCREATITIS"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:26078479",
+      "title": "Euglycemic Diabetic Ketoacidosis: A Potential Complication of Treatment With Sodium-Glucose Cotransporter 2 Inhibition"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:25473197",
+      "title": "Acute idiopathic pancreatitis in pregnancy: a case study"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:39760123",
+      "title": "Synchronous Acute Appendicitis and Cholecystitis"
+    }
+  ]
+}

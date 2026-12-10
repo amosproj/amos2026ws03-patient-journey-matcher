@@ -54,12 +54,33 @@ export function createApproaches(
 /** What `match_journey` chooses by `algorithm`: an approach or a fusion. */
 export type Matcher = Pick<Approach, "name" | "matcher">;
 
+/** A matcher without an encoder with other ranking constants, as the debug UI sets them. */
+export interface TunedVariant {
+  name: string;
+  algorithm: string;
+  tuning: Readonly<Record<string, number>>;
+}
+
+/**
+ * Settings compared on the benchmark before they become a default. `keyword-proximity` switches
+ * on the term proximity bonus at the value the debug UI starts with.
+ */
+export const TUNED_VARIANTS: readonly TunedVariant[] = [
+  {
+    name: "keyword-proximity",
+    algorithm: "keyword",
+    tuning: { proximityWeight: 0.15 },
+  },
+];
+
 /**
  * Every variant for a comparison of the matchers (research/approach-comparison.md), with one set
  * of matchers per encoder, as a server runs one encoder. A matcher that needs no encoder is one
  * variant; what an encoder adds, such as the AI summary approach, is one variant per encoder,
- * named `<matcher>-<encoder>`. A variant calls `algorithm` on the matchers `sets[set]`. The
- * encoders are SEMANTIC_MODELS by default, or SEMANTIC_MODEL alone; the reranker is RERANK_MODEL.
+ * named `<matcher>-<encoder>`. A tuned variant gets a set of its own, in which its algorithm
+ * passes the tuning to the matcher; the fusions keep the defaults. A variant calls `algorithm`
+ * on the matchers `sets[set]`. The encoders are SEMANTIC_MODELS by default, or SEMANTIC_MODEL
+ * alone; the reranker is RERANK_MODEL.
  */
 export function createVariants(
   dependencies: Dependencies,
@@ -72,6 +93,7 @@ export function createVariants(
     .map((name) => name.trim())
     .filter(Boolean),
   reranker = process.env.RERANK_MODEL,
+  tuned: readonly TunedVariant[] = TUNED_VARIANTS,
 ) {
   const matchers = (encoder: string): Matcher[] => {
     const approaches = createApproaches(dependencies, encoder);
@@ -96,6 +118,24 @@ export function createVariants(
           set: index + 1,
         });
   });
+  for (const { name, algorithm, tuning } of tuned) {
+    const matcher = sets[0].find((plain) => plain.name === algorithm)?.matcher;
+    if (!matcher)
+      throw new Error(`${name}: no matcher ${algorithm} without an encoder`);
+    sets.push([
+      {
+        name: algorithm,
+        matcher: {
+          match: (state, options) =>
+            matcher.match(state, {
+              ...options,
+              tuning: { ...tuning, ...options.tuning },
+            }),
+        },
+      },
+    ]);
+    variants.push({ name, algorithm, set: sets.length - 1 });
+  }
   return { sets, variants };
 }
 

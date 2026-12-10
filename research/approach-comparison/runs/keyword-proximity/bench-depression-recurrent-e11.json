@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:11310816",
+      "title": "Algorithm for the treatment of chronic depression"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:16816220",
+      "title": "A comparison of mirtazapine and nortriptyline following two consecutive failed medication treatments for depressed outpatients: a STAR*D report"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:28882405",
+      "title": "Efficacy of quetiapine XR vs. placebo as concomitant treatment to mood stabilizers in the control of subthreshold symptoms of bipolar disorder: Results from a pilot, randomized controlled trial"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:39096466",
+      "title": "Pharmacological Treatment of Binge Eating Disorder and Frequent Comorbid Diseases"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:29522941",
+      "title": "Validating pre-treatment body mass index as moderator of antidepressant treatment outcomes: Findings from CO-MED trial"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:20008946",
+      "title": "Combination of antidepressant medications from treatment initiation for major depressive disorder: a double-blind randomized study"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:40449742",
+      "title": "Consistent differential effects of bupropion and mirtazapine in major depression"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:1487473",
+      "title": "Bupropion in the treatment of bipolar disorders: the same old story?"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:19200424",
+      "title": "Maintenance therapy for bipolar disorder"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:26637048",
+      "title": "Efficacy and tolerability of switching therapy to vortioxetine versus other antidepressants in patients with major depressive disorder"
+    }
+  ]
+}

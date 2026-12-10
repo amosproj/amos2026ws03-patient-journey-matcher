@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:39955702",
+      "title": "Effect of semaglutide with obesity or overweight individuals without diabetes: an Umbrella review of systematic reviews"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:38996661",
+      "title": "Metabolic effects of very-low calorie diet, Semaglutide, or combination of the two, in individuals with type 2 diabetes mellitus"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:24251713",
+      "title": "Maldigestion from pancreatic exocrine insufficiency"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:39223865",
+      "title": "Beneficial effect of oral semaglutide for type 2 diabetes mellitus in patients with metabolic dysfunction-associated steatotic liver disease: A prospective, multicentre, observational study"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:40712645",
+      "title": "Real-World Evidence of the Effect of Adjunctive Semaglutide on Weight Change, Glycemic Control, and Metabolic Dysfunction-Associated Steatotic Liver Disease in People with Type 1 Diabetes"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:40022548",
+      "title": "The promise of glucagon-like peptide 1 receptor agonists (GLP-1RA) for the treatment of obesity: a look at phase 2 and 3 pipelines"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:36579723",
+      "title": "Comparative effectiveness of glucagon-like peptide-1 receptor agonists for the management of obesity in adults without diabetes: A network meta-analysis of randomized clinical trials"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:36152590",
+      "title": "Enteral nutrition for children with acute leukemia-related pancreatitis"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:34305810",
+      "title": "Safety of Semaglutide"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:18983441",
+      "title": "The role of free fatty acids, pancreatic lipase and Ca+ signalling in injury of isolated acinar cells and pancreatitis model in lipoprotein lipase-deficient mice"
+    }
+  ]
+}

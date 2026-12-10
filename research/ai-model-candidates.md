@@ -85,7 +85,7 @@ On the GPU VM while it was otherwise idle: the model service held 10.7 GB, no tr
 | Qwen3-Reranker-4B, 50 candidates | 2.9 s | |
 | Qwen3-Reranker-8B, 50 candidates | 4.2 s | |
 
-The reranker comes on top of the encoder and the search, which take about 4 s per call on the full database today ([response time](approach-comparison.md#response-time)). Indexing the full database with the 8B encoder would take about 5 hours on an idle GPU.
+The reranker comes on top of the encoder and the search, which take about 3 s per call on the full database today ([response time](approach-comparison.md#response-time)). Indexing the full database with the 8B encoder would take about 5 hours on an idle GPU.
 
 ## Limitations
 

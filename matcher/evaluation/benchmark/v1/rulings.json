@@ -19,6 +19,20 @@
         "reason": "Level 3, the treatment running at the focus: an SGLT2 inhibitor is running and was explicitly continued at e10 despite the eGFR fall, his eGFR 34 and UACR 286 lie inside the trial range, and a different molecule of the same class in his own setting is not capped by the rule on treatments not received."
       }
     ],
+    "bench-anxiety-disorder-e04": [
+      {
+        "source_id": "pubmed:34353051",
+        "grade": 3,
+        "adjudicator": "claude-opus-5-5",
+        "reason": "Fits the focus (treatment just started at the focus): the study starts escitalopram in untreated GAD patients and reports 8-week HAM-A remission, so it has patient outcomes and the lab-only cap does not apply, and the inpatient detail does not change the disease, phase or treatment that began at the focus."
+      },
+      {
+        "source_id": "pubmed:39471716",
+        "grade": 3,
+        "adjudicator": "gemini-4-neon",
+        "reason": "Fits the focus (grade 3): the study evaluates the exact treatment just started at e04 (escitalopram 5 mg to 10 mg in newly diagnosed GAD) and reports 2- to 12-week improvement in anxiety and insomnia including in GAD patients without comorbid SDB."
+      }
+    ],
     "bench-depression-recurrent-e05": [
       {
         "source_id": "pubmed:28697253",
@@ -57,6 +71,12 @@
         "reason": "The different-situation rule applies because the trial concerns biopsy-confirmed NASH with staged fibrosis, whereas this patient has MASLD without established steatohepatitis or fibrosis stage."
       },
       {
+        "source_id": "pubmed:38241775",
+        "grade": 3,
+        "adjudicator": "claude-opus-5-5",
+        "reason": "Fits the focus (treatment just started at the focus and its side effects): the review covers semaglutide, including Wegovy for weight loss, and its GI effects, pancreatitis and biliary disease, the very risks screened and explained at the semaglutide start, while the emergency-clinician audience is a source attribute that does not count rather than a wrong setting."
+      },
+      {
         "source_id": "pubmed:39412509",
         "grade": 1,
         "adjudicator": "gpt-6.1-sol",
@@ -67,6 +87,12 @@
         "grade": 3,
         "adjudicator": "gemini-4-neon",
         "reason": "Fits the focus: the guidance directly addresses VCTE-based candidate selection, initiation, and monitoring of semaglutide 2.4 mg weekly alongside lifestyle therapy in obese adults with non-cirrhotic MASLD/MASH and suspected significant fibrosis, matching the treatment started at e05 without MASH or F2-F3 fibrosis being ruled out."
+      },
+      {
+        "source_id": "pubmed:43064954",
+        "grade": 3,
+        "adjudicator": "gpt-6.1-sol",
+        "reason": "The abstract reports clinical benefits of GLP-1 receptor agonists in MASLD, directly matching semaglutide initiation at the focus regardless of the review's broader scope."
       }
     ],
     "bench-pneumonia-sepsis-e03": [
@@ -109,6 +135,28 @@
         "grade": 2,
         "adjudicator": "claude-opus-5-5",
         "reason": "Level 2, an older event whose effects continue: the trial compares approaches to the completed prostatectomy by continence and potency recovery, the effects the context lists as ongoing, and addresses nothing done at e14 such as penile rehabilitation, pelvic floor training or PSA follow-up."
+      },
+      {
+        "source_id": "pubmed:37032279",
+        "grade": 2,
+        "adjudicator": "gemini-4-neon",
+        "reason": "Fits the context (grade 2): although NeuroSAFE is an intraoperative technique the patient did not receive, the paper's 1- and 2-year continence and erectile function outcomes after nerve-sparing RARP match the continuing functional effects of prior surgery (e11) and the general post-RARP recovery state rather than the specific interventions at e14."
+      }
+    ],
+    "bench-pulmonary-fibrosis-e09": [
+      {
+        "source_id": "pubmed:27995906",
+        "grade": 2,
+        "adjudicator": "gpt-6.1-sol",
+        "reason": "The guideline fits the context rule by addressing the transaminase elevations that help explain the treatment switch, although it does not address antifibrotic treatment or switching."
+      }
+    ],
+    "bench-stroke-carotid-e11": [
+      {
+        "source_id": "pubmed:22573127",
+        "grade": 3,
+        "adjudicator": "claude-opus-5-5",
+        "reason": "Fits the focus (treatment running or just started at the focus): the trial up-titrates ramipril to 10 mg in elderly hypertensive patients (65-89 years) whose BP is not normalized and measures 24-h ambulatory BP, matching the ramipril increase for persistent 24-h hypertension at the focus, and the rule on a treatment not received in a setting the patient is not in does not apply because the patient takes ramipril and is an elderly hypertensive."
       }
     ],
     "bench-type-one-diabetes-pump-e04": [

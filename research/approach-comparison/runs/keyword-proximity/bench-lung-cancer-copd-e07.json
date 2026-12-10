@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:41173143",
+      "title": "First-Line Sacituzumab Govitecan Plus Pembrolizumab in Metastatic NSCLC: PD-L1 TPS Less Than 50% and More Than or Equal to 50% Cohorts of the EVOKE-02 Study"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:29062229",
+      "title": "Triple therapy in COPD: new evidence with the extrafine fixed combination of beclomethasone dipropionate, formoterol fumarate, and glycopyrronium bromide"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:33183972",
+      "title": "Differential Efficacy of Pembrolizumab According to Metastatic Sites in Patients With PD-L1 Strongly Positive (TPS ≥ 50%) NSCLC"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:33757520",
+      "title": "Efficacy and safety of single-inhaler extrafine triple therapy versus inhaled corticosteroid plus long-acting beta2 agonist in eastern Asian patients with COPD: the TRIVERSYTI randomised controlled trial"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:27598678",
+      "title": "Single inhaler triple therapy versus inhaled corticosteroid plus long-acting β2-agonist therapy for chronic obstructive pulmonary disease (TRILOGY): a double-blind, parallel group, randomised controlled trial"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:33513313",
+      "title": "Pembrolizumab Plus Ipilimumab or Placebo for Metastatic Non-Small-Cell Lung Cancer With PD-L1 Tumor Proportion Score ≥ 50%: Randomized, Double-Blind Phase III KEYNOTE-598 Study"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:28818019",
+      "title": "Pembrolizumab in the treatment of metastatic non-small cell lung cancer: a review of current evidence"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:30955977",
+      "title": "Pembrolizumab versus chemotherapy for previously untreated, PD-L1-expressing, locally advanced or metastatic non-small-cell lung cancer (KEYNOTE-042): a randomised, open-label, controlled, phase 3 trial"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:36108662",
+      "title": "Pembrolizumab versus placebo as adjuvant therapy for completely resected stage IB-IIIA non-small-cell lung cancer (PEARLS/KEYNOTE-091): an interim analysis of a randomised, triple-blind, phase 3 trial"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:30587953",
+      "title": "Triple therapy (ICS/LABA/LAMA) in COPD: time for a reappraisal"
+    }
+  ]
+}

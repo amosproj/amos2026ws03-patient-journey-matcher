@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:26115513",
+      "title": "COMBINED MIRTAZAPINE AND SSRI TREATMENT OF PTSD: A PLACEBO-CONTROLLED TRIAL"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:15491244",
+      "title": "Response acceleration with mirtazapine augmentation of citalopram in obsessive-compulsive disorder patients without comorbid depression: a pilot study"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:41679391",
+      "title": "Management of insomnia symptoms in depressed patients treated with agomelatine, mirtazapine and trazodone: A systematic review and meta-analysis"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:14658972",
+      "title": "Comparative effects of mirtazapine and fluoxetine on sleep physiology measures in patients with major depression and insomnia"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:11743835",
+      "title": "Similar effectiveness of paroxetine, fluoxetine, and sertraline in primary care: a randomized trial"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:18289144",
+      "title": "Effectiveness of mirtazapine for nausea and insomnia in cancer patients with depression"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:15575802",
+      "title": "Daytime sleepiness and insomnia as correlates of depression"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:10549683",
+      "title": "Zolpidem for persistent insomnia in SSRI-treated depressed patients"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:38019131",
+      "title": "Sertraline with desvenlafaxine and sertraline with mirtazapine as treatment initiation in MDD patients with moderate to severe depression and effect on inflammatory markers"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:11642476",
+      "title": "A naturalistic open-label study of mirtazapine in autistic and other pervasive developmental disorders"
+    }
+  ]
+}

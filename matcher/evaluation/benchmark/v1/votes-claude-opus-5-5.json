@@ -216,6 +216,12 @@
         "evidence": "apixaban and rivaroxaban dosing for atrial fibrillation and venous thromboembolism in advanced chronic kidney disease"
       },
       {
+        "source_id": "pubmed:27311528",
+        "grade": 0,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "patients with advanced chronic kidney disease (creatinine clearance <30 ml/min) and those on dialysis"
+      },
+      {
         "source_id": "pubmed:27893331",
         "grade": 0,
         "flags": "wrong_disease_or_population",
@@ -1064,6 +1070,12 @@
         "evidence": "outlines the clinical applications, mechanisms of action, possible adverse effects, and drug interactions of escitalopram"
       },
       {
+        "source_id": "pubmed:39471716",
+        "grade": 3,
+        "flags": "",
+        "evidence": "showed overall improvement in anxiety, depression, and insomnia symptoms after 12 weeks of escitalopram treatment"
+      },
+      {
         "source_id": "pubmed:16316482",
         "grade": 2,
         "flags": "",
@@ -1086,6 +1098,12 @@
         "grade": 2,
         "flags": "",
         "evidence": "first-line treatment for patients with GAD should consist of an antidepressant"
+      },
+      {
+        "source_id": "pubmed:34353051",
+        "grade": 2,
+        "flags": "",
+        "evidence": "higher baseline adiponectin level predicts a better treatment remission treated by escitalopram"
       },
       {
         "source_id": "pubmed:20531128",
@@ -1378,6 +1396,12 @@
         "evidence": "Escitalopram for the management of major depressive disorder"
       },
       {
+        "source_id": "pubmed:29522941",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "personalize the treatment of depression"
+      },
+      {
         "source_id": "pubmed:32857933",
         "grade": 0,
         "flags": "wrong_disease_or_population",
@@ -1464,6 +1488,12 @@
         "evidence": "Dupilumab is well tolerated, though blood eosinophilia and conjunctivitis may occur"
       },
       {
+        "source_id": "pubmed:24761528",
+        "grade": 2,
+        "flags": "",
+        "evidence": "severe asthmatics uncontrolled under ICS/LABA combination"
+      },
+      {
         "source_id": "pubmed:25895466",
         "grade": 2,
         "flags": "",
@@ -1476,10 +1506,22 @@
         "evidence": "adding a long-acting muscarinic antagonist (LAMA) to combination long-acting beta2-agonists (LABA) and inhaled corticosteroids (ICS) in adults whose asthma is not well controlled"
       },
       {
+        "source_id": "pubmed:26929422",
+        "grade": 2,
+        "flags": "",
+        "evidence": "recommended alternative therapy at steps 4 and 5 in adult patients with a history of exacerbations"
+      },
+      {
         "source_id": "pubmed:27492532",
         "grade": 2,
         "flags": "",
         "evidence": "tiotropium Respimat 5 μg add-on to ICS plus a LABA were performed in parallel in patients with severe symptomatic asthma"
+      },
+      {
+        "source_id": "pubmed:28140686",
+        "grade": 2,
+        "flags": "",
+        "evidence": "poorly controlled severe asthma despite the use of ICS and LABA"
       },
       {
         "source_id": "pubmed:29174062",
@@ -1512,6 +1554,12 @@
         "evidence": "biologic therapy that is currently being used in eosinophilic asthma management in mainly the adult population"
       },
       {
+        "source_id": "pubmed:40050074",
+        "grade": 2,
+        "flags": "",
+        "evidence": "After biologic therapy or other anti-asthma therapy"
+      },
+      {
         "source_id": "zenodo:17366592",
         "grade": 2,
         "flags": "",
@@ -1522,6 +1570,12 @@
         "grade": 1,
         "flags": "wrong_phase_or_setting",
         "evidence": "adding a LAMA to ICS compared with adding a LABA for adults whose asthma is not well controlled on ICS alone"
+      },
+      {
+        "source_id": "pubmed:26301488",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "adults whose asthma was not well controlled by ICS alone"
       },
       {
         "source_id": "pubmed:26505596",
@@ -1540,6 +1594,12 @@
         "grade": 1,
         "flags": "wrong_phase_or_setting",
         "evidence": "adult patients with uncontrolled moderate asthma to evaluate the effects of add-on treatments"
+      },
+      {
+        "source_id": "pubmed:29420077",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "adults with mild to moderate uncontrolled persistent asthma"
       },
       {
         "source_id": "pubmed:31435830",
@@ -1936,6 +1996,12 @@
         "evidence": "active first-line therapy for patients with metastatic colorectal cancer"
       },
       {
+        "source_id": "pubmed:18172173",
+        "grade": 0,
+        "flags": "wrong_disease_or_population wrong_phase_or_setting",
+        "evidence": "untreated advanced esophagogastric cancer"
+      },
+      {
         "source_id": "pubmed:18398148",
         "grade": 0,
         "flags": "wrong_phase_or_setting",
@@ -2294,6 +2360,12 @@
         "evidence": "Bupropion increased REM latency (p=0.043) but did not impact PSG sleep continuity"
       },
       {
+        "source_id": "pubmed:32512768",
+        "grade": 2,
+        "flags": "",
+        "evidence": "combination of antidepressants including bupropion, tricyclics, or mirtazapine"
+      },
+      {
         "source_id": "pubmed:40449742",
         "grade": 2,
         "flags": "",
@@ -2340,6 +2412,12 @@
         "grade": 1,
         "flags": "wrong_phase_or_setting",
         "evidence": "first-step acute-phase (12 weeks) and long-term (7 months) treatment"
+      },
+      {
+        "source_id": "pubmed:26637048",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "switching to vortioxetine leads to numerically higher remission rates"
       },
       {
         "source_id": "pubmed:29522941",
@@ -2570,6 +2648,12 @@
         "grade": 0,
         "flags": "wrong_disease_or_population wrong_phase_or_setting",
         "evidence": "in Adults with HIV/HBV Coinfection"
+      },
+      {
+        "source_id": "pubmed:41109279",
+        "grade": 0,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "started B/F/TAF with CD4 <200/mm3, representing advanced HIV disease (AHD)"
       },
       {
         "source_id": "pubmed:41344350",
@@ -2906,6 +2990,12 @@
         "evidence": "two inhalations of extrafine BDP/FF/G (87 μg/5 μg/9 μg) twice per day"
       },
       {
+        "source_id": "pubmed:30587953",
+        "grade": 2,
+        "flags": "",
+        "evidence": "triple therapy is the most effective treatment in moderate/severe symptomatic patients with COPD at risk of exacerbations"
+      },
+      {
         "source_id": "pubmed:31446994",
         "grade": 2,
         "flags": "",
@@ -3218,6 +3308,12 @@
         "grade": 0,
         "flags": "wrong_disease_or_population",
         "evidence": "Patients With Inflammatory Bowel Disease Receiving Immune Suppression"
+      },
+      {
+        "source_id": "pubmed:28906034",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "a distinct COPD phenotype associated with BS exposure"
       },
       {
         "source_id": "pubmed:30354950",
@@ -3856,6 +3952,12 @@
         "evidence": "describe the utilization of disease-modifying treatments (DMTs) in relapsing-remitting multiple sclerosis"
       },
       {
+        "source_id": "pubmed:33975489",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "MS patients following induction of cladribine"
+      },
+      {
         "source_id": "pubmed:39823554",
         "grade": 1,
         "flags": "wrong_phase_or_setting",
@@ -4202,6 +4304,12 @@
         "evidence": "gastrointestinal side effects, pancreatic safety (pancreatitis and pancreatic cancer), thyroid cancer, gallbladder events"
       },
       {
+        "source_id": "pubmed:38241775",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Pancreatitis and biliary disease may also occur"
+      },
+      {
         "source_id": "pubmed:38813830",
         "grade": 3,
         "flags": "",
@@ -4274,6 +4382,12 @@
         "evidence": "may be preferred in adults with obesity or T2D"
       },
       {
+        "source_id": "zenodo:21860169",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Wegovy for chronic weight management"
+      },
+      {
         "source_id": "pubmed:36549643",
         "grade": 2,
         "flags": "",
@@ -4314,6 +4428,12 @@
         "grade": 2,
         "flags": "",
         "evidence": "GLP-1-based therapies will change the treatment of obesity and its comorbidities including steatotic liver disease"
+      },
+      {
+        "source_id": "pubmed:43064954",
+        "grade": 2,
+        "flags": "",
+        "evidence": "In MASLD, GLP1-RA and bariatric surgery improve hepatic steatosis and steatohepatitis without aggravation of fibrosis"
       },
       {
         "source_id": "pubmed:34465857",
@@ -4686,6 +4806,12 @@
         "evidence": "Use of combination therapy is warranted in severe infections with shock"
       },
       {
+        "source_id": "pubmed:25688779",
+        "grade": 3,
+        "flags": "",
+        "evidence": "patients with severe community-acquired pneumonia and high initial inflammatory response"
+      },
+      {
         "source_id": "pubmed:29119848",
         "grade": 3,
         "flags": "",
@@ -4876,6 +5002,12 @@
         "grade": 0,
         "flags": "wrong_disease_or_population",
         "evidence": "non-ventilator-associated hospital-acquired pneumonia"
+      },
+      {
+        "source_id": "pubmed:40705318",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "Diverticulitis is defined as inflammation of these diverticula"
       },
       {
         "source_id": "zenodo:14599349",
@@ -5224,6 +5356,12 @@
         "evidence": "triplet therapy had the highest likelihood of improved OS in patients with high-volume disease"
       },
       {
+        "source_id": "pubmed:36058809",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Triplet therapy, consisting of an ARAT, docetaxel, and ADT, ranked first in systematic treatment in mHSPC"
+      },
+      {
         "source_id": "pubmed:36763112",
         "grade": 3,
         "flags": "",
@@ -5306,6 +5444,12 @@
         "grade": 1,
         "flags": "wrong_phase_or_setting",
         "evidence": "docetaxel to treat castration-resistant advanced prostate cancer"
+      },
+      {
+        "source_id": "pubmed:30197098",
+        "grade": 1,
+        "flags": "",
+        "evidence": "summarizes the key clinical data, including ongoing trials, for hormonal therapies in CRPC"
       },
       {
         "source_id": "pubmed:37183160",
@@ -5416,6 +5560,12 @@
         "grade": 2,
         "flags": "",
         "evidence": "PSA ≤ 0.2 ng/mL at 7 months is prognostic for longer overall survival"
+      },
+      {
+        "source_id": "pubmed:38722620",
+        "grade": 2,
+        "flags": "",
+        "evidence": "particularly patients with high-volume, high-risk, or de novo metastatic disease"
       },
       {
         "source_id": "pubmed:39279580",
@@ -5866,6 +6016,12 @@
         "evidence": "penile rehabilitation with phosphodiesterase-5 inhibitors on recovery of erectile function"
       },
       {
+        "source_id": "pubmed:37032279",
+        "grade": 3,
+        "flags": "",
+        "evidence": "unilateral or bilateral NS surgery, use of 0-1 pads/d was reported by 93% after 1 yr"
+      },
+      {
         "source_id": "pubmed:37526397",
         "grade": 3,
         "flags": "",
@@ -6216,6 +6372,12 @@
         "evidence": "liver function enzymes in diagnosis of choledocholithiasis in biliary colic patients"
       },
       {
+        "source_id": "pubmed:24939964",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "patients with alcohol dependence and alcoholic hepatitis"
+      },
+      {
         "source_id": "pubmed:26707029",
         "grade": 0,
         "flags": "wrong_disease_or_population",
@@ -6440,6 +6602,12 @@
         "evidence": "overweight or obese patients with major depressive disorder"
       },
       {
+        "source_id": "pubmed:27995906",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "The evaluation of hepatocellular injury includes testing for viral hepatitis A, B, and C"
+      },
+      {
         "source_id": "pubmed:31718637",
         "grade": 0,
         "flags": "wrong_disease_or_population",
@@ -6488,6 +6656,12 @@
         "grade": 3,
         "flags": "",
         "evidence": "The benefit of surgery was more profound in patients with internal carotid artery stenosis greater than 70%"
+      },
+      {
+        "source_id": "pubmed:21307169",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Periprocedural stroke and death rates were significantly lower for CEA in symptomatic patients"
       },
       {
         "source_id": "pubmed:32105259",
@@ -6802,6 +6976,12 @@
         "grade": 1,
         "flags": "",
         "evidence": "imperfect adherence (i.e. occasionally missing prescribed doses)"
+      },
+      {
+        "source_id": "pubmed:22573127",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "Olmesartan medoxomil provides a more effective and sustained 24-h BP control than ramipril"
       },
       {
         "source_id": "pubmed:22728905",
@@ -7274,6 +7454,12 @@
         "grade": 1,
         "flags": "wrong_phase_or_setting",
         "evidence": "Hemolysis During Diabetic Ketoacidosis Revealing Glucose-6-Phosphate Dehydrogenase Deficiency in New-Onset Type 1 Diabetes"
+      },
+      {
+        "source_id": "pubmed:25473197",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "Acute idiopathic pancreatitis in pregnancy"
       },
       {
         "source_id": "pubmed:25667022",
@@ -7852,6 +8038,12 @@
         "evidence": "Penicillamine is a well-established treatment for Wilson's disease; however, it is associated with a spectrum of cutaneous complications"
       },
       {
+        "source_id": "pubmed:12925721",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "abdominal malignant disease in patients with Wilson's disease on long-term follow-up"
+      },
+      {
         "source_id": "pubmed:25369181",
         "grade": 1,
         "flags": "wrong_phase_or_setting",
@@ -8040,6 +8232,12 @@
         "evidence": "urgent liver transplantation for acute liver failure ... decompensated liver cirrhosis"
       },
       {
+        "source_id": "pubmed:38627672",
+        "grade": 1,
+        "flags": "",
+        "evidence": "non-invasively predict the occurrence risk of compensated WD cirrhosis"
+      },
+      {
         "source_id": "pubmed:39151490",
         "grade": 1,
         "flags": "wrong_phase_or_setting",
@@ -8116,6 +8314,12 @@
         "grade": 0,
         "flags": "wrong_disease_or_population",
         "evidence": "280 eligible children with CKD stages 2-4"
+      },
+      {
+        "source_id": "pubmed:30686905",
+        "grade": 0,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "WD-associated cirrhosis group (60 patients)"
       },
       {
         "source_id": "pubmed:32220834",
