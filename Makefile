@@ -1,4 +1,4 @@
-.PHONY: build test start debug sbom db seed index benchmark-graph transcribe graph
+.PHONY: build test start debug sbom db seed index classify benchmark-graph transcribe graph
 
 PORT ?= 8765
 export SEMANTIC_MODEL SEMANTIC_MODELS SEMANTIC_URL SEMANTIC_DEVICE RERANK_MODEL SUMMARY_URL SUMMARY_MODEL SUMMARY_DEVICE SUMMARY_PROVIDER GEMINI_MODEL SUMMARY_THRESHOLD_CHARACTERS
@@ -10,7 +10,7 @@ ifneq ($(wildcard .env),)
 include .env
 LOCAL_DATABASE_URL := postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@127.0.0.1:$(or $(POSTGRES_PORT),5432)/$(POSTGRES_DB)
 export TEST_DATABASE_URL ?= $(LOCAL_DATABASE_URL)
-seed index benchmark-graph transcribe start debug-ai index-ai start-ai: export DATABASE_URL ?= $(LOCAL_DATABASE_URL)
+seed index classify benchmark-graph transcribe start debug-ai index-ai start-ai: export DATABASE_URL ?= $(LOCAL_DATABASE_URL)
 endif
 
 # Only if it is set: make passes an exported variable that is not set as an empty one, and
@@ -56,6 +56,11 @@ db:
 # 6 minutes); see scripts/seed.py.
 seed: db
 	cd crawler && uv run --locked python ../scripts/seed.py
+
+# Sorts the documents without classes into the crawl topics with a decision model, Kev-9B on the
+# GPU VM by default (research/document-classes.md); settings in crawler/.env.
+classify:
+	cd crawler && uv run --locked crawler classify
 
 # Brings the indexes of the approaches up to date with the stored documents; run it after a
 # crawl. All approaches, or the ones named, e.g. `make index APPROACHES=keyword`.

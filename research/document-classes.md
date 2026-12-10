@@ -80,10 +80,17 @@ The option does not change the PubMed results of any model by more than a point.
 
 ## Chosen model and thresholds
 
-- **Model:** Kev-9B with its own kernels, the short list and the "No disease topic" option, on the GPU VM next to the production models (about 29 GB of the GPU's 96 GB). It is the most accurate on the first class, second only to Gemini on the second disease, needs no paid API, and keeps every document on our VMs.
+- **Model:** Kev-9B with its own kernels, the short list and the "No disease topic" option, on the GPU VM next to the production models (about 27 GB of the GPU's 96 GB). It is the most accurate on the first class, second only to Gemini on the second disease, needs no paid API, and keeps every document on our VMs.
 - **Classes per document:** every class with at least 1% of the probability of the most likely class, at most 8. On the PubMed sample this keeps 93% of the right classes with 4.8 classes per paper on average, and the right class of every disease document from the other sources. A document the model is unsure about gets more classes: the threshold is relative, so uncertainty widens the set instead of losing a class. Stricter rules keep fewer classes and lose more: 1 in 50 of the top probability with at most 8 classes keeps 90% with 3.5 classes; the top class alone keeps 71%. The same rule on Jev or Gemini keeps 83 to 86%, below the bar, because they give the other classes almost no probability.
 - **No disease:** stored as the class `none` with its probability, like any other class. Nothing is dropped. Kev-9B sent one disease document of 82 there, so dropping on it would miss the safety bar of #117 by far. Dropping needs a new random sample of 300 such documents, checked by a person.
 - **Changing the model or the rule** means classifying the documents again; the stored rows name the classifier.
+
+## Classification job and routing
+
+- **Job:** [`crawler classify`](../crawler/src/crawler/classify.py) (`make classify`) asks the model about every document that has no classes from the current classifier, 16 at a time, and stores the classes it keeps in `document_classes` ([storage](../Documentation/design/storage.md#document-classes)). On the VM a timer runs it every morning at 06:20 UTC after the crawls; Kev-9B runs on the GPU VM as the service `matcher-classifier` ([deployment](../Documentation/build-deploy/deployment.md#the-gpu-vm)). The first run classifies the whole table, about 19 to 20 hours.
+- **Routing:** a document belongs to the scope of every class it keeps, so a paper on diabetes and kidney disease is in both. `SELECT document_id FROM document_classes WHERE class = 'lung_cancer'` gives the documents of a class. The classes of a patient's diagnoses and the narrowing of the matcher's search to their documents are a follow-up; the matcher does not read the classes yet.
+- **No disease:** `none` is kept like any other class. It often comes as a low class next to diseases: on 77 of the 300 PubMed papers, none of them with `none` first. A document is about no disease only when `none` is its most likely class.
+- **Same question as the study:** the job builds the same request as [`classify.py`](document-classes/classify.py) for all 400 documents of both samples, byte for byte. Run end to end on them, with the 400 documents in a database and Kev installed as `deploy/gpu-setup.sh` installs it, it gives the numbers above again: 97.7% first class right, 93.2% of the right classes kept with 4.84 classes per paper, and a right class for every disease document from the other sources, at 10.9 documents per second.
 
 ## Limitations
 
@@ -91,7 +98,7 @@ The option does not change the PubMed results of any model by more than a point.
 - The 1% threshold rule was chosen by trying rules on the same 300 PubMed papers, so 93% (385 of 413 right classes; about 90% to 95% by chance alone) is optimistic, and 29 of the 134 classes never appear as a right class in either sample. After the first full run, `reference.py` can score every stored PubMed paper from its MeSH terms to measure the true share.
 - The labels of the other sources are from one person, and four were changed after seeing the answers. 100 documents, and only 9 about no disease, are too few for a safety claim.
 - The classes are the crawl topics. A disease without a topic, such as measles, can only get its field.
-- Documents are classified once. If a source changes a title or summary later, the class is not updated.
+- Documents are classified once. If a source changes a title or summary later, the class is not updated. A new topic file reaches the documents stored before it only when `QUESTION` in the job is changed, which classifies every document again.
 - Times for the whole table assume the sample's document length.
 
 ## Files

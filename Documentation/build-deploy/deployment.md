@@ -23,7 +23,7 @@ Our quota is 50 vCPUs, 146.5 GB RAM and 2000 GB volume storage.
 
 ## The GPU VM
 
-A second VM has the GPU. The local models run on it: the encoders of [semantic matching](../../matcher/README.md#semantic-matching), the model that writes the summaries, and speech-to-text.
+A second VM has the GPU. The local models run on it: the encoders of [semantic matching](../../matcher/README.md#semantic-matching), the model that writes the summaries, the [document classifier](../../research/document-classes.md) and speech-to-text.
 
 | | |
 |---|---|
@@ -34,11 +34,12 @@ A second VM has the GPU. The local models run on it: the encoders of [semantic m
 | Login user | `debian`, with the same SSH keys as the matcher VM |
 | Repository on the VM | `/opt/patient-journey-matcher` |
 | Encoders and summaries | Service `matcher-models`, `http://127.0.0.1:8766` on the VM |
+| Document classifier | Service `matcher-classifier`: Kev-9B, `http://127.0.0.1:8009` on the VM, about 27 GB of the GPU |
 | Speech-to-text | Command `matcher-transcribe`, which the [transcription job](#transcription) of the matcher VM runs for each audio file |
 
 Both VMs are in the security group `default`, so they reach each other on every port. Log in from the matcher VM with `ssh gpu`, or directly with `ssh debian@172.17.66.139` over eduVPN. A new SSH key goes on both VMs.
 
-**How the matcher VM uses it.** [`deploy/vm-setup.sh`](../../deploy/vm-setup.sh) connects the two when the SSH configuration of `debian` names the host `gpu`. The service `matcher-gpu` is an SSH tunnel: the models of the GPU VM answer at `127.0.0.1:8766` of the matcher VM, where the matcher looks for its encoder. So it needs no setting, and no text of a patient journey crosses the network unencrypted. The transcription job sends each audio file with `ssh gpu matcher-transcribe`. The MCP server then offers semantic matching (`algorithm: "ai_summary"`) with the first default encoder of the [model catalog](../../matcher/algorithms/ai-summary/models.json), and the timer `matcher-index-ai` brings the AI index of the default encoders up to date every day. It runs apart from `make index`, whose full texts can take days; `sudo systemctl start --no-block matcher-index-ai` runs it now, and the debug UI builds the index under Index › AI too. The MCP server writes summaries once the root `.env` has `SUMMARY_URL=http://127.0.0.1:8766` ([settings](../../.env.example)). Do not run `make index-ai` on the matcher VM: it starts an encoder of its own on the processors there.
+**How the matcher VM uses it.** [`deploy/vm-setup.sh`](../../deploy/vm-setup.sh) connects the two when the SSH configuration of `debian` names the host `gpu`. The service `matcher-gpu` is an SSH tunnel: the models of the GPU VM answer at `127.0.0.1:8766` of the matcher VM, where the matcher looks for its encoder, and the document classifier at `127.0.0.1:8009`, where `make classify` looks for it. So it needs no setting, and no text of a patient journey crosses the network unencrypted. The transcription job sends each audio file with `ssh gpu matcher-transcribe`. The MCP server then offers semantic matching (`algorithm: "ai_summary"`) with the first default encoder of the [model catalog](../../matcher/algorithms/ai-summary/models.json), and the timer `matcher-index-ai` brings the AI index of the default encoders up to date every day. It runs apart from `make index`, whose full texts can take days; `sudo systemctl start --no-block matcher-index-ai` runs it now, and the debug UI builds the index under Index › AI too. The MCP server writes summaries once the root `.env` has `SUMMARY_URL=http://127.0.0.1:8766` ([settings](../../.env.example)). Do not run `make index-ai` on the matcher VM: it starts an encoder of its own on the processors there.
 
 **The models choose the GPU themselves.** Without one, or with one that is full, they run on the processors of their VM, many times slower. The vectors are the same as on a processor, so an index built there stays valid.
 
@@ -46,7 +47,7 @@ Both VMs are in the security group `default`, so they reach each other on every 
 |---|---|
 | Device of the models | `curl -s http://127.0.0.1:8766/health` on either VM: `"device": "cuda"` for the encoders and `"gpu"` for the summaries; the debug UI shows it under Index › AI |
 | Load of the GPU | `nvidia-smi`, or `nvtop` |
-| State and log of the models | `systemctl status matcher-models`, `journalctl -u matcher-models -f` |
+| State and log of the models | `systemctl status matcher-models`, `journalctl -u matcher-models -f`; the classifier: `matcher-classifier` |
 | State of the tunnel, on the matcher VM | `systemctl status matcher-gpu` |
 | Update to the newest `main` | `cd /opt/patient-journey-matcher && git pull && sudo bash deploy/gpu-setup.sh` |
 | Run another [model of the catalog](../../matcher/README.md#semantic-matching) | Name it in `/opt/patient-journey-matcher/.env` on the GPU VM (`SEMANTIC_MODELS`, `SUMMARY_MODEL`), then `sudo systemctl restart matcher-models`: the start downloads it. The matcher VM needs the same `SUMMARY_MODEL` in its `.env`, and `SEMANTIC_MODEL` and `SEMANTIC_MODELS` there to match and index with another encoder |
@@ -57,6 +58,8 @@ Both VMs are in the security group `default`, so they reach each other on every 
 - **A GPU that fails while the models run** is not replaced by the processors: restart `matcher-models`.
 - **While the GPU VM is down,** the transcription job waits and keeps trying, and summaries and semantic matching are not available. An encoder started in the debug UI of the matcher VM takes over on its processors.
 - **NVIDIA's driver and CUDA libraries are not open source.** They are on the GPU VM only; no lockfile names them, and without them everything runs on processors.
+- **The document classifier is not in our lockfiles.** [`deploy/gpu-setup.sh`](../../deploy/gpu-setup.sh) installs Kev at a fixed commit with Kev's own lockfile, pins Kev-9B's weights to a fixed Hugging Face revision, and pins its kernels there: flash-linear-attention 0.5.2 and Triton 3.7.1 (MIT), causal-conv1d 1.7.0 (BSD-3-Clause). Kev and the weights of Kev-9B are Apache-2.0. Without its kernels Kev answers at a third of the speed; the setup says so at the end.
+- **While the classifier is down,** `make classify` stops after the first batch, and the documents are classified by a later run.
 
 ## Get access
 
@@ -123,6 +126,7 @@ arXiv is harvested instead (`arxiv-harvest`): each run reads the papers that arX
 | Podcasts | 00:20 | 100 per feed | One request per feed and day |
 | Index | 06:00 | New and changed documents | arXiv allows one download every 15 s, so the first index after the first crawl takes days, after the first arXiv harvest about a week |
 | AI index | 06:10 | New and changed documents, with a [GPU VM](#the-gpu-vm) only | The encoders of the GPU VM; the documents of a day take minutes |
+| Document classes | 06:20 | Documents without classes from the current classifier, with a [GPU VM](#the-gpu-vm) only (`make classify`) | Kev-9B on the GPU VM: the first run classifies the whole table ([estimate](../../research/document-classes.md#classification-job-and-routing)), then the documents of a day take minutes. A run that is still going is not started again |
 
 The PubMed run does not follow references (`--max-depth 0`): on a first crawl it would fetch millions of cited papers. The other sources have no references to follow.
 
@@ -130,8 +134,8 @@ The PubMed run does not follow references (`--max-depth 0`): on a first crawl it
 
 | Task | Command |
 |---|---|
-| Next and last runs | `systemctl list-timers 'crawler-*' 'matcher-index*'` |
-| Log of a run | `journalctl -u crawler@pubmed`, `journalctl -u matcher-index` |
+| Next and last runs | `systemctl list-timers 'crawler-*' 'matcher-index*' 'matcher-classes*'` |
+| Log of a run | `journalctl -u crawler@pubmed`, `journalctl -u matcher-index`, `journalctl -u matcher-classes` |
 | Crawl a source now | `sudo systemctl start --no-block crawler@pubmed` |
 | Fill in a topic | `cd /opt/patient-journey-matcher && docker compose run --rm --build crawler-pubmed pubmed --topic prostate_cancer --store --max-results 50 --max-depth 0` |
 | Fill in a topic on arXiv (about four hours; not next to the nightly arXiv run) | `cd /opt/patient-journey-matcher && docker compose run --rm --build crawler-arxiv arxiv-harvest --topic prostate_cancer --store` |

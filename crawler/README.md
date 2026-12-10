@@ -59,6 +59,10 @@ description, detected offline; it is missing where the text is too short to tell
 including cited papers, without recrawling or resetting the database. Use `--source pubmed`
 or `--limit 50` for a smaller run, then reindex ([refresh](../Documentation/design/storage.md#refresh-stored-enrichment)).
 
+`uv run crawler classify` (`make classify`) sorts the stored documents that have no classes yet into
+the topics with a decision model, by default Kev-9B on the GPU VM; `--limit 50` for a smaller run,
+settings `CLASSIFIER_*` in `.env` ([document classes](../Documentation/design/storage.md#document-classes)).
+
 Cited papers are kept only if they match the topic filter: a term of the topic whose papers
 cite them (without `--store`: of any topic of the command), or for a single arXiv query its
 words (all of them; any with `--query-mode or`). Single PubMed and `raw` queries keep every

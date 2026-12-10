@@ -26,6 +26,7 @@ Run the commands from the repository root. Each `make` target runs the `uv`, `pn
 | `WHISPER_MODEL=tiny-q5_1 make transcribe` | Builds, then runs the [transcription job](../design/keyword-matching.md#speech-to-text) until you stop it: speech-to-text for podcast audio that has no transcript, for the indexes. It reads no file until you set how many at once: [options](#options) or the debug UI |
 | `make start` | Builds, then starts the MCP server on `http://127.0.0.1:3000/mcp`; needs the root `.env` |
 | `make index-ai` | Prepares the local encoder and indexes metadata with Qwen and BGE-M3 |
+| `make classify` | Sorts the documents without classes into the crawl topics with a decision model, by default Kev-9B of the [GPU VM](deployment.md#the-gpu-vm) ([document classes](../../research/document-classes.md)); settings `CLASSIFIER_*` in [`crawler/.env`](../../crawler/.env.example) |
 | `make debug-ai` | Starts the encoder, MCP server and debug UI together |
 | `make start-ai` | Starts the encoder and MCP server together |
 | `make debug` | Starts the [debug UI](../../debug/README.md) for the crawler, the database, the index and the matcher on `http://127.0.0.1:8765` |
