@@ -1,0 +1,827 @@
+{
+ "arxiv:2603.20514": {
+  "kind": "disease",
+  "accept": [
+   "covid_19",
+   "general_infectious_diseases"
+  ],
+  "source": "arxiv",
+  "title": "Evaluating Large Language Models on Historical Health Crisis Knowledge in Resource-Limited Settings: A Hybrid Multi-Metr"
+ },
+ "arxiv:2404.15009": {
+  "kind": "disease",
+  "accept": [
+   "brain_tumor"
+  ],
+  "source": "arxiv",
+  "title": "The Brain Tumor Segmentation in Pediatrics (BraTS-PEDs) Challenge: Focus on Pediatrics (CBTN-CONNECT-DIPGR-ASNR-MICCAI B"
+ },
+ "arxiv:2601.17952": {
+  "kind": "disease",
+  "accept": [
+   "dementia"
+  ],
+  "source": "arxiv",
+  "title": "A Monosemantic Attribution Framework for Stable Interpretability in Clinical Neuroscience Transformer-Based Language Mod"
+ },
+ "arxiv:2310.07682": {
+  "kind": "disease",
+  "accept": [
+   "lung_cancer"
+  ],
+  "source": "arxiv",
+  "title": "Prediction of MET Overexpression in Non-Small Cell Lung Adenocarcinomas from Hematoxylin and Eosin Images"
+ },
+ "arxiv:2401.11135": {
+  "kind": "weak",
+  "accept": [
+   "covid_19"
+  ],
+  "source": "arxiv",
+  "title": "COVID-19 as Reflected in University President Bulk Email"
+ },
+ "arxiv:2610.32762": {
+  "kind": "none",
+  "accept": [],
+  "source": "arxiv",
+  "title": "Quantum Machine Learning in Medical Imaging: A Primer for Radiologists"
+ },
+ "arxiv:1609.09143": {
+  "kind": "disease",
+  "accept": [
+   "lung_cancer",
+   "general_pulmonology"
+  ],
+  "source": "arxiv",
+  "title": "Recurrent Convolutional Networks for Pulmonary Nodule Detection in CT Imaging"
+ },
+ "arxiv:1907.09505": {
+  "kind": "none",
+  "accept": [],
+  "source": "arxiv",
+  "title": "Improving Brain Magnetic Resonance Image MRI Segmentation via a Novel Algorithm based on Genetic and Regional Growth"
+ },
+ "arxiv:2301.08394": {
+  "kind": "weak",
+  "accept": [
+   "multiple_sclerosis"
+  ],
+  "source": "arxiv",
+  "title": "Unconstrained quantitative magnetization transfer imaging: disentangling T1 of the free and semi-solid spin pools",
+  "corrected": true
+ },
+ "arxiv:2209.05771": {
+  "kind": "disease",
+  "accept": [
+   "colorectal_cancer"
+  ],
+  "source": "arxiv",
+  "title": "Moving from 2D to 3D: volumetric medical image classification for rectal cancer staging"
+ },
+ "arxiv:2302.10625": {
+  "kind": "none",
+  "accept": [],
+  "source": "arxiv",
+  "title": "Estimating long-term causal effects from short-term experiments and long-term observational data with unobserved confoun"
+ },
+ "arxiv:2111.01031": {
+  "kind": "disease",
+  "accept": [
+   "covid_19"
+  ],
+  "source": "arxiv",
+  "title": "Hybrid Method for Simulation of a Fractional COVID-19 Model with Real Case Application"
+ },
+ "arxiv:1107.5407": {
+  "kind": "none",
+  "accept": [],
+  "source": "arxiv",
+  "title": "Bayesian nonparametric models for peak identification in MALDI-TOF mass spectroscopy"
+ },
+ "arxiv:2409.00210": {
+  "kind": "weak",
+  "accept": [
+   "covid_19"
+  ],
+  "source": "arxiv",
+  "title": "Quantitative Prediction of Protein-Polyelectrolyte Binding Thermodynamics: Adsorption of Heparin-Analog Polysulfates to "
+ },
+ "arxiv:2605.05154": {
+  "kind": "none",
+  "accept": [],
+  "source": "arxiv",
+  "title": "CTseg: A Tool for Brain CT Segmentation, Spatial Normalisation, and Volumetrics"
+ },
+ "arxiv:2504.19900": {
+  "kind": "disease",
+  "accept": [
+   "breast_cancer"
+  ],
+  "source": "arxiv",
+  "title": "Breast Cancer Detection from Multi-View Screening Mammograms with Visual Prompt Tuning"
+ },
+ "arxiv:2011.08409": {
+  "kind": "weak",
+  "accept": [
+   "covid_19"
+  ],
+  "source": "arxiv",
+  "title": "Conspiracy and debunking narratives about COVID-19 origination on Chinese social media: How it started and who is to bla"
+ },
+ "arxiv:1911.08434": {
+  "kind": "disease",
+  "accept": [
+   "lung_cancer"
+  ],
+  "source": "arxiv",
+  "title": "LNDb: A Lung Nodule Database on Computed Tomography"
+ },
+ "arxiv:2302.10661": {
+  "kind": "disease",
+  "accept": [
+   "cervical_cancer"
+  ],
+  "source": "arxiv",
+  "title": "Clinically Acceptable Segmentation of Organs at Risk in Cervical Cancer Radiation Treatment from Clinically Available An"
+ },
+ "arxiv:2010.02897": {
+  "kind": "weak",
+  "accept": [
+   "covid_19",
+   "general_infectious_diseases"
+  ],
+  "source": "arxiv",
+  "title": "Exactly solvable SIR models, their extensions and their application to sensitive pandemic forecasting"
+ },
+ "arxiv:1109.1364": {
+  "kind": "disease",
+  "accept": [
+   "prostate_cancer",
+   "general_cancer"
+  ],
+  "source": "arxiv",
+  "title": "Programmable models of growth and mutation of cancer-cell populations"
+ },
+ "arxiv:2502.04258": {
+  "kind": "disease",
+  "accept": [
+   "traumatic_brain_injury"
+  ],
+  "source": "arxiv",
+  "title": "Detecting Mild Traumatic Brain Injury with MEG Scan Data: One-vs-K-Sample Tests"
+ },
+ "arxiv:2310.13727": {
+  "kind": "disease",
+  "accept": [
+   "skin_cancer"
+  ],
+  "source": "arxiv",
+  "title": "Inter-Scale Dependency Modeling for Skin Lesion Segmentation with Transformer-based Networks"
+ },
+ "arxiv:2103.08178": {
+  "kind": "disease",
+  "accept": [
+   "covid_19"
+  ],
+  "source": "arxiv",
+  "title": "Modeling and forecasting Spread of COVID-19 epidemic in Iran until Sep 22, 2021, based on deep learning"
+ },
+ "arxiv:2303.11423": {
+  "kind": "disease",
+  "accept": [
+   "heart_valve_disease",
+   "general_cardiology"
+  ],
+  "source": "arxiv",
+  "title": "Heart Murmur and Abnormal PCG Detection via Wavelet Scattering Transform & a 1D-CNN"
+ },
+ "youtube:5iSapwjoOhs": {
+  "kind": "disease",
+  "accept": [
+   "macular_degeneration"
+  ],
+  "source": "youtube",
+  "title": "Maximising low vision with Hannah Keegan, Natalie Bale and Claire Ashe"
+ },
+ "youtube:rmDQammWqmo": {
+  "kind": "disease",
+  "accept": [
+   "pancreatic_cancer"
+  ],
+  "source": "youtube",
+  "title": "CAPER 2025 Pancreas Academy: Pancreatic Cancer and Pancreatic Cysts"
+ },
+ "youtube:9ZGETF9mR1k": {
+  "kind": "disease",
+  "accept": [
+   "colorectal_cancer"
+  ],
+  "source": "youtube",
+  "title": "Get screened if you're experiencing symptoms..."
+ },
+ "youtube:td-6KB2ani0": {
+  "kind": "disease",
+  "accept": [
+   "cardiac_arrhythmias",
+   "general_cardiology"
+  ],
+  "source": "youtube",
+  "title": "2026 Ready to Respond Highlights"
+ },
+ "youtube:98ONsFTd3Hg": {
+  "kind": "disease",
+  "accept": [
+   "dementia"
+  ],
+  "source": "youtube",
+  "title": "The team behind the athlete, with England footballer Georgia Stanway"
+ },
+ "youtube:WGABQqIXV4Q": {
+  "kind": "disease",
+  "accept": [
+   "bladder_cancer",
+   "general_urology"
+  ],
+  "source": "youtube",
+  "title": "The Urology Foundation"
+ },
+ "youtube:hp07YBsrAFU": {
+  "kind": "disease",
+  "accept": [
+   "inflammatory_bowel_disease",
+   "general_gastroenterology",
+   "general_pediatrics"
+  ],
+  "source": "youtube",
+  "title": "Webinar: Intestinal Ultrasound: Seeing beyond the Lumen"
+ },
+ "youtube:6_OoIZt3mL8": {
+  "kind": "weak",
+  "accept": [
+   "general_mental_health"
+  ],
+  "source": "youtube",
+  "title": "In Dialogue: Icons of Family Therapy - Rama Rao Gogineni, MD, MFT"
+ },
+ "youtube:hU-pWiQ8epo": {
+  "kind": "disease",
+  "accept": [
+   "general_endocrinology"
+  ],
+  "source": "youtube",
+  "title": "Online event: Adrenal Insufficiency Sick Day Rules reminder with Dr Sophia Llahana"
+ },
+ "youtube:EYVr-M-0Qak": {
+  "kind": "disease",
+  "accept": [
+   "hypercholesterolemia"
+  ],
+  "source": "youtube",
+  "title": "HoFH 360\u00b0 -  Episode I: The Inherited Legacy - Family Planning & Caring for Children with HoFH"
+ },
+ "youtube:o_EE5gM96Oo": {
+  "kind": "disease",
+  "accept": [
+   "multiple_myeloma"
+  ],
+  "source": "youtube",
+  "title": "EHA 2026 SUCCESSOR-2 clinical trial"
+ },
+ "youtube:5Ev7LS2-QBM": {
+  "kind": "disease",
+  "accept": [
+   "gastroesophageal_cancer",
+   "general_cancer"
+  ],
+  "source": "youtube",
+  "title": "Lynch Syndrome & Stomach Cancer: How Candi Kept Her Stomach \ud83d\udc9c #Shorts"
+ },
+ "youtube:5mv1DDj4CDE": {
+  "kind": "disease",
+  "accept": [
+   "pancreatitis",
+   "general_endocrinology"
+  ],
+  "source": "youtube",
+  "title": "Ever heard of Type 3c Diabetes?"
+ },
+ "youtube:opqnVJQw8oQ": {
+  "kind": "disease",
+  "accept": [
+   "pancreatic_cancer"
+  ],
+  "source": "youtube",
+  "title": "Post-op nutrition varies for #pancreaticcancer patients. Get tips: http://pcan.at/nziac4 \ud83d\udc9c"
+ },
+ "youtube:KPs7-vpMba8": {
+  "kind": "disease",
+  "accept": [
+   "traumatic_brain_injury"
+  ],
+  "source": "youtube",
+  "title": "Why You Should Attend the National Brain Injury Conference and Awareness Day - Elayne's Story"
+ },
+ "youtube:Ofv1zZ4NOdU": {
+  "kind": "disease",
+  "accept": [
+   "cervical_cancer"
+  ],
+  "source": "youtube",
+  "title": "Trish's Message"
+ },
+ "youtube:e8irJ-FH73s": {
+  "kind": "disease",
+  "accept": [
+   "bladder_cancer"
+  ],
+  "source": "youtube",
+  "title": "Mirando atr\u00e1s, planificando el futuro: WBCPC a los 5 a\u00f1os"
+ },
+ "youtube:C7j9C6dlMk0": {
+  "kind": "none",
+  "accept": [
+   "general_medicine"
+  ],
+  "source": "youtube",
+  "title": "LIVE: Dr Tedros' remarks at the 73rd session of WHO Regional Committee for the Eastern Mediterranean"
+ },
+ "youtube:EWOGxx_2Hcs": {
+  "kind": "disease",
+  "accept": [
+   "lymphoma"
+  ],
+  "source": "youtube",
+  "title": "Cutaneous T-Cell Lymphoma Education Series: Cutaneous Lymphomas"
+ },
+ "youtube:80j_efkiKd8": {
+  "kind": "disease",
+  "accept": [
+   "pulmonary_fibrosis"
+  ],
+  "source": "youtube",
+  "title": "The Names We Carry | 2026 CPFF Tribute Campaign"
+ },
+ "youtube:kGrU4V0qD4E": {
+  "kind": "disease",
+  "accept": [
+   "brain_tumor"
+  ],
+  "source": "youtube",
+  "title": "Neuropsychological Assessments in Neuro Oncology Enhancing Patient Insight by Isabel Ryden"
+ },
+ "youtube:oe47w4SQxaE": {
+  "kind": "disease",
+  "accept": [
+   "general_cancer"
+  ],
+  "source": "youtube",
+  "title": "Hockey Fights Cancer: Brad Cairns, PhD, CEO"
+ },
+ "youtube:nkhLSJ30L7Q": {
+  "kind": "disease",
+  "accept": [
+   "multiple_sclerosis"
+  ],
+  "source": "youtube",
+  "title": "MS brain health & wellbeing: movement, sleep, stress, diet and making meaningful changes | MS Trust"
+ },
+ "youtube:wJAGvqAZT-M": {
+  "kind": "disease",
+  "accept": [
+   "general_ophthalmology"
+  ],
+  "source": "youtube",
+  "title": "Suprachoroidal Injection of Tattoo Ink"
+ },
+ "youtube:FKDQhOxoZhU": {
+  "kind": "disease",
+  "accept": [
+   "multiple_sclerosis"
+  ],
+  "source": "youtube",
+  "title": "\ud83d\udc49 Sign our petition to fix PIP"
+ },
+ "podcast:jacc_specialty_journals:625fb6ae-ba1c-4cfe-800e-639175686830": {
+  "kind": "disease",
+  "accept": [
+   "breast_cancer",
+   "obesity"
+  ],
+  "source": "podcast",
+  "title": "Glucagon-Like Peptide-1 Receptor Agonists and Oncologic, Cardiovascular, and Weight Outcomes in Survivors of Breast Canc"
+ },
+ "podcast:roy_castle_talk_of_hope:f0a292c0-890a-4c6f-993d-d90101664c9f": {
+  "kind": "disease",
+  "accept": [
+   "lung_cancer"
+  ],
+  "source": "podcast",
+  "title": "LCAM '23 Special: Addressing the Elephant in the Room - Nick Whitehead"
+ },
+ "podcast:neurology_minute:52be294c-62f7-479c-a799-07b10b4a68f1": {
+  "kind": "weak",
+  "accept": [
+   "general_neurology",
+   "general_pediatrics"
+  ],
+  "source": "podcast",
+  "title": "The Future of Child Neurology Residency Training - Part 1"
+ },
+ "podcast:neurology_today_in_5:417d9729-272e-4aab-a68c-80d3185f9bc8": {
+  "kind": "disease",
+  "accept": [
+   "migraine",
+   "stroke",
+   "general_neurology"
+  ],
+  "source": "podcast",
+  "title": "Lasmiditan Discontinuation, DAAN Designation, Alteplase for Eye Stroke"
+ },
+ "podcast:acc_cardiacast:5fdd958e-e2ba-4ee6-98af-a4aa54960e39": {
+  "kind": "disease",
+  "accept": [
+   "heart_failure"
+  ],
+  "source": "podcast",
+  "title": "HF Challenges in Rural and Underserved Communities"
+ },
+ "podcast:pcsg_ingest:https://www.pcsg.org.uk/?post_type=podcast&p=6632": {
+  "kind": "disease",
+  "accept": [
+   "viral_hepatitis"
+  ],
+  "source": "podcast",
+  "title": "Hepatitis C"
+ },
+ "podcast:isn_global_kidney_care:b77f2f64-8501-4152-8463-9fc930ba0bfd": {
+  "kind": "disease",
+  "accept": [
+   "acute_kidney_injury"
+  ],
+  "source": "podcast",
+  "title": "Season 5 Episode 8: Benefits and Challenges of AI and Acute Kidney Injury"
+ },
+ "podcast:jama_neurology_author_interviews:d145f784-6b7d-42c5-ae21-bd555a13502b": {
+  "kind": "disease",
+  "accept": [
+   "parkinsons_disease"
+  ],
+  "source": "podcast",
+  "title": "Association of Nitrogen Dioxide and Other Air Pollution Exposures With the Risk of Parkinson Disease"
+ },
+ "podcast:jacc_specialty_journals:acae5360-e608-4285-8b48-6db42004a4b0": {
+  "kind": "disease",
+  "accept": [
+   "heart_valve_disease",
+   "general_cardiology"
+  ],
+  "source": "podcast",
+  "title": "Effect of Colchicine on Left Atrial Mechanics in Rheumatic Heart Disease: COL-RHD A Pilot Trial | JACC: Asia"
+ },
+ "podcast:neurology_today_in_5:acb6c95a-7259-4fc4-b449-2d4fbf681fd5": {
+  "kind": "disease",
+  "accept": [
+   "general_neurology"
+  ],
+  "source": "podcast",
+  "title": "Best advances of 2022, misdiagnosed autoimmune encephalitis, inflation his neurology private practice"
+ },
+ "podcast:bna_bronchiectasis_and_ntm_360:bronchiectasisandntm360.podbean.com/6f20ac2b-81ea-3f82-911f-6fd883f0bbe7": {
+  "kind": "disease",
+  "accept": [
+   "bronchiectasis"
+  ],
+  "source": "podcast",
+  "title": "Episode 06 : Creating a Treatment Plan Unique to You. Part 2"
+ },
+ "podcast:jco:04069442-5d0f-49d0-aad5-eb2ef3099531": {
+  "kind": "disease",
+  "accept": [
+   "bladder_cancer"
+  ],
+  "source": "podcast",
+  "title": "Milan Consensus Endpoints for Bladder Preservation in MIBC"
+ },
+ "podcast:cure_epilepsy_seizing_life:7c9b58bb-3e0b-45c5-8e4a-f0a619b0b6dc": {
+  "kind": "disease",
+  "accept": [
+   "epilepsy"
+  ],
+  "source": "podcast",
+  "title": "Despite Medical Training, A Young Doctor\u2019s Epilepsy Goes Undiagnosed for a Decade"
+ },
+ "podcast:chop_primary_care_perspectives:marketingn4.podbean.com/46d9e5a9-d7c5-3735-8305-88ab0bbe0276": {
+  "kind": "none",
+  "accept": [
+   "general_pediatrics"
+  ],
+  "source": "podcast",
+  "title": "Baby-led Weaning: A method to introduce solids and encourage self-feeding for infants (Episode 181)"
+ },
+ "podcast:rcpch_podcasts:4a058d72-b34b-4267-b369-28d78d847789": {
+  "kind": "weak",
+  "accept": [
+   "covid_19"
+  ],
+  "source": "podcast",
+  "title": "Interview with Fiona Fox, Chief Executive of Science Media Centre"
+ },
+ "podcast:ilae_sharp_waves:Buzzsprout-19274139": {
+  "kind": "disease",
+  "accept": [
+   "epilepsy"
+  ],
+  "source": "podcast",
+  "title": "Epilepsy and functional/dissociative seizures: Dr. Wesley Kerr and Dr. Shruti Iyer"
+ },
+ "podcast:jama_oncology_author_interviews:f734fd53f5164859a36ae86342d020d4": {
+  "kind": "disease",
+  "accept": [
+   "colorectal_cancer"
+  ],
+  "source": "podcast",
+  "title": "Prognostic Potential of Circulating Tumor DNA Measurement in Nonmetastatic Colorectal Cancer"
+ },
+ "podcast:cmaj_podcasts:Buzzsprout-18263404": {
+  "kind": "disease",
+  "accept": [
+   "celiac_disease"
+  ],
+  "source": "podcast",
+  "title": "Diagnosis and management of celiac disease"
+ },
+ "podcast:ivy_brain_tumor_center_brain_tumor_talk:Buzzsprout-15691203": {
+  "kind": "disease",
+  "accept": [
+   "brain_tumor"
+  ],
+  "source": "podcast",
+  "title": "Radiation Oncology Q&A: Dr. William Kennedy"
+ },
+ "podcast:lancet_oncology:Buzzsprout-12768869": {
+  "kind": "disease",
+  "accept": [
+   "general_cancer",
+   "general_pediatrics"
+  ],
+  "source": "podcast",
+  "title": "Kadia Petricca and Joyce Kambugu on access to essential cancer medicines for children"
+ },
+ "podcast:heart_failure_unfiltered:95d6c834-6a04-44c1-a12c-f5f7227d9376": {
+  "kind": "disease",
+  "accept": [
+   "heart_failure"
+  ],
+  "source": "podcast",
+  "title": "Let's discuss our marvellous pocket guide to Heart Failure ...."
+ },
+ "podcast:naspghan_bowel_sounds:Buzzsprout-17950339": {
+  "kind": "disease",
+  "accept": [
+   "general_gastroenterology",
+   "general_pediatrics",
+   "gerd"
+  ],
+  "source": "podcast",
+  "title": "Jordan Whatley - GI Issues in Children with Tracheostomy and Ventilator Dependence",
+  "corrected": true
+ },
+ "podcast:aap_pediatrics_on_call:eadd4e45-85fa-4274-85c9-f5b4ddbc8e28": {
+  "kind": "disease",
+  "accept": [
+   "general_infectious_diseases",
+   "general_pediatrics"
+  ],
+  "source": "podcast",
+  "title": "Pediatrics Research Roundup, Measles and the Recommended Immunization Schedule \u2013 Ep. 238"
+ },
+ "podcast:circulation_on_the_run:56662c16-cf8f-4b23-8bf0-b0fe99bf959b": {
+  "kind": "disease",
+  "accept": [
+   "general_cardiology",
+   "substance_use_disorders"
+  ],
+  "source": "podcast",
+  "title": "Circulation March 25, 2025 Issue"
+ },
+ "podcast:oma_obesity_a_disease:https://permalink.castos.com/podcast/16293/episode/2023318": {
+  "kind": "disease",
+  "accept": [
+   "fatty_liver_disease",
+   "obesity"
+  ],
+  "source": "podcast",
+  "title": "Episode 112: Article Reviews: Metabolic Dysfunction-Associated Steatotic Liver Disease (MASLD) in Children with Obesity"
+ },
+ "zenodo:15650100": {
+  "kind": "disease",
+  "accept": [
+   "general_neurology",
+   "general_pediatrics",
+   "migraine"
+  ],
+  "source": "zenodo",
+  "title": "MODERN APPROACHES IN CHILDREN'S HEALTH WITH STRESS RELATED HEADACHES",
+  "corrected": true
+ },
+ "zenodo:20660208": {
+  "kind": "none",
+  "accept": [],
+  "source": "zenodo",
+  "title": "Relative influence of inter- and intraspecific competition in an ungulate assemblage modified by introduced species"
+ },
+ "zenodo:13909053": {
+  "kind": "disease",
+  "accept": [
+   "pregnancy_complications",
+   "general_womens_health"
+  ],
+  "source": "zenodo",
+  "title": "Role of Mifepristone in Induction of Labor and Effect on Fetomaternal Outcome in Term Pregnancy"
+ },
+ "zenodo:11070480": {
+  "kind": "disease",
+  "accept": [
+   "colorectal_cancer"
+  ],
+  "source": "zenodo",
+  "title": "Screening uptake of colonoscopy versus fecal immunochemical testing in first-degree relatives of patients with non-syndr"
+ },
+ "zenodo:12754325": {
+  "kind": "disease",
+  "accept": [
+   "hernia"
+  ],
+  "source": "zenodo",
+  "title": "A Prospective Randomized Comparative Study of Unilateral Paravertebral Block with Conventional Spinal Anesthesia for Ing"
+ },
+ "zenodo:14405257": {
+  "kind": "disease",
+  "accept": [
+   "heart_valve_disease"
+  ],
+  "source": "zenodo",
+  "title": "Interplay Between Mitral Regurgitation and Transcatheter Aortic Valve Replacement With the CoreValve Revalving System"
+ },
+ "zenodo:10142860": {
+  "kind": "disease",
+  "accept": [
+   "thyroid_disease",
+   "celiac_disease"
+  ],
+  "source": "zenodo",
+  "title": "Sensibilidade ao gl\u00faten e tireoidite de Hashimoto: uma intera\u00e7\u00e3o vi\u00e1vel"
+ },
+ "zenodo:10614908": {
+  "kind": "disease",
+  "accept": [
+   "anxiety_disorders"
+  ],
+  "source": "zenodo",
+  "title": "Anxiety levels of young people in Gazipur, Bangladesh, with different physical activity levels"
+ },
+ "zenodo:805368": {
+  "kind": "disease",
+  "accept": [
+   "copd"
+  ],
+  "source": "zenodo",
+  "title": "Clinical and Physiological Effects of Exercise Training in Dyspneic Mild COPD Patients:  Design of the Study"
+ },
+ "zenodo:12725049": {
+  "kind": "disease",
+  "accept": [
+   "otitis_media"
+  ],
+  "source": "zenodo",
+  "title": "A Comparative Study of Island Cartilage Graft Tympanoplasty and Temporalis Fascia Graft Tympanoplasty in Chronic Suppura"
+ },
+ "zenodo:14713389": {
+  "kind": "disease",
+  "accept": [
+   "insomnia"
+  ],
+  "source": "zenodo",
+  "title": "Insomnia Interventions in the Workplace: A Systematic Review and Meta-Analysis"
+ },
+ "zenodo:14613893": {
+  "kind": "disease",
+  "accept": [
+   "general_gastroenterology",
+   "general_medicine",
+   "tuberculosis"
+  ],
+  "source": "zenodo",
+  "title": "A Rare Case of Chylous Ascites: A Case Report",
+  "corrected": true
+ },
+ "zenodo:19277256": {
+  "kind": "disease",
+  "accept": [
+   "general_ent",
+   "sleep_apnea"
+  ],
+  "source": "zenodo",
+  "title": "Pediatric Tonsillectomy and Adenoidectomy: Surgical Techniques and Clinical Outcomes"
+ },
+ "zenodo:15902508": {
+  "kind": "disease",
+  "accept": [
+   "cervical_cancer"
+  ],
+  "source": "zenodo",
+  "title": "Survival Model of Cervical Cancer Patients using the 3-Parameter Weibull Distribution Model"
+ },
+ "zenodo:24615009": {
+  "kind": "disease",
+  "accept": [
+   "lung_cancer"
+  ],
+  "source": "zenodo",
+  "title": "Significance of Molecular Genotyping for Lung Cancer in Modern Oncology"
+ },
+ "zenodo:14268293": {
+  "kind": "disease",
+  "accept": [
+   "lung_cancer"
+  ],
+  "source": "zenodo",
+  "title": "ARTIFICIAL INTELLIGENCE IN LUNG CANCER SCREENING: THE FUTURE IS HERE"
+ },
+ "zenodo:7368626": {
+  "kind": "disease",
+  "accept": [
+   "lung_cancer"
+  ],
+  "source": "zenodo",
+  "title": "The role of interleukin-4-590 (C>T) gene polymorphism and its relationship with lung cancer risk in the Iraqi population"
+ },
+ "zenodo:17657020": {
+  "kind": "disease",
+  "accept": [
+   "stroke"
+  ],
+  "source": "zenodo",
+  "title": "Effect Of Masako Maneuver Along With Orofacial Exercise On Swallowing Ability And Quality Of Life I N Subject With Post "
+ },
+ "zenodo:19186532": {
+  "kind": "disease",
+  "accept": [
+   "pancreatic_cancer",
+   "general_cancer"
+  ],
+  "source": "zenodo",
+  "title": "Rare Adolescent Presentation of a Large Well- Differentiated Non-Functional Pancreatic Neuroendocrine Tumor"
+ },
+ "zenodo:18327626": {
+  "kind": "disease",
+  "accept": [
+   "tuberculosis"
+  ],
+  "source": "zenodo",
+  "title": "Year wise comparison of Rifampicin Resistance in Tuberculosis: An Emerging Concern"
+ },
+ "zenodo:12698786": {
+  "kind": "disease",
+  "accept": [
+   "psoriasis"
+  ],
+  "source": "zenodo",
+  "title": "Clinicopathological Study of Psoriasis Cases in A Tertiary Care Hospital"
+ },
+ "zenodo:24366990": {
+  "kind": "none",
+  "accept": [],
+  "source": "zenodo",
+  "title": "Cyberbullying Detection in Social Comments Using NLP"
+ },
+ "zenodo:7843109": {
+  "kind": "disease",
+  "accept": [
+   "general_cardiology"
+  ],
+  "source": "zenodo",
+  "title": "Anaesthetic Management in a Patient with Fontan Circulation Posted for Elective Tibial Nailing"
+ },
+ "zenodo:24746248": {
+  "kind": "weak",
+  "accept": [
+   "general_cancer",
+   "dementia",
+   "general_infectious_diseases",
+   "general_neurology"
+  ],
+  "source": "zenodo",
+  "title": "Femtomolar and Sub-Femtomolar Cooperative Inhibition of Mutational Escape in KRAS, BACE1, SOD1, and MRSA via Dual-Lock Q"
+ },
+ "zenodo:23528347": {
+  "kind": "disease",
+  "accept": [
+   "ptsd",
+   "general_mental_health",
+   "general_womens_health"
+  ],
+  "source": "zenodo",
+  "title": "Antenatal intimate partner violence screening and postpartum trauma-related mental health service contact in Kenyan mate"
+ }
+}

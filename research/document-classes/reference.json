@@ -1,0 +1,3768 @@
+{
+ "pubmed:10382118": {
+  "specific": [
+   "gastroesophageal_cancer",
+   "peptic_ulcer_disease"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology",
+   "general_infectious_diseases"
+  ],
+  "target": [
+   "gastroesophageal_cancer",
+   "peptic_ulcer_disease"
+  ]
+ },
+ "pubmed:10647646": {
+  "specific": [
+   "kidney_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_nephrology",
+   "general_urology"
+  ],
+  "target": [
+   "kidney_cancer"
+  ]
+ },
+ "pubmed:10735329": {
+  "specific": [
+   "bipolar_disorder"
+  ],
+  "general": [
+   "general_mental_health"
+  ],
+  "target": [
+   "bipolar_disorder"
+  ]
+ },
+ "pubmed:10908890": {
+  "specific": [
+   "dementia"
+  ],
+  "general": [
+   "general_mental_health",
+   "general_neurology"
+  ],
+  "target": [
+   "dementia"
+  ]
+ },
+ "pubmed:10974412": {
+  "specific": [
+   "gastroesophageal_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "gastroesophageal_cancer"
+  ]
+ },
+ "pubmed:11078767": {
+  "specific": [
+   "multiple_sclerosis"
+  ],
+  "general": [
+   "general_neurology"
+  ],
+  "target": [
+   "multiple_sclerosis"
+  ]
+ },
+ "pubmed:11606667": {
+  "specific": [
+   "dementia"
+  ],
+  "general": [
+   "general_mental_health",
+   "general_neurology"
+  ],
+  "target": [
+   "dementia"
+  ]
+ },
+ "pubmed:11866306": {
+  "specific": [
+   "axial_spondyloarthritis",
+   "inflammatory_bowel_disease"
+  ],
+  "general": [
+   "general_gastroenterology",
+   "general_infectious_diseases",
+   "general_musculoskeletal",
+   "general_ophthalmology"
+  ],
+  "target": [
+   "axial_spondyloarthritis",
+   "inflammatory_bowel_disease"
+  ]
+ },
+ "pubmed:12356358": {
+  "specific": [
+   "brain_tumor"
+  ],
+  "general": [
+   "general_cancer",
+   "general_neurology"
+  ],
+  "target": [
+   "brain_tumor"
+  ]
+ },
+ "pubmed:12415061": {
+  "specific": [
+   "allergies",
+   "asthma"
+  ],
+  "general": [
+   "general_pulmonology"
+  ],
+  "target": [
+   "allergies",
+   "asthma"
+  ]
+ },
+ "pubmed:12451623": {
+  "specific": [
+   "gastroesophageal_cancer",
+   "head_and_neck_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "gastroesophageal_cancer",
+   "head_and_neck_cancer"
+  ]
+ },
+ "pubmed:12854971": {
+  "specific": [
+   "bipolar_disorder"
+  ],
+  "general": [
+   "general_mental_health"
+  ],
+  "target": [
+   "bipolar_disorder"
+  ]
+ },
+ "pubmed:12885837": {
+  "specific": [
+   "pancreatic_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_endocrinology",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "pancreatic_cancer"
+  ]
+ },
+ "pubmed:12915606": {
+  "specific": [
+   "lung_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_musculoskeletal",
+   "general_pulmonology"
+  ],
+  "target": [
+   "lung_cancer"
+  ]
+ },
+ "pubmed:13458960": {
+  "specific": [
+   "glaucoma",
+   "vestibular_disorders"
+  ],
+  "general": [
+   "general_ent",
+   "general_neurology",
+   "general_ophthalmology"
+  ],
+  "target": [
+   "glaucoma",
+   "vestibular_disorders"
+  ]
+ },
+ "pubmed:14583963": {
+  "specific": [
+   "dementia"
+  ],
+  "general": [
+   "general_cardiology",
+   "general_mental_health",
+   "general_neurology"
+  ],
+  "target": [
+   "dementia"
+  ]
+ },
+ "pubmed:15173035": {
+  "specific": [
+   "hypertension"
+  ],
+  "general": [
+   "general_cardiology",
+   "general_endocrinology"
+  ],
+  "target": [
+   "hypertension"
+  ]
+ },
+ "pubmed:15371827": {
+  "specific": [
+   "prostate_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_urology"
+  ],
+  "target": [
+   "prostate_cancer"
+  ]
+ },
+ "pubmed:16081815": {
+  "specific": [
+   "axial_spondyloarthritis"
+  ],
+  "general": [
+   "general_infectious_diseases",
+   "general_musculoskeletal"
+  ],
+  "target": [
+   "axial_spondyloarthritis"
+  ]
+ },
+ "pubmed:16159709": {
+  "specific": [
+   "allergies",
+   "asthma",
+   "obesity"
+  ],
+  "general": [
+   "general_endocrinology",
+   "general_pulmonology"
+  ],
+  "target": [
+   "allergies",
+   "asthma",
+   "obesity"
+  ]
+ },
+ "pubmed:16325239": {
+  "specific": [
+   "ovarian_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_endocrinology",
+   "general_womens_health"
+  ],
+  "target": [
+   "ovarian_cancer"
+  ]
+ },
+ "pubmed:16449130": {
+  "specific": [
+   "pregnancy_complications"
+  ],
+  "general": [
+   "general_womens_health"
+  ],
+  "target": [
+   "pregnancy_complications"
+  ]
+ },
+ "pubmed:16455831": {
+  "specific": [
+   "allergies",
+   "asthma"
+  ],
+  "general": [
+   "general_pulmonology"
+  ],
+  "target": [
+   "allergies",
+   "asthma"
+  ]
+ },
+ "pubmed:16477897": {
+  "specific": [
+   "pancreatic_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_endocrinology",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "pancreatic_cancer"
+  ]
+ },
+ "pubmed:16709303": {
+  "specific": [
+   "allergies",
+   "asthma"
+  ],
+  "general": [
+   "general_pulmonology"
+  ],
+  "target": [
+   "allergies",
+   "asthma"
+  ]
+ },
+ "pubmed:16803462": {
+  "specific": [
+   "peptic_ulcer_disease",
+   "thyroid_disease",
+   "type1_diabetes"
+  ],
+  "general": [
+   "general_dermatology",
+   "general_endocrinology",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "peptic_ulcer_disease",
+   "thyroid_disease",
+   "type1_diabetes"
+  ]
+ },
+ "pubmed:16822992": {
+  "specific": [
+   "gastroesophageal_cancer",
+   "head_and_neck_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "gastroesophageal_cancer",
+   "head_and_neck_cancer"
+  ]
+ },
+ "pubmed:16849816": {
+  "specific": [
+   "endometriosis"
+  ],
+  "general": [
+   "general_endocrinology",
+   "general_womens_health"
+  ],
+  "target": [
+   "endometriosis"
+  ]
+ },
+ "pubmed:16879861": {
+  "specific": [
+   "venous_thromboembolism"
+  ],
+  "general": [
+   "general_cardiology",
+   "general_pulmonology"
+  ],
+  "target": [
+   "venous_thromboembolism"
+  ]
+ },
+ "pubmed:16922870": {
+  "specific": [
+   "epilepsy"
+  ],
+  "general": [
+   "general_neurology"
+  ],
+  "target": [
+   "epilepsy"
+  ]
+ },
+ "pubmed:17177599": {
+  "specific": [
+   "lupus"
+  ],
+  "general": [],
+  "target": [
+   "lupus"
+  ]
+ },
+ "pubmed:17179479": {
+  "specific": [
+   "breast_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_dermatology"
+  ],
+  "target": [
+   "breast_cancer"
+  ]
+ },
+ "pubmed:17347659": {
+  "specific": [
+   "bladder_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_urology"
+  ],
+  "target": [
+   "bladder_cancer"
+  ]
+ },
+ "pubmed:17389701": {
+  "specific": [
+   "type2_diabetes"
+  ],
+  "general": [
+   "general_endocrinology"
+  ],
+  "target": [
+   "type2_diabetes"
+  ]
+ },
+ "pubmed:17471524": {
+  "specific": [
+   "lupus"
+  ],
+  "general": [],
+  "target": [
+   "lupus"
+  ]
+ },
+ "pubmed:17491028": {
+  "specific": [
+   "gastroesophageal_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "gastroesophageal_cancer"
+  ]
+ },
+ "pubmed:17513820": {
+  "specific": [
+   "breast_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_dermatology"
+  ],
+  "target": [
+   "breast_cancer"
+  ]
+ },
+ "pubmed:17634462": {
+  "specific": [],
+  "general": [
+   "general_endocrinology"
+  ],
+  "target": [
+   "general_endocrinology"
+  ]
+ },
+ "pubmed:17660068": {
+  "specific": [
+   "pancreatic_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_endocrinology",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "pancreatic_cancer"
+  ]
+ },
+ "pubmed:17719273": {
+  "specific": [
+   "heart_failure"
+  ],
+  "general": [
+   "general_cardiology"
+  ],
+  "target": [
+   "heart_failure"
+  ]
+ },
+ "pubmed:17902092": {
+  "specific": [
+   "gastroesophageal_cancer",
+   "head_and_neck_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "gastroesophageal_cancer",
+   "head_and_neck_cancer"
+  ]
+ },
+ "pubmed:17909091": {
+  "specific": [
+   "pregnancy_complications",
+   "type1_diabetes"
+  ],
+  "general": [
+   "general_endocrinology",
+   "general_womens_health"
+  ],
+  "target": [
+   "pregnancy_complications",
+   "type1_diabetes"
+  ]
+ },
+ "pubmed:18446305": {
+  "specific": [
+   "multiple_sclerosis"
+  ],
+  "general": [
+   "general_neurology"
+  ],
+  "target": [
+   "multiple_sclerosis"
+  ]
+ },
+ "pubmed:18539965": {
+  "specific": [
+   "prostate_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_urology"
+  ],
+  "target": [
+   "prostate_cancer"
+  ]
+ },
+ "pubmed:18588561": {
+  "specific": [
+   "allergies",
+   "asthma"
+  ],
+  "general": [
+   "general_pulmonology"
+  ],
+  "target": [
+   "allergies",
+   "asthma"
+  ]
+ },
+ "pubmed:18637089": {
+  "specific": [
+   "irritable_bowel_syndrome"
+  ],
+  "general": [
+   "general_gastroenterology",
+   "general_neurology"
+  ],
+  "target": [
+   "irritable_bowel_syndrome"
+  ]
+ },
+ "pubmed:18715198": {
+  "specific": [
+   "type2_diabetes"
+  ],
+  "general": [
+   "general_endocrinology"
+  ],
+  "target": [
+   "type2_diabetes"
+  ]
+ },
+ "pubmed:18719510": {
+  "specific": [
+   "lymphoma"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "lymphoma"
+  ]
+ },
+ "pubmed:18793006": {
+  "specific": [
+   "rheumatoid_arthritis"
+  ],
+  "general": [
+   "general_musculoskeletal"
+  ],
+  "target": [
+   "rheumatoid_arthritis"
+  ]
+ },
+ "pubmed:18801517": {
+  "specific": [
+   "bladder_cancer",
+   "colorectal_cancer",
+   "prostate_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology",
+   "general_urology"
+  ],
+  "target": [
+   "bladder_cancer",
+   "colorectal_cancer",
+   "prostate_cancer"
+  ]
+ },
+ "pubmed:18828143": {
+  "specific": [
+   "bipolar_disorder"
+  ],
+  "general": [
+   "general_mental_health",
+   "general_neurology"
+  ],
+  "target": [
+   "bipolar_disorder"
+  ]
+ },
+ "pubmed:18935764": {
+  "specific": [
+   "endometrial_cancer",
+   "uterine_fibroids"
+  ],
+  "general": [
+   "general_cancer",
+   "general_womens_health"
+  ],
+  "target": [
+   "endometrial_cancer",
+   "uterine_fibroids"
+  ]
+ },
+ "pubmed:19254880": {
+  "specific": [
+   "multiple_sclerosis"
+  ],
+  "general": [
+   "general_infectious_diseases",
+   "general_neurology"
+  ],
+  "target": [
+   "multiple_sclerosis"
+  ]
+ },
+ "pubmed:19467374": {
+  "specific": [
+   "psoriasis"
+  ],
+  "general": [
+   "general_dermatology",
+   "general_musculoskeletal"
+  ],
+  "target": [
+   "psoriasis"
+  ]
+ },
+ "pubmed:19568437": {
+  "specific": [
+   "leukemia"
+  ],
+  "general": [
+   "general_cancer",
+   "general_hematology"
+  ],
+  "target": [
+   "leukemia"
+  ]
+ },
+ "pubmed:19605747": {
+  "specific": [
+   "rheumatoid_arthritis"
+  ],
+  "general": [
+   "general_musculoskeletal"
+  ],
+  "target": [
+   "rheumatoid_arthritis"
+  ]
+ },
+ "pubmed:19758428": {
+  "specific": [
+   "type2_diabetes"
+  ],
+  "general": [
+   "general_endocrinology"
+  ],
+  "target": [
+   "type2_diabetes"
+  ]
+ },
+ "pubmed:19805688": {
+  "specific": [
+   "lymphoma"
+  ],
+  "general": [
+   "general_cancer"
+  ],
+  "target": [
+   "lymphoma"
+  ]
+ },
+ "pubmed:19877036": {
+  "specific": [
+   "axial_spondyloarthritis"
+  ],
+  "general": [
+   "general_infectious_diseases",
+   "general_musculoskeletal"
+  ],
+  "target": [
+   "axial_spondyloarthritis"
+  ]
+ },
+ "pubmed:1992358": {
+  "specific": [
+   "parkinsons_disease"
+  ],
+  "general": [
+   "general_endocrinology",
+   "general_neurology"
+  ],
+  "target": [
+   "parkinsons_disease"
+  ]
+ },
+ "pubmed:20113423": {
+  "specific": [
+   "celiac_disease",
+   "type1_diabetes"
+  ],
+  "general": [
+   "general_endocrinology",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "celiac_disease",
+   "type1_diabetes"
+  ]
+ },
+ "pubmed:20404807": {
+  "specific": [
+   "pulmonary_fibrosis"
+  ],
+  "general": [
+   "general_dermatology",
+   "general_pulmonology"
+  ],
+  "target": [
+   "pulmonary_fibrosis"
+  ]
+ },
+ "pubmed:20413861": {
+  "specific": [
+   "dementia"
+  ],
+  "general": [
+   "general_mental_health",
+   "general_neurology"
+  ],
+  "target": [
+   "dementia"
+  ]
+ },
+ "pubmed:20589695": {
+  "specific": [
+   "lupus"
+  ],
+  "general": [],
+  "target": [
+   "lupus"
+  ]
+ },
+ "pubmed:20643518": {
+  "specific": [
+   "lymphoma"
+  ],
+  "general": [
+   "general_cancer",
+   "general_pulmonology"
+  ],
+  "target": [
+   "lymphoma"
+  ]
+ },
+ "pubmed:20664687": {
+  "specific": [
+   "cataract",
+   "type2_diabetes"
+  ],
+  "general": [
+   "general_endocrinology",
+   "general_ophthalmology"
+  ],
+  "target": [
+   "cataract",
+   "type2_diabetes"
+  ]
+ },
+ "pubmed:20809177": {
+  "specific": [
+   "gastroesophageal_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "gastroesophageal_cancer"
+  ]
+ },
+ "pubmed:20839031": {
+  "specific": [
+   "gastroesophageal_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "gastroesophageal_cancer"
+  ]
+ },
+ "pubmed:21081728": {
+  "specific": [
+   "liver_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "liver_cancer"
+  ]
+ },
+ "pubmed:21127426": {
+  "specific": [
+   "heart_failure"
+  ],
+  "general": [
+   "general_cardiology"
+  ],
+  "target": [
+   "heart_failure"
+  ]
+ },
+ "pubmed:21270186": {
+  "specific": [
+   "type1_diabetes",
+   "type2_diabetes"
+  ],
+  "general": [
+   "general_endocrinology"
+  ],
+  "target": [
+   "type1_diabetes",
+   "type2_diabetes"
+  ]
+ },
+ "pubmed:21400507": {
+  "specific": [
+   "cervical_cancer",
+   "endometrial_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_womens_health"
+  ],
+  "target": [
+   "cervical_cancer",
+   "endometrial_cancer"
+  ]
+ },
+ "pubmed:21422632": {
+  "specific": [
+   "chronic_kidney_disease"
+  ],
+  "general": [
+   "general_endocrinology",
+   "general_nephrology",
+   "general_urology"
+  ],
+  "target": [
+   "chronic_kidney_disease"
+  ]
+ },
+ "pubmed:21619483": {
+  "specific": [
+   "inflammatory_bowel_disease"
+  ],
+  "general": [
+   "general_gastroenterology"
+  ],
+  "target": [
+   "inflammatory_bowel_disease"
+  ]
+ },
+ "pubmed:21651446": {
+  "specific": [
+   "type2_diabetes"
+  ],
+  "general": [
+   "general_endocrinology"
+  ],
+  "target": [
+   "type2_diabetes"
+  ]
+ },
+ "pubmed:21809914": {
+  "specific": [
+   "head_and_neck_cancer",
+   "thyroid_cancer",
+   "thyroid_disease"
+  ],
+  "general": [
+   "general_cancer",
+   "general_endocrinology"
+  ],
+  "target": [
+   "head_and_neck_cancer",
+   "thyroid_cancer",
+   "thyroid_disease"
+  ]
+ },
+ "pubmed:21837637": {
+  "specific": [
+   "prostate_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_urology"
+  ],
+  "target": [
+   "prostate_cancer"
+  ]
+ },
+ "pubmed:21870169": {
+  "specific": [
+   "multiple_sclerosis"
+  ],
+  "general": [
+   "general_neurology"
+  ],
+  "target": [
+   "multiple_sclerosis"
+  ]
+ },
+ "pubmed:21881584": {
+  "specific": [
+   "psoriasis"
+  ],
+  "general": [
+   "general_dermatology"
+  ],
+  "target": [
+   "psoriasis"
+  ]
+ },
+ "pubmed:21953276": {
+  "specific": [
+   "pancreatic_cancer",
+   "type2_diabetes"
+  ],
+  "general": [
+   "general_cancer",
+   "general_endocrinology",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "pancreatic_cancer",
+   "type2_diabetes"
+  ]
+ },
+ "pubmed:22100963": {
+  "specific": [
+   "type2_diabetes"
+  ],
+  "general": [
+   "general_endocrinology"
+  ],
+  "target": [
+   "type2_diabetes"
+  ]
+ },
+ "pubmed:22130322": {
+  "specific": [
+   "endometriosis"
+  ],
+  "general": [
+   "general_endocrinology",
+   "general_womens_health"
+  ],
+  "target": [
+   "endometriosis"
+  ]
+ },
+ "pubmed:22156465": {
+  "specific": [
+   "head_and_neck_cancer",
+   "thyroid_cancer",
+   "thyroid_disease"
+  ],
+  "general": [
+   "general_cancer",
+   "general_endocrinology"
+  ],
+  "target": [
+   "head_and_neck_cancer",
+   "thyroid_cancer",
+   "thyroid_disease"
+  ]
+ },
+ "pubmed:22247021": {
+  "specific": [
+   "lung_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_pulmonology"
+  ],
+  "target": [
+   "lung_cancer"
+  ]
+ },
+ "pubmed:22484078": {
+  "specific": [
+   "brain_tumor"
+  ],
+  "general": [
+   "general_cancer",
+   "general_neurology"
+  ],
+  "target": [
+   "brain_tumor"
+  ]
+ },
+ "pubmed:22524572": {
+  "specific": [
+   "kidney_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_nephrology",
+   "general_urology"
+  ],
+  "target": [
+   "kidney_cancer"
+  ]
+ },
+ "pubmed:22608262": {
+  "specific": [
+   "brain_tumor"
+  ],
+  "general": [
+   "general_cancer",
+   "general_neurology"
+  ],
+  "target": [
+   "brain_tumor"
+  ]
+ },
+ "pubmed:22687371": {
+  "specific": [
+   "pancreatic_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_endocrinology",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "pancreatic_cancer"
+  ]
+ },
+ "pubmed:22718924": {
+  "specific": [
+   "rheumatoid_arthritis"
+  ],
+  "general": [
+   "general_musculoskeletal"
+  ],
+  "target": [
+   "rheumatoid_arthritis"
+  ]
+ },
+ "pubmed:22986438": {
+  "specific": [
+   "irritable_bowel_syndrome"
+  ],
+  "general": [
+   "general_gastroenterology"
+  ],
+  "target": [
+   "irritable_bowel_syndrome"
+  ]
+ },
+ "pubmed:23263702": {
+  "specific": [
+   "liver_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "liver_cancer"
+  ]
+ },
+ "pubmed:23337311": {
+  "specific": [
+   "endometriosis"
+  ],
+  "general": [
+   "general_endocrinology",
+   "general_womens_health"
+  ],
+  "target": [
+   "endometriosis"
+  ]
+ },
+ "pubmed:23389054": {
+  "specific": [
+   "atrial_fibrillation",
+   "cardiac_arrhythmias",
+   "heart_failure",
+   "hypertension",
+   "stroke"
+  ],
+  "general": [
+   "general_cardiology",
+   "general_endocrinology",
+   "general_neurology"
+  ],
+  "target": [
+   "atrial_fibrillation",
+   "cardiac_arrhythmias",
+   "heart_failure",
+   "hypertension",
+   "stroke"
+  ]
+ },
+ "pubmed:23409872": {
+  "specific": [
+   "allergies",
+   "asthma",
+   "dementia"
+  ],
+  "general": [
+   "general_mental_health",
+   "general_pulmonology"
+  ],
+  "target": [
+   "allergies",
+   "asthma",
+   "dementia"
+  ]
+ },
+ "pubmed:23457019": {
+  "specific": [
+   "parkinsons_disease"
+  ],
+  "general": [
+   "general_endocrinology",
+   "general_neurology"
+  ],
+  "target": [
+   "parkinsons_disease"
+  ]
+ },
+ "pubmed:23463494": {
+  "specific": [
+   "multiple_sclerosis"
+  ],
+  "general": [
+   "general_neurology"
+  ],
+  "target": [
+   "multiple_sclerosis"
+  ]
+ },
+ "pubmed:23509319": {
+  "specific": [
+   "liver_cancer",
+   "viral_hepatitis"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology",
+   "general_infectious_diseases"
+  ],
+  "target": [
+   "liver_cancer",
+   "viral_hepatitis"
+  ]
+ },
+ "pubmed:23514583": {
+  "specific": [
+   "breast_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_dermatology"
+  ],
+  "target": [
+   "breast_cancer"
+  ]
+ },
+ "pubmed:23740935": {
+  "specific": [
+   "prostate_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_urology"
+  ],
+  "target": [
+   "prostate_cancer"
+  ]
+ },
+ "pubmed:23846786": {
+  "specific": [
+   "liver_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "liver_cancer"
+  ]
+ },
+ "pubmed:2410115": {
+  "specific": [
+   "hiv",
+   "leukemia",
+   "sexually_transmitted_infections"
+  ],
+  "general": [
+   "general_cancer",
+   "general_hematology",
+   "general_infectious_diseases"
+  ],
+  "target": [
+   "hiv",
+   "leukemia",
+   "sexually_transmitted_infections"
+  ]
+ },
+ "pubmed:24182410": {
+  "specific": [
+   "endometrial_cancer",
+   "uterine_fibroids"
+  ],
+  "general": [
+   "general_cancer",
+   "general_womens_health"
+  ],
+  "target": [
+   "endometrial_cancer",
+   "uterine_fibroids"
+  ]
+ },
+ "pubmed:24286686": {
+  "specific": [
+   "allergies",
+   "asthma"
+  ],
+  "general": [
+   "general_pulmonology"
+  ],
+  "target": [
+   "allergies",
+   "asthma"
+  ]
+ },
+ "pubmed:24331863": {
+  "specific": [
+   "coronary_artery_disease"
+  ],
+  "general": [
+   "general_cardiology",
+   "general_musculoskeletal"
+  ],
+  "target": [
+   "coronary_artery_disease"
+  ]
+ },
+ "pubmed:24463417": {
+  "specific": [
+   "glaucoma"
+  ],
+  "general": [
+   "general_ophthalmology"
+  ],
+  "target": [
+   "glaucoma"
+  ]
+ },
+ "pubmed:24557776": {
+  "specific": [
+   "lupus"
+  ],
+  "general": [],
+  "target": [
+   "lupus"
+  ]
+ },
+ "pubmed:24565450": {
+  "specific": [
+   "allergies",
+   "asthma"
+  ],
+  "general": [
+   "general_pulmonology"
+  ],
+  "target": [
+   "allergies",
+   "asthma"
+  ]
+ },
+ "pubmed:24570216": {
+  "specific": [
+   "head_and_neck_cancer",
+   "thyroid_cancer",
+   "thyroid_disease"
+  ],
+  "general": [
+   "general_cancer",
+   "general_endocrinology"
+  ],
+  "target": [
+   "head_and_neck_cancer",
+   "thyroid_cancer",
+   "thyroid_disease"
+  ]
+ },
+ "pubmed:24576824": {
+  "specific": [
+   "cellulitis"
+  ],
+  "general": [
+   "general_dermatology",
+   "general_infectious_diseases"
+  ],
+  "target": [
+   "cellulitis"
+  ]
+ },
+ "pubmed:24622416": {
+  "specific": [
+   "type1_diabetes"
+  ],
+  "general": [
+   "general_endocrinology"
+  ],
+  "target": [
+   "type1_diabetes"
+  ]
+ },
+ "pubmed:24666581": {
+  "specific": [
+   "type2_diabetes"
+  ],
+  "general": [
+   "general_endocrinology"
+  ],
+  "target": [
+   "type2_diabetes"
+  ]
+ },
+ "pubmed:24758538": {
+  "specific": [
+   "colorectal_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "colorectal_cancer"
+  ]
+ },
+ "pubmed:25074434": {
+  "specific": [
+   "liver_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "liver_cancer"
+  ]
+ },
+ "pubmed:25156222": {
+  "specific": [
+   "lupus",
+   "rheumatoid_arthritis"
+  ],
+  "general": [
+   "general_musculoskeletal",
+   "general_ophthalmology"
+  ],
+  "target": [
+   "lupus",
+   "rheumatoid_arthritis"
+  ]
+ },
+ "pubmed:25159119": {
+  "specific": [
+   "type2_diabetes"
+  ],
+  "general": [
+   "general_endocrinology"
+  ],
+  "target": [
+   "type2_diabetes"
+  ]
+ },
+ "pubmed:25243910": {
+  "specific": [
+   "psoriasis"
+  ],
+  "general": [
+   "general_dermatology"
+  ],
+  "target": [
+   "psoriasis"
+  ]
+ },
+ "pubmed:25244593": {
+  "specific": [
+   "head_and_neck_cancer",
+   "thyroid_cancer",
+   "thyroid_disease"
+  ],
+  "general": [
+   "general_cancer",
+   "general_endocrinology"
+  ],
+  "target": [
+   "head_and_neck_cancer",
+   "thyroid_cancer",
+   "thyroid_disease"
+  ]
+ },
+ "pubmed:25486961": {
+  "specific": [
+   "multiple_myeloma"
+  ],
+  "general": [
+   "general_cancer",
+   "general_cardiology",
+   "general_hematology"
+  ],
+  "target": [
+   "multiple_myeloma"
+  ]
+ },
+ "pubmed:25675519": {
+  "specific": [
+   "type1_diabetes"
+  ],
+  "general": [
+   "general_endocrinology"
+  ],
+  "target": [
+   "type1_diabetes"
+  ]
+ },
+ "pubmed:25746669": {
+  "specific": [
+   "pulmonary_fibrosis",
+   "rheumatoid_arthritis"
+  ],
+  "general": [
+   "general_musculoskeletal",
+   "general_pulmonology"
+  ],
+  "target": [
+   "pulmonary_fibrosis",
+   "rheumatoid_arthritis"
+  ]
+ },
+ "pubmed:25867111": {
+  "specific": [
+   "type2_diabetes"
+  ],
+  "general": [
+   "general_endocrinology"
+  ],
+  "target": [
+   "type2_diabetes"
+  ]
+ },
+ "pubmed:25935792": {
+  "specific": [
+   "breast_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_dermatology"
+  ],
+  "target": [
+   "breast_cancer"
+  ]
+ },
+ "pubmed:26024673": {
+  "specific": [
+   "glaucoma"
+  ],
+  "general": [
+   "general_ophthalmology"
+  ],
+  "target": [
+   "glaucoma"
+  ]
+ },
+ "pubmed:26054174": {
+  "specific": [
+   "depression",
+   "lupus"
+  ],
+  "general": [
+   "general_mental_health"
+  ],
+  "target": [
+   "depression",
+   "lupus"
+  ]
+ },
+ "pubmed:26260224": {
+  "specific": [
+   "lymphoma"
+  ],
+  "general": [
+   "general_cancer"
+  ],
+  "target": [
+   "lymphoma"
+  ]
+ },
+ "pubmed:26327481": {
+  "specific": [
+   "head_and_neck_cancer",
+   "thyroid_cancer",
+   "thyroid_disease"
+  ],
+  "general": [
+   "general_cancer",
+   "general_endocrinology"
+  ],
+  "target": [
+   "head_and_neck_cancer",
+   "thyroid_cancer",
+   "thyroid_disease"
+  ]
+ },
+ "pubmed:26364832": {
+  "specific": [
+   "endometriosis"
+  ],
+  "general": [
+   "general_endocrinology",
+   "general_mental_health",
+   "general_neurology",
+   "general_urology",
+   "general_womens_health"
+  ],
+  "target": [
+   "endometriosis"
+  ]
+ },
+ "pubmed:26370659": {
+  "specific": [
+   "allergies"
+  ],
+  "general": [
+   "general_dermatology"
+  ],
+  "target": [
+   "allergies"
+  ]
+ },
+ "pubmed:26551228": {
+  "specific": [
+   "parkinsons_disease"
+  ],
+  "general": [
+   "general_endocrinology",
+   "general_ent",
+   "general_gastroenterology",
+   "general_neurology",
+   "general_pulmonology"
+  ],
+  "target": [
+   "parkinsons_disease"
+  ]
+ },
+ "pubmed:26578786": {
+  "specific": [
+   "prostate_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_urology"
+  ],
+  "target": [
+   "prostate_cancer"
+  ]
+ },
+ "pubmed:26596543": {
+  "specific": [
+   "liver_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "liver_cancer"
+  ]
+ },
+ "pubmed:26632416": {
+  "specific": [
+   "pancreatic_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_endocrinology",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "pancreatic_cancer"
+  ]
+ },
+ "pubmed:26651250": {
+  "specific": [
+   "gastroesophageal_cancer",
+   "head_and_neck_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "gastroesophageal_cancer",
+   "head_and_neck_cancer"
+  ]
+ },
+ "pubmed:26692288": {
+  "specific": [
+   "parkinsons_disease"
+  ],
+  "general": [
+   "general_endocrinology",
+   "general_neurology"
+  ],
+  "target": [
+   "parkinsons_disease"
+  ]
+ },
+ "pubmed:26694846": {
+  "specific": [
+   "colorectal_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "colorectal_cancer"
+  ]
+ },
+ "pubmed:26921306": {
+  "specific": [
+   "lupus"
+  ],
+  "general": [],
+  "target": [
+   "lupus"
+  ]
+ },
+ "pubmed:26925937": {
+  "specific": [
+   "allergies",
+   "asthma"
+  ],
+  "general": [
+   "general_pulmonology"
+  ],
+  "target": [
+   "allergies",
+   "asthma"
+  ]
+ },
+ "pubmed:27075321": {
+  "specific": [
+   "head_and_neck_cancer",
+   "thyroid_cancer",
+   "thyroid_disease"
+  ],
+  "general": [
+   "general_cancer",
+   "general_endocrinology"
+  ],
+  "target": [
+   "head_and_neck_cancer",
+   "thyroid_cancer",
+   "thyroid_disease"
+  ]
+ },
+ "pubmed:27143866": {
+  "specific": [
+   "multiple_myeloma"
+  ],
+  "general": [
+   "general_cancer",
+   "general_cardiology",
+   "general_hematology"
+  ],
+  "target": [
+   "multiple_myeloma"
+  ]
+ },
+ "pubmed:27218629": {
+  "specific": [
+   "chronic_kidney_disease",
+   "coronary_artery_disease",
+   "heart_failure",
+   "stroke"
+  ],
+  "general": [
+   "general_cardiology",
+   "general_nephrology",
+   "general_neurology",
+   "general_urology"
+  ],
+  "target": [
+   "chronic_kidney_disease",
+   "coronary_artery_disease",
+   "heart_failure",
+   "stroke"
+  ]
+ },
+ "pubmed:27468700": {
+  "specific": [
+   "gestational_diabetes",
+   "pregnancy_complications",
+   "type2_diabetes"
+  ],
+  "general": [
+   "general_endocrinology",
+   "general_womens_health"
+  ],
+  "target": [
+   "gestational_diabetes",
+   "pregnancy_complications",
+   "type2_diabetes"
+  ]
+ },
+ "pubmed:27793377": {
+  "specific": [
+   "endometriosis"
+  ],
+  "general": [
+   "general_womens_health"
+  ],
+  "target": [
+   "endometriosis"
+  ]
+ },
+ "pubmed:28214921": {
+  "specific": [
+   "pregnancy_complications"
+  ],
+  "general": [
+   "general_endocrinology",
+   "general_pediatrics",
+   "general_womens_health"
+  ],
+  "target": [
+   "pregnancy_complications"
+  ]
+ },
+ "pubmed:28346737": {
+  "specific": [
+   "liver_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "liver_cancer"
+  ]
+ },
+ "pubmed:28483044": {
+  "specific": [],
+  "general": [
+   "general_infectious_diseases",
+   "general_musculoskeletal"
+  ],
+  "target": [
+   "general_infectious_diseases",
+   "general_musculoskeletal"
+  ]
+ },
+ "pubmed:28558986": {
+  "specific": [
+   "bladder_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_urology"
+  ],
+  "target": [
+   "bladder_cancer"
+  ]
+ },
+ "pubmed:28594861": {
+  "specific": [
+   "rheumatoid_arthritis"
+  ],
+  "general": [
+   "general_musculoskeletal"
+  ],
+  "target": [
+   "rheumatoid_arthritis"
+  ]
+ },
+ "pubmed:28814429": {
+  "specific": [],
+  "general": [
+   "general_dermatology"
+  ],
+  "target": [
+   "general_dermatology"
+  ]
+ },
+ "pubmed:28850402": {
+  "specific": [
+   "multiple_sclerosis"
+  ],
+  "general": [
+   "general_neurology"
+  ],
+  "target": [
+   "multiple_sclerosis"
+  ]
+ },
+ "pubmed:28854067": {
+  "specific": [
+   "lung_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_pulmonology"
+  ],
+  "target": [
+   "lung_cancer"
+  ]
+ },
+ "pubmed:28870692": {
+  "specific": [
+   "skin_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_dermatology"
+  ],
+  "target": [
+   "skin_cancer"
+  ]
+ },
+ "pubmed:28895758": {
+  "specific": [
+   "bipolar_disorder",
+   "schizophrenia"
+  ],
+  "general": [
+   "general_mental_health"
+  ],
+  "target": [
+   "bipolar_disorder",
+   "schizophrenia"
+  ]
+ },
+ "pubmed:28945895": {
+  "specific": [
+   "pancreatic_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_endocrinology",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "pancreatic_cancer"
+  ]
+ },
+ "pubmed:29130936": {
+  "specific": [
+   "brain_tumor",
+   "breast_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_dermatology",
+   "general_neurology"
+  ],
+  "target": [
+   "brain_tumor",
+   "breast_cancer"
+  ]
+ },
+ "pubmed:29261442": {
+  "specific": [
+   "prostate_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_urology"
+  ],
+  "target": [
+   "prostate_cancer"
+  ]
+ },
+ "pubmed:29346787": {
+  "specific": [
+   "parkinsons_disease"
+  ],
+  "general": [
+   "general_endocrinology",
+   "general_mental_health",
+   "general_neurology"
+  ],
+  "target": [
+   "parkinsons_disease"
+  ]
+ },
+ "pubmed:29426748": {
+  "specific": [
+   "type1_diabetes"
+  ],
+  "general": [
+   "general_cardiology",
+   "general_endocrinology"
+  ],
+  "target": [
+   "type1_diabetes"
+  ]
+ },
+ "pubmed:29543932": {
+  "specific": [
+   "gastroesophageal_cancer",
+   "head_and_neck_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "gastroesophageal_cancer",
+   "head_and_neck_cancer"
+  ]
+ },
+ "pubmed:29625879": {
+  "specific": [
+   "liver_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "liver_cancer"
+  ]
+ },
+ "pubmed:29753531": {
+  "specific": [
+   "dementia"
+  ],
+  "general": [
+   "general_mental_health",
+   "general_neurology"
+  ],
+  "target": [
+   "dementia"
+  ]
+ },
+ "pubmed:29870077": {
+  "specific": [
+   "allergies",
+   "asthma"
+  ],
+  "general": [
+   "general_ent",
+   "general_pulmonology"
+  ],
+  "target": [
+   "allergies",
+   "asthma"
+  ]
+ },
+ "pubmed:30078554": {
+  "specific": [
+   "type2_diabetes"
+  ],
+  "general": [
+   "general_endocrinology"
+  ],
+  "target": [
+   "type2_diabetes"
+  ]
+ },
+ "pubmed:30137552": {
+  "specific": [
+   "rheumatoid_arthritis"
+  ],
+  "general": [
+   "general_musculoskeletal"
+  ],
+  "target": [
+   "rheumatoid_arthritis"
+  ]
+ },
+ "pubmed:30277864": {
+  "specific": [
+   "pulmonary_fibrosis"
+  ],
+  "general": [
+   "general_dermatology",
+   "general_pulmonology"
+  ],
+  "target": [
+   "pulmonary_fibrosis"
+  ]
+ },
+ "pubmed:30474104": {
+  "specific": [
+   "breast_cancer",
+   "osteoporosis"
+  ],
+  "general": [
+   "general_cancer",
+   "general_dermatology",
+   "general_endocrinology",
+   "general_musculoskeletal"
+  ],
+  "target": [
+   "breast_cancer",
+   "osteoporosis"
+  ]
+ },
+ "pubmed:30482317": {
+  "specific": [
+   "multiple_sclerosis"
+  ],
+  "general": [
+   "general_neurology"
+  ],
+  "target": [
+   "multiple_sclerosis"
+  ]
+ },
+ "pubmed:30513378": {
+  "specific": [
+   "head_and_neck_cancer",
+   "sexually_transmitted_infections"
+  ],
+  "general": [
+   "general_cancer",
+   "general_ent",
+   "general_infectious_diseases"
+  ],
+  "target": [
+   "head_and_neck_cancer",
+   "sexually_transmitted_infections"
+  ]
+ },
+ "pubmed:30602617": {
+  "specific": [
+   "leukemia"
+  ],
+  "general": [
+   "general_cancer",
+   "general_hematology"
+  ],
+  "target": [
+   "leukemia"
+  ]
+ },
+ "pubmed:30651126": {
+  "specific": [
+   "skin_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_dermatology",
+   "general_ophthalmology"
+  ],
+  "target": [
+   "skin_cancer"
+  ]
+ },
+ "pubmed:30919165": {
+  "specific": [
+   "prostate_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_urology"
+  ],
+  "target": [
+   "prostate_cancer"
+  ]
+ },
+ "pubmed:30952672": {
+  "specific": [
+   "lymphoma"
+  ],
+  "general": [
+   "general_cancer"
+  ],
+  "target": [
+   "lymphoma"
+  ]
+ },
+ "pubmed:31083056": {
+  "specific": [
+   "depression",
+   "heart_failure"
+  ],
+  "general": [
+   "general_cardiology",
+   "general_mental_health"
+  ],
+  "target": [
+   "depression",
+   "heart_failure"
+  ]
+ },
+ "pubmed:31128198": {
+  "specific": [
+   "eating_disorders",
+   "type1_diabetes"
+  ],
+  "general": [
+   "general_endocrinology",
+   "general_mental_health"
+  ],
+  "target": [
+   "eating_disorders",
+   "type1_diabetes"
+  ]
+ },
+ "pubmed:31161190": {
+  "specific": [
+   "breast_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_dermatology"
+  ],
+  "target": [
+   "breast_cancer"
+  ]
+ },
+ "pubmed:31238657": {
+  "specific": [
+   "brain_tumor"
+  ],
+  "general": [
+   "general_cancer",
+   "general_neurology"
+  ],
+  "target": [
+   "brain_tumor"
+  ]
+ },
+ "pubmed:31327711": {
+  "specific": [
+   "peripheral_artery_disease"
+  ],
+  "general": [
+   "general_cardiology"
+  ],
+  "target": [
+   "peripheral_artery_disease"
+  ]
+ },
+ "pubmed:31515408": {
+  "specific": [
+   "allergies",
+   "asthma"
+  ],
+  "general": [
+   "general_infectious_diseases",
+   "general_pulmonology"
+  ],
+  "target": [
+   "allergies",
+   "asthma"
+  ]
+ },
+ "pubmed:31534214": {
+  "specific": [
+   "cardiac_arrhythmias",
+   "cardiomyopathy"
+  ],
+  "general": [
+   "general_cardiology"
+  ],
+  "target": [
+   "cardiac_arrhythmias",
+   "cardiomyopathy"
+  ]
+ },
+ "pubmed:31899283": {
+  "specific": [
+   "prostate_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_urology"
+  ],
+  "target": [
+   "prostate_cancer"
+  ]
+ },
+ "pubmed:31912793": {
+  "specific": [
+   "colorectal_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "colorectal_cancer"
+  ]
+ },
+ "pubmed:31932176": {
+  "specific": [
+   "colorectal_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "colorectal_cancer"
+  ]
+ },
+ "pubmed:31962340": {
+  "specific": [
+   "psoriasis"
+  ],
+  "general": [
+   "general_dermatology"
+  ],
+  "target": [
+   "psoriasis"
+  ]
+ },
+ "pubmed:32026840": {
+  "specific": [
+   "parkinsons_disease"
+  ],
+  "general": [
+   "general_endocrinology",
+   "general_neurology"
+  ],
+  "target": [
+   "parkinsons_disease"
+  ]
+ },
+ "pubmed:32040725": {
+  "specific": [
+   "endometrial_cancer",
+   "uterine_fibroids"
+  ],
+  "general": [
+   "general_cancer",
+   "general_womens_health"
+  ],
+  "target": [
+   "endometrial_cancer",
+   "uterine_fibroids"
+  ]
+ },
+ "pubmed:32049062": {
+  "specific": [
+   "multiple_sclerosis"
+  ],
+  "general": [
+   "general_neurology"
+  ],
+  "target": [
+   "multiple_sclerosis"
+  ]
+ },
+ "pubmed:32111149": {
+  "specific": [
+   "head_and_neck_cancer",
+   "thyroid_cancer",
+   "thyroid_disease"
+  ],
+  "general": [
+   "general_cancer",
+   "general_endocrinology"
+  ],
+  "target": [
+   "head_and_neck_cancer",
+   "thyroid_cancer",
+   "thyroid_disease"
+  ]
+ },
+ "pubmed:32266956": {
+  "specific": [
+   "endometrial_cancer",
+   "uterine_fibroids"
+  ],
+  "general": [
+   "general_cancer",
+   "general_womens_health"
+  ],
+  "target": [
+   "endometrial_cancer",
+   "uterine_fibroids"
+  ]
+ },
+ "pubmed:32285278": {
+  "specific": [
+   "liver_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "liver_cancer"
+  ]
+ },
+ "pubmed:32311204": {
+  "specific": [
+   "type1_diabetes"
+  ],
+  "general": [
+   "general_endocrinology"
+  ],
+  "target": [
+   "type1_diabetes"
+  ]
+ },
+ "pubmed:32605036": {
+  "specific": [
+   "gastroesophageal_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "gastroesophageal_cancer"
+  ]
+ },
+ "pubmed:32614262": {
+  "specific": [
+   "bipolar_disorder"
+  ],
+  "general": [
+   "general_mental_health"
+  ],
+  "target": [
+   "bipolar_disorder"
+  ]
+ },
+ "pubmed:32951936": {
+  "specific": [
+   "colorectal_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "colorectal_cancer"
+  ]
+ },
+ "pubmed:33047169": {
+  "specific": [
+   "type1_diabetes"
+  ],
+  "general": [
+   "general_endocrinology"
+  ],
+  "target": [
+   "type1_diabetes"
+  ]
+ },
+ "pubmed:33074781": {
+  "specific": [
+   "inflammatory_bowel_disease",
+   "psoriasis"
+  ],
+  "general": [
+   "general_dermatology",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "inflammatory_bowel_disease",
+   "psoriasis"
+  ]
+ },
+ "pubmed:33118160": {
+  "specific": [
+   "chronic_kidney_disease"
+  ],
+  "general": [
+   "general_nephrology",
+   "general_urology"
+  ],
+  "target": [
+   "chronic_kidney_disease"
+  ]
+ },
+ "pubmed:33220622": {
+  "specific": [
+   "irritable_bowel_syndrome"
+  ],
+  "general": [
+   "general_gastroenterology"
+  ],
+  "target": [
+   "irritable_bowel_syndrome"
+  ]
+ },
+ "pubmed:33256849": {
+  "specific": [
+   "parkinsons_disease"
+  ],
+  "general": [
+   "general_endocrinology",
+   "general_neurology"
+  ],
+  "target": [
+   "parkinsons_disease"
+  ]
+ },
+ "pubmed:33280168": {
+  "specific": [
+   "parkinsons_disease",
+   "schizophrenia"
+  ],
+  "general": [
+   "general_endocrinology",
+   "general_mental_health",
+   "general_neurology"
+  ],
+  "target": [
+   "parkinsons_disease",
+   "schizophrenia"
+  ]
+ },
+ "pubmed:33310779": {
+  "specific": [
+   "ovarian_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_endocrinology",
+   "general_womens_health"
+  ],
+  "target": [
+   "ovarian_cancer"
+  ]
+ },
+ "pubmed:33334134": {
+  "specific": [
+   "colorectal_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "colorectal_cancer"
+  ]
+ },
+ "pubmed:33346109": {
+  "specific": [
+   "rheumatoid_arthritis",
+   "venous_thromboembolism"
+  ],
+  "general": [
+   "general_cardiology",
+   "general_musculoskeletal"
+  ],
+  "target": [
+   "rheumatoid_arthritis",
+   "venous_thromboembolism"
+  ]
+ },
+ "pubmed:3334948": {
+  "specific": [
+   "prostate_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_musculoskeletal",
+   "general_urology"
+  ],
+  "target": [
+   "prostate_cancer"
+  ]
+ },
+ "pubmed:33529314": {
+  "specific": [
+   "inflammatory_bowel_disease"
+  ],
+  "general": [
+   "general_gastroenterology"
+  ],
+  "target": [
+   "inflammatory_bowel_disease"
+  ]
+ },
+ "pubmed:33620502": {
+  "specific": [
+   "gastroesophageal_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "gastroesophageal_cancer"
+  ]
+ },
+ "pubmed:33706635": {
+  "specific": [
+   "leukemia"
+  ],
+  "general": [
+   "general_cancer",
+   "general_hematology"
+  ],
+  "target": [
+   "leukemia"
+  ]
+ },
+ "pubmed:33707236": {
+  "specific": [
+   "lung_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_pulmonology"
+  ],
+  "target": [
+   "lung_cancer"
+  ]
+ },
+ "pubmed:33886789": {
+  "specific": [
+   "bronchiectasis"
+  ],
+  "general": [
+   "general_pulmonology"
+  ],
+  "target": [
+   "bronchiectasis"
+  ]
+ },
+ "pubmed:33909148": {
+  "specific": [
+   "lymphoma"
+  ],
+  "general": [
+   "general_cancer"
+  ],
+  "target": [
+   "lymphoma"
+  ]
+ },
+ "pubmed:33985520": {
+  "specific": [
+   "constipation",
+   "parkinsons_disease"
+  ],
+  "general": [
+   "general_endocrinology",
+   "general_neurology"
+  ],
+  "target": [
+   "constipation",
+   "parkinsons_disease"
+  ]
+ },
+ "pubmed:34107013": {
+  "specific": [
+   "inflammatory_bowel_disease"
+  ],
+  "general": [
+   "general_gastroenterology"
+  ],
+  "target": [
+   "inflammatory_bowel_disease"
+  ]
+ },
+ "pubmed:34244855": {
+  "specific": [
+   "breast_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_dermatology"
+  ],
+  "target": [
+   "breast_cancer"
+  ]
+ },
+ "pubmed:34322694": {
+  "specific": [
+   "cardiomyopathy",
+   "heart_failure",
+   "pregnancy_complications"
+  ],
+  "general": [
+   "general_cardiology",
+   "general_womens_health"
+  ],
+  "target": [
+   "cardiomyopathy",
+   "heart_failure",
+   "pregnancy_complications"
+  ]
+ },
+ "pubmed:34363442": {
+  "specific": [
+   "pancreatitis",
+   "peptic_ulcer_disease"
+  ],
+  "general": [
+   "general_gastroenterology"
+  ],
+  "target": [
+   "pancreatitis",
+   "peptic_ulcer_disease"
+  ]
+ },
+ "pubmed:34462885": {
+  "specific": [
+   "brain_tumor"
+  ],
+  "general": [
+   "general_cancer",
+   "general_neurology"
+  ],
+  "target": [
+   "brain_tumor"
+  ]
+ },
+ "pubmed:34552218": {
+  "specific": [
+   "epilepsy"
+  ],
+  "general": [
+   "general_mental_health",
+   "general_neurology"
+  ],
+  "target": [
+   "epilepsy"
+  ]
+ },
+ "pubmed:34644145": {
+  "specific": [
+   "brain_tumor",
+   "breast_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_dermatology",
+   "general_neurology"
+  ],
+  "target": [
+   "brain_tumor",
+   "breast_cancer"
+  ]
+ },
+ "pubmed:34729891": {
+  "specific": [
+   "coronary_artery_disease",
+   "type2_diabetes"
+  ],
+  "general": [
+   "general_cardiology",
+   "general_endocrinology"
+  ],
+  "target": [
+   "coronary_artery_disease",
+   "type2_diabetes"
+  ]
+ },
+ "pubmed:34775881": {
+  "specific": [
+   "type2_diabetes"
+  ],
+  "general": [
+   "general_endocrinology"
+  ],
+  "target": [
+   "type2_diabetes"
+  ]
+ },
+ "pubmed:35211844": {
+  "specific": [
+   "obesity",
+   "type1_diabetes",
+   "type2_diabetes"
+  ],
+  "general": [
+   "general_endocrinology"
+  ],
+  "target": [
+   "obesity",
+   "type1_diabetes",
+   "type2_diabetes"
+  ]
+ },
+ "pubmed:35235736": {
+  "specific": [
+   "ovarian_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_endocrinology",
+   "general_womens_health"
+  ],
+  "target": [
+   "ovarian_cancer"
+  ]
+ },
+ "pubmed:35418180": {
+  "specific": [
+   "leukemia"
+  ],
+  "general": [
+   "general_cancer",
+   "general_hematology"
+  ],
+  "target": [
+   "leukemia"
+  ]
+ },
+ "pubmed:35501622": {
+  "specific": [
+   "multiple_myeloma"
+  ],
+  "general": [
+   "general_cancer",
+   "general_cardiology",
+   "general_hematology"
+  ],
+  "target": [
+   "multiple_myeloma"
+  ]
+ },
+ "pubmed:35537504": {
+  "specific": [
+   "atrial_fibrillation",
+   "cardiac_arrhythmias",
+   "heart_failure"
+  ],
+  "general": [
+   "general_cardiology"
+  ],
+  "target": [
+   "atrial_fibrillation",
+   "cardiac_arrhythmias",
+   "heart_failure"
+  ]
+ },
+ "pubmed:35604498": {
+  "specific": [
+   "kidney_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_nephrology",
+   "general_urology"
+  ],
+  "target": [
+   "kidney_cancer"
+  ]
+ },
+ "pubmed:35695300": {
+  "specific": [
+   "psoriasis"
+  ],
+  "general": [
+   "general_dermatology"
+  ],
+  "target": [
+   "psoriasis"
+  ]
+ },
+ "pubmed:35862875": {
+  "specific": [
+   "pancreatic_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_endocrinology",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "pancreatic_cancer"
+  ]
+ },
+ "pubmed:35882562": {
+  "specific": [
+   "gastroesophageal_cancer",
+   "gerd",
+   "head_and_neck_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "gastroesophageal_cancer",
+   "gerd",
+   "head_and_neck_cancer"
+  ]
+ },
+ "pubmed:36006499": {
+  "specific": [
+   "breast_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_dermatology"
+  ],
+  "target": [
+   "breast_cancer"
+  ]
+ },
+ "pubmed:36041474": {
+  "specific": [
+   "heart_failure",
+   "type2_diabetes"
+  ],
+  "general": [
+   "general_cardiology",
+   "general_endocrinology"
+  ],
+  "target": [
+   "heart_failure",
+   "type2_diabetes"
+  ]
+ },
+ "pubmed:36535465": {
+  "specific": [
+   "allergies",
+   "asthma"
+  ],
+  "general": [
+   "general_pulmonology"
+  ],
+  "target": [
+   "allergies",
+   "asthma"
+  ]
+ },
+ "pubmed:36549643": {
+  "specific": [
+   "fatty_liver_disease",
+   "type2_diabetes"
+  ],
+  "general": [
+   "general_endocrinology",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "fatty_liver_disease",
+   "type2_diabetes"
+  ]
+ },
+ "pubmed:36584246": {
+  "specific": [
+   "bipolar_disorder"
+  ],
+  "general": [
+   "general_mental_health"
+  ],
+  "target": [
+   "bipolar_disorder"
+  ]
+ },
+ "pubmed:36669395": {
+  "specific": [
+   "kidney_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_nephrology",
+   "general_urology"
+  ],
+  "target": [
+   "kidney_cancer"
+  ]
+ },
+ "pubmed:36875493": {
+  "specific": [
+   "type2_diabetes"
+  ],
+  "general": [
+   "general_endocrinology"
+  ],
+  "target": [
+   "type2_diabetes"
+  ]
+ },
+ "pubmed:36999577": {
+  "specific": [
+   "skin_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_dermatology"
+  ],
+  "target": [
+   "skin_cancer"
+  ]
+ },
+ "pubmed:37024385": {
+  "specific": [
+   "lung_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_pulmonology"
+  ],
+  "target": [
+   "lung_cancer"
+  ]
+ },
+ "pubmed:37195109": {
+  "specific": [
+   "head_and_neck_cancer"
+  ],
+  "general": [
+   "general_cancer"
+  ],
+  "target": [
+   "head_and_neck_cancer"
+  ]
+ },
+ "pubmed:37339097": {
+  "specific": [
+   "lymphoma"
+  ],
+  "general": [
+   "general_cancer"
+  ],
+  "target": [
+   "lymphoma"
+  ]
+ },
+ "pubmed:37379671": {
+  "specific": [
+   "allergies",
+   "asthma"
+  ],
+  "general": [
+   "general_pulmonology"
+  ],
+  "target": [
+   "allergies",
+   "asthma"
+  ]
+ },
+ "pubmed:37414337": {
+  "specific": [
+   "cardiomyopathy",
+   "heart_failure",
+   "pregnancy_complications"
+  ],
+  "general": [
+   "general_cardiology",
+   "general_womens_health"
+  ],
+  "target": [
+   "cardiomyopathy",
+   "heart_failure",
+   "pregnancy_complications"
+  ]
+ },
+ "pubmed:37449930": {
+  "specific": [
+   "insomnia"
+  ],
+  "general": [
+   "general_mental_health",
+   "general_neurology"
+  ],
+  "target": [
+   "insomnia"
+  ]
+ },
+ "pubmed:37669623": {
+  "specific": [
+   "allergies",
+   "asthma",
+   "sinusitis"
+  ],
+  "general": [
+   "general_ent",
+   "general_infectious_diseases",
+   "general_pulmonology"
+  ],
+  "target": [
+   "allergies",
+   "asthma",
+   "sinusitis"
+  ]
+ },
+ "pubmed:37847480": {
+  "specific": [
+   "psoriasis"
+  ],
+  "general": [
+   "general_dermatology"
+  ],
+  "target": [
+   "psoriasis"
+  ]
+ },
+ "pubmed:38058129": {
+  "specific": [
+   "venous_thromboembolism"
+  ],
+  "general": [
+   "general_cardiology",
+   "general_pulmonology"
+  ],
+  "target": [
+   "venous_thromboembolism"
+  ]
+ },
+ "pubmed:38079640": {
+  "specific": [
+   "heart_failure"
+  ],
+  "general": [
+   "general_cardiology"
+  ],
+  "target": [
+   "heart_failure"
+  ]
+ },
+ "pubmed:38112912": {
+  "specific": [],
+  "general": [
+   "general_endocrinology"
+  ],
+  "target": [
+   "general_endocrinology"
+  ]
+ },
+ "pubmed:38135585": {
+  "specific": [
+   "kidney_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_nephrology",
+   "general_urology"
+  ],
+  "target": [
+   "kidney_cancer"
+  ]
+ },
+ "pubmed:38254312": {
+  "specific": [
+   "multiple_sclerosis"
+  ],
+  "general": [
+   "general_neurology"
+  ],
+  "target": [
+   "multiple_sclerosis"
+  ]
+ },
+ "pubmed:38326749": {
+  "specific": [
+   "prostate_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_urology"
+  ],
+  "target": [
+   "prostate_cancer"
+  ]
+ },
+ "pubmed:38629249": {
+  "specific": [
+   "prostate_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_urology"
+  ],
+  "target": [
+   "prostate_cancer"
+  ]
+ },
+ "pubmed:38700547": {
+  "specific": [
+   "type1_diabetes"
+  ],
+  "general": [
+   "general_endocrinology"
+  ],
+  "target": [
+   "type1_diabetes"
+  ]
+ },
+ "pubmed:38954176": {
+  "specific": [
+   "gastroesophageal_cancer",
+   "head_and_neck_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "gastroesophageal_cancer",
+   "head_and_neck_cancer"
+  ]
+ },
+ "pubmed:39047638": {
+  "specific": [
+   "liver_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "liver_cancer"
+  ]
+ },
+ "pubmed:39102768": {
+  "specific": [
+   "anxiety_disorders",
+   "epilepsy"
+  ],
+  "general": [
+   "general_mental_health",
+   "general_neurology"
+  ],
+  "target": [
+   "anxiety_disorders",
+   "epilepsy"
+  ]
+ },
+ "pubmed:39110916": {
+  "specific": [
+   "dementia",
+   "parkinsons_disease"
+  ],
+  "general": [
+   "general_endocrinology",
+   "general_mental_health",
+   "general_neurology"
+  ],
+  "target": [
+   "dementia",
+   "parkinsons_disease"
+  ]
+ },
+ "pubmed:39266477": {
+  "specific": [
+   "bronchiectasis"
+  ],
+  "general": [
+   "general_pulmonology"
+  ],
+  "target": [
+   "bronchiectasis"
+  ]
+ },
+ "pubmed:39561867": {
+  "specific": [
+   "lupus"
+  ],
+  "general": [],
+  "target": [
+   "lupus"
+  ]
+ },
+ "pubmed:39669583": {
+  "specific": [
+   "gastroesophageal_cancer",
+   "peptic_ulcer_disease"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology",
+   "general_infectious_diseases"
+  ],
+  "target": [
+   "gastroesophageal_cancer",
+   "peptic_ulcer_disease"
+  ]
+ },
+ "pubmed:39686857": {
+  "specific": [
+   "lung_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_pulmonology"
+  ],
+  "target": [
+   "lung_cancer"
+  ]
+ },
+ "pubmed:39726010": {
+  "specific": [
+   "axial_spondyloarthritis"
+  ],
+  "general": [
+   "general_infectious_diseases",
+   "general_musculoskeletal"
+  ],
+  "target": [
+   "axial_spondyloarthritis"
+  ]
+ },
+ "pubmed:39838920": {
+  "specific": [
+   "allergies",
+   "asthma",
+   "copd"
+  ],
+  "general": [
+   "general_pulmonology"
+  ],
+  "target": [
+   "allergies",
+   "asthma",
+   "copd"
+  ]
+ },
+ "pubmed:39929803": {
+  "specific": [
+   "lymphoma",
+   "multiple_myeloma"
+  ],
+  "general": [
+   "general_cancer",
+   "general_cardiology",
+   "general_hematology"
+  ],
+  "target": [
+   "lymphoma",
+   "multiple_myeloma"
+  ]
+ },
+ "pubmed:40072346": {
+  "specific": [
+   "endometriosis"
+  ],
+  "general": [
+   "general_cancer",
+   "general_womens_health"
+  ],
+  "target": [
+   "endometriosis"
+  ]
+ },
+ "pubmed:4026339": {
+  "specific": [
+   "cellulitis"
+  ],
+  "general": [
+   "general_dermatology",
+   "general_infectious_diseases"
+  ],
+  "target": [
+   "cellulitis"
+  ]
+ },
+ "pubmed:40424838": {
+  "specific": [
+   "ovarian_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_endocrinology",
+   "general_womens_health"
+  ],
+  "target": [
+   "ovarian_cancer"
+  ]
+ },
+ "pubmed:40862832": {
+  "specific": [
+   "gastroesophageal_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "gastroesophageal_cancer"
+  ]
+ },
+ "pubmed:40864274": {
+  "specific": [
+   "liver_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "liver_cancer"
+  ]
+ },
+ "pubmed:40913437": {
+  "specific": [
+   "type1_diabetes",
+   "type2_diabetes"
+  ],
+  "general": [
+   "general_endocrinology",
+   "general_neurology"
+  ],
+  "target": [
+   "type1_diabetes",
+   "type2_diabetes"
+  ]
+ },
+ "pubmed:41094662": {
+  "specific": [
+   "prostate_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_urology"
+  ],
+  "target": [
+   "prostate_cancer"
+  ]
+ },
+ "pubmed:41107121": {
+  "specific": [
+   "lupus"
+  ],
+  "general": [
+   "general_nephrology",
+   "general_urology"
+  ],
+  "target": [
+   "lupus"
+  ]
+ },
+ "pubmed:41170902": {
+  "specific": [
+   "head_and_neck_cancer",
+   "thyroid_cancer",
+   "thyroid_disease"
+  ],
+  "general": [
+   "general_cancer",
+   "general_endocrinology"
+  ],
+  "target": [
+   "head_and_neck_cancer",
+   "thyroid_cancer",
+   "thyroid_disease"
+  ]
+ },
+ "pubmed:41266045": {
+  "specific": [
+   "type1_diabetes"
+  ],
+  "general": [
+   "general_endocrinology"
+  ],
+  "target": [
+   "type1_diabetes"
+  ]
+ },
+ "pubmed:41274827": {
+  "specific": [
+   "endometrial_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_womens_health"
+  ],
+  "target": [
+   "endometrial_cancer"
+  ]
+ },
+ "pubmed:41342555": {
+  "specific": [
+   "breast_cancer",
+   "ovarian_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_dermatology",
+   "general_endocrinology",
+   "general_womens_health"
+  ],
+  "target": [
+   "breast_cancer",
+   "ovarian_cancer"
+  ]
+ },
+ "pubmed:41361936": {
+  "specific": [
+   "bipolar_disorder",
+   "ptsd"
+  ],
+  "general": [
+   "general_mental_health"
+  ],
+  "target": [
+   "bipolar_disorder",
+   "ptsd"
+  ]
+ },
+ "pubmed:41395658": {
+  "specific": [
+   "prostate_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_urology"
+  ],
+  "target": [
+   "prostate_cancer"
+  ]
+ },
+ "pubmed:41723534": {
+  "specific": [
+   "prostate_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_urology"
+  ],
+  "target": [
+   "prostate_cancer"
+  ]
+ },
+ "pubmed:42123927": {
+  "specific": [
+   "rheumatoid_arthritis"
+  ],
+  "general": [
+   "general_musculoskeletal"
+  ],
+  "target": [
+   "rheumatoid_arthritis"
+  ]
+ },
+ "pubmed:42200680": {
+  "specific": [
+   "colorectal_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "colorectal_cancer"
+  ]
+ },
+ "pubmed:42223072": {
+  "specific": [
+   "pancreatic_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_endocrinology",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "pancreatic_cancer"
+  ]
+ },
+ "pubmed:42374163": {
+  "specific": [
+   "heart_failure"
+  ],
+  "general": [
+   "general_cardiology"
+  ],
+  "target": [
+   "heart_failure"
+  ]
+ },
+ "pubmed:42604635": {
+  "specific": [
+   "bladder_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_urology"
+  ],
+  "target": [
+   "bladder_cancer"
+  ]
+ },
+ "pubmed:42794835": {
+  "specific": [
+   "epilepsy"
+  ],
+  "general": [
+   "general_neurology"
+  ],
+  "target": [
+   "epilepsy"
+  ]
+ },
+ "pubmed:43079430": {
+  "specific": [
+   "type2_diabetes"
+  ],
+  "general": [
+   "general_endocrinology"
+  ],
+  "target": [
+   "type2_diabetes"
+  ]
+ },
+ "pubmed:43093887": {
+  "specific": [
+   "allergies",
+   "asthma"
+  ],
+  "general": [
+   "general_infectious_diseases",
+   "general_pulmonology"
+  ],
+  "target": [
+   "allergies",
+   "asthma"
+  ]
+ },
+ "pubmed:43098589": {
+  "specific": [
+   "axial_spondyloarthritis",
+   "psoriasis"
+  ],
+  "general": [
+   "general_dermatology",
+   "general_infectious_diseases",
+   "general_musculoskeletal"
+  ],
+  "target": [
+   "axial_spondyloarthritis",
+   "psoriasis"
+  ]
+ },
+ "pubmed:43112852": {
+  "specific": [
+   "pancreatic_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_endocrinology",
+   "general_gastroenterology"
+  ],
+  "target": [
+   "pancreatic_cancer"
+  ]
+ },
+ "pubmed:7137404": {
+  "specific": [
+   "bipolar_disorder"
+  ],
+  "general": [
+   "general_mental_health"
+  ],
+  "target": [
+   "bipolar_disorder"
+  ]
+ },
+ "pubmed:7423386": {
+  "specific": [
+   "infertility"
+  ],
+  "general": [
+   "general_womens_health"
+  ],
+  "target": [
+   "infertility"
+  ]
+ },
+ "pubmed:7854516": {
+  "specific": [
+   "epilepsy"
+  ],
+  "general": [
+   "general_neurology"
+  ],
+  "target": [
+   "epilepsy"
+  ]
+ },
+ "pubmed:7854521": {
+  "specific": [
+   "multiple_sclerosis"
+  ],
+  "general": [
+   "general_neurology"
+  ],
+  "target": [
+   "multiple_sclerosis"
+  ]
+ },
+ "pubmed:8262826": {
+  "specific": [
+   "cervical_cancer",
+   "endometrial_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_womens_health"
+  ],
+  "target": [
+   "cervical_cancer",
+   "endometrial_cancer"
+  ]
+ },
+ "pubmed:8558195": {
+  "specific": [
+   "leukemia"
+  ],
+  "general": [
+   "general_cancer",
+   "general_hematology"
+  ],
+  "target": [
+   "leukemia"
+  ]
+ },
+ "pubmed:8871677": {
+  "specific": [
+   "type1_diabetes"
+  ],
+  "general": [
+   "general_endocrinology"
+  ],
+  "target": [
+   "type1_diabetes"
+  ]
+ },
+ "pubmed:9123731": {
+  "specific": [
+   "benign_prostatic_hyperplasia",
+   "prostate_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_urology"
+  ],
+  "target": [
+   "benign_prostatic_hyperplasia",
+   "prostate_cancer"
+  ]
+ },
+ "pubmed:9126894": {
+  "specific": [
+   "brain_tumor"
+  ],
+  "general": [
+   "general_cancer",
+   "general_neurology"
+  ],
+  "target": [
+   "brain_tumor"
+  ]
+ },
+ "pubmed:9440735": {
+  "specific": [
+   "breast_cancer",
+   "lung_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_dermatology",
+   "general_pulmonology"
+  ],
+  "target": [
+   "breast_cancer",
+   "lung_cancer"
+  ]
+ },
+ "pubmed:9499324": {
+  "specific": [
+   "gallstone_disease"
+  ],
+  "general": [
+   "general_gastroenterology"
+  ],
+  "target": [
+   "gallstone_disease"
+  ]
+ },
+ "pubmed:9564797": {
+  "specific": [
+   "allergies",
+   "asthma"
+  ],
+  "general": [
+   "general_pulmonology"
+  ],
+  "target": [
+   "allergies",
+   "asthma"
+  ]
+ },
+ "pubmed:9889037": {
+  "specific": [
+   "ovarian_cancer"
+  ],
+  "general": [
+   "general_cancer",
+   "general_endocrinology",
+   "general_womens_health"
+  ],
+  "target": [
+   "ovarian_cancer"
+  ]
+ }
+}

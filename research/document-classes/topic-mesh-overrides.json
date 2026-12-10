@@ -1,0 +1,97 @@
+{
+ "general_cancer": [
+  "D009369"
+ ],
+ "general_cardiology": [
+  "D002318"
+ ],
+ "general_dermatology": [
+  "D012871"
+ ],
+ "general_endocrinology": [
+  "D004700",
+  "D009750"
+ ],
+ "general_ent": [
+  "D010038"
+ ],
+ "general_gastroenterology": [
+  "D004066"
+ ],
+ "general_hematology": [
+  "D006402"
+ ],
+ "general_infectious_diseases": [
+  "D007239"
+ ],
+ "general_mental_health": [
+  "D001523"
+ ],
+ "general_musculoskeletal": [
+  "D009140"
+ ],
+ "general_nephrology": [
+  "D007674"
+ ],
+ "general_neurology": [
+  "D009422"
+ ],
+ "general_ophthalmology": [
+  "D005128"
+ ],
+ "general_pulmonology": [
+  "D012140"
+ ],
+ "general_urology": [
+  "D014570",
+  "D005832"
+ ],
+ "general_womens_health": [
+  "D005831",
+  "D011248"
+ ],
+ "general_pediatrics": [
+  "D007232"
+ ],
+ "general_medicine": [],
+ "liver_cirrhosis": [
+  "D004932",
+  "D006501",
+  "D006519",
+  "D006530",
+  "D006975",
+  "D008103",
+  "D008104",
+  "D008108",
+  "D020065",
+  "D065290"
+ ],
+ "cellulitis": [
+  "D002481",
+  "D004886",
+  "D007169",
+  "D018461",
+  "D019115"
+ ],
+ "leukemia": [
+  "D007938",
+  "D007945",
+  "D007951",
+  "D015451",
+  "D015459",
+  "D015464",
+  "D015470",
+  "D054198",
+  "D054218"
+ ],
+ "influenza": [
+  "D007251"
+ ],
+ "osteoporosis": [
+  "D000092526",
+  "D005265",
+  "D010024",
+  "D015663",
+  "D058866"
+ ]
+}
