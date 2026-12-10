@@ -7,6 +7,8 @@ gets the class `none`.
 """
 
 import asyncio
+import hashlib
+import json
 import logging
 import os
 import sys
@@ -33,6 +35,8 @@ DEFAULT_MODEL = "kev-9b"
 QUESTION = "short-none-1"
 """Names the question, the options and the threshold below. Change it when one of them or the
 topic files change: the next run then classifies every document again."""
+TOPICS_HASH = "d7b3c1944d73f198"
+"""Hash of the class labels that QUESTION was built for; tests fail until both change."""
 INSTRUCTIONS = (
     "Which disease topic is this document mainly about? Choose the most specific topic that fits. "
     "Use a topic ending in 'in general' only when no specific topic fits."
@@ -69,6 +73,12 @@ def class_labels() -> dict[str, str]:
     """Label -> class of every topic file, and the class for documents about no disease."""
     topics = [load_topic(path) for path in sorted(TOPICS_DIR.glob("*.yaml"))]
     return {topic.label: topic.id for topic in topics} | {NONE_LABEL: NONE_CLASS}
+
+
+def topics_hash(labels: Mapping[str, str]) -> str:
+    """Short hash of the class labels, compared against TOPICS_HASH in tests."""
+    payload = json.dumps(sorted(labels.items()), ensure_ascii=True).encode()
+    return hashlib.sha256(payload).hexdigest()[:16]
 
 
 def criteria(labels: Mapping[str, str]) -> dict[str, str]:
@@ -193,7 +203,7 @@ async def classify_documents(
                             report.classified += 1
                             continue
                     except asyncpg.ForeignKeyViolationError:  # deleted while it was classified
-                        pass
+                        continue
                     report.failed += 1
                 seconds = time.monotonic() - started
                 print(

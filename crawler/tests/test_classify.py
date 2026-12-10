@@ -11,12 +11,14 @@ from crawler import classify
 from crawler.classify import (
     NONE_CLASS,
     NONE_LABEL,
+    TOPICS_HASH,
     ClassifyReport,
     class_labels,
     classify_documents,
     criteria,
     document_text,
     kept_classes,
+    topics_hash,
 )
 
 __all__ = ["database"]  # the fixture
@@ -27,6 +29,13 @@ def test_every_topic_file_is_a_class_and_none_is_one_more() -> None:
     assert len(labels) == len(list(classify.TOPICS_DIR.glob("*.yaml"))) + 1
     assert labels[NONE_LABEL] == NONE_CLASS
     assert labels["Lung cancer"] == "lung_cancer"
+
+
+def test_topic_list_matches_question() -> None:
+    assert topics_hash(class_labels()) == TOPICS_HASH, (
+        "topic files changed: bump QUESTION and update TOPICS_HASH in "
+        "crawler/src/crawler/classify.py so older documents are classified again"
+    )
 
 
 def test_the_model_reads_names_and_a_hint_for_fields_and_none() -> None:
@@ -170,3 +179,30 @@ def test_stops_when_every_document_of_a_batch_fails(
         )
         report = asyncio.run(classify_documents(url, url="http://x", model="kev-9b", key=None))
         assert (report.classified, report.failed) == (0, 2)
+
+
+@pytest.mark.postgres
+def test_skips_document_deleted_during_classification(
+    database: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    with fresh_schema(database) as url:
+        asyncio.run(
+            execute(
+                url,
+                "INSERT INTO documents (id, source, native_id, content_type, title, canonical_url, "
+                "retrieved_at) VALUES "
+                "('pubmed:1', 'pubmed', '1', 'journal_article', 'Gone', 'https://x', now()), "
+                "('pubmed:2', 'pubmed', '2', 'journal_article', 'Kept', 'https://x', now())",
+            )
+        )
+
+        def ask(url_: str, model: str, key: str | None, text: str, labels: Any) -> dict[str, float]:
+            if "Gone" in text:
+                asyncio.run(execute(url, "DELETE FROM documents WHERE id = 'pubmed:1'"))
+            return {"lung_cancer": 0.9}
+
+        monkeypatch.setattr(classify, "ask", ask)
+        report = asyncio.run(classify_documents(url, url="http://x", model="kev-9b", key=None))
+        assert (report.classified, report.failed) == (1, 0)
+        stored = query(url, "SELECT document_id, class FROM document_classes ORDER BY 1")
+        assert [tuple(row.values()) for row in stored] == [("pubmed:2", "lung_cancer")]

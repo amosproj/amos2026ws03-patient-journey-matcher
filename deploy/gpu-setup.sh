@@ -17,9 +17,11 @@ MATCHER_ADDRESS=172.17.72.205
 # has one build for each major version.
 CUDA=13-5
 TORCH_INDEX=https://download.pytorch.org/whl/cu130
-# The document classifier (research/document-classes.md): Kev at a fixed commit, and the kernels
-# it was measured with, in the versions that work with the PyTorch 2.8 of Kev's lockfile.
+# The document classifier (research/document-classes.md): Kev at a fixed commit, its weights at a
+# fixed Hugging Face revision, and the kernels it was measured with, in the versions that work with
+# the PyTorch 2.8 of Kev's lockfile.
 KEV_COMMIT=8a7112ba714dabcf36c3ea76c31088f55c023ac6
+KEV_MODEL=jaredpalmer/kev-9b@db029f08b290afd9fee4aa4bbcd9ae48602d1eb0
 CAUSAL_CONV1D=https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.7.0/causal_conv1d-1.7.0%2Bcu12torch2.8cxx11abiTRUE-cp313-cp313-linux_x86_64.whl
 LOG=/var/log/gpu-setup.log
 
@@ -130,7 +132,7 @@ User=$APP_USER
 WorkingDirectory=$GPU_DIR/kev
 # A document over Kev's 65,536 tokens is read up to there instead of refused.
 Environment=PYTHONUNBUFFERED=1 KEV_TRUNCATE_STATES=1
-ExecStart=$GPU_DIR/classifier/bin/python -m kev.serve --run jaredpalmer/kev-9b --port 8009 --device cuda
+ExecStart=$GPU_DIR/classifier/bin/python -m kev.serve --run $KEV_MODEL --port 8009 --device cuda
 Restart=always
 RestartSec=10
 
@@ -171,7 +173,7 @@ done
 question='{"model": "kev-9b", "state": "Title: Lung cancer screening", "questions": {"topic": {"type": "choice", "instructions": "Which topic?", "criteria": {"Lung cancer": "", "Asthma": ""}}}}'
 if ! curl -sf -o /dev/null -H "Content-Type: application/json" -d "$question" http://127.0.0.1:8009/v1/systemone; then
   echo "=== gpu-setup: THE DOCUMENT CLASSIFIER DOES NOT ANSWER, see journalctl -u matcher-classifier ==="
-elif journalctl -u matcher-classifier --since "-30 min" | grep -q -i "falling back\|kernels off"; then
+elif journalctl -u matcher-classifier --since "-30 min" | grep -i "falling back\|kernels off" >/dev/null; then
   echo "=== gpu-setup: THE DOCUMENT CLASSIFIER RUNS WITHOUT ITS KERNELS, see journalctl -u matcher-classifier ==="
 fi
 as_app "$GPU_DIR/speech/bin/python" -c 'from pywhispercpp.model import Model; print(Model.system_info())' | grep -q CUDA \

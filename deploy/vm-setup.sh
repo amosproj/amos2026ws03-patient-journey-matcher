@@ -243,8 +243,8 @@ ExecStart=/usr/bin/make index APPROACHES=ai_summary
 UNIT
   timer matcher-index-ai "*-*-* 06:10:00 UTC" matcher-index-ai.service "Daily AI index update after the crawls"
 
-  # The document classes of the new documents (research/document-classes.md). The first run
-  # classifies the whole table, about 18.5 hours; a run that is still going is not started again.
+  # The document classes of the new documents (research/document-classes.md#classification-job-and-routing).
+  # The first run classifies the whole table; a run that is still going is not started again.
   cat > /etc/systemd/system/matcher-classes.service <<UNIT
 [Unit]
 Description=Patient Journey Matcher document classes

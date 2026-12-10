@@ -58,7 +58,7 @@ Both VMs are in the security group `default`, so they reach each other on every 
 - **A GPU that fails while the models run** is not replaced by the processors: restart `matcher-models`.
 - **While the GPU VM is down,** the transcription job waits and keeps trying, and summaries and semantic matching are not available. An encoder started in the debug UI of the matcher VM takes over on its processors.
 - **NVIDIA's driver and CUDA libraries are not open source.** They are on the GPU VM only; no lockfile names them, and without them everything runs on processors.
-- **The document classifier is not in our lockfiles.** [`deploy/gpu-setup.sh`](../../deploy/gpu-setup.sh) installs Kev at a fixed commit with Kev's own lockfile, and pins its kernels there: flash-linear-attention 0.5.2 and Triton 3.7.1 (MIT), causal-conv1d 1.7.0 (BSD-3-Clause). Kev and the weights of Kev-9B are Apache-2.0. Without its kernels Kev answers at a third of the speed; the setup says so at the end.
+- **The document classifier is not in our lockfiles.** [`deploy/gpu-setup.sh`](../../deploy/gpu-setup.sh) installs Kev at a fixed commit with Kev's own lockfile, pins Kev-9B's weights to a fixed Hugging Face revision, and pins its kernels there: flash-linear-attention 0.5.2 and Triton 3.7.1 (MIT), causal-conv1d 1.7.0 (BSD-3-Clause). Kev and the weights of Kev-9B are Apache-2.0. Without its kernels Kev answers at a third of the speed; the setup says so at the end.
 - **While the classifier is down,** `make classify` stops after the first batch, and the documents are classified by a later run.
 
 ## Get access
@@ -126,7 +126,7 @@ arXiv is harvested instead (`arxiv-harvest`): each run reads the papers that arX
 | Podcasts | 00:20 | 100 per feed | One request per feed and day |
 | Index | 06:00 | New and changed documents | arXiv allows one download every 15 s, so the first index after the first crawl takes days, after the first arXiv harvest about a week |
 | AI index | 06:10 | New and changed documents, with a [GPU VM](#the-gpu-vm) only | The encoders of the GPU VM; the documents of a day take minutes |
-| Document classes | 06:20 | Documents without classes from the current classifier, with a [GPU VM](#the-gpu-vm) only (`make classify`) | Kev-9B on the GPU VM, about 11 documents/s: the first run classifies the whole table in about 18.5 hours, then the documents of a day take minutes. A run that is still going is not started again |
+| Document classes | 06:20 | Documents without classes from the current classifier, with a [GPU VM](#the-gpu-vm) only (`make classify`) | Kev-9B on the GPU VM: the first run classifies the whole table ([estimate](../../research/document-classes.md#classification-job-and-routing)), then the documents of a day take minutes. A run that is still going is not started again |
 
 The PubMed run does not follow references (`--max-depth 0`): on a first crawl it would fetch millions of cited papers. The other sources have no references to follow.
 
