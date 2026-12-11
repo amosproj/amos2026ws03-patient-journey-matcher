@@ -23,7 +23,8 @@ How it fits together: [software architecture](Documentation/design/architecture.
 
 - **Crawler:** ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![uv](https://img.shields.io/badge/uv-DE5FE9?logo=uv&logoColor=white) ![Crawlee for Python](https://img.shields.io/badge/Crawlee-for%20Python-2C3E50) ![asyncpg](https://img.shields.io/badge/asyncpg-4B5563)
 - **Indexer and MCP server:** ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white) ![Node.js 24](https://img.shields.io/badge/Node.js-24-5FA04E?logo=nodedotjs&logoColor=white) ![pnpm 12](https://img.shields.io/badge/pnpm-12-F69220?logo=pnpm&logoColor=white) ![MCP TypeScript SDK](https://img.shields.io/badge/MCP-TypeScript%20SDK-1F2328?logo=modelcontextprotocol&logoColor=white) ![zod](https://img.shields.io/badge/zod-3E67B1?logo=zod&logoColor=white)
-- **Database:** ![PostgreSQL 18](https://img.shields.io/badge/PostgreSQL-18-4169E1?logo=postgresql&logoColor=white) ![pg_textsearch BM25](https://img.shields.io/badge/pg__textsearch-BM25-336791) ![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+- **Database:** ![PostgreSQL 18](https://img.shields.io/badge/PostgreSQL-18-4169E1?logo=postgresql&logoColor=white) ![pg_textsearch BM25](https://img.shields.io/badge/pg__textsearch-BM25-336791) ![pgvector](https://img.shields.io/badge/pgvector-336791) ![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+- **Local models (optional):** ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white) ![Transformers](https://img.shields.io/badge/Transformers-FFD21E?logo=huggingface&logoColor=black) ![llama.cpp](https://img.shields.io/badge/llama.cpp-4B5563) ![whisper.cpp](https://img.shields.io/badge/whisper.cpp-4B5563)
 - **Checks:** ![pytest](https://img.shields.io/badge/pytest-0A9EDC?logo=pytest&logoColor=white) ![mypy](https://img.shields.io/badge/mypy-2A6DB2) ![Ruff](https://img.shields.io/badge/Ruff-D7FF64?logo=ruff&logoColor=black) ![Vitest](https://img.shields.io/badge/Vitest-6E9F18?logo=vitest&logoColor=white) ![Biome](https://img.shields.io/badge/Biome-60A5FA?logo=biome&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)
 
 All libraries, what they are used for and their licences: [technology stack](Documentation/design/architecture.md#3-technology-stack).
@@ -36,7 +37,7 @@ All libraries, what they are used for and their licences: [technology stack](Doc
 cp .env.example .env   # choose your own POSTGRES_PASSWORD
 make db                # PostgreSQL in Docker, with the tables from db/init/
 make seed              # a small sample crawl of every source
-make index             # installs the dependencies and builds the index of each approach
+make index             # installs the dependencies and builds the keyword and graph indexes
 make start             # MCP server on http://127.0.0.1:3000/mcp
 ```
 
@@ -48,7 +49,7 @@ Podcast audio without a transcript: `WHISPER_MODEL=tiny-q5_1 make transcribe WOR
 
 For semantic matching, run `make index-ai` once, then `make debug-ai` to start the encoder, MCP server and debug UI together ([settings](matcher/README.md#semantic-matching)).
 
-`make debug` starts the [debug UI](debug/README.md) on http://127.0.0.1:8765: one screen per step, from crawler runs and stored documents to the index and each step of a match (search terms per event, the rank of each hit in both indexes, the rank fusion), plus the machine and its timers.
+`make debug` starts the [debug UI](debug/README.md) on http://127.0.0.1:8765: one screen per step, from crawler runs and stored documents to the index and each step of a match, also of the fused and reranked lists, plus the machine and its timers.
 
 ## Development
 
@@ -74,7 +75,7 @@ Single checks, run in the project's folder:
 ## Documentation
 
 - **User:** [MCP interface](Documentation/user/mcp-interface.md), [synthetic patients](patientdata/patientdata.md), [patient graph tool](tools/patient-graph/README.md), [debug UI](debug/README.md)
-- **Design:** [software architecture](Documentation/design/architecture.md), [data sources](Documentation/design/sources.md), [storage](Documentation/design/storage.md), [keyword matching](Documentation/design/keyword-matching.md)
+- **Design:** [software architecture](Documentation/design/architecture.md), [data sources](Documentation/design/sources.md), [storage](Documentation/design/storage.md), [keyword matching](Documentation/design/keyword-matching.md), [graph matching](Documentation/design/graph-normalization.md)
 - **Build and deploy:** [build, run and test](Documentation/build-deploy/build.md), [local database](Documentation/build-deploy/database.md), [deployment](Documentation/build-deploy/deployment.md)
 - **Research:** [the team's investigations](research/README.md)
 
@@ -87,9 +88,9 @@ Index of all pages and the [glossary](Documentation/glossary.md): [Documentation
 | `crawler/` | Python crawler ([README](crawler/README.md)) |
 | `matcher/` | TypeScript pnpm workspace: MCP server, indexer, transcription job, approaches and shared packages ([README](matcher/README.md)) |
 | `db/` | PostgreSQL image and schema |
-| `deploy/` | Setup and backup scripts of the VM ([deployment](Documentation/build-deploy/deployment.md)) |
+| `deploy/` | Setup scripts of the two VMs and the backup script ([deployment](Documentation/build-deploy/deployment.md)) |
 | `debug/` | [Debug UI](debug/README.md) for the crawler, the database, the index and the matcher |
-| `scripts/` | Sample crawl, coverage report, speech-to-text, SBOM |
+| `scripts/` | Sample crawl, coverage report, speech-to-text, the worker of the local models, benchmarks, SBOM |
 | `patientdata/` | [Synthetic patients](patientdata/patientdata.md) for development and tests |
 | `tools/patient-graph/` | Helper tool that builds patient graphs, the second matching input, from the synthetic patients; code from SS26 ([README](tools/patient-graph/README.md)) |
 | `Documentation/` | User, design, and build and deploy documentation |
