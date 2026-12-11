@@ -1,6 +1,6 @@
 "use strict";
 // ── Fusion › Reranked: how the reranker reordered graph + keyword or the AI approach, and what the history adds ──
-const rr = { meta: null, result: null, ticket: 0, selected: null, why: null, rows: [], limit: 10, encoder: null, failure: null, run: null, input: "graph_keyword_rerank" };
+const rr = { meta: null, result: null, ticket: 0, selected: null, why: null, rows: [], limit: 10, encoder: null, failure: null, run: null, input: "graph_keyword_rerank", tipTimer: 0 };
 // The sources of the candidates: algorithm and the columns next to the rank.
 const RR_INPUTS = {
   graph_keyword_rerank: {
@@ -511,21 +511,28 @@ function rrSelect(id, fromTable = false) {
   if (fromTable) $("#rr-why").scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
 
-// One candidate stands out in the chart and the table; with an event, its numbers in the tooltip.
+// One candidate stands out in the chart and the table at once; with an event, its numbers follow in the
+// tooltip once the pointer rests for half a second, so a quick pass over the chart does not flicker.
 function rrHover(id, event) {
   const svg = $("#rr-slope");
   svg.classList.toggle("focusing", Boolean(id));
   for (const item of svg.querySelectorAll(".rr-item")) item.classList.toggle("on", item.dataset.id === id);
   for (const tr of $("#rr-results").querySelectorAll("tr[data-id]")) tr.classList.toggle("hover", tr.dataset.id === id);
+  clearTimeout(rr.tipTimer);
   const tip = $("#tip"), row = rr.rows.find((candidate) => candidate.id === id);
   if (!row || !event || row.score == null) { tip.style.display = "none"; return; }
   const source = rrSource(), parts = source.parts.map((part) => `${part.figure} ${part.value(row)}`).join(", ");
-  tip.textContent = `${row.score.toFixed(2)} reranker score\n#${row.before} in ${source.name}, #${row.after} reranked\n${parts}\n${row.title || row.id}`;
-  tip.style.display = "block";
+  // read now: the event is gone when the timer fires
   const box = event.type === "focus" ? event.currentTarget.getBoundingClientRect() : null;
   const x = box ? box.left + box.width / 2 : event.clientX, y = box ? box.bottom : event.clientY;
-  tip.style.left = `${Math.max(8, Math.min(x + 14, innerWidth - tip.offsetWidth - 8))}px`;
-  tip.style.top = `${Math.max(8, Math.min(y + 14, innerHeight - tip.offsetHeight - 8))}px`;
+  const show = () => {
+    tip.textContent = `${row.score.toFixed(2)} reranker score\n#${row.before} in ${source.name}, #${row.after} reranked\n${parts}\n${row.title || row.id}`;
+    tip.style.display = "block";
+    tip.style.left = `${Math.max(8, Math.min(x + 14, innerWidth - tip.offsetWidth - 8))}px`;
+    tip.style.top = `${Math.max(8, Math.min(y + 14, innerHeight - tip.offsetHeight - 8))}px`;
+  };
+  // once shown, it follows the pointer
+  if (tip.style.display === "block") show(); else rr.tipTimer = setTimeout(show, 500);
 }
 
 function rrRenderWhy(rows, rerank) {
