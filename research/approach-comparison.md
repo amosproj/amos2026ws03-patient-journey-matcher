@@ -196,15 +196,15 @@ All three pass the bar of 0.88, but all three graded the calibration pairs a lit
 
 ### Older health problems and medicines (#132)
 
-Keyword now keeps up to 5 health problems and medicines of the older events in the query ([how](../Documentation/design/keyword-matching.md#how-it-works)). Two settings were tested on the snapshot on 2026-12-11: the variant `keyword-conditions` counts each of them once, a second variant counted them three times, which is now the default and so no variant of its own. Their 17 new sources in the first 10 were graded as in the round above, by Claude Opus 5.5 and GPT-6.1 Sol only (weighted kappa 0.894 and 0.927 for the three-times variant; 0.943 and 0.955 for the other). As the third judge is missing, their votes are not in the files of benchmark v1, and the table gives each judge alone.
+Keyword keeps up to 5 health problems and medicines of the older events in the query, three times each by default ([how](../Documentation/design/keyword-matching.md#how-it-works)); `keyword-conditions` counts them once. Their 17 new sources were graded by Claude Opus 5.5 and GPT-6.1 Sol only (weighted kappa 0.894 to 0.955), so the votes are not in benchmark v1 and each judge is given alone.
 
-| Points | Measure | Claude Opus 5.5: x3 / once / `keyword` | GPT-6.1 Sol: x3 / once / `keyword` |
+| Points | Measure | Claude Opus 5.5: three times / once / before | GPT-6.1 Sol: three times / once / before |
 |---|---|---|---|
 | 6 `dev` points with several health problems | nDCG@10 | 0.363 / 0.312 / 0.304 | 0.437 / 0.357 / 0.359 |
 | 15 `holdout` points with one health problem | Precision@5 | 0.520 / 0.493 / 0.493 | 0.507 / 0.493 / 0.480 |
-| All 37 points | nDCG@10, x3 − `keyword` | +0.026 (p 0.035) | +0.035 (p 0.008) |
+| All 37 points | nDCG@10, three times − before | +0.026 (p 0.035) | +0.035 (p 0.008) |
 
-Counting them once changes little; three times helps the points with several health problems and does not lower precision for those with one. The two `holdout` points with several health problems do not change. The largest gain is AFib, diabetes and kidney disease at e10 (0.127 → 0.337 and 0.250 → 0.559); one point loses, obesity at e12 (−0.06 for both judges). Three times with 5 places became the default of keyword, on small evidence: only 8 points have several health problems. The lists of `keyword` and `keyword-proximity` in [`runs/`](approach-comparison/runs/) were made before, so they keep the earlier keyword until the next full run renames them.
+Three times helps the points with several health problems without lowering precision for those with one; once changes little. Only 8 points have several health problems. The lists of `keyword` and `keyword-proximity` in [`runs/`](approach-comparison/runs/) predate this change.
 
 ## Response time
 
