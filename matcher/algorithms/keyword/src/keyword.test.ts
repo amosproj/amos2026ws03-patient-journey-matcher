@@ -588,9 +588,13 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
         .then(() => (steps.get("terms") as { context: string[] }).context);
 
     // PSA is in the two oldest events, enzalutamide in the newest one; olaparib is a focus term.
-    expect(await context({ contextTerms: 2 })).toEqual(["psa", "enzalutamide"]);
-    expect(await context({ contextTerms: 0 })).toEqual([]);
-    expect(await context()).toEqual([
+    // Without the places for health problems and medicines (#132).
+    expect(await context({ contextTerms: 2, conditionTerms: 0 })).toEqual([
+      "psa",
+      "enzalutamide",
+    ]);
+    expect(await context({ contextTerms: 0, conditionTerms: 0 })).toEqual([]);
+    expect(await context({ conditionTerms: 0 })).toEqual([
       "psa",
       "enzalutamide",
       "biopsy",
@@ -599,7 +603,7 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
     ]);
   });
 
-  test("gives older health problems and medicines places of their own when tuned (#132)", async () => {
+  test("gives older health problems and medicines places of their own (#132)", async () => {
     await insert("pubmed:1", "Olaparib");
     await indexMetadata(pool);
     const steps = new Map<string, unknown>();
@@ -620,9 +624,16 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
         )
         .then(() => (steps.get("terms") as { context: string[] }).context);
 
-    // Off by default: PSA is in two events, docetaxel in a newer one than bisoprolol.
-    expect(await context()).toEqual(["psa", "docetaxel", "bisoprolol"]);
-    expect(await context({ contextTerms: 2 })).toEqual(["psa", "docetaxel"]);
+    // Off: PSA is in two events, docetaxel in a newer one than bisoprolol.
+    expect(await context({ conditionTerms: 0 })).toEqual([
+      "psa",
+      "docetaxel",
+      "bisoprolol",
+    ]);
+    expect(await context({ contextTerms: 2, conditionTerms: 0 })).toEqual([
+      "psa",
+      "docetaxel",
+    ]);
     // The medicines first; the other places refill. A negated finding gets none.
     expect(await context({ contextTerms: 2, conditionTerms: 1 })).toEqual([
       "docetaxel",
@@ -671,12 +682,12 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
       query: "olaparib docetaxel psa bisoprolol docetaxel docetaxel",
     });
     // without extra places the weight changes nothing
-    expect(await terms({ focusWeight: 1, conditionWeight: 3 })).toEqual(
-      expect.not.objectContaining({ conditions: expect.anything() }),
-    );
+    expect(
+      await terms({ focusWeight: 1, conditionTerms: 0, conditionWeight: 3 }),
+    ).toEqual(expect.not.objectContaining({ conditions: expect.anything() }));
   });
 
-  test("keeps older health problems and medicines when tuned, coded diagnoses first (#132)", async () => {
+  test("keeps older health problems and medicines, coded diagnoses first (#132)", async () => {
     // Rivaroxaban and metformin lowered after kidney function dropped (benchmark point e10).
     const { events } = JSON.parse(
       readFileSync(
@@ -710,7 +721,7 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
       return { context, ids: hits.map((hit) => hit.documentId) };
     };
 
-    const off = await run();
+    const off = await run({ conditionTerms: 0 });
     const on = await run({ conditionTerms: 5 });
 
     // Today the oldest diagnosis loses its place to units and plain words.
@@ -754,7 +765,7 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
       },
       {
         limit: 10,
-        tuning: { focusWeight: 2 },
+        tuning: { focusWeight: 2, conditionTerms: 0 },
         trace: (step, data) => steps.set(step, data),
       },
     );
@@ -869,7 +880,10 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
       focus: event("Olaparib nach 3"),
       context: [event("Prostatakarzinom")],
     };
-    const options = { limit: 10, tuning: { focusWeight: 2 } };
+    const options = {
+      limit: 10,
+      tuning: { focusWeight: 2, conditionTerms: 0 },
+    };
     const steps = new Map<string, unknown>();
 
     const hits = await matcher.match(state, {
