@@ -196,7 +196,7 @@ All three pass the bar of 0.88, but all three graded the calibration pairs a lit
 
 ### Older health problems and medicines (#132)
 
-Keyword now keeps up to 5 health problems and medicines of the older events in the query ([how](../Documentation/design/keyword-matching.md#how-it-works)). Two variants of 2026-12-11 tested it on the snapshot: `keyword-conditions` counts each of them once, `keyword-conditions-x3` three times. Their 17 new sources in the first 10 were graded as in the round above, by Claude Opus 5.5 and GPT-6.1 Sol only (weighted kappa 0.894 and 0.927 for the three-times variant; 0.943 and 0.955 for the other). As the third judge is missing, their votes are not in the files of benchmark v1, and the table gives each judge alone.
+Keyword now keeps up to 5 health problems and medicines of the older events in the query ([how](../Documentation/design/keyword-matching.md#how-it-works)). Two settings were tested on the snapshot on 2026-12-11: the variant `keyword-conditions` counts each of them once, a second variant counted them three times, which is now the default and so no variant of its own. Their 17 new sources in the first 10 were graded as in the round above, by Claude Opus 5.5 and GPT-6.1 Sol only (weighted kappa 0.894 and 0.927 for the three-times variant; 0.943 and 0.955 for the other). As the third judge is missing, their votes are not in the files of benchmark v1, and the table gives each judge alone.
 
 | Points | Measure | Claude Opus 5.5: x3 / once / `keyword` | GPT-6.1 Sol: x3 / once / `keyword` |
 |---|---|---|---|
