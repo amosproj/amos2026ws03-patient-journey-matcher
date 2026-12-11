@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { expect, test } from "vitest";
-import { eventTerms, eventWords, isGeneric } from "./terms.ts";
+import { conditionTerm, eventTerms, eventWords, isGeneric } from "./terms.ts";
 
 test("translates German words, spells out abbreviations and keeps drug names", () => {
   const terms = eventTerms({
@@ -217,4 +217,13 @@ test("translates or skips every German word of the synthetic journeys", () => {
   }
 
   expect([...unchanged].sort()).toEqual(UNCHANGED);
+});
+
+test("names health problems and medicines by MeSH, and the disease of an ICD-10 code", () => {
+  expect(conditionTerm("e11")).toBe("diabetes mellitus type 2");
+  expect(conditionTerm("n18")).toBe("kidney failure chronic");
+  expect(conditionTerm("atrial fibrillation")).toBe("atrial fibrillation");
+  expect(conditionTerm("bisoprolol")).toBe("bisoprolol");
+  expect(conditionTerm("mmhg")).toBeUndefined();
+  expect(conditionTerm("besprochen")).toBeUndefined();
 });

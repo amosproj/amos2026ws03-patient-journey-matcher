@@ -1,5 +1,6 @@
 import type { JourneyEvent } from "@matcher/core";
 import {
+  icdToMesh,
   mesh,
   nameIndex,
   normalizeName,
@@ -142,6 +143,27 @@ function germanHeadings(): Map<string, string> {
 /** The English search terms of an event, each once. */
 export function eventTerms(event: TermSource): string[] {
   return [...new Set(eventWords(event).flatMap(({ term }) => term ?? []))];
+}
+
+// the names of MeSH diseases and chemicals, for health problems and medicines (#132)
+const CONDITION_NAMES = new Set(
+  [...Object.values(mesh.diseases), ...Object.values(mesh.chemicals)].flatMap(
+    ([name, aliases]) => [name, ...aliases].map(normalizeName),
+  ),
+);
+
+/** The disease an ICD-10 code term names, e.g. "e11" → "diabetes mellitus type 2". */
+export function codedDisease(term: string): string | undefined {
+  const id = icdToMesh(term);
+  const disease = id?.startsWith("mesh:")
+    ? mesh.diseases[id.slice("mesh:".length)]
+    : undefined;
+  return disease && normalizeName(disease[0]);
+}
+
+/** A health problem or medicine as a search term: a coded disease, or a MeSH disease or chemical. */
+export function conditionTerm(term: string): string | undefined {
+  return codedDisease(term) ?? (CONDITION_NAMES.has(term) ? term : undefined);
 }
 
 /** Too general to say much about a patient, e.g. "initial". */

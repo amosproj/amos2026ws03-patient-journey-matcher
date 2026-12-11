@@ -194,6 +194,18 @@ The two variants of 2026-12-09 and the two reranker builds of the [first study](
 
 All three pass the bar of 0.88, but all three graded the calibration pairs a little more leniently than before. No result depends on it: with the 34 new sources at grade 0, the reranked fusion scores 0.565 and is still ahead of the fusion beyond chance (corrected p 0.003), and keyword with the bonus scores 0.389. The rule of the jury gave 27 of the new pairs a grade, and 7 went to the fourth judge (3 to Claude Opus 5.5, 2 to each of the others); its rulings are in [`rulings.json`](../matcher/evaluation/benchmark/v1/rulings.json). As the whole pool was not graded again, the reading with every source graded in one round is missing for these variants.
 
+### Older health problems and medicines (#132)
+
+Keyword keeps up to 5 health problems and medicines of the older events in the query, three times each by default ([how](../Documentation/design/keyword-matching.md#how-it-works)); `keyword-conditions` counts them once. Their 17 new sources were graded by Claude Opus 5.5 and GPT-6.1 Sol only (weighted kappa 0.894 to 0.955), so the votes are not in benchmark v1 and each judge is given alone.
+
+| Points | Measure | Claude Opus 5.5: three times / once / before | GPT-6.1 Sol: three times / once / before |
+|---|---|---|---|
+| 6 `dev` points with several health problems | nDCG@10 | 0.363 / 0.312 / 0.304 | 0.437 / 0.357 / 0.359 |
+| 15 `holdout` points with one health problem | Precision@5 | 0.520 / 0.493 / 0.493 | 0.507 / 0.493 / 0.480 |
+| All 37 points | nDCG@10, three times − before | +0.026 (p 0.035) | +0.035 (p 0.008) |
+
+Three times helps the points with several health problems without lowering precision for those with one; once changes little. Only 8 points have several health problems. The lists of `keyword` and `keyword-proximity` in [`runs/`](approach-comparison/runs/) predate this change.
+
 ## Response time
 
 The round trip of `match_journey` over MCP in one process, with the statement timeout of the server (10 s) and without its answer cache: one pass over the 37 points that is not timed, then five timed ones, 185 calls per variant. On each database all seven variants were timed in one session on 2026-12-09, each point asked of every variant in an order that turns with each call, so that a slower or faster stretch of the machine falls on all of them alike. The VM was otherwise quiet: no crawl or index job ran, the transcription service was running. No call reached the timeout, and every answer of the reranked fusion was reranked. The numbers are in [`latency-benchmark_v1.json`](approach-comparison/latency-benchmark_v1.json) and [`latency-patient_journey_matcher.json`](approach-comparison/latency-patient_journey_matcher.json).

@@ -1,4 +1,5 @@
-import type { MatchOptions } from "@matcher/core";
+import { readFileSync } from "node:fs";
+import type { JourneyEvent, MatchOptions } from "@matcher/core";
 import {
   createTestDatabase,
   type TestDatabase,
@@ -587,15 +588,165 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
         .then(() => (steps.get("terms") as { context: string[] }).context);
 
     // PSA is in the two oldest events, enzalutamide in the newest one; olaparib is a focus term.
-    expect(await context({ contextTerms: 2 })).toEqual(["psa", "enzalutamide"]);
-    expect(await context({ contextTerms: 0 })).toEqual([]);
-    expect(await context()).toEqual([
+    // Without the places for health problems and medicines (#132).
+    expect(await context({ contextTerms: 2, conditionTerms: 0 })).toEqual([
+      "psa",
+      "enzalutamide",
+    ]);
+    expect(await context({ contextTerms: 0, conditionTerms: 0 })).toEqual([]);
+    expect(await context({ conditionTerms: 0 })).toEqual([
       "psa",
       "enzalutamide",
       "biopsy",
       "docetaxel",
       "abiraterone",
     ]);
+  });
+
+  test("gives older health problems and medicines places of their own (#132)", async () => {
+    await insert("pubmed:1", "Olaparib");
+    await indexMetadata(pool);
+    const steps = new Map<string, unknown>();
+    const context = (tuning?: Record<string, number>) =>
+      createKeywordMatcher(pool)
+        .match(
+          {
+            focus: event("Olaparib"),
+            // Oldest first, as the journey lists them.
+            context: [
+              event("Bisoprolol"),
+              event("PSA"),
+              event("PSA unter Docetaxel"),
+              event("Kein Hinweis auf Glomerulonephritis"),
+            ],
+          },
+          { limit: 10, tuning, trace: (step, data) => steps.set(step, data) },
+        )
+        .then(() => (steps.get("terms") as { context: string[] }).context);
+
+    // Off: PSA is in two events, docetaxel in a newer one than bisoprolol.
+    expect(await context({ conditionTerms: 0 })).toEqual([
+      "psa",
+      "docetaxel",
+      "bisoprolol",
+    ]);
+    expect(await context({ contextTerms: 2, conditionTerms: 0 })).toEqual([
+      "psa",
+      "docetaxel",
+    ]);
+    // The medicines first; the other places refill. A negated finding gets none.
+    expect(await context({ contextTerms: 2, conditionTerms: 1 })).toEqual([
+      "docetaxel",
+      "psa",
+      "bisoprolol",
+    ]);
+    expect(await context({ contextTerms: 1, conditionTerms: 5 })).toEqual([
+      "docetaxel",
+      "bisoprolol",
+      "psa",
+    ]);
+  });
+
+  test("counts the older health problems and medicines conditionWeight times (#132)", async () => {
+    await insert("pubmed:1", "Olaparib");
+    await indexMetadata(pool);
+    const steps = new Map<string, unknown>();
+    const state = {
+      focus: event("Olaparib"),
+      context: [
+        event("Bisoprolol"),
+        event("PSA"),
+        event("PSA unter Docetaxel"),
+      ],
+    };
+    const terms = async (tuning: Record<string, number>) => {
+      await createKeywordMatcher(pool).match(state, {
+        limit: 10,
+        tuning,
+        trace: (step, data) => steps.set(step, data),
+      });
+      return steps.get("terms");
+    };
+
+    expect(
+      await terms({
+        focusWeight: 1,
+        contextTerms: 2,
+        conditionTerms: 1,
+        conditionWeight: 3,
+      }),
+    ).toMatchObject({
+      context: ["docetaxel", "psa", "bisoprolol"],
+      conditions: ["docetaxel"],
+      conditionWeight: 3,
+      query: "olaparib docetaxel psa bisoprolol docetaxel docetaxel",
+    });
+    // without extra places the weight changes nothing
+    expect(
+      await terms({ focusWeight: 1, conditionTerms: 0, conditionWeight: 3 }),
+    ).toEqual(expect.not.objectContaining({ conditions: expect.anything() }));
+  });
+
+  test("keeps older health problems and medicines, coded diagnoses first (#132)", async () => {
+    // Rivaroxaban and metformin lowered after kidney function dropped (benchmark point e10).
+    const { events } = JSON.parse(
+      readFileSync(
+        new URL(
+          "../../../../patientdata/Bench-AFib-Diabetes-Kidney/timeline.json",
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    ) as { events: JourneyEvent[] };
+    const past = events.filter(({ date }) => date <= "2027-05-07");
+    const focus = past.find(({ id }) => id === "e10") as JourneyEvent;
+    const state = {
+      focus,
+      context: [
+        ...past.filter((event) => event !== focus),
+        event("Kein Hinweis auf Glomerulonephritis"),
+      ],
+    };
+    await insert("pubmed:1", "Rivaroxaban dosing in venous thrombosis");
+    await insert("pubmed:2", "Rivaroxaban dosing in diabetes mellitus");
+    await indexMetadata(pool);
+    const run = async (tuning?: Record<string, number>) => {
+      const steps = new Map<string, unknown>();
+      const hits = await createKeywordMatcher(pool).match(state, {
+        limit: 10,
+        tuning,
+        trace: (step, data) => steps.set(step, data),
+      });
+      const { context } = steps.get("terms") as { context: string[] };
+      return { context, ids: hits.map((hit) => hit.documentId) };
+    };
+
+    const off = await run({ conditionTerms: 0 });
+    const on = await run({ conditionTerms: 5 });
+
+    // Today the oldest diagnosis loses its place to units and plain words.
+    expect(off.context).not.toContain("diabetes mellitus type 2");
+    expect(off.context).toContain("mmhg");
+    // Coded diagnoses first; the warning "bei Erbrechen, Durchfall" gets no place.
+    expect(on.context.slice(0, 5)).toEqual([
+      "diabetes mellitus type 2",
+      "kidney failure chronic",
+      "albuminuria",
+      "atrial fibrillation",
+      "bisoprolol",
+    ]);
+    // the 10 other places stay, refilled with the next terms where one moved up
+    expect(on.context.slice(5)).toEqual([
+      ...off.context.filter((term) => !on.context.slice(0, 5).includes(term)),
+      "deutlicher",
+      "nierenfunktionsverlust",
+    ]);
+    expect(on.context).not.toContain("glomerulonephritis");
+    expect(on.context).not.toContain("vomiting");
+    // nothing from after the dose change
+    expect(on.context).not.toContain("g3b");
+    expect(off.ids[0]).toBe("pubmed:1");
+    expect(on.ids[0]).toBe("pubmed:2");
   });
 
   test("counts generic terms once, for the focus only, and not as a hit", async () => {
@@ -614,7 +765,7 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
       },
       {
         limit: 10,
-        tuning: { focusWeight: 2 },
+        tuning: { focusWeight: 2, conditionTerms: 0 },
         trace: (step, data) => steps.set(step, data),
       },
     );
@@ -729,7 +880,10 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
       focus: event("Olaparib nach 3"),
       context: [event("Prostatakarzinom")],
     };
-    const options = { limit: 10, tuning: { focusWeight: 2 } };
+    const options = {
+      limit: 10,
+      tuning: { focusWeight: 2, conditionTerms: 0 },
+    };
     const steps = new Map<string, unknown>();
 
     const hits = await matcher.match(state, {

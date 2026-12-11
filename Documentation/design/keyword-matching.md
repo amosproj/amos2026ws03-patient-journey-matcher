@@ -24,7 +24,7 @@ Deleting a document deletes its index rows.
 
 Words without an entry are looked up in the German MeSH ([`@matcher/terminology`](../../matcher/terminology/src/), credits in [NOTICE](../../NOTICE)). A German name, single word or phrase, becomes its English heading: `Herzinsuffizienz` → heart failure, `rheumatoide Arthritis` → arthritis rheumatoid. Names in capitals such as COPD are not used: papers write them the same way. Other words pass unchanged (Olaparib, PSA); numbers are dropped. No LLM or outside service sees the journey.
 
-The query holds the medical focus terms twelve times, the generic focus terms once and the 10 context terms that weigh most once. A context term weighs more the more events name it; of two that weigh the same, the one named more recently comes first. Generic terms of older events are left out.
+The query holds the medical focus terms twelve times, the generic focus terms once and the 10 context terms that weigh most once. A context term weighs more the more events name it; of two that weigh the same, the one named more recently comes first. Generic terms of older events are left out. Up to 5 health problems and medicines of the older events come in addition, three times each (#132): MeSH diseases and chemicals, or the disease of an ICD-10 code, coded diagnoses first. Every one recorded so far counts, even if over or stopped, as studies often ask about earlier treatment. Medicines that MeSH does not list, such as olaparib, get no such place.
 
 **Ranking.** Each index returns its best 100 documents for the query. Their BM25 scores cannot be compared, as abstracts are short and full texts long, so only the ranks are merged, by [reciprocal rank fusion](https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf):
 
