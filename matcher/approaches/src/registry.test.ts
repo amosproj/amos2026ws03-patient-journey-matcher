@@ -1,6 +1,6 @@
 import type { Approach } from "@matcher/core";
-import { expect, test } from "vitest";
-import { createVariants, selectApproaches } from "./registry.ts";
+import { expect, test, vi } from "vitest";
+import { createFusions, createVariants, selectApproaches } from "./registry.ts";
 
 function approach(name: string): Approach {
   return {
@@ -110,7 +110,7 @@ test("gives only the matchers without an encoder for no encoder", () => {
   ]);
 });
 
-test("adds the reranked fusion once, as a matcher without an encoder", () => {
+test("adds the reranked fusion once, as a matcher without an encoder, and the reranked AI summary approach once per encoder", () => {
   const { sets, variants } = createVariants(
     { db: {} as never, downloader: {} as never },
     ["qwen"],
@@ -124,11 +124,29 @@ test("adds the reranked fusion once, as a matcher without an encoder", () => {
     "graph_keyword",
     "graph_keyword_rerank",
     "ai_summary-qwen",
+    "ai_summary_rerank-qwen",
   ]);
   expect(sets[1].map(({ name }) => name)).toContain("graph_keyword_rerank");
   expect(() =>
     createVariants({ db: {} as never, downloader: {} as never }, [], "unknown"),
   ).toThrow("RERANK_MODEL must be one of: qwen-4b, qwen-4b-q8");
+});
+
+test("reranks the first 20 of the AI summary approach", async () => {
+  const match = vi.fn(async () => []);
+  const [reranked] = createFusions(
+    [{ ...approach("ai_summary"), matcher: { match } }],
+    {} as never,
+    "qwen-4b",
+  );
+  const state = {
+    focus: { id: "e1", type: "diagnosis", label: "Asthma", date: "2024-01-01" },
+    context: [],
+  };
+
+  expect(reranked?.name).toBe("ai_summary_rerank");
+  await reranked?.matcher.match(state, { limit: 10 });
+  expect(match).toHaveBeenCalledWith(state, { limit: 20 });
 });
 
 test("refuses an unknown name and lists the known ones", () => {

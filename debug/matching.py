@@ -43,6 +43,8 @@ DEMO_JOURNEY = {
 MATCH_TIMEOUT = 240
 RERANK_TIMEOUT = 900
 """How long the Reranked screen waits for one reranker pass: bf16 takes minutes on a Mac."""
+RERANKED = ("graph_keyword_rerank", "ai_summary_rerank")
+"""The algorithms of the Reranked screen, with a reranker of its choice."""
 RUNNING: dict[str, subprocess.Popen[str]] = {}
 """Matcher runs that the Reranked screen can stop, by the id the page gave each."""
 STOPPED: set[str] = set()
@@ -232,20 +234,18 @@ def match(body: dict[str, Any]) -> dict[str, Any]:
     else:
         technique = body.get("technique")
         if technique is not None and (
-            technique not in CATALOG["models"] or request.get("algorithm") != "ai_summary"
+            technique not in CATALOG["models"]
+            or request.get("algorithm") not in ("ai_summary", "ai_summary_rerank")
         ):
             raise ValueError("Invalid semantic technique")
         reranker = body.get("reranker")
         if reranker is not None and (
-            reranker not in RERANKERS or request.get("algorithm") != "graph_keyword_rerank"
+            reranker not in RERANKERS or request.get("algorithm") not in RERANKED
         ):
             raise ValueError("Invalid reranker")
         if request.get("algorithm") == "ai_summary" and encoder_state()["status"] != "running":
             raise RuntimeError("The AI approach needs the encoder: start it under Index › AI")
-        if (
-            request.get("algorithm") == "graph_keyword_rerank"
-            and encoder_state()["status"] != "running"
-        ):
+        if request.get("algorithm") in RERANKED and encoder_state()["status"] != "running":
             raise RuntimeError("The reranker runs in the encoder: start it under Index › AI")
         run_id = body.get("run")
         if run_id is not None and not (isinstance(run_id, str) and RUN_ID.fullmatch(run_id)):

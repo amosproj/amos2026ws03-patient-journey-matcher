@@ -51,7 +51,7 @@ Both VMs are in the security group `default`, so they reach each other on every 
 | State of the tunnel, on the matcher VM | `systemctl status matcher-gpu` |
 | Update to the newest `main` | `cd /opt/patient-journey-matcher && git pull && sudo bash deploy/gpu-setup.sh` |
 | Run another [model of the catalog](../../matcher/README.md#semantic-matching) | Name it in `/opt/patient-journey-matcher/.env` on the GPU VM (`SEMANTIC_MODELS`, `SUMMARY_MODEL`), then `sudo systemctl restart matcher-models`: the start downloads it. The matcher VM needs the same `SUMMARY_MODEL` in its `.env`, and `SEMANTIC_MODEL` and `SEMANTIC_MODELS` there to match and index with another encoder |
-| Turn on the [reranker](../../matcher/README.md#semantic-matching) | Set `RERANK_MODEL` in `/opt/patient-journey-matcher/.env` on both VMs, then `sudo systemctl restart matcher-models` on the GPU VM, whose start downloads the model, and `sudo systemctl restart matcher-mcp` on the matcher VM, whose server then offers `algorithm: "graph_keyword_rerank"` |
+| Turn on the [reranker](../../matcher/README.md#semantic-matching) | Set `RERANK_MODEL` in `/opt/patient-journey-matcher/.env` on both VMs, then `sudo systemctl restart matcher-models` on the GPU VM, whose start downloads the model, and `sudo systemctl restart matcher-mcp` on the matcher VM, whose server then offers `algorithm: "graph_keyword_rerank"` and `"ai_summary_rerank"` |
 
 - **Update both VMs together.** The models refuse the requests of a matcher with other model settings.
 - **The tunnel needs port 8766 of the matcher VM.** While an encoder that was started there holds it, such as one of the debug UI, the tunnel waits: stop that encoder.

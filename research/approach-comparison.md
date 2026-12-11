@@ -114,12 +114,13 @@ In prostate cancer the reranked fusion, the fusion and graph are ahead of the AI
 | Approach | nDCG@10 without the reranker | With it | Difference | Journeys higher / lower | p, corrected |
 |---|---:|---:|---:|---:|---:|
 | Fusion of graph and keyword | 0.411 | 0.582 | +0.172 | 15 / 4 | <0.001 |
+| AI summary with Qwen, preliminary: 10 points, 8-bit build | 0.649 | 0.783 | +0.134 | 7 / 3 | 0.041 |
 
 - **The gain holds** for each judge alone (corrected p 0.002 or less), on `dev` (+0.173) and on `holdout` (+0.170). Precision@5 rises from 0.503 to 0.730, the share of grade 0 in the first 10 falls from 26 % to 14 %.
 - **It wins by the order, not by new sources.** Its first 10 come from the first 20 of the fusion, and only 13 of its fitting sources are in no other first 10, against 82 for Qwen.
 - **Clearly the best variant in prostate cancer (0.753) and autoimmune diseases (0.656),** about 0.12 ahead of the next, and weakest in heart (0.452). At `anthracycline-cardiomyopathy-e18` it moves the treatments of the history above the focus and drops from the fusion's 0.604 to 0.346 ([failure modes](graph-keyword-reranking.md#failure-modes)).
 - **The 8-bit build of the first study ranks alike.** Its lists, made on a MacBook, score 0.584 with the same grades; they have the same first 10 as the bf16 lists at 8 of 37 points and the same ten sources at 25, 9.7 of 10 on average.
-- **The AI summary approach with the same reranker** follows with #134. In an offline study the reranker raised it from 0.563 to 0.712 ([candidates](ai-model-candidates.md)); as a variant of `match_journey` it gets its row here.
+- **The AI summary approach with the same reranker, preliminary.** `ai_summary_rerank` (#134) reranks the first 20 of `ai_summary`. Its row holds 10 of the 37 points, ranked on a copy of the same snapshot on a MacBook with the 8-bit build; 8 of its 100 results have no grade and count as 0, and the p-value is corrected for the six comparisons of [its study](ai-summary-reranking.md). The measurement of all 37 points with the bf16 model on the VMs, on the same snapshot and by the steps of [add a variant](#add-a-variant), replaces the row once the VMs run it ([steps](ai-summary-reranking.md#next-steps)). In the offline study the reranker raised the AI summary approach from 0.563 to 0.712 with the first 50 ([candidates](ai-model-candidates.md)).
 
 ## Term proximity
 
@@ -299,10 +300,10 @@ Our reading of the results, not a measurement.
 
 ## Add a variant
 
-A variant is one folder of ranked lists in [`approach-comparison/runs/`](approach-comparison/runs/): a new encoder, a changed matcher or a new approach. The scripts take every variant the matchers offer ([`createVariants`](../matcher/approaches/src/registry.ts)): each approach and fusion, what an encoder adds once per encoder in `SEMANTIC_MODELS`, the reranked fusion with the reranker of `RERANK_MODEL`, and each setting of `TUNED_VARIANTS` that is not a default yet. So a new approach is one more entry in the registry, a new encoder one more name in `SEMANTIC_MODELS`, a new setting one more entry in `TUNED_VARIANTS`. Keep the folders that are there, so the earlier variants stay in every later table.
+A variant is one folder of ranked lists in [`approach-comparison/runs/`](approach-comparison/runs/): a new encoder, a changed matcher or a new approach. The scripts take every variant the matchers offer ([`createVariants`](../matcher/approaches/src/registry.ts)): each approach and fusion, what an encoder adds once per encoder in `SEMANTIC_MODELS`, the reranked fusion and, once per encoder, the reranked AI summary approach with the reranker of `RERANK_MODEL`, and each setting of `TUNED_VARIANTS` that is not a default yet. So a new approach is one more entry in the registry, a new encoder one more name in `SEMANTIC_MODELS`, a new setting one more entry in `TUNED_VARIANTS`. Keep the folders that are there, so the earlier variants stay in every later table.
 
 1. **Index** the variant on the snapshot database, which is read-only: the one run that adds the index allows writes in its own connection ([add an index](benchmark-dataset.md#corpus-snapshot)). A new encoder is an entry in [`models.json`](../matcher/algorithms/ai-summary/models.json) first. `check` then shows the lists of the earlier variants unchanged.
-2. **Rank.** `pool` writes one folder per variant; the lists of the earlier ones come out byte for byte the same. A changed setting gets a name of its own in `TUNED_VARIANTS`, such as `keyword-proximity`, so that its list does not replace the earlier one; rename the folder of a matcher whose code changed. Without `RERANK_MODEL` the reranked fusion is left out.
+2. **Rank.** `pool` writes one folder per variant; the lists of the earlier ones come out byte for byte the same. A changed setting gets a name of its own in `TUNED_VARIANTS`, such as `keyword-proximity`, so that its list does not replace the earlier one; rename the folder of a matcher whose code changed. Without `RERANK_MODEL` the reranked variants are left out.
 
    ```sh
    DATABASE_URL=<snapshot database> SEMANTIC_MODELS=qwen,bge,<model> RERANK_MODEL=qwen-4b node scripts/benchmark-v1.mjs pool research/approach-comparison/runs 10
@@ -333,4 +334,4 @@ A variant is one folder of ranked lists in [`approach-comparison/runs/`](approac
    DATABASE_URL=<full database> node scripts/controlled-pairs.mjs --json research/approach-comparison/controlled-pairs.json --parallel 2
    ```
 
-6. **Write it down.** Add the row of the variant to the tables above, with the date and the commit if they differ from the setup. `node scripts/comparison-figures.mjs` draws the figures again from the files of [`approach-comparison/`](approach-comparison/). Their alt texts on this page name variants and numbers: correct them by hand, and the table of the [summary](approach-comparison-summary.md) with them.
+6. **Write it down.** Add the row of the variant to the tables above, with the date and the commit if they differ from the setup. `node scripts/comparison-figures.mjs` draws the figures again from the files of [`approach-comparison/`](approach-comparison/); a new variant needs its label in `NAMES` there, or it shows under its folder name. Their alt texts on this page name variants and numbers: correct them by hand, and the table of the [summary](approach-comparison-summary.md) with them.

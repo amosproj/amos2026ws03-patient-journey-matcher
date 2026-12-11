@@ -140,35 +140,36 @@ export function createVariants(
 }
 
 /**
- * Matchers that fuse the rankings of approaches, chosen by `algorithm` like an approach; they
- * have no index of their own. `graph_keyword` merges graph and keyword; `graph_keyword_rerank`
- * reranks its first 20 with `reranker` and is left out without one.
+ * Matchers made of approaches, chosen by `algorithm` like an approach; they have no index of
+ * their own. `graph_keyword` merges graph and keyword. With `reranker`, `graph_keyword_rerank`
+ * and `ai_summary_rerank` rerank the first 20 of `graph_keyword` and of `ai_summary`; without
+ * one, or without their approaches, they are left out.
  */
 export function createFusions(
   approaches: readonly Approach[],
   db: Queryable,
   reranker = process.env.RERANK_MODEL,
 ): Matcher[] {
-  const parts = ["graph", "keyword"].flatMap(
-    (name) => approaches.find((approach) => approach.name === name) ?? [],
-  );
-  if (parts.length !== 2) return [];
-  const fused = createFusedMatcher(parts);
-  return [
-    { name: "graph_keyword", matcher: fused },
-    ...(reranker
-      ? [
-          {
-            name: "graph_keyword_rerank",
-            matcher: createRerankedMatcher({
-              db,
-              matcher: fused,
-              model: parseRerankModel(reranker),
-            }),
-          },
-        ]
-      : []),
-  ];
+  const find = (name: string) =>
+    approaches.find((approach) => approach.name === name);
+  const model = reranker ? parseRerankModel(reranker) : undefined;
+  const reranked = (name: string, matcher: Matcher["matcher"]): Matcher[] =>
+    model
+      ? [{ name, matcher: createRerankedMatcher({ db, matcher, model }) }]
+      : [];
+  const parts = ["graph", "keyword"].flatMap((name) => find(name) ?? []);
+  const semantic = find("ai_summary");
+  const matchers: Matcher[] = [];
+  if (parts.length === 2) {
+    const fused = createFusedMatcher(parts);
+    matchers.push(
+      { name: "graph_keyword", matcher: fused },
+      ...reranked("graph_keyword_rerank", fused),
+    );
+  }
+  if (semantic)
+    matchers.push(...reranked("ai_summary_rerank", semantic.matcher));
+  return matchers;
 }
 
 /** The approaches with these names, in the order of the list; all of them for no names. */

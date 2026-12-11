@@ -198,6 +198,7 @@ const NAMES = {
   "ai_summary-qwen-rerank4b": "AI summary (Qwen) + reranker 4B",
   "ai_summary-qwen-rerank8b": "AI summary (Qwen) + reranker 8B",
   "ai_summary-qwen8b": "AI summary (Qwen 8B)",
+  "ai_summary_rerank-qwen": "AI summary (Qwen) + reranker",
   graph_keyword_rerank: "Graph + keyword + reranker",
   graph_keyword: "Graph + keyword",
   "keyword-proximity": "Keyword + term proximity",

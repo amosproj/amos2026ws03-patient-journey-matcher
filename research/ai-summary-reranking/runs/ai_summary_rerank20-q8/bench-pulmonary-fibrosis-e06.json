@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:30249169",
+      "title": "Nintedanib in the management of idiopathic pulmonary fibrosis: clinical trial evidence and real-world experience"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:29017422",
+      "title": "Nintedanib for Idiopathic Pulmonary Fibrosis"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:26400368",
+      "title": "Safety, tolerability and appropriate use of nintedanib in idiopathic pulmonary fibrosis"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:29327616",
+      "title": "Nintedanib for the treatment of idiopathic pulmonary fibrosis"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:29366978",
+      "title": "Safety and efficacy of nintedanib in idiopathic pulmonary fibrosis: A real-life observational study in Greece"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:24782550",
+      "title": "Nintedanib: a novel therapeutic approach for idiopathic pulmonary fibrosis"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:33765296",
+      "title": "Nintedanib: A Review in Fibrotic Interstitial Lung Diseases"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:34289823",
+      "title": "Exposure-safety analyses of nintedanib in patients with chronic fibrosing interstitial lung disease"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:27544537",
+      "title": "Insights from the German Compassionate Use Program of Nintedanib for the Treatment of Idiopathic Pulmonary Fibrosis"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:31492155",
+      "title": "Antifibrotic therapy for idiopathic pulmonary fibrosis: time to treat"
+    }
+  ]
+}

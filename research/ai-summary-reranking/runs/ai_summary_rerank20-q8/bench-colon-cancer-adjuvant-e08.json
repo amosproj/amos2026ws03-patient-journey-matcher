@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:30638100",
+      "title": "Long-term neuropathy and quality of life in colorectal cancer patients treated with oxaliplatin containing adjuvant chemotherapy"
+    },
+    {
+      "rank": 2,
+      "source_id": "zenodo:21623098",
+      "title": "Toxicological Evaluation of Capox Regimen in Colorectal Cancer Therapy"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:37988949",
+      "title": "The association of clinical and patient factors with chemotherapy-induced peripheral neuropathy (CIPN) in colorectal cancer: secondary analysis of the SCOT trial"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:20089559",
+      "title": "Capecitabine combined with oxaliplatin (CapOx) in clinical practice: how significant is peripheral neuropathy?"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:29590544",
+      "title": "Duration of Adjuvant Chemotherapy for Stage III Colon Cancer"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:37897532",
+      "title": "Does statin suppress oxaliplatin-induced peripheral neuropathy in patients with colorectal cancer? A single-center observational study"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:25582667",
+      "title": "Long-term course of oxaliplatin-induced polyneuropathy: a prospective 2-year follow-up study"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:25956750",
+      "title": "Randomized phase III clinical trial comparing the combination of capecitabine and oxaliplatin (CAPOX) with the combination of 5-fluorouracil, leucovorin and oxaliplatin (modified FOLFOX6) as adjuvant therapy in patients with operated high-risk stage II or stage III colorectal cancer"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:36252550",
+      "title": "Adjuvant Capecitabine and Oxaliplatin for Elderly Patients with Colorectal Cancer"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:33439695",
+      "title": "Duration of Adjuvant Doublet Chemotherapy (3 or 6 months) in Patients With High-Risk Stage II Colorectal Cancer"
+    }
+  ]
+}

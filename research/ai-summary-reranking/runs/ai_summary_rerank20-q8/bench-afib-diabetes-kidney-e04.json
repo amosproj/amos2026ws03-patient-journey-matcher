@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:23790601",
+      "title": "Stroke prevention in atrial fibrillation patients with chronic kidney disease"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:21873708",
+      "title": "Prevention of stroke and systemic embolism with rivaroxaban compared with warfarin in patients with non-valvular atrial fibrillation and moderate renal impairment"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:31648714",
+      "title": "Anticoagulation in Concomitant Chronic Kidney Disease and Atrial Fibrillation: JACC Review Topic of the Week"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:37778512",
+      "title": "Anticoagulation in chronic kidney disease: current status and future perspectives"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:38035566",
+      "title": "Anticoagulation in Patients with Chronic Kidney Disease"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:32200488",
+      "title": "Systematic DOACs oral anticoagulation in patients with atrial fibrillation and chronic kidney disease: the nephrologist's perspective"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:28482261",
+      "title": "Nonvitamin K-dependent oral anticoagulants (NOACs) in chronic kidney disease patients with atrial fibrillation"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:29105079",
+      "title": "Direct oral anticoagulants versus warfarin for preventing stroke and systemic embolic events among atrial fibrillation patients with chronic kidney disease"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:30758149",
+      "title": "[Atrial fibrillation in severe and end stage renal disease: from oral anticoagulation therapy to percutaneous left atrial appendage occlusion]"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:31307056",
+      "title": "Benefits and Harms of Oral Anticoagulant Therapy in Chronic Kidney Disease: A Systematic Review and Meta-analysis"
+    }
+  ]
+}

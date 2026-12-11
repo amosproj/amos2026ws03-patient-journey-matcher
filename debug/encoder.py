@@ -22,7 +22,7 @@ CATALOGS = json.loads(
 CATALOG = CATALOGS["encoders"]
 """The models of the AI approach, as the matcher and the encoder read them."""
 RERANKERS = CATALOGS["rerankers"]["models"]
-"""The rerankers of graph_keyword_rerank, which the encoder serves too."""
+"""The rerankers of graph_keyword_rerank and ai_summary_rerank, which the encoder serves too."""
 ENCODER_URL = "http://127.0.0.1:8766"
 """Where the matcher looks for the encoder without SEMANTIC_URL."""
 ENCODER_SERVICE = "patient-journey-semantic"

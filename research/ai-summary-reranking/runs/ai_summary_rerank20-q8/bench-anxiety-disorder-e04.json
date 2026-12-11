@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:16026227",
+      "title": "Escitalopram in the treatment of generalized anxiety disorder"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:15274172",
+      "title": "Escitalopram in the treatment of generalized anxiety disorder: double-blind, placebo controlled, flexible-dose study"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:15576000",
+      "title": "Evidence-based pharmacotherapy of Generalized Anxiety Disorder"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:24931538",
+      "title": "Generalized anxiety disorder: how to treat, and for how long?"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:32491666",
+      "title": "Escitalopram"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:16075658",
+      "title": "A double-blind comparison of escitalopram and paroxetine in the long-term treatment of generalized anxiety disorder"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:16420082",
+      "title": "Safety and efficacy of escitalopram in the long-term treatment of generalized anxiety disorder"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:23360890",
+      "title": "QT interval and antidepressant use: a cross sectional study of electronic health records"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:19334042",
+      "title": "How long should a trial of escitalopram treatment be in patients with major depressive disorder, generalised anxiety disorder or social anxiety disorder? An exploration of the randomised controlled trial database"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:18050245",
+      "title": "Randomized placebo-controlled trial of escitalopram and venlafaxine XR in the treatment of generalized anxiety disorder"
+    }
+  ]
+}
