@@ -63,13 +63,19 @@ export interface TunedVariant {
 
 /**
  * Settings compared on the benchmark before they become a default. `keyword-proximity` switches
- * on the term proximity bonus at the value the debug UI starts with.
+ * on the term proximity bonus at the value the debug UI starts with, `keyword-conditions` keeps
+ * five older health problems and medicines (#132).
  */
 export const TUNED_VARIANTS: readonly TunedVariant[] = [
   {
     name: "keyword-proximity",
     algorithm: "keyword",
     tuning: { proximityWeight: 0.15 },
+  },
+  {
+    name: "keyword-conditions",
+    algorithm: "keyword",
+    tuning: { conditionTerms: 5 },
   },
 ];
 
