@@ -1,7 +1,7 @@
 import {
   createSemanticExplanation,
   type SemanticProgress,
-} from "@matcher/ai-summary";
+} from "@matcher/approaches";
 import type { JourneyEvent } from "@matcher/core";
 import type { Queryable } from "@matcher/db";
 import { parseModel } from "@matcher/models";

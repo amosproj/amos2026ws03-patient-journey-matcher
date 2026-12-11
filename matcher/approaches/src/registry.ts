@@ -7,6 +7,11 @@ import { createKeywordApproach } from "@matcher/keyword";
 import { parseModel, parseRerankModel } from "@matcher/models";
 import { createRerankedMatcher } from "./rerank.ts";
 
+// for the explain commands of the MCP server
+export {
+  createSemanticExplanation,
+  type SemanticProgress,
+} from "@matcher/ai-summary";
 export { keywordTermEvidence } from "@matcher/keyword";
 
 /** What the approaches need from the process that runs them. */
