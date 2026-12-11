@@ -6,6 +6,10 @@ get their full-text links from PMC, else open-access copies from OpenAlex. Write
 stdout; with `--store` it also upserts them into PostgreSQL ([storage and
 retrieval](../Documentation/design/storage.md)).
 
+Modules in `src/crawler/`: `cli` starts a run, `runner` drives it with one scraper per data source
+from `sources`, `links` follows the references of PubMed and arXiv papers, and `store` writes the
+results; `harvest` reads the arXiv feed, and `classify` sorts stored documents into the topics.
+
 ## Setup
 
 ```sh
@@ -59,7 +63,7 @@ description, detected offline; it is missing where the text is too short to tell
 including cited papers, without recrawling or resetting the database. Use `--source pubmed`
 or `--limit 50` for a smaller run, then reindex ([refresh](../Documentation/design/storage.md#refresh-stored-enrichment)).
 
-`uv run crawler classify` (`make classify`) sorts the stored documents that have no classes yet into
+`uv run crawler classify` (`make classify`) sorts the stored documents that the current model and question have not classified yet into
 the topics with a decision model, by default Kev-9B on the GPU VM; `--limit 50` for a smaller run,
 settings `CLASSIFIER_*` in `.env` ([document classes](../Documentation/design/storage.md#document-classes)).
 

@@ -27,7 +27,7 @@
     <rect x="344" y="140" width="420" height="36" rx="6" fill="#ffffff" stroke="#d0d7de"/>
     <path d="M366,150 Q367.6,156.4 374,158 Q367.6,159.6 366,166 Q364.4,159.6 358,158 Q364.4,156.4 366,150 Z" fill="#1f2328"/>
     <text x="386" y="163" font-size="14" font-weight="600">AI summary</text>
-    <text x="478" y="163" font-size="12.5" fill="#57606a">summaries and embeddings, vector search</text>
+    <text x="478" y="163" font-size="12.5" fill="#57606a">embeddings of the metadata, vector search</text>
     <path d="M764,78 H776 a8,8 0 0 1 8,8 V118 M764,158 H776 a8,8 0 0 0 8,-8 V118 M764,118 H784" fill="none" stroke="#57606a" stroke-width="1.4"/>
     <line x1="784" y1="118" x2="856" y2="118" stroke="#1d5f8a" stroke-width="1.6" marker-end="url(#b1-arrow)"/>
     <rect x="866" y="80" width="146" height="34" rx="17" fill="#ffffff" stroke="#d0d7de"/>

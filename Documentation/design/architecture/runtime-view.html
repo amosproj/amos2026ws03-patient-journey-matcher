@@ -46,7 +46,7 @@
       color: var(--color-ink);
       margin-bottom: 1.5rem;
     }
-    svg { width: 100%; min-width: 1200px; display: block; }
+    svg { width: 100%; min-width: 1224px; display: block; }
     @media print {
       .diagram-container { overflow-x: visible; }
       svg { min-width: 0; }
@@ -59,42 +59,44 @@
     <h1>Runtime components</h1>
 
     <div class="diagram-container">
-      <svg viewBox="0 0 1200 772" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="runtime-view-title runtime-view-desc">
+      <svg viewBox="0 0 1224 772" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="runtime-view-title runtime-view-desc">
         <title id="runtime-view-title">Runtime components of the Patient Journey Matcher</title>
-        <desc id="runtime-view-desc">UML component diagram: the subsystem Patient Journey Matcher contains the crawler, the transcription job, the indexer, PostgreSQL and the MCP server; each box says in braces how and when it runs. The indexer holds one indexer per approach (keyword, graph, ai_summary) and the MCP server one matcher per approach, besides its MCP tools match_journey and get_source. PostgreSQL holds the schemas public (documents, crawl_runs, transcripts, transcription), keyword (documents, full_texts) and an index each for graph and ai_summary. The crawler requires the search APIs of the data sources, the transcription job their audio files, the indexer their file downloads, the graph indexer the annotations of PubTator3, and both ai_summary parts the model API of an AI model service. Crawler, transcription job, indexer and MCP server use PostgreSQL; the MCP server provides the MCP tools that an MCP client requires.</desc>
+        <desc id="runtime-view-desc">UML component diagram: the subsystem Patient Journey Matcher contains the crawler, the transcription job, the indexer, the classification job, PostgreSQL, the MCP server and the model services; each box says in braces how and when it runs. The indexer holds one indexer per approach (keyword, graph, ai_summary) and the MCP server one matcher per approach, besides its MCP tools match_journey and get_source and the combinations it makes of these matchers: graph_keyword (graph and keyword by rank fusion), graph_keyword_rerank and ai_summary_rerank (graph_keyword or ai_summary, reranked). PostgreSQL holds the schemas public (documents, crawl_runs, transcripts, transcription, document_summaries, document_classes), keyword (documents, full_texts), graph (documents, evidence, treats, concept_names) and ai_summary (one table per encoder). The optional model services run on the GPU VM or locally with the encoders Qwen3-Embedding-0.6B and BGE-M3, the reranker Qwen3-Reranker-4B, Gemma 4 E2B for summaries and the classifier Kev-9B. The crawler requires the search APIs of the data sources, the transcription job their audio files, the indexer their file downloads, the graph indexer the annotations of PubTator3, the ai_summary indexer and the MCP server the model API, and the classification job the classifier API of the model services. Crawler, transcription job, indexer, classification job and MCP server use PostgreSQL; the MCP server provides the MCP tools that an MCP client requires.</desc>
 <defs>
   <marker id="open" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M 1,1 L 9,5 L 1,9" fill="none" stroke="#57606a" stroke-width="1.2"/></marker>
   <marker id="open-solid" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M 1,1 L 9,5 L 1,9" fill="none" stroke="#57606a" stroke-width="1.2"/></marker>
 </defs>
 <rect width="100%" height="100%" fill="#fafafa"/>
-<rect x="16" y="16" width="1168" height="676" fill="none" stroke="#1f2328" stroke-width="1"/>
+<rect x="16" y="16" width="1192" height="676" fill="none" stroke="#1f2328" stroke-width="1"/>
 <path d="M 16,16 H 160 V 30 L 150,40 H 16 Z" fill="#fafafa" stroke="#1f2328" stroke-width="1"/>
 <text x="24" y="32" fill="#1f2328" font-size="10" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Runtime components</text>
-<rect x="248" y="64" width="712" height="474" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
-<rect x="940" y="70" width="12" height="16" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
-<rect x="936" y="73" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
-<rect x="936" y="79" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
-<text x="604" y="84" fill="#57606a" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">«subsystem»</text>
-<text x="604" y="100" fill="#1f2328" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Patient Journey Matcher</text>
+<rect x="248" y="64" width="736" height="600" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<rect x="964" y="70" width="12" height="16" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
+<rect x="960" y="73" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
+<rect x="960" y="79" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
+<text x="616" y="84" fill="#57606a" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">«subsystem»</text>
+<text x="616" y="100" fill="#1f2328" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Patient Journey Matcher</text>
 <path d="M 456,144 H 504" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open)"/>
 <rect x="464" y="124" width="32" height="12" fill="#fafafa"/>
 <text x="480.0" y="133" fill="#656d76" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">«use»</text>
 <path d="M 456,232 H 504" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open)"/>
 <rect x="464" y="212" width="32" height="12" fill="#fafafa"/>
 <text x="480.0" y="221" fill="#656d76" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">«use»</text>
-<path d="M 456,393 H 552 Q 560,393 560,385 V 276" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open)"/>
-<rect x="476" y="373" width="32" height="12" fill="#fafafa"/>
-<text x="492.0" y="382" fill="#656d76" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">«use»</text>
-<path d="M 760,369 H 664 Q 656,369 656,361 V 276" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open)"/>
-<rect x="692" y="349" width="32" height="12" fill="#fafafa"/>
-<text x="708.0" y="358" fill="#656d76" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">«use»</text>
+<path d="M 456,316 H 504" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open)"/>
+<rect x="464" y="296" width="32" height="12" fill="#fafafa"/>
+<text x="480.0" y="305" fill="#656d76" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">«use»</text>
+<path d="M 608,372 V 328" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open)"/>
+<rect x="616" y="344" width="32" height="12" fill="#fafafa"/>
+<text x="632.0" y="353" fill="#656d76" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">«use»</text>
+<path d="M 784,284 H 712" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open)"/>
+<rect x="732" y="264" width="32" height="12" fill="#fafafa"/>
+<text x="748.0" y="273" fill="#656d76" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">«use»</text>
 <line x1="252" y1="144" x2="272" y2="144" stroke="#1f2328" stroke-width="1"/>
 <line x1="252" y1="232" x2="272" y2="232" stroke="#1f2328" stroke-width="1"/>
 <line x1="252" y1="316" x2="272" y2="316" stroke="#1f2328" stroke-width="1"/>
 <line x1="252" y1="424" x2="288" y2="424" stroke="#1f2328" stroke-width="1"/>
-<line x1="936" y1="369" x2="956" y2="369" stroke="#1d5f8a" stroke-width="1.2"/>
-<path d="M 366,486 V 510 Q 366,518 374,518 H 560 Q 568,518 568,526 V 534" fill="none" stroke="#1f2328" stroke-width="1"/>
-<path d="M 848,486 V 510 Q 848,518 840,518 H 656 Q 648,518 648,526 V 534" fill="none" stroke="#1f2328" stroke-width="1"/>
+<line x1="960" y1="369" x2="980" y2="369" stroke="#1d5f8a" stroke-width="1.2"/>
+<line x1="366" y1="486" x2="366" y2="494" stroke="#1f2328" stroke-width="1"/>
 <line x1="168" y1="144" x2="188" y2="144" stroke="#1f2328" stroke-width="1"/>
 <circle cx="194" cy="144" r="6" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
 <path d="M 194,134 A 10,10 0 0,1 194,154" fill="none" stroke="#1f2328" stroke-width="1"/>
@@ -119,22 +121,30 @@
 <line x1="204" y1="424" x2="244" y2="424" stroke="#1f2328" stroke-width="1"/>
 <rect x="176.0" y="398" width="60" height="12" fill="#fafafa"/>
 <text x="206.0" y="407" fill="#656d76" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">annotations</text>
-<line x1="964" y1="369" x2="984" y2="369" stroke="#1d5f8a" stroke-width="1.2"/>
-<circle cx="990" cy="369" r="6" fill="#ffffff" stroke="#1d5f8a" stroke-width="1.2"/>
-<path d="M 990,359 A 10,10 0 0,1 990,379" fill="none" stroke="#1d5f8a" stroke-width="1.2"/>
-<line x1="1000" y1="369" x2="1024" y2="369" stroke="#1d5f8a" stroke-width="1.2"/>
-<rect x="970.0" y="343" width="48" height="12" fill="#fafafa"/>
-<text x="994.0" y="352" fill="#1d5f8a" font-size="8.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">MCP tools</text>
-<line x1="568" y1="542" x2="568" y2="552" stroke="#1f2328" stroke-width="1"/>
-<path d="M 558,562 A 10,10 0 0,1 578,562" fill="none" stroke="#1f2328" stroke-width="1"/>
-<circle cx="568" cy="562" r="6" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
-<line x1="568" y1="568" x2="568" y2="582" stroke="#1f2328" stroke-width="1"/>
-<line x1="648" y1="542" x2="648" y2="552" stroke="#1f2328" stroke-width="1"/>
-<path d="M 638,562 A 10,10 0 0,1 658,562" fill="none" stroke="#1f2328" stroke-width="1"/>
-<circle cx="648" cy="562" r="6" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
-<line x1="648" y1="568" x2="648" y2="582" stroke="#1f2328" stroke-width="1"/>
-<rect x="584" y="556" width="48" height="12" fill="#fafafa"/>
-<text x="608" y="565" fill="#656d76" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">model API</text>
+<line x1="988" y1="369" x2="1008" y2="369" stroke="#1d5f8a" stroke-width="1.2"/>
+<circle cx="1014" cy="369" r="6" fill="#ffffff" stroke="#1d5f8a" stroke-width="1.2"/>
+<path d="M 1014,359 A 10,10 0 0,1 1014,379" fill="none" stroke="#1d5f8a" stroke-width="1.2"/>
+<line x1="1024" y1="369" x2="1048" y2="369" stroke="#1d5f8a" stroke-width="1.2"/>
+<rect x="994.0" y="343" width="48" height="12" fill="#fafafa"/>
+<text x="1018.0" y="352" fill="#1d5f8a" font-size="8.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">MCP tools</text>
+<path d="M 366,502 V 532 Q 366,540 374,540 H 468" fill="none" stroke="#1f2328" stroke-width="1"/>
+<circle cx="478" cy="540" r="6" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<path d="M 478,530 A 10,10 0 0,0 478,550" fill="none" stroke="#1f2328" stroke-width="1"/>
+<line x1="484" y1="540" x2="504" y2="540" stroke="#1f2328" stroke-width="1"/>
+<rect x="396" y="514" width="48" height="12" fill="#fafafa"/>
+<text x="420" y="523" fill="#656d76" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">model API</text>
+<line x1="608" y1="436" x2="608" y2="450" stroke="#1f2328" stroke-width="1"/>
+<path d="M 598,460 A 10,10 0 0,1 618,460" fill="none" stroke="#1f2328" stroke-width="1"/>
+<circle cx="608" cy="460" r="6" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<line x1="608" y1="466" x2="608" y2="480" stroke="#1f2328" stroke-width="1"/>
+<rect x="624" y="454" width="64" height="12" fill="#fafafa"/>
+<text x="656" y="463" fill="#656d76" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">classifier API</text>
+<line x1="712" y1="540" x2="732" y2="540" stroke="#1f2328" stroke-width="1"/>
+<circle cx="738" cy="540" r="6" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<path d="M 738,530 A 10,10 0 0,1 738,550" fill="none" stroke="#1f2328" stroke-width="1"/>
+<line x1="748" y1="540" x2="784" y2="540" stroke="#1f2328" stroke-width="1"/>
+<rect x="724.0" y="514" width="48" height="12" fill="#fafafa"/>
+<text x="748.0" y="523" fill="#656d76" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">model API</text>
 <rect x="40" y="112" width="128" height="228" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
 <rect x="148" y="118" width="12" height="16" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
 <rect x="144" y="121" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
@@ -193,8 +203,8 @@
 <rect x="420" y="456" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
 <rect x="420" y="462" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
 <text x="356.0" y="465" fill="#1f2328" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">ai_summary indexer</text>
-<text x="356.0" y="479" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">summary and embedding</text>
-<rect x="504" y="112" width="208" height="164" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="356.0" y="479" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">metadata → vectors</text>
+<rect x="504" y="112" width="208" height="216" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
 <rect x="692" y="118" width="12" height="16" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
 <rect x="688" y="121" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
 <rect x="688" y="127" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
@@ -208,73 +218,101 @@
 <text x="516" y="214" fill="#57606a" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start"></text>
 <text x="580" y="214" fill="#57606a" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">transcripts,</text>
 <text x="516" y="227" fill="#57606a" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start"></text>
-<text x="580" y="227" fill="#57606a" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">transcription</text>
-<text x="516" y="240" fill="#57606a" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">keyword</text>
-<text x="580" y="240" fill="#57606a" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">documents, full_texts</text>
-<text x="516" y="253" fill="#57606a" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">graph</text>
-<text x="580" y="253" fill="#57606a" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">index</text>
-<text x="516" y="266" fill="#57606a" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">ai_summary</text>
-<text x="580" y="266" fill="#57606a" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">index</text>
-<rect x="760" y="240" width="176" height="258" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
-<rect x="916" y="246" width="12" height="16" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
-<rect x="912" y="249" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
-<rect x="912" y="255" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
-<text x="848.0" y="266" fill="#1f2328" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">MCP server</text>
-<text x="848.0" y="279" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">{TypeScript}</text>
-<text x="848.0" y="292" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">{always on}</text>
-<line x1="760" y1="302" x2="936" y2="302" stroke="#1f2328" stroke-width="0.8"/>
-<text x="848.0" y="316" fill="#656d76" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">MCP TOOLS</text>
-<text x="848.0" y="329" fill="#57606a" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">match_journey(journey | graph)</text>
-<text x="848.0" y="342" fill="#57606a" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">get_source(source_id)</text>
-<line x1="760" y1="350" x2="936" y2="350" stroke="#1f2328" stroke-width="0.8"/>
-<rect x="772" y="362" width="152" height="36" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
-<rect x="904" y="365" width="12" height="16" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
-<rect x="900" y="368" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
-<rect x="900" y="374" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
-<text x="838.0" y="377" fill="#1f2328" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">keyword matcher</text>
-<text x="838.0" y="391" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">BM25 ranking</text>
-<rect x="772" y="406" width="152" height="36" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
-<rect x="904" y="409" width="12" height="16" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
-<rect x="900" y="412" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
-<rect x="900" y="418" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
-<text x="838.0" y="421" fill="#1f2328" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">graph matcher</text>
-<text x="838.0" y="435" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">compares relations</text>
-<rect x="772" y="450" width="152" height="36" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
-<rect x="904" y="453" width="12" height="16" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
-<rect x="900" y="456" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
-<rect x="900" y="462" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
-<text x="838.0" y="465" fill="#1f2328" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">ai_summary matcher</text>
-<text x="838.0" y="479" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">vector search, reranking</text>
-<rect x="1024" y="320" width="136" height="98" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
-<rect x="1140" y="326" width="12" height="16" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
-<rect x="1136" y="329" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
-<rect x="1136" y="335" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
-<text x="1092.0" y="346" fill="#1f2328" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">MCP client</text>
-<line x1="1024" y1="356" x2="1160" y2="356" stroke="#1f2328" stroke-width="0.8"/>
-<text x="1092.0" y="369" fill="#57606a" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">AIlixir backend</text>
-<text x="1092.0" y="382" fill="#57606a" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">MCP Inspector</text>
-<text x="1092.0" y="395" fill="#57606a" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">debug UI</text>
-<text x="1092.0" y="408" fill="#57606a" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">integration tests</text>
-<rect x="524" y="582" width="168" height="86" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
-<rect x="672" y="588" width="12" height="16" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
-<rect x="668" y="591" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
-<rect x="668" y="597" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
-<text x="608.0" y="608" fill="#1f2328" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">AI model service</text>
-<line x1="524" y1="618" x2="692" y2="618" stroke="#1f2328" stroke-width="0.8"/>
-<text x="608.0" y="632" fill="#656d76" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">MODELS</text>
-<text x="608.0" y="645" fill="#57606a" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">language model</text>
-<text x="608.0" y="658" fill="#57606a" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">embedding model</text>
+<text x="580" y="227" fill="#57606a" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">transcription,</text>
+<text x="516" y="240" fill="#57606a" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start"></text>
+<text x="580" y="240" fill="#57606a" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">document_summaries,</text>
+<text x="516" y="253" fill="#57606a" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start"></text>
+<text x="580" y="253" fill="#57606a" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">document_classes</text>
+<text x="516" y="266" fill="#57606a" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">keyword</text>
+<text x="580" y="266" fill="#57606a" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">documents, full_texts</text>
+<text x="516" y="279" fill="#57606a" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">graph</text>
+<text x="580" y="279" fill="#57606a" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">documents, evidence,</text>
+<text x="516" y="292" fill="#57606a" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start"></text>
+<text x="580" y="292" fill="#57606a" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">treats, concept_names</text>
+<text x="516" y="305" fill="#57606a" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">ai_summary</text>
+<text x="580" y="305" fill="#57606a" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">one table per encoder</text>
+<rect x="504" y="372" width="208" height="64" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<rect x="692" y="378" width="12" height="16" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
+<rect x="688" y="381" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
+<rect x="688" y="387" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
+<text x="608.0" y="398" fill="#1f2328" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Classification job</text>
+<text x="608.0" y="411" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">{Python}</text>
+<text x="608.0" y="424" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">{nightly}</text>
+<rect x="504" y="480" width="208" height="152" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<rect x="692" y="486" width="12" height="16" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
+<rect x="688" y="489" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
+<rect x="688" y="495" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
+<text x="608.0" y="506" fill="#1f2328" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Model services</text>
+<text x="608.0" y="519" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">{Python}</text>
+<text x="608.0" y="532" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">{optional, on the GPU VM or local}</text>
+<line x1="504" y1="542" x2="712" y2="542" stroke="#1f2328" stroke-width="0.8"/>
+<text x="608.0" y="556" fill="#656d76" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">MODELS</text>
+<text x="516" y="569" fill="#57606a" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="start">encoders</text>
+<text x="580" y="569" fill="#57606a" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Qwen3-Embedding-0.6B,</text>
+<text x="516" y="582" fill="#57606a" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="start"></text>
+<text x="580" y="582" fill="#57606a" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="start">BGE-M3</text>
+<text x="516" y="595" fill="#57606a" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="start">reranker</text>
+<text x="580" y="595" fill="#57606a" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Qwen3-Reranker-4B</text>
+<text x="516" y="608" fill="#57606a" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="start">summaries</text>
+<text x="580" y="608" fill="#57606a" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Gemma 4 E2B</text>
+<text x="516" y="621" fill="#57606a" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="start">classifier</text>
+<text x="580" y="621" fill="#57606a" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Kev-9B</text>
+<rect x="784" y="240" width="176" height="368" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<rect x="940" y="246" width="12" height="16" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
+<rect x="936" y="249" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
+<rect x="936" y="255" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
+<text x="872.0" y="266" fill="#1f2328" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">MCP server</text>
+<text x="872.0" y="279" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">{TypeScript}</text>
+<text x="872.0" y="292" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">{always on}</text>
+<line x1="784" y1="302" x2="960" y2="302" stroke="#1f2328" stroke-width="0.8"/>
+<text x="872.0" y="316" fill="#656d76" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">MCP TOOLS</text>
+<text x="872.0" y="329" fill="#57606a" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">match_journey(journey | graph)</text>
+<text x="872.0" y="342" fill="#57606a" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">get_source(source_id)</text>
+<line x1="784" y1="350" x2="960" y2="350" stroke="#1f2328" stroke-width="0.8"/>
+<rect x="796" y="362" width="152" height="36" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<rect x="928" y="365" width="12" height="16" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
+<rect x="924" y="368" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
+<rect x="924" y="374" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
+<text x="862.0" y="377" fill="#1f2328" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">keyword matcher</text>
+<text x="862.0" y="391" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">BM25 ranking</text>
+<rect x="796" y="406" width="152" height="36" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<rect x="928" y="409" width="12" height="16" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
+<rect x="924" y="412" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
+<rect x="924" y="418" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
+<text x="862.0" y="421" fill="#1f2328" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">graph matcher</text>
+<text x="862.0" y="435" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">concepts and relations</text>
+<rect x="796" y="450" width="152" height="36" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<rect x="928" y="453" width="12" height="16" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
+<rect x="924" y="456" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
+<rect x="924" y="462" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
+<text x="862.0" y="465" fill="#1f2328" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">ai_summary matcher</text>
+<text x="862.0" y="479" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">vector search</text>
+<line x1="784" y1="498" x2="960" y2="498" stroke="#1f2328" stroke-width="0.8"/>
+<text x="872" y="512" fill="#656d76" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">COMBINATIONS</text>
+<text x="872" y="527" fill="#1f2328" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">graph_keyword</text>
+<text x="872" y="539" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">graph + keyword, rank fusion</text>
+<text x="872" y="555" fill="#1f2328" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">graph_keyword_rerank</text>
+<text x="872" y="567" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">graph_keyword, reranked</text>
+<text x="872" y="583" fill="#1f2328" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">ai_summary_rerank</text>
+<text x="872" y="595" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">ai_summary, reranked</text>
+<rect x="1048" y="320" width="136" height="98" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<rect x="1164" y="326" width="12" height="16" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
+<rect x="1160" y="329" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
+<rect x="1160" y="335" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
+<text x="1116.0" y="346" fill="#1f2328" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">MCP client</text>
+<line x1="1048" y1="356" x2="1184" y2="356" stroke="#1f2328" stroke-width="0.8"/>
+<text x="1116.0" y="369" fill="#57606a" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">AIlixir backend</text>
+<text x="1116.0" y="382" fill="#57606a" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">MCP Inspector</text>
+<text x="1116.0" y="395" fill="#57606a" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">debug UI</text>
+<text x="1116.0" y="408" fill="#57606a" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">integration tests</text>
 <rect x="244" y="140" width="8" height="8" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
 <rect x="244" y="228" width="8" height="8" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
 <rect x="244" y="312" width="8" height="8" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
 <rect x="244" y="420" width="8" height="8" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
 <rect x="268" y="420" width="8" height="8" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
 <rect x="362" y="494" width="8" height="8" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
-<rect x="844" y="494" width="8" height="8" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
-<rect x="564" y="534" width="8" height="8" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
-<rect x="644" y="534" width="8" height="8" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
-<rect x="956" y="365" width="8" height="8" fill="#ffffff" stroke="#1d5f8a" stroke-width="1.2"/>
-<line x1="40" y1="716" x2="1160" y2="716" stroke="rgba(31,35,40,0.10)" stroke-width="0.8"/>
+<rect x="980" y="365" width="8" height="8" fill="#ffffff" stroke="#1d5f8a" stroke-width="1.2"/>
+<line x1="40" y1="716" x2="1184" y2="716" stroke="rgba(31,35,40,0.10)" stroke-width="0.8"/>
 <text x="40" y="732" fill="#57606a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.18em">LEGEND</text>
 <rect x="40" y="740" width="16" height="12" fill="#ffffff" stroke="#1f2328" stroke-width="1"/><rect x="42" y="740" width="12" height="16" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
 <rect x="38" y="743" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>

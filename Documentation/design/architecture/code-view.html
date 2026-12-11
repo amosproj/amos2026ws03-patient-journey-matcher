@@ -59,36 +59,36 @@
     <h1>Code components</h1>
 
     <div class="diagram-container">
-      <svg viewBox="0 0 1072 1028" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="code-view-title code-view-desc">
+      <svg viewBox="0 0 1072 1188" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="code-view-title code-view-desc">
         <title id="code-view-title">Code components of the Patient Journey Matcher</title>
-        <desc id="code-view-desc">UML package diagram. Crawler (Python): cli uses runner, store and sources; runner uses sources and links; links uses sources; store uses the SQL schema in db/init. Matcher (TypeScript) in three layers. Programs: mcp-server, indexer depend on approaches, transcriber only on the libraries; evaluation uses the saved results of mcp-server; the programs layer depends on the libraries layer. Matching: approaches (createApproaches, selectApproaches) uses the interface Approach of core and instantiates the approaches keyword, graph and ai_summary in algorithms, which implement the interface Approach of core; the matching layer depends on the libraries layer. Libraries: core (interfaces Approach, Indexer and Matcher, data types JourneyState and Hit, reciprocalRankFusion), db (DocumentStore, createPool, indexChangedDocuments; uses the SQL schema in db/init), download (Downloader, extractText, createTranscriber) and terminology (mesh, normalizeName, icdToMesh, nameIndex, phraseLookup).</desc>
+        <desc id="code-view-desc">UML package diagram. Crawler (Python): cli uses runner, store and sources; runner uses sources and links; links uses sources; store uses the SQL schema in db/init. Matcher (TypeScript) in three layers. Programs: mcp-server, indexer depend on approaches, transcriber only on the libraries; evaluation uses the saved results of mcp-server; the programs layer depends on the libraries layer. Matching: approaches (createApproaches, createFusions, selectApproaches, and createRerankedMatcher, which wraps any matcher and reorders its first hits) uses the interface Approach of core and instantiates the approaches keyword, graph and ai-summary in algorithms, which implement the interface Approach of core; the matching layer depends on the libraries layer. Libraries: core (interfaces Approach, Indexer and Matcher, data types JourneyState and Hit, reciprocalRankFusion, createFusedMatcher), db (DocumentStore, createPool, indexChangedDocuments; uses the SQL schema in db/init), models (the model catalog models.json and the clients of the model services: createEncoder for the vectors of ai_summary, createReranker to score sources for a journey, createAbstractGenerator for the summaries of long abstracts; imports core), download (Downloader, extractText, createTranscriber) and terminology (mesh, normalizeName, icdToMesh, nameIndex, phraseLookup).</desc>
 <defs>
   <marker id="open" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M 1,1 L 9,5 L 1,9" fill="none" stroke="#57606a" stroke-width="1.2"/></marker>
   <marker id="open-solid" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M 1,1 L 9,5 L 1,9" fill="none" stroke="#57606a" stroke-width="1.2"/></marker>
   <marker id="realize" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M 1,1 L 12,7 L 1,13 Z" fill="#ffffff" stroke="#57606a" stroke-width="1.2"/></marker>
 </defs>
 <rect width="100%" height="100%" fill="#fafafa"/>
-<rect x="16" y="16" width="1040" height="932" fill="none" stroke="#1f2328" stroke-width="1"/>
+<rect x="16" y="16" width="1040" height="1092" fill="none" stroke="#1f2328" stroke-width="1"/>
 <path d="M 16,16 H 144 V 30 L 134,40 H 16 Z" fill="#fafafa" stroke="#1f2328" stroke-width="1"/>
 <text x="24" y="32" fill="#1f2328" font-size="10" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Code components</text>
 <rect x="40" y="56" width="136" height="20" fill="#fafafa" stroke="#1f2328" stroke-width="1"/>
 <rect x="40" y="76" width="504" height="188" fill="rgba(31,35,40,0.02)" stroke="#1f2328" stroke-width="1"/>
 <text x="48" y="70" fill="#1f2328" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">crawler {Python}</text>
 <rect x="40" y="300" width="168" height="20" fill="#fafafa" stroke="#1f2328" stroke-width="1"/>
-<rect x="40" y="320" width="992" height="604" fill="rgba(31,35,40,0.02)" stroke="#1f2328" stroke-width="1"/>
+<rect x="40" y="320" width="992" height="764" fill="rgba(31,35,40,0.02)" stroke="#1f2328" stroke-width="1"/>
 <text x="48" y="314" fill="#1f2328" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">matcher {TypeScript}</text>
 <rect x="64" y="352" width="112" height="20" fill="#fafafa" stroke="#1f2328" stroke-width="1"/>
-<rect x="64" y="372" width="184" height="512" fill="rgba(31,35,40,0.02)" stroke="#1f2328" stroke-width="1"/>
+<rect x="64" y="372" width="184" height="672" fill="rgba(31,35,40,0.02)" stroke="#1f2328" stroke-width="1"/>
 <text x="72" y="366" fill="#1f2328" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start"><tspan fill="#57606a" font-size="9" font-weight="400" font-family="'Geist', system-ui, sans-serif">«layer»</tspan><tspan dx="4">programs</tspan></text>
 <rect x="320" y="352" width="112" height="20" fill="#fafafa" stroke="#1f2328" stroke-width="1"/>
-<rect x="320" y="372" width="416" height="512" fill="rgba(31,35,40,0.02)" stroke="#1f2328" stroke-width="1"/>
+<rect x="320" y="372" width="416" height="672" fill="rgba(31,35,40,0.02)" stroke="#1f2328" stroke-width="1"/>
 <text x="328" y="366" fill="#1f2328" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start"><tspan fill="#57606a" font-size="9" font-weight="400" font-family="'Geist', system-ui, sans-serif">«layer»</tspan><tspan dx="4">matching</tspan></text>
 <rect x="784" y="352" width="112" height="20" fill="#fafafa" stroke="#1f2328" stroke-width="1"/>
-<rect x="784" y="372" width="224" height="512" fill="rgba(31,35,40,0.02)" stroke="#1f2328" stroke-width="1"/>
+<rect x="784" y="372" width="224" height="672" fill="rgba(31,35,40,0.02)" stroke="#1f2328" stroke-width="1"/>
 <text x="792" y="366" fill="#1f2328" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start"><tspan fill="#57606a" font-size="9" font-weight="400" font-family="'Geist', system-ui, sans-serif">«layer»</tspan><tspan dx="4">libraries</tspan></text>
-<rect x="560" y="392" width="96" height="20" fill="#fafafa" stroke="#1f2328" stroke-width="1"/>
-<rect x="560" y="412" width="152" height="212" fill="rgba(31,35,40,0.02)" stroke="#1f2328" stroke-width="1"/>
-<text x="568" y="406" fill="#1f2328" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">algorithms</text>
+<rect x="568" y="392" width="96" height="20" fill="#fafafa" stroke="#1f2328" stroke-width="1"/>
+<rect x="568" y="412" width="152" height="212" fill="rgba(31,35,40,0.02)" stroke="#1f2328" stroke-width="1"/>
+<text x="576" y="406" fill="#1f2328" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">algorithms</text>
 <path d="M 176,132 H 224" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open)"/>
 <path d="M 336,132 H 384" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open)"/>
 <path d="M 296,152 V 196" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open)"/>
@@ -101,15 +101,16 @@
 <path d="M 156,488 V 444" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open)"/>
 <rect x="164" y="460" width="32" height="12" fill="#fafafa"/>
 <text x="180.0" y="469" fill="#656d76" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">«use»</text>
-<path d="M 232,424 H 456 Q 464,424 464,432 V 476" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open)"/>
-<path d="M 232,588 H 284 Q 292,588 292,580 V 500 Q 292,492 300,492 H 352" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open)"/>
-<path d="M 480,499 H 560" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open)"/>
-<rect x="488" y="479" width="64" height="12" fill="#fafafa"/>
-<text x="520.0" y="488" fill="#656d76" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">«instantiate»</text>
-<path d="M 700,460 H 724 V 588" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4"/>
-<path d="M 700,524 H 724" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4"/>
-<path d="M 736,720 H 784" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open)"/>
-<path d="M 156,884 V 900 Q 156,908 164,908 H 888 Q 896,908 896,900 V 884" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open)"/>
+<path d="M 232,424 H 448 Q 456,424 456,432 V 476" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open)"/>
+<path d="M 232,588 H 284 Q 292,588 292,580 V 500 Q 292,492 300,492 H 344" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open)"/>
+<path d="M 496,499 H 568" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open)"/>
+<rect x="500" y="479" width="64" height="12" fill="#fafafa"/>
+<text x="532.0" y="488" fill="#656d76" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">«instantiate»</text>
+<path d="M 708,460 H 728 V 596" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4"/>
+<path d="M 708,524 H 728" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4"/>
+<path d="M 736,736 H 784" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open)"/>
+<path d="M 156,1044 V 1060 Q 156,1068 164,1068 H 888 Q 896,1068 896,1060 V 1044" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open)"/>
+<path d="M 920,716 V 680" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open)"/>
 <path d="M 920,412 V 272" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open)"/>
 <rect x="928" y="290" width="32" height="12" fill="#fafafa"/>
 <text x="944.0" y="299" fill="#656d76" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">«use»</text>
@@ -148,20 +149,24 @@
 <rect x="80" y="636" width="44" height="12" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
 <rect x="80" y="648" width="152" height="40" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
 <text x="156.0" y="672.0" fill="#1f2328" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">transcriber</text>
-<rect x="352" y="456" width="84" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
-<text x="360" y="470" fill="#1f2328" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">approaches</text>
-<rect x="352" y="476" width="128" height="46" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
-<text x="362" y="494" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">createApproaches()</text>
-<text x="362" y="508" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">selectApproaches()</text>
-<rect x="572" y="428" width="44" height="12" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
-<rect x="572" y="440" width="128" height="40" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
-<text x="636.0" y="464.0" fill="#1f2328" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">keyword</text>
-<rect x="572" y="492" width="44" height="12" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
-<rect x="572" y="504" width="128" height="40" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
-<text x="636.0" y="528.0" fill="#1f2328" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">graph</text>
-<rect x="572" y="556" width="44" height="12" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
-<rect x="572" y="568" width="128" height="40" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
-<text x="636.0" y="592.0" fill="#1f2328" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">ai_summary</text>
+<rect x="344" y="456" width="84" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="352" y="470" fill="#1f2328" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">approaches</text>
+<rect x="344" y="476" width="152" height="96" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="354" y="494" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">createApproaches()</text>
+<text x="354" y="508" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">createFusions()</text>
+<text x="354" y="522" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">createRerankedMatcher()</text>
+<text x="362" y="533" fill="#57606a" font-size="8" font-family="'Geist', system-ui, sans-serif" text-anchor="start">wraps any matcher and</text>
+<text x="362" y="544" fill="#57606a" font-size="8" font-family="'Geist', system-ui, sans-serif" text-anchor="start">reorders its first hits</text>
+<text x="354" y="558" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">selectApproaches()</text>
+<rect x="580" y="428" width="44" height="12" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<rect x="580" y="440" width="128" height="40" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="644.0" y="464.0" fill="#1f2328" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">keyword</text>
+<rect x="580" y="492" width="44" height="12" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<rect x="580" y="504" width="128" height="40" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="644.0" y="528.0" fill="#1f2328" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">graph</text>
+<rect x="580" y="556" width="44" height="12" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<rect x="580" y="568" width="128" height="40" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="644.0" y="592.0" fill="#1f2328" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">ai-summary</text>
 <rect x="808" y="392" width="40" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
 <text x="816" y="406" fill="#1f2328" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">db</text>
 <rect x="808" y="412" width="176" height="64" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
@@ -170,51 +175,64 @@
 <text x="818" y="458" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">indexChangedDocuments()</text>
 <rect x="808" y="492" width="52" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
 <text x="816" y="506" fill="#1f2328" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">core</text>
-<rect x="808" y="512" width="176" height="152" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
-<rect x="820" y="572" width="152" height="76" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
-<text x="896.0" y="585" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">«interface»</text>
-<text x="896.0" y="598" fill="#1f2328" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Approach</text>
-<line x1="820" y1="604" x2="972" y2="604" stroke="#1f2328" stroke-width="0.8"/>
-<text x="828" y="617" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">name: string</text>
-<text x="828" y="629" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">indexer: Indexer</text>
-<text x="828" y="641" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">matcher: Matcher</text>
+<rect x="808" y="512" width="176" height="168" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<rect x="820" y="588" width="152" height="76" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="896.0" y="601" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">«interface»</text>
+<text x="896.0" y="614" fill="#1f2328" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Approach</text>
+<line x1="820" y1="620" x2="972" y2="620" stroke="#1f2328" stroke-width="0.8"/>
+<text x="828" y="633" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">name: string</text>
+<text x="828" y="645" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">indexer: Indexer</text>
+<text x="828" y="657" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">matcher: Matcher</text>
 <text x="818" y="530" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start"><tspan fill="#57606a" font-family="'Geist', system-ui, sans-serif">«interface»</tspan><tspan dx="4">Indexer, Matcher</tspan></text>
 <text x="818" y="544" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start"><tspan fill="#57606a" font-family="'Geist', system-ui, sans-serif">«dataType»</tspan><tspan dx="4">JourneyState, Hit</tspan></text>
 <text x="818" y="558" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">reciprocalRankFusion()</text>
-<path d="M 700,588 H 820" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#realize)"/>
-<path d="M 416,522 V 628 Q 416,636 424,636 H 820" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open)"/>
-<rect x="424" y="568" width="32" height="12" fill="#fafafa"/>
-<text x="440.0" y="577" fill="#656d76" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">«use»</text>
-<rect x="808" y="680" width="72" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
-<text x="816" y="694" fill="#1f2328" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">download</text>
-<rect x="808" y="700" width="176" height="64" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
-<text x="818" y="718" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start"><tspan fill="#57606a" font-family="'Geist', system-ui, sans-serif">«interface»</tspan><tspan dx="4">Downloader</tspan></text>
-<text x="818" y="732" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">extractText()</text>
-<text x="818" y="746" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">createTranscriber()</text>
-<rect x="808" y="780" width="92" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
-<text x="816" y="794" fill="#1f2328" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">terminology</text>
-<rect x="808" y="800" width="176" height="64" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
-<text x="818" y="818" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">mesh</text>
-<text x="818" y="832" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">normalizeName(), icdToMesh()</text>
-<text x="818" y="846" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">nameIndex(), phraseLookup()</text>
+<text x="818" y="572" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">createFusedMatcher()</text>
+<path d="M 708,596 H 820" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#realize)"/>
+<path d="M 420,572 V 644 Q 420,652 428,652 H 820" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open)"/>
+<rect x="428" y="600" width="32" height="12" fill="#fafafa"/>
+<text x="444.0" y="609" fill="#656d76" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">«use»</text>
+<rect x="808" y="696" width="64" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="816" y="710" fill="#1f2328" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">models</text>
+<rect x="808" y="716" width="176" height="108" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="818" y="734" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">models.json</text>
+<text x="818" y="748" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">createEncoder()</text>
+<text x="826" y="759" fill="#57606a" font-size="8" font-family="'Geist', system-ui, sans-serif" text-anchor="start">vectors for ai_summary</text>
+<text x="818" y="773" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">createReranker()</text>
+<text x="826" y="784" fill="#57606a" font-size="8" font-family="'Geist', system-ui, sans-serif" text-anchor="start">scores sources for a journey</text>
+<text x="818" y="798" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">createAbstractGenerator()</text>
+<text x="826" y="809" fill="#57606a" font-size="8" font-family="'Geist', system-ui, sans-serif" text-anchor="start">summaries of long abstracts</text>
+<rect x="808" y="840" width="72" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="816" y="854" fill="#1f2328" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">download</text>
+<rect x="808" y="860" width="176" height="64" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="818" y="878" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start"><tspan fill="#57606a" font-family="'Geist', system-ui, sans-serif">«interface»</tspan><tspan dx="4">Downloader</tspan></text>
+<text x="818" y="892" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">extractText()</text>
+<text x="818" y="906" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">createTranscriber()</text>
+<rect x="808" y="940" width="92" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="816" y="954" fill="#1f2328" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">terminology</text>
+<rect x="808" y="960" width="176" height="64" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="818" y="978" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">mesh</text>
+<text x="818" y="992" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">normalizeName(), icdToMesh()</text>
+<text x="818" y="1006" fill="#1f2328" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">nameIndex(), phraseLookup()</text>
 <rect x="848" y="220" width="136" height="52" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
 <path d="M 960,226 H 970 L 976,232 V 244 H 960 Z M 970,226 V 232 H 976" fill="#ffffff" stroke="#1f2328" stroke-width="0.8"/>
 <text x="916" y="242" fill="#57606a" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">«artifact»</text>
 <text x="916" y="258" fill="#1f2328" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">db/init/*.sql</text>
-<line x1="40" y1="972" x2="1032" y2="972" stroke="rgba(31,35,40,0.10)" stroke-width="0.8"/>
-<text x="40" y="988" fill="#57606a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.18em">LEGEND</text>
-<rect x="40" y="994" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="1"/><rect x="40" y="998" width="18" height="10" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
-<text x="64" y="1008" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Package</text>
-<rect x="128" y="995" width="18" height="14" fill="#ffffff" stroke="#1f2328" stroke-width="1"/><path d="M 137,998 H 141 L 143,1000 V 1006 H 137 Z" fill="none" stroke="#1f2328" stroke-width="0.7"/>
-<text x="152" y="1008" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Artifact</text>
-<rect x="216" y="995" width="18" height="14" fill="#ffffff" stroke="#1f2328" stroke-width="1"/><line x1="216" y1="1001" x2="234" y2="1001" stroke="#1f2328" stroke-width="0.8"/>
-<text x="240" y="1008" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Interface</text>
-<path d="M 308,1002 H 326" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open)"/>
-<text x="332" y="1008" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Dependency: imports; «use»: needs it; «instantiate»: creates</text>
-<path d="M 620,1002 H 636" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#realize)"/>
-<text x="644" y="1008" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Realization: implements</text>
-<rect x="788" y="998" width="18" height="10" fill="rgba(29,95,138,0.06)" stroke="#1d5f8a" stroke-width="1"/>
-<text x="812" y="1008" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">MCP interface</text>
+<line x1="40" y1="1132" x2="1032" y2="1132" stroke="rgba(31,35,40,0.10)" stroke-width="0.8"/>
+<text x="40" y="1148" fill="#57606a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.18em">LEGEND</text>
+<rect x="40" y="1154" width="8" height="4" fill="#ffffff" stroke="#1f2328" stroke-width="1"/><rect x="40" y="1158" width="18" height="10" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="64" y="1168" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Package</text>
+<rect x="128" y="1155" width="18" height="14" fill="#ffffff" stroke="#1f2328" stroke-width="1"/><path d="M 137,1158 H 141 L 143,1160 V 1166 H 137 Z" fill="none" stroke="#1f2328" stroke-width="0.7"/>
+<text x="152" y="1168" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Artifact</text>
+<rect x="216" y="1155" width="18" height="14" fill="#ffffff" stroke="#1f2328" stroke-width="1"/><line x1="216" y1="1161" x2="234" y2="1161" stroke="#1f2328" stroke-width="0.8"/>
+<text x="240" y="1168" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Interface</text>
+<path d="M 308,1162 H 326" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open)"/>
+<text x="332" y="1168" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Dependency: imports; «use»: needs it; «instantiate»: creates</text>
+<path d="M 620,1162 H 636" fill="none" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#realize)"/>
+<text x="644" y="1168" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Realization: implements</text>
+<rect x="788" y="1158" width="18" height="10" fill="rgba(29,95,138,0.06)" stroke="#1d5f8a" stroke-width="1"/>
+<text x="812" y="1168" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">MCP interface</text>
+<text x="894" y="1165" fill="#57606a" font-size="8" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Aa</text>
+<text x="916" y="1168" fill="#57606a" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Comment on a member</text>
       </svg>
     </div>
   </div>
