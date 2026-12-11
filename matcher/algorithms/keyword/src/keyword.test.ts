@@ -1,4 +1,5 @@
-import type { MatchOptions } from "@matcher/core";
+import { readFileSync } from "node:fs";
+import type { JourneyEvent, MatchOptions } from "@matcher/core";
 import {
   createTestDatabase,
   type TestDatabase,
@@ -633,6 +634,68 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
       "bisoprolol",
       "psa",
     ]);
+  });
+
+  test("keeps older health problems and medicines when tuned, coded diagnoses first (#132)", async () => {
+    // Rivaroxaban and metformin lowered after kidney function dropped (benchmark point e10).
+    const { events } = JSON.parse(
+      readFileSync(
+        new URL(
+          "../../../../patientdata/Bench-AFib-Diabetes-Kidney/timeline.json",
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    ) as { events: JourneyEvent[] };
+    const past = events.filter(({ date }) => date <= "2027-05-07");
+    const focus = past.find(({ id }) => id === "e10") as JourneyEvent;
+    const state = {
+      focus,
+      context: [
+        ...past.filter((event) => event !== focus),
+        event("Kein Hinweis auf Glomerulonephritis"),
+      ],
+    };
+    await insert("pubmed:1", "Rivaroxaban dosing in venous thrombosis");
+    await insert("pubmed:2", "Rivaroxaban dosing in diabetes mellitus");
+    await indexMetadata(pool);
+    const run = async (tuning?: Record<string, number>) => {
+      const steps = new Map<string, unknown>();
+      const hits = await createKeywordMatcher(pool).match(state, {
+        limit: 10,
+        tuning,
+        trace: (step, data) => steps.set(step, data),
+      });
+      const { context } = steps.get("terms") as { context: string[] };
+      return { context, ids: hits.map((hit) => hit.documentId) };
+    };
+
+    const off = await run();
+    const on = await run({ conditionTerms: 5 });
+
+    // Today the oldest diagnosis loses its place to units and plain words.
+    expect(off.context).not.toContain("diabetes mellitus type 2");
+    expect(off.context).toContain("mmhg");
+    // Coded diagnoses first; the warning "bei Erbrechen, Durchfall" gets no place.
+    expect(on.context.slice(0, 5)).toEqual([
+      "diabetes mellitus type 2",
+      "kidney failure chronic",
+      "albuminuria",
+      "atrial fibrillation",
+      "bisoprolol",
+    ]);
+    // the 10 other places stay, refilled with the next terms where one moved up
+    expect(on.context.slice(5)).toEqual([
+      ...off.context.filter((term) => !on.context.slice(0, 5).includes(term)),
+      "deutlicher",
+      "nierenfunktionsverlust",
+    ]);
+    expect(on.context).not.toContain("glomerulonephritis");
+    expect(on.context).not.toContain("vomiting");
+    // nothing from after the dose change
+    expect(on.context).not.toContain("g3b");
+    expect(off.ids[0]).toBe("pubmed:1");
+    expect(on.ids[0]).toBe("pubmed:2");
   });
 
   test("counts generic terms once, for the focus only, and not as a hit", async () => {

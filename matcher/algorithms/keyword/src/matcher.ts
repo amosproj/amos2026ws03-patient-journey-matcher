@@ -13,7 +13,13 @@ import {
   metadataDistance,
 } from "./evidence.ts";
 import { eventTermPairs, measureProximity } from "./proximity.ts";
-import { conditionTerm, eventTerms, eventWords, isGeneric } from "./terms.ts";
+import {
+  codedDisease,
+  conditionTerm,
+  eventTerms,
+  eventWords,
+  isGeneric,
+} from "./terms.ts";
 
 // ranking constants; `tuning` sets others within min..max (debug UI)
 const SETTINGS = {
@@ -290,12 +296,18 @@ function weightiestTerms(
   return [...events].sort((a, b) => b[1] - a[1]).map(([term]) => term);
 }
 
-/** The health problems and medicines among the older terms, in their order, each once and not of the focus. */
+/**
+ * The health problems and medicines among the older terms, each once and not of the focus: coded
+ * diagnoses first, as a code records one, while a name may be only a warning ("bei Erbrechen").
+ */
 function conditionTerms(
   older: readonly string[],
   focusTerms: readonly string[],
 ): string[] {
-  const terms = older.flatMap((term) => conditionTerm(term) ?? []);
+  const coded = (term: string) => (codedDisease(term) ? 0 : 1);
+  const terms = older
+    .toSorted((a, b) => coded(a) - coded(b))
+    .flatMap((term) => conditionTerm(term) ?? []);
   return [...new Set(terms)].filter((term) => !focusTerms.includes(term));
 }
 
