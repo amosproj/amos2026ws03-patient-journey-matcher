@@ -144,6 +144,18 @@ export function eventTerms(event: TermSource): string[] {
   return [...new Set(eventWords(event).flatMap(({ term }) => term ?? []))];
 }
 
+// the names of MeSH diseases and chemicals, for health problems and medicines (#132)
+const CONDITION_NAMES = new Set(
+  [...Object.values(mesh.diseases), ...Object.values(mesh.chemicals)].flatMap(
+    ([name, aliases]) => [name, ...aliases].map(normalizeName),
+  ),
+);
+
+/** A health problem or medicine as a search term: a MeSH disease or chemical. */
+export function conditionTerm(term: string): string | undefined {
+  return CONDITION_NAMES.has(term) ? term : undefined;
+}
+
 /** Too general to say much about a patient, e.g. "initial". */
 export function isGeneric(term: string): boolean {
   return GENERIC.has(term);
