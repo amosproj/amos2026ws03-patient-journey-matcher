@@ -75,7 +75,8 @@ export const TUNED_VARIANTS: readonly TunedVariant[] = [
   {
     name: "keyword-conditions",
     algorithm: "keyword",
-    tuning: { conditionTerms: 5 },
+    // pinned: the default weight became 3
+    tuning: { conditionTerms: 5, conditionWeight: 1 },
   },
   {
     name: "keyword-conditions-x3",
