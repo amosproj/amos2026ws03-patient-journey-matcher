@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-CATALOG = json.loads((ROOT / "matcher/algorithms/ai-summary/models.json").read_text())["summaries"]
+CATALOG = json.loads((ROOT / "matcher/models/models.json").read_text())["summaries"]
 
 
 @pytest.fixture
@@ -98,7 +98,7 @@ def test_model_catalog_is_shared_with_the_client(worker):
         "revision": worker.REVISION,
         "file": worker.FILE,
     }
-    client = (ROOT / "matcher/algorithms/ai-summary/src/abstract.ts").read_text()
+    client = (ROOT / "matcher/models/src/abstract.ts").read_text()
     assert "../models.json" in client
     assert f"template: {worker.TEMPLATE}" in client
 

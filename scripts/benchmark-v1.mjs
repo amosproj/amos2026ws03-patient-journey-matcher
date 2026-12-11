@@ -424,12 +424,11 @@ async function copy(target) {
     ];
     // The embeddings of every encoder of models.json that the source has an index of, so that
     // only documents without one are encoded again; the table as its indexer creates it.
-    const { configuration, indexTable } = await source(
-      "algorithms/ai-summary/src/encoder.ts",
+    const { configuration } = await source("models/src/encoder.ts");
+    const { indexTable } = await source(
+      "algorithms/ai-summary/src/schema.ts",
     );
-    const catalog = await json(
-      path.join(matcher, "algorithms/ai-summary/models.json"),
-    );
+    const catalog = await json(path.join(matcher, "models/models.json"));
     const embeddings = [];
     const { rows: marked } = await db.query(
       "SELECT to_regclass('ai_summary.ready') IS NOT NULL AS exists",

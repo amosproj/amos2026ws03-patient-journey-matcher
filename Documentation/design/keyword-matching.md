@@ -40,7 +40,7 @@ A document that is first in both indexes scores 2/61, one that is 30th in both 2
 
 **New journey data.** A word that neither the lists nor the German MeSH know is searched as it is, so a German one finds nothing. The Matcher screen of the [debug UI](../../debug/README.md) shows what became of each word of a journey. [`terms.test.ts`](../../matcher/algorithms/keyword/src/terms.test.ts) lists the words of the synthetic prostate cancer journeys that pass unchanged and fails for a new one: translate or skip it, or add an English word to the test. To replace a MeSH heading that papers do not use, add the word to `translations`.
 
-**Term proximity.** An optional bonus for documents in which two medical terms of the focus stand close together in the title or summary ([`proximity.ts`](../../matcher/algorithms/keyword/src/proximity.ts)). It is off by default and is switched on in the Matcher screen of the [debug UI](../../debug/README.md). On the benchmark, as the variant `keyword-proximity`, it showed no gain beyond chance ([term proximity](../../research/approach-comparison.md#term-proximity)); raise the default only after one. Limits: the simple English negation rule can miss a negation or suppress an unrelated finding, and the words of one name, such as "Roux-en-Y gastric bypass", count as close pairs, so every document that names it gets about the same bonus.
+**Term proximity.** An optional bonus for documents in which two terms of the focus, at least one of them medical, stand close together in the title or summary ([`proximity.ts`](../../matcher/algorithms/keyword/src/proximity.ts)). It is off by default and is switched on in the Matcher screen of the [debug UI](../../debug/README.md). On the benchmark, as the variant `keyword-proximity`, it showed no gain beyond chance ([term proximity](../../research/approach-comparison.md#term-proximity)); raise the default only after one. Limits: the simple English negation rule can miss a negation or suppress an unrelated finding, and the words of one name, such as "Roux-en-Y gastric bypass", count as close pairs, so every document that names it gets about the same bonus.
 
 ## Full texts
 
@@ -106,7 +106,6 @@ Full texts keep their medical words, even those named once; numbers and basic wo
 - **Negation by listed words, not grammar.** How far a negation reaches is a rule per word or phrase. Not covered:
   - a finding negated in an unlisted way ("o. B.", "noch nie") is searched as if present;
   - a finding named before "nicht" is dropped only in a listed phrase: "Lymphknoten nicht befallen" yes, "Lymphknoten nicht tastbar" no, and inflected forms ("nicht befallenen") no;
-  - "nicht nur" (not only) wrongly drops the next word;
   - "not detected in lymph nodes" still searches the lymph nodes.
 
   The synthetic journeys negate with "kein" and "negative" only, so the rules for "nicht" are checked by examples, not measured.

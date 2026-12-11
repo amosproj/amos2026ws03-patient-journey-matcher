@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
-import { createSemanticApproach, parseModel } from "../matcher/algorithms/ai-summary/src/approach.ts";
+import { createSemanticApproach } from "../matcher/algorithms/ai-summary/src/approach.ts";
+import { parseModel } from "../matcher/models/src/encoder.ts";
 import { evaluateSemanticExplanation } from "../matcher/algorithms/ai-summary/src/explanation-evaluation.ts";
 import { createTestDatabase } from "../matcher/db/src/testing.ts";
 import { journeyState } from "../matcher/mcp-server/src/journey.ts";

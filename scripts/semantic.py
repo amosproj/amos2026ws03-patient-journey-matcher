@@ -50,7 +50,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 CATALOGS = json.loads(
-    (Path(__file__).resolve().parents[1] / "matcher/algorithms/ai-summary/models.json").read_text()
+    (Path(__file__).resolve().parents[1] / "matcher/models/models.json").read_text()
 )
 CATALOG = CATALOGS["encoders"]
 MODELS = CATALOG["models"]

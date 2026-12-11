@@ -1,18 +1,16 @@
-import {
-  createRerankedMatcher,
-  createSemanticApproach,
-  parseModel,
-  parseRerankModel,
-} from "@matcher/ai-summary";
+import { createSemanticApproach } from "@matcher/ai-summary";
 import { type Approach, createFusedMatcher } from "@matcher/core";
 import type { Queryable } from "@matcher/db";
 import type { Downloader } from "@matcher/download";
 import { createGraphApproach } from "@matcher/graph";
 import { createKeywordApproach } from "@matcher/keyword";
+import { parseModel, parseRerankModel } from "@matcher/models";
+import { createRerankedMatcher } from "./rerank.ts";
 
+// for the explain commands of the MCP server
 export {
-  type AbstractGenerator,
-  createAbstractGenerator,
+  createSemanticExplanation,
+  type SemanticProgress,
 } from "@matcher/ai-summary";
 export { keywordTermEvidence } from "@matcher/keyword";
 
