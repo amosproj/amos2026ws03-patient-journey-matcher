@@ -1,5 +1,6 @@
 import type { JourneyEvent } from "@matcher/core";
 import {
+  icdToMesh,
   mesh,
   nameIndex,
   normalizeName,
@@ -151,9 +152,18 @@ const CONDITION_NAMES = new Set(
   ),
 );
 
-/** A health problem or medicine as a search term: a MeSH disease or chemical. */
+/** The disease an ICD-10 code term names, e.g. "e11" → "diabetes mellitus type 2". */
+export function codedDisease(term: string): string | undefined {
+  const id = icdToMesh(term);
+  const disease = id?.startsWith("mesh:")
+    ? mesh.diseases[id.slice("mesh:".length)]
+    : undefined;
+  return disease && normalizeName(disease[0]);
+}
+
+/** A health problem or medicine as a search term: a coded disease, or a MeSH disease or chemical. */
 export function conditionTerm(term: string): string | undefined {
-  return CONDITION_NAMES.has(term) ? term : undefined;
+  return codedDisease(term) ?? (CONDITION_NAMES.has(term) ? term : undefined);
 }
 
 /** Too general to say much about a patient, e.g. "initial". */
