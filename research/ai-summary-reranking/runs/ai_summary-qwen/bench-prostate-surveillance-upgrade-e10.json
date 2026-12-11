@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:23647296",
+      "title": "Radiotherapy in the management of prostate cancer after radical prostatectomy"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:17619732",
+      "title": "Histopathologic outcomes of robotic radical prostatectomy"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:28901630",
+      "title": "Role of robot-assisted radical prostatectomy in locally advanced prostate cancer"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:29196209",
+      "title": "Pathologic Outcomes of Gleason 6 Favorable Intermediate-Risk Prostate Cancer Treated With Radical Prostatectomy: Implications for Active Surveillance"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:32086498",
+      "title": "Considering the role of radical prostatectomy in 21st century prostate cancer care"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:28893523",
+      "title": "[Therapeutic innovations in urology for localized prostate cancer]"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:27574819",
+      "title": "Adverse Disease Features in Gleason Score 3 + 4 \"Favorable Intermediate-Risk\" Prostate Cancer: Implications for Active Surveillance"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:28753811",
+      "title": "Risk of Upgrading and Upstaging Among 10 000 Patients with Gleason 3+4 Favorable Intermediate-risk Prostate Cancer"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:25131660",
+      "title": "Can we expand active surveillance criteria to include biopsy Gleason 3+4 prostate cancer? A multi-institutional study of 2,323 patients"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:27435701",
+      "title": "Safety of selective nerve sparing in high risk prostate cancer during robot-assisted radical prostatectomy"
+    }
+  ]
+}

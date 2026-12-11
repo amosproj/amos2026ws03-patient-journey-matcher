@@ -58,7 +58,7 @@ DATABASE_URL=<new database> node scripts/benchmark-v1.mjs freeze
 
 `check` encodes the queries of the AI summary approach with the encoder at `SEMANTIC_URL`; a variant without an index in the database is named and left out, any other difference fails. From the full database `copy` names what it could not take: the graph index of the rest comes from `make index APPROACHES=graph`, which asks PubTator3, the embeddings of the rest from `make index-ai`.
 
-**Add an index.** The one run that adds the index of a new encoder or approach to the read-only snapshot allows writes in its own connection; the database stays read-only for every other. Then `check` shows the earlier lists unchanged. On the matcher VM `make index-ai` would start an encoder of its own on the processors, so the indexer there uses the encoder of the GPU VM. BGE-M3 was added this way on 2026-12-05:
+**Add an index.** A variant that only reorders the results of another, such as a reranker, needs none. The one run that adds the index of a new encoder or approach to the read-only snapshot allows writes in its own connection; the database stays read-only for every other. Then `check` shows the earlier lists unchanged. On the matcher VM `make index-ai` would start an encoder of its own on the processors, so the indexer there uses the encoder of the GPU VM. BGE-M3 was added this way on 2026-12-05:
 
 ```sh
 cd matcher/indexer

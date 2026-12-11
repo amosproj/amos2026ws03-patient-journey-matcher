@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:36549643",
+      "title": "Effect of semaglutide on fatty liver disease biomarkers in patients with diabetes and obesity"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:39223865",
+      "title": "Beneficial effect of oral semaglutide for type 2 diabetes mellitus in patients with metabolic dysfunction-associated steatotic liver disease: A prospective, multicentre, observational study"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:42273973",
+      "title": "Clinical evidence of semaglutide for metabolic dysfunction-associated steatotic liver disease (MASLD): An updated meta-analysis"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:39609879",
+      "title": "Similar weight loss with semaglutide regardless of diabetes and cardiometabolic risk parameters in individuals with metabolic dysfunction-associated steatotic liver disease: Post hoc analysis of three randomised controlled trials"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:38813830",
+      "title": "Role of lifestyle and glucagon-like peptide-1 receptor agonists for weight loss in obesity, type 2 diabetes and steatotic liver diseases"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:38782182",
+      "title": "Obesity and MASLD: Is weight loss the (only) key to treat metabolic liver disease?"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:40538007",
+      "title": "Mechanism of Semaglutide in MASLD Treatment: Where Is the Master Key?"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:42805503",
+      "title": "EASL-EASD-EASO guidance on the use of resmetirom and semaglutide as MASH-targeted therapy"
+    },
+    {
+      "rank": 9,
+      "source_id": "zenodo:24581467",
+      "title": "Pharmacological Approaches to Metabolic Dysfunction-Associated Steatotic Liver Disease (MASLD)"
+    },
+    {
+      "rank": 10,
+      "source_id": "zenodo:24431879",
+      "title": "Metabolic dysfunction-associated steatotic liver disease in internal medicine: fibrosis risk stratification, new drug therapy and a practical approach"
+    }
+  ]
+}

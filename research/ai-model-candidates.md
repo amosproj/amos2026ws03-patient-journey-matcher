@@ -1,6 +1,6 @@
 # Candidates for the AI summary approach
 
-A reranker and bigger encoders for the AI summary approach, tested on [benchmark v1](benchmark-dataset.md) once the GPU VM was there, on 2026-12-05. The result is not a change yet: the [open steps](#open-steps) are the task list of a follow-up issue. The variants without a model and BGE-M3 are in the [approach comparison](approach-comparison.md).
+A reranker and bigger encoders for the AI summary approach, tested on [benchmark v1](benchmark-dataset.md) once the GPU VM was there, on 2026-12-05. The reranker became `ai_summary_rerank` (#134), with the first 20 instead of 50 ([reranking the AI summary approach](ai-summary-reranking.md)); the bigger encoders are not a change. The variants without a model and BGE-M3 are in the [approach comparison](approach-comparison.md).
 
 ![nDCG@10 of today's AI summary approach and three candidates: with the 4B reranker 0.712, with the 8B reranker 0.711, with the 8B encoder 0.623, today 0.563. Each judge alone puts both rerankers ahead of today.](ai-model-candidates/figures/quality.svg)
 
@@ -90,21 +90,15 @@ The reranker comes on top of the encoder and the search, which take about 3 s pe
 ## Limitations
 
 - **Picked on `dev`.** Three candidates were picked from 14 on `dev`, and the variants with the encoder's 512 tokens were added after a first look at it. `holdout` confirms them and is now spent: a further change, such as fewer candidates, has no clean check left.
-- **No controlled pairs.** The reranker is not in the matcher yet, so the check that needs no LLM judges did not run.
+- **No controlled pairs.** The lists were made outside the matcher, so the check that needs no LLM judges did not run for them.
 - **LLM judges and LLM-based rerankers.** Both Qwen rerankers are built on a language model. A preference for such rerankers that all three LLM judges share would not show in the check per judge.
-- **Offline lists.** The lists were made outside the matcher. The control reproduces today's encoder, but the matcher's own reranker stage still has to give the same lists.
+- **Offline lists.** The lists were made outside the matcher. The control reproduces today's encoder; the matcher's reranker stage reorders the first 20, not 50 ([reranking the AI summary approach](ai-summary-reranking.md)).
 - **One reading,** see the [grading round](#grading-round).
 - **An earlier result.** In November a 0.6B reranker on a keyword or hybrid shortlist did not beat the encoder alone ([AI matching results](ai-matching-results/performance-report.md)). Here a bigger one reorders the encoder's own first 50.
 
 ## Open steps
 
-The task list of the follow-up issue:
-
-1. A reranker stage in the AI summary approach: Qwen3-Reranker-4B in the model service on the GPU VM, reordering the encoder's first 50 with the query the encoder reads.
-2. Acceptance: on the snapshot database, `pool` gives the lists of `ai_summary-qwen-rerank4b` in [`approach-comparison/runs/`](approach-comparison/runs/), allowing swaps at near-ties.
-3. The [controlled pairs](approach-comparison.md#controlled-pairs) with the reranker.
-4. The response time of `match_journey` with the reranker, on the full database of the matcher VM.
-5. A new check before any tuning, such as new journeys or a new split, as `holdout` is spent.
+The reranker stage is `ai_summary_rerank` (#134); the steps still open, the controlled pairs, the response time on the full database and a new check before any tuning, are in [reranking the AI summary approach](ai-summary-reranking.md#next-steps).
 
 ## Reproduce
 

@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:24014569",
+      "title": "Successful treatment of a mycophenolate mofetil-refractory proliferative lupus nephritis with Belimumab in a 19-year-old woman"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:29514612",
+      "title": "Belimumab and low-doses of mycophenolate mofetil as induction therapy of class IV lupus nephritis: case series and literature review"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:15803928",
+      "title": "Lupus nephritis: induction therapy"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:32220834",
+      "title": "2019 Update of the Joint European League Against Rheumatism and European Renal Association-European Dialysis and Transplant Association (EULAR/ERA-EDTA) recommendations for the management of lupus nephritis"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:31974366",
+      "title": "Lupus nephritis"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:11678448",
+      "title": "The safety and efficacy of MMF in lupus nephritis: a pilot study"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:15824513",
+      "title": "Mycophenolate mofetil for remission induction in severe lupus nephritis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:14999109",
+      "title": "Sequential therapies for proliferative lupus nephritis"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:36063165",
+      "title": "[Lupus nephritis]"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:30738732",
+      "title": "[Lupus nephritis]"
+    }
+  ]
+}

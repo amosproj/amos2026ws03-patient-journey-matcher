@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:31158077",
+      "title": "Effects of Initial Gleason Grade on Outcomes during Active Surveillance for Prostate Cancer"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:27574819",
+      "title": "Adverse Disease Features in Gleason Score 3 + 4 \"Favorable Intermediate-Risk\" Prostate Cancer: Implications for Active Surveillance"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:28753811",
+      "title": "Risk of Upgrading and Upstaging Among 10 000 Patients with Gleason 3+4 Favorable Intermediate-risk Prostate Cancer"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:25131660",
+      "title": "Can we expand active surveillance criteria to include biopsy Gleason 3+4 prostate cancer? A multi-institutional study of 2,323 patients"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:28893523",
+      "title": "[Therapeutic innovations in urology for localized prostate cancer]"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:27329565",
+      "title": "A Decade of Active Surveillance in the PRIAS Study: An Update and Evaluation of the Criteria Used to Recommend a Switch to Active Treatment"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:29679430",
+      "title": "Is magnetic resonance imaging-targeted biopsy a useful addition to systematic confirmatory biopsy in men on active surveillance for low-risk prostate cancer? A systematic review and meta-analysis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:31081983",
+      "title": "Targeted biopsy of the prostate: does this result in improvement in detection of high-grade cancer or the occurrence of the Will Rogers phenomenon?"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:32086498",
+      "title": "Considering the role of radical prostatectomy in 21st century prostate cancer care"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:24207135",
+      "title": "EAU guidelines on prostate cancer. part 1: screening, diagnosis, and local treatment with curative intent-update 2013"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:27130691",
+      "title": "Dupilumab efficacy and safety in adults with uncontrolled persistent asthma despite use of medium-to-high-dose inhaled corticosteroids plus a long-acting β2 agonist: a randomised double-blind placebo-controlled pivotal phase 2b dose-ranging trial"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:23688323",
+      "title": "Dupilumab in persistent asthma with elevated eosinophil levels"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:36028446",
+      "title": "Dupilumab Is Effective in Patients With Moderate-to-Severe Uncontrolled GINA-Defined Type 2 Asthma Irrespective of an Allergic Asthma Phenotype"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:31728838",
+      "title": "Dupilumab: A Review in Moderate to Severe Asthma"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:38619468",
+      "title": "Advancements in biologic therapy in eosinophilic asthma"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:35655942",
+      "title": "Dupilumab and tezepelumab in severe refractory asthma: new opportunities"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:32034960",
+      "title": "Efficacy and safety of treatment with biologicals (benralizumab, dupilumab, mepolizumab, omalizumab and reslizumab) for severe eosinophilic asthma. A systematic review for the EAACI Guidelines - recommendations on the use of biologicals in severe asthma"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:39209068",
+      "title": "Dupilumab Efficacy in Children With Type 2 Asthma Receiving High- to Medium-Dose Inhaled Corticosteroids (VOYAGE)"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:38583517",
+      "title": "Long-Term Effectiveness of Anti-IL-4R Therapy Following Suboptimal Response to Anti-IL-5/5R Therapy in Severe Eosinophilic Asthma"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:41412959",
+      "title": "A review of the safety of antibody therapy in severe eosinophilic asthma"
+    }
+  ]
+}
