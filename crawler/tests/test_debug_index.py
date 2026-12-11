@@ -316,6 +316,10 @@ def test_match_gives_the_rerank_screen_its_reranker(module, monkeypatch):
     # minutes without an NVIDIA GPU: the screen waits longer than an MCP client would
     assert popen.call_args.kwargs["env"]["RERANK_TIMEOUT_MS"] == "900000"
     assert popen.return_value.communicate.call_args.kwargs["timeout"] > matching.RERANK_TIMEOUT
+    ai = {**request, "algorithm": "ai_summary_rerank"}
+    matching.match({"request": ai, "reranker": "qwen-4b-q8", "technique": "qwen"})
+    assert popen.call_args.kwargs["env"]["RERANK_MODEL"] == "qwen-4b-q8"
+    assert popen.call_args.kwargs["env"]["SEMANTIC_MODEL"] == "qwen"
     for body in (
         {"request": request, "reranker": "other"},
         {"request": {**request, "algorithm": "keyword"}, "reranker": "qwen-4b"},

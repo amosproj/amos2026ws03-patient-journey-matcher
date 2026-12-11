@@ -45,7 +45,7 @@
       <div class="view-group" role="group" aria-labelledby="view-group-fusion">
         <span class="view-group-label" id="view-group-fusion">Fusion</span>
         <button type="button" data-screen="fusion" title="Graph and keyword fused into one ranking by rank fusion">Graph + keyword</button>
-        <button type="button" data-screen="rerank" title="The first 20 of graph + keyword reordered by a local reranker">Reranked</button>
+        <button type="button" data-screen="rerank" title="The first 20 of graph + keyword or of the AI approach reordered by a local reranker">Reranked</button>
       </div>
     </div>
     <div class="view-set" role="group" aria-label="Tools">
@@ -486,10 +486,18 @@
 <div class="layout" id="rerank-view" hidden>
   <aside class="side" id="rerank-controls">
     <div class="side-head">
-      <h2>Reranked <i class="info" tabindex="0" data-tip="The graph_keyword_rerank algorithm of match_journey: graph + keyword hands over its first 20 papers, a local reranker reads the journey with each paper's title, abstract and subjects, and the papers it scores highest come back. A score is the reranker's probability that the paper fits the journey.">i</i></h2>
+      <h2>Reranked <i class="info" tabindex="0" data-tip="The graph_keyword_rerank and ai_summary_rerank algorithms of match_journey: graph + keyword or the AI approach hands over its first 20 papers, a local reranker reads the journey with each paper's title, abstract and subjects, and the papers it scores highest come back. A score is the reranker's probability that the paper fits the journey.">i</i></h2>
     </div>
     <div class="side-head">
-      <h2>Journey <i class="info" tabindex="0" data-tip="A synthetic patient. One with a graph.json goes as its graph: the graph part reads its relationships, the keyword part the journey made from it.">i</i></h2>
+      <h2>Candidates <i class="info" tabindex="0" data-tip="Where the papers to rerank come from: graph + keyword (graph_keyword_rerank) or the AI approach (ai_summary_rerank), which needs the index of its encoder (Index › AI).">i</i></h2>
+    </div>
+    <div class="seg" id="rr-input" role="group" aria-label="Candidates">
+      <button type="button" data-value="graph_keyword_rerank" class="active" aria-pressed="true">Graph + keyword</button>
+      <button type="button" data-value="ai_summary_rerank" aria-pressed="false">AI</button>
+    </div>
+    <label class="field" id="rr-encoder-field" hidden><span>Encoder <i class="info" tabindex="0" data-tip="The encoder of the AI approach; each has an index of its own (Index › AI). A choice of this screen, not an argument of match_journey: the MCP server uses SEMANTIC_MODEL.">i</i></span><select id="rr-encoder"></select></label>
+    <div class="side-head">
+      <h2>Journey <i class="info" tabindex="0" data-tip="A synthetic patient. For graph + keyword, one with a graph.json goes as its graph: the graph part reads its relationships, the keyword part the journey made from it. The AI approach reads its timeline.json if it has one.">i</i></h2>
     </div>
     <select id="rr-journey" aria-label="Patient journey"></select>
     <label class="field"><span>Reranker <i class="info" tabindex="0" data-tip="A reranker of the model catalog. A choice of this screen, not an argument of match_journey: the MCP server uses RERANK_MODEL.">i</i></span><select id="rr-model"></select></label>
@@ -506,16 +514,16 @@
       <h3>Choose a journey and press Match</h3>
       <p>Nothing runs before that. Then:</p>
       <ol class="rr-empty-steps">
-        <li>Graph + keyword finds the first 20 papers for the journey.</li>
+        <li id="rr-empty-source">Graph + keyword finds the first 20 papers for the journey.</li>
         <li>The reranker scores each against the journey and reorders them.</li>
         <li>This screen shows what moved and what the history adds.</li>
       </ol>
       <div class="buttons"><button type="button" class="primary" id="rr-empty-run">Match</button></div>
     </div>
     <div class="rr-top" id="rr-top" hidden>
-      <section class="rr-chart" aria-label="How the reranker reordered graph + keyword">
+      <section class="rr-chart" aria-label="How the reranker reordered the candidates">
         <div class="rr-legend" id="rr-legend"></div>
-        <svg id="rr-slope" role="group" aria-label="How the reranker reordered graph + keyword"></svg>
+        <svg id="rr-slope" role="group" aria-label="How the reranker reordered the candidates"></svg>
       </section>
       <section class="rr-why" id="rr-why" aria-live="polite" hidden></section>
     </div>

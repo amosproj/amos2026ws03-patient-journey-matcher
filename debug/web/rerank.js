@@ -1,6 +1,21 @@
 "use strict";
-// ── Fusion › Reranked: how the reranker reordered graph + keyword, and what the history adds ──
-const rr = { meta: null, result: null, ticket: 0, selected: null, why: null, rows: [], limit: 10, encoder: null, failure: null, run: null };
+// ── Fusion › Reranked: how the reranker reordered graph + keyword or the AI approach, and what the history adds ──
+const rr = { meta: null, result: null, ticket: 0, selected: null, why: null, rows: [], limit: 10, encoder: null, failure: null, run: null, input: "graph_keyword_rerank" };
+// The sources of the candidates: algorithm and the columns next to the rank.
+const RR_INPUTS = {
+  graph_keyword_rerank: {
+    title: "Graph + keyword", name: "graph + keyword",
+    parts: [
+      { head: "Graph", tip: "The rank the graph matcher gave the paper; –: not among its best 30", figure: "graph rank", value: (row) => row.ranks.graph ?? "–" },
+      { head: "Keyword", tip: "The rank the keyword matcher gave the paper; –: not among its best 30", figure: "keyword rank", value: (row) => row.ranks.keyword ?? "–" },
+    ],
+  },
+  ai_summary_rerank: {
+    title: "The AI approach", name: "the AI approach",
+    parts: [{ head: "Similarity", tip: "The cosine similarity of the journey and the paper in the encoder's index", figure: "similarity", value: (row) => row.similarity?.toFixed(3) ?? "–" }],
+  },
+};
+const rrSource = () => RR_INPUTS[rr.input];
 const rrStep = (name) => rr.result?.steps?.find((entry) => entry.step === name)?.data;
 // The trace of a reranked list; a failed reranker traces why instead.
 const rrReranked = () => { const trace = rrStep("rerank"); return trace?.candidates ? trace : null; };
@@ -27,6 +42,8 @@ async function rrShow() {
       .map((id) => h("option", { value: id }, id === "demo" ? "demo-1 (timeline example)" : id)));
     $("#rr-model").replaceChildren(...(rr.meta.rerankers || []).map((name) => h("option", { value: name }, name)));
     if (rr.meta.reranker) $("#rr-model").value = rr.meta.reranker;
+    $("#rr-encoder").replaceChildren(...aiEncoders().map((encoder) => h("option", { value: encoder.name }, encoder.label)));
+    $("#rr-encoder").value = (aiEncoders().find((encoder) => encoder.default) ?? aiEncoders()[0])?.name ?? "";
     if (rr.meta.missing) $("#rr-error").textContent = rr.meta.missing;
     rrRender();
   } catch (error) {
@@ -142,10 +159,14 @@ async function rrPoll(run) {
 // The phase: the encoder's first request after the baseline is the match, later ones test passes.
 function rrTrack(run, state) {
   const work = state.work, now = performance.now();
-  const ours = work?.task === "rerank" && work.model === run.model && (run.baseline == null || work.number > run.baseline);
+  const after = run.baseline == null || work?.number > run.baseline;
+  const ours = work?.task === "rerank" && work.model === run.model && after;
+  // the AI approach encodes the journey first, in the same encoder: one text, where an index batch has many
+  const encoding = work?.task === "encode" && work.total === 1 && run.input === "ai_summary_rerank" && run.main == null && after;
   let phase;
   if (state.status !== "running") phase = "stopped";
   else if (!run.reports) phase = "unknown";
+  else if (encoding) phase = "search";
   else if (work && !ours) { phase = "wait"; run.other = work; }
   else if (work) {
     run.main ??= work.number;
@@ -173,13 +194,13 @@ function rrTrack(run, state) {
 }
 
 function rrPhaseText(run) {
-  const model = run.model || "The reranker", device = rrDevice(run.device);
+  const model = run.model || "The reranker", device = rrDevice(run.device), source = RR_INPUTS[run.input];
   const pass = Math.min(run.variants.length, (run.pass || run.passes) || 1);
   switch (run.phase) {
     case "stopped": return ["The encoder does not answer", "It stopped or is restarting: the match goes on without the reranker if it does not come back."];
     case "unknown": return ["Matching and reranking", "This encoder reports no progress: it started before this version. Restart make debug-ai to see each step."];
     case "wait": return ["Waiting for the encoder", `It finishes an earlier request first${run.other?.task === "rerank" ? ` (${run.other.done} of ${run.other.total} papers)` : ""}: it works on one at a time.`];
-    case "search": return ["Getting the candidates from graph + keyword", "Their first 20 papers go to the reranker."];
+    case "search": return [`Getting the candidates from ${source.name}`, "Their first 20 papers go to the reranker."];
     case "load": return ["Loading the reranker", `${model} goes from the disk into the memory of ${device}: once after the encoder starts, or after it ran another model.`];
     case "rerank": return [`Reranking: ${run.done} of ${run.total} papers done`, `${model} on ${device}.`];
     case "variants": return [`Scoring the paper without its history: ${pass} of ${run.variants.length}`, `Same focus event, without ${run.variants[pass - 1]?.label ?? "part of the history"}.`];
@@ -190,9 +211,9 @@ function rrPhaseText(run) {
 const RR_ORDER = ["search", "load", "rerank", "variants", "finish"];
 function rrSteps(run, now) {
   const at = (phase) => ({ wait: run.main == null ? "rerank" : run.done < run.total ? "rerank" : "variants", stopped: "rerank", unknown: "rerank" })[phase] ?? phase;
-  const current = run.phase === "end" ? RR_ORDER.length : RR_ORDER.indexOf(at(run.phase));
+  const current = run.phase === "end" ? RR_ORDER.length : RR_ORDER.indexOf(at(run.phase)), source = RR_INPUTS[run.input];
   const steps = [
-    ["search", "Get the candidates from graph + keyword"],
+    ["search", `Get the candidates from ${source.name}`],
     run.loads && ["load", "Load the reranker into memory"],
     ["rerank", `Rerank ${run.total ?? 20} papers`, run.total ? `${run.done} of ${run.total}` : ""],
     run.kind === "test" && run.variants.length && ["variants", `Score the paper without the whole history${run.variants.length > 1 ? `, then without each of the ${run.variants.length - 1} events the reranker read` : ""}`, `${run.passes} of ${run.variants.length}`],
@@ -248,8 +269,10 @@ async function rrRun(explainDocument) {
   const id = $("#rr-journey").value;
   if (!id || !rr.meta) return;
   const ticket = ++rr.ticket;
-  const kind = rr.meta.graphs.includes(id) ? "graph" : "journey";
-  const run = { ticket, id: crypto.randomUUID(), abort: new AbortController(), kind: explainDocument ? "test" : "match", model: $("#rr-model").value, variants: explainDocument ? rrVariants() : [] };
+  const ai = rr.input === "ai_summary_rerank";
+  // as on the Matcher screen: the AI approach reads the timeline, graph + keyword the graph
+  const kind = rr.meta.graphs.includes(id) && !(ai && rr.meta.journeys.includes(id)) ? "graph" : "journey";
+  const run = { ticket, id: crypto.randomUUID(), abort: new AbortController(), kind: explainDocument ? "test" : "match", input: rr.input, model: $("#rr-model").value, variants: explainDocument ? rrVariants() : [] };
   $("#rr-error").textContent = "";
   rr.failure = null;
   rrRenderNotice();
@@ -260,9 +283,9 @@ async function rrRun(explainDocument) {
     if (ticket !== rr.ticket) return; // another journey was chosen meanwhile
     if (explainDocument) run.variants = rrVariants(patient);
     // no summaries: this screen shows none, and Gemma would take minutes
-    const request = { [kind]: patient, algorithm: "graph_keyword_rerank", limit: 10, summaries: false };
+    const request = { [kind]: patient, algorithm: run.input, limit: 10, summaries: false };
     if (explainDocument) request.explain_document = explainDocument;
-    const body = { request, via: "direct", reranker: run.model || undefined, run: run.id };
+    const body = { request, via: "direct", reranker: run.model || undefined, technique: (ai && $("#rr-encoder").value) || undefined, run: run.id };
     const result = await api("/api/match", { method: "POST", body: JSON.stringify(body), signal: run.abort.signal });
     if (ticket !== rr.ticket) return;
     await rrProgressDone(run);
@@ -280,16 +303,17 @@ async function rrRun(explainDocument) {
   }
 }
 
-// The candidates in the reranked order, or graph + keyword's when the reranker failed.
+// The candidates in the reranked order, or their source's when the reranker failed.
 function rrRows() {
   const answer = rr.result?.answer, rerank = rrReranked();
   const ranks = new Map((rrStep("fusion")?.fused || []).map((hit) => [hit.documentId, hit.ranks]));
+  const similarity = new Map((rrStep("semantic_hits") || []).map((hit) => [hit.documentId, hit.similarity]));
   const results = new Map((answer?.results || []).map((hit) => [hit.source_id, hit]));
   rr.limit = rerank?.limit ?? 10;
   const rows = rerank
     ? rerank.candidates.map((candidate, index) => ({ id: candidate.documentId, after: index + 1, before: candidate.before, score: candidate.score, title: candidate.title, text: candidate.text }))
     : (answer?.results || []).map((hit) => ({ id: hit.source_id, after: hit.rank, before: hit.rank, score: null, title: hit.title }));
-  for (const row of rows) Object.assign(row, { ranks: ranks.get(row.id) || {}, result: results.get(row.id) });
+  for (const row of rows) Object.assign(row, { ranks: ranks.get(row.id) || {}, similarity: similarity.get(row.id), result: results.get(row.id) });
   return rows;
 }
 
@@ -336,7 +360,7 @@ function rrSlowFix() {
 
 function rrNoticeContent() {
   const answer = rr.result?.answer, failure = rrStep("rerank")?.error;
-  const list = " keeps the order of graph + keyword: no paper was scored or moved.";
+  const list = ` keeps the order of ${rrSource().name}: no paper was scored or moved.`;
   if (rr.failure) {
     return { tone: "bad", title: "The match failed", what: rr.failure, list: rr.result ? " is still that of the previous match." : null,
       fix: /did not answer within/.test(rr.failure) ? rrSlowFix() : null };
@@ -437,20 +461,20 @@ function rrRenderSlope(rows, limit) {
   });
   const cut = RR_TOP + limit * RR_ROW;
   svg.replaceChildren(
-    sv("text", { class: "head", x: 30, y: 13 }, "Graph + keyword"),
+    sv("text", { class: "head", x: 30, y: 13 }, rrSource().title),
     sv("text", { class: "head", x: x1 + 18, y: 13 }, "Reranked, with the reranker's score"),
     sv("line", { class: "cut", x1: 0, y1: cut, x2: width, y2: cut }),
     ...items);
 }
 
 function rrRenderTable(rows, limit, reranked) {
+  const source = rrSource();
   const head = [
     h("th", { class: "num" }, "#"),
-    reranked && h("th", { title: "How far the reranker moved the paper from its rank in graph + keyword" }, "Move"),
+    reranked && h("th", { title: `How far the reranker moved the paper from its rank in ${source.name}` }, "Move"),
     reranked && h("th", { title: "The reranker's probability that the paper fits the journey; the list is in its order" }, "Reranker score"),
-    h("th", { class: "num", title: "The rank graph + keyword gave the paper, before reranking" }, "Before"),
-    h("th", { class: "num", title: "The rank the graph matcher gave the paper; –: not among its best 30" }, "Graph"),
-    h("th", { class: "num", title: "The rank the keyword matcher gave the paper; –: not among its best 30" }, "Keyword"),
+    h("th", { class: "num", title: `The rank ${source.name} gave the paper, before reranking` }, "Before"),
+    ...source.parts.map((part) => h("th", { class: "num", title: part.tip }, part.head)),
     h("th", {}, "Source"), h("th", {}, "Title"), h("th", {}, "Why it matches"),
   ].filter(Boolean);
   $("#rr-head").replaceChildren(...head);
@@ -474,8 +498,7 @@ function rrTableRow(row, limit, reranked) {
     reranked && h("td", { class: "rr-move" }, h("span", { class: `rr-key ${rrMove(row, limit)}`, "aria-hidden": "true" }), shift > 0 ? `▲ ${shift}` : shift < 0 ? `▼ ${-shift}` : "–"),
     reranked && h("td", { class: "rank-numbers" }, h("span", { class: "meter" }, h("i", { style: `width:${100 * row.score}%` })), ` ${row.score.toFixed(2)}`),
     h("td", { class: "num" }, row.before),
-    h("td", { class: "num" }, row.ranks.graph ?? "–"),
-    h("td", { class: "num" }, row.ranks.keyword ?? "–"),
+    ...rrSource().parts.map((part) => h("td", { class: "num" }, part.value(row))),
     h("td", {}, sourcePill(hit?.source || row.id.split(":")[0])),
     h("td", { class: "title" }, h("a", { href: hit?.url || urlFor(row.id), target: "_blank", rel: "noopener", onclick: (event) => event.stopPropagation() }, row.title || row.id),
       h("div", { class: "muted", style: "font-size:12px" }, [typeLabel(hit?.content_type), hit?.published_date, row.id].filter(Boolean).join(", "))),
@@ -496,7 +519,8 @@ function rrHover(id, event) {
   for (const tr of $("#rr-results").querySelectorAll("tr[data-id]")) tr.classList.toggle("hover", tr.dataset.id === id);
   const tip = $("#tip"), row = rr.rows.find((candidate) => candidate.id === id);
   if (!row || !event || row.score == null) { tip.style.display = "none"; return; }
-  tip.textContent = `${row.score.toFixed(2)} reranker score\n#${row.before} in graph + keyword, #${row.after} reranked\nGraph #${row.ranks.graph ?? "–"}, keyword #${row.ranks.keyword ?? "–"}\n${row.title || row.id}`;
+  const source = rrSource(), parts = source.parts.map((part) => `${part.figure} ${part.value(row)}`).join(", ");
+  tip.textContent = `${row.score.toFixed(2)} reranker score\n#${row.before} in ${source.name}, #${row.after} reranked\n${parts}\n${row.title || row.id}`;
   tip.style.display = "block";
   const box = event.type === "focus" ? event.currentTarget.getBoundingClientRect() : null;
   const x = box ? box.left + box.width / 2 : event.clientX, y = box ? box.bottom : event.clientY;
@@ -518,8 +542,7 @@ function rrRenderWhy(rows, rerank) {
       h("div", { class: "rr-figures" },
         figure(row.score.toFixed(2), "reranker score"),
         figure(`${row.before} → ${row.after}`, "rank before → after"),
-        figure(row.ranks.graph ?? "–", "graph rank"),
-        figure(row.ranks.keyword ?? "–", "keyword rank"))),
+        ...rrSource().parts.map((part) => figure(part.value(row), part.figure)))),
     h("div", { class: "rr-why-body" },
       rrWhyTest(row, why, history),
       h("div", { class: "rr-read" },
@@ -567,4 +590,31 @@ window.addEventListener("resize", () => {
 $("#rerank-view").append($("#rr-progress"));
 $("#rr-run").addEventListener("click", () => rrRun());
 $("#rr-empty-run").addEventListener("click", () => rrRun());
-$("#rr-journey").addEventListener("change", () => { if (rr.run) rrEnd(rr.run); rr.ticket++; rr.result = null; rr.why = null; rr.failure = null; rrBusy(false); rrRender(); });
+// Another journey, source or encoder: the results go, and a running match stops.
+function rrReset() {
+  if (rr.run) rrEnd(rr.run);
+  rr.ticket++;
+  rr.result = null; rr.why = null; rr.failure = null;
+  rrBusy(false);
+  rrRender();
+}
+
+// The source of the candidates, and the encoder only the AI approach needs.
+function rrRenderInput() {
+  for (const button of document.querySelectorAll("#rr-input button")) {
+    button.classList.toggle("active", button.dataset.value === rr.input);
+    button.setAttribute("aria-pressed", String(button.dataset.value === rr.input));
+  }
+  $("#rr-encoder-field").hidden = rr.input !== "ai_summary_rerank";
+  $("#rr-empty-source").textContent = `${rrSource().title} finds the first 20 papers for the journey.`;
+}
+
+$("#rr-journey").addEventListener("change", rrReset);
+$("#rr-encoder").addEventListener("change", rrReset);
+$("#rr-input").addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button || button.dataset.value === rr.input) return;
+  rr.input = button.dataset.value;
+  rrRenderInput();
+  rrReset();
+});
