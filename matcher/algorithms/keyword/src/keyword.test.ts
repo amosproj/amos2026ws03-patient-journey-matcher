@@ -598,6 +598,43 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
     ]);
   });
 
+  test("gives older health problems and medicines places of their own when tuned (#132)", async () => {
+    await insert("pubmed:1", "Olaparib");
+    await indexMetadata(pool);
+    const steps = new Map<string, unknown>();
+    const context = (tuning?: Record<string, number>) =>
+      createKeywordMatcher(pool)
+        .match(
+          {
+            focus: event("Olaparib"),
+            // Oldest first, as the journey lists them.
+            context: [
+              event("Bisoprolol"),
+              event("PSA"),
+              event("PSA unter Docetaxel"),
+              event("Kein Hinweis auf Glomerulonephritis"),
+            ],
+          },
+          { limit: 10, tuning, trace: (step, data) => steps.set(step, data) },
+        )
+        .then(() => (steps.get("terms") as { context: string[] }).context);
+
+    // Off by default: PSA is in two events, docetaxel in a newer one than bisoprolol.
+    expect(await context()).toEqual(["psa", "docetaxel", "bisoprolol"]);
+    expect(await context({ contextTerms: 2 })).toEqual(["psa", "docetaxel"]);
+    // The medicines first; the other places refill. A negated finding gets none.
+    expect(await context({ contextTerms: 2, conditionTerms: 1 })).toEqual([
+      "docetaxel",
+      "psa",
+      "bisoprolol",
+    ]);
+    expect(await context({ contextTerms: 1, conditionTerms: 5 })).toEqual([
+      "docetaxel",
+      "bisoprolol",
+      "psa",
+    ]);
+  });
+
   test("counts generic terms once, for the focus only, and not as a hit", async () => {
     await insert("pubmed:1", "Olaparib in prostate cancer");
     await insert("pubmed:2", "Rising costs: follow up after heart surgery");

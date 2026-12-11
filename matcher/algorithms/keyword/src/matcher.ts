@@ -13,7 +13,7 @@ import {
   metadataDistance,
 } from "./evidence.ts";
 import { eventTermPairs, measureProximity } from "./proximity.ts";
-import { eventTerms, eventWords, isGeneric } from "./terms.ts";
+import { conditionTerm, eventTerms, eventWords, isGeneric } from "./terms.ts";
 
 // ranking constants; `tuning` sets others within min..max (debug UI)
 const SETTINGS = {
@@ -23,6 +23,8 @@ const SETTINGS = {
   focusWeight: { value: 12, min: 1, max: 20, whole: true },
   // weightiest first; none ranked worse, 20 no better (#58)
   contextTerms: { value: 10, min: 0, max: 100, whole: true },
+  // older health problems and medicines, before and besides those; off until measured (#132)
+  conditionTerms: { value: 0, min: 0, max: 20, whole: true },
   // half or twice the weight ranked as well (#58)
   fullTextWeight: { value: 1, min: 0, max: 10, whole: false },
   // per index: scoring a full text outside the BM25 index scan costs milliseconds
@@ -80,14 +82,22 @@ export function createKeywordMatcher(db: Queryable): Matcher {
         proximityWeight,
         proximityWindow,
         contextTerms: contextLimit,
+        conditionTerms: conditionLimit,
       } = settings(tuning, trace);
       const focusTerms = eventTerms(focus).filter((term) => !isGeneric(term));
       // generic terms: once, focus only ("initial", "follow up")
       const genericTerms = eventTerms(focus).filter(isGeneric);
-      const contextTerms = weightiestTerms(context, focusTerms).slice(
+      const older = weightiestTerms(context, focusTerms);
+      const conditions = conditionTerms(older, focusTerms).slice(
         0,
-        contextLimit,
+        conditionLimit,
       );
+      const contextTerms = [
+        ...conditions,
+        ...older
+          .filter((term) => !conditions.includes(conditionTerm(term) ?? term))
+          .slice(0, contextLimit),
+      ];
       const terms = [...focusTerms, ...genericTerms, ...contextTerms];
       const query = {
         focus: focusTerms,
@@ -278,6 +288,15 @@ function weightiestTerms(
   }
   // stable sort: ties keep the order of the newest events
   return [...events].sort((a, b) => b[1] - a[1]).map(([term]) => term);
+}
+
+/** The health problems and medicines among the older terms, in their order, each once and not of the focus. */
+function conditionTerms(
+  older: readonly string[],
+  focusTerms: readonly string[],
+): string[] {
+  const terms = older.flatMap((term) => conditionTerm(term) ?? []);
+  return [...new Set(terms)].filter((term) => !focusTerms.includes(term));
 }
 
 /** The constants with `tuning` applied; traced, and refused when out of range. */
