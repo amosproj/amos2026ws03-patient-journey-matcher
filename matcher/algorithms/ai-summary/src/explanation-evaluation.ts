@@ -1,7 +1,7 @@
 import { performance } from "node:perf_hooks";
 import type { JourneyEvent, JourneyState } from "@matcher/core";
 import type { Queryable } from "@matcher/db";
-import { createEncoder, type Model, queryText } from "./encoder.ts";
+import { createEncoder, type Model, queryText } from "@matcher/models";
 import {
   cosine,
   embeddingBatch,

@@ -2,7 +2,7 @@
 // ── Index › AI: the index of each model of the AI approach ──
 const ai = { data: null, loading: false, encoder: null, encoderError: null };
 const aiTechnique = () => $("#ai-technique").value;
-// The models of the catalog (matcher/algorithms/ai-summary/models.json), from /api/meta.
+// The models of the catalog (matcher/models/models.json), from /api/meta.
 const aiEncoders = () => state.meta?.encoders ?? [];
 const aiName = (model) => aiEncoders().find((encoder) => encoder.name === model)?.label ?? model;
 

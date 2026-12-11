@@ -6,6 +6,7 @@ packages:
   - evaluation
   - indexer
   - mcp-server
+  - models
   - terminology
   - transcriber
   - algorithms/*

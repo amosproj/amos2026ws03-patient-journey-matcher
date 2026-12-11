@@ -17,7 +17,7 @@ import common
 from common import LOCAL, ROOT, describe_error
 
 CATALOGS = json.loads(
-    (ROOT / "matcher/algorithms/ai-summary/models.json").read_text(encoding="utf-8")
+    (ROOT / "matcher/models/models.json").read_text(encoding="utf-8")
 )
 CATALOG = CATALOGS["encoders"]
 """The models of the AI approach, as the matcher and the encoder read them."""

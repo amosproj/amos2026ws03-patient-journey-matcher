@@ -8,7 +8,7 @@ import {
   eventText,
   type Model,
   queryText,
-} from "./encoder.ts";
+} from "@matcher/models";
 import {
   cosine,
   embeddingBatch,

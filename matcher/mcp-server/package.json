@@ -11,6 +11,7 @@
     "@matcher/core": "workspace:*",
     "@matcher/db": "workspace:*",
     "@matcher/download": "workspace:*",
+    "@matcher/models": "workspace:*",
     "@modelcontextprotocol/node": "^2.1.2",
     "@modelcontextprotocol/server": "^2.4.0",
     "zod": "^4.6.7"

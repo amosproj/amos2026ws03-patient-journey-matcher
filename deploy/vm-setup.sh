@@ -68,7 +68,7 @@ if grep -qs '^Host gpu$' "/home/$APP_USER/.ssh/config"; then gpu=yes; fi
 # A SEMANTIC_MODEL in .env wins over this line.
 semantic=""
 if [ -n "$gpu" ]; then
-  encoders=$(as_app node -p "require('$APP_DIR/matcher/algorithms/ai-summary/models.json').encoders.default.join(',')")
+  encoders=$(as_app node -p "require('$APP_DIR/matcher/models/models.json').encoders.default.join(',')")
   semantic="Environment=SEMANTIC_MODEL=${encoders%%,*} SEMANTIC_MODELS=$encoders"
 fi
 

@@ -1,10 +1,10 @@
 import {
   createSemanticExplanation,
-  parseModel,
   type SemanticProgress,
 } from "@matcher/ai-summary";
 import type { JourneyEvent } from "@matcher/core";
 import type { Queryable } from "@matcher/db";
+import { parseModel } from "@matcher/models";
 import { z } from "zod";
 import { matchJourneyInputSchema } from "./contract.ts";
 import { journeyState } from "./journey.ts";

@@ -1,5 +1,5 @@
+import type { Encoder } from "@matcher/models";
 import { expect, test, vi } from "vitest";
-import type { Encoder } from "./encoder.ts";
 import {
   embeddingBatch,
   exactShapley,
