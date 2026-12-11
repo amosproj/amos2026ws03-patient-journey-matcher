@@ -39,11 +39,13 @@ test("gives the matchers without an encoder once and what each encoder adds once
     { name: "ai_summary-bge", algorithm: "ai_summary", set: 2 },
     { name: "keyword-proximity", algorithm: "keyword", set: 3 },
     { name: "keyword-conditions", algorithm: "keyword", set: 4 },
+    { name: "keyword-conditions-x3", algorithm: "keyword", set: 5 },
   ]);
   expect(sets.map((set) => set.map(({ name }) => name))).toEqual([
     ["keyword", "graph", "graph_keyword"],
     ["keyword", "graph", "ai_summary", "graph_keyword"],
     ["keyword", "graph", "ai_summary", "graph_keyword"],
+    ["keyword"],
     ["keyword"],
     ["keyword"],
   ]);
