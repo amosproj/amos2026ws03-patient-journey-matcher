@@ -1,6 +1,6 @@
 # Software architecture
 
-The Patient Journey Matcher is an MCP server. A client sends a patient journey (dated events such as diagnoses and operations) and gets back papers, preprints, videos and podcast episodes that fit the latest event. Data is collected and indexed in nightly batch jobs; a query searches the prepared index.
+The Patient Journey Matcher is an MCP server (Model Context Protocol) for the AIlixir app. A client sends a patient journey (dated events such as diagnoses and operations) and gets back papers, preprints, videos and podcast episodes that fit the latest event. Data is collected and indexed in nightly batch jobs; a query searches the prepared index.
 
 Contents: [1 Runtime components](#1-runtime-components) · [2 Code components](#2-code-components) · [3 Technology stack](#3-technology-stack) · [4 Explanation of the diagrams and choices](#4-explanation-of-the-diagrams-and-choices). The sprint 2 version of this page is frozen in [`Deliverables/sprint-02/software-architecture.pdf`](../../Deliverables/sprint-02/software-architecture.pdf).
 
@@ -11,7 +11,7 @@ Notation: UML component diagram; `{…}` says how and when a component runs, a l
 
 ![Runtime components](architecture/runtime-view.svg)
 
-`match_journey` takes the patient as a journey, a list of dated events, or as a patient graph, as the SS26 pipeline of the AIlixir app builds it with Graphiti. All fields: [MCP interface](../user/mcp-interface.md).
+`match_journey` takes the patient as a journey, a list of dated events, or as a patient graph, as the SS26 pipeline of the AIlixir app builds it with Graphiti (SS26: the AMOS project for AIlixir in the summer semester 2026). From a graph, the server derives one event per day for every matcher and keeps the graph for the relations that the graph matcher compares. All fields: [MCP interface](../user/mcp-interface.md).
 
 ## 2 Code components
 
@@ -56,8 +56,8 @@ Only what the code uses today. Versions are pinned in `crawler/uv.lock`, `matche
 
 1. **Crawl.** Every night one crawler job per data source runs the queries of the [topic files](../../crawler/README.md#topic-files) and upserts metadata and links into `documents`; full texts are never stored.
 2. **Index.** After the crawls, the indexer job reads the new and changed documents, downloads their full texts into memory and runs the indexer of each approach.
-3. **Transcribe.** The transcription job turns podcast audio without a transcript into text for the indexes.
-4. **Match.** A client calls `match_journey` and names an approach or a combination with `algorithm`; the latest event is the focus, older events are context. Where summaries are switched on, a model service shortens long abstracts.
+3. **Transcribe.** The transcription job turns podcast audio without a transcript into text for the indexes. It runs offline with Whisper, on idle processor time or on the GPU VM, and the indexer never waits for it.
+4. **Match.** A client calls `match_journey` and names an approach or a combination with `algorithm`; the latest event is the focus, older events are context. Where summaries are switched on, a model service writes a summary for each result whose abstract is long or missing; the database keeps it for later requests.
 5. **Fetch.** `get_source` returns the links to a source's files at its origin; the client downloads them itself.
 6. **Classify.** A nightly job stores the disease classes of each document; the matcher does not use them yet.
 
@@ -69,7 +69,7 @@ Only what the code uses today. Versions are pinned in `crawler/uv.lock`, `matche
 | `graph_keyword` | Graph and keyword, merged by rank fusion | both indexes |
 | `graph_keyword_rerank`, `ai_summary_rerank` | The first 20 of `graph_keyword` or of `ai_summary`, reordered by the reranker | also the reranker |
 
-Without `algorithm` the server answers with keyword. The [debug UI](../../debug/README.md) (`make debug`) shows each step with real data.
+Without `algorithm` the server answers with keyword. The [debug UI](../../debug/README.md) (`make debug`) shows each step with real data. On the servers, one VM runs PostgreSQL and the crawlers in Docker, and the jobs and the MCP server as systemd services; a second VM with a GPU runs the model services ([deployment](../build-deploy/deployment.md)).
 
 ### Code view
 
@@ -77,14 +77,15 @@ Without `algorithm` the server answers with keyword. The [debug UI](../../debug/
 - Approaches are plug-ins: each package in `algorithms/` implements the `Approach` interface of `core`, and the programs know them only through the list in `approaches` ([adding an approach](../../matcher/algorithms/README.md)).
 - The combinations have no package of their own: `createFusions` in `approaches` makes them from the matchers of the approaches, with `createFusedMatcher` of `core` for the rank fusion and `createRerankedMatcher`, a wrapper around any matcher, for the reranking.
 - `models` holds the clients of the model services and the model catalog. The encoder serves `ai_summary`, the reranker the wrapper, and the summary generator the MCP server, for the results of every algorithm.
+- `evaluation` imports no other package: it scores saved `match_journey` results against relevance judgments ([matching evaluation](../../research/matching-evaluation.md)).
 - Not drawn: further commands of the crawler such as `harvest` and `classify`, the Python scripts of the local models in `scripts/`, and the helper tool [`tools/patient-graph/`](../../tools/patient-graph/README.md). What each package holds: [crawler](../../crawler/README.md), [matcher](../../matcher/README.md#packages).
 
 ### Choices
 
 - **Python crawler, TypeScript matcher.** Required by the project description; the `documents` table is the interface between the two.
 - **Own crawler on Crawlee instead of the JValue crawler.** Our sources are search APIs that return single records; JValue walks file trees ([crawler evaluation](../../Deliverables/sprint-02/crawler-evaluation.md)).
-- **Metadata only.** Storing full texts is expensive and often not allowed by their licences, so indexes hold derived data and clients fetch the originals themselves.
-- **One PostgreSQL server** for documents and indexes: one service to run and back up.
+- **Metadata only.** Storing full texts is expensive and often not allowed by their licences, so indexes hold derived data and clients fetch the originals themselves. A transcript of podcast audio is kept only until every index has read it.
+- **One PostgreSQL server** for documents and indexes, with BM25 ranking from pg_textsearch and vectors in pgvector: one service to run and back up.
 - **Three approaches, one answer.** How the server found its matches does not matter to a client; which way ranks best is an internal question that `evaluation` answers on the benchmark.
 - **Combinations of the approaches.** The fusion and the reranked variants reuse the three indexes, so trying one costs no new index. On the benchmark the reranker improves both lists it reorders, and reranked `ai_summary` ranks best so far (preliminary until its run on the VMs); the term proximity bonus of keyword showed no gain beyond chance and stays off ([approach comparison](../../research/approach-comparison-summary.md), [reranked AI summary](../../research/ai-summary-reranking.md)). The reranked variants are planned as the server's own choice; today it is keyword, which needs only the database.
 - **No copyleft licences in the product** (course rule), for example asyncpg instead of psycopg (LGPL).
