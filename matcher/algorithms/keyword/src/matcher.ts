@@ -31,6 +31,8 @@ const SETTINGS = {
   contextTerms: { value: 10, min: 0, max: 100, whole: true },
   // older health problems and medicines, before and besides those; off until measured (#132)
   conditionTerms: { value: 0, min: 0, max: 20, whole: true },
+  // how often each of them counts, as focusWeight for the focus (#132)
+  conditionWeight: { value: 1, min: 1, max: 20, whole: true },
   // half or twice the weight ranked as well (#58)
   fullTextWeight: { value: 1, min: 0, max: 10, whole: false },
   // per index: scoring a full text outside the BM25 index scan costs milliseconds
@@ -89,6 +91,7 @@ export function createKeywordMatcher(db: Queryable): Matcher {
         proximityWindow,
         contextTerms: contextLimit,
         conditionTerms: conditionLimit,
+        conditionWeight,
       } = settings(tuning, trace);
       const focusTerms = eventTerms(focus).filter((term) => !isGeneric(term));
       // generic terms: once, focus only ("initial", "follow up")
@@ -110,6 +113,7 @@ export function createKeywordMatcher(db: Queryable): Matcher {
         generic: genericTerms,
         context: contextTerms,
         focusWeight,
+        ...(conditions.length > 0 && { conditions, conditionWeight }),
       };
       const text = keywordQueryTerms(query).join(" ");
       trace?.("terms", {

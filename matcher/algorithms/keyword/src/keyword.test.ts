@@ -636,6 +636,46 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
     ]);
   });
 
+  test("counts the older health problems and medicines conditionWeight times (#132)", async () => {
+    await insert("pubmed:1", "Olaparib");
+    await indexMetadata(pool);
+    const steps = new Map<string, unknown>();
+    const state = {
+      focus: event("Olaparib"),
+      context: [
+        event("Bisoprolol"),
+        event("PSA"),
+        event("PSA unter Docetaxel"),
+      ],
+    };
+    const terms = async (tuning: Record<string, number>) => {
+      await createKeywordMatcher(pool).match(state, {
+        limit: 10,
+        tuning,
+        trace: (step, data) => steps.set(step, data),
+      });
+      return steps.get("terms");
+    };
+
+    expect(
+      await terms({
+        focusWeight: 1,
+        contextTerms: 2,
+        conditionTerms: 1,
+        conditionWeight: 3,
+      }),
+    ).toMatchObject({
+      context: ["docetaxel", "psa", "bisoprolol"],
+      conditions: ["docetaxel"],
+      conditionWeight: 3,
+      query: "olaparib docetaxel psa bisoprolol docetaxel docetaxel",
+    });
+    // without extra places the weight changes nothing
+    expect(await terms({ focusWeight: 1, conditionWeight: 3 })).toEqual(
+      expect.not.objectContaining({ conditions: expect.anything() }),
+    );
+  });
+
   test("keeps older health problems and medicines when tuned, coded diagnoses first (#132)", async () => {
     // Rivaroxaban and metformin lowered after kidney function dropped (benchmark point e10).
     const { events } = JSON.parse(
