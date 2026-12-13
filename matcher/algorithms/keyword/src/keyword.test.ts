@@ -107,6 +107,48 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
     };
   }
 
+  test.each([
+    ["Mammakarzinom", "breast carcinoma"],
+    ["ADT", "adt"],
+    ["COPD", "chronic obstructive pulmonary disease"],
+    ["NSCLC", "non small cell lung cancer"],
+    ["Strahlentherapie", "radiation therapy"],
+    ["radiation therapy", "radiotherapy"],
+    ["Bluthochdruck", "hypertension"],
+  ])("retrieves %s under the name %s", async (label, term) => {
+    await insert("pubmed:1", `Advances in ${term}`);
+    await insert("pubmed:2", "Cancer therapy and lung function");
+    await indexMetadata(pool);
+    const hits = await createKeywordMatcher(pool).match(
+      { focus: event(label), context: [] },
+      { limit: 10 },
+    );
+    expect(hits.map((hit) => hit.documentId)).toEqual(["pubmed:1"]);
+    expect(hits[0].matchedTerms).toContain(term);
+  });
+
+  test("finds an abbreviation only in full text and respects negation", async () => {
+    await insert("pubmed:1", "Clinical review", {
+      full_text: ["https://example.org/1.xml"],
+    });
+    await indexMetadata(pool);
+    await indexFullTexts(
+      pool,
+      fakeDownloader({
+        "https://example.org/1.xml": "The effects of COPD on the patients.",
+      }),
+    );
+    const search = (label: string) =>
+      createKeywordMatcher(pool).match(
+        { focus: event(label), context: [] },
+        { limit: 10 },
+      );
+    expect(await search("chronic obstructive pulmonary disease")).toMatchObject(
+      [{ matchedTerms: ["copd"] }],
+    );
+    expect(await search("keine COPD")).toEqual([]);
+  });
+
   test("indexes the keywords of English full texts and downloads failed ones again", async () => {
     await insert("pubmed:1", "Olaparib in prostate cancer", {
       full_text: ["https://example.org/1.xml"],

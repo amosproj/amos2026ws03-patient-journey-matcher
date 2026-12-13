@@ -5,9 +5,9 @@ import {
   normalizeName,
   phraseLookup,
 } from "@matcher/terminology";
-
 // journey vocabulary: translations, skip words, negations, generic terms
 import german from "../data/german-terms.json" with { type: "json" };
+import { groupMedicalNames, medicalNames, medicalTerm } from "./synonyms.ts";
 
 // Map: a plain object also answers "constructor"
 const ENGLISH = new Map<string, string>(Object.entries(german.translations));
@@ -29,8 +29,8 @@ const CLAUSE_END = /[;:()]|[,.]\s|\s[–—-]\s/;
 const GERMAN_MESH = phraseLookup(germanHeadings());
 
 /** The words of the English terms, e.g. "radical" and "prostatectomy". */
-export const ENGLISH_WORDS = [...ENGLISH.values()].flatMap((term) =>
-  term.split(" "),
+export const ENGLISH_WORDS = [...ENGLISH.values(), ...medicalNames].flatMap(
+  (term) => term.split(" ").filter((word) => !SKIP.has(word)),
 );
 
 /** A word of an event, or a German MeSH name of several, and the search term it becomes; `null` for skipped words and numbers. */
@@ -63,6 +63,7 @@ export function eventWords(event: TermSource): EventWord[] {
 
 function clauseWords(clause: string): EventWord[] {
   const words = clause.match(/[\p{L}\p{N}]+/gu) ?? [];
+  groupMedicalNames(words);
   // per word: the scope of the negation it is part of
   const scopes = words.map((): Scope | undefined => undefined);
   words.forEach((_, at) => {
@@ -105,12 +106,17 @@ function clauseWords(clause: string): EventWord[] {
     if (negated(at)) return { word, term: null, negated: true };
     return {
       word,
-      term: searched(word, at) ? (ENGLISH.get(word) ?? word) : null,
+      term: searched(word, at)
+        ? (ENGLISH.get(word) ?? medicalTerm(word) ?? word)
+        : null,
     };
   });
   // "" matches no name: a phrase never spans a known, skipped or negated word
   const unknown = words.map((word, at) =>
-    searched(word, at) && !negated(at) && !ENGLISH.has(word)
+    searched(word, at) &&
+    !negated(at) &&
+    !ENGLISH.has(word) &&
+    !medicalTerm(word)
       ? normalizeName(word)
       : "",
   );

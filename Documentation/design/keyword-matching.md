@@ -22,7 +22,9 @@ Deleting a document deletes its index rows.
 | `negations` | Words and phrases that negate a finding: `following` up to the end of its clause, `clause` the whole clause, `next` the next searched word | "Lokalrezidiv, keine Fernmetastasen" → local recurrence; "Lymphknoten unauffällig" and "Lymphknoten nicht befallen" → nothing; "PSA nicht mehr nachweisbar" → PSA |
 | `generic` | English terms that say little about a patient | initial, follow up, urology |
 
-Words without an entry are looked up in the German MeSH ([`@matcher/terminology`](../../matcher/terminology/src/), credits in [NOTICE](../../NOTICE)). A German name, single word or phrase, becomes its English heading: `Herzinsuffizienz` → heart failure, `rheumatoide Arthritis` → arthritis rheumatoid. Names in capitals such as COPD are not used: papers write them the same way. Other words pass unchanged (Olaparib, PSA); numbers are dropped. No LLM or outside service sees the journey.
+[Medical synonyms](../../matcher/algorithms/keyword/data/medical-synonyms.json) group common English names and abbreviations under one search term. For example, `Mammakarzinom` and `breast carcinoma` both become `breast cancer`. The longest listed phrase wins. Only the focus adds up to two alternative names per term, once each. The list is selective and cannot distinguish different meanings of the same abbreviation.
+
+Remaining words are looked up in the German MeSH ([`@matcher/terminology`](../../matcher/terminology/src/), credits in [NOTICE](../../NOTICE)). A German name, single word or phrase, becomes its English heading: `Herzinsuffizienz` → heart failure, `rheumatoide Arthritis` → arthritis rheumatoid. This lookup skips all-capital MeSH names. Other words pass unchanged (Olaparib, PSA); numbers are dropped. No LLM or outside service sees the journey.
 
 The query holds the medical focus terms twelve times, the generic focus terms once and the 10 context terms that weigh most once. A context term weighs more the more events name it; of two that weigh the same, the one named more recently comes first. Generic terms of older events are left out.
 
@@ -79,7 +81,7 @@ The indexer reads podcast audio as its transcript. An episode without a transcri
 
 ## Keywords
 
-Full texts keep their medical words, even those named once; numbers and basic words go. Basic words are the 5,000 most frequent English words of [wordfreq](https://github.com/rspeer/wordfreq), except single-word MeSH terms in branches A–H, M and N (surgery, patients), words of longer MeSH terms in branches A, C, D and E outside the top 1,000 (failure, survival), two- and three-letter words outside the top 2,000 (PSA, DRE), and the words of the English terms in `german-terms.json` with a plural "s".
+Full texts keep their medical words, even those named once; numbers and basic words go. Basic words are the 5,000 most frequent English words of [wordfreq](https://github.com/rspeer/wordfreq), except single-word MeSH terms in branches A–H, M and N (surgery, patients), words of longer MeSH terms in branches A, C, D and E outside the top 1,000 (failure, survival), two- and three-letter words outside the top 2,000 (PSA, DRE), and the words of the English terms in `german-terms.json` and `medical-synonyms.json`, including plurals with "s".
 
 [`basic-words.ts`](../../matcher/algorithms/keyword/scripts/basic-words.ts) builds [`basic-words.json`](../../matcher/algorithms/keyword/data/basic-words.json) from wordfreq and the MeSH descriptors (`desc2026.gz` from [NLM](https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/)). For a new MeSH year: `node matcher/algorithms/keyword/scripts/basic-words.ts desc2026.gz`. A new list applies to changed documents; for all, [rebuild the index](../build-deploy/build.md#limitations).
 

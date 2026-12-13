@@ -81,9 +81,13 @@ test("keeps the translation of the list", () => {
   ]);
 });
 
-test("keeps abbreviations in capitals as papers write them", () => {
+test("standardizes listed abbreviations and preserves unknown ones", () => {
   // MeSH: pulmonary disease chronic obstructive
-  expect(eventTerms({ label: "COPD, PET-CT" })).toEqual(["copd", "pet", "ct"]);
+  expect(eventTerms({ label: "COPD, PET-CT" })).toEqual([
+    "chronic obstructive pulmonary disease",
+    "pet",
+    "ct",
+  ]);
 });
 
 test("does not translate a negated word", () => {
@@ -217,4 +221,23 @@ test("translates or skips every German word of the synthetic journeys", () => {
   }
 
   expect([...unchanged].sort()).toEqual(UNCHANGED);
+});
+
+test("groups medical names before applying negation and respects clause boundaries", () => {
+  expect(eventTerms({ label: "not radiation therapy, NSCLC" })).toEqual([
+    "non small cell lung cancer",
+  ]);
+  expect(eventTerms({ label: "radiation, therapy" })).toEqual([
+    "radiation",
+    "therapy",
+  ]);
+  expect(
+    eventTerms({ label: "non-small-cell lung carcinoma (NSCLC)" }),
+  ).toEqual(["non small cell lung cancer"]);
+  expect(
+    eventTerms({
+      label: "Brustkrebs",
+      parameters: { diagnosis: "Mammakarzinom" },
+    }),
+  ).toEqual(["breast cancer"]);
 });
