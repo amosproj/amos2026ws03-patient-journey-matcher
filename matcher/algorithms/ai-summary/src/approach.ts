@@ -139,7 +139,7 @@ export function createSemanticApproach({
           queryText(state),
         ]);
         const encoded = performance.now();
-        const rows = await search.rank(vector, options);
+        const rows = await search.rank(vector, options, state);
         trace?.("semantic", {
           ...modelSettings,
           encoder_ms: encoded - started,

@@ -92,13 +92,17 @@ export function createSemanticExplanation(
       ...searchOptions,
       limit: searchOptions.limit + (includeProjection ? OUTSIDE_TOP_K : 0),
     };
-    const ranked = sentences ? [] : await search.rank(vector, options);
+    const ranked = sentences ? [] : await search.rank(vector, options, state);
     const top = ranked.slice(0, searchOptions.limit);
     const pick = ranked.find((hit) => hit.documentId === documentId);
 
     if (variant) {
       const [modifiedVector] = await encode("query", [queryText(variant)]);
-      const modified = await search.rank(modifiedVector, searchOptions);
+      const modified = await search.rank(
+        modifiedVector,
+        searchOptions,
+        variant,
+      );
       const ids = [
         ...new Set([
           documentId,

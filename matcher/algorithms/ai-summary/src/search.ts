@@ -1,10 +1,11 @@
-import type { MatchOptions } from "@matcher/core";
+import type { JourneyState, MatchOptions } from "@matcher/core";
 import {
   type DocumentRow,
   publishedBetween,
   type Queryable,
 } from "@matcher/db";
 import { indexTable, type Model } from "./encoder.ts";
+import { eventBonus } from "./recency.ts";
 
 type SearchFilters = Pick<
   MatchOptions,
@@ -50,16 +51,20 @@ export function createSemanticSearch(db: Queryable, model: Model) {
     async rank(
       vector: number[],
       { limit, contentTypes, publishedFrom, publishedTo }: SearchOptions,
+      state: JourneyState,
     ) {
+      const bonus = state.context.length ? eventBonus(state) : undefined;
       // OFFSET 0 keeps the distance calculation in the subquery so it runs once per row.
-      const { rows } = await db.query<{
-        document_id: string;
-        similarity: number;
-      }>(
+      const { rows } = await db.query<
+        Pick<DocumentRow, "title" | "subjects"> & {
+          document_id: string;
+          similarity: number;
+        }
+      >(
         `
-        SELECT document_id, 1 - distance AS similarity
+        SELECT document_id, title, subjects, 1 - distance AS similarity
         FROM (
-          SELECT i.document_id, i.embedding <=> $1::vector AS distance
+          SELECT i.document_id, d.title, d.subjects, i.embedding <=> $1::vector AS distance
           FROM ${table} AS i JOIN public.documents AS d ON d.id = i.document_id
           WHERE ${eligible}
           OFFSET 0
@@ -71,17 +76,24 @@ export function createSemanticSearch(db: Queryable, model: Model) {
         [
           JSON.stringify(vector),
           contentTypes ?? null,
-          limit,
+          // Apply recency before the requested limit, within the closest 100 candidates.
+          bonus ? Math.max(limit, 100) : limit,
           publishedFrom ?? null,
           publishedTo ?? null,
         ],
       );
-      const best = rows[0]?.similarity ?? 1;
-      return rows.map(({ document_id, similarity }, index) => ({
-        documentId: document_id,
+      const ranked = rows
+        .map((row) => ({
+          documentId: row.document_id,
+          similarity: row.similarity,
+          score: row.similarity * (1 + (bonus?.(row) ?? 0)),
+        }))
+        .sort((a, b) => b.score - a.score);
+      const best = ranked[0]?.score ?? 1;
+      return ranked.slice(0, limit).map((hit, index) => ({
+        ...hit,
         rank: index + 1,
-        similarity,
-        score: Math.min(1, Math.max(0, similarity / best)),
+        score: hit.score / best,
       }));
     },
     async resources(
