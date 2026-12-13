@@ -17,6 +17,7 @@ import { eventTerms, eventWords, isGeneric } from "./terms.ts";
 
 // ranking constants; `tuning` sets others within min..max (debug UI)
 const SETTINGS = {
+  recencyWeight: { value: 0.2, min: 0, max: 1, whole: false },
   proximityWeight: { value: 0, min: 0, max: 1, whole: false },
   proximityWindow: { value: 10, min: 1, max: 100, whole: true },
   // BM25 counts repeated query terms: this alone puts focus hits first; 3 to 30 ranked alike (#58)
@@ -74,6 +75,7 @@ export function createKeywordMatcher(db: Queryable): Matcher {
     ): Promise<Hit[]> {
       const {
         focusWeight,
+        recencyWeight,
         fullTextWeight,
         candidates,
         rankConstant,
@@ -84,9 +86,18 @@ export function createKeywordMatcher(db: Queryable): Matcher {
       const focusTerms = eventTerms(focus).filter((term) => !isGeneric(term));
       // generic terms: once, focus only ("initial", "follow up")
       const genericTerms = eventTerms(focus).filter(isGeneric);
-      const contextTerms = weightiestTerms(context, focusTerms).slice(
+      const history = weightiestTerms(context, focusTerms).slice(
         0,
         contextLimit,
+      );
+      const contextTerms = history.map(([term]) => term);
+      // Only the latest mention counts. Measure age in the journey, even for historical queries.
+      const focusTime = Date.parse(focus.date);
+      const recency = new Map(
+        history.map(([term, { date }]) => {
+          const days = (focusTime - Date.parse(date)) / 86_400_000;
+          return [term, days >= 0 ? recencyWeight * 2 ** (-days / 365) : 0];
+        }),
       );
       const terms = [...focusTerms, ...genericTerms, ...contextTerms];
       const query = {
@@ -178,25 +189,37 @@ export function createKeywordMatcher(db: Queryable): Matcher {
           Math.max(0, ...matched.map(({ id }) => fused.get(id) ?? 0))
         : 0;
       const bonuses = new Map<string, number>();
-      const ranked = matched
+      // A history-only hit must never gain more than a focus hit. Count each side once.
+      const temporal = matched.map((row) => {
+        const base = fused.get(row.id) ?? 0;
+        const focusBoost =
+          history.length &&
+          row.matchedTerms.some((term) => focusTerms.includes(term))
+            ? recencyWeight
+            : 0;
+        const historyBoost = Math.max(
+          0,
+          ...row.matchedTerms.map((term) => recency.get(term) ?? 0),
+        );
+        const recencyBonus = base * (focusBoost + historyBoost);
+        return { ...row, recencyBonus, score: base + recencyBonus };
+      });
+      const ranked = temporal
         .map((row) => {
-          const score = fused.get(row.id) ?? 0;
-          if (!scale) return { ...row, score };
+          if (!scale) return row;
           const proximity = measureProximity(pairs, row, proximityWindow);
           const bonus = scale * proximity.score;
           if (trace) bonuses.set(row.id, bonus);
-          return { ...row, score: score + bonus };
+          return { ...row, score: row.score + bonus };
         })
         .sort((a, b) => b.score - a.score || (a.id < b.id ? -1 : 1));
       if (trace) {
         const keywordRanks =
           proximityWeight > 0
             ? new Map(
-                matched
+                temporal
                   .toSorted(
-                    (a, b) =>
-                      (fused.get(b.id) ?? 0) - (fused.get(a.id) ?? 0) ||
-                      (a.id < b.id ? -1 : 1),
+                    (a, b) => b.score - a.score || (a.id < b.id ? -1 : 1),
                   )
                   .map(({ id }, index) => [id, index + 1]),
               )
@@ -242,6 +265,8 @@ export function createKeywordMatcher(db: Queryable): Matcher {
                 fullTextScore:
                   score === null ? null : (fullTextScores?.get(row.id) ?? 0),
                 score,
+                recencyBonus:
+                  "recencyBonus" in row ? row.recencyBonus : undefined,
                 proximityBonus: bonuses.get(row.id),
                 keywordRank: keywordRanks?.get(row.id),
               };
@@ -264,20 +289,22 @@ export function createKeywordMatcher(db: Queryable): Matcher {
 function weightiestTerms(
   context: readonly JourneyEvent[],
   focusTerms: readonly string[],
-): string[] {
+) {
   // newest first; on one day, the one listed last
   const newestFirst = context
     .toReversed()
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
-  const events = new Map<string, number>();
+  const events = new Map<string, { count: number; date: string }>();
   for (const event of newestFirst) {
     for (const term of eventTerms(event)) {
       if (isGeneric(term) || focusTerms.includes(term)) continue;
-      events.set(term, (events.get(term) ?? 0) + 1);
+      const entry = events.get(term);
+      if (entry) entry.count++;
+      else events.set(term, { count: 1, date: event.date });
     }
   }
   // stable sort: ties keep the order of the newest events
-  return [...events].sort((a, b) => b[1] - a[1]).map(([term]) => term);
+  return [...events].sort((a, b) => b[1].count - a[1].count);
 }
 
 /** The constants with `tuning` applied; traced, and refused when out of range. */
