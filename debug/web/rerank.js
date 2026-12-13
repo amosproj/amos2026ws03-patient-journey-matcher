@@ -311,7 +311,7 @@ function rrRows() {
   const results = new Map((answer?.results || []).map((hit) => [hit.source_id, hit]));
   rr.limit = rerank?.limit ?? 10;
   const rows = rerank
-    ? rerank.candidates.map((candidate, index) => ({ id: candidate.documentId, after: index + 1, before: candidate.before, score: candidate.score, title: candidate.title, text: candidate.text }))
+    ? rerank.candidates.map((candidate, index) => ({ id: candidate.documentId, after: index + 1, before: candidate.before, score: candidate.score, recencyBoost: candidate.recencyBoost, title: candidate.title, text: candidate.text }))
     : (answer?.results || []).map((hit) => ({ id: hit.source_id, after: hit.rank, before: hit.rank, score: null, title: hit.title }));
   for (const row of rows) Object.assign(row, { ranks: ranks.get(row.id) || {}, similarity: similarity.get(row.id), result: results.get(row.id) });
   return rows;
@@ -472,7 +472,7 @@ function rrRenderTable(rows, limit, reranked) {
   const head = [
     h("th", { class: "num" }, "#"),
     reranked && h("th", { title: `How far the reranker moved the paper from its rank in ${source.name}` }, "Move"),
-    reranked && h("th", { title: "The reranker's probability that the paper fits the journey; the list is in its order" }, "Reranker score"),
+    reranked && h("th", { title: "Model probability before the event recency bonus" }, "Reranker score"),
     h("th", { class: "num", title: `The rank ${source.name} gave the paper, before reranking` }, "Before"),
     ...source.parts.map((part) => h("th", { class: "num", title: part.tip }, part.head)),
     h("th", {}, "Source"), h("th", {}, "Title"), h("th", {}, "Why it matches"),
@@ -496,7 +496,7 @@ function rrTableRow(row, limit, reranked) {
   },
     h("td", { class: "num" }, row.after),
     reranked && h("td", { class: "rr-move" }, h("span", { class: `rr-key ${rrMove(row, limit)}`, "aria-hidden": "true" }), shift > 0 ? `▲ ${shift}` : shift < 0 ? `▼ ${-shift}` : "–"),
-    reranked && h("td", { class: "rank-numbers" }, h("span", { class: "meter" }, h("i", { style: `width:${100 * row.score}%` })), ` ${row.score.toFixed(2)}`),
+    reranked && h("td", { class: "rank-numbers" }, h("span", { class: "meter" }, h("i", { style: `width:${100 * row.score}%` })), ` ${row.score.toFixed(2)}`, row.recencyBoost && h("small", {}, ` +${(100 * row.recencyBoost).toFixed(1)}% recency`)),
     h("td", { class: "num" }, row.before),
     ...rrSource().parts.map((part) => h("td", { class: "num" }, part.value(row))),
     h("td", {}, sourcePill(hit?.source || row.id.split(":")[0])),
