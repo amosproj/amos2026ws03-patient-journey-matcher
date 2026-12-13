@@ -27,6 +27,7 @@ Run the commands from the repository root. Each `make` target runs the `uv`, `pn
 | `make start` | Builds, then starts the MCP server on `http://127.0.0.1:3000/mcp`; needs the root `.env` |
 | `make index-ai` | Prepares the local encoder and indexes metadata with Qwen and BGE-M3 |
 | `make classify` | Sorts the documents without classes into the crawl topics with a decision model, by default Kev-9B of the [GPU VM](deployment.md#the-gpu-vm) ([document classes](../../research/document-classes.md)); settings `CLASSIFIER_*` in [`crawler/.env`](../../crawler/.env.example) |
+| `make benchmark-graph` | Compares graph, keyword and their fusion on the synthetic patients, against an indexed database ([compare matchers](../../research/matching-evaluation.md#compare-matchers)) |
 | `make debug-ai` | Starts the encoder, MCP server and debug UI together |
 | `make start-ai` | Starts the encoder and MCP server together |
 | `make debug` | Starts the [debug UI](../../debug/README.md) for the crawler, the database, the index and the matcher on `http://127.0.0.1:8765` |
@@ -38,7 +39,7 @@ Run the commands from the repository root. Each `make` target runs the `uv`, `pn
 ```sh
 cp .env.example .env   # choose your own POSTGRES_PASSWORD
 make seed              # database plus sample documents
-make index             # keyword index; the first run is slow, see Limitations
+make index             # keyword and graph indexes; the first run is slow, see Limitations
 make start             # MCP server, keep it running
 ```
 
@@ -63,7 +64,7 @@ Then call it from a second terminal with the MCP Inspector: [MCP interface, try 
 
 ## Development
 
-The Python crawler and the TypeScript matcher are separate projects with their own lockfiles. Commit `crawler/uv.lock` and `matcher/pnpm-lock.yaml` with every dependency change (and `tools/patient-graph/uv.lock` for the [patient graph tool](../../tools/patient-graph/README.md)).
+The Python crawler and the TypeScript matcher are separate projects with their own lockfiles. Commit `crawler/uv.lock` and `matcher/pnpm-lock.yaml` with every dependency change (`tools/patient-graph/uv.lock` for the [patient graph tool](../../tools/patient-graph/README.md), and `scripts/semantic.py.lock` and `scripts/transcribe.py.lock` for the scripts of the local models).
 
 **Crawler (`crawler/`, Python 3.12, uv).** `uv sync --locked` installs the locked dependencies into `crawler/.venv`. Checks: `uv run pytest`, `uv run mypy src`, `uv run ruff check .`, `uv run ruff format .`. Add a dependency with `uv add <package>`, a dev tool with `uv add --dev <package>`. API keys and flags: [crawler](../../crawler/README.md).
 
@@ -73,9 +74,9 @@ The Python crawler and the TypeScript matcher are separate projects with their o
 
 ### End-to-end tests
 
-The tests in [`matcher/mcp-server/src/integration/`](../../matcher/mcp-server/src/integration/) run the whole workflow with the real components: the crawler stores documents in a new database, the indexer downloads and indexes their full texts, and an MCP client calls `match_journey` and `get_source` over HTTP. A local HTTP server stands in for Zenodo, PubMed, PMC and the podcast feeds, so the tests need no internet access and no credentials. Run them with `make db` and `make test-integration`; `make test` and CI run them too.
+The tests in [`matcher/mcp-server/src/integration/`](../../matcher/mcp-server/src/integration/) run the whole workflow with the real components: the crawler stores documents in a new database, the indexer downloads and indexes their full texts, and an MCP client calls `match_journey` and `get_source` over HTTP. A local HTTP server stands in for Zenodo, PubMed, PMC, PubTator3 and the podcast feeds, so the tests need no internet access and no credentials. Run them with `make db` and `make test-integration`; `make test` and CI run them too.
 
-Not covered: the live data sources, the quality of the ranking, reading a valid PDF, and transcribing audio with Whisper.
+Not covered: the live data sources, the quality of the ranking, the `ai_summary` approach and the combinations, reading a valid PDF, and transcribing audio with Whisper.
 
 ### CI
 

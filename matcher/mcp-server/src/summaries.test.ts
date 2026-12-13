@@ -1,6 +1,6 @@
-import type { AbstractGenerator } from "@matcher/approaches";
 import type { DocumentRow, SummaryStore } from "@matcher/db";
 import type { Downloader } from "@matcher/download";
+import type { AbstractGenerator } from "@matcher/models";
 import { afterEach, expect, test, vi } from "vitest";
 import { createDocumentSummarizer } from "./summaries.ts";
 

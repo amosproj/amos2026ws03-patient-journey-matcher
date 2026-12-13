@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
-import type { AbstractGenerator } from "@matcher/approaches";
 import type { DocumentRow, SummaryStore } from "@matcher/db";
 import type { Downloader } from "@matcher/download";
+import type { AbstractGenerator } from "@matcher/models";
 
 /** The summary of a document, stored or new; none if there is nothing to write one from now. */
 export type SummarizeDocument = (

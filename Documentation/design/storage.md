@@ -10,7 +10,7 @@ The crawler stores what it collects in PostgreSQL; the indexer and the MCP serve
 | `transcription` | transcription job (its report), debug UI (how many files at once) | transcription job, debug UI |
 | `document_summaries` | MCP server | MCP server; generated summaries are reused until the source input or model and prompt change |
 | `document_classes` | `crawler classify` ([document classes](#document-classes)) | people; the matcher does not use them yet |
-| index tables, e.g. `keyword.documents` and `keyword.full_texts` ([keyword matching](keyword-matching.md)) | indexer, transcription job | MCP server |
+| index tables, e.g. `keyword.documents` and `keyword.full_texts` ([keyword matching](keyword-matching.md)) | indexer | MCP server |
 
 ## Storing
 
@@ -47,7 +47,7 @@ Storing is tried again for two minutes, so a database that restarts costs nothin
 | `publication_types` | Labels of the source, e.g. PubMed `Review` |
 | `title`, `summary` | Plain text; `summary` is the abstract or description, podcast show notes cut to 1,000 characters |
 | `authors` | `[{name, orcid, affiliation}]`; channel or host for media |
-| `venue` | Journal, channel or show |
+| `venue` | Journal, book or podcast show; empty for videos |
 | `language` | The source's value (BCP 47); see [languages](#languages) |
 | `subjects` | `[{scheme, id, label, major}]`, e.g. MeSH |
 | `published_at`, `published_precision` | First public date and `year`, `month` or `day`; both empty if the record has no valid date |
@@ -142,10 +142,10 @@ The graph approach keeps its index in the schema `graph` ([`schema.ts`](../../ma
 | `graph.documents` | Per paper its normalized PubTator3 entities and relations, and its MeSH headings with their flags |
 | `graph.evidence` | One row per concept of a paper and how the paper has it (title, abstract, MeSH major topic …); what a match reads |
 | `graph.treats` | The `treats` relations of each paper |
-| `graph.concept_names` | The names PubTator3 gives the concepts of the indexed papers, for the dictionary |
+| `graph.concept_names` | The names PubTator3 gives the diseases and chemicals of the indexed papers, for the dictionary |
 
 A trigger keeps `graph.evidence` and `graph.treats` in step with `graph.documents`. Raising `SCHEMA_VERSION` in `schema.ts` makes the next index run build them and the views again from `graph.documents`, without asking PubTator3; until it has, graph searches answer degraded. Raising `NORMALIZATION_VERSION` makes the index runs fetch every paper again; each keeps its old annotations until then.
 
 ## Schema changes
 
-`db/init/` runs when an empty volume starts; `make db` applies it again, so the files must stay idempotent. Put a change into a new numbered file, e.g. `05-….sql` with `ALTER TABLE … ADD COLUMN IF NOT EXISTS`.
+`db/init/` runs when an empty volume starts; `make db` applies it again, so the files must stay idempotent. Put a change into a new numbered file, e.g. `07-….sql` with `ALTER TABLE … ADD COLUMN IF NOT EXISTS`.

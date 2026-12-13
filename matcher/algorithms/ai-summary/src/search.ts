@@ -4,7 +4,8 @@ import {
   publishedBetween,
   type Queryable,
 } from "@matcher/db";
-import { indexTable, type Model } from "./encoder.ts";
+import type { Model } from "@matcher/models";
+import { indexTable } from "./schema.ts";
 
 type SearchFilters = Pick<
   MatchOptions,
