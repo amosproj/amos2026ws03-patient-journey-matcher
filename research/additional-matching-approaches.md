@@ -74,7 +74,7 @@ Late interaction keeps **multiple vectors for the journey and multiple vectors f
 3. Add up those best similarities to get one score for the source. Rank the sources by that score.
 
 - **Example:** Two videos describe prostate cancer. One also discusses radiation after surgery. For a journey at that treatment stage, the second description can score higher because it matches the treatment and its timing as well as the diagnosis.
-- **Implementation and cost:** Moderate for reranking a fixed shortlist. Reuse the [journey text and BGE-M3 model choice](../matcher/algorithms/ai-summary/src/encoder.ts). The current encoder returns one pooled vector per text. Enable BGE-M3's multi-vector output, store the source token vectors and implement the token comparisons. Searching the full corpus this way would require substantially more storage and indexing work.
+- **Implementation and cost:** Moderate for reranking a fixed shortlist. Reuse the [journey text and BGE-M3 model choice](../matcher/models/src/). The current encoder returns one pooled vector per text. Enable BGE-M3's multi-vector output, store the source token vectors and implement the token comparisons. Searching the full corpus this way would require substantially more storage and indexing work.
 - **Advantages:** Individual treatment details can contribute even when two sources have a similar overall topic. Source vectors can be computed once and reused across journeys.
 - **Limitations:** Longer texts require more storage and comparisons. The best matches for drug and diagnosis may come from passages about different patient groups. As a shortlist reranker, it can only improve the order of sources already retrieved.
 

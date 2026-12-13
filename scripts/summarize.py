@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 
 CATALOG = json.loads(
-    (Path(__file__).resolve().parents[1] / "matcher/algorithms/ai-summary/models.json").read_text()
+    (Path(__file__).resolve().parents[1] / "matcher/models/models.json").read_text()
 )["summaries"]
 MODEL = os.environ.get("SUMMARY_MODEL") or CATALOG["default"]
 if MODEL not in CATALOG["models"]:

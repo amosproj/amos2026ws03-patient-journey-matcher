@@ -103,7 +103,7 @@ On the MacBook, median per request: `graph_keyword` and the 8-bit build on the s
 
 ## Reproduce
 
-With the worker serving the reranker, for the lists above its 8-bit build (`RERANK_MODEL=qwen-4b-q8`); the 0.6B model needs its entry in [`models.json`](../matcher/algorithms/ai-summary/models.json) back, with the revision above. `pool` writes the folder `graph_keyword_rerank` for every reranker: move it to [`approach-comparison/runs/`](approach-comparison/runs/) under the name of its model, such as `graph_keyword_rerank-qwen4b-q8`, before `compare` reads it. The folder `graph_keyword_rerank` there holds the lists of the bf16 model of the [approach comparison](approach-comparison.md#what-the-reranker-adds).
+With the worker serving the reranker, for the lists above its 8-bit build (`RERANK_MODEL=qwen-4b-q8`); the 0.6B model needs its entry in [`models.json`](../matcher/models/models.json) back, with the revision above. `pool` writes the folder `graph_keyword_rerank` for every reranker: move it to [`approach-comparison/runs/`](approach-comparison/runs/) under the name of its model, such as `graph_keyword_rerank-qwen4b-q8`, before `compare` reads it. The folder `graph_keyword_rerank` there holds the lists of the bf16 model of the [approach comparison](approach-comparison.md#what-the-reranker-adds).
 
 ```sh
 DATABASE_URL=<snapshot database> RERANK_MODEL=qwen-4b-q8 node scripts/benchmark-v1.mjs pool <folder> 10 graph_keyword_rerank

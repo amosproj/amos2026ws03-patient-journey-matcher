@@ -1,6 +1,6 @@
 # Matching approaches
 
-Each approach (keyword, AI summary, graph) is a plug-in: one package under `matcher/algorithms/<name>/`. The MCP server and the indexer job know the approaches only through the list in [`@matcher/approaches`](../approaches/src/registry.ts), so they are interchangeable: `match_journey` picks one by its `algorithm`, and `make index APPROACHES=<name>` indexes only the named ones.
+Each approach (keyword, AI summary, graph) is a plug-in: one package under `matcher/algorithms/<name>/`. The MCP server and the indexer job know the approaches only through the list in [`@matcher/approaches`](../approaches/src/registry.ts), so they are interchangeable: `match_journey` picks one by its `algorithm`, and `make index APPROACHES=<name>` indexes only the named ones. Combinations of approaches, such as `graph_keyword` and the reranked variants, are no packages: `createFusions` in the same file makes them from the matchers of the approaches.
 
 ## Layout
 
@@ -41,6 +41,7 @@ The options of `match` also hold `trace` and `tuning`, for the [debug UI](../../
 | Full text                           | `downloader.fullText(document.full_text)` from [`@matcher/download`](../download/src/downloader.ts). All approaches share one downloader, so the request budgets per host hold          |
 | Text when there is no full text     | `metadataText(document)` from `@matcher/db`: title, abstract, subjects                                                                                                                  |
 | The journey                         | `JourneyState` (focus and context) from `@matcher/core`; the server builds it once for every matcher ([`journey.ts`](../mcp-server/src/journey.ts))                                     |
+| A local model                       | The clients of [`@matcher/models`](../models/src/index.ts): encoder, reranker, summary generator; a new model is an entry in [`models.json`](../models/models.json)                     |
 | Database tests                      | `createTestDatabase()` from `@matcher/db/testing`: a database per test file                                                                                                             |
 
 ## Rules
@@ -54,8 +55,8 @@ The options of `match` also hold `trace` and `tuning`, for the [debug UI](../../
 
 ## Add an approach
 
-1. Create the package with the layout above; implement `Indexer` and `Matcher`. Its name must be one of the `algorithm` values in [`contract.ts`](../mcp-server/src/contract.ts) (`keyword`, `graph`, `ai_summary`).
+1. Create the package with the layout above; implement `Indexer` and `Matcher`. Add its name to the `algorithm` values in [`contract.ts`](../mcp-server/src/contract.ts).
 2. Add it to `createApproaches` in [`approaches/src/registry.ts`](../approaches/src/registry.ts) and as `"@matcher/<name>": "workspace:*"` to the dependencies in [`approaches/package.json`](../approaches/package.json); add new dependencies, such as an LLM client, to `Dependencies`.
 3. Run `pnpm install`, then document the approach next to [keyword matching](../../Documentation/design/keyword-matching.md).
 
-The MCP server and the indexer job need no change. Podcast audio reaches an indexer as its stored transcript, which is dropped once every index has read it: to give a new approach the audio of earlier episodes, empty the table `transcripts`, and `make transcribe` reads it again.
+The MCP server and the indexer job need no other change. Podcast audio reaches an indexer as its stored transcript, which is dropped once every index has read it: to give a new approach the audio of earlier episodes, empty the table `transcripts`, and `make transcribe` reads it again.

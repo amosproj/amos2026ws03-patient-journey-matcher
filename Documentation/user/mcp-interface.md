@@ -1,6 +1,6 @@
 # MCP interface
 
-How a client uses the Patient Journey Matcher: the two MCP tools, their inputs and outputs, and the errors. The server is `patient-journey-matcher` version 0.1.0. The schemas in [`matcher/mcp-server/src/contract.ts`](../../matcher/mcp-server/src/contract.ts) are the source of truth for field names and limits. `match_journey` supports [keyword matching](../design/keyword-matching.md), [graph matching](../design/graph-normalization.md) and, when enabled, `ai_summary` ([semantic setup](../../matcher/README.md#semantic-matching)). A disabled or unbuilt semantic index answers with `NOT_AVAILABLE`.
+How a client uses the Patient Journey Matcher: the two MCP tools, their inputs and outputs, and the errors. The server is `patient-journey-matcher` version 0.1.0. The schemas in [`matcher/mcp-server/src/contract.ts`](../../matcher/mcp-server/src/contract.ts) are the source of truth for field names and limits. `match_journey` supports [keyword matching](../design/keyword-matching.md), [graph matching](../design/graph-normalization.md), when enabled `ai_summary` ([semantic setup](../../matcher/README.md#semantic-matching)), and [combinations](../design/architecture.md#runtime-view) of them. An algorithm that is not switched on, or a semantic index that is not built, answers with `NOT_AVAILABLE`.
 
 All fields use `snake_case`, like the journey generator.
 
@@ -102,7 +102,7 @@ The filters apply before ranking, so `limit` and `score` count only the sources 
 | `edges[].source_node_uuid`, `edges[].target_node_uuid` | string | yes | Both nodes are in `nodes` |
 | `edges[].valid_at` | ISO date or date-time, or `null` | no | The day the fact starts |
 
-The server derives daily events for focus and context. With `algorithm` set to `graph`, the matcher also reads the relationships. For a timeline treatment, pair `parameters.drug`, `medication` or `procedure` with `parameters.indication` to state which diagnosis it treats. A finding or test can name its diagnosis with `parameters.indicates`. With separate mentions the matcher can still search by diagnosis. How it does this is described in [reading a graph](#reading-a-graph). In the answer, `focus_event_id` is then the day of the most recent event, such as `2030-12-16`, because the events of this journey are days.
+The server derives daily events for focus and context. With `algorithm` set to `graph`, `graph_keyword` or `graph_keyword_rerank`, the matcher also reads the relationships. For a timeline treatment, pair `parameters.drug`, `medication` or `procedure` with `parameters.indication` to state which diagnosis it treats. A finding or test can name its diagnosis with `parameters.indicates`. With separate mentions the matcher can still search by diagnosis. How it does this is described in [reading a graph](#reading-a-graph). In the answer, `focus_event_id` is then the day of the most recent event, such as `2030-12-16`, because the events of this journey are days.
 
 ### `match_journey` output
 
@@ -162,7 +162,7 @@ The input is `{ "source_id": "pubmed:42745507" }`. The output holds the fields o
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `downloads` | list | yes | In the order to try them, for example the HTML page of an arXiv paper before its PDF. At most 20; `url` leads to the rest. Entries whose URL is not `http` or `https` are left out. Empty if the source has no file, as for YouTube videos and PubMed records without a full text in PMC; then `url` is the only link |
+| `downloads` | list | yes | In the order to try them, for example the HTML page of an arXiv paper before its PDF. At most 20; `url` leads to the rest. Entries whose URL is not `http` or `https` are left out. Empty if the source has no file, as for YouTube videos and PubMed records with neither a full text in PMC nor an open-access PDF; then `url` is the only link |
 | `downloads[].url` | URL | yes | |
 | `downloads[].kind` | string | yes | `jats`, `html`, `pdf`, `file`, `transcript` or `audio` |
 | `downloads[].media_type` | string | no | Says how to read the file: the PMC bucket and Zenodo serve every file as `application/octet-stream` |
@@ -223,4 +223,4 @@ The patient graph is what the SS26 pipeline builds from a patient's documents wi
 - **`patient_id`** is the name of the `Patient` node.
 - **The journey has to pass the contract** like any other: a graph without a dated fact or with facts on more than 500 days is rejected, and so is an `as_of` before the first event.
 
-Every synthetic patient has a generated graph to try this with, e.g. [`patientdata/Patient-5/graph.json`](../../patientdata/Patient-5/graph.json).
+`Patient-1` to `Patient-20` and a few other synthetic patients have a generated graph to try this with, e.g. [`patientdata/Patient-5/graph.json`](../../patientdata/Patient-5/graph.json).

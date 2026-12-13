@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:40216757-b3b1-47e1-a2b1-1437f67b14a5",
+  "serialNumber": "urn:uuid:91631a01-8c80-4806-8fec-95683136d5a0",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-07T19:57:20Z",
+    "timestamp": "2026-12-11T17:09:21Z",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       "bom-ref": "98b1806d64fda9a2",
       "type": "application",
       "name": "patient-journey-matcher",
-      "version": "sprint-07-release-72-g9e65689",
+      "version": "sprint-08-release-21-g003ad2e",
       "supplier": {
         "name": "The AMOS Projects"
       },
@@ -3369,11 +3369,11 @@
       "hashes": [
         {
           "alg": "SHA-1",
-          "content": "87c26646b1a6c4783436d444cc7997f5d9c94a7e"
+          "content": "9222d80cd128f8259c440b232a9fa95d9c25a587"
         },
         {
           "alg": "SHA-256",
-          "content": "7c75a238c2369958d947a2c30b123e3c55365cea686b27575f72317000810c75"
+          "content": "dd2e70fe7500ee9a7229425f94aca980b2caf92b2db0c7b1c6dd1dad3bf78aca"
         }
       ]
     },
