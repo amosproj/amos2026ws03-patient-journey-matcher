@@ -115,6 +115,14 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
     ["Strahlentherapie", "radiation therapy"],
     ["radiation therapy", "radiotherapy"],
     ["Bluthochdruck", "hypertension"],
+    ["PSA", "prostate specific antigen"],
+    ["MRT", "magnetic resonance imaging"],
+    ["EKG", "ecg"],
+    ["KHK", "coronary artery disease"],
+    ["Lynparza", "olaparib"],
+    ["Pembrolizumab", "keytruda"],
+    ["triple-negative breast cancer", "tnbc"],
+    ["PD-L1", "pdl1"],
   ])("retrieves %s under the name %s", async (label, term) => {
     await insert("pubmed:1", `Advances in ${term}`);
     await insert("pubmed:2", "Cancer therapy and lung function");
@@ -665,7 +673,7 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
       focus: ["olaparib"],
       generic: ["follow up", "rising"],
       context: ["prostate cancer"],
-      query: "olaparib olaparib follow up rising prostate cancer",
+      query: "olaparib olaparib lynparza follow up rising prostate cancer",
     });
     expect(hits.map((hit) => hit.documentId)).toEqual(["pubmed:1"]);
   });
@@ -799,7 +807,7 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
       focusWeight: 2,
       generic: [],
       context: ["prostate cancer"],
-      query: "olaparib olaparib prostate cancer",
+      query: "olaparib olaparib lynparza prostate cancer",
       events: [
         {
           id: "Olaparib nach 3",
@@ -844,14 +852,16 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
     expect(first?.metadataBm25).toBeGreaterThan(0);
     expect(first?.fullTextBm25).toBeGreaterThan(0);
     const query = steps.get("terms") as KeywordQuery;
-    const [drug, diagnosis] =
+    const [drug, brand, diagnosis] =
       (await keywordTermEvidence(pool, "pubmed:1", query)) ?? [];
     expect(drug).toMatchObject({ term: "olaparib", metadata: 0 });
+    expect(brand).toMatchObject({ term: "lynparza", metadata: 0, fullText: 0 });
     expect(drug.fullText).toBeGreaterThan(0);
     expect(diagnosis).toMatchObject({ term: "prostate cancer", metadata: 1 });
     expect(diagnosis.fullText).toBeGreaterThan(0);
     expect(await keywordTermEvidence(pool, "pubmed:2", query)).toEqual([
       { term: "olaparib", metadata: 1, fullText: null },
+      { term: "lynparza", metadata: 0, fullText: null },
       { term: "prostate cancer", metadata: 0, fullText: null },
     ]);
     // Without a full text, the metadata rank counts for it too.

@@ -29,8 +29,10 @@ const CLAUSE_END = /[;:()]|[,.]\s|\s[–—-]\s/;
 const GERMAN_MESH = phraseLookup(germanHeadings());
 
 /** The words of the English terms, e.g. "radical" and "prostatectomy". */
+const CONNECTORS = new Set(["the", "of", "with"]);
 export const ENGLISH_WORDS = [...ENGLISH.values(), ...medicalNames].flatMap(
-  (term) => term.split(" ").filter((word) => !SKIP.has(word)),
+  (term) =>
+    term.split(" ").filter((word) => !SKIP.has(word) && !CONNECTORS.has(word)),
 );
 
 /** A word of an event, or a German MeSH name of several, and the search term it becomes; `null` for skipped words and numbers. */

@@ -33,3 +33,19 @@ test("adds alternatives once for focus only, even when both names occur", () => 
     "radiotherapy",
   ]);
 });
+
+test("keeps PSA at focus weight and adds its full name once", () => {
+  const focus = eventTerms({ label: "PSA (prostate-specific antigen)" });
+  expect(
+    keywordQueryTerms({ focus, focusWeight: 2, generic: [], context: [] }),
+  ).toEqual(["psa", "psa", "prostate specific antigen"]);
+});
+
+test("distinguishes triple-negative disease from a negative finding", () => {
+  expect(
+    eventTerms({ label: "triple-negative breast cancer, HER2 negative" }),
+  ).toEqual(["triple negative breast cancer"]);
+  expect(eventTerms({ label: "keine triple-negative breast cancer" })).toEqual(
+    [],
+  );
+});
