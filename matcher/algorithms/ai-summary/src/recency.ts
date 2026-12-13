@@ -1,4 +1,8 @@
-import { historyBonus, type JourneyState } from "@matcher/core";
+import {
+  historyBonus,
+  type JourneyState,
+  temporalSettings,
+} from "@matcher/core";
 import type { DocumentRow } from "@matcher/db";
 
 const phrase = (text: string) =>
@@ -9,6 +13,8 @@ const phrase = (text: string) =>
 
 /** Count only the most recent matching event. Match complete labels to avoid partial words. */
 export function eventBonus({ focus, context }: JourneyState) {
+  if (!context.length || !temporalSettings.enabled || !temporalSettings.weight)
+    return;
   const events = [focus, ...context].flatMap(({ label, date, parameters }) => {
     const bonus = historyBonus(focus.date, date);
     const names = [

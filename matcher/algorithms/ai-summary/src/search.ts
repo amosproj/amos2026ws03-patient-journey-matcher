@@ -53,7 +53,7 @@ export function createSemanticSearch(db: Queryable, model: Model) {
       { limit, contentTypes, publishedFrom, publishedTo }: SearchOptions,
       state: JourneyState,
     ) {
-      const bonus = state.context.length ? eventBonus(state) : undefined;
+      const bonus = eventBonus(state);
       // OFFSET 0 keeps the distance calculation in the subquery so it runs once per row.
       const { rows } = await db.query<
         Pick<DocumentRow, "title" | "subjects"> & {

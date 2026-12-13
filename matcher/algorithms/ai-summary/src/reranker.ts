@@ -175,7 +175,7 @@ export function createRerankedMatcher({
         [hits.map((hit) => hit.documentId)],
       );
       const documents = new Map(rows.map((row) => [row.id, row]));
-      const bonus = state.context.length ? eventBonus(state) : undefined;
+      const bonus = eventBonus(state);
       // deleted since the search: no text, and the server drops it anyway
       const found = hits.flatMap((hit, index) => {
         const row = documents.get(hit.documentId);
