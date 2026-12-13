@@ -1,5 +1,5 @@
 // Run from any directory: node tools/oncology-review/build.mjs
-import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import { readFile, mkdir, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
@@ -81,16 +81,24 @@ const data = { datasetId, version: 1, title: 'Onkologische Relevanzprüfung', dr
 key.datasetId = datasetId;
 const local = (file) => readFile(new URL(file, import.meta.url), 'utf8');
 const [template, style, core, client] = await Promise.all(['template.html', 'review.css', 'state.mjs', 'review.js'].map(local));
+// viewBox cropped to the mark
+const logo = (await readFile(new URL('Deliverables/sprint-01/team-logo.svg', root), 'utf8'))
+  .replace(/<svg[^>]*>/, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="190 146 970 970">');
 const html = template.replace('/* REVIEW_CSS */', style)
   .replace('/* REVIEW_DATA */', JSON.stringify(data).replaceAll('<', '\\u003c'))
+  .replace('/* REVIEW_LOGO */', JSON.stringify(logo).replaceAll('<', '\\u003c'))
   .replace('/* REVIEW_CORE */', core.replace(/^export /gm, ''))
   .replace('/* REVIEW_CLIENT */', client);
+// out/ holds only what the reviewer gets; rm drops keys left there by older builds
 const out = new URL('out/oncology-review/', root);
-await mkdir(out, { recursive: true });
+const internal = new URL('out/oncology-review-intern/', root);
+await rm(out, { recursive: true, force: true });
+await Promise.all([mkdir(out, { recursive: true }), mkdir(internal, { recursive: true })]);
 await writeFile(new URL('onkologie-review.html', out), html, 'utf8');
-await writeFile(new URL('auswertungsschluessel-intern.json', out), JSON.stringify(key, null, 2) + '\n', 'utf8');
+await writeFile(new URL('auswertungsschluessel-intern.json', internal), JSON.stringify(key, null, 2) + '\n', 'utf8');
 const manifest = Object.values(papers).map((p) => ({ source_id: p.id, title: p.title, url: p.id.startsWith('pubmed:') ? `https://pubmed.ncbi.nlm.nih.gov/${p.id.split(':')[1]}/` : null, fulltext_received: false }));
-await writeFile(new URL('paper-liste.json', out), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
-await writeFile(new URL('paper-liste.txt', out), manifest.map((p) => `${p.source_id}\n${p.title}\n${p.url ?? ''}`).join('\n\n') + '\n', 'utf8');
-console.log(`Created ${fileURLToPath(new URL('onkologie-review.html', out))}`);
+await writeFile(new URL('paper-liste.json', internal), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+await writeFile(new URL('paper-liste.txt', internal), manifest.map((p) => `${p.source_id}\n${p.title}\n${p.url ?? ''}`).join('\n\n') + '\n', 'utf8');
+console.log(`Created ${fileURLToPath(new URL('onkologie-review.html', out))} (the only file to send)`);
+console.log(`Internal key and paper lists: ${fileURLToPath(internal)}`);
 console.log(`${cases.length} cases; ${manifest.length} unique papers; no external assets; dataset ${datasetId}`);

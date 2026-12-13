@@ -2,14 +2,14 @@
 // node --test tools/oncology-review/state.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { Script } from 'node:vm';
 import { newReview, validateReview, movePaper, reorderPaper, completion } from './state.mjs';
 
 const root = new URL('../../', import.meta.url);
 const html = await readFile(new URL('out/oncology-review/onkologie-review.html', root), 'utf8');
 const data = JSON.parse(html.match(/const DATA = (.+);\n/)[1]);
-const key = JSON.parse(await readFile(new URL('out/oncology-review/auswertungsschluessel-intern.json', root), 'utf8'));
+const key = JSON.parse(await readFile(new URL('out/oncology-review-intern/auswertungsschluessel-intern.json', root), 'utf8'));
 
 test('all four displayed result lists exactly retain the saved top four and the date cutoff', async () => {
   for (const c of data.cases) {
@@ -25,7 +25,8 @@ test('all four displayed result lists exactly retain the saved top four and the 
   }
 });
 
-test('the portable reviewer file contains neither the approach mapping nor reference grades', () => {
+test('the portable reviewer file contains neither the approach mapping nor reference grades', async () => {
+  assert.deepEqual(await readdir(new URL('out/oncology-review/', root)), ['onkologie-review.html']);
   assert.equal(Object.keys(data.papers).length, 19);
   for (const variant of Object.keys(key.variants)) assert.equal(html.includes(variant), false);
   for (const c of data.cases) { assert.equal('judgments' in c, false); assert.ok(c.references.every((id) => typeof id === 'string')); }
@@ -131,6 +132,7 @@ test('the print report includes answers from both cases and escapes reviewer tex
   assert.ok(report.includes('&lt;script&gt;Reviewer&lt;/script&gt;'));
   assert.ok(!report.includes('<script>Reviewer</script>'));
   assert.ok(report.includes('GENERAL_COMMENT'));
+  assert.ok(report.includes(data.datasetId));
   for (const [id, c] of Object.entries(state.cases)) {
     for (const field of ['journeyComment', 'preferenceReason', 'referenceComment', 'missingTopics']) assert.ok(report.includes(c[field]));
     for (const p of Object.values(c.papers)) assert.ok(report.includes(p.comment));
