@@ -599,9 +599,9 @@ function mtFusion(candidate, best) {
   if (candidate?.score == null) return h("td", { class: "muted" }, "–");
   const { metadataScore: meta, fullTextScore: full, hasFullText } = candidate;
   const width = (part) => `width:${best ? (100 * part) / best : 0}%`;
-  const bonus = candidate.proximityBonus;
-  const extra = bonus == null ? "" : ` + ${bonus.toFixed(4)}`;
-  const says = `Metadata ${meta.toFixed(4)} + full text ${full.toFixed(4)}${extra ? extra + " proximity" : ""} = ${candidate.score.toFixed(4)}${hasFullText ? "" : "\nNo full text: the metadata rank stands in for it"}`;
+  const bonus = (candidate.proximityBonus ?? 0) + (candidate.recencyBonus ?? 0);
+  const extra = !bonus ? "" : ` + ${bonus.toFixed(4)}`;
+  const says = `Metadata ${meta.toFixed(4)} + full text ${full.toFixed(4)}${candidate.recencyBonus ? " + " + candidate.recencyBonus.toFixed(5) + " recency" : ""}${candidate.proximityBonus ? " + " + candidate.proximityBonus.toFixed(5) + " proximity" : ""} = ${candidate.score.toFixed(4)}${hasFullText ? "" : "\nNo full text: the metadata rank stands in for it"}`;
   return h("td", { class: "rank-numbers", title: says },
     h("span", { class: "meter split" }, h("i", { class: "m", style: width(meta) }), h("i", { class: "f", style: width(full) }), bonus > 0 && h("i", { class: "p", style: width(bonus) })),
     `${meta.toFixed(4)} + ${full.toFixed(4)}${extra}`);
@@ -639,8 +639,8 @@ function mtRenderResults() {
     showKeywordRank && h("th", { class: "num", title: "Keyword rank among all candidates before the proximity bonus and result limit" }, "Before", h("small", {}, "proximity")),
     traced
       ? h("th", { title: `What rank fusion adds up for the document, the order of the results: 1 / (${constant} + its rank) from the metadata index and ${fullWeight === 1 ? "1" : fullWeight} / (${constant} + its rank) from the full-text index. An index adds nothing where it finds none of the terms; without a full text, the metadata rank counts for both. The bar is the sum, scaled to the best hit.` },
-        mtSetting("proximityWeight") ? "Rank fusion + proximity" : "Rank fusion",
-        h("small", {}, h("i", { class: "swatch meta" }), "metadata + ", h("i", { class: "swatch full" }), "full text", mtSetting("proximityWeight") > 0 && [" + ", h("i", { class: "swatch proximity" }), "proximity"]),
+        mtSetting("proximityWeight") || mtSetting("recencyWeight") ? "Rank fusion + bonuses" : "Rank fusion",
+        h("small", {}, h("i", { class: "swatch meta" }), "metadata + ", h("i", { class: "swatch full" }), "full text", (mtSetting("proximityWeight") > 0 || mtSetting("recencyWeight") > 0) && [" + ", h("i", { class: "swatch proximity" }), "bonuses"]),
         h("small", {}, fullWeight === 1 ? `each 1 / (${constant} + its rank)` : `1 / (${constant} + rank) + ${fullWeight} / (${constant} + rank)`))
       : h("th", { title: "Relative score in this result list (0 to 1)" }, "Score"),
     h("th", {}, "Source"), h("th", {}, "Title"),
