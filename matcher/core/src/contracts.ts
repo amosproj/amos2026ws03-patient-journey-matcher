@@ -95,10 +95,4 @@ export {
   RANK_CONSTANT,
   reciprocalRankFusion,
 } from "./fusion.ts";
-
-/** History gains up to 20%, halved every 365 days before the focus. */
-export function historyBonus(focus: string, date?: string): number {
-  if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return 0;
-  const days = (Date.parse(focus) - Date.parse(date)) / 86_400_000;
-  return days >= 0 ? 0.2 * 2 ** (-days / 365) : 0;
-}
+export { historyBonus, temporalSettings } from "./temporal.ts";
