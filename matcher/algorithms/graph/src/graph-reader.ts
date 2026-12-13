@@ -233,7 +233,12 @@ export function readGraph(
     const weight =
       weights.roles[role] *
       CERTAINTY[fact.status] *
-      multiplier(news, current, measurement);
+      multiplier(
+        isTherapy(role) ? firstSeen.get(fact.entity) : fact.validAt,
+        news,
+        current,
+        measurement,
+      );
     const narrower =
       fact.conditionRole === "diagnosis" &&
       broaderDiagnosis(concept.id) !== undefined;

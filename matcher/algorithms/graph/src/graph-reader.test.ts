@@ -140,7 +140,8 @@ test("the focus day weighs the current therapy, news and partly measurements, no
   // The surgery is restated, but the drug started later: it is the current therapy.
   expect(conceptOf(query, "mesh:D011468")).toMatchObject({
     focus: false,
-    weight: roles.procedure * 0.65,
+    // The surgery was 68 days ago, even though it was mentioned today.
+    weight: roles.procedure * 0.65 * (1 + 0.2 * 2 ** (-68 / 365)),
   });
   expect(conceptOf(query, "mesh:D016729")).toMatchObject({
     focus: true,
