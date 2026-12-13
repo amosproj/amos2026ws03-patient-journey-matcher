@@ -70,6 +70,10 @@ def match_meta() -> dict[str, Any]:
         # what the Reranked screen starts on: the reranker of the MCP server, if one is set
         "reranker": reranker if reranker in RERANKERS else None,
         "missing": matcher_missing(),
+        "temporal": {
+            "enabled": (os.environ.get("TEMPORAL_BONUS_ENABLED") or "true").strip().lower() == "true",
+            "weight": os.environ.get("TEMPORAL_WEIGHT") or "0.2",
+        },
         "summary_threshold": int(os.environ.get("SUMMARY_THRESHOLD_CHARACTERS") or 2000),
         "summary_provider": summary_provider(),
         "summary": encoder_state().get("summary"),
@@ -88,6 +92,24 @@ def load_journey(journey_id: str, *, graph: bool = False) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def match_environment(request: dict[str, Any]) -> dict[str, str]:
+    """Only the local process for this match or its explanation sees the overrides."""
+    environment = matcher_environment()
+    tuning = request.get("tuning")
+    if isinstance(tuning, dict):
+        if "temporalEnabled" in tuning:
+            if tuning["temporalEnabled"] not in (0, 1):
+                raise ValueError("Invalid temporal bonus switch")
+            environment["TEMPORAL_BONUS_ENABLED"] = (
+                "true" if tuning["temporalEnabled"] else "false"
+            )
+        if "recencyWeight" in tuning:
+            if type(tuning["recencyWeight"]) not in (int, float):
+                raise ValueError("Invalid recencyWeight")
+            environment["TEMPORAL_WEIGHT"] = str(tuning["recencyWeight"])
+    return environment
+
+
 def run_matcher(
     command: str,
     request: dict[str, Any],
@@ -98,7 +120,9 @@ def run_matcher(
 ) -> dict[str, Any]:
     """A tool by the matcher's own code: `explain` is `match_journey` with the steps of the
     match, `get_source` is that tool."""
-    environment = matcher_environment()
+    environment = match_environment(
+        request.get("request", {}) if command == "semantic_explain" else request
+    )
     if summary_threshold is not None:
         if type(summary_threshold) is not int or not 1 <= summary_threshold <= 2**53 - 1:
             raise ValueError("Summary threshold must be a positive safe integer")
@@ -285,7 +309,7 @@ def semantic_explain(body: dict[str, Any]) -> dict[str, Any]:
 
 def semantic_explain_stream(body: dict[str, Any]) -> Generator[bytes, None, None]:
     technique = semantic_technique(body)
-    environment = {**matcher_environment(), "SEMANTIC_MODEL": technique}
+    environment = {**match_environment(body.get("request", {})), "SEMANTIC_MODEL": technique}
     return stream_semantic_worker(body, environment)
 
 

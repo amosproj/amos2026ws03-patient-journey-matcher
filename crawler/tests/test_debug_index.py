@@ -369,5 +369,25 @@ def test_mcp_matches_use_server_configuration(module, monkeypatch):
     call = Mock(return_value={"answer": {}})
     monkeypatch.setattr(matching, "call_mcp", call)
     request = {"journey": {"patient_id": "demo"}, "algorithm": "keyword"}
-    matching.match({"request": request, "via": "mcp", "summary_threshold": 3000})
+    matching.match(
+        {
+            "request": {**request, "tuning": {"temporalEnabled": 0}},
+            "via": "mcp",
+            "summary_threshold": 3000,
+        }
+    )
     call.assert_called_once_with("match_journey", request)
+
+
+def test_temporal_overrides_only_affect_the_local_match(module, monkeypatch):
+    matching = part("matching")
+    monkeypatch.setattr(matching, "matcher_environment", lambda: {"TEMPORAL_WEIGHT": "0.2"})
+    popen = matcher_process()
+    monkeypatch.setattr(matching.subprocess, "Popen", popen)
+    tuning = {"temporalEnabled": 0, "recencyWeight": 0.3}
+    for algorithm in ("keyword", "graph", "graph_keyword"):
+        matching.match({"request": {"algorithm": algorithm, "tuning": tuning}})
+        env = popen.call_args.kwargs["env"]
+        assert env["TEMPORAL_BONUS_ENABLED"] == "false"
+        assert env["TEMPORAL_WEIGHT"] == "0.3"
+    assert matching.match_environment({}) == {"TEMPORAL_WEIGHT": "0.2"}
