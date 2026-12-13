@@ -1,10 +1,12 @@
 import {
   type Hit,
+  historyBonus,
   type JourneyEvent,
   type Matcher,
   type MatchOptions,
   RANK_CONSTANT,
   reciprocalRankFusion,
+  temporalSettings,
 } from "@matcher/core";
 import { publishedBetween, type Queryable } from "@matcher/db";
 import {
@@ -17,7 +19,12 @@ import { eventTerms, eventWords, isGeneric } from "./terms.ts";
 
 // ranking constants; `tuning` sets others within min..max (debug UI)
 const SETTINGS = {
-  recencyWeight: { value: 0.2, min: 0, max: 1, whole: false },
+  recencyWeight: {
+    value: temporalSettings.weight,
+    min: 0,
+    max: 1,
+    whole: false,
+  },
   proximityWeight: { value: 0, min: 0, max: 1, whole: false },
   proximityWindow: { value: 10, min: 1, max: 100, whole: true },
   // BM25 counts repeated query terms: this alone puts focus hits first; 3 to 30 ranked alike (#58)
@@ -92,12 +99,11 @@ export function createKeywordMatcher(db: Queryable): Matcher {
       );
       const contextTerms = history.map(([term]) => term);
       // Only the latest mention counts. Measure age in the journey, even for historical queries.
-      const focusTime = Date.parse(focus.date);
       const recency = new Map(
-        history.map(([term, { date }]) => {
-          const days = (focusTime - Date.parse(date)) / 86_400_000;
-          return [term, days >= 0 ? recencyWeight * 2 ** (-days / 365) : 0];
-        }),
+        history.map(([term, { date }]) => [
+          term,
+          historyBonus(focus.date, date, recencyWeight),
+        ]),
       );
       const terms = [...focusTerms, ...genericTerms, ...contextTerms];
       const query = {
@@ -316,6 +322,7 @@ function settings(
   const values = Object.fromEntries(
     names.map((name) => [name, tuning[name] ?? SETTINGS[name].value]),
   ) as Record<Setting, number>;
+  if (!temporalSettings.enabled) values.recencyWeight = 0;
   trace?.(
     "settings",
     names.map((name) => ({
