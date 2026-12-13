@@ -38,6 +38,7 @@ async function rrShow() {
   if (rr.meta) return;
   try {
     rr.meta = await api("/api/match/meta");
+    rr.temporal = temporalControls("rr", rr.meta.temporal);
     $("#rr-journey").replaceChildren(...[...new Set([...rr.meta.journeys, ...rr.meta.graphs])]
       .map((id) => h("option", { value: id }, id === "demo" ? "demo-1 (timeline example)" : id)));
     $("#rr-model").replaceChildren(...(rr.meta.rerankers || []).map((name) => h("option", { value: name }, name)));
@@ -268,6 +269,8 @@ function rrBusy(busy, run) {
 async function rrRun(explainDocument) {
   const id = $("#rr-journey").value;
   if (!id || !rr.meta) return;
+  const tuning = rr.temporal();
+  if (!tuning) return;
   const ticket = ++rr.ticket;
   const ai = rr.input === "ai_summary_rerank";
   // as on the Matcher screen: the AI approach reads the timeline, graph + keyword the graph
@@ -283,7 +286,7 @@ async function rrRun(explainDocument) {
     if (ticket !== rr.ticket) return; // another journey was chosen meanwhile
     if (explainDocument) run.variants = rrVariants(patient);
     // no summaries: this screen shows none, and Gemma would take minutes
-    const request = { [kind]: patient, algorithm: run.input, limit: 10, summaries: false };
+    const request = { [kind]: patient, tuning, algorithm: run.input, limit: 10, summaries: false };
     if (explainDocument) request.explain_document = explainDocument;
     const body = { request, via: "direct", reranker: run.model || undefined, technique: (ai && $("#rr-encoder").value) || undefined, run: run.id };
     const result = await api("/api/match", { method: "POST", body: JSON.stringify(body), signal: run.abort.signal });

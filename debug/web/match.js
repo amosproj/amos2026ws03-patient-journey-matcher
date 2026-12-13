@@ -12,6 +12,25 @@ const mt = {
 const mtStep = (name) => mt.result?.steps?.find((entry) => entry.step === name)?.data;
 const mtSetting = (name) => mtStep("settings")?.find((setting) => setting.name === name)?.value;
 
+// Shared by the three local matching screens. Each screen keeps its own experiment.
+function temporalControls(prefix, defaults) {
+  const enabled = h("input", { type: "checkbox", class: "switch", role: "switch", checked: defaults.enabled });
+  const weight = h("input", { type: "number", min: 0, max: 1, step: "any", required: true, value: defaults.weight });
+  const field = h("label", { class: "field" }, "Weight (0–1)", weight);
+  const update = () => { weight.disabled = !enabled.checked; };
+  enabled.onchange = update;
+  update();
+  const box = h("section", { class: "extension", id: prefix + "-temporal" },
+    h("label", { class: "switch-row" }, h("span", {}, "Temporal bonus", h("small", {}, "Favor recent events in local matches")), enabled),
+    h("div", { class: "extension-body" }, field));
+  $("#" + prefix + "-journey").after(box);
+  return () => {
+    if (!enabled.checked) return { temporalEnabled: 0 };
+    if (!weight.reportValidity()) return null;
+    return { temporalEnabled: 1, recencyWeight: weight.valueAsNumber };
+  };
+}
+
 async function mtShow() {
   mtSwitchTab(mt.tab);
   mtSetClient(mt.client);
@@ -22,6 +41,7 @@ async function mtShow() {
       throw new Error("This debug server predates Gemma summaries. Open the URL printed by the latest make debug-ai command.");
     }
     if (first) {
+      mt.temporal = temporalControls("mt", mt.meta.temporal);
       $("#mt-summary-threshold").value = mt.meta.summary_threshold;
       $("#mt-journey").replaceChildren(
         ...[...new Set([...mt.meta.journeys, ...mt.meta.graphs])].map((id) => h("option", { value: id }, id === "demo" ? "demo-1 (timeline example)" : id)),
@@ -38,6 +58,7 @@ function mtRenderSide() {
   const mcp = mt.meta?.mcp;
   $("#mt-mcp-state").textContent = mcp ? `${mcp.url}: ${mcp.running ? "running" : "not running, start it with make start"}` : "";
   const viaMcp = $("#mt-mcp").checked;
+  if ($("#mt-temporal")) $("#mt-temporal").hidden = viaMcp;
   const provider = mt.meta?.summary_provider;
   $("#mt-summary-threshold").disabled = viaMcp || provider === "none";
   const summary = mt.meta?.summary;
@@ -165,14 +186,16 @@ function mtSetAsOf(date) {
 // The arguments as they are, plus other ranking constants, which only this screen takes.
 const mtAlgorithm = () => mt.args?.algorithm ?? "keyword";
 
-// The ranking constants are the keyword matcher's: other algorithms go without them.
 function mtRequest() {
-  if ($("#mt-mcp").checked || mtAlgorithm() !== "keyword") return mt.args;
-  const tuning = { ...mt.tuning };
+  if ($("#mt-mcp").checked) return mt.args;
+  const temporal = mt.temporal();
+  if (!temporal) return null;
+  if (mtAlgorithm() !== "keyword") return { ...mt.args, tuning: temporal };
+  const tuning = { ...mt.tuning, ...temporal };
   if ($("#mt-proximity").checked) {
     for (const input of document.querySelectorAll("#mt-proximity-fields input")) tuning[input.dataset.name] = Number(input.value);
   }
-  return Object.keys(tuning).length ? { ...mt.args, tuning } : mt.args;
+  return { ...mt.args, tuning };
 }
 
 // What the match does not say itself: how many documents hold each term, and the titles.
@@ -237,6 +260,7 @@ async function mtRun(fresh) {
   if (!mt.args) return;
   const via = $("#mt-mcp").checked ? "mcp" : "direct";
   const request = mtRequest();
+  if (!request) return;
   // The model of the AI algorithm is no argument of match_journey: the MCP server has its own.
   const technique = via === "direct" && mtAlgorithm() === "ai_summary" ? mt.model : undefined;
   const useThreshold = via === "direct" && mt.meta?.summary_provider !== "none";
@@ -485,7 +509,7 @@ function mtRenderTuning() {
   const proximity = (setting) => setting.name.startsWith("proximity");
   $("#mt-proximity-fields").replaceChildren(...settings.filter(proximity).map(mtProximitySlider));
   mtShowProximity();
-  $("#mt-tuning").replaceChildren(...settings.filter((setting) => !proximity(setting)).map((setting) => h("label", { class: "field" },
+  $("#mt-tuning").replaceChildren(...settings.filter((setting) => !proximity(setting) && setting.name !== "recencyWeight").map((setting) => h("label", { class: "field" },
     h("span", { title: `From ${setting.min} to ${setting.max}${setting.whole ? ", whole numbers" : ""}` }, setting.name, h("small", { class: "muted" }, ` (${setting.default})`)),
     h("input", { type: "number", min: setting.min, max: setting.max, step: setting.whole ? 1 : "any", value: setting.value, "data-name": setting.name, "data-default": setting.default,
       oninput: (event) => {
