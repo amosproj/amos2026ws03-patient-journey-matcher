@@ -6,8 +6,8 @@ const fuStep = (name) => fu.result?.steps?.find((entry) => entry.step === name)?
 async function fuShow() {
   if (fu.meta) return;
   try {
-    fu.meta = await api("/api/match/meta");
-    fu.temporal = temporalControls("fu", fu.meta.temporal);
+    fu.meta = await matchMeta();
+    fu.temporal = temporalControls("fu", fu.meta.temporal_weight);
     $("#fu-journey").replaceChildren(...[...new Set([...fu.meta.journeys, ...fu.meta.graphs])]
       .map((id) => h("option", { value: id }, id === "demo" ? "demo-1 (timeline example)" : id)));
     if (fu.meta.missing) $("#fu-error").textContent = fu.meta.missing;

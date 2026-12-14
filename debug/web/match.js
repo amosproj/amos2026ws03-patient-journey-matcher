@@ -12,10 +12,21 @@ const mt = {
 const mtStep = (name) => mt.result?.steps?.find((entry) => entry.step === name)?.data;
 const mtSetting = (name) => mtStep("settings")?.find((setting) => setting.name === name)?.value;
 
-// Shared by the three local matching screens. Each screen keeps its own experiment.
-function temporalControls(prefix, defaults) {
-  const enabled = h("input", { type: "checkbox", class: "switch", role: "switch", checked: defaults.enabled });
-  const weight = h("input", { type: "number", min: 0, max: 1, step: "any", required: true, value: defaults.weight });
+// What the three local matching screens start from. A server that was started before this page's
+// code answers without the temporal weight.
+async function matchMeta() {
+  const meta = await api("/api/match/meta");
+  if (meta.temporal_weight == null) throw new Error(OUTDATED_SERVER);
+  return meta;
+}
+
+// The temporal bonus of keyword and graph for a local match: off, or a weight. Shared by the three
+// local matching screens; each keeps its own. `configured` is the server's TEMPORAL_WEIGHT.
+function temporalControls(prefix, configured) {
+  const on = Number(configured) > 0;
+  const enabled = h("input", { type: "checkbox", class: "switch", role: "switch", checked: on });
+  // without a weight of the server: 0.2, the one the bonus was measured with (#77)
+  const weight = h("input", { type: "number", min: 0, max: 1, step: "any", required: true, value: on ? configured : 0.2 });
   const field = h("label", { class: "field" }, "Weight (0–1)", weight);
   const update = () => { weight.disabled = !enabled.checked; };
   enabled.onchange = update;
@@ -25,9 +36,8 @@ function temporalControls(prefix, defaults) {
     h("div", { class: "extension-body" }, field));
   $("#" + prefix + "-journey").after(box);
   return () => {
-    if (!enabled.checked) return { temporalEnabled: 0 };
-    if (!weight.reportValidity()) return null;
-    return { temporalEnabled: 1, recencyWeight: weight.valueAsNumber };
+    if (!enabled.checked) return { recencyWeight: 0 };
+    return weight.reportValidity() ? { recencyWeight: weight.valueAsNumber } : null;
   };
 }
 
@@ -36,12 +46,12 @@ async function mtShow() {
   mtSetClient(mt.client);
   try {
     const first = !mt.meta;
-    mt.meta = await api("/api/match/meta");
+    mt.meta = await matchMeta();
     if (mt.meta.summary_threshold == null) {
       throw new Error("This debug server predates Gemma summaries. Open the URL printed by the latest make debug-ai command.");
     }
     if (first) {
-      mt.temporal = temporalControls("mt", mt.meta.temporal);
+      mt.temporal = temporalControls("mt", mt.meta.temporal_weight);
       $("#mt-summary-threshold").value = mt.meta.summary_threshold;
       $("#mt-journey").replaceChildren(
         ...[...new Set([...mt.meta.journeys, ...mt.meta.graphs])].map((id) => h("option", { value: id }, id === "demo" ? "demo-1 (timeline example)" : id)),
@@ -58,7 +68,6 @@ function mtRenderSide() {
   const mcp = mt.meta?.mcp;
   $("#mt-mcp-state").textContent = mcp ? `${mcp.url}: ${mcp.running ? "running" : "not running, start it with make start"}` : "";
   const viaMcp = $("#mt-mcp").checked;
-  if ($("#mt-temporal")) $("#mt-temporal").hidden = viaMcp;
   const provider = mt.meta?.summary_provider;
   $("#mt-summary-threshold").disabled = viaMcp || provider === "none";
   const summary = mt.meta?.summary;
@@ -187,7 +196,8 @@ function mtSetAsOf(date) {
 const mtAlgorithm = () => mt.args?.algorithm ?? "keyword";
 
 function mtRequest() {
-  if ($("#mt-mcp").checked) return mt.args;
+  // as they are: the MCP server ranks with its own constants, and the AI approach has none
+  if ($("#mt-mcp").checked || mtAlgorithm().startsWith("ai_summary")) return mt.args;
   const temporal = mt.temporal();
   if (!temporal) return null;
   if (mtAlgorithm() !== "keyword") return { ...mt.args, tuning: temporal };
@@ -334,6 +344,8 @@ function mtRenderAlgorithm() {
   const algorithm = mtAlgorithm(), viaMcp = $("#mt-mcp").checked;
   for (const button of document.querySelectorAll("#mt-algorithm button")) button.classList.toggle("active", button.dataset.value === algorithm);
   $("#mt-model-field").hidden = algorithm !== "ai_summary";
+  // Keyword and graph apply the temporal bonus, the AI approach does not; the MCP server has its own weight.
+  if ($("#mt-temporal")) $("#mt-temporal").hidden = viaMcp || algorithm.startsWith("ai_summary");
   for (const button of document.querySelectorAll("#mt-model button")) {
     button.classList.toggle("active", !viaMcp && button.dataset.value === mt.model);
     button.disabled = viaMcp;

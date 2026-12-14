@@ -371,7 +371,7 @@ def test_mcp_matches_use_server_configuration(module, monkeypatch):
     request = {"journey": {"patient_id": "demo"}, "algorithm": "keyword"}
     matching.match(
         {
-            "request": {**request, "tuning": {"temporalEnabled": 0}},
+            "request": {**request, "tuning": {"recencyWeight": 0.3}},
             "via": "mcp",
             "summary_threshold": 3000,
         }
@@ -379,15 +379,16 @@ def test_mcp_matches_use_server_configuration(module, monkeypatch):
     call.assert_called_once_with("match_journey", request)
 
 
-def test_temporal_overrides_only_affect_the_local_match(module, monkeypatch):
+def test_the_temporal_weight_of_a_request_only_reaches_its_local_match(module, monkeypatch):
     matching = part("matching")
     monkeypatch.setattr(matching, "matcher_environment", lambda: {"TEMPORAL_WEIGHT": "0.2"})
     popen = matcher_process()
     monkeypatch.setattr(matching.subprocess, "Popen", popen)
-    tuning = {"temporalEnabled": 0, "recencyWeight": 0.3}
     for algorithm in ("keyword", "graph", "graph_keyword"):
-        matching.match({"request": {"algorithm": algorithm, "tuning": tuning}})
-        env = popen.call_args.kwargs["env"]
-        assert env["TEMPORAL_BONUS_ENABLED"] == "false"
-        assert env["TEMPORAL_WEIGHT"] == "0.3"
+        for weight, passed in ((0.3, "0.3"), (0, "0")):
+            tuning = {"recencyWeight": weight}
+            matching.match({"request": {"algorithm": algorithm, "tuning": tuning}})
+            assert popen.call_args.kwargs["env"]["TEMPORAL_WEIGHT"] == passed
     assert matching.match_environment({}) == {"TEMPORAL_WEIGHT": "0.2"}
+    with pytest.raises(ValueError, match="recencyWeight"):
+        matching.match_environment({"tuning": {"recencyWeight": "0.3"}})
