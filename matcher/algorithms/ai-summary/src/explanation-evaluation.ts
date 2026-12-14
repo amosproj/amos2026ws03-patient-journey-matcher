@@ -140,7 +140,7 @@ export async function evaluateSemanticExplanation(
       shapley: agreement(shapley),
     },
   };
-  const top = await search.rank(whole, options, state);
+  const top = await search.rank(whole, options);
   const rank = (rows: typeof top) =>
     rows.find((hit) => hit.documentId === target)?.rank ?? null;
   const cohorts: Cohort[] = [
@@ -188,28 +188,24 @@ export async function evaluateSemanticExplanation(
       const remaining = [...state.context, state.focus].filter(
         (event) => !events.slice(0, index + 1).includes(event),
       );
-      if (!remaining.length) return undefined;
+      if (!remaining.length) return "";
       const focus = remaining.reduce((latest, event) =>
         event.date >= latest.date ? event : latest,
       );
-      return {
+      return queryText({
         focus,
         context: remaining.filter((event) => event !== focus),
-      };
+      });
     });
     const vectors = await encode(
       "query",
-      probes.map((probe) =>
-        probe ? queryText(probe) : queryText(state, () => false),
-      ),
+      probes.map((probe) => probe || queryText(state, () => false)),
     );
     const scores = [
       baseline,
       ...vectors.map((vector) => cosine(vector, resource.embedding)),
     ];
-    const modified = probes[0]
-      ? await search.rank(vectors[0], options, probes[0])
-      : [];
+    const modified = probes[0] ? await search.rank(vectors[0], options) : [];
     curves.push({
       name,
       scores,

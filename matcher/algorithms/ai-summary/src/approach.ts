@@ -19,7 +19,6 @@ export {
   createSemanticExplanation,
   type SemanticProgress,
 } from "./explanation.ts";
-export { eventBonus } from "./recency.ts";
 export { indexTable } from "./schema.ts";
 
 /** Texts in one request to the encoder: the most its worker takes (scripts/semantic.py). */
@@ -125,7 +124,7 @@ export function createSemanticApproach({
           queryText(state),
         ]);
         const encoded = performance.now();
-        const rows = await search.rank(vector, options, state);
+        const rows = await search.rank(vector, options);
         trace?.("semantic", {
           ...modelSettings,
           encoder_ms: encoded - started,

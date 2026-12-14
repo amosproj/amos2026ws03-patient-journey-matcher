@@ -1,4 +1,3 @@
-import { eventBonus } from "@matcher/ai-summary";
 import type { JourneyState, Matcher } from "@matcher/core";
 import { type DocumentRow, metadataText, type Queryable } from "@matcher/db";
 import {
@@ -110,7 +109,6 @@ export function createRerankedMatcher({
         [hits.map((hit) => hit.documentId)],
       );
       const documents = new Map(rows.map((row) => [row.id, row]));
-      const bonus = eventBonus(state);
       // deleted since the search: no text, and the server drops it anyway
       const found = hits.flatMap((hit, index) => {
         const row = documents.get(hit.documentId);
@@ -118,7 +116,6 @@ export function createRerankedMatcher({
           ? [
               {
                 hit,
-                boost: bonus?.(row) ?? 0,
                 before: index + 1,
                 title: row.title,
                 text: metadataText(row),
@@ -149,13 +146,9 @@ export function createRerankedMatcher({
       const { scores, queryEnd } = scored;
       const read =
         queryEnd === undefined ? undefined : readHistory(state, queryEnd);
-      // Only the fresh model score gets the bonus. Keep the candidate order on ties.
+      // tie: keep the matcher's order (bf16 scores often tie)
       const ranked = found
-        .map((candidate, index) => ({
-          ...candidate,
-          probability: scores[index],
-          score: scores[index] * (1 + candidate.boost),
-        }))
+        .map((candidate, index) => ({ ...candidate, score: scores[index] }))
         .sort((a, b) => b.score - a.score || a.before - b.before);
       trace?.("rerank", {
         model,
@@ -164,16 +157,13 @@ export function createRerankedMatcher({
         query,
         // what of the journey the reranker read: up to here, with these history events
         ...(read && { queryEnd, read: read.map(({ event }) => event.id) }),
-        candidates: ranked.map(
-          ({ hit, before, probability, boost, title, text }) => ({
-            documentId: hit.documentId,
-            before,
-            score: probability,
-            ...(boost > 0 && { recencyBoost: boost }),
-            title,
-            text,
-          }),
-        ),
+        candidates: ranked.map(({ hit, before, score, title, text }) => ({
+          documentId: hit.documentId,
+          before,
+          score,
+          title,
+          text,
+        })),
       });
       if (trace && explainDocument !== undefined) {
         const candidate = ranked.find(
@@ -188,7 +178,7 @@ export function createRerankedMatcher({
           }
           trace("rerank.why", {
             documentId: explainDocument,
-            score: candidate.probability,
+            score: candidate.score,
             variants: await scoresWithout(
               reranker,
               model,

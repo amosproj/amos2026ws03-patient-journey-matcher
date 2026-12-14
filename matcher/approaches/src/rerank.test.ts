@@ -80,41 +80,6 @@ test("reorders the first hits of the matcher by the reranker's scores and keeps 
   ]);
 });
 
-test("reranking applies recency once to fresh model scores before limiting", async () => {
-  const matcher = createRerankedMatcher({
-    db,
-    matcher: inner,
-    model: "qwen-4b",
-    reranker: { rerank: async () => ({ scores: [0.5, 0.5, 0.1] }) },
-  });
-  for (const [newer, older] of [
-    ["a", "b"],
-    ["b", "a"],
-  ]) {
-    const journey = {
-      focus: { ...state.focus, date: "2026-01-01" },
-      context: [
-        {
-          id: "1",
-          type: "therapy",
-          label: `title ${newer}`,
-          date: "2025-01-01",
-        },
-        {
-          id: "2",
-          type: "therapy",
-          label: `title ${older}`,
-          date: "2024-01-02",
-        },
-      ],
-    };
-    const hits = await matcher.match(journey, { limit: 2 });
-    expect(hits.map((hit) => hit.documentId)).toEqual([newer, older]);
-    expect(hits[1].score).toBeCloseTo(1.05 / 1.1, 8);
-    expect(await matcher.match(journey, { limit: 1 })).toEqual([hits[0]]);
-  }
-});
-
 test("traces every candidate and, for explainDocument, its score without each history event", async () => {
   const history = {
     ...state,
