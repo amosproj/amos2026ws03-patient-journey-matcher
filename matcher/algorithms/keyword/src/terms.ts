@@ -65,7 +65,18 @@ export function eventWords(event: TermSource): EventWord[] {
 
 function clauseWords(clause: string): EventWord[] {
   const words = clause.match(/[\p{L}\p{N}]+/gu) ?? [];
-  groupMedicalNames(words);
+  // per word: the form medical names are matched in
+  const lookup = [...words];
+  // a longer German MeSH name keeps its words: "HIV-assoziierte Nephropathie"
+  const meshNames = GERMAN_MESH(words.map(normalizeName));
+  groupMedicalNames(words, lookup, (start, end) =>
+    meshNames.some(
+      (name) =>
+        name.start <= start &&
+        name.end >= end &&
+        name.end - name.start > end - start,
+    ),
+  );
   // per word: the scope of the negation it is part of
   const scopes = words.map((): Scope | undefined => undefined);
   words.forEach((_, at) => {
@@ -109,23 +120,22 @@ function clauseWords(clause: string): EventWord[] {
     return {
       word,
       term: searched(word, at)
-        ? (ENGLISH.get(word) ?? medicalTerm(word) ?? word)
+        ? (ENGLISH.get(word) ?? medicalTerm(lookup[at]) ?? word)
         : null,
     };
   });
-  // "" matches no name: a phrase never spans a known, skipped or negated word
-  const unknown = words.map((word, at) =>
-    searched(word, at) &&
-    !negated(at) &&
-    !ENGLISH.has(word) &&
-    !medicalTerm(word)
-      ? normalizeName(word)
-      : "",
+  // "" matches no name: a phrase never spans a skipped or negated word; numbers stay ("Typ 2")
+  const names = words.map((word, at) =>
+    !scopes[at] && !negated(at) && !SKIP.has(word) ? normalizeName(word) : "",
   );
-  for (const { value, start, end } of GERMAN_MESH(unknown).toReversed()) {
+  for (const { value, start, end } of GERMAN_MESH(names).toReversed()) {
     const word = words.slice(start, end).join(" ");
-    if (value !== word)
-      result.splice(start, end - start, { word, term: value });
+    // the lists beat a one-word MeSH name, a longer one beats them: "nichtkleinzelliges Lungenkarzinom"
+    if (end - start === 1 && (ENGLISH.has(word) || medicalTerm(word))) continue;
+    const term = value;
+    // also when the same if it holds a number, which would be dropped on its own
+    if (term !== word || words.slice(start, end).some((w) => !/\p{L}/u.test(w)))
+      result.splice(start, end - start, { word, term });
   }
   return result;
 }

@@ -234,3 +234,22 @@ test("groups medical names before applying negation and respects clause boundari
     }),
   ).toEqual(["breast cancer"]);
 });
+
+test("lets a longer German MeSH name win over the lists, numbers included", () => {
+  expect(eventTerms({ label: "Nichtkleinzelliges Lungenkarzinom" })).toEqual([
+    "carcinoma non small cell lung",
+  ]);
+  expect(eventTerms({ label: "Ischämischer Schlaganfall" })).toEqual([
+    "ischemic stroke",
+  ]);
+  // T-DM1, a drug of its own
+  expect(eventTerms({ label: "Trastuzumab Emtansin" })).toEqual([
+    "ado trastuzumab emtansine",
+  ]);
+  expect(eventTerms({ label: "HIV-assoziierte Nephropathie" })).toEqual([
+    "aids associated nephropathy",
+  ]);
+  expect(eventTerms({ label: "Diabetes mellitus Typ 2" })).toEqual([
+    "diabetes mellitus type 2",
+  ]);
+});
