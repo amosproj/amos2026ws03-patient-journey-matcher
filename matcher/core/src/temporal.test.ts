@@ -1,43 +1,27 @@
-import { afterEach, expect, test, vi } from "vitest";
-import { readTemporalSettings } from "./temporal.ts";
+import { expect, test } from "vitest";
+import { historyBonus, readTemporalWeight } from "./temporal.ts";
 
-afterEach(() => {
-  vi.unstubAllEnvs();
-  vi.resetModules();
+test("the bonus is off unless TEMPORAL_WEIGHT is set; Make passes an unset variable as empty", () => {
+  expect(readTemporalWeight({})).toBe(0);
+  expect(readTemporalWeight({ TEMPORAL_WEIGHT: "" })).toBe(0);
+  expect(readTemporalWeight({ TEMPORAL_WEIGHT: " 0.3 " })).toBe(0.3);
 });
 
-test("empty Make variables keep the original defaults", () => {
-  expect(
-    readTemporalSettings({
-      TEMPORAL_BONUS_ENABLED: "",
-      TEMPORAL_WEIGHT: "",
-    }),
-  ).toEqual({ enabled: true, weight: 0.2 });
-});
+test.each(["NaN", "-1", "1.1", "20", "true"])(
+  "rejects TEMPORAL_WEIGHT=%s",
+  (value) => {
+    expect(() => readTemporalWeight({ TEMPORAL_WEIGHT: value })).toThrow(
+      "TEMPORAL_WEIGHT",
+    );
+  },
+);
 
-test("the switch preserves configured values and overrides a per-match weight", async () => {
-  vi.stubEnv("TEMPORAL_BONUS_ENABLED", "false");
-  vi.stubEnv("TEMPORAL_WEIGHT", "0.3");
-  vi.resetModules();
-  const off = await import("./temporal.ts");
-  expect(off.temporalSettings).toEqual({
-    enabled: false,
-    weight: 0.3,
-  });
-  expect(off.historyBonus("2026-04-01", "2025-04-01", 1)).toBe(0);
-  vi.stubEnv("TEMPORAL_BONUS_ENABLED", "true");
-  vi.resetModules();
-  const on = await import("./temporal.ts");
-  expect(on.historyBonus("2026-04-01", "2025-04-01")).toBeCloseTo(0.15);
-  expect(on.historyBonus("2026-04-01", "2026-04-02")).toBe(0);
-  expect(on.historyBonus("2026-04-01", undefined)).toBe(0);
-});
-
-test.each([
-  ["TEMPORAL_BONUS_ENABLED", "maybe"],
-  ["TEMPORAL_WEIGHT", "NaN"],
-  ["TEMPORAL_WEIGHT", "-1"],
-  ["TEMPORAL_WEIGHT", "1.1"],
-])("rejects invalid %s=%s", (key, value) => {
-  expect(() => readTemporalSettings({ [key]: value })).toThrow(key);
+test("the bonus halves every 365 days before the focus and is 0 without a past date", () => {
+  expect(historyBonus("2026-04-01", "2026-04-01", 0.3)).toBe(0.3);
+  expect(historyBonus("2026-04-01", "2025-04-01", 0.3)).toBeCloseTo(0.15);
+  expect(historyBonus("2026-04-01", "2026-04-02", 0.3)).toBe(0);
+  expect(historyBonus("2026-04-01", undefined, 0.3)).toBe(0);
+  expect(historyBonus("2026-04-01", "2025-04-01", 0)).toBe(0);
+  // without a weight: the one the tests run with (vitest.config.ts)
+  expect(historyBonus("2026-04-01", "2025-04-01")).toBeCloseTo(0.1);
 });

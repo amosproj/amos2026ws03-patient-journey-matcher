@@ -6,7 +6,7 @@ import {
   type MatchOptions,
   RANK_CONSTANT,
   reciprocalRankFusion,
-  temporalSettings,
+  temporalWeight,
 } from "@matcher/core";
 import { publishedBetween, type Queryable } from "@matcher/db";
 import {
@@ -19,8 +19,11 @@ import { eventTerms, eventWords, isGeneric } from "./terms.ts";
 
 // ranking constants; `tuning` sets others within min..max (debug UI)
 const SETTINGS = {
+  // off by default: TEMPORAL_WEIGHT, read at the first match
   recencyWeight: {
-    value: temporalSettings.weight,
+    get value() {
+      return temporalWeight();
+    },
     min: 0,
     max: 1,
     whole: false,
@@ -322,7 +325,6 @@ function settings(
   const values = Object.fromEntries(
     names.map((name) => [name, tuning[name] ?? SETTINGS[name].value]),
   ) as Record<Setting, number>;
-  if (!temporalSettings.enabled) values.recencyWeight = 0;
   trace?.(
     "settings",
     names.map((name) => ({

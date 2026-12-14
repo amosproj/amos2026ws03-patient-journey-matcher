@@ -1,7 +1,7 @@
 .PHONY: build test start debug sbom db seed index classify benchmark-graph transcribe graph
 
 PORT ?= 8765
-export TEMPORAL_BONUS_ENABLED TEMPORAL_WEIGHT
+export TEMPORAL_WEIGHT
 export SEMANTIC_MODEL SEMANTIC_MODELS SEMANTIC_URL SEMANTIC_DEVICE RERANK_MODEL SUMMARY_URL SUMMARY_MODEL SUMMARY_DEVICE SUMMARY_PROVIDER GEMINI_MODEL SUMMARY_THRESHOLD_CHARACTERS
 
 # With the root .env, `make test` runs the database tests against the database from `make db`
