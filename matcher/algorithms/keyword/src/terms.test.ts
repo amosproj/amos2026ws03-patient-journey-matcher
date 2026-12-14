@@ -237,7 +237,7 @@ test("groups medical names before applying negation and respects clause boundari
 
 test("lets a longer German MeSH name win over the lists, numbers included", () => {
   expect(eventTerms({ label: "Nichtkleinzelliges Lungenkarzinom" })).toEqual([
-    "carcinoma non small cell lung",
+    "non small cell lung cancer",
   ]);
   expect(eventTerms({ label: "Ischämischer Schlaganfall" })).toEqual([
     "ischemic stroke",
@@ -250,6 +250,6 @@ test("lets a longer German MeSH name win over the lists, numbers included", () =
     "aids associated nephropathy",
   ]);
   expect(eventTerms({ label: "Diabetes mellitus Typ 2" })).toEqual([
-    "diabetes mellitus type 2",
+    "type 2 diabetes mellitus",
   ]);
 });

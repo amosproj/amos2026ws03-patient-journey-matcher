@@ -49,3 +49,9 @@ test("distinguishes triple-negative disease from a negative finding", () => {
     [],
   );
 });
+
+test("finds a concept by its other MeSH names, not by a broader descriptor", () => {
+  expect(eventTerms({ label: "Breast tumor" })).toEqual(["breast cancer"]);
+  expect(eventTerms({ label: "Brustkarzinom" })).toEqual(["breast cancer"]);
+  expect(eventTerms({ label: "Radiochirurgie" })).toEqual(["radiosurgery"]);
+});

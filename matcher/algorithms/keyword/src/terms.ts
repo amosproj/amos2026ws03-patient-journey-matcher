@@ -132,7 +132,7 @@ function clauseWords(clause: string): EventWord[] {
     const word = words.slice(start, end).join(" ");
     // the lists beat a one-word MeSH name, a longer one beats them: "nichtkleinzelliges Lungenkarzinom"
     if (end - start === 1 && (ENGLISH.has(word) || medicalTerm(word))) continue;
-    const term = value;
+    const term = medicalTerm(value) ?? value;
     // also when the same if it holds a number, which would be dropped on its own
     if (term !== word || words.slice(start, end).some((w) => !/\p{L}/u.test(w)))
       result.splice(start, end - start, { word, term });
