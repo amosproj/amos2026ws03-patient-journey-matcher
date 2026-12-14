@@ -253,3 +253,12 @@ test("lets a longer German MeSH name win over the lists, numbers included", () =
     "type 2 diabetes mellitus",
   ]);
 });
+
+test("spells a German word as its English MeSH word", () => {
+  expect(eventTerms({ label: "Exazerbation, Mesalazin" })).toEqual([
+    "exacerbation",
+    "mesalazine",
+  ]);
+  // "costen" is in one MeSH name only (Costen syndrome)
+  expect(eventTerms({ label: "Kosten" })).toEqual(["kosten"]);
+});

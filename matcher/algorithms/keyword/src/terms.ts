@@ -7,7 +7,12 @@ import {
 } from "@matcher/terminology";
 // journey vocabulary: translations, skip words, negations, generic terms
 import german from "../data/german-terms.json" with { type: "json" };
-import { groupMedicalNames, medicalNames, medicalTerm } from "./synonyms.ts";
+import {
+  englishSpelling,
+  groupMedicalNames,
+  medicalNames,
+  medicalTerm,
+} from "./synonyms.ts";
 
 // Map: a plain object also answers "constructor"
 const ENGLISH = new Map<string, string>(Object.entries(german.translations));
@@ -137,7 +142,13 @@ function clauseWords(clause: string): EventWord[] {
     if (term !== word || words.slice(start, end).some((w) => !/\p{L}/u.test(w)))
       result.splice(start, end - start, { word, term });
   }
-  return result;
+  return result.map((entry) => {
+    if (entry.term !== entry.word || medicalTerm(entry.word)) return entry;
+    const english = englishSpelling(entry.word);
+    return english
+      ? { ...entry, term: medicalTerm(english) ?? english }
+      : entry;
+  });
 }
 
 /** German MeSH names, each to its English heading, both normalized; none in capitals. */

@@ -43,6 +43,16 @@ for (const [name, concept] of found) {
 }
 const phrases = phraseLookup(names);
 
+// English MeSH words: the one-word names, and per word in how many descriptors it occurs
+const oneWordNames = new Set<string>();
+const descriptorsOf = new Map<string, number>();
+for (const { normalized } of descriptors) {
+  for (const name of normalized)
+    if (!name.includes(" ")) oneWordNames.add(name);
+  for (const word of new Set(normalized.flatMap((name) => name.split(" "))))
+    descriptorsOf.set(word, (descriptorsOf.get(word) ?? 0) + 1);
+}
+
 /**
  * Joins the words of a medical name before negations are read, so "not radiation therapy"
  * negates the entire term. `lookup`, spliced alike, holds the form each word is matched in,
@@ -65,6 +75,33 @@ export function groupMedicalNames(
 /** The search term of a medical name, if the list or the MeSH names of its concept hold it. */
 export function medicalTerm(name: string) {
   return names.get(normalizeName(name));
+}
+
+/** The English MeSH spelling of a German word, with c for k and z and English endings: Exazerbation → exacerbation, Mesalazin → mesalazine. */
+export function englishSpelling(word: string): string | undefined {
+  const german = normalizeName(word);
+  if (german.length < 5 || descriptorsOf.has(german)) return undefined;
+  const stems = new Set([
+    german,
+    german.replaceAll("k", "c"),
+    german.replaceAll("z", "c"),
+    german.replaceAll(/[kz]/g, "c"),
+  ]);
+  for (const stem of stems) {
+    for (const candidate of [
+      stem,
+      `${stem}e`,
+      stem.replace(/ose$/, "osis"),
+      stem.replace(/ie$/, "y"),
+      stem.replace(/isch$/, "ic"),
+      stem.replace(/itat$/, "ity"),
+    ]) {
+      // a name of its own or a word of two descriptors: not "costen" (Costen syndrome) for "Kosten"
+      const trusted =
+        oneWordNames.has(candidate) || (descriptorsOf.get(candidate) ?? 0) >= 2;
+      if (candidate !== german && trusted) return candidate;
+    }
+  }
 }
 
 /** Only the focus gets alternatives, each once regardless of focus weight. */
