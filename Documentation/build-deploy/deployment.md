@@ -110,6 +110,22 @@ On the VM:
 | Update to the newest `main` | `cd /opt/patient-journey-matcher && git pull && sudo bash deploy/vm-setup.sh` |
 | Log of the setup | `/var/log/matcher-setup.log` |
 
+**Debug UI.** Two [debug UIs](../../debug/README.md) run on the VM: `matcher-debug` on port 8765 with the full database and `matcher-debug-benchmark` on port 8767 with the [benchmark snapshot](../../research/benchmark-dataset.md#corpus-snapshot). One tunnel opens both, at `http://127.0.0.1:8765` and `http://127.0.0.1:8767`:
+
+```sh
+ssh -N -L 8765:127.0.0.1:8765 -L 8767:127.0.0.1:8767 debian@172.17.72.205
+```
+
+An update does not restart them: run `sudo systemctl restart matcher-debug matcher-debug-benchmark` after it. A reboot stops them; start them again on the VM:
+
+```sh
+# full database, port 8765
+sudo systemd-run --unit matcher-debug --uid debian --working-directory /opt/patient-journey-matcher make debug
+# benchmark snapshot, port 8767: the database URL of crawler/.env with the database benchmark_v1
+sudo systemd-run --unit matcher-debug-benchmark --uid debian --working-directory /opt/patient-journey-matcher \
+  bash -c 'DATABASE_URL=$(grep ^DATABASE_URL= crawler/.env | cut -d= -f2- | sed s#/patient_journey_matcher#/benchmark_v1#) exec make debug PORT=8767'
+```
+
 ## Scheduled crawls
 
 Every night a systemd timer starts one crawler container per data source (`crawler-<source>` in [`compose.yaml`](../../compose.yaml)), and in the morning `make index` adds the new documents to the indexes. Each run goes through the topics one after another, stores each when it is done and continues from that topic's last successful run (`--since auto`, see [crawler](../../crawler/README.md#run)). A topic without one, as on a new VM or with a new topic file, is crawled without a date. `--max-results` caps every query, channel or feed in every run, so it also sets the size of this first crawl. Any successful run counts, even a small one such as that of `make seed`, and a query, channel or feed added to a topic later starts from the topic's last run. To fill in such a topic, crawl it once without a date and with the results per run below (see the tasks).
