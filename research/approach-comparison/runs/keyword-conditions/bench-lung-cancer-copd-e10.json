@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:22613172",
+      "title": "Impulse oscillometry may be of value in detecting early manifestations of COPD"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:15971385",
+      "title": "Non-tuberculosis opportunistic infections and other lung diseases in HIV-infected infants and children"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:19938970",
+      "title": "Clinical significance of radiologic characterizations in COPD"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:24818955",
+      "title": "Diaphragmatic motion studied by M-mode ultrasonography in combined pulmonary fibrosis and emphysema"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:11292207",
+      "title": "Mixed infiltrative and obstructive disease on high-resolution CT: differential diagnosis and functional correlates in a consecutive series"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:19617404",
+      "title": "Sex differences in emphysema and airway disease in smokers"
+    },
+    {
+      "rank": 7,
+      "source_id": "zenodo:13732030",
+      "title": "Utility of Bedside Lung Ultrasound in Emergency (Blue) Protocol as a Diagnostic Tool in Patient with Acute Respiratory Distress Presenting in Emergency Department"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:28013116",
+      "title": "Low Risk of Pneumonia From Pneumocystis jirovecii Infection in Patients With Inflammatory Bowel Disease Receiving Immune Suppression"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:22466512",
+      "title": "Chronic hypersensitivity pneumonitis: high resolution computed tomography patterns and pulmonary function indices as prognostic determinants"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:20860505",
+      "title": "A randomized study of endobronchial valves for advanced emphysema"
+    }
+  ]
+}

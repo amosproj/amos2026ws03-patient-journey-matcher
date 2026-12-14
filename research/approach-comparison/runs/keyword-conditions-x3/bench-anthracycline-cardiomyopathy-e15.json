@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:39828108",
+      "title": "Sacubitril-valsartan in Cancer therapy-induced heart failure: A systematic review and meta-analysis of functional and hemodynamic parameters"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:17950147",
+      "title": "Intravenous iron reduces NT-pro-brain natriuretic peptide in anemic patients with chronic heart failure and renal insufficiency"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:30051186",
+      "title": "Iron deficiency in patients with heart failure with preserved ejection fraction and its association with reduced exercise capacity, muscle strength and quality of life"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:41870675",
+      "title": "ANSWER-HF: sacubitril-valsartan reduces NT-proBNP in heart failure due to Chagas cardiomyopathy despite no reverse remodeling"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:31475295",
+      "title": "Association of Change in N-Terminal Pro-B-Type Natriuretic Peptide Following Initiation of Sacubitril-Valsartan Treatment With Cardiac Structure and Function in Patients With Heart Failure With Reduced Ejection Fraction"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:33766629",
+      "title": "Combination pharmacotherapies for cardiac reverse remodeling in heart failure patients with reduced ejection fraction: A systematic review and network meta-analysis of randomized clinical trials"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:33581182",
+      "title": "Sacubitril-valsartan treatment is associated with decrease in central apneas in patients with heart failure with reduced ejection fraction"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:38721803",
+      "title": "Reduced congestion and improved response to a fluid/sodium challenge in chronic heart failure patients after initiation of sacubitril/valsartan: The NATRIUM-HF study"
+    },
+    {
+      "rank": 9,
+      "source_id": "zenodo:18419664",
+      "title": "Clinical Guideline Recommendations: The Role of Perioperative Myocardial Injury Biomarkers (High-Sensitivity Troponin and NT-proBNP) in Predicting Prolonged Inotropic Support and Hemodynamic Instability Following Heart Valve Surgery"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:25418979",
+      "title": "Galectin-3 in patients with heart failure with preserved ejection fraction: results from the Aldo-DHF trial"
+    }
+  ]
+}

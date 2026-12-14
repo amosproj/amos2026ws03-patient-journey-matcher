@@ -196,7 +196,7 @@ All three pass the bar of 0.88, but all three graded the calibration pairs a lit
 
 ### Older health problems and medicines (#132)
 
-Keyword keeps up to 5 health problems and medicines of the older events in the query, three times each by default ([how](../Documentation/design/keyword-matching.md#how-it-works)); `keyword-conditions` counts them once. Their 17 new sources were graded by Claude Opus 5.5 and GPT-6.1 Sol only (weighted kappa 0.894 to 0.955), so the votes are not in benchmark v1 and each judge is given alone.
+Keyword keeps up to 5 health problems and medicines of the older events in the query, three times each by default ([how](../Documentation/design/keyword-matching.md#how-it-works)); `keyword-conditions` counts them once. Their 17 new sources were graded by Claude Opus 5.5 and GPT-6.1 Sol only (weighted kappa 0.894 to 0.955), so the votes are not in benchmark v1 and each judge is given alone. The lists are in [`runs/keyword-conditions-x3`](approach-comparison/runs/keyword-conditions-x3/) (three times) and [`runs/keyword-conditions`](approach-comparison/runs/keyword-conditions/) (once), and each judge's votes with the new ones in [`votes-132/`](approach-comparison/votes-132/); `compare` with one of those as `--votes` gives the table again.
 
 | Points | Measure | Claude Opus 5.5: three times / once / before | GPT-6.1 Sol: three times / once / before |
 |---|---|---|---|
@@ -204,7 +204,7 @@ Keyword keeps up to 5 health problems and medicines of the older events in the q
 | 15 `holdout` points with one health problem | Precision@5 | 0.520 / 0.493 / 0.493 | 0.507 / 0.493 / 0.480 |
 | All 37 points | nDCG@10, three times − before | +0.026 (p 0.035) | +0.035 (p 0.008) |
 
-Three times helps the points with several health problems without lowering precision for those with one; once changes little. Only 8 points have several health problems. The lists of `keyword` and `keyword-proximity` in [`runs/`](approach-comparison/runs/) predate this change.
+Three times helps the points with several health problems without lowering precision for those with one; once changes little. Only 8 points have several health problems. The lists of `keyword` and `keyword-proximity` in [`runs/`](approach-comparison/runs/) predate this change, and those of three times predate the one place per MeSH heading, which changes 2 points (prostate e07 and e14).
 
 ## Response time
 

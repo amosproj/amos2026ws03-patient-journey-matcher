@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "zenodo:21623098",
+      "title": "Toxicological Evaluation of Capox Regimen in Colorectal Cancer Therapy"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:19220378",
+      "title": "Capecitabine plus oxaliplatin vs fluorouracil plus oxaliplatin as first line treatment for metastatic colorectal caner - meta-analysis of six randomized trials"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:30638100",
+      "title": "Long-term neuropathy and quality of life in colorectal cancer patients treated with oxaliplatin containing adjuvant chemotherapy"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:15169795",
+      "title": "XELOX (capecitabine plus oxaliplatin): active first-line therapy for patients with metastatic colorectal cancer"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:27038553",
+      "title": "Oxaliplatin-Induced Neuropathy: A Long-Term Clinical and Neurophysiologic Follow-Up Study"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:11919232",
+      "title": "Phase II study of capecitabine and oxaliplatin in first- and second-line treatment of advanced or metastatic colorectal cancer"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:20089559",
+      "title": "Capecitabine combined with oxaliplatin (CapOx) in clinical practice: how significant is peripheral neuropathy?"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:25012613",
+      "title": "Incidence of cold-induced peripheral neuropathy and dose modification of adjuvant oxaliplatin-based chemotherapy for patients with colorectal cancer"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:40810825",
+      "title": "A phase II study evaluating the preventive effect of topical hydrocortisone for capecitabine-induced hand-foot syndrome in patients with colorectal cancer receiving adjuvant chemotherapy with capecitabine plus oxaliplatin (T-CRACC study)"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:15948167",
+      "title": "Capecitabine plus oxaliplatin for the first-line treatment of elderly patients with metastatic colorectal carcinoma: final results of the Southern Italy Cooperative Oncology Group Trial 0108"
+    }
+  ]
+}
