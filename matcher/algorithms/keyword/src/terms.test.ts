@@ -224,6 +224,8 @@ test("names health problems and medicines by MeSH, and the disease of an ICD-10 
   expect(conditionTerm("n18")).toBe("kidney failure chronic");
   expect(conditionTerm("atrial fibrillation")).toBe("atrial fibrillation");
   expect(conditionTerm("bisoprolol")).toBe("bisoprolol");
+  expect(conditionTerm("prostate cancer")).toBe("prostatic neoplasms");
+  expect(conditionTerm("ass")).toBe("aspirin");
   expect(conditionTerm("mmhg")).toBeUndefined();
   expect(conditionTerm("besprochen")).toBeUndefined();
 });

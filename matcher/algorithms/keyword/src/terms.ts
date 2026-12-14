@@ -145,12 +145,18 @@ export function eventTerms(event: TermSource): string[] {
   return [...new Set(eventWords(event).flatMap(({ term }) => term ?? []))];
 }
 
-// the names of MeSH diseases and chemicals, for health problems and medicines (#132)
-const CONDITION_NAMES = new Set(
-  [...Object.values(mesh.diseases), ...Object.values(mesh.chemicals)].flatMap(
-    ([name, aliases]) => [name, ...aliases].map(normalizeName),
-  ),
-);
+// each name of a MeSH disease or chemical with its heading: "prostate cancer" → "prostatic
+// neoplasms"; a name of several keeps the first, diseases before chemicals (#132)
+const CONDITION_HEADINGS = new Map<string, string>();
+for (const [name, aliases] of [
+  ...Object.values(mesh.diseases),
+  ...Object.values(mesh.chemicals),
+]) {
+  const heading = normalizeName(name);
+  for (const each of [name, ...aliases].map(normalizeName)) {
+    if (!CONDITION_HEADINGS.has(each)) CONDITION_HEADINGS.set(each, heading);
+  }
+}
 
 /** The disease an ICD-10 code term names, e.g. "e11" → "diabetes mellitus type 2". */
 export function codedDisease(term: string): string | undefined {
@@ -161,9 +167,9 @@ export function codedDisease(term: string): string | undefined {
   return disease && normalizeName(disease[0]);
 }
 
-/** A health problem or medicine as a search term: a coded disease, or a MeSH disease or chemical. */
+/** The MeSH heading of a health problem or medicine: of a coded disease, or of a MeSH disease or chemical name. */
 export function conditionTerm(term: string): string | undefined {
-  return codedDisease(term) ?? (CONDITION_NAMES.has(term) ? term : undefined);
+  return codedDisease(term) ?? CONDITION_HEADINGS.get(term);
 }
 
 /** Too general to say much about a patient, e.g. "initial". */

@@ -101,10 +101,12 @@ export function createKeywordMatcher(db: Queryable): Matcher {
         0,
         conditionLimit,
       );
+      // by MeSH heading: "prostatic neoplasms" is left out besides "prostate cancer"
+      const kept = new Set(conditions.map((term) => conditionTerm(term)));
       const contextTerms = [
         ...conditions,
         ...older
-          .filter((term) => !conditions.includes(conditionTerm(term) ?? term))
+          .filter((term) => !kept.has(conditionTerm(term) ?? term))
           .slice(0, contextLimit),
       ];
       const terms = [...focusTerms, ...genericTerms, ...contextTerms];
@@ -301,18 +303,25 @@ function weightiestTerms(
 }
 
 /**
- * The health problems and medicines among the older terms, each once and not of the focus: coded
- * diagnoses first, as a code records one, while a name may be only a warning ("bei Erbrechen").
+ * The health problems and medicines among the older terms, one per MeSH heading in the words of
+ * the journey, and none of the focus: coded diagnoses first, as a code records one, while a name
+ * may be only a warning ("bei Erbrechen").
  */
 function conditionTerms(
   older: readonly string[],
   focusTerms: readonly string[],
 ): string[] {
   const coded = (term: string) => (codedDisease(term) ? 0 : 1);
-  const terms = older
-    .toSorted((a, b) => coded(a) - coded(b))
-    .flatMap((term) => conditionTerm(term) ?? []);
-  return [...new Set(terms)].filter((term) => !focusTerms.includes(term));
+  const focus = new Set(focusTerms.map((term) => conditionTerm(term) ?? term));
+  const byHeading = new Map<string, string>();
+  for (const term of older.toSorted((a, b) => coded(a) - coded(b))) {
+    const heading = conditionTerm(term);
+    if (heading && !focus.has(heading) && !byHeading.has(heading)) {
+      // a code is not searched for, the disease it names is
+      byHeading.set(heading, codedDisease(term) ?? term);
+    }
+  }
+  return [...byHeading.values()];
 }
 
 /** The constants with `tuning` applied; traced, and refused when out of range. */

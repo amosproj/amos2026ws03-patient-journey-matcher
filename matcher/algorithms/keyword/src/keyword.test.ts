@@ -647,6 +647,24 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
     ]);
   });
 
+  test("gives one place to the names of one MeSH heading, in the newest words (#132)", async () => {
+    await insert("pubmed:1", "Olaparib");
+    await indexMetadata(pool);
+    const steps = new Map<string, unknown>();
+    await createKeywordMatcher(pool).match(
+      {
+        focus: event("Olaparib"),
+        // "prostatic neoplasms" and "prostate cancer" name one heading.
+        context: [event("Prostatakrebs"), event("Prostatakarzinom")],
+      },
+      { limit: 10, trace: (step, data) => steps.set(step, data) },
+    );
+
+    expect((steps.get("terms") as { context: string[] }).context).toEqual([
+      "prostate cancer",
+    ]);
+  });
+
   test("counts the older health problems and medicines conditionWeight times (#132)", async () => {
     await insert("pubmed:1", "Olaparib");
     await indexMetadata(pool);
