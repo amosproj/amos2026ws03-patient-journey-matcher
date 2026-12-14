@@ -10,6 +10,7 @@ const root = new URL('../../', import.meta.url);
 const html = await readFile(new URL('out/oncology-review/onkologie-review.html', root), 'utf8');
 const data = JSON.parse(html.match(/const DATA = (.+);\n/)[1]);
 const key = JSON.parse(await readFile(new URL('out/oncology-review-intern/auswertungsschluessel-intern.json', root), 'utf8'));
+const benchmark = JSON.parse(await readFile(new URL('matcher/evaluation/benchmark/v1/benchmark.json', root), 'utf8'));
 
 test('all four displayed result lists exactly retain the saved top four and the date cutoff', async () => {
   for (const c of data.cases) {
@@ -25,9 +26,27 @@ test('all four displayed result lists exactly retain the saved top four and the 
   }
 });
 
+test('references include all grade-3 papers: three for prostate and five for lung', () => {
+  const expected = {
+    prostate: ['pubmed:26169616', 'pubmed:27417033', 'pubmed:43082454'],
+    lung: ['pubmed:28499515', 'pubmed:30267842', 'pubmed:31446020', 'pubmed:34122422', 'pubmed:35464480'],
+  };
+  for (const c of data.cases) {
+    const point = benchmark.points.find((p) => p.id === key.cases[c.id].pointId);
+    assert.deepEqual(c.references, expected[c.id]);
+    assert.deepEqual(new Set(c.references), new Set(point.judgments.filter((j) => j.grade === 3).map((j) => j.source_id)));
+    assert.ok(key.cases[c.id].references.every((r) => r.grade === 3));
+  }
+  // Removing the grade-2 reference must not remove it from the matching results.
+  const prostate = data.cases.find((c) => c.id === 'prostate');
+  assert.ok(!prostate.references.includes('pubmed:23306100'));
+  assert.ok(prostate.groups.A.includes('pubmed:23306100'));
+  assert.ok(prostate.groups.B.includes('pubmed:23306100'));
+});
+
 test('the portable reviewer file contains neither the approach mapping nor reference grades', async () => {
   assert.deepEqual(await readdir(new URL('out/oncology-review/', root)), ['onkologie-review.html']);
-  assert.equal(Object.keys(data.papers).length, 19);
+  assert.equal(Object.keys(data.papers).length, 20);
   for (const variant of Object.keys(key.variants)) assert.equal(html.includes(variant), false);
   for (const c of data.cases) { assert.equal('judgments' in c, false); assert.ok(c.references.every((id) => typeof id === 'string')); }
   assert.doesNotThrow(() => new Script(html.match(/<script>([\s\S]*?)<\/script>/)[1]));
@@ -84,7 +103,8 @@ test('completion counts shared papers only once per patient and includes not-ass
   }
   const progress = completion(state, data);
   assert.equal(progress.answered, progress.total);
-  assert.equal(progress.total, 19);
+  assert.equal(progress.total, 20);
+  assert.deepEqual(progress.perCase, { prostate: { answered: 7, total: 7 }, lung: { answered: 13, total: 13 } });
 });
 
 test('drag reorder supports both directions and rejects another group or unknown IDs', () => {
@@ -139,5 +159,5 @@ test('the print report includes answers from both cases and escapes reviewer tex
     for (const group of ['A', 'B']) assert.ok(report.includes(`${id}_${group}_REASON`));
   }
   assert.equal((report.match(/class="report-case"/g) ?? []).length, 2);
-  assert.equal((report.match(/class="report-paper"/g) ?? []).length, 19);
+  assert.equal((report.match(/class="report-paper"/g) ?? []).length, 20);
 });

@@ -66,7 +66,8 @@ for (const [index, definition] of definitions.entries()) {
     key.variants[variant] = { path: `research/approach-comparison/runs/${variant}`, model: variant.includes('rerank') ? 'Qwen3-Reranker-4B, 8-bit (q8), benchmark run 2026-12-06' : null };
     for (const r of top) papers[r.source_id] = { id: r.source_id, title: r.title, summary: null, fullTextUrl: null };
   }
-  const references = [...point.judgments].sort((a, b) => a.rank - b.rank).slice(0, 4);
+  // Keep every grade-3 reference rather than cutting ties at an arbitrary rank.
+  const references = point.judgments.filter((judgment) => judgment.grade === 3);
   key.cases[definition.id].references = references;
   for (const r of references) papers[r.source_id] ??= { id: r.source_id, title: r.title, summary: null, fullTextUrl: null };
   // Display reference papers without retaining the benchmark's tie order or grades.
