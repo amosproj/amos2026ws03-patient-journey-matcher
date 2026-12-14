@@ -83,7 +83,7 @@ test('all included PDF links resolve to the unchanged PDF bytes named by the Pub
 test('JSON round trip preserves responses, ranking decisions, long comments and navigation', () => {
   const state = newReview(data);
   const p = state.cases.prostate;
-  p.papers['pubmed:27417033'] = { grade: '3', reasons: ['helpful', 'research'], comment: 'Mehrzeiliger Kommentar\nmit Umlauten äöü und <Markup>.' };
+  p.papers['pubmed:27417033'] = { grade: '3', reasons: ['helpful', 'research', 'outdated'], comment: 'Mehrzeiliger Kommentar\nmit Umlauten äöü und <Markup>.' };
   p.preference = 'equal'; p.preferenceReason = 'Beide Gruppen ergänzen sich.';
   p.journeyComment = 'Hinweis zum Verlauf'; p.referenceComment = 'Kommentar zur Referenz'; p.missingTopics = 'Weitere Themen';
   p.rankings.A.reason = 'Diese Reihenfolge bevorzuge ich.';
@@ -166,7 +166,7 @@ test('the print report includes answers from both cases and escapes reviewer tex
   for (const [id, c] of Object.entries(state.cases)) {
     c.preference = 'equal';
     for (const field of ['journeyComment', 'preferenceReason', 'referenceComment', 'missingTopics']) c[field] = `${id}_${field}`;
-    for (const [paperId, p] of Object.entries(c.papers)) { p.grade = 'na'; p.reasons = ['research']; p.comment = `${id}_${paperId}_COMMENT`; }
+    for (const [paperId, p] of Object.entries(c.papers)) { p.grade = 'na'; p.reasons = ['research', 'outdated']; p.comment = `${id}_${paperId}_COMMENT`; }
     for (const group of ['A', 'B']) { c.rankings[group].order.reverse(); c.rankings[group].confirmed = true; c.rankings[group].reason = `${id}_${group}_REASON`; }
   }
   const nodes = new Map();
@@ -182,6 +182,8 @@ test('the print report includes answers from both cases and escapes reviewer tex
   assert.ok(report.includes(data.datasetId));
   assert.ok(report.includes('Grundlage: ausschließlich Abstract'));
   assert.ok(report.includes('Grundlage: bereitgestellter Volltext'));
+  assert.ok(report.includes('Forschung/Quelle veraltet'));
+  assert.ok(!report.includes('summary-source'));
   assert.ok(!report.includes('[object Object]'));
   for (const paper of Object.values(data.papers)) assert.ok(report.includes(paper.summary.findings));
   for (const [id, c] of Object.entries(state.cases)) {

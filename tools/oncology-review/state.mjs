@@ -2,7 +2,7 @@ export const gradeLabels = { '0': 'Unpassend', '1': 'Eingeschränkt relevant', '
 export const reasonLabels = {
   disease: 'Andere Erkrankung / Population', phase: 'Andere Krankheitsphase', treatment: 'Andere Therapie / Therapielinie',
   comorbidity: 'Begleiterkrankungen nicht berücksichtigt', preclinical: 'Nur präklinische Forschung',
-  generic: 'Zu allgemein', helpful: 'Hilft beim Verständnis', research: 'Relevante neue Behandlungsforschung',
+  generic: 'Zu allgemein', outdated: 'Forschung/Quelle veraltet', helpful: 'Hilft beim Verständnis', research: 'Relevante neue Behandlungsforschung',
 };
 export const preferences = { A: 'Gruppe A', B: 'Gruppe B', equal: 'Gleichwertig', neither: 'Keine der beiden', na: 'Nicht beurteilbar' };
 
