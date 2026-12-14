@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
-import { Script } from 'node:vm';
+import { Script, createContext } from 'node:vm';
 import { createHash } from 'node:crypto';
 import { newReview, validateReview, movePaper, reorderPaper, completion } from './state.mjs';
 
@@ -12,6 +12,27 @@ const html = await readFile(new URL('out/oncology-review/onkologie-review.html',
 const data = JSON.parse(html.match(/const DATA = (.+);\n/)[1]);
 const key = JSON.parse(await readFile(new URL('out/oncology-review-intern/auswertungsschluessel-intern.json', root), 'utf8'));
 const benchmark = JSON.parse(await readFile(new URL('matcher/evaluation/benchmark/v1/benchmark.json', root), 'utf8'));
+const english = JSON.parse(html.match(/const EN = (.+);\n/)[1]);
+
+function reviewBrowser(saved) {
+  const nodes = new Map(), storage = new Map();
+  if (saved) storage.set('ailixir-review:' + data.datasetId, JSON.stringify(saved));
+  const node = (id) => {
+    if (!nodes.has(id)) nodes.set(id, { innerHTML: '', textContent: '', listeners: {},
+      classList: { toggle() {}, add() {}, remove() {} }, focus() {}, querySelector: () => null,
+      addEventListener(type, handler) { this.listeners[type] = handler; },
+    });
+    return nodes.get(id);
+  };
+  const document = { documentElement: { lang: 'de' }, getElementById: node, querySelector: node, querySelectorAll: () => [] };
+  const context = createContext({ document, localStorage: { getItem: (key) => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) },
+    window: { addEventListener() {}, scrollY: 123, scrollTo() {} }, setTimeout() {}, clearTimeout() {},
+  });
+  new Script(html.match(/<script>([\s\S]*?)<\/script>/)[1]).runInContext(context);
+  return { nodes, storage, document, run: (source) => new Script(source).runInContext(context),
+    switchLanguage(language) { node('app').listeners.click({ target: { closest: () => ({ dataset: { action: 'language', language } }) } }); },
+  };
+}
 
 test('all four displayed result lists exactly retain the saved top four and the date cutoff', async () => {
   for (const c of data.cases) {
@@ -98,6 +119,7 @@ test('JSON round trip preserves responses, ranking decisions, long comments and 
 test('invalid imports cannot inject paper IDs, grades, rankings or another dataset', () => {
   const changes = [
     (s) => s.datasetId = 'another-dataset',
+    (s) => s.language = 'fr',
     (s) => s.cases.prostate.papers['pubmed:27417033'].grade = '4',
     (s) => s.cases.prostate.papers['pubmed:27417033'].reasons = ['unknown'],
     (s) => s.cases.prostate.rankings.A.order[0] = 'pubmed:unknown',
@@ -169,13 +191,8 @@ test('the print report includes answers from both cases and escapes reviewer tex
     for (const [paperId, p] of Object.entries(c.papers)) { p.grade = 'na'; p.reasons = ['research', 'outdated']; p.comment = `${id}_${paperId}_COMMENT`; }
     for (const group of ['A', 'B']) { c.rankings[group].order.reverse(); c.rankings[group].confirmed = true; c.rankings[group].reason = `${id}_${group}_REASON`; }
   }
-  const nodes = new Map();
-  const node = (id) => { if (!nodes.has(id)) nodes.set(id, { innerHTML: '', addEventListener() {} }); return nodes.get(id); };
-  const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
-  const report = new Script(script + '\nreview = ' + JSON.stringify(state) + ';\nreport();').runInNewContext({
-    document: { getElementById: node, querySelectorAll: () => [] },
-    localStorage: { getItem: () => null }, window: { addEventListener() {} },
-  });
+  const browser = reviewBrowser(state);
+  const report = browser.run('report()');
   assert.ok(report.includes('&lt;script&gt;Reviewer&lt;/script&gt;'));
   assert.ok(!report.includes('<script>Reviewer</script>'));
   assert.ok(report.includes('GENERAL_COMMENT'));
@@ -193,4 +210,80 @@ test('the print report includes answers from both cases and escapes reviewer tex
   }
   assert.equal((report.match(/class="report-case"/g) ?? []).length, 2);
   assert.equal((report.match(/class="report-paper"/g) ?? []).length, 20);
+});
+
+test('switching languages preserves answers, comments, rankings and navigation and persists the language', () => {
+  const state = newReview(data);
+  state.view = { page: 'prostate', tab: 'A' };
+  state.reviewer = 'Bewertung <Gruppe A>';
+  state.cases.prostate.papers['pubmed:27417033'] = { grade: '2', reasons: ['outdated'], comment: 'Gruppe und Bewertung bleiben mein eigener Text.' };
+  movePaper(state, 'prostate', 'A', state.cases.prostate.rankings.A.order[0], 1);
+  const browser = reviewBrowser(state);
+  browser.switchLanguage('en');
+  assert.equal(browser.document.documentElement.lang, 'en');
+  assert.equal(browser.document.title, 'Oncology relevance review');
+  assert.equal(browser.nodes.get('#import-title').textContent, 'Import saved progress?');
+  assert.match(browser.nodes.get('app').innerHTML, /Outdated research\/source/);
+  const saved = JSON.parse(browser.storage.get('ailixir-review:' + data.datasetId));
+  assert.equal(saved.language, 'en');
+  assert.deepEqual(saved.cases, state.cases);
+  assert.deepEqual(saved.view, state.view);
+  assert.equal(saved.reviewer, state.reviewer);
+  assert.equal(reviewBrowser(saved).document.documentElement.lang, 'en');
+  const report = browser.run('report()');
+  assert.ok(report.includes('Bewertung &lt;Gruppe A&gt;'));
+  assert.ok(report.includes('Gruppe und Bewertung bleiben mein eigener Text.'));
+  browser.switchLanguage('de');
+  assert.equal(browser.document.documentElement.lang, 'de');
+  assert.match(browser.nodes.get('app').innerHTML, /Forschung\/Quelle veraltet/);
+  delete saved.language;
+  assert.equal(validateReview(saved, data).language, 'de');
+});
+
+test('English clinical content retains IDs, dates, result order, numeric fields and PDF links', () => {
+  for (const [index, c] of data.cases.entries()) {
+    const translated = english.data.cases[index];
+    for (const field of ['id', 'asOf', 'groups', 'references', 'highlights']) assert.deepEqual(translated[field], c[field]);
+    assert.equal(translated.events.length, c.events.length);
+    for (const [i, event] of c.events.entries()) {
+      const e = translated.events[i];
+      for (const field of ['id', 'date', 'type', 'current', 'highlighted']) assert.equal(e[field], event[field]);
+      assert.deepEqual(Object.keys(e.parameters), Object.keys(event.parameters));
+      for (const [key, value] of Object.entries(event.parameters)) if (typeof value === 'number' || key.includes('icd') || key === 'admission_date') assert.deepEqual(e.parameters[key], value);
+      assert.notEqual(e.label, event.label);
+    }
+  }
+  assert.deepEqual(Object.keys(english.data.papers), Object.keys(data.papers));
+  for (const [id, paper] of Object.entries(data.papers)) {
+    const translated = english.data.papers[id];
+    for (const field of ['id', 'title', 'fullTextUrl']) assert.equal(translated[field], paper[field]);
+    for (const field of ['basis', 'year', 'sourcePages', 'sourceUrl']) assert.deepEqual(translated.summary[field], paper.summary[field]);
+    for (const field of ['type', 'population', 'question', 'findings', 'limitations']) assert.ok(translated.summary[field]?.length > 10);
+  }
+});
+
+test('all English pages and the print report use English labels and summaries without draft banners', () => {
+  const browser = reviewBrowser();
+  browser.switchLanguage('en');
+  const outputs = browser.run(`
+    review.cases.prostate.comparisonSkipped = true; review.cases.lung.comparisonSkipped = true;
+    const outputs = [intro(), finish(), report()];
+    for (const c of localizedData().cases) for (const tab of ['overview', 'A', 'B', 'compare', 'reference']) {
+      review.view = { page: c.id, tab }; render(); outputs.push(app.innerHTML);
+    }
+    outputs;
+  `);
+  const german = /Einführung|Bewertung|Gruppe|Stichtag|beurteilen|Angabe|Papier|[äöüßÄÖÜ]|Entwurf|Kurzfassung/;
+  for (const output of outputs) {
+    assert.doesNotMatch(output, german);
+    assert.doesNotMatch(output, /draft-note|print-warning|undefined|\[object Object\]/);
+  }
+  const report = browser.run('report()');
+  assert.match(report, /Based on: abstract only/);
+  assert.match(report, /Based on: supplied full text/);
+  assert.equal((report.match(/class="report-paper"/g) ?? []).length, 20);
+  for (const paper of Object.values(english.data.papers)) assert.ok(report.includes(paper.summary.findings));
+  browser.switchLanguage('de');
+  assert.doesNotMatch(browser.nodes.get('app').innerHTML, /draft-note|Erster Entwurf/);
+  assert.doesNotMatch(browser.run('report()'), /print-warning|Entwurf mit/);
 });

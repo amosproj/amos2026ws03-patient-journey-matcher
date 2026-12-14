@@ -7,7 +7,7 @@ export const reasonLabels = {
 export const preferences = { A: 'Gruppe A', B: 'Gruppe B', equal: 'Gleichwertig', neither: 'Keine der beiden', na: 'Nicht beurteilbar' };
 
 export function newReview(data) {
-  return { version: 1, datasetId: data.datasetId, savedAt: null, reviewer: '', generalComment: '', view: { page: 'intro', tab: 'overview' },
+  return { version: 1, datasetId: data.datasetId, language: 'de', savedAt: null, reviewer: '', generalComment: '', view: { page: 'intro', tab: 'overview' },
     cases: Object.fromEntries(data.cases.map((c) => [c.id, {
       papers: Object.fromEntries([...new Set([...c.groups.A, ...c.groups.B, ...c.references])].map((id) => [id, { grade: '', reasons: [], comment: '' }])),
       rankings: Object.fromEntries(['A', 'B'].map((g) => [g, { order: [...c.groups[g]], confirmed: false, reason: '' }])),
@@ -18,6 +18,8 @@ export function newReview(data) {
 export function validateReview(value, data) {
   if (!value || value.version !== 1 || value.datasetId !== data.datasetId || !value.cases) throw new Error('Diese Datei gehört nicht zu diesem Fragebogen oder hat ein unbekanntes Format.');
   const fresh = newReview(data);
+  if (value.language !== undefined && !['de', 'en'].includes(value.language)) throw new Error('Ungültige Sprache.');
+  fresh.language = value.language ?? 'de';
   const text = (v, max = 12000) => { if (typeof v !== 'string' || v.length > max) throw new Error('Ungültiger oder zu langer Text in der Datei.'); return v; };
   fresh.reviewer = text(value.reviewer, 200);
   fresh.generalComment = text(value.generalComment);

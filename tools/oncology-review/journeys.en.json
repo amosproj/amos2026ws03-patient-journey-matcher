@@ -1,0 +1,254 @@
+{
+  "prostate": {
+    "name": "Metastatic prostate cancer",
+    "shortName": "Prostate",
+    "age": "64 years · male",
+    "headline": "Febrile neutropenia during triplet therapy",
+    "summary": "De novo metastatic hormone-sensitive prostate cancer with high-volume disease. During ADT, darolutamide and docetaxel, PSA and pain decrease. Febrile neutropenia occurs after the second docetaxel cycle. At the review date, the patient has been discharged following inpatient treatment; a chemotherapy adjustment has been recommended.",
+    "facts": [
+      ["Cancer diagnosis", "cT3b cN1 cM1b · Gleason 4+5=9 · ISUP 5"],
+      ["Disease extent", "Bone and pelvic lymph node metastases; no visceral metastases"],
+      ["Systemic treatment", "Degarelix + darolutamide + docetaxel; two docetaxel cycles so far"],
+      ["Response so far", "PSA 192 → 104 → 31 ng/ml; decreasing back pain"],
+      ["Current event", "Febrile neutropenia after cycle 2, CTCAE grade 4 neutropenia; no pathogen identified"],
+      ["Recommended next step", "Reduce docetaxel to 60 mg/m², add pegfilgrastim as secondary prophylaxis; delay cycle 3"]
+    ],
+    "current": "Fever resolved after piperacillin/tazobactam and filgrastim; neutrophils at discharge 3.4 /nl. Darolutamide and degarelix are continued. The recommended adjustment from cycle 3 has not yet been implemented at this review date.",
+    "context": "Arterial hypertension, hypercholesterolaemia; ECOG 1 before treatment. Germline panel without a pathogenic variant in BRCA1/2, ATM, CHEK2 or PALB2.",
+    "milestones": {
+      "e03": "Biopsy: Gleason 4+5=9",
+      "e05": "High-volume mHSPC; ADT started",
+      "e07": "Darolutamide + docetaxel started",
+      "e08": "Cycle 2; PSA 31 ng/ml",
+      "e09": "Discharge after febrile neutropenia"
+    },
+    "events": {
+      "e01": {
+        "label": "Urgent urology referral: PSA 186 ng/ml and back pain",
+        "parameters": {
+          "sex": "male",
+          "symptoms": "Increasing lumbar back pain for approximately 2 months, worse at night; 4 kg weight loss; nocturia 3 times/night",
+          "neurology": "No sensorimotor deficits, no bladder or bowel dysfunction",
+          "previous_psa": "No previous PSA measurement",
+          "comorbidities": "Arterial hypertension (I10.00), hypercholesterolaemia (E78.0)",
+          "medication": "Ramipril 5 mg 1-0-0, atorvastatin 20 mg 0-0-1",
+          "question": "Investigation of suspected metastatic prostate cancer"
+        }
+      },
+      "e02": {
+        "label": "First urology consultation for suspected advanced prostate cancer",
+        "parameters": {
+          "dre": "Hard, nodular prostate, predominantly on the right, mobile relative to the pelvic wall, no pelvic wall fixation",
+          "pain": "NRS 5; metamizole 500 mg 1-1-1-1 started",
+          "plan": "Prostate biopsy and PSMA-PET/CT for staging"
+        }
+      },
+      "e03": {
+        "label": "Systematic transperineal prostate biopsy",
+        "parameters": {
+          "histology": "Acinar adenocarcinoma of the prostate, Gleason 4+5=9 (ISUP grade group 5)",
+          "positive_cores": "11 of 12, tumour infiltration up to 100% of core length",
+          "perineural_invasion": "yes",
+          "cribriform_pattern": "yes"
+        }
+      },
+      "e04": {
+        "label": "Initial staging PSMA-PET/CT: multiple bone and pelvic lymph node metastases",
+        "parameters": {
+          "modality": "18F-PSMA-1007-PET/CT with diagnostic CT",
+          "primary": "Intense uptake in both prostate lobes with invasion of the right seminal vesicle (SUVmax 38)",
+          "lymph_nodes": "PSMA-positive right obturator (14 mm) and left external iliac (11 mm) lymph nodes",
+          "bone": "12 PSMA-positive, predominantly osteoblastic bone metastases: T8, L2, L4, sacrum, bilateral ilia, right pubis, right sixth rib, left scapula, right proximal femur",
+          "conventional_imaging": "Diagnostic CT also shows at least four definite osteoblastic bone metastases, including lesions in a rib, scapula and femur; high-volume disease confirmed on conventional imaging",
+          "visceral": "No visceral metastases",
+          "risk": "No evidence of spinal cord compression or osteolytic lesions at risk of fracture",
+          "assessment": "De novo metastatic prostate cancer with high-volume disease (≥4 bone metastases, several outside the spine and pelvis)"
+        }
+      },
+      "e05": {
+        "label": "New diagnosis of metastatic hormone-sensitive prostate cancer; ADT with degarelix started",
+        "parameters": {
+          "diagnosis": "Prostate cancer cT3b cN1 cM1b, Gleason 4+5=9 (ISUP 5), PSA 192 ng/ml, de novo metastatic, hormone-sensitive, high-volume disease",
+          "drug": "Degarelix 240 mg s.c. (2 × 120 mg) loading dose, then 80 mg s.c. every 28 days",
+          "reason_for_antagonist": "GnRH antagonist without testosterone flare in the presence of spinal metastases",
+          "supportive": "Colecalciferol 1000 IU 1-0-0, calcium 500 mg 1-0-0; dental examination arranged",
+          "plan": "Presentation to the multidisciplinary tumour board for treatment intensification"
+        }
+      },
+      "e06": {
+        "label": "Multidisciplinary tumour board: triplet therapy recommended",
+        "parameters": {
+          "participants": ["urology", "oncology", "radiation oncology", "nuclear medicine", "pathology"],
+          "case": "Age 64, ECOG 1, de novo high-volume mHSPC, ISUP 5; ADT with degarelix since 31 May 2027",
+          "decision": "Triplet therapy: continue ADT and add darolutamide 600 mg 1-0-1 plus docetaxel 75 mg/m² every 3 weeks for 6 cycles",
+          "local_therapy": "Prostate radiotherapy not recommended for high-volume disease",
+          "bone": "Bone protection at an osteoclast-inhibiting dose not indicated in the hormone-sensitive phase; baseline DXA: only L1 and L3 evaluable in the lumbar spine (L2 and L4 excluded due to osteoblastic metastases), T-score −1.6; left femoral neck −1.4 (right side excluded due to femoral metastasis)",
+          "genetics": "Germline testing (BRCA1, BRCA2, ATM, CHEK2, PALB2) arranged after genetic counselling",
+          "plan": "Port implantation; start darolutamide and docetaxel in oncology"
+        }
+      },
+      "e07": {
+        "label": "Darolutamide and docetaxel cycle 1 started in addition to ADT",
+        "parameters": {
+          "port": "Uncomplicated port implantation on 14 June 2027",
+          "drug_1": "Darolutamide 300 mg 2-0-2 (600 mg twice daily) with meals, ongoing treatment",
+          "drug_2": "Docetaxel 75 mg/m² (150 mg) i.v. on day 1, every 21 days, cycle 1 of 6",
+          "premedication": "Dexamethasone 8 mg orally 12 h, 3 h and 1 h before docetaxel; granisetron 1 mg i.v.",
+          "gcsf": "No primary G-CSF prophylaxis: regimen FN risk 10–20%; individual risk factors, including symptomatic metastatic disease and mild anaemia, considered; initially no prophylaxis after weighing benefits and risks",
+          "interactions": "Darolutamide–atorvastatin interaction reviewed (possible increased statin exposure); atorvastatin 20 mg continued, with monitoring for muscle symptoms and elevated transaminases; CK testing if corresponding symptoms occur",
+          "lab": "White blood cells 6.8 /nl, neutrophils 4.2 /nl, Hb 12.4 g/dl, platelets 268 /nl, bilirubin 0.6 mg/dl, AST 24 U/l, ALT 28 U/l",
+          "adt": "Degarelix 80 mg s.c. every 28 days continued",
+          "patient_information": "Immediate emergency department attendance for fever ≥38.0 °C (emergency card provided); nail and mouth care and hair loss discussed"
+        }
+      },
+      "e08": {
+        "label": "Docetaxel cycle 2 during darolutamide and ADT",
+        "parameters": {
+          "tolerance_cycle_1": "CTCAE grade 1 fatigue, early alopecia, no infections",
+          "lab": "Neutrophils 3.6 /nl, Hb 11.9 g/dl, platelets 241 /nl",
+          "pain": "Back pain markedly improved; metamizole now only as needed",
+          "genetics_result": "Germline panel: no pathogenic variant in BRCA1, BRCA2, ATM, CHEK2 or PALB2",
+          "dose": "Docetaxel 150 mg (75 mg/m²), unchanged"
+        }
+      },
+      "e09": {
+        "label": "Discharge after febrile neutropenia during docetaxel",
+        "parameters": {
+          "presentation": "Day 10 after docetaxel cycle 2: fever 39.1 °C with chills, heart rate 112/min, BP 108/64 mmHg",
+          "lab_admission": "White blood cells 0.7 /nl, neutrophils 0.08 /nl, Hb 10.8 g/dl, platelets 112 /nl, CRP 94 mg/l, PCT 0.6 ng/ml, lactate 1.6 mmol/l",
+          "risk_score": "MASCC score 19 (high risk)",
+          "diagnostics": "Blood cultures (peripheral and port) showed no growth, urine culture sterile, chest X-ray without infiltrates",
+          "therapy": "Piperacillin/tazobactam 4.5 g i.v. every 6 h for 5 days; filgrastim 5 µg/kg body weight s.c. daily, in practice 48 million IU (480 µg) daily for 4 days until adequate neutrophil recovery",
+          "course": "Fever resolved after 36 h, neutrophils <0.5 /nl for 3 days, 3.4 /nl at discharge; CTCAE grade 1 mucositis",
+          "diagnosis": "Febrile neutropenia (CTCAE grade 4 neutropenia) without an identified pathogen after docetaxel; metastatic hormone-sensitive prostate cancer on triplet therapy",
+          "discharge_medication": [
+            "Darolutamide 300 mg 2-0-2 (continued unchanged)",
+            "Degarelix 80 mg s.c. every 28 days (next dose 26 July 2027)",
+            "Ramipril 5 mg 1-0-0",
+            "Atorvastatin 20 mg 0-0-1",
+            "Colecalciferol 1000 IU 1-0-0, calcium 500 mg 1-0-0"
+          ],
+          "recommendation": "From cycle 3, reduce docetaxel to 60 mg/m² and add secondary prophylaxis with pegfilgrastim 6 mg s.c. on day 2; cycle 3 delayed by 1 week"
+        }
+      }
+    }
+  },
+  "lung": {
+    "name": "Lung cancer with severe COPD",
+    "shortName": "Lung / COPD",
+    "age": "68 years · male",
+    "headline": "Immune-mediated pneumonitis during pembrolizumab",
+    "summary": "Metastatic stage IVB lung adenocarcinoma with severe GOLD 3 COPD. High PD-L1 expression with no identified actionable driver mutation. Initial partial tumour response to pembrolizumab. After five cycles, increasing dyspnoea and a dry cough develop. At the review date, grade 2 immune-mediated pneumonitis has been diagnosed and pembrolizumab has been withheld.",
+    "facts": [
+      ["Cancer diagnosis", "Adenocarcinoma · stage IVB · cT3 cN2b cM1c2"],
+      ["Disease extent / markers", "Bone and left adrenal gland; no brain metastases. PD-L1 TPS 80%, driver panel negative"],
+      ["Relevant comorbidity", "GOLD 3 COPD · FEV1 41% predicted · former smoker (45 pack-years)"],
+      ["Treatment / response", "Pembrolizumab monotherapy, five cycles; partial response, persisting during the current work-up"],
+      ["Current event", "CTCAE grade 2 immune-mediated pneumonitis; infection and COPD exacerbation assessed as differential diagnoses and distinguished"],
+      ["Current treatment change", "Pembrolizumab withheld; prednisolone 80 mg/day started, PjP prophylaxis and reassessment in 7 days"]
+    ],
+    "current": "HRCT shows new bilateral ground-glass opacities and consolidations; BAL shows lymphocytic alveolitis with negative microbiology. At acute presentation, SpO₂ was 90% on room air (previously 94%). The subsequent course on steroids is not yet known at the review date.",
+    "context": "COPD triple inhaler therapy is continued. Denosumab for bone metastases, plus calcium/vitamin D. ECOG 1 at the treatment decision.",
+    "milestones": {
+      "e01": "GOLD 3 COPD; new suspected tumour",
+      "e04": "Adenocarcinoma; PD-L1 80%",
+      "e07": "Pembrolizumab started",
+      "e08": "Partial tumour response",
+      "e10": "Grade 2 pneumonitis; immunotherapy withheld"
+    },
+    "events": {
+      "e01": {
+        "label": "Pulmonology follow-up for severe COPD (GOLD 3): new right upper lobe nodule and haemoptysis",
+        "parameters": {
+          "sex": "male",
+          "comorbidity": "Severe GOLD 3 COPD (former smoker, 45 pack-years, stopped smoking in 2024; 1 exacerbation in the previous year)",
+          "spirometry": "FEV1 41% predicted (1.28 l), FEV1/FVC 48%, hyperinflation (RV 165% predicted), SpO2 94% on room air, mMRC 2",
+          "copd_medication": ["Beclometasone/formoterol/glycopyrronium 87/5/9 µg, 2-0-2 puffs", "Salbutamol metered-dose inhaler as needed"],
+          "new_symptoms": "Unintentional weight loss of 5 kg over 3 months; first mild haemoptysis 1 week ago",
+          "chest_xray": "Newly visible right upper lobe mass (approximately 4.5 cm) against emphysematous lung parenchyma",
+          "plan": "Urgent contrast-enhanced chest/abdominal staging CT and bronchoscopy"
+        }
+      },
+      "e02": {
+        "label": "Contrast-enhanced chest and abdominal CT: suspected metastatic lung cancer",
+        "parameters": {
+          "modality": "Contrast-enhanced chest/abdominal CT",
+          "primary_tumor": "5.2 cm spiculated mass in the right upper lobe (cT3)",
+          "lymph_nodes": "Pathologically enlarged ipsilateral mediastinal lymph nodes at stations 4R and 7 (cN2b)",
+          "metastases": "2.4 cm left adrenal mass and multiple osteolytic lesions (T10, L2, right ilium), suspected distant metastases, cM1c2",
+          "lung_parenchyma": "Marked bilateral centrilobular emphysema consistent with known COPD"
+        }
+      },
+      "e03": {
+        "label": "Bronchoscopy with transbronchial biopsy and EBUS-TBNA",
+        "parameters": {
+          "procedure": "Flexible bronchoscopy with right upper lobe transbronchial biopsy and EBUS-TBNA at station 4R",
+          "complications": "No bleeding or pneumothorax; post-procedure SpO2 94% on room air"
+        }
+      },
+      "e04": {
+        "label": "Histology and molecular pathology: lung adenocarcinoma, PD-L1 TPS 80%",
+        "parameters": {
+          "histology": "Moderately differentiated lung adenocarcinoma (TTF-1 positive, p40 negative), also detected at lymph node station 4R",
+          "ngs_panel": "EGFR wild-type, ALK negative, ROS1 negative, BRAF V600E negative, RET negative, MET exon 14 skipping negative, NTRK negative, KRAS G12C negative, HER2 (ERBB2) mutation negative",
+          "conclusion": "NSCLC adenocarcinoma without an actionable driver mutation; high PD-L1 expression"
+        }
+      },
+      "e05": {
+        "label": "Brain MRI to complete staging: no evidence of brain metastases",
+        "parameters": {
+          "modality": "Contrast-enhanced brain MRI",
+          "finding": "No intracranial metastases; age-appropriate microangiopathic white matter changes"
+        }
+      },
+      "e06": {
+        "label": "Thoracic oncology tumour board: first-line pembrolizumab for stage IVB NSCLC and GOLD 3 COPD",
+        "parameters": {
+          "diagnosis": "Stage IVB lung adenocarcinoma (cT3 cN2b cM1c2 [ADR, OSS]), PD-L1 TPS 80%, no driver mutation; comorbid severe GOLD 3 COPD",
+          "participants": ["oncology", "pulmonology", "radiation oncology", "radiology", "pathology"],
+          "decision": "First-line pembrolizumab monotherapy 200 mg i.v. every 3 weeks; platinum-based chemoimmunotherapy not selected given PD-L1 ≥50% and severe COPD; bone-protective denosumab 120 mg s.c. every 4 weeks after dental examination (osteonecrosis of the jaw prevention); consistent continuation of COPD triple inhaler therapy and close monitoring for immune-mediated pneumonitis"
+        }
+      },
+      "e07": {
+        "label": "First-line pembrolizumab 200 mg i.v. started (cycle 1)",
+        "parameters": {
+          "diagnosis": "Metastatic stage IVB lung adenocarcinoma (PD-L1 TPS 80%) with severe GOLD 3 COPD",
+          "drug": "Pembrolizumab 200 mg i.v. every 3 weeks (cycle 1 administered without infusion reaction)",
+          "supportive_therapy": "Denosumab 120 mg s.c. every 4 weeks, calcium 1000 mg/vitamin D3 1000 IU daily",
+          "copd_medication": "Beclometasone/formoterol/glycopyrronium 87/5/9 µg, 2-0-2 puffs, continued unchanged",
+          "baseline_lab": "TSH 1.9 mU/l, normal morning cortisol, AST/ALT/bilirubin/creatinine unremarkable, SpO2 94% on room air"
+        }
+      },
+      "e08": {
+        "label": "Restaging chest/abdominal CT after 3 pembrolizumab cycles: partial response (PR)",
+        "parameters": {
+          "modality": "Contrast-enhanced chest/abdominal CT",
+          "tumor_response": "Partial response (RECIST): right upper lobe primary tumour decreased from 5.2 to 3.1 cm; mediastinal lymph nodes and adrenal metastasis markedly regressed; bone lesions becoming sclerotic",
+          "lung_parenchyma": "Known emphysema unchanged, no interstitial infiltrates",
+          "plan": "Continue pembrolizumab (cycles 4 and 5)"
+        }
+      },
+      "e09": {
+        "label": "Acute presentation with increasing dyspnoea and dry cough during pembrolizumab (after cycle 5)",
+        "parameters": {
+          "symptoms": "Increasing exertional dyspnoea for 10 days, well above the COPD baseline; new dry cough without purulent sputum; no fever (37.1 °C)",
+          "vitals": "SpO2 90% on room air (baseline 94%), respiratory rate 22/min, heart rate 88/min",
+          "auscultation": "Scattered fine crackles at both lung bases; no marked wheeze",
+          "lab": "CRP 28 mg/l, procalcitonin <0.1 ng/ml, white blood cells 8.4 /nl, D-dimer not elevated",
+          "differential_diagnosis": "Immune-mediated pneumonitis during pembrolizumab versus acute COPD exacerbation versus atypical pneumonia / infection",
+          "plan": "Planned pembrolizumab cycle 6 delayed; urgent chest HRCT and pulmonology assessment including bronchoscopy/BAL arranged"
+        }
+      },
+      "e10": {
+        "label": "Grade 2 immune-mediated pneumonitis diagnosed during pembrolizumab after excluding infection and COPD exacerbation",
+        "parameters": {
+          "diagnosis": "CTCAE grade 2 immune-mediated pneumonitis during pembrolizumab (with stage IVB NSCLC and GOLD 3 COPD)",
+          "hrct_finding": "New bilateral patchy ground-glass opacities and subpleural consolidations (organising pneumonia pattern) in both lower lobes with pre-existing emphysema; tumour lesions remain in partial response",
+          "bal_finding": "Lymphocytic alveolitis (lymphocytes 38%), no malignant cells; microbiology, fungal culture, Pneumocystis PCR and multiplex respiratory viral PCR negative",
+          "differential_diagnosis": "Infectious pneumonia (negative BAL, PCT <0.1 ng/ml, afebrile) and acute COPD exacerbation (no purulent sputum, no predominant bronchospasm, typical interstitial HRCT pattern) assessed and distinguished; pulmonary embolism unlikely with non-elevated D-dimer",
+          "therapy_change": "Pembrolizumab withheld; prednisolone 80 mg orally 1-0-0 (1 mg/kg body weight/day at 78 kg) started with pantoprazole 40 mg 1-0-0; PjP prophylaxis with cotrimoxazole 960 mg Mon/Wed/Fri until prednisolone <20 mg/day; COPD triple inhaler therapy continued unchanged; clinical reassessment in 7 days"
+        }
+      }
+    }
+  }
+}

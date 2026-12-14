@@ -194,14 +194,10 @@ small, .small {
   font-size: .8rem;
 }
 
-.header .draft {
-  color: #ffdb97;
-  border: 1px solid #a38b65;
-  border-radius: 20px;
-  padding: .25rem .7rem;
-  font-size: .8rem;
-  white-space: nowrap;
-}
+.language-switch { display: flex; gap: .25rem; flex-shrink: 0; }
+.language-switch button { background: transparent; color: #e5eef4; border-color: #69818e; padding: .35rem .65rem; font-size: .8rem; }
+.language-switch button[aria-pressed="true"] { background: #e5eef4; color: #16384a; border-color: #e5eef4; }
+.language-switch button:hover { background: #365869; color: white; }
 
 .layout {
   display: grid;
@@ -325,17 +321,6 @@ progress::-webkit-progress-value {
 .local-label {
   font-size: .875rem;
   color: var(--muted);
-}
-
-.draft-note {
-  border-left: 3px solid #b37917;
-  background: #fff5df;
-  color: #694913;
-  padding: .8rem 1rem;
-  font-size: .875rem;
-  line-height: 1.6;
-  border-radius: 0 6px 6px 0;
-  margin-bottom: 1.7rem;
 }
 
 .lead {
@@ -1020,10 +1005,6 @@ dialog::backdrop {
   font-weight: 300;
 }
 
-.print-warning {
-  color: #8e2332;
-}
-
 .mobile-save {
   display: none;
 }
@@ -1217,9 +1198,7 @@ dialog::backdrop {
     margin-left: 1.1rem;
   }
 
-  .header .draft {
-    display: none;
-  }
+  .language-switch { flex-direction: column; }
 
   .paper-card {
     padding: 1rem;
@@ -1581,11 +1560,6 @@ dialog::backdrop {
 
   #print-report details {
     display: block;
-  }
-
-  #print-report .print-warning {
-    border: 1px solid #b76e79;
-    padding: 8pt;
   }
 
   * {

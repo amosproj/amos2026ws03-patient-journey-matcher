@@ -18,6 +18,9 @@ const root = new URL('../../', import.meta.url);
 const read = async (path) => JSON.parse(await readFile(new URL(path, root), 'utf8'));
 const benchmark = await read('matcher/evaluation/benchmark/v1/benchmark.json');
 const content = await read('tools/oncology-review/papers.json');
+const englishPapers = await read('tools/oncology-review/papers.en.json');
+const englishJourneys = await read('tools/oncology-review/journeys.en.json');
+const messages = await read('tools/oncology-review/messages.en.json');
 const fulltextDir = values['fulltext-dir'] ? resolve(values['fulltext-dir']) : fileURLToPath(new URL('../Paper%20FullText/', root));
 const variants = ['graph_keyword_rerank-qwen4b-q8', 'keyword'];
 const definitions = [
@@ -114,17 +117,51 @@ for (const paper of Object.values(papers)) {
 }
 const identity = cases.map((c) => ({ id: c.id, asOf: c.asOf, groups: c.groups, references: c.references }));
 const datasetId = 'oncology-' + createHash('sha256').update(JSON.stringify(identity)).digest('hex').slice(0, 12);
-const data = { datasetId, version: 1, title: 'Onkologische Relevanzprüfung', draft: true, cases, papers };
+const data = { datasetId, version: 1, title: 'Onkologische Relevanzprüfung', cases, papers };
+// Require translations for every displayed clinical field, including expanded details.
+function translatedTree(source, translation, path) {
+  if (typeof source === 'string') {
+    if (typeof translation !== 'string' || !translation.trim()) throw new Error(`Missing English text: ${path}`);
+    return translation;
+  }
+  if (Array.isArray(source)) {
+    if (!Array.isArray(translation) || source.length !== translation.length) throw new Error(`Invalid English list: ${path}`);
+    return source.map((value, i) => translatedTree(value, translation[i], `${path}[${i}]`));
+  }
+  if (source && typeof source === 'object') return Object.fromEntries(Object.entries(source).map(([key, value]) => [key, translatedTree(value, translation?.[key], `${path}.${key}`)]));
+  return source;
+}
+const englishData = { ...data, title: messages[data.title], cases: cases.map((c) => {
+  const translation = englishJourneys[c.id];
+  const translated = { ...c };
+  for (const field of ['name', 'shortName', 'age', 'headline', 'summary', 'facts', 'current', 'context', 'milestones']) {
+    translated[field] = translatedTree(c[field], translation?.[field], `${c.id}.${field}`);
+  }
+  translated.events = c.events.map((event) => ({ ...event,
+    label: translatedTree(event.label, translation?.events[event.id]?.label, `${c.id}.${event.id}.label`),
+    parameters: Object.fromEntries(Object.entries(event.parameters).map(([field, value]) => [field,
+      ['icd_code', 'secondary_icd_code', 'secondary_icd_codes', 'admission_date'].includes(field) ? value
+        : translatedTree(value, translation?.events[event.id]?.parameters?.[field], `${c.id}.${event.id}.${field}`),
+    ])),
+  }));
+  return translated;
+}), papers: Object.fromEntries(Object.values(papers).map((paper) => {
+  const summary = { ...paper.summary };
+  for (const field of ['type', 'population', 'question', 'findings', 'limitations']) summary[field] = translatedTree(summary[field], englishPapers[paper.id]?.[field], `${paper.id}.${field}`);
+  return [paper.id, { ...paper, summary }];
+})) };
 key.datasetId = datasetId;
 const local = (file) => readFile(new URL(file, import.meta.url), 'utf8');
-const [template, style, core, client] = await Promise.all(['template.html', 'review.css', 'state.mjs', 'review.js'].map(local));
+const [template, style, core, i18n, client] = await Promise.all(['template.html', 'review.css', 'state.mjs', 'i18n.mjs', 'review.js'].map(local));
 // viewBox cropped to the mark
 const logo = (await readFile(new URL('Deliverables/sprint-01/team-logo.svg', root), 'utf8'))
   .replace(/<svg[^>]*>/, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="190 146 970 970">');
 const html = template.replace('/* REVIEW_CSS */', style)
   .replace('/* REVIEW_DATA */', JSON.stringify(data).replaceAll('<', '\\u003c'))
   .replace('/* REVIEW_LOGO */', JSON.stringify(logo).replaceAll('<', '\\u003c'))
+  .replace('/* REVIEW_ENGLISH */', JSON.stringify({ messages, data: englishData }).replaceAll('<', '\\u003c'))
   .replace('/* REVIEW_CORE */', core.replace(/^export /gm, ''))
+  .replace('/* REVIEW_I18N */', () => i18n)
   .replace('/* REVIEW_CLIENT */', client);
 // out/ holds only the review and its PDFs; never keep source files here.
 const out = new URL('out/oncology-review/', root);
