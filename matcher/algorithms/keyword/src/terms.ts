@@ -70,8 +70,11 @@ export function eventWords(event: TermSource): EventWord[] {
 
 function clauseWords(clause: string): EventWord[] {
   const words = clause.match(/[\p{L}\p{N}]+/gu) ?? [];
-  // per word: the form medical names are matched in
-  const lookup = [...words];
+  // per word: the form medical names are matched in, English for a German word
+  const lookup = words.map((word) => {
+    const english = ENGLISH.get(word);
+    return english && !english.includes(" ") ? english : word;
+  });
   // a longer German MeSH name keeps its words: "HIV-assoziierte Nephropathie"
   const meshNames = GERMAN_MESH(words.map(normalizeName));
   groupMedicalNames(words, lookup, (start, end) =>

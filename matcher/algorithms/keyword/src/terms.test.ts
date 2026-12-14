@@ -194,7 +194,7 @@ test("tells generic terms from medical ones", () => {
 
 // patientdata/ words searched as they are; a new one fails: translate or skip it, or add it here
 const UNCHANGED =
-  "abdomen abiraterone active alt alternative ap ast bilateral biochemical bone brca2 cabazitaxel castrate castration chemotherapy concurrent ct ct1c ct2a ct2b ct3a deceased declining depot disease docetaxel eau enzalutamide expected extended flare gleason goserelin hb inhibitor initial intention isup latitude ldh liver lymph management molecular multiple mutation nadir node olaparib oncology open pain parp patient phosphatase pi primary progression propel prostatectomy psa psycho pt2 pt2c radical radiotherapy radium rads recurrence resistance retropubic rising s3 salvage screening short staging stampede suppressed surveillance terminal testing testosterone vinci xofigo".split(
+  "abdomen abiraterone active alt alternative ap ast bilateral biochemical bone brca2 cabazitaxel castrate castration chemotherapy concurrent ct ct1c ct2a ct2b ct3a deceased declining depot disease docetaxel eau enzalutamide expected extended flare gleason goserelin inhibitor initial intention isup latitude ldh liver lymph management molecular multiple mutation nadir node olaparib oncology open pain parp patient phosphatase primary progression propel prostatectomy psa psycho pt2 pt2c radical radiotherapy recurrence resistance retropubic rising s3 salvage screening short staging stampede suppressed surveillance terminal testing testosterone vinci".split(
     " ",
   );
 
@@ -213,7 +213,9 @@ test("translates or skips every German word of the synthetic journeys", () => {
     }
   }
 
-  expect([...unchanged].sort()).toEqual([...UNCHANGED, "psma pet ct"].sort());
+  expect([...unchanged].sort()).toEqual(
+    [...UNCHANGED, "pi rads", "psma pet ct", "radium 223"].sort(),
+  );
 });
 
 test("groups medical names before applying negation and respects clause boundaries", () => {

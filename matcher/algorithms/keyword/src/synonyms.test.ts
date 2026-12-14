@@ -44,7 +44,7 @@ test("keeps PSA at focus weight and adds its full name once", () => {
 test("distinguishes triple-negative disease from a negative finding", () => {
   expect(
     eventTerms({ label: "triple-negative breast cancer, HER2 negative" }),
-  ).toEqual(["triple negative breast cancer"]);
+  ).toEqual(["triple negative breast cancer", "her2 negative"]);
   expect(eventTerms({ label: "keine triple-negative breast cancer" })).toEqual(
     [],
   );
@@ -53,5 +53,21 @@ test("distinguishes triple-negative disease from a negative finding", () => {
 test("finds a concept by its other MeSH names, not by a broader descriptor", () => {
   expect(eventTerms({ label: "Breast tumor" })).toEqual(["breast cancer"]);
   expect(eventTerms({ label: "Brustkarzinom" })).toEqual(["breast cancer"]);
+  expect(eventTerms({ label: "Zoladex" })).toEqual(["goserelin"]);
   expect(eventTerms({ label: "Radiochirurgie" })).toEqual(["radiosurgery"]);
+});
+
+test("keeps a receptor status and joins German forms before negation", () => {
+  expect(eventTerms({ label: "HER2-negatives Mammakarzinom" })).toEqual([
+    "her2 negative",
+    "breast cancer",
+  ]);
+  expect(eventTerms({ label: "ER-positiv, PR-negativ" })).toEqual([
+    "estrogen receptor positive",
+    "progesterone receptor negative",
+  ]);
+  expect(eventTerms({ label: "Typ-2-Diabetes" })).toEqual([
+    "type 2 diabetes mellitus",
+  ]);
+  expect(eventTerms({ label: "nicht HER2-positiv" })).toEqual([]);
 });
