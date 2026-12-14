@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:30741494",
+      "title": "Reduced loop diuretic use in patients taking sacubitril/valsartan compared with enalapril: the PARADIGM-HF trial"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:38721803",
+      "title": "Reduced congestion and improved response to a fluid/sodium challenge in chronic heart failure patients after initiation of sacubitril/valsartan: The NATRIUM-HF study"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:8111802",
+      "title": "Six-week study of torsemide in patients with congestive heart failure"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:26403536",
+      "title": "Comparative effectiveness of torsemide versus furosemide in heart failure patients: insights from the PROTECT trial"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:34392331",
+      "title": "Sacubitril-valsartan as a treatment for apparent resistant hypertension in patients with heart failure and preserved ejection fraction"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:32845715",
+      "title": "Angiotensin-Neprilysin Inhibition and Renal Outcomes in Heart Failure With Preserved Ejection Fraction"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:27571284",
+      "title": "Cost-Effectiveness of Sacubitril-Valsartan in Patients With Heart Failure With Reduced Ejection Fraction"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:42115365",
+      "title": "Comparison of loop diuretics for chronic heart failure: a systematic review and meta-analysis"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:29575435",
+      "title": "Implication of pulmonary hypertension in patients undergoing MitraClip therapy: results from the German transcatheter mitral valve interventions (TRAMI) registry"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:22987084",
+      "title": "Seven-year follow-up assessment of cardiac function in NSABP B-31, a randomized trial comparing doxorubicin and cyclophosphamide followed by paclitaxel (ACP) with ACP plus trastuzumab as adjuvant therapy for patients with node-positive, human epidermal growth factor receptor 2-positive breast cancer"
+    }
+  ]
+}

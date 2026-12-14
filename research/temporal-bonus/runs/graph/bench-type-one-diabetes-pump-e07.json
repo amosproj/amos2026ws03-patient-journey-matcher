@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:40903851",
+      "title": "Early insulin degludec with continuous intravenous insulin infusion in the management of diabetic ketoacidosis: A randomized controlled trial"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:37553930",
+      "title": "Precipitating Factors and Outcome of Diabetic Ketoacidosis among Children and Adolescents with Type-1 Diabetes Mellitus"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:28441163",
+      "title": "Recognizing type 1 diabetes mellitus in children & adolescents"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:32453647",
+      "title": "Ultra-Rapid Lispro Improves Postprandial Glucose Control and Time in Range in Type 1 Diabetes Compared to Lispro: PRONTO-T1D Continuous Glucose Monitoring Substudy"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:43054274",
+      "title": "Immune Checkpoint Inhibitor-Associated Insulin-Deficient Diabetes Presenting With Severe Diabetic Ketoacidosis During Pembrolizumab Therapy: A Case Report"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:36689144",
+      "title": "Euglycemic Diabetic Ketoacidosis Caused by Alcoholic Pancreatitis and Starvation Ketosis"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:25667022",
+      "title": "Diabetic gastroparesis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:28765134",
+      "title": "Incidence and prevalence of diabetic ketoacidosis (DKA) among adults with type 1 diabetes mellitus (T1D): a systematic literature review"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:37258468",
+      "title": "SGLT2i in Patients with Type 1 Diabetes: Benefits, Risks, and Preventive Strategies"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:37389869",
+      "title": "Incidence of Diabetes in Children and Adolescents During the COVID-19 Pandemic: A Systematic Review and Meta-Analysis"
+    }
+  ]
+}

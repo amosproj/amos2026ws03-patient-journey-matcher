@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:27893480",
+      "title": "High-Speed Resistance Training Modifies Load-Velocity and Load-Power Relationships in Parkinson's Disease"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:28169598",
+      "title": "[Not Available]"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:17146309",
+      "title": "Resistance training and reduction of treatment side effects in prostate cancer patients"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:26698015",
+      "title": "Power training induced change in bradykinesia and muscle power in Parkinson's disease"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:19249999",
+      "title": "Effects of resistance training and chiropractic treatment in women with fibromyalgia"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:26221044",
+      "title": "Pulmonary Rehabilitation in COPD: Effect of 2 Aerobic Exercise Intensities on Subject-Centered Outcomes--A Randomized Controlled Trial"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:34380000",
+      "title": "High-intensity interval training or resistance training versus usual care in men with prostate cancer on active surveillance: a 3-arm feasibility randomized controlled trial"
+    },
+    {
+      "rank": 8,
+      "source_id": "arxiv:2005.11856",
+      "title": "Predicting COVID-19 Pneumonia Severity on Chest X-ray with Deep Learning"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:27893563",
+      "title": "Resistance Training Improves Muscle Function and Cardiometabolic Risks But Not Quality of Life in Older People With Type 2 Diabetes Mellitus: A Randomized Controlled Trial"
+    },
+    {
+      "rank": 10,
+      "source_id": "arxiv:2003.13145",
+      "title": "Can AI help in screening Viral and COVID-19 pneumonia?"
+    }
+  ]
+}

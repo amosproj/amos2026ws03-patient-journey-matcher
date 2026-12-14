@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:20860505",
+      "title": "A randomized study of endobronchial valves for advanced emphysema"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:41301796",
+      "title": "Combined Pulmonary Fibrosis and Emphysema (CPFE): A \"New\" Smoking-Related Interstitial Lung Disease (ILD)"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:22613172",
+      "title": "Impulse oscillometry may be of value in detecting early manifestations of COPD"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:30354950",
+      "title": "Pantoprazole in Patients at Risk for Gastrointestinal Bleeding in the ICU"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:15971385",
+      "title": "Non-tuberculosis opportunistic infections and other lung diseases in HIV-infected infants and children"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:36725331",
+      "title": "Budesonide/formoterol maintenance and reliever therapy versus fluticasone/salmeterol fixed-dose treatment in patients with COPD"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:19938970",
+      "title": "Clinical significance of radiologic characterizations in COPD"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:28818019",
+      "title": "Pembrolizumab in the treatment of metastatic non-small cell lung cancer: a review of current evidence"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:24818955",
+      "title": "Diaphragmatic motion studied by M-mode ultrasonography in combined pulmonary fibrosis and emphysema"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:39072325",
+      "title": "Comparative long-term outcomes of pembrolizumab plus chemotherapy versus pembrolizumab monotherapy as first-line therapy for metastatic non-small-cell lung cancer: a systematic review and network meta-analysis"
+    }
+  ]
+}

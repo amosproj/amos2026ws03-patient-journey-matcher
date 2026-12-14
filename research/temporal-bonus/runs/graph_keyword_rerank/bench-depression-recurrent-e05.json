@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:22681161",
+      "title": "Sleep and antidepressant treatment"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:41679391",
+      "title": "Management of insomnia symptoms in depressed patients treated with agomelatine, mirtazapine and trazodone: A systematic review and meta-analysis"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:14658972",
+      "title": "Comparative effects of mirtazapine and fluoxetine on sleep physiology measures in patients with major depression and insomnia"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:15575802",
+      "title": "Daytime sleepiness and insomnia as correlates of depression"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:40449742",
+      "title": "Consistent differential effects of bupropion and mirtazapine in major depression"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:40616802",
+      "title": "Antidepressant Therapy and Depression Disorder"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:40282849",
+      "title": "Pharmacological Monotherapy for Depressive Disorders: Current and Future-A Narrative Review"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:20393946",
+      "title": "Sertraline versus other antidepressive agents for depression"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:36253442",
+      "title": "Antidepressants for the treatment of adults with major depressive disorder in the maintenance phase: a systematic review and network meta-analysis"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:10549683",
+      "title": "Zolpidem for persistent insomnia in SSRI-treated depressed patients"
+    }
+  ]
+}

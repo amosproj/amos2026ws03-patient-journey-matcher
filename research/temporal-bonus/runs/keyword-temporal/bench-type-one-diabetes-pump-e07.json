@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:25667022",
+      "title": "Diabetic gastroparesis"
+    },
+    {
+      "rank": 2,
+      "source_id": "zenodo:14202465",
+      "title": "Recurrent Diabetic Ketoacidosis in Adolescents with Type 1 Diabetes Mellitus"
+    },
+    {
+      "rank": 3,
+      "source_id": "zenodo:19330410",
+      "title": "PANCREATITIS"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:28441163",
+      "title": "Recognizing type 1 diabetes mellitus in children & adolescents"
+    },
+    {
+      "rank": 5,
+      "source_id": "zenodo:24212942",
+      "title": "Hemolysis During Diabetic Ketoacidosis Revealing Glucose-6-Phosphate Dehydrogenase Deficiency in New-Onset Type 1 Diabetes Mellitus: A Case Report"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:26078479",
+      "title": "Euglycemic Diabetic Ketoacidosis: A Potential Complication of Treatment With Sodium-Glucose Cotransporter 2 Inhibition"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:32908282",
+      "title": "Insulin dose optimization using an automated artificial intelligence-based decision support system in youths with type 1 diabetes"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:36689144",
+      "title": "Euglycemic Diabetic Ketoacidosis Caused by Alcoholic Pancreatitis and Starvation Ketosis"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:36791365",
+      "title": "Diagnosis and Management of Cyclic Vomiting Syndrome: A Critical Review"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:32107487",
+      "title": "General anesthesia technique and perception of quality of postoperative recovery in women undergoing cholecystectomy: A randomized, double-blinded clinical trial"
+    }
+  ]
+}

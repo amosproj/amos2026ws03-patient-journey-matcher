@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:31513248",
+      "title": "Efficacy and Long-term Peripheral Sensory Neuropathy of 3 vs 6 Months of Oxaliplatin-Based Adjuvant Chemotherapy for Colon Cancer: The ACHIEVE Phase 3 Randomized Clinical Trial"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:14981738",
+      "title": "Oxaliplatin-induced neurotoxicity: acute hyperexcitability and chronic neuropathy"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:36657089",
+      "title": "Preoperative Chemotherapy for Operable Colon Cancer: Mature Results of an International Randomized Controlled Trial"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:41713642",
+      "title": "The \"decompressing stoma - neoadjuvant Folfox chemotherapy - colectomy\" strategy for non-metastatic obstructive colon cancer: A French retrospective multi-institutional case series"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:32079623",
+      "title": "Rationale and design of the POLEM trial: avelumab plus fluoropyrimidine-based chemotherapy as adjuvant treatment for stage III mismatch repair deficient or POLE exonuclease domain mutant colon cancer: a phase III randomised study"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:43079172",
+      "title": "Development and implementation of laterality-specific workflows for robotic colectomy in colon cancer: a single-center retrospective study"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:43097101",
+      "title": "Robotic versus laparoscopic surgery for high-risk colon cancer: perioperative and oncological outcomes in T4aN + disease"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:43062104",
+      "title": "Robot-assisted versus laparoscopic-assisted radical right hemicolectomy: short-term and 5-year outcomes in 2057 cases"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:17135310",
+      "title": "Endoscopic mucosal resection for flat neoplasia in chronic ulcerative colitis: can we change the endoscopic management paradigm?"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:17194911",
+      "title": "Phase III trial of capecitabine plus oxaliplatin as adjuvant therapy for stage III colon cancer: a planned safety analysis in 1,864 patients"
+    }
+  ]
+}

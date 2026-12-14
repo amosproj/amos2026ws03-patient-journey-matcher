@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:41417560",
+      "title": "Efficacy and safety of combining empagliflozin in people with type 2 diabetes mellitus uncontrolled with metformin and sitagliptin: A randomised, double-blind, multicentre, therapeutic confirmatory phase 3 clinical trial"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:23963895",
+      "title": "Empagliflozin as add-on to metformin plus sulfonylurea in patients with type 2 diabetes: a 24-week, randomized, double-blind, placebo-controlled trial"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:42802896",
+      "title": "Effectiveness and Safety of Fixed-Dose Combination Metformin and Empagliflozin in Type 2 Diabetes: A Prospective, Multicenter, Real-World Study From China"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:33084149",
+      "title": "Empagliflozin treatment effects across categories of baseline HbA1c, body weight and blood pressure as an add-on to metformin in patients with type 2 diabetes"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:28323512",
+      "title": "Evaluating the costs of glycemic response with canagliflozin versus dapagliflozin and empagliflozin as add-on to metformin in patients with type 2 diabetes mellitus in the United Arab Emirates"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:35287171",
+      "title": "Empagliflozin Improves Cognitive Impairment in Frail Older Adults With Type 2 Diabetes and Heart Failure With Preserved Ejection Fraction"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:43054382",
+      "title": "Metformin-based glucose-lowering regimens, circulating biomarkers, and exploratory muscle outcomes in type 2 diabetes: a cross-sectional study"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:33181154",
+      "title": "Characterization and implications of the initial estimated glomerular filtration rate 'dip' upon sodium-glucose cotransporter-2 inhibition with empagliflozin in the EMPA-REG OUTCOME trial"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:37839687",
+      "title": "Comparative Safety and Effectiveness of Warfarin or Rivaroxaban Versus Apixaban in Patients With Advanced CKD and Atrial Fibrillation: Nationwide US Cohort Study"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:38061371",
+      "title": "Effects of empagliflozin on progression of chronic kidney disease: a prespecified secondary analysis from the empa-kidney trial"
+    }
+  ]
+}

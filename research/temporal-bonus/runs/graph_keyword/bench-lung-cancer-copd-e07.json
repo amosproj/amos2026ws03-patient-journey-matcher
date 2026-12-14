@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:29062229",
+      "title": "Triple therapy in COPD: new evidence with the extrafine fixed combination of beclomethasone dipropionate, formoterol fumarate, and glycopyrronium bromide"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:33757520",
+      "title": "Efficacy and safety of single-inhaler extrafine triple therapy versus inhaled corticosteroid plus long-acting beta2 agonist in eastern Asian patients with COPD: the TRIVERSYTI randomised controlled trial"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:25677679",
+      "title": "Efficacy and safety of once-daily QVA149 compared with the free combination of once-daily tiotropium plus twice-daily formoterol in patients with moderate-to-severe COPD (QUANTIFY): a randomised, non-inferiority study"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:39691156",
+      "title": "Triple Therapy with Budesonide/Glycopyrronium/Formoterol Fumarate Dihydrate versus Dual Therapies for Patients with COPD and Phenotypic Features of Asthma: A Pooled Post Hoc Analysis of KRONOS and ETHOS"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:28818019",
+      "title": "Pembrolizumab in the treatment of metastatic non-small cell lung cancer: a review of current evidence"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:28385353",
+      "title": "Single inhaler extrafine triple therapy versus long-acting muscarinic antagonist therapy for chronic obstructive pulmonary disease (TRINITY): a double-blind, parallel group, randomised controlled trial"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:33513313",
+      "title": "Pembrolizumab Plus Ipilimumab or Placebo for Metastatic Non-Small-Cell Lung Cancer With PD-L1 Tumor Proportion Score ≥ 50%: Randomized, Double-Blind Phase III KEYNOTE-598 Study"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:30955977",
+      "title": "Pembrolizumab versus chemotherapy for previously untreated, PD-L1-expressing, locally advanced or metastatic non-small-cell lung cancer (KEYNOTE-042): a randomised, open-label, controlled, phase 3 trial"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:33929661",
+      "title": "Efficacy and Safety of Budesonide/Glycopyrronium/Formoterol Fumarate versus Other Triple Combinations in COPD: A Systematic Literature Review and Network Meta-analysis"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:36444374",
+      "title": "Cost-Effectiveness of Triple Therapy with Budesonide/Glycopyrronium/Formoterol Fumarate Dihydrate versus Dual Therapies in Moderate-to-Very Severe Chronic Obstructive Pulmonary Disease: United Kingdom Analysis Using the ETHOS Study"
+    }
+  ]
+}

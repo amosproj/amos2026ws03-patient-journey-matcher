@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:30741494",
+      "title": "Reduced loop diuretic use in patients taking sacubitril/valsartan compared with enalapril: the PARADIGM-HF trial"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:22987084",
+      "title": "Seven-year follow-up assessment of cardiac function in NSABP B-31, a randomized trial comparing doxorubicin and cyclophosphamide followed by paclitaxel (ACP) with ACP plus trastuzumab as adjuvant therapy for patients with node-positive, human epidermal growth factor receptor 2-positive breast cancer"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:39828108",
+      "title": "Sacubitril-valsartan in Cancer therapy-induced heart failure: A systematic review and meta-analysis of functional and hemodynamic parameters"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:8111802",
+      "title": "Six-week study of torsemide in patients with congestive heart failure"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:26403536",
+      "title": "Comparative effectiveness of torsemide versus furosemide in heart failure patients: insights from the PROTECT trial"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:10397380",
+      "title": "A pharmacoeconomic assessment of torsemide and furosemide in the treatment of patients with congestive heart failure"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:11773300",
+      "title": "Preoperative chemotherapy in patients with operable breast cancer: nine-year results from National Surgical Adjuvant Breast and Bowel Project B-18"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:32739172",
+      "title": "Effects of sacubitril/valsartan in patients with heart failure and chronic kidney disease: A meta-analysis"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:38039515",
+      "title": "Preventing broken hearts in women with breast cancer: a concise review on chemotherapy-mediated cardiotoxicity"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:38721803",
+      "title": "Reduced congestion and improved response to a fluid/sodium challenge in chronic heart failure patients after initiation of sacubitril/valsartan: The NATRIUM-HF study"
+    }
+  ]
+}

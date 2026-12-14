@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:43065597",
+      "title": "Suspected Penicillamine-Associated Acquired Cutis Laxa With Ulceration in a Patient With Wilson's Disease: A Case Report"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:25678388",
+      "title": "Hepatic steatosis in Wilson disease--Role of copper and PNPLA3 mutations"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:25369181",
+      "title": "Hepatobiliary malignancies in Wilson disease"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:28433112",
+      "title": "Wilson disease - liver pathology"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:40122817",
+      "title": "Wilson disease combined with polycystic ovary syndrome-clinical features, treatment, and outcome in Chinese patients"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:5031611",
+      "title": "Osteoarticular changes in Wilson's disease"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:12925721",
+      "title": "Abdominal malignancies in patients with Wilson's disease"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:39151490",
+      "title": "Acute insomnia as the initial manifestation of Wilson' s disease: A Case Report"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:27995906",
+      "title": "ACG Clinical Guideline: Evaluation of Abnormal Liver Chemistries"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:31838861",
+      "title": "[Liver transplantation in Wilson's disease patients, 1996-2017]"
+    }
+  ]
+}

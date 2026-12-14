@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:16632187",
+      "title": "Is pelvic lymph node dissection necessary in patients with a serum PSA<10ng/ml undergoing radical prostatectomy for prostate cancer?"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:20825403",
+      "title": "Comparison of lymph node yield in robot-assisted laparoscopic prostatectomy with that in open radical retropubic prostatectomy"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:39341919",
+      "title": "Optimization of Extended Pelvic Lymph Node Dissection Side for Prostate Cancer"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:20418041",
+      "title": "Guided e-MRI prostate biopsy can solve the discordance between Gleason score biopsy and radical prostatectomy pathology"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:28901630",
+      "title": "Role of robot-assisted radical prostatectomy in locally advanced prostate cancer"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:29767326",
+      "title": "Fluorescence-supported lymphography and extended pelvic lymph node dissection in robot-assisted radical prostatectomy: a prospective, randomized trial"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:23356436",
+      "title": "Extended vs standard lymph node dissection in robot-assisted radical prostatectomy for intermediate- or high-risk prostate cancer: a propensity-score-matching analysis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:11912387",
+      "title": "Extended pelvic lymphadenectomy in patients undergoing radical prostatectomy: high incidence of lymph node metastasis"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:23647296",
+      "title": "Radiotherapy in the management of prostate cancer after radical prostatectomy"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:28753811",
+      "title": "Risk of Upgrading and Upstaging Among 10 000 Patients with Gleason 3+4 Favorable Intermediate-risk Prostate Cancer"
+    }
+  ]
+}

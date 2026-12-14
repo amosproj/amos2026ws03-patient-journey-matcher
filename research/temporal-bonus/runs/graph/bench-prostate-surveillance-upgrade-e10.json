@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:23647296",
+      "title": "Radiotherapy in the management of prostate cancer after radical prostatectomy"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:17925537",
+      "title": "Androgen deprivation therapy for localized prostate cancer and the risk of cardiovascular mortality"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:43100102",
+      "title": "[Side effects of treatments for localized prostate cancer]"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:28267899",
+      "title": "Risk-stratification based on magnetic resonance imaging and prostate-specific antigen density may reduce unnecessary follow-up biopsy procedures in men on active surveillance for low-risk prostate cancer"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:41206286",
+      "title": "Radiotherapy plus Long-term Adjuvant Androgen Deprivation with a Luteinizing Hormone-releasing Hormone Antagonist Versus Agonist in Patients with Very High-risk Localized or Locally Advanced Prostate Cancer: The EORTC GUCG-1414 Phase 3 Randomized Trial"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:27500389",
+      "title": "Value of 3-Tesla multiparametric magnetic resonance imaging and targeted biopsy for improved risk stratification in patients considered for active surveillance"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:22085255",
+      "title": "Locally advanced prostate cancer: a population-based study of treatment patterns"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:27574819",
+      "title": "Adverse Disease Features in Gleason Score 3 + 4 \"Favorable Intermediate-Risk\" Prostate Cancer: Implications for Active Surveillance"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:18501455",
+      "title": "Adjuvant radiotherapy following radical prostatectomy for pathologic T3 or margin-positive prostate cancer: a systematic review and meta-analysis"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:39341919",
+      "title": "Optimization of Extended Pelvic Lymph Node Dissection Side for Prostate Cancer"
+    }
+  ]
+}
