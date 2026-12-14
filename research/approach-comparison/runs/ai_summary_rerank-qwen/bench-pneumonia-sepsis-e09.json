@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:9858958",
+      "title": "Community-acquired pneumonia"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:28537121",
+      "title": "[Not Available]"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:36517046",
+      "title": "Severe community-acquired pneumonia"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:36554262",
+      "title": "Effects of Aerobic Training in Patients with Subacute COVID-19: A Randomized Controlled Feasibility Trial"
+    },
+    {
+      "rank": 5,
+      "source_id": "zenodo:6411363",
+      "title": "Role of ICU Physiotherapy in Covid-19: A Case Study"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:15889358",
+      "title": "Management of nonsevere pneumonia in military trainees with the urinary antigen test for Streptococcus pneumoniae: an innovative approach to targeted therapy"
+    },
+    {
+      "rank": 7,
+      "source_id": "zenodo:20127698",
+      "title": "RECENT ADVANCEMENT IN THE MANAGEMENT OF PNEUMONIA"
+    },
+    {
+      "rank": 8,
+      "source_id": "zenodo:1734638",
+      "title": "A Case of Acute Double Pneumonia Treated With Oxygen; Recovery."
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:29119848",
+      "title": "Management of community-acquired pneumonia in immunocompetent adults: updated Swedish guidelines 2017"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:26221044",
+      "title": "Pulmonary Rehabilitation in COPD: Effect of 2 Aerobic Exercise Intensities on Subject-Centered Outcomes--A Randomized Controlled Trial"
+    }
+  ]
+}

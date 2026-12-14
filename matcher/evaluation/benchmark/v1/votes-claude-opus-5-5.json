@@ -60,6 +60,12 @@
         "evidence": "we recommend oral anticoagulation rather than no therapy"
       },
       {
+        "source_id": "pubmed:31307056",
+        "grade": 3,
+        "flags": "",
+        "evidence": "In early-stage CKD, NOACs had a benefit-risk profile superior to that of VKAs"
+      },
+      {
         "source_id": "pubmed:32200488",
         "grade": 3,
         "flags": "",
@@ -554,6 +560,12 @@
         "grade": 3,
         "flags": "",
         "evidence": "patients with heart failure with chronic functional MR secondary to left ventricular (LV) dysfunction"
+      },
+      {
+        "source_id": "pubmed:30741494",
+        "grade": 3,
+        "flags": "",
+        "evidence": "sacubitril/valsartan may reduce the requirement for loop diuretics"
       },
       {
         "source_id": "pubmed:31475295",
@@ -1656,6 +1668,12 @@
         "grade": 3,
         "flags": "",
         "evidence": "acute neuropathy (AN). AN is provoked by cold"
+      },
+      {
+        "source_id": "pubmed:25582667",
+        "grade": 3,
+        "flags": "",
+        "evidence": "persistence of OXAIPN beyond 2 years after finishing chemotherapy is common"
       },
       {
         "source_id": "pubmed:27550718",
@@ -3838,6 +3856,12 @@
         "evidence": "Flushing and gastrointestinal side effects are relatively common for the approved DMF dose but are ordinarily mild and self-limited"
       },
       {
+        "source_id": "pubmed:25800129",
+        "grade": 3,
+        "flags": "",
+        "evidence": "safety and efficacy of DMF in patients with relapsing-remitting MS"
+      },
+      {
         "source_id": "pubmed:25900414",
         "grade": 3,
         "flags": "",
@@ -4116,6 +4140,12 @@
         "evidence": "Changes in therapy should be considered when there is evidence of disease activity"
       },
       {
+        "source_id": "pubmed:28900067",
+        "grade": 2,
+        "flags": "",
+        "evidence": "dimethyl fumarate (DMF) was approved as the sixth disease-modifying drug for multiple sclerosis"
+      },
+      {
         "source_id": "pubmed:29205270",
         "grade": 2,
         "flags": "",
@@ -4180,6 +4210,12 @@
         "grade": 1,
         "flags": "",
         "evidence": "utilization of disease-modifying treatments (DMTs) in relapsing-remitting multiple sclerosis"
+      },
+      {
+        "source_id": "pubmed:33091427",
+        "grade": 1,
+        "flags": "lab_only",
+        "evidence": "understand the molecular mechanisms underlying this adverse reaction"
       },
       {
         "source_id": "pubmed:37273217",
@@ -4400,6 +4436,12 @@
         "evidence": "Tirzepatide and weekly semaglutide demonstrated comparable results"
       },
       {
+        "source_id": "pubmed:38782182",
+        "grade": 2,
+        "flags": "",
+        "evidence": "Is weight loss the (only) key to treat metabolic liver disease?"
+      },
+      {
         "source_id": "pubmed:38851997",
         "grade": 2,
         "flags": "",
@@ -4434,6 +4476,18 @@
         "grade": 2,
         "flags": "",
         "evidence": "In MASLD, GLP1-RA and bariatric surgery improve hepatic steatosis and steatohepatitis without aggravation of fibrosis"
+      },
+      {
+        "source_id": "zenodo:24431879",
+        "grade": 2,
+        "flags": "",
+        "evidence": "assessing fibrosis risk with FIB-4 and elastography and treating weight"
+      },
+      {
+        "source_id": "zenodo:24581467",
+        "grade": 2,
+        "flags": "",
+        "evidence": "incorporation of pharmacologic treatment along with lifestyle modifications"
       },
       {
         "source_id": "pubmed:34465857",
@@ -5106,6 +5160,12 @@
         "grade": 1,
         "flags": "wrong_phase_or_setting",
         "evidence": "broad-spectrum antibiotics despite negative blood cultures"
+      },
+      {
+        "source_id": "pubmed:36517046",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "characterised by intensive care unit admission"
       },
       {
         "source_id": "pubmed:41305690",
@@ -5864,6 +5924,12 @@
         "evidence": "Extended pelvic lymphadenectomy in patients undergoing radical prostatectomy: high incidence of lymph node metastasis"
       },
       {
+        "source_id": "pubmed:1700156",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "nerve-sparing radical prostatectomy in patients with clinical stage B2 prostate cancer"
+      },
+      {
         "source_id": "pubmed:17925537",
         "grade": 1,
         "flags": "wrong_phase_or_setting",
@@ -6167,6 +6233,12 @@
       }
     ],
     "bench-pulmonary-fibrosis-e06": [
+      {
+        "source_id": "pubmed:24782550",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Treatment with nintedanib may slow decline in lung function, decrease the frequency of exacerbations"
+      },
       {
         "source_id": "pubmed:26400368",
         "grade": 3,
@@ -6888,6 +6960,12 @@
         "evidence": "effectively reduced systolic BP (SBP) and low-density lipoprotein cholesterol (LDL-C) levels"
       },
       {
+        "source_id": "pubmed:21091270",
+        "grade": 2,
+        "flags": "",
+        "evidence": "elderly patients with essential arterial hypertension ... up to 40 mg for O and 10 mg for R"
+      },
+      {
         "source_id": "pubmed:21905967",
         "grade": 2,
         "flags": "",
@@ -6934,6 +7012,12 @@
         "grade": 2,
         "flags": "",
         "evidence": "In patients with CHD, CHF, following kidney transplantation, diabetes mellitus, and stroke, BP should be less than 130/80 mmHg"
+      },
+      {
+        "source_id": "pubmed:11390702",
+        "grade": 1,
+        "flags": "insufficient",
+        "evidence": "Drug treatment of isolated systolic hypertension"
       },
       {
         "source_id": "pubmed:15470212",
@@ -7042,6 +7126,12 @@
         "grade": 0,
         "flags": "wrong_disease_or_population",
         "evidence": "Rhythm or rate control in atrial fibrillation"
+      },
+      {
+        "source_id": "pubmed:19846849",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "385 children, 3 to 18 years of age, with chronic kidney disease"
       },
       {
         "source_id": "pubmed:22515416",
@@ -7554,6 +7644,12 @@
         "evidence": "lower faecal calprotectin in ulcerative colitis at week 14 predicted remission at week 54"
       },
       {
+        "source_id": "pubmed:28333288",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Higher vedolizumab serum concentrations were associated with higher remission rates after induction therapy"
+      },
+      {
         "source_id": "pubmed:28523450",
         "grade": 3,
         "flags": "",
@@ -7570,6 +7666,12 @@
         "grade": 3,
         "flags": "",
         "evidence": "Deep Remission With Vedolizumab in Patients With Moderately to Severely Active Ulcerative Colitis"
+      },
+      {
+        "source_id": "pubmed:30835029",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Vedolizumab concentrations during induction were associated with endoscopic remission at week 52"
       },
       {
         "source_id": "pubmed:31087100",
@@ -8292,6 +8394,12 @@
         "evidence": "fibrosis in paediatric chronic liver disease"
       },
       {
+        "source_id": "pubmed:24014569",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "proliferative lupus nephritis with Belimumab"
+      },
+      {
         "source_id": "pubmed:24353357",
         "grade": 0,
         "flags": "wrong_disease_or_population",
@@ -8308,6 +8416,12 @@
         "grade": 0,
         "flags": "wrong_disease_or_population",
         "evidence": "simvastatin plus vitamin D for migraine prevention"
+      },
+      {
+        "source_id": "pubmed:26712500",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "membranous lupus nephritis with belimumab"
       },
       {
         "source_id": "pubmed:29930161",
@@ -8344,6 +8458,12 @@
         "grade": 0,
         "flags": "wrong_disease_or_population",
         "evidence": "Management of cystine nephrolithiasis with alpha-mercaptopropionylglycine"
+      },
+      {
+        "source_id": "pubmed:39980455",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "low-grade proteinuria with changes of lupus nephritis"
       },
       {
         "source_id": "pubmed:40097925",
@@ -8392,6 +8512,12 @@
         "grade": 0,
         "flags": "wrong_disease_or_population",
         "evidence": "66 rheumatoid arthritis patients"
+      },
+      {
+        "source_id": "pubmed:8488818",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "Successful treatment of cystinuria with captopril"
       },
       {
         "source_id": "pubmed:8863541",
