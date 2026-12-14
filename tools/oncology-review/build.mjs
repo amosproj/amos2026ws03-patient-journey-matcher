@@ -1,11 +1,24 @@
-// Run from any directory: node tools/oncology-review/build.mjs
+// node tools/oncology-review/build.mjs --help
 import { readFile, mkdir, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { resolve, relative, isAbsolute, sep } from 'node:path';
+import { parseArgs } from 'node:util';
+
+const { values } = parseArgs({ options: { 'fulltext-dir': { type: 'string' }, help: { type: 'boolean' } } });
+if (values.help) {
+  console.log('Usage: node tools/oncology-review/build.mjs [--fulltext-dir PATH]');
+  console.log('Copies available pubmed_<id>.pdf files into the portable review folder.');
+  console.log('Default PDF directory: Paper FullText next to the repository.');
+  console.log('Missing PDFs are reported; summaries remain available without them.');
+  process.exit(0);
+}
 
 const root = new URL('../../', import.meta.url);
 const read = async (path) => JSON.parse(await readFile(new URL(path, root), 'utf8'));
 const benchmark = await read('matcher/evaluation/benchmark/v1/benchmark.json');
+const content = await read('tools/oncology-review/papers.json');
+const fulltextDir = values['fulltext-dir'] ? resolve(values['fulltext-dir']) : fileURLToPath(new URL('../Paper%20FullText/', root));
 const variants = ['graph_keyword_rerank-qwen4b-q8', 'keyword'];
 const definitions = [
   {
@@ -76,6 +89,29 @@ for (const [index, definition] of definitions.entries()) {
   cases.push({ ...editorial, asOf: point.as_of, groups, references: referenceIds,
     events: timeline.events.filter((e) => e.date <= point.as_of).map((e) => ({ ...e, highlighted: definition.highlights.includes(e.id), current: e.id === event })) });
 }
+const pdfs = new Map();
+const missingFulltexts = [];
+for (const paper of Object.values(papers)) {
+  const details = content[paper.id];
+  if (!details || !['abstract', 'fulltext'].includes(details.basis)) throw new Error(`Missing paper content: ${paper.id}`);
+  for (const field of ['type', 'population', 'question', 'findings', 'limitations']) {
+    if (typeof details[field] !== 'string' || !details[field].trim()) throw new Error(`Missing ${field}: ${paper.id}`);
+  }
+  paper.summary = details;
+  if (details.basis === 'fulltext') {
+    const filename = `pubmed_${paper.id.split(':')[1]}.pdf`;
+    const sourcePath = resolve(fulltextDir, filename);
+    try {
+      const bytes = await readFile(sourcePath);
+      if (bytes.subarray(0, 5).toString() !== '%PDF-') throw new Error(`Invalid PDF: ${sourcePath}`);
+      pdfs.set(filename, bytes);
+      paper.fullTextUrl = `papers/${filename}`;
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+      missingFulltexts.push(paper.id);
+    }
+  }
+}
 const identity = cases.map((c) => ({ id: c.id, asOf: c.asOf, groups: c.groups, references: c.references }));
 const datasetId = 'oncology-' + createHash('sha256').update(JSON.stringify(identity)).digest('hex').slice(0, 12);
 const data = { datasetId, version: 1, title: 'Onkologische Relevanzprüfung', draft: true, cases, papers };
@@ -90,16 +126,28 @@ const html = template.replace('/* REVIEW_CSS */', style)
   .replace('/* REVIEW_LOGO */', JSON.stringify(logo).replaceAll('<', '\\u003c'))
   .replace('/* REVIEW_CORE */', core.replace(/^export /gm, ''))
   .replace('/* REVIEW_CLIENT */', client);
-// out/ holds only what the reviewer gets; rm drops keys left there by older builds
+// out/ holds only the review and its PDFs; never keep source files here.
 const out = new URL('out/oncology-review/', root);
 const internal = new URL('out/oncology-review-intern/', root);
+const outPath = fileURLToPath(out);
+const rootPath = fileURLToPath(root);
+const outputRelative = relative(rootPath, outPath);
+const sourceRelative = relative(outPath, fulltextDir);
+if (isAbsolute(outputRelative) || outputRelative === '..' || outputRelative.startsWith('..' + sep)) throw new Error('Review output must stay inside the repository.');
+if (sourceRelative === '' || (!isAbsolute(sourceRelative) && sourceRelative !== '..' && !sourceRelative.startsWith('..' + sep))) throw new Error('Source PDFs must be outside the generated review folder.');
 await rm(out, { recursive: true, force: true });
 await Promise.all([mkdir(out, { recursive: true }), mkdir(internal, { recursive: true })]);
 await writeFile(new URL('onkologie-review.html', out), html, 'utf8');
+if (pdfs.size) {
+  await mkdir(new URL('papers/', out));
+  for (const [filename, bytes] of pdfs) await writeFile(new URL(`papers/${filename}`, out), bytes);
+}
 await writeFile(new URL('auswertungsschluessel-intern.json', internal), JSON.stringify(key, null, 2) + '\n', 'utf8');
-const manifest = Object.values(papers).map((p) => ({ source_id: p.id, title: p.title, url: p.id.startsWith('pubmed:') ? `https://pubmed.ncbi.nlm.nih.gov/${p.id.split(':')[1]}/` : null, fulltext_received: false }));
+const manifest = Object.values(papers).map((p) => ({ source_id: p.id, title: p.title, url: p.id.startsWith('pubmed:') ? `https://pubmed.ncbi.nlm.nih.gov/${p.id.split(':')[1]}/` : null, summary_basis: p.summary.basis, fulltext_received: Boolean(p.fullTextUrl), fulltext_path: p.fullTextUrl, sha256: p.fullTextUrl ? createHash('sha256').update(pdfs.get(p.fullTextUrl.split('/').at(-1))).digest('hex') : null }));
 await writeFile(new URL('paper-liste.json', internal), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
 await writeFile(new URL('paper-liste.txt', internal), manifest.map((p) => `${p.source_id}\n${p.title}\n${p.url ?? ''}`).join('\n\n') + '\n', 'utf8');
-console.log(`Created ${fileURLToPath(new URL('onkologie-review.html', out))} (the only file to send)`);
+console.log(`Created ${fileURLToPath(new URL('onkologie-review.html', out))}`);
+console.log(`Send the complete review folder, including papers/ (${pdfs.size} PDFs).`);
 console.log(`Internal key and paper lists: ${fileURLToPath(internal)}`);
 console.log(`${cases.length} cases; ${manifest.length} unique papers; no external assets; dataset ${datasetId}`);
+if (missingFulltexts.length) console.warn(`PDFs not included for ${missingFulltexts.join(', ')}. Use --fulltext-dir PATH to provide them.`);

@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import { Script } from 'node:vm';
+import { createHash } from 'node:crypto';
 import { newReview, validateReview, movePaper, reorderPaper, completion } from './state.mjs';
 
 const root = new URL('../../', import.meta.url);
@@ -45,12 +46,38 @@ test('references include all grade-3 papers: three for prostate and five for lun
 });
 
 test('the portable reviewer file contains neither the approach mapping nor reference grades', async () => {
-  assert.deepEqual(await readdir(new URL('out/oncology-review/', root)), ['onkologie-review.html']);
+  const hasPdfs = Object.values(data.papers).some((p) => p.fullTextUrl);
+  assert.deepEqual((await readdir(new URL('out/oncology-review/', root))).sort(), hasPdfs ? ['onkologie-review.html', 'papers'] : ['onkologie-review.html']);
   assert.equal(Object.keys(data.papers).length, 20);
   for (const variant of Object.keys(key.variants)) assert.equal(html.includes(variant), false);
   for (const c of data.cases) { assert.equal('judgments' in c, false); assert.ok(c.references.every((id) => typeof id === 'string')); }
   assert.doesNotThrow(() => new Script(html.match(/<script>([\s\S]*?)<\/script>/)[1]));
   assert.equal(/<(?:script|link)[^>]+(?:src|href)=/i.test(html), false);
+});
+
+test('all twenty papers have structured summaries with explicit and correct source basis', () => {
+  const abstractIds = [];
+  for (const paper of Object.values(data.papers)) {
+    assert.ok(['abstract', 'fulltext'].includes(paper.summary.basis));
+    for (const field of ['type', 'population', 'question', 'findings', 'limitations']) assert.ok(paper.summary[field]?.length > 15, `${paper.id}: ${field}`);
+    assert.ok(Number.isInteger(paper.summary.year));
+    if (paper.summary.basis === 'abstract') { abstractIds.push(paper.id); assert.equal(paper.fullTextUrl, null); assert.ok(paper.summary.sourceUrl.startsWith('https://')); }
+  }
+  assert.deepEqual(abstractIds.sort(), ['pubmed:15971385', 'pubmed:28499515']);
+});
+
+test('all included PDF links resolve to the unchanged PDF bytes named by the PubMed ID', async () => {
+  const manifest = JSON.parse(await readFile(new URL('out/oncology-review-intern/paper-liste.json', root), 'utf8'));
+  for (const paper of Object.values(data.papers)) {
+    if (!paper.fullTextUrl) continue;
+    assert.equal(paper.fullTextUrl, `papers/pubmed_${paper.id.split(':')[1]}.pdf`);
+    const bytes = await readFile(new URL(`out/oncology-review/${paper.fullTextUrl}`, root));
+    assert.equal(bytes.subarray(0, 5).toString(), '%PDF-');
+    const record = manifest.find((p) => p.source_id === paper.id);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), record.sha256);
+    assert.equal(record.fulltext_received, true);
+    assert.equal(record.summary_basis, 'fulltext');
+  }
 });
 
 test('JSON round trip preserves responses, ranking decisions, long comments and navigation', () => {
@@ -153,6 +180,10 @@ test('the print report includes answers from both cases and escapes reviewer tex
   assert.ok(!report.includes('<script>Reviewer</script>'));
   assert.ok(report.includes('GENERAL_COMMENT'));
   assert.ok(report.includes(data.datasetId));
+  assert.ok(report.includes('Grundlage: ausschließlich Abstract'));
+  assert.ok(report.includes('Grundlage: bereitgestellter Volltext'));
+  assert.ok(!report.includes('[object Object]'));
+  for (const paper of Object.values(data.papers)) assert.ok(report.includes(paper.summary.findings));
   for (const [id, c] of Object.entries(state.cases)) {
     for (const field of ['journeyComment', 'preferenceReason', 'referenceComment', 'missingTopics']) assert.ok(report.includes(c[field]));
     for (const p of Object.values(c.papers)) assert.ok(report.includes(p.comment));

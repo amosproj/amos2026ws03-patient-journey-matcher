@@ -1466,6 +1466,32 @@ dialog::backdrop {
   }
 }
 
+.paper-summary {
+  border: 1px solid #d2e0e5;
+  border-radius: 9px;
+  background: #f7fafb;
+  padding: 1rem 1.15rem;
+  margin: 1rem 0 1.4rem;
+}
+
+.summary-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  font-size: .875rem;
+  line-height: 1.5;
+  padding-bottom: .75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.summary-meta strong { color: #08676a; }
+.summary-meta .abstract-basis { color: #845407; }
+.paper-summary dl { margin: 0; }
+.paper-summary dl > div { margin-top: .9rem; }
+.paper-summary dt { font-weight: 650; font-size: .875rem; margin-bottom: .3rem; }
+.paper-summary dd { margin: 0; line-height: 1.6; overflow-wrap: anywhere; }
+.paper-summary .summary-source { margin: 1rem 0 0; }
+
 @page {
   size: A4;
   margin: 16mm;
