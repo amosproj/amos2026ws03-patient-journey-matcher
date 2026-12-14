@@ -202,9 +202,11 @@ Keyword keeps up to 5 health problems and medicines of the older events in the q
 |---|---|---|---|
 | 6 `dev` points with several health problems | nDCG@10 | 0.363 / 0.312 / 0.304 | 0.437 / 0.357 / 0.359 |
 | 15 `holdout` points with one health problem | Precision@5 | 0.520 / 0.493 / 0.493 | 0.507 / 0.493 / 0.480 |
+| 2 `holdout` points with several health problems (anthracycline) | nDCG@10 | 0.412 / 0.412 / 0.412 | 0.359 / 0.359 / 0.359 |
+| 11 `negation_trap` points | nDCG@10 | 0.455 / 0.441 / 0.423 | 0.529 / 0.514 / 0.496 |
 | All 37 points | nDCG@10, three times − before | +0.026 (p 0.035) | +0.035 (p 0.008) |
 
-Three times helps the points with several health problems without lowering precision for those with one; once changes little. Only 8 points have several health problems. The lists of `keyword` and `keyword-proximity` in [`runs/`](approach-comparison/runs/) predate this change, and those of three times predate the one place per MeSH heading, which changes 2 points (prostate e07 and e14).
+Three times helps the points with several health problems without lowering precision for those with one; once changes little. Only 8 points have several health problems, and the gain shows only on the 6 `dev` ones: the 2 `holdout` ones keep their score, so no held-out point confirms it. A ruled-out diagnosis the negation handling misses, such as "TIA wird verworfen", now counts three times too, yet the `negation_trap` points score higher. The lists of `keyword` and `keyword-proximity` in [`runs/`](approach-comparison/runs/) predate this change; those of three times and once predate the one place per MeSH heading, which keeps the words of the journey and changes 2 points (prostate e07 and e14).
 
 ## Response time
 
