@@ -29,3 +29,9 @@ test("reads no keywords from a text in another language", () => {
 
   expect(keywords(text)).toBeUndefined();
 });
+
+test("keeps the words needed to match a medical synonym", () => {
+  expect(keywords("The symptoms of a heart attack")).toEqual(
+    expect.arrayContaining(["heart", "attack"]),
+  );
+});
