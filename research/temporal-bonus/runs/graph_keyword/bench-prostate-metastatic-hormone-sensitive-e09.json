@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:23306100",
+      "title": "Androgen-deprivation therapy alone or with docetaxel in non-castrate metastatic prostate cancer (GETUG-AFU 15): a randomised, open-label, phase 3 trial"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:26169616",
+      "title": "Recommendations for the Use of WBC Growth Factors: American Society of Clinical Oncology Clinical Practice Guideline Update"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:35179323",
+      "title": "Darolutamide and Survival in Metastatic, Hormone-Sensitive Prostate Cancer"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:27417033",
+      "title": "Docetaxel for Metastatic Hormone-sensitive Prostate Cancer: Urgent Need to Minimize the Risk of Neutropenic Fever"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:26244877",
+      "title": "Chemohormonal Therapy in Metastatic Hormone-Sensitive Prostate Cancer"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:39527466",
+      "title": "Darolutamide in Japanese patients with metastatic hormone-sensitive prostate cancer: Phase 3 ARASENS subgroup analysis"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:9522971",
+      "title": "Out-patient management of febrile neutropenia in indigent paediatric patients"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:37542594",
+      "title": "Darolutamide: A Review in Metastatic Hormone-Sensitive Prostate Cancer"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:20888992",
+      "title": "Prednisone plus cabazitaxel or mitoxantrone for metastatic castration-resistant prostate cancer progressing after docetaxel treatment: a randomised open-label trial"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:19821012",
+      "title": "Chemotherapy-induced anemia in breast cancer patients treated with pegfilgrastim-supported dose-dense regimens"
+    }
+  ]
+}

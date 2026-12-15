@@ -41,4 +41,6 @@ Where docs go:
 - `research/`: studies and measurements
 - `<component>/README.md`: that component, next to its code
 
+Keep [`architecture.md`](Documentation/design/architecture.md) lean. It is the overview a new reader starts with: the components, how they work together, the technology stack and the reasons for the choices. Change it only when one of these changes. How one part works inside, such as a ranking rule, a bonus, a weight, a setting, a default, a limit or a measurement, goes on that part's page; the architecture page gets at most one sentence with a link, never a paragraph.
+
 List a new page in [Documentation/README.md](Documentation/README.md). `Deliverables/` and `research/snapshots/` are frozen.

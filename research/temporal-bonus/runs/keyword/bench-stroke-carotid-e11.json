@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:38686894",
+      "title": "Clinical Benefit of Fixed-Dose Combination of Amlodipine and Potent Atorvastatin in Patients With Concomitant Hypertension and Hypercholesterolemia"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:20108992",
+      "title": "Amlodipine/Atorvastatin: a review of its use in the treatment of hypertension and dyslipidaemia and the prevention of cardiovascular disease"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:27435392",
+      "title": "Ramipril + amlodipine and ramipril + hydrochlorothiazide fixed-dose combinations in relation to patient adherence"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:35843791",
+      "title": "Impact of simultaneous management of hypertension and hypercholesterolemia with ACE inhibitors and statins on cardiovascular outcomes in the Brisighella Heart Study: A 8-year follow-up"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:41779342",
+      "title": "Challenges and Perspectives in Optimising the Treatment of Arterial Hypertension: Role of the Ramipril-Amlodipine-Hydrochlorothiazide Single-Pill Combination"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:25212574",
+      "title": "Triple combination therapy in hypertension: the antihypertensive efficacy of treatment with perindopril, amlodipine, and indapamide SR"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:27174332",
+      "title": "Benefits of Fixed Dose Combination of Ramipril/Amlodipine in Hypertensive Diabetic Patients: A Subgroup Analysis of RAMONA Trial"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:20517535",
+      "title": "Importance of a fixed combination of telmisartan and amlodipine for the treatment of hypertension"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:11386927",
+      "title": "Effect of ramipril vs amlodipine on renal outcomes in hypertensive nephrosclerosis: a randomized controlled trial"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:26491273",
+      "title": "Olmesartan vs ramipril in the treatment of hypertension and associated clinical conditions in the elderly: a reanalysis of two large double-blind, randomized studies at the light of the most recent blood pressure targets recommended by guidelines"
+    }
+  ]
+}

@@ -777,7 +777,7 @@ export function readTimeline(context: JourneyEvent[], reading: Reading): void {
         weight:
           weights.roles[role] *
           CERTAINTY[status] *
-          multiplier(news, current, false),
+          multiplier(event.date, news, current, false),
         focus: news || current,
         received,
       });

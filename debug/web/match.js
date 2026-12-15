@@ -12,16 +12,46 @@ const mt = {
 const mtStep = (name) => mt.result?.steps?.find((entry) => entry.step === name)?.data;
 const mtSetting = (name) => mtStep("settings")?.find((setting) => setting.name === name)?.value;
 
+// What the three local matching screens start from. A server that was started before this page's
+// code answers without the temporal weight.
+async function matchMeta() {
+  const meta = await api("/api/match/meta");
+  if (meta.temporal_weight == null) throw new Error(OUTDATED_SERVER);
+  return meta;
+}
+
+// The temporal bonus of keyword and graph for a local match: off, or a weight. Shared by the three
+// local matching screens; each keeps its own. `configured` is the server's TEMPORAL_WEIGHT.
+function temporalControls(prefix, configured) {
+  const on = Number(configured) > 0;
+  const enabled = h("input", { type: "checkbox", class: "switch", role: "switch", checked: on });
+  // without a weight of the server: 0.2, the one the bonus was measured with (#77)
+  const weight = h("input", { type: "number", min: 0, max: 1, step: "any", required: true, value: on ? configured : 0.2 });
+  const field = h("label", { class: "field" }, "Weight (0–1)", weight);
+  const update = () => { weight.disabled = !enabled.checked; };
+  enabled.onchange = update;
+  update();
+  const box = h("section", { class: "extension", id: prefix + "-temporal" },
+    h("label", { class: "switch-row" }, h("span", {}, "Temporal bonus", h("small", {}, "Favor recent events in local matches")), enabled),
+    h("div", { class: "extension-body" }, field));
+  $("#" + prefix + "-journey").after(box);
+  return () => {
+    if (!enabled.checked) return { recencyWeight: 0 };
+    return weight.reportValidity() ? { recencyWeight: weight.valueAsNumber } : null;
+  };
+}
+
 async function mtShow() {
   mtSwitchTab(mt.tab);
   mtSetClient(mt.client);
   try {
     const first = !mt.meta;
-    mt.meta = await api("/api/match/meta");
+    mt.meta = await matchMeta();
     if (mt.meta.summary_threshold == null) {
       throw new Error("This debug server predates Gemma summaries. Open the URL printed by the latest make debug-ai command.");
     }
     if (first) {
+      mt.temporal = temporalControls("mt", mt.meta.temporal_weight);
       $("#mt-summary-threshold").value = mt.meta.summary_threshold;
       $("#mt-journey").replaceChildren(
         ...[...new Set([...mt.meta.journeys, ...mt.meta.graphs])].map((id) => h("option", { value: id }, id === "demo" ? "demo-1 (timeline example)" : id)),
@@ -165,14 +195,17 @@ function mtSetAsOf(date) {
 // The arguments as they are, plus other ranking constants, which only this screen takes.
 const mtAlgorithm = () => mt.args?.algorithm ?? "keyword";
 
-// The ranking constants are the keyword matcher's: other algorithms go without them.
 function mtRequest() {
-  if ($("#mt-mcp").checked || mtAlgorithm() !== "keyword") return mt.args;
-  const tuning = { ...mt.tuning };
+  // as they are: the MCP server ranks with its own constants, and the AI approach has none
+  if ($("#mt-mcp").checked || mtAlgorithm().startsWith("ai_summary")) return mt.args;
+  const temporal = mt.temporal();
+  if (!temporal) return null;
+  if (mtAlgorithm() !== "keyword") return { ...mt.args, tuning: temporal };
+  const tuning = { ...mt.tuning, ...temporal };
   if ($("#mt-proximity").checked) {
     for (const input of document.querySelectorAll("#mt-proximity-fields input")) tuning[input.dataset.name] = Number(input.value);
   }
-  return Object.keys(tuning).length ? { ...mt.args, tuning } : mt.args;
+  return { ...mt.args, tuning };
 }
 
 // What the match does not say itself: how many documents hold each term, and the titles.
@@ -237,6 +270,7 @@ async function mtRun(fresh) {
   if (!mt.args) return;
   const via = $("#mt-mcp").checked ? "mcp" : "direct";
   const request = mtRequest();
+  if (!request) return;
   // The model of the AI algorithm is no argument of match_journey: the MCP server has its own.
   const technique = via === "direct" && mtAlgorithm() === "ai_summary" ? mt.model : undefined;
   const useThreshold = via === "direct" && mt.meta?.summary_provider !== "none";
@@ -310,6 +344,8 @@ function mtRenderAlgorithm() {
   const algorithm = mtAlgorithm(), viaMcp = $("#mt-mcp").checked;
   for (const button of document.querySelectorAll("#mt-algorithm button")) button.classList.toggle("active", button.dataset.value === algorithm);
   $("#mt-model-field").hidden = algorithm !== "ai_summary";
+  // Keyword and graph apply the temporal bonus, the AI approach does not; the MCP server has its own weight.
+  if ($("#mt-temporal")) $("#mt-temporal").hidden = viaMcp || algorithm.startsWith("ai_summary");
   for (const button of document.querySelectorAll("#mt-model button")) {
     button.classList.toggle("active", !viaMcp && button.dataset.value === mt.model);
     button.disabled = viaMcp;
@@ -485,7 +521,7 @@ function mtRenderTuning() {
   const proximity = (setting) => setting.name.startsWith("proximity");
   $("#mt-proximity-fields").replaceChildren(...settings.filter(proximity).map(mtProximitySlider));
   mtShowProximity();
-  $("#mt-tuning").replaceChildren(...settings.filter((setting) => !proximity(setting)).map((setting) => h("label", { class: "field" },
+  $("#mt-tuning").replaceChildren(...settings.filter((setting) => !proximity(setting) && setting.name !== "recencyWeight").map((setting) => h("label", { class: "field" },
     h("span", { title: `From ${setting.min} to ${setting.max}${setting.whole ? ", whole numbers" : ""}` }, setting.name, h("small", { class: "muted" }, ` (${setting.default})`)),
     h("input", { type: "number", min: setting.min, max: setting.max, step: setting.whole ? 1 : "any", value: setting.value, "data-name": setting.name, "data-default": setting.default,
       oninput: (event) => {
@@ -599,9 +635,9 @@ function mtFusion(candidate, best) {
   if (candidate?.score == null) return h("td", { class: "muted" }, "–");
   const { metadataScore: meta, fullTextScore: full, hasFullText } = candidate;
   const width = (part) => `width:${best ? (100 * part) / best : 0}%`;
-  const bonus = candidate.proximityBonus;
-  const extra = bonus == null ? "" : ` + ${bonus.toFixed(4)}`;
-  const says = `Metadata ${meta.toFixed(4)} + full text ${full.toFixed(4)}${extra ? extra + " proximity" : ""} = ${candidate.score.toFixed(4)}${hasFullText ? "" : "\nNo full text: the metadata rank stands in for it"}`;
+  const bonus = (candidate.proximityBonus ?? 0) + (candidate.recencyBonus ?? 0);
+  const extra = !bonus ? "" : ` + ${bonus.toFixed(4)}`;
+  const says = `Metadata ${meta.toFixed(4)} + full text ${full.toFixed(4)}${candidate.recencyBonus ? " + " + candidate.recencyBonus.toFixed(5) + " recency" : ""}${candidate.proximityBonus ? " + " + candidate.proximityBonus.toFixed(5) + " proximity" : ""} = ${candidate.score.toFixed(4)}${hasFullText ? "" : "\nNo full text: the metadata rank stands in for it"}`;
   return h("td", { class: "rank-numbers", title: says },
     h("span", { class: "meter split" }, h("i", { class: "m", style: width(meta) }), h("i", { class: "f", style: width(full) }), bonus > 0 && h("i", { class: "p", style: width(bonus) })),
     `${meta.toFixed(4)} + ${full.toFixed(4)}${extra}`);
@@ -639,8 +675,8 @@ function mtRenderResults() {
     showKeywordRank && h("th", { class: "num", title: "Keyword rank among all candidates before the proximity bonus and result limit" }, "Before", h("small", {}, "proximity")),
     traced
       ? h("th", { title: `What rank fusion adds up for the document, the order of the results: 1 / (${constant} + its rank) from the metadata index and ${fullWeight === 1 ? "1" : fullWeight} / (${constant} + its rank) from the full-text index. An index adds nothing where it finds none of the terms; without a full text, the metadata rank counts for both. The bar is the sum, scaled to the best hit.` },
-        mtSetting("proximityWeight") ? "Rank fusion + proximity" : "Rank fusion",
-        h("small", {}, h("i", { class: "swatch meta" }), "metadata + ", h("i", { class: "swatch full" }), "full text", mtSetting("proximityWeight") > 0 && [" + ", h("i", { class: "swatch proximity" }), "proximity"]),
+        mtSetting("proximityWeight") || mtSetting("recencyWeight") ? "Rank fusion + bonuses" : "Rank fusion",
+        h("small", {}, h("i", { class: "swatch meta" }), "metadata + ", h("i", { class: "swatch full" }), "full text", (mtSetting("proximityWeight") > 0 || mtSetting("recencyWeight") > 0) && [" + ", h("i", { class: "swatch proximity" }), "bonuses"]),
         h("small", {}, fullWeight === 1 ? `each 1 / (${constant} + its rank)` : `1 / (${constant} + rank) + ${fullWeight} / (${constant} + rank)`))
       : h("th", { title: "Relative score in this result list (0 to 1)" }, "Score"),
     h("th", {}, "Source"), h("th", {}, "Title"),

@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:24169081",
+      "title": "Effects of tadalafil treatment on erectile function recovery following bilateral nerve-sparing radical prostatectomy: a randomised placebo-controlled study (REACTT)"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:27045264",
+      "title": "Effects of Tadalafil Once-Daily or On-Demand vs Placebo on Return to Baseline Erectile Function After Bilateral Nerve-Sparing Radical Prostatectomy--Results from a Randomized Controlled Trial (REACTT)"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:33663015",
+      "title": "Impact of penile rehabilitation with phosphodiesterase-5 inhibitors on recovery of erectile function in patients undergoing robot-assisted radical prostatectomy: A propensity score-matched analysis"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:23470027",
+      "title": "Long-term evaluation of survival, continence and potency (SCP) outcomes after robot-assisted radical prostatectomy (RARP)"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:37526397",
+      "title": "Evaluation of sexual function after robot-assisted radical prostatectomy: A farewell to IIEF questionnaire"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:30237021",
+      "title": "Are We Improving Erectile Function Recovery After Radical Prostatectomy? Analysis of Patients Treated over the Last Decade"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:28965315",
+      "title": "Surgical Techniques for Managing Post-prostatectomy Erectile Dysfunction"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:24928375",
+      "title": "Predictors of short-term recovery of urinary continence after radical prostatectomy"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:40147459",
+      "title": "Effect of NeuroSAFE-guided RARP versus standard RARP on erectile function and urinary continence in patients with localised prostate cancer (NeuroSAFE PROOF): a multicentre, patient-blinded, randomised, controlled phase 3 trial"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:39259369",
+      "title": "Clinical efficacy of a rehabilitation management protocol for urinary incontinence after robot-assisted laparoscopic prostatectomy"
+    }
+  ]
+}

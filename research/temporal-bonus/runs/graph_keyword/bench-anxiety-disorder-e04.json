@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:39837398",
+      "title": "Desvenlafaxine with mindfulness-based cognitive therapy reduces Hamilton anxiety scores compared to escitalopram with mindfulness-based cognitive therapy in treatment-resistant generalized anxiety disorder"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:40946318",
+      "title": "Integrative Systematic Review on Pharmacological, Psychotherapeutic, and Neurostimulatory Treatment Options in Treatment-Resistant Anxiety Disorders"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:34743319",
+      "title": "Acute Effects of Psilocybin After Escitalopram or Placebo Pretreatment in a Randomized, Double-Blind, Placebo-Controlled, Crossover Study in Healthy Subjects"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:36540519",
+      "title": "Escitalopram Induced Angioedema"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:39352792",
+      "title": "A Proposed Algorithm for the Pharmacological Treatment of Generalized Anxiety Disorder in the Older Patient"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:23360890",
+      "title": "QT interval and antidepressant use: a cross sectional study of electronic health records"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:31662105",
+      "title": "[Cognitive Behavioral Therapy for Bulimia Nervosa]"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:41817039",
+      "title": "Clinical Potential of Mirtazapine in Anxiety and Trauma-Related Disorders: A Systematic Review and Meta-Analysis of Current Evidence"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:16026227",
+      "title": "Escitalopram in the treatment of generalized anxiety disorder"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:37724946",
+      "title": "Re: \"A Multicenter Double-Blind, Placebo-Controlled Trial of Escitalopram in Children and Adolescents with Generalized Anxiety Disorder\" by Strawn et al.-Concerning Harm-Benefit Ratio in a Recent Trial About Escitalopram for Generalized Anxiety Disorder"
+    }
+  ]
+}

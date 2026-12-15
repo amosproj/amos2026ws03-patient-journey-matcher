@@ -70,6 +70,7 @@ def match_meta() -> dict[str, Any]:
         # what the Reranked screen starts on: the reranker of the MCP server, if one is set
         "reranker": reranker if reranker in RERANKERS else None,
         "missing": matcher_missing(),
+        "temporal_weight": os.environ.get("TEMPORAL_WEIGHT") or "0",
         "summary_threshold": int(os.environ.get("SUMMARY_THRESHOLD_CHARACTERS") or 2000),
         "summary_provider": summary_provider(),
         "summary": encoder_state().get("summary"),
@@ -88,6 +89,18 @@ def load_journey(journey_id: str, *, graph: bool = False) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def match_environment(request: dict[str, Any]) -> dict[str, str]:
+    """The matcher's environment with the temporal weight of this request: graph reads it there,
+    and only the local process of this match sees it."""
+    environment = matcher_environment()
+    tuning = request.get("tuning")
+    if isinstance(tuning, dict) and "recencyWeight" in tuning:
+        if type(tuning["recencyWeight"]) not in (int, float):
+            raise ValueError("Invalid recencyWeight")
+        environment["TEMPORAL_WEIGHT"] = str(tuning["recencyWeight"])
+    return environment
+
+
 def run_matcher(
     command: str,
     request: dict[str, Any],
@@ -98,7 +111,7 @@ def run_matcher(
 ) -> dict[str, Any]:
     """A tool by the matcher's own code: `explain` is `match_journey` with the steps of the
     match, `get_source` is that tool."""
-    environment = matcher_environment()
+    environment = match_environment(request)
     if summary_threshold is not None:
         if type(summary_threshold) is not int or not 1 <= summary_threshold <= 2**53 - 1:
             raise ValueError("Summary threshold must be a positive safe integer")

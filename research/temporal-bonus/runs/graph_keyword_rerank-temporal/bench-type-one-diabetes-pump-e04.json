@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:35099302",
+      "title": "Current Status and Emerging Options for Automated Insulin Delivery Systems"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:36734145",
+      "title": "The Artificial Pancreas and Type 1 Diabetes"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:33411096",
+      "title": "Artificial Pancreas Technology Offers Hope for Childhood Diabetes"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:32569476",
+      "title": "Closed-loop control in insulin pumps for type-1 diabetes mellitus: safety and efficacy"
+    },
+    {
+      "rank": 5,
+      "source_id": "zenodo:18610160",
+      "title": "Deep Insight in the Technologies Used in Diabetes Management"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:35727409",
+      "title": "Closed-Loop Artificial Pancreas Therapy for Type 1 Diabetes"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:29431513",
+      "title": "Safety and Feasibility of the OmniPod Hybrid Closed-Loop System in Adult, Adolescent, and Pediatric Patients with Type 1 Diabetes Using a Personalized Model Predictive Control Algorithm"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:26049550",
+      "title": "Day and Night Closed-Loop Control Using the Integrated Medtronic Hybrid Closed-Loop System in Type 1 Diabetes at Diabetes Camp"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:39145882",
+      "title": "Applying technologies to simplify strategies for exercise in type 1 diabetes"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:20393188",
+      "title": "A bihormonal closed-loop artificial pancreas for type 1 diabetes"
+    }
+  ]
+}

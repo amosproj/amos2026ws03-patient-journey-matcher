@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:10570723",
+      "title": "Perfusion weighted imaging during migraine: spontaneous visual aura and headache"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:39823554",
+      "title": "Conformational Antibodies to Proteolipid Protein-1 and Its Peripheral Isoform DM20 in Patients With CNS Autoimmune Demyelinating Disorders"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:43069565",
+      "title": "Paraclinical Fulfillment of the 2017 and 2024 McDonald Criteria in MS-Mimicking Conditions: A Multicentre Real-World Study"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:42334795",
+      "title": "Anti-CD20 Therapies in Pediatric Acquired Demyelinating Syndromes: Evidence Across MS, AQP4-IgG-Positive NMOSD and MOGAD"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:41391386",
+      "title": "Therapeutic challenges in patients with multiple sclerosis and ankylosing spondylitis: A case series"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:21161447",
+      "title": "Cluster headache with aura"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:34940954",
+      "title": "Multiple Sclerosis in Children: Differential Diagnosis, Prognosis, and Disease-Modifying Treatment"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:17388804",
+      "title": "Migraine with persistent aura in a Mexican patient: case report and review of the literature"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:19225823",
+      "title": "Epidemiology of vertigo, migraine and vestibular migraine"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:20660915",
+      "title": "Brain macro- and microscopic damage in patients with paediatric MS"
+    }
+  ]
+}

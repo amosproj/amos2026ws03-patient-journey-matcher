@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:21873708",
+      "title": "Prevention of stroke and systemic embolism with rivaroxaban compared with warfarin in patients with non-valvular atrial fibrillation and moderate renal impairment"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:38035566",
+      "title": "Anticoagulation in Patients with Chronic Kidney Disease"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:27358435",
+      "title": "On-Treatment Outcomes in Patients With Worsening Renal Function With Rivaroxaban Compared With Warfarin: Insights From ROCKET AF"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:29105079",
+      "title": "Direct oral anticoagulants versus warfarin for preventing stroke and systemic embolic events among atrial fibrillation patients with chronic kidney disease"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:31599871",
+      "title": "Drugs for atrial fibrillation"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:23212720",
+      "title": "Renal dysfunction as a predictor of stroke and systemic embolism in patients with nonvalvular atrial fibrillation: validation of the R(2)CHADS(2) index in the ROCKET AF (Rivaroxaban Once-daily, oral, direct factor Xa inhibition Compared with vitamin K antagonism for prevention of stroke and Embolism Trial in Atrial Fibrillation) and ATRIA (AnTicoagulation and Risk factors In Atrial fibrillation) study cohorts"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:37839687",
+      "title": "Comparative Safety and Effectiveness of Warfarin or Rivaroxaban Versus Apixaban in Patients With Advanced CKD and Atrial Fibrillation: Nationwide US Cohort Study"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:23030284",
+      "title": "Rivaroxaban for stroke prevention in atrial fibrillation: a critical review of the ROCKET AF trial"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:41733864",
+      "title": "Scoping review of apixaban and rivaroxaban dosing for atrial fibrillation and venous thromboembolism in advanced chronic kidney disease"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:21895039",
+      "title": "Rivaroxaban: population pharmacokinetic analyses in patients treated for acute deep-vein thrombosis and exposure simulations in patients with atrial fibrillation treated for stroke prevention"
+    }
+  ]
+}

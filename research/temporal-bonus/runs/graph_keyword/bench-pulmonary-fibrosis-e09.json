@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:30618768",
+      "title": "South-West of England's Experience of the Safety and Tolerability Pirfenidone and Nintedanib for the Treatment of Idiopathic Pulmonary Fibrosis (IPF)"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:33054319",
+      "title": "Systematic Review and Meta-analysis of Pirfenidone, Nintedanib, and Pamrevlumab for the Treatment of Idiopathic Pulmonary Fibrosis"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:37510750",
+      "title": "A Real-World Multicenter Retrospective Observational Study on Polish Experience with Nintedanib Therapy in Patients with Idiopathic Pulmonary Fibrosis: The PolExNIB Study"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:38963453",
+      "title": "Real-world safety and effectiveness of pirfenidone and nintedanib in the treatment of idiopathic pulmonary fibrosis: a systematic review and meta-analysis"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:35113907",
+      "title": "Tolerability of nintedanib in the elderly with idiopathic pulmonary fibrosis: A single-center retrospective study"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:31718637",
+      "title": "Possible value of antifibrotic drugs in patients with progressive fibrosing non-IPF interstitial lung diseases"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:33102528",
+      "title": "Long-Term Follow-Up of Patients With Idiopathic Pulmonary Fibrosis Treated With Pirfenidone or Nintedanib: A Real-Life Comparison Study"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:29101500",
+      "title": "Early clinical experiences with nintedanib in three UK tertiary interstitial lung disease centres"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:34291523",
+      "title": "Outcomes of patients with advanced idiopathic pulmonary fibrosis treated with nintedanib or pirfenidone in a real-world multicentre cohort"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:34515605",
+      "title": "DSP rs2076295 variants influence nintedanib and pirfenidone outcomes in idiopathic pulmonary fibrosis: a pilot study"
+    }
+  ]
+}

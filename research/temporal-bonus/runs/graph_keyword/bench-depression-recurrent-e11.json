@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:40449742",
+      "title": "Consistent differential effects of bupropion and mirtazapine in major depression"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:16816220",
+      "title": "A comparison of mirtazapine and nortriptyline following two consecutive failed medication treatments for depressed outpatients: a STAR*D report"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:20008946",
+      "title": "Combination of antidepressant medications from treatment initiation for major depressive disorder: a double-blind randomized study"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:16554525",
+      "title": "Bupropion-SR, sertraline, or venlafaxine-XR after failure of SSRIs for depression"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:29522941",
+      "title": "Validating pre-treatment body mass index as moderator of antidepressant treatment outcomes: Findings from CO-MED trial"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:40282849",
+      "title": "Pharmacological Monotherapy for Depressive Disorders: Current and Future-A Narrative Review"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:36253442",
+      "title": "Antidepressants for the treatment of adults with major depressive disorder in the maintenance phase: a systematic review and network meta-analysis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:20393946",
+      "title": "Sertraline versus other antidepressive agents for depression"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:15061154",
+      "title": "Sequenced treatment alternatives to relieve depression (STAR*D): rationale and design"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:16848675",
+      "title": "Major depressive disorder, antidepressants, and sexual dysfunction"
+    }
+  ]
+}

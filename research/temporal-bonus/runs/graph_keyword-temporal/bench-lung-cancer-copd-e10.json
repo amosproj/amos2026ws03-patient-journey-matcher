@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:20860505",
+      "title": "A randomized study of endobronchial valves for advanced emphysema"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:41301796",
+      "title": "Combined Pulmonary Fibrosis and Emphysema (CPFE): A \"New\" Smoking-Related Interstitial Lung Disease (ILD)"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:27460105",
+      "title": "Distinct emphysema subtypes defined by quantitative CT analysis are associated with specific pulmonary matrix metalloproteinases"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:19938970",
+      "title": "Clinical significance of radiologic characterizations in COPD"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:36725331",
+      "title": "Budesonide/formoterol maintenance and reliever therapy versus fluticasone/salmeterol fixed-dose treatment in patients with COPD"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:11292207",
+      "title": "Mixed infiltrative and obstructive disease on high-resolution CT: differential diagnosis and functional correlates in a consecutive series"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:30354950",
+      "title": "Pantoprazole in Patients at Risk for Gastrointestinal Bleeding in the ICU"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:39691156",
+      "title": "Triple Therapy with Budesonide/Glycopyrronium/Formoterol Fumarate Dihydrate versus Dual Therapies for Patients with COPD and Phenotypic Features of Asthma: A Pooled Post Hoc Analysis of KRONOS and ETHOS"
+    },
+    {
+      "rank": 9,
+      "source_id": "zenodo:13732030",
+      "title": "Utility of Bedside Lung Ultrasound in Emergency (Blue) Protocol as a Diagnostic Tool in Patient with Acute Respiratory Distress Presenting in Emergency Department"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:19617404",
+      "title": "Sex differences in emphysema and airway disease in smokers"
+    }
+  ]
+}

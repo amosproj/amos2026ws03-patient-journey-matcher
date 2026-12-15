@@ -1,5 +1,6 @@
 import { text } from "node:stream/consumers";
 import { createApproaches, createFusions } from "@matcher/approaches";
+import { temporalWeight } from "@matcher/core";
 import {
   createDocumentStore,
   createPool,
@@ -16,6 +17,8 @@ import { explainSemantic } from "./semantic-explain.ts";
 import { createDocumentSummarizer } from "./summaries.ts";
 
 const port = Number(process.env.MCP_PORT ?? 3000);
+// A wrong TEMPORAL_WEIGHT stops this program here, not at its first match.
+temporalWeight();
 // A search that runs longer is answered as degraded, instead of holding the database.
 const SEARCH_TIMEOUT_MS = 10_000;
 const pool = createPool(undefined, SEARCH_TIMEOUT_MS);

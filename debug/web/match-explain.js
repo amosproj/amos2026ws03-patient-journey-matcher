@@ -191,6 +191,7 @@ function keywordEvidence(candidate, query, { defer = false } = {}) {
             ? fullTextScore > 0 ? `Rank ${fullTextRank}` : "No score added from this list"
             : metadataScore > 0 ? `Full text was unavailable. The title and summary rank (#${metadataRank}) stood in for it.`
               : "Full text was unavailable.", color: "full-text" },
+          candidate.recencyBonus > 0 && { name: "Event recency", value: candidate.recencyBonus, note: "Credit for matching the focus and the most recent matching history term", color: "proximity" },
           proximityBonus != null && { name: "Term proximity", value: proximityBonus, note: "Bonus for search terms that stand close together in the title or summary", color: "proximity" },
         ].filter(Boolean))),
     ],

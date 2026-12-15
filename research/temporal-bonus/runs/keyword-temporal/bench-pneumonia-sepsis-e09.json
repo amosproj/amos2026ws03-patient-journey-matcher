@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:27893480",
+      "title": "High-Speed Resistance Training Modifies Load-Velocity and Load-Power Relationships in Parkinson's Disease"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:26221044",
+      "title": "Pulmonary Rehabilitation in COPD: Effect of 2 Aerobic Exercise Intensities on Subject-Centered Outcomes--A Randomized Controlled Trial"
+    },
+    {
+      "rank": 3,
+      "source_id": "arxiv:2005.11856",
+      "title": "Predicting COVID-19 Pneumonia Severity on Chest X-ray with Deep Learning"
+    },
+    {
+      "rank": 4,
+      "source_id": "arxiv:2003.13145",
+      "title": "Can AI help in screening Viral and COVID-19 pneumonia?"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:31333495",
+      "title": "Supervised Physical Training Enhances Muscle Strength but Not Muscle Mass in Prostate Cancer Patients Undergoing Androgen Deprivation Therapy: A Systematic Review and Meta-Analysis"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:33307766",
+      "title": "A six-week inspiratory muscle training and aerobic exercise improves respiratory muscle strength and exercise capacity in lung cancer patients after video-assisted thoracoscopic surgery: A randomized controlled trial"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:28169598",
+      "title": "[Not Available]"
+    },
+    {
+      "rank": 8,
+      "source_id": "arxiv:2010.08006",
+      "title": "Data Valuation for Medical Imaging Using Shapley Value: Application on A Large-scale Chest X-ray Dataset"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:43099855",
+      "title": "How to Safely and Effectively Apply High-Intensity Strength Training in Older Adults with Alzheimer's Disease: A Case Report"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:35460035",
+      "title": "Pediatric chest radiograph interpretation: how far has artificial intelligence come? A systematic literature review"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:33757520",
+      "title": "Efficacy and safety of single-inhaler extrafine triple therapy versus inhaled corticosteroid plus long-acting beta2 agonist in eastern Asian patients with COPD: the TRIVERSYTI randomised controlled trial"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:28818019",
+      "title": "Pembrolizumab in the treatment of metastatic non-small cell lung cancer: a review of current evidence"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:39691156",
+      "title": "Triple Therapy with Budesonide/Glycopyrronium/Formoterol Fumarate Dihydrate versus Dual Therapies for Patients with COPD and Phenotypic Features of Asthma: A Pooled Post Hoc Analysis of KRONOS and ETHOS"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:29062229",
+      "title": "Triple therapy in COPD: new evidence with the extrafine fixed combination of beclomethasone dipropionate, formoterol fumarate, and glycopyrronium bromide"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:36725331",
+      "title": "Budesonide/formoterol maintenance and reliever therapy versus fluticasone/salmeterol fixed-dose treatment in patients with COPD"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:25677679",
+      "title": "Efficacy and safety of once-daily QVA149 compared with the free combination of once-daily tiotropium plus twice-daily formoterol in patients with moderate-to-severe COPD (QUANTIFY): a randomised, non-inferiority study"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:41301796",
+      "title": "Combined Pulmonary Fibrosis and Emphysema (CPFE): A \"New\" Smoking-Related Interstitial Lung Disease (ILD)"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:39072325",
+      "title": "Comparative long-term outcomes of pembrolizumab plus chemotherapy versus pembrolizumab monotherapy as first-line therapy for metastatic non-small-cell lung cancer: a systematic review and network meta-analysis"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:33838467",
+      "title": "Prognostic impact of KRAS mutation status for patients with stage IV adenocarcinoma of the lung treated with first-line pembrolizumab monotherapy"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:27460105",
+      "title": "Distinct emphysema subtypes defined by quantitative CT analysis are associated with specific pulmonary matrix metalloproteinases"
+    }
+  ]
+}

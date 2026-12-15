@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:19938970",
+      "title": "Clinical significance of radiologic characterizations in COPD"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:11292207",
+      "title": "Mixed infiltrative and obstructive disease on high-resolution CT: differential diagnosis and functional correlates in a consecutive series"
+    },
+    {
+      "rank": 3,
+      "source_id": "zenodo:13732030",
+      "title": "Utility of Bedside Lung Ultrasound in Emergency (Blue) Protocol as a Diagnostic Tool in Patient with Acute Respiratory Distress Presenting in Emergency Department"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:19617404",
+      "title": "Sex differences in emphysema and airway disease in smokers"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:20860505",
+      "title": "A randomized study of endobronchial valves for advanced emphysema"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:28906034",
+      "title": "Small airway disease: A different phenotype of early stage COPD associated with biomass smoke exposure"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:22613172",
+      "title": "Impulse oscillometry may be of value in detecting early manifestations of COPD"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:27729263",
+      "title": "Utility of Transbronchial vs Surgical Lung Biopsy in the Diagnosis of Suspected Fibrotic Interstitial Lung Disease"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:15971385",
+      "title": "Non-tuberculosis opportunistic infections and other lung diseases in HIV-infected infants and children"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:25345566",
+      "title": "Prognostic significance of combined pulmonary fibrosis and emphysema in patients with resected non-small-cell lung cancer: a retrospective cohort study"
+    }
+  ]
+}

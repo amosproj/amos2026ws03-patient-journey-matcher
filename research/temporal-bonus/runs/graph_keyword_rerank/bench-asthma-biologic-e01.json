@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:26929422",
+      "title": "Long-acting muscarinic antagonists: a potential add-on therapy in the treatment of asthma?"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:26563670",
+      "title": "The Effect of Tiotropium in Symptomatic Asthma Despite Low- to Medium-Dose Inhaled Corticosteroids: A Randomized Controlled Trial"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:26301488",
+      "title": "Long-acting muscarinic antagonists (LAMA) added to inhaled corticosteroids (ICS) versus the same dose of ICS alone for adults with asthma"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:31435830",
+      "title": "Burden of Asthma and Role of 2.5 µg Tiotropium Respimat® as an Add-On Therapy: A Systematic Review of Phase 2/3 Trials"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:24761528",
+      "title": "Tiotropium: a new therapeutic option in asthma"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:28140686",
+      "title": "Role of muscarinic antagonists in asthma therapy"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:26798035",
+      "title": "Long-acting muscarinic antagonists (LAMA) added to combination long-acting beta2-agonists and inhaled corticosteroids (LABA/ICS) versus LABA/ICS for adults with asthma"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:26770595",
+      "title": "Assessment of second-line treatments for patients with uncontrolled moderate asthma"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:27492532",
+      "title": "Tiotropium improves lung function, exacerbation rate, and asthma control, independent of baseline characteristics including age, degree of airway obstruction, and allergic status"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:29174062",
+      "title": "Tiotropium Respimat Add-on Is Efficacious in Symptomatic Asthma, Independent of T2 Phenotype"
+    }
+  ]
+}

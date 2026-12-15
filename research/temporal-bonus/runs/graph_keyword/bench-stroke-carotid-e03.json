@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:33940954",
+      "title": "Carotid Stenosis and Recurrent Ischemic Stroke: A Post-Hoc Analysis of the POINT Trial"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:20505173",
+      "title": "Stenting versus endarterectomy for treatment of carotid-artery stenosis"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:20189239",
+      "title": "Carotid artery stenting compared with endarterectomy in patients with symptomatic carotid stenosis (International Carotid Stenting Study): an interim analysis of a randomised controlled trial"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:43062745",
+      "title": "Compared strategies of carotid revascularization periprocedural risks and long-term outcomes: a systematic review and meta-analysis of randomized trials of stenting versus endarterectomy"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:31847750",
+      "title": "Nationwide Trends in Carotid Endarterectomy and Carotid Artery Stenting in the Post-CREST Era"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:32105259",
+      "title": "[Carotid endarterectomy in acute period of ischemic stroke]"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:15135594",
+      "title": "Prevention of disabling and fatal strokes by successful carotid endarterectomy in patients without recent neurological symptoms: randomised controlled trial"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:35758073",
+      "title": "[Long-term results of carotid endarterectomy and carotid artery stenting in patients with high bifurcation of common carotid artery: a multiple-center study]"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:35021240",
+      "title": "[Anesthetic and Perioperative Management in Carotid Endarterectomy (CEA), Part 1: Anesthetic Procedures]"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:1960828",
+      "title": "Carotid endarterectomy and prevention of cerebral ischemia in symptomatic carotid stenosis. Veterans Affairs Cooperative Studies Program 309 Trialist Group"
+    }
+  ]
+}

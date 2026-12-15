@@ -614,6 +614,28 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
     expect(hits.map((hit) => hit.documentId)).toEqual(["pubmed:1", "pubmed:2"]);
   });
 
+  test("swapping history dates changes the top hit for the same focus", async () => {
+    await insert("pubmed:1", "PSA and olaparib");
+    await insert("pubmed:2", "PSA and enzalutamide");
+    await indexMetadata(pool);
+
+    const top = async (recent: string, older: string) => {
+      const [hit] = await createKeywordMatcher(pool).match(
+        {
+          focus: event("PSA"),
+          context: [
+            { ...event(older), date: "2016-01-01" },
+            { ...event(recent), date: "2025-12-31" },
+          ],
+        },
+        { limit: 1 },
+      );
+      return hit.documentId;
+    };
+    expect(await top("Olaparib", "Enzalutamid")).toBe("pubmed:1");
+    expect(await top("Enzalutamid", "Olaparib")).toBe("pubmed:2");
+  });
+
   test("searches only the context terms that weigh most: of many events, then of new ones", async () => {
     await insert("pubmed:1", "Olaparib");
     await indexMetadata(pool);
@@ -831,6 +853,7 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
     const candidates = steps.get("candidates") as {
       id: string;
       score: number | null;
+      recencyBonus: number;
       metadataScore: number | null;
       fullTextScore: number | null;
       metadataBm25: number | null;
@@ -846,7 +869,10 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
     // The two parts rank fusion adds up: weight / (60 + rank) per index.
     expect(first?.fullTextScore).toBeCloseTo(1 / 61);
     expect(first?.score).toBeCloseTo(
-      (first?.metadataScore ?? 0) + (first?.fullTextScore ?? 0),
+      (first?.metadataScore ?? 0) +
+        (first?.fullTextScore ?? 0) +
+        (first?.recencyBonus ?? 0),
+      10,
     );
     // BM25 of each index, positive; nothing from an index that did not return it.
     expect(first?.metadataBm25).toBeGreaterThan(0);

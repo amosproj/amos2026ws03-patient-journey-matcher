@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:28441163",
+      "title": "Recognizing type 1 diabetes mellitus in children & adolescents"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:25667022",
+      "title": "Diabetic gastroparesis"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:36689144",
+      "title": "Euglycemic Diabetic Ketoacidosis Caused by Alcoholic Pancreatitis and Starvation Ketosis"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:37553930",
+      "title": "Precipitating Factors and Outcome of Diabetic Ketoacidosis among Children and Adolescents with Type-1 Diabetes Mellitus"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:35551290",
+      "title": "Empagliflozin add-on therapy to closed-loop insulin delivery in type 1 diabetes: a 2 × 2 factorial randomized crossover trial"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:39314201",
+      "title": "Continuous ketone monitoring: Exciting implications for clinical practice"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:35255229",
+      "title": "Automated Insulin Delivery with SGLT2i Combination Therapy in Type 1 Diabetes"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:40903851",
+      "title": "Early insulin degludec with continuous intravenous insulin infusion in the management of diabetic ketoacidosis: A randomized controlled trial"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:32453647",
+      "title": "Ultra-Rapid Lispro Improves Postprandial Glucose Control and Time in Range in Type 1 Diabetes Compared to Lispro: PRONTO-T1D Continuous Glucose Monitoring Substudy"
+    },
+    {
+      "rank": 10,
+      "source_id": "zenodo:14202465",
+      "title": "Recurrent Diabetic Ketoacidosis in Adolescents with Type 1 Diabetes Mellitus"
+    }
+  ]
+}
