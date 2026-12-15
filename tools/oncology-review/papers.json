@@ -1,0 +1,142 @@
+{
+  "pubmed:27417033": {
+    "basis": "fulltext", "year": 2016, "type": "Expertenkommentar", "sourcePages": [1, 2],
+    "population": "Männer mit metastasiertem hormonsensitivem Prostatakarzinom, die Docetaxel zusätzlich zur Androgendeprivation (ADT) erhalten. Der Beitrag diskutiert bestehende Studien; er erhebt keine eigenen klinischen Daten.",
+    "question": "Wie lässt sich das Risiko einer febrilen Neutropenie beim frühen Einsatz von Docetaxel begrenzen?",
+    "findings": "Die Autoren stellen den Überlebensvorteilen aus früheren Studien die Risiken gegenüber: Febrile Neutropenie wurde dort unter Docetaxel bei etwa 6–12 % berichtet. Sie diskutieren G-CSF-Prophylaxe und individuelle Risikofaktoren wie höheres Alter, niedrige Blutwerte und Begleiterkrankungen.",
+    "limitations": "Meinungsbeitrag mit indirekten Vergleichen unterschiedlicher Studien. Eine routinemäßige G-CSF-Prophylaxe für alle Patienten wird als mögliche Strategie diskutiert, aber hier weder prospektiv geprüft noch hinsichtlich Nutzen und Kosten belegt. Publikationsstand 2016."
+  },
+  "pubmed:26169616": {
+    "basis": "fulltext", "year": 2015, "type": "ASCO-Leitlinienupdate", "sourcePages": [1, 2, 6],
+    "population": "Vor allem Patienten mit soliden Tumoren oder Lymphomen unter myelosuppressiver Chemotherapie; die Leitlinie behandelt mehrere onkologische Situationen, nicht ausschließlich Prostatakrebs.",
+    "question": "Wann sollen hämatopoetische Wachstumsfaktoren wie G-CSF zur Vorbeugung oder Behandlung neutropenischer Komplikationen eingesetzt werden?",
+    "findings": "Primärprophylaxe wird bei einem Risiko für febrile Neutropenie von ungefähr 20 % oder höher empfohlen; individuelle Risikofaktoren sind einzubeziehen. Nach einer neutropenischen Komplikation empfiehlt die Leitlinie Sekundärprophylaxe, wenn Dosisreduktion oder Verzögerung das Behandlungsergebnis gefährden könnten. In anderen Situationen können Dosisanpassungen sinnvoll sein.",
+    "limitations": "Leitlinienstand 2015 mit Literatursuche bis September 2014. G-CSF wird bei bestehender febriler Neutropenie nicht generell zusätzlich zu Antibiotika empfohlen, sondern insbesondere bei hohem Komplikationsrisiko erwogen. Keine Prüfung moderner Darolutamid-Dreifachtherapien."
+  },
+  "pubmed:26244877": {
+    "basis": "fulltext", "year": 2015, "type": "Randomisierte Phase-III-Studie · CHAARTED", "sourcePages": [1, 2, 6, 8],
+    "population": "790 Männer mit metastasiertem hormonsensitivem Prostatakarzinom; medianes Alter 63 Jahre.",
+    "question": "Verbessert Docetaxel, früh zusätzlich zur ADT gegeben, das Gesamtüberleben gegenüber ADT allein?",
+    "findings": "Sechs Zyklen Docetaxel à 75 mg/m² alle drei Wochen plus ADT verlängerten bei median 28,9 Monaten Nachbeobachtung das mediane Gesamtüberleben: 57,6 versus 44,0 Monate; Hazard Ratio (HR) 0,61, 95%-Konfidenzintervall (KI) 0,47–0,80. Febrile Neutropenie Grad 3/4 trat im Kombinationsarm bei 6,2 % auf.",
+    "limitations": "Dies ist die frühe Auswertung von 2015; die Nachbeobachtung war besonders für Patienten mit geringer Tumorlast noch begrenzt. Vergleich von ADT mit beziehungsweise ohne Docetaxel, ohne zusätzliche moderne Androgenrezeptor-Hemmer."
+  },
+  "pubmed:23306100": {
+    "basis": "fulltext", "year": 2013, "type": "Randomisierte offene Phase-III-Studie · GETUG-AFU 15", "sourcePages": [1, 6, 7, 8],
+    "population": "385 Männer mit metastasiertem, noch nicht kastrationsresistentem Prostatakarzinom, behandelt in Frankreich und Belgien.",
+    "question": "Bringt Docetaxel zusätzlich zur ADT einen Überlebensvorteil gegenüber ADT allein?",
+    "findings": "192 Patienten erhielten ADT plus bis zu neun Docetaxel-Zyklen, 193 ADT allein. Nach median 50 Monaten Nachbeobachtung betrug das mediane Gesamtüberleben 58,9 versus 54,2 Monate; HR 1,01, 95%-KI 0,75–1,36: kein nachgewiesener Überlebensvorteil. Nach vier behandlungsbedingten Todesfällen, davon zwei neutropeniebedingt, wurde G-CSF-Prophylaxe empfohlen.",
+    "limitations": "Historischer Studienstand 2013 mit kleinerer Stichprobe und anderem Chemotherapieschema als spätere Studien. Die damalige negative Schlussfolgerung ist kein Vergleich heutiger Dreifachtherapien. Neutropenie als schweres unerwünschtes Ereignis und alle Ereignisse eines bestimmten Toxizitätsgrades werden getrennt berichtet."
+  },
+  "pubmed:19821012": {
+    "basis": "fulltext", "year": 2009, "type": "Retrospektive kleine Kohortenstudie", "sourcePages": [1, 2, 3],
+    "population": "38 Brustkrebspatientinnen mit dosisdichter anthrazyklin- und/oder taxanhaltiger adjuvanter beziehungsweise neoadjuvanter Chemotherapie und Pegfilgrastim-Unterstützung.",
+    "question": "Stehen Pegfilgrastim-assoziierte Leukozytenerhöhungen mit einem stärkeren Hämoglobinabfall während der Chemotherapie in Zusammenhang?",
+    "findings": "Der mittlere Hämoglobinwert sank im Behandlungsverlauf; zwei Patientinnen entwickelten eine milde Anämie. Zwischen dem Ausmaß der Leukozytose und dem Hämoglobinabfall fand sich keine signifikante Korrelation. Die Autoren sehen keinen Hinweis auf eine zusätzliche Anämieverstärkung durch Pegfilgrastim.",
+    "limitations": "Sehr kleine retrospektive Untersuchung ohne geeigneten randomisierten Vergleich. Sie erlaubt keinen sicheren kausalen Nachweis zur Anämiesicherheit und untersucht Brustkrebs sowie dosisdichte Schemata."
+  },
+  "pubmed:41305690": {
+    "basis": "fulltext", "year": 2025, "type": "Einzelfallbericht mit Literaturübersicht", "sourcePages": [1, 2, 3, 4],
+    "population": "Eine 17-jährige Patientin mit ambulant erworbener Pneumonie und schwerer Eisenmangelanämie unter Piperacillin/Tazobactam.",
+    "question": "Kann eine seltene Arzneimittelreaktion mit hämophagozytischer Lymphohistiozytose (HLH) eine fortschreitende Infektion imitieren?",
+    "findings": "Nach anfänglicher Besserung traten erneut hohes Fieber, Zytopenien, erhöhte Leberwerte, Ferritin und Prokalzitonin auf. Die Autoren beschreiben fünf erfüllte HLH-Kriterien und vermuten Piperacillin/Tazobactam als Auslöser. Nach Absetzen besserte sich der Zustand ohne HLH-spezifische Immunsuppression; im Verlauf über 13 Monate wurden normale Blutbilder berichtet.",
+    "limitations": "Einzelfall ohne erneute Medikamentenexposition oder Kontrollgruppe. Der zeitliche Verlauf stützt den vermuteten Zusammenhang, beweist ihn aber nicht. Keine Aussage über die Häufigkeit dieser Reaktion oder über die übliche Behandlung einer febrilen Neutropenie."
+  },
+  "pubmed:43082454": {
+    "basis": "fulltext", "year": 2026, "type": "Narrativer Review und konzeptionelles Modell", "sourcePages": [1, 2, 4, 5, 6, 7],
+    "population": "Onkologische Patienten mit Neutropenie; zusätzlich werden allgemeine Studien zu Körpertemperatur und Thermometergenauigkeit ausgewertet.",
+    "question": "Wie lassen sich neutropenische Infektionen erkennen, wenn kein dokumentiertes Fieber vorliegt?",
+    "findings": "Der Review beschreibt, dass Infektionen bei Neutropenie auch ohne typische Fieberreaktion auftreten können, etwa bei Immundysfunktion oder unter Kortikosteroiden. Er diskutiert klinische Verschlechterung, Blutdruckabfall, Verwirrtheit und Atembeschwerden sowie Grenzen der Temperaturmessung. Das vorgeschlagene Spektrum soll die klinische Wahrnehmung erweitern und etablierte Notfallpfade ergänzen.",
+    "limitations": "Kein neuer systematischer Review und keine neue Metaanalyse. Die zusammengetragenen Kohorten haben unterschiedliche Nenner und erlauben keine gemeinsame Inzidenzschätzung. Das vorgeschlagene Modell ist keine validierte Diagnose- oder Entscheidungsregel und ersetzt Fieber- oder Sepsis-Pfade nicht."
+  },
+  "pubmed:22613172": {
+    "basis": "fulltext", "year": 2012, "type": "Populationsbasierte Querschnittsstudie", "sourcePages": [1, 2, 3, 6],
+    "population": "450 Erwachsene aus einer bevölkerungsbezogenen Kohorte, mit und ohne selbst berichtete Atemwegserkrankung sowie mit und ohne spirometrisch definierte COPD.",
+    "question": "Kann Impulsoszillometrie Veränderungen der Atemmechanik erfassen, die sich bei der üblichen Spirometrie noch nicht als COPD zeigen?",
+    "findings": "Personen mit selbst berichteter chronischer Bronchitis, Emphysem oder COPD zeigten höhere Atemwegswiderstände und niedrigere Reaktanzwerte. Diese Unterschiede bestanden teilweise auch ohne nach GOLD-Kriterien nachgewiesene COPD. Die Autoren diskutieren die Impulsoszillometrie deshalb als mögliche Ergänzung für die Erkennung früher Veränderungen.",
+    "limitations": "Eine Untersuchung zu einem einzigen Zeitpunkt belegt nicht, dass die auffälligen Werte eine spätere COPD vorhersagen. Selbstangaben und spirometrische Diagnose stimmten nicht immer überein; keine Therapie- oder Interventionsstudie."
+  },
+  "pubmed:15971385": {
+    "basis": "abstract", "year": 2005, "type": "Narrativer Review", "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/15971385/",
+    "population": "HIV-infizierte Säuglinge und Kinder, insbesondere in Regionen mit begrenzten diagnostischen und therapeutischen Möglichkeiten.",
+    "question": "Welche HIV-assoziierten Lungenerkrankungen kommen bei anhaltenden Beschwerden oder fehlendem Ansprechen auf eine empirische Pneumoniebehandlung infrage?",
+    "findings": "Der Abstract behandelt Pneumocystis-jirovecii-Pneumonie, Zytomegalievirus, lymphoide interstitielle Pneumonitis sowie seltenere Pilzinfektionen und pulmonale Tumoren. Als wichtige Maßnahmen werden die Verhinderung der HIV-Übertragung von der Mutter auf das Kind, Cotrimoxazol-Prophylaxe und besserer Zugang zu antiretroviraler Therapie genannt.",
+    "limitations": "Nur der Abstract wurde ausgewertet; Detailmethoden und Evidenzbewertung sind nicht überprüfbar. Historischer Review von 2005 mit Schwerpunkt auf HIV in der pädiatrischen Population, ohne eigene vergleichende Therapiestudie."
+  },
+  "pubmed:19938970": {
+    "basis": "fulltext", "year": 2009, "type": "Beobachtende Querschnittsstudie", "sourcePages": [2, 3, 4, 7, 8],
+    "population": "156 Personen mit COPD aus dem Lung Tissue Research Consortium; die Kohorte war überwiegend durch Patienten mit geplanter Lungenoperation geprägt.",
+    "question": "Wie hängen im HRCT gemessene Emphysemausprägung und Bronchialwanddicke mit Beschwerden, Lebensqualität, Exazerbationen und dem BODE-Index zusammen?",
+    "findings": "Emphysemausprägung und Bronchialwandveränderungen waren mit körperlichem Gesundheitszustand und Lebensqualität assoziiert. Bronchialwandverdickung war mit früheren Exazerbationen verbunden; der Zusammenhang wurde durch Alter abgeschwächt. Die Emphysemausprägung korrelierte besonders mit dem BODE-Index und seinen systemischen Komponenten.",
+    "limitations": "Selektierte Kohorte, Querschnittsdesign und rückblickend erhobene Exazerbationen. Keine Korrektur für multiple Vergleiche. Zusammenhänge erlauben keine gesicherte Vorhersage des Überlebens oder Ableitung einer Behandlung."
+  },
+  "pubmed:24818955": {
+    "basis": "fulltext", "year": 2014, "type": "Vergleichende Beobachtungsstudie", "sourcePages": [1, 2, 3, 7],
+    "population": "25 Patienten mit kombinierter Lungenfibrose und Emphysem (CPFE), 18 mit idiopathischer Lungenfibrose, 60 mit COPD und 21 gesunde Kontrollen.",
+    "question": "Unterscheidet sich die im M-Mode-Ultraschall gemessene Zwerchfellbewegung zwischen diesen Gruppen?",
+    "findings": "Bei ruhiger Atmung bestanden keine signifikanten Gruppenunterschiede. Bei tiefer Einatmung war die Zwerchfellbewegung bei CPFE am stärksten eingeschränkt; auch bei schwerer COPD war sie vermindert. Die rechtsseitige Bewegung korrelierte negativ mit dem Emphysem-Score, nicht mit dem Fibrose-Score.",
+    "limitations": "Kleine, unterschiedlich große Gruppen und beobachtendes Design. Die diagnostische Übertragbarkeit und klinische Bedeutung des Ultraschallbefunds bedürfen weiterer Prüfung; kein Vergleich von Behandlungen oder onkologischen Therapien."
+  },
+  "pubmed:28818019": {
+    "basis": "fulltext", "year": 2017, "type": "Narrativer Review", "sourcePages": [1, 5, 6, 13, 14, 15, 16],
+    "population": "Patienten mit fortgeschrittenem beziehungsweise metastasiertem nicht-kleinzelligem Lungenkarzinom (NSCLC), insbesondere die Populationen früher Pembrolizumab-Studien.",
+    "question": "Welche Wirksamkeit, Nebenwirkungen und prädiktiven Faktoren sind für Pembrolizumab beim fortgeschrittenen NSCLC bekannt?",
+    "findings": "Der Review fasst frühe KEYNOTE-Studien zusammen und erläutert die PD-1-Blockade, den Einsatz nach Chemotherapie und die Erstlinie bei hoher PD-L1-Expression. Er beschreibt PD-L1 als nützlichen, aber unvollkommenen Biomarker, immunvermittelte Nebenwirkungen einschließlich Pneumonitis sowie damals untersuchte Kombinationen.",
+    "limitations": "Wissensstand 2017 ohne spätere Studienergebnisse und ohne eigene Metaanalyse. Zusammengefasste Studien unterscheiden sich in Vorbehandlung und PD-L1-Grenzwerten. Aussagen zu Zulassungen und Therapiestandards spiegeln den damaligen Stand wider."
+  },
+  "pubmed:33513313": {
+    "basis": "fulltext", "year": 2021, "type": "Randomisierte doppelblinde Phase-III-Studie · KEYNOTE-598", "sourcePages": [1, 2, 6, 7, 8],
+    "population": "568 zuvor unbehandelte Patienten mit metastasiertem NSCLC, PD-L1 TPS ≥50 %, ohne behandelbare EGFR- oder ALK-Veränderung; ECOG 0–1.",
+    "question": "Verbessert Ipilimumab zusätzlich zu Pembrolizumab die Ergebnisse gegenüber Pembrolizumab plus Placebo?",
+    "findings": "Medianes Gesamtüberleben: 21,4 versus 21,9 Monate; HR 1,08, 95%-KI 0,85–1,37. Auch beim progressionsfreien Überleben zeigte sich kein Vorteil. Unerwünschte Ereignisse Grad 3–5 traten bei 62,4 % versus 50,2 % auf. Die Studie wurde wegen fehlender Erfolgsaussicht beendet.",
+    "limitations": "Die berichteten Grad-3–5-Ereignisse sind nicht sämtlich als therapiebedingt klassifiziert. Die Ergebnisse betreffen eine ausgewählte Erstlinienpopulation und genau diese Medikamentenkombination; sie lassen sich nicht pauschal auf alle dualen Immuntherapien übertragen."
+  },
+  "pubmed:39691156": {
+    "basis": "fulltext", "year": 2024, "type": "Gepoolte Post-hoc-Analyse · KRONOS und ETHOS", "sourcePages": [1, 3, 4, 5, 6, 7],
+    "population": "Patienten mit moderater bis sehr schwerer COPD, Bronchodilatator-Reversibilität und Blut-Eosinophilen ≥300/µl, aber ohne aktuelle Asthmadiagnose.",
+    "question": "Wie wirkt Budesonid/Glycopyrronium/Formoterol als inhalative Dreifachtherapie gegenüber LAMA/LABA beziehungsweise ICS/LABA in dieser Untergruppe?",
+    "findings": "Über 12–24 Wochen verbesserte die Dreifachtherapie den FEV1-Talwert um 125 ml gegenüber LAMA/LABA und um 118 ml gegenüber ICS/LABA. Die geschätzte Exazerbationsrate war gegenüber LAMA/LABA niedriger (Ratenverhältnis 0,28; 95%-KI 0,19–0,43). Gegenüber ICS/LABA schloss das KI einen fehlenden Unterschied ein (0,69; 0,45–1,05).",
+    "limitations": "Explorative, nicht vorab geplante und nicht für diese Untergruppe gepowerte Analyse ohne Korrektur für multiple Vergleiche. Ausgewählte COPD-Phänotypen und begrenzte Beobachtungsdauer; keine Studie zur Behandlung einer immunvermittelten Pneumonitis."
+  },
+  "pubmed:30955977": {
+    "basis": "fulltext", "year": 2019, "type": "Randomisierte offene Phase-III-Studie · KEYNOTE-042", "sourcePages": [1, 6, 7, 8, 9],
+    "population": "1.274 zuvor unbehandelte Patienten mit lokal fortgeschrittenem oder metastasiertem NSCLC, PD-L1 TPS ≥1 %, ohne sensibilisierende EGFR-Mutation oder ALK-Translokation; ECOG 0–1.",
+    "question": "Verbessert Pembrolizumab-Monotherapie das Gesamtüberleben gegenüber platinbasierter Chemotherapie?",
+    "findings": "In der Gruppe mit PD-L1 TPS ≥50 % lag das mediane Gesamtüberleben bei 20,0 versus 12,2 Monaten (HR 0,69; 95%-KI 0,56–0,85). Auch in den überlappenden Gruppen TPS ≥20 % und ≥1 % zeigte sich ein Überlebensvorteil. Therapiebedingte Ereignisse Grad ≥3 wurden bei 18 % unter Pembrolizumab und 41 % unter Chemotherapie berichtet.",
+    "limitations": "Offenes Studiendesign und ausgewählte Patienten mit gutem Allgemeinzustand. Die verschachtelten PD-L1-Gruppen sind nicht unabhängig; die Ergebnisse für TPS ≥1 % belegen nicht denselben Nutzen speziell bei TPS 1–49 %. Keine Studie zum Vorgehen nach einer bereits aufgetretenen Pneumonitis."
+  },
+  "pubmed:28499515": {
+    "basis": "abstract", "year": 2017, "type": "Systematischer Review und Metaanalyse", "sourceUrl": "https://www.sciencedirect.com/science/article/pii/S0012369217308826",
+    "population": "19 NSCLC-Studien zur Monotherapie: zwölf mit PD-1-Hemmern (3.232 Patienten) und sieben mit PD-L1-Hemmern (1.806 Patienten). Literatursuche bis November 2016.",
+    "question": "Wie häufig tritt Pneumonitis auf, und unterscheiden sich die Raten nach Wirkstoffklasse oder vorausgegangener Chemotherapie?",
+    "findings": "Gepoolte Pneumonitisraten aller Grade: 3,6 % unter PD-1- versus 1,3 % unter PD-L1-Hemmern; für Grad 3/4: 1,1 % versus 0,4 %. Bei nicht vorbehandelten Patienten wurden für Grad 1–4 höhere Raten berichtet als bei vorbehandelten (4,3 % versus 2,8 %).",
+    "limitations": "Nur der Abstract wurde ausgewertet. Indirekter Vergleich unterschiedlicher Studien statt randomisiertem Direktvergleich der Wirkstoffklassen. Die Raten beschreiben Studienpopulationen und keine individuelle Risikoabschätzung; Details zur Heterogenität sind hier nicht überprüfbar."
+  },
+  "pubmed:30267842": {
+    "basis": "fulltext", "year": 2018, "type": "Retrospektive klinische Kohortenstudie", "sourcePages": [1, 2, 3, 4, 7],
+    "population": "205 Patienten mit fortgeschrittenem NSCLC unter PD-1-/PD-L1-Hemmern an einem Zentrum, einschließlich Teilnehmern und Nichtteilnehmern klinischer Studien.",
+    "question": "Wie häufig tritt Checkpoint-Inhibitor-Pneumonitis im klinischen Alltag auf, und welche Faktoren hängen mit Auftreten und Schwere zusammen?",
+    "findings": "Pneumonitis wurde bei 19 % beobachtet, häufiger als in vielen damaligen Therapiestudien. Der mediane Beginn lag bei 82 Tagen, mit großer zeitlicher Streuung. Schwere Verläufe waren mit erheblicher Morbidität und Mortalität verbunden. Die Autoren fanden Hinweise auf Zusammenhänge mit der Tumorhistologie.",
+    "limitations": "Retrospektive, monozentrische Beobachtung mit klinischer Zuordnung der Pneumonitis. Die Inzidenz ist von Auswahl, Diagnostik und Definition abhängig; explorative Risikofaktoren sind keine validierte individuelle Vorhersage und erlauben keine sicheren Kausalaussagen."
+  },
+  "pubmed:31446020": {
+    "basis": "fulltext", "year": 2019, "type": "Retrospektive multizentrische Kohortenstudie", "sourcePages": [1, 2, 3, 8, 9],
+    "population": "170 Patienten mit rezidiviertem oder fortgeschrittenem NSCLC unter Nivolumab- oder Pembrolizumab-Monotherapie an drei japanischen Einrichtungen.",
+    "question": "Wie hängen immunvermittelte Pneumonitis, weitere Behandlungsmöglichkeiten und Prognose zusammen, und welche Risikofaktoren lassen sich identifizieren?",
+    "findings": "27 Patienten (16 %) entwickelten eine Pneumonitis; 22 davon erholten sich nach Therapieabbruch mit oder ohne Kortikosteroide. In einer 8-Wochen-Landmark-Analyse lag das mediane Gesamtüberleben mit Pneumonitis bei 8,7 versus 23,0 Monaten. Pembrolizumab gegenüber Nivolumab und niedriger Albuminspiegel waren in der multivariablen Analyse mit erhöhtem Risiko verbunden.",
+    "limitations": "Retrospektive Daten mit nur 27 Pneumonitisfällen und vergleichsweise weiter radiologischer Definition. Therapieauswahl und Folgetherapien waren nicht randomisiert. Die Assoziationen beweisen weder einen ursächlichen Überlebensnachteil durch Pneumonitis noch einen kausalen Risikounterschied zwischen den Medikamenten."
+  },
+  "pubmed:34122422": {
+    "basis": "fulltext", "year": 2021, "type": "Narrativer Review", "sourcePages": [1, 8, 9, 10, 11, 12, 13, 14],
+    "population": "NSCLC-Patienten mit Checkpoint-Inhibitor-assoziierter Pneumonitis; Zusammenführung klinischer Studien, retrospektiver Untersuchungen und Fallberichte.",
+    "question": "Welche klinischen und radiologischen Muster, Differenzialdiagnosen und Behandlungsprinzipien sind für diese Pneumonitis beschrieben?",
+    "findings": "Der Review erläutert die schwierige Abgrenzung gegenüber Infektion, Tumorveränderungen und vorbestehenden Lungenerkrankungen. Er beschreibt CT-Muster, bronchoskopische Abklärung und eine am Schweregrad orientierte Behandlung mit Therapiepause und Kortikosteroiden sowie weitere Immunsuppression bei ausgewählten refraktären Verläufen. Auch erneute Immuntherapie und Rückfallrisiken werden diskutiert.",
+    "limitations": "Narrativer Überblick mit heterogener, vielfach retrospektiver Evidenz; keine eigene randomisierte Prüfung der Behandlung. Optimale Steroiddosis, Dauer und Auswahl für eine erneute Immuntherapie waren nicht abschließend geklärt. Publikationsstand 2021."
+  },
+  "pubmed:35464480": {
+    "basis": "fulltext", "year": 2022, "type": "Narrativer Review", "sourcePages": [1, 2, 3, 4, 6, 7, 8],
+    "population": "Patienten mit NSCLC unter PD-1-/PD-L1-Hemmern; berücksichtigt werden klinische Beobachtungen und experimentelle Ansätze zu Krankheitsmechanismen.",
+    "question": "Wie entstehen Checkpoint-Inhibitor-Pneumonitiden, wie präsentieren sie sich und welche Faktoren könnten ihr Auftreten vorhersagen?",
+    "findings": "Der Review vergleicht Häufigkeit und zeitlichen Beginn in Studien und Alltagskohorten. Er erläutert überlappende Beschwerden mit infektiösen oder strahlenbedingten Lungenveränderungen und diskutiert Risikofaktoren, CT-Muster, mögliche Immunmechanismen sowie Biomarker und Grundzüge des Managements.",
+    "limitations": "Keine eigene Therapie- oder Diagnostikstudie. Unterschiedliche Definitionen und Populationen erschweren direkte Vergleiche. Diskutierte Mechanismen und Biomarker sind überwiegend hypothesengenerierend; daraus folgt kein validierter Test zur individuellen Risikovorhersage."
+  }
+}

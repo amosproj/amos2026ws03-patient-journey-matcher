@@ -1,0 +1,142 @@
+{
+  "pubmed:27417033": {
+    "type": "Expert commentary",
+    "population": "Men with metastatic hormone-sensitive prostate cancer receiving docetaxel in addition to androgen deprivation therapy (ADT). The article discusses existing studies and does not collect original clinical data.",
+    "question": "How can the risk of febrile neutropenia be reduced when docetaxel is used early?",
+    "findings": "The authors weigh the survival benefits in earlier studies against the risks: febrile neutropenia was reported in approximately 6–12% of patients receiving docetaxel. They discuss G-CSF prophylaxis and individual risk factors such as older age, low blood counts and comorbidities.",
+    "limitations": "An opinion article making indirect comparisons between different studies. Routine G-CSF prophylaxis for all patients is discussed as a possible strategy, but is neither prospectively tested here nor supported by an assessment of benefits and costs. Published in 2016."
+  },
+  "pubmed:26169616": {
+    "type": "ASCO clinical practice guideline update",
+    "population": "Primarily patients with solid tumours or lymphoma receiving myelosuppressive chemotherapy. The guideline covers several oncology settings, not prostate cancer alone.",
+    "question": "When should haematopoietic growth factors such as G-CSF be used to prevent or treat neutropenic complications?",
+    "findings": "Primary prophylaxis is recommended when the risk of febrile neutropenia is approximately 20% or higher, taking individual risk factors into account. After a neutropenic complication, the guideline recommends secondary prophylaxis if dose reduction or delay could compromise treatment outcomes. Dose adjustments may be appropriate in other settings.",
+    "limitations": "The 2015 guideline searched the literature up to September 2014. G-CSF is not generally recommended in addition to antibiotics for established febrile neutropenia, but may be considered particularly in patients at high risk of complications. Modern darolutamide triplet therapy was not assessed."
+  },
+  "pubmed:26244877": {
+    "type": "Randomised phase III trial · CHAARTED",
+    "population": "790 men with metastatic hormone-sensitive prostate cancer; median age 63 years.",
+    "question": "Does docetaxel given early alongside ADT improve overall survival compared with ADT alone?",
+    "findings": "Six cycles of docetaxel at 75 mg/m² every three weeks plus ADT improved median overall survival after a median follow-up of 28.9 months: 57.6 versus 44.0 months; hazard ratio (HR) 0.61, 95% confidence interval (CI) 0.47–0.80. Grade 3/4 febrile neutropenia occurred in 6.2% of the combination arm.",
+    "limitations": "This is the early 2015 analysis; follow-up was still limited, particularly for patients with low-volume disease. The comparison was ADT with or without docetaxel, without additional modern androgen receptor inhibitors."
+  },
+  "pubmed:23306100": {
+    "type": "Randomised open-label phase III trial · GETUG-AFU 15",
+    "population": "385 men with metastatic prostate cancer that was not yet castration-resistant, treated in France and Belgium.",
+    "question": "Does adding docetaxel to ADT improve survival compared with ADT alone?",
+    "findings": "192 patients received ADT plus up to nine docetaxel cycles, and 193 received ADT alone. After a median follow-up of 50 months, median overall survival was 58.9 versus 54.2 months; HR 1.01, 95% CI 0.75–1.36: no demonstrated survival benefit. G-CSF prophylaxis was recommended after four treatment-related deaths, two related to neutropenia.",
+    "limitations": "A historical trial published in 2013, with a smaller sample and a different chemotherapy schedule from later studies. Its negative conclusion does not compare current triplet therapies. Neutropenia reported as a serious adverse event and all events of a particular toxicity grade are reported separately."
+  },
+  "pubmed:19821012": {
+    "type": "Small retrospective cohort study",
+    "population": "38 women with breast cancer receiving dose-dense anthracycline- and/or taxane-based adjuvant or neoadjuvant chemotherapy with pegfilgrastim support.",
+    "question": "Are pegfilgrastim-associated increases in white blood cell counts linked to a greater fall in haemoglobin during chemotherapy?",
+    "findings": "Mean haemoglobin decreased during treatment; two patients developed mild anaemia. No significant correlation was found between the degree of leukocytosis and the fall in haemoglobin. The authors found no indication that pegfilgrastim additionally worsened anaemia.",
+    "limitations": "A very small retrospective study without a suitable randomised comparator. It cannot establish causality regarding anaemia safety, and concerns breast cancer and dose-dense regimens."
+  },
+  "pubmed:41305690": {
+    "type": "Single case report with literature review",
+    "population": "A 17-year-old female patient with community-acquired pneumonia and severe iron-deficiency anaemia receiving piperacillin/tazobactam.",
+    "question": "Can a rare drug reaction involving haemophagocytic lymphohistiocytosis (HLH) mimic a worsening infection?",
+    "findings": "After initial improvement, high fever, cytopenias and elevated liver enzymes, ferritin and procalcitonin recurred. The authors describe five fulfilled HLH criteria and suspect piperacillin/tazobactam as the trigger. The patient improved after the drug was stopped, without HLH-specific immunosuppression; normal blood counts were reported over 13 months of follow-up.",
+    "limitations": "A single case without drug rechallenge or a control group. The timing supports the suspected association but does not prove it. It provides no estimate of the frequency of this reaction or guidance on the usual treatment of febrile neutropenia."
+  },
+  "pubmed:43082454": {
+    "type": "Narrative review and conceptual model",
+    "population": "Oncology patients with neutropenia; general studies of body temperature and thermometer accuracy are also considered.",
+    "question": "How can neutropenic infections be recognised when no fever has been documented?",
+    "findings": "The review describes infections in neutropenic patients without a typical fever response, for example in immune dysfunction or during corticosteroid treatment. It discusses clinical deterioration, hypotension, confusion and respiratory symptoms, as well as limitations of temperature measurement. The proposed spectrum aims to broaden clinical awareness and complement established emergency pathways.",
+    "limitations": "Not a new systematic review or meta-analysis. The assembled cohorts use different denominators and do not support a pooled incidence estimate. The proposed model is not a validated diagnostic or decision rule and does not replace fever or sepsis pathways."
+  },
+  "pubmed:22613172": {
+    "type": "Population-based cross-sectional study",
+    "population": "450 adults from a population-based cohort, with and without self-reported respiratory disease and with and without spirometrically defined COPD.",
+    "question": "Can impulse oscillometry detect changes in respiratory mechanics that do not yet meet COPD criteria on standard spirometry?",
+    "findings": "Participants reporting chronic bronchitis, emphysema or COPD had higher airway resistance and lower reactance. Some differences were also present without COPD confirmed by GOLD criteria. The authors therefore discuss impulse oscillometry as a possible additional method for detecting early changes.",
+    "limitations": "A single-time-point assessment does not establish that abnormal values predict subsequent COPD. Self-reports and spirometric diagnoses did not always agree. This was not a treatment or intervention study."
+  },
+  "pubmed:15971385": {
+    "type": "Narrative review",
+    "population": "Infants and children living with HIV, particularly in settings with limited diagnostic and treatment resources.",
+    "question": "Which HIV-associated lung diseases should be considered when symptoms persist or empirical pneumonia treatment fails?",
+    "findings": "The abstract covers Pneumocystis jirovecii pneumonia, cytomegalovirus, lymphoid interstitial pneumonitis, and less common fungal infections and pulmonary tumours. Key measures include preventing mother-to-child HIV transmission, cotrimoxazole prophylaxis and improved access to antiretroviral therapy.",
+    "limitations": "Only the abstract was assessed; detailed methods and evidence appraisal cannot be checked. A historical review from 2005 focused on paediatric HIV, without an original comparative treatment study."
+  },
+  "pubmed:19938970": {
+    "type": "Observational cross-sectional study",
+    "population": "156 people with COPD from the Lung Tissue Research Consortium; the cohort was predominantly composed of patients scheduled for lung surgery.",
+    "question": "How are HRCT measures of emphysema and bronchial wall thickness associated with symptoms, quality of life, exacerbations and the BODE index?",
+    "findings": "Emphysema and bronchial wall changes were associated with physical health and quality of life. Bronchial wall thickening was linked to previous exacerbations; this association was attenuated by age. Emphysema correlated particularly with the BODE index and its systemic components.",
+    "limitations": "A selected cohort, cross-sectional design and retrospectively recorded exacerbations. No adjustment for multiple comparisons. These associations do not provide reliable survival predictions or establish a treatment strategy."
+  },
+  "pubmed:24818955": {
+    "type": "Comparative observational study",
+    "population": "25 patients with combined pulmonary fibrosis and emphysema (CPFE), 18 with idiopathic pulmonary fibrosis, 60 with COPD and 21 healthy controls.",
+    "question": "Does diaphragmatic motion measured by M-mode ultrasound differ between these groups?",
+    "findings": "There were no significant group differences during quiet breathing. During deep inspiration, diaphragmatic motion was most restricted in CPFE and was also reduced in severe COPD. Right-sided motion correlated negatively with the emphysema score, but not with the fibrosis score.",
+    "limitations": "Small groups of different sizes and an observational design. The diagnostic applicability and clinical meaning of the ultrasound finding require further evaluation. No comparison of treatments or cancer therapies."
+  },
+  "pubmed:28818019": {
+    "type": "Narrative review",
+    "population": "Patients with advanced or metastatic non-small-cell lung cancer (NSCLC), particularly populations in early pembrolizumab trials.",
+    "question": "What is known about pembrolizumab's efficacy, adverse effects and predictive factors in advanced NSCLC?",
+    "findings": "The review summarises early KEYNOTE trials and explains PD-1 blockade, use after chemotherapy and first-line treatment in patients with high PD-L1 expression. It describes PD-L1 as a useful but imperfect biomarker, immune-mediated adverse events including pneumonitis, and combinations being investigated at that time.",
+    "limitations": "Reflects knowledge in 2017, without later trial results or an original meta-analysis. Included studies differ in prior treatment and PD-L1 thresholds. Statements on approvals and standards of care reflect the situation at the time."
+  },
+  "pubmed:33513313": {
+    "type": "Randomised double-blind phase III trial · KEYNOTE-598",
+    "population": "568 previously untreated patients with metastatic NSCLC, PD-L1 TPS ≥50%, no actionable EGFR or ALK alteration, and ECOG 0–1.",
+    "question": "Does adding ipilimumab to pembrolizumab improve outcomes compared with pembrolizumab plus placebo?",
+    "findings": "Median overall survival was 21.4 versus 21.9 months; HR 1.08, 95% CI 0.85–1.37. There was also no progression-free survival benefit. Grade 3–5 adverse events occurred in 62.4% versus 50.2%. The trial was stopped for futility.",
+    "limitations": "The reported grade 3–5 events were not all classified as treatment-related. Results concern a selected first-line population and this specific combination; they cannot be generalised to all dual immunotherapies."
+  },
+  "pubmed:39691156": {
+    "type": "Pooled post-hoc analysis · KRONOS and ETHOS",
+    "population": "Patients with moderate to very severe COPD, bronchodilator reversibility and blood eosinophils ≥300/µl, but without a current asthma diagnosis.",
+    "question": "How does inhaled budesonide/glycopyrronium/formoterol triple therapy compare with LAMA/LABA or ICS/LABA in this subgroup?",
+    "findings": "Over 12–24 weeks, triple therapy improved trough FEV1 by 125 ml versus LAMA/LABA and 118 ml versus ICS/LABA. The estimated exacerbation rate was lower than with LAMA/LABA (rate ratio 0.28; 95% CI 0.19–0.43). Compared with ICS/LABA, the CI included no difference (0.69; 0.45–1.05).",
+    "limitations": "An exploratory, unplanned analysis not powered for this subgroup, without adjustment for multiple comparisons. Selected COPD phenotypes and limited follow-up; not a study of treatment for immune-mediated pneumonitis."
+  },
+  "pubmed:30955977": {
+    "type": "Randomised open-label phase III trial · KEYNOTE-042",
+    "population": "1,274 previously untreated patients with locally advanced or metastatic NSCLC, PD-L1 TPS ≥1%, no sensitising EGFR mutation or ALK translocation, and ECOG 0–1.",
+    "question": "Does pembrolizumab monotherapy improve overall survival compared with platinum-based chemotherapy?",
+    "findings": "For PD-L1 TPS ≥50%, median overall survival was 20.0 versus 12.2 months (HR 0.69; 95% CI 0.56–0.85). A survival benefit was also observed in the overlapping TPS ≥20% and ≥1% populations. Treatment-related grade ≥3 events were reported in 18% with pembrolizumab and 41% with chemotherapy.",
+    "limitations": "Open-label design and selected patients with good performance status. The nested PD-L1 populations are not independent; results for TPS ≥1% do not establish the same benefit specifically for TPS 1–49%. This was not a study of management after pneumonitis had already occurred."
+  },
+  "pubmed:28499515": {
+    "type": "Systematic review and meta-analysis",
+    "population": "19 NSCLC monotherapy studies: twelve involving PD-1 inhibitors (3,232 patients) and seven involving PD-L1 inhibitors (1,806 patients). Literature search up to November 2016.",
+    "question": "How frequent is pneumonitis, and do rates differ by drug class or previous chemotherapy?",
+    "findings": "Pooled all-grade pneumonitis rates were 3.6% with PD-1 versus 1.3% with PD-L1 inhibitors; grade 3/4 rates were 1.1% versus 0.4%. Treatment-naive patients had higher reported grade 1–4 rates than previously treated patients (4.3% versus 2.8%).",
+    "limitations": "Only the abstract was assessed. An indirect comparison of different studies rather than a randomised head-to-head comparison of drug classes. Rates describe trial populations, not an individual risk estimate; details of heterogeneity cannot be checked here."
+  },
+  "pubmed:30267842": {
+    "type": "Retrospective clinical cohort study",
+    "population": "205 patients with advanced NSCLC receiving PD-1/PD-L1 inhibitors at one centre, including both clinical trial participants and non-participants.",
+    "question": "How frequent is checkpoint inhibitor pneumonitis in routine practice, and which factors are associated with its occurrence and severity?",
+    "findings": "Pneumonitis was observed in 19%, more frequently than in many treatment trials at that time. Median onset was 82 days, with considerable variation. Severe cases were associated with substantial morbidity and mortality. The authors found indications of associations with tumour histology.",
+    "limitations": "A retrospective, single-centre observational study using clinical attribution of pneumonitis. Incidence depends on patient selection, diagnostic work-up and definition. Exploratory risk factors do not provide a validated individual prediction or establish causality."
+  },
+  "pubmed:31446020": {
+    "type": "Retrospective multicentre cohort study",
+    "population": "170 patients with recurrent or advanced NSCLC receiving nivolumab or pembrolizumab monotherapy at three Japanese institutions.",
+    "question": "How are immune-mediated pneumonitis, further treatment options and prognosis related, and which risk factors can be identified?",
+    "findings": "27 patients (16%) developed pneumonitis; 22 recovered after treatment discontinuation, with or without corticosteroids. In an 8-week landmark analysis, median overall survival was 8.7 months with pneumonitis versus 23.0 months without. Pembrolizumab versus nivolumab and low albumin were associated with increased risk in multivariable analysis.",
+    "limitations": "Retrospective data with only 27 pneumonitis cases and a relatively broad radiological definition. Treatment selection and subsequent therapies were not randomised. Associations establish neither a causal survival disadvantage from pneumonitis nor a causal difference in risk between the drugs."
+  },
+  "pubmed:34122422": {
+    "type": "Narrative review",
+    "population": "NSCLC patients with checkpoint inhibitor-associated pneumonitis; a synthesis of clinical trials, retrospective studies and case reports.",
+    "question": "Which clinical and radiological patterns, differential diagnoses and treatment principles have been described for this pneumonitis?",
+    "findings": "The review explains the difficulty of distinguishing pneumonitis from infection, tumour changes and pre-existing lung disease. It describes CT patterns, bronchoscopic investigation and severity-based management with treatment interruption and corticosteroids, plus additional immunosuppression in selected refractory cases. Immunotherapy rechallenge and recurrence risks are also discussed.",
+    "limitations": "A narrative overview of heterogeneous, largely retrospective evidence; no original randomised treatment evaluation. The optimal steroid dose, duration and selection for immunotherapy rechallenge were not conclusively established. Published in 2021."
+  },
+  "pubmed:35464480": {
+    "type": "Narrative review",
+    "population": "Patients with NSCLC receiving PD-1/PD-L1 inhibitors; clinical observations and experimental approaches to disease mechanisms are considered.",
+    "question": "How does checkpoint inhibitor pneumonitis develop and present, and which factors might predict its occurrence?",
+    "findings": "The review compares incidence and timing of onset in trials and routine-care cohorts. It explains symptoms overlapping with infectious or radiation-related lung changes and discusses risk factors, CT patterns, possible immune mechanisms, biomarkers and principles of management.",
+    "limitations": "No original treatment or diagnostic study. Different definitions and populations limit direct comparisons. The proposed mechanisms and biomarkers are mainly hypothesis-generating and do not constitute a validated test for predicting individual risk."
+  }
+}

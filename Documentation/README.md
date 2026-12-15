@@ -14,6 +14,7 @@ How to use the software.
 - [Debug UI](../debug/README.md): the best way to explore the pipeline, one screen per step: crawler runs, stored documents, the index, the transcription job and each step of a match
 - [Synthetic patients](../patientdata/patientdata.md): journeys and graphs to send for testing
 - [Patient graph tool](../tools/patient-graph/README.md): build the patient graph of a synthetic patient, the second input form of `match_journey`
+- [Oncology review questionnaire](../tools/oncology-review/README.md): generate the HTML questionnaire and package PDF full texts for the reviewer
 
 ## Design documentation
 
