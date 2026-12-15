@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:15889358",
+      "title": "Management of nonsevere pneumonia in military trainees with the urinary antigen test for Streptococcus pneumoniae: an innovative approach to targeted therapy"
+    },
+    {
+      "rank": 2,
+      "source_id": "arxiv:2003.13145",
+      "title": "Can AI help in screening Viral and COVID-19 pneumonia?"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:26221044",
+      "title": "Pulmonary Rehabilitation in COPD: Effect of 2 Aerobic Exercise Intensities on Subject-Centered Outcomes--A Randomized Controlled Trial"
+    },
+    {
+      "rank": 4,
+      "source_id": "arxiv:2005.11856",
+      "title": "Predicting COVID-19 Pneumonia Severity on Chest X-ray with Deep Learning"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:27798219",
+      "title": "Impact of antibiotic de-escalation on clinical outcomes in community-acquired pneumococcal pneumonia"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:33307766",
+      "title": "A six-week inspiratory muscle training and aerobic exercise improves respiratory muscle strength and exercise capacity in lung cancer patients after video-assisted thoracoscopic surgery: A randomized controlled trial"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:15086042",
+      "title": "Atypical pathogens and challenges in community-acquired pneumonia"
+    },
+    {
+      "rank": 8,
+      "source_id": "arxiv:2010.08006",
+      "title": "Data Valuation for Medical Imaging Using Shapley Value: Application on A Large-scale Chest X-ray Dataset"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:41358774",
+      "title": "Community-acquired pneumonia-causing bacteria and antibiotic resistance rate among Syrian patients"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:18444850",
+      "title": "Effect of clarithromycin in patients with sepsis and ventilator-associated pneumonia"
+    }
+  ]
+}

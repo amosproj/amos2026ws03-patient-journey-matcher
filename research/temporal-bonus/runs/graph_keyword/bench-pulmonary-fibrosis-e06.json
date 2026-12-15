@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:36928494",
+      "title": "A Narrative Review of Real-World Data on the Safety of Nintedanib in Patients with Idiopathic Pulmonary Fibrosis"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:37510750",
+      "title": "A Real-World Multicenter Retrospective Observational Study on Polish Experience with Nintedanib Therapy in Patients with Idiopathic Pulmonary Fibrosis: The PolExNIB Study"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:17362303",
+      "title": "Liver dysfunction in patients with acute pulmonary embolism"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:32767182",
+      "title": "Safety of Nintedanib in Patients with Idiopathic Pulmonary Fibrosis: Global Pharmacovigilance Data"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:27995906",
+      "title": "ACG Clinical Guideline: Evaluation of Abnormal Liver Chemistries"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:26707029",
+      "title": "Liver function tests in patients with acute heart failure and associated outcomes: insights from ASCEND-HF"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:31181198",
+      "title": "Prevalence and Clinical Significance of Antineutrophil Cytoplasmic Antibodies in North American Patients With Idiopathic Pulmonary Fibrosis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:22071641",
+      "title": "Role of liver function enzymes in diagnosis of choledocholithiasis in biliary colic patients"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:35113907",
+      "title": "Tolerability of nintedanib in the elderly with idiopathic pulmonary fibrosis: A single-center retrospective study"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:20531349",
+      "title": "Obese boys at increased risk for nonalcoholic liver disease: evaluation of 16,390 overweight or obese children and adolescents"
+    }
+  ]
+}

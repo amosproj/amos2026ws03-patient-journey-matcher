@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:17362303",
+      "title": "Liver dysfunction in patients with acute pulmonary embolism"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:27995906",
+      "title": "ACG Clinical Guideline: Evaluation of Abnormal Liver Chemistries"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:26707029",
+      "title": "Liver function tests in patients with acute heart failure and associated outcomes: insights from ASCEND-HF"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:22071641",
+      "title": "Role of liver function enzymes in diagnosis of choledocholithiasis in biliary colic patients"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:26400368",
+      "title": "Safety, tolerability and appropriate use of nintedanib in idiopathic pulmonary fibrosis"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:20531349",
+      "title": "Obese boys at increased risk for nonalcoholic liver disease: evaluation of 16,390 overweight or obese children and adolescents"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:16461840",
+      "title": "Renal function as a predictor of outcome in a broad spectrum of patients with heart failure"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:19844213",
+      "title": "Morbid obesity exposes the association between PNPLA3 I148M (rs738409) and indices of hepatic injury in individuals of European descent"
+    },
+    {
+      "rank": 9,
+      "source_id": "zenodo:5785093",
+      "title": "The Role of Gender in Heart Diseases"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:8465712",
+      "title": "Alcoholic hepatitis"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import type { JourneyState } from "@matcher/core";
+import { historyBonus, type JourneyState } from "@matcher/core";
 import { normalizeName } from "@matcher/terminology";
 import { HISTOLOGIES, histologyOf } from "./histology.ts";
 import { PROFILES } from "./profile.ts";
@@ -204,16 +204,22 @@ export function startReading(
   const links: ClinicalLink[] = [];
   const conceptOf = (id: string) => terminology.conceptOf(id);
   const factor = (date: string | undefined, status: Status) =>
-    CERTAINTY[status] * (date === focus.date ? weights.focus : 1);
+    CERTAINTY[status] *
+    (date === focus.date ? weights.focus : 1 + historyBonus(focus.date, date));
   // What the focus day is about: the news of the day (a one-time event such as a surgery is
   // news only on the day it first appears, later documents restate it), the current therapy
   // (the latest one started, also when restated), and partly the measurements of the day.
-  const multiplier = (news: boolean, current: boolean, measurement: boolean) =>
+  const multiplier = (
+    date: string | undefined,
+    news: boolean,
+    current: boolean,
+    measurement: boolean,
+  ) =>
     news || current
       ? weights.focus
       : measurement
         ? 1 + (weights.focus - 1) * weights.measurement
-        : 1;
+        : 1 + historyBonus(focus.date, date);
   const diagnoses = new Map<string, number>();
   const excluded = new Set<string>();
   const diagnosisDates = new Map<string, string>();

@@ -57,7 +57,7 @@ Only what the code uses today. Versions are pinned in `crawler/uv.lock`, `matche
 1. **Crawl.** Every night one crawler job per data source runs the queries of the [topic files](../../crawler/README.md#topic-files) and upserts metadata and links into `documents`; full texts are never stored.
 2. **Index.** After the crawls, the indexer job reads the new and changed documents, downloads their full texts into memory and runs the indexer of each approach.
 3. **Transcribe.** The transcription job turns podcast audio without a transcript into text for the indexes. It runs offline with Whisper, on idle processor time or on the GPU VM, and the indexer never waits for it.
-4. **Match.** A client calls `match_journey` and names an approach or a combination with `algorithm`; the latest event is the focus, older events are context. Where summaries are switched on, a model service writes a summary for each result whose abstract is long or missing; the database keeps it for later requests.
+4. **Match.** A client calls `match_journey` and names an approach or a combination with `algorithm`; the latest event is the focus, older events are context. Where summaries are switched on, a model service writes a summary for each result whose abstract is long or missing; the database keeps it for later requests. An optional bonus of keyword and graph for sources on recent events is off by default ([event recency](keyword-matching.md)).
 5. **Fetch.** `get_source` returns the links to a source's files at its origin; the client downloads them itself.
 6. **Classify.** A nightly job stores the disease classes of each document; the matcher does not use them yet.
 

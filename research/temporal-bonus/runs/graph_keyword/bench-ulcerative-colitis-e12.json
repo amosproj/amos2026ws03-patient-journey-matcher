@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:40836379",
+      "title": "Real-world efficacy of ustekinumab and vedolizumab in pediatric and young adult patients with inflammatory bowel disease"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:35078235",
+      "title": "A Prospective Trial with Long Term Follow-up of Patients With Severe, Steroid-Resistant Ulcerative Colitis Who Received Induction Therapy With Cyclosporine and Were Maintained With Vedolizumab"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:35644343",
+      "title": "Superior Effectiveness of Tofacitinib Compared to Vedolizumab in Anti-TNF-experienced Ulcerative Colitis Patients: A Nationwide Dutch Registry Study"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:36986833",
+      "title": "Therapeutic Drug Monitoring of Vedolizumab in Inflammatory Bowel Disease Patients during Maintenance Treatment-TUMMY Study"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:36306803",
+      "title": "Outcomes, dosing, and predictors of vedolizumab treatment in children with inflammatory bowel disease (VEDOKIDS): a prospective, multicentre cohort study"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:28523450",
+      "title": "A Review of the Clinical Pharmacokinetics, Pharmacodynamics, and Immunogenicity of Vedolizumab"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:38742654",
+      "title": "Real-World Comparison of the Effectiveness between Ustekinumab and Vedolizumab in Patients with Ulcerative Colitis Exposed to at least One Anti-TNF Agent"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:36670562",
+      "title": "Dual Biologic Therapy in Moderate to Severe Pediatric Inflammatory Bowel Disease: A Retrospective Study"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:33909911",
+      "title": "One-year outcomes with ustekinumab therapy in infliximab-refractory paediatric ulcerative colitis: a multicentre prospective study"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:29468374",
+      "title": "Fecal Calprotectin in Assessing Endoscopic and Histological Remission in Patients with Ulcerative Colitis"
+    }
+  ]
+}

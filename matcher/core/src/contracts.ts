@@ -95,3 +95,4 @@ export {
   RANK_CONSTANT,
   reciprocalRankFusion,
 } from "./fusion.ts";
+export { historyBonus, temporalWeight } from "./temporal.ts";

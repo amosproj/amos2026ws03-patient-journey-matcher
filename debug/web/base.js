@@ -17,12 +17,14 @@ function h(tag, attrs, ...children) {
   return node;
 }
 
+const OUTDATED_SERVER = "The running server is older than this page: stop make debug (Ctrl+C) and start it again.";
+
 async function api(path, options = {}) {
   const response = await fetch(path, { headers: { "Content-Type": "application/json" }, ...options });
   const data = await response.json().catch(() => ({}));
   // The server answers a path it does not know with "not found": its code is older than this page.
   const outdated = response.status === 404 && data.error === "not found";
-  const message = outdated ? "The running server is older than this page: stop make debug (Ctrl+C) and start it again." : data.error || `HTTP ${response.status}`;
+  const message = outdated ? OUTDATED_SERVER : data.error || `HTTP ${response.status}`;
   if (!response.ok) throw Object.assign(new Error(message), { data });
   return data;
 }

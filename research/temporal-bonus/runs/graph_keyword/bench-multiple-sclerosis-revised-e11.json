@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:42334795",
+      "title": "Anti-CD20 Therapies in Pediatric Acquired Demyelinating Syndromes: Evidence Across MS, AQP4-IgG-Positive NMOSD and MOGAD"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:10570723",
+      "title": "Perfusion weighted imaging during migraine: spontaneous visual aura and headache"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:35003758",
+      "title": "Infectious risk in multiple sclerosis patients treated with disease-modifying therapies: A three-year observational cohort study"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:35040365",
+      "title": "Hepatitis B reactivation after oral capecitabine treatment in a rectum cancer patient with isolated anti-HBc IgG positivity"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:39823554",
+      "title": "Conformational Antibodies to Proteolipid Protein-1 and Its Peripheral Isoform DM20 in Patients With CNS Autoimmune Demyelinating Disorders"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:28130412",
+      "title": "Update on disease-modifying therapies for multiple sclerosis"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:43069565",
+      "title": "Paraclinical Fulfillment of the 2017 and 2024 McDonald Criteria in MS-Mimicking Conditions: A Multicentre Real-World Study"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:22841196",
+      "title": "Prevalence of hepatitis B and A virus markers and vaccination indication in cirrhotic patients evaluated for liver transplantation in Spain"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:30844611",
+      "title": "Ocrelizumab infusion experience in patients with relapsing and primary progressive multiple sclerosis: Results from the phase 3 randomized OPERA I, OPERA II, and ORATORIO studies"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:41391386",
+      "title": "Therapeutic challenges in patients with multiple sclerosis and ankylosing spondylitis: A case series"
+    }
+  ]
+}

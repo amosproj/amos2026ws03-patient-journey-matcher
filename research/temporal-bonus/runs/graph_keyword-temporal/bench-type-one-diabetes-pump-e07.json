@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:25667022",
+      "title": "Diabetic gastroparesis"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:28441163",
+      "title": "Recognizing type 1 diabetes mellitus in children & adolescents"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:36689144",
+      "title": "Euglycemic Diabetic Ketoacidosis Caused by Alcoholic Pancreatitis and Starvation Ketosis"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:35551290",
+      "title": "Empagliflozin add-on therapy to closed-loop insulin delivery in type 1 diabetes: a 2 × 2 factorial randomized crossover trial"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:39314201",
+      "title": "Continuous ketone monitoring: Exciting implications for clinical practice"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:43054274",
+      "title": "Immune Checkpoint Inhibitor-Associated Insulin-Deficient Diabetes Presenting With Severe Diabetic Ketoacidosis During Pembrolizumab Therapy: A Case Report"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:35255229",
+      "title": "Automated Insulin Delivery with SGLT2i Combination Therapy in Type 1 Diabetes"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:39794615",
+      "title": "Subcutaneous weekly semaglutide with automated insulin delivery in type 1 diabetes: a double-blind, randomized, crossover trial"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:40903851",
+      "title": "Early insulin degludec with continuous intravenous insulin infusion in the management of diabetic ketoacidosis: A randomized controlled trial"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:37553930",
+      "title": "Precipitating Factors and Outcome of Diabetic Ketoacidosis among Children and Adolescents with Type-1 Diabetes Mellitus"
+    }
+  ]
+}

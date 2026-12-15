@@ -6,7 +6,8 @@ const fuStep = (name) => fu.result?.steps?.find((entry) => entry.step === name)?
 async function fuShow() {
   if (fu.meta) return;
   try {
-    fu.meta = await api("/api/match/meta");
+    fu.meta = await matchMeta();
+    fu.temporal = temporalControls("fu", fu.meta.temporal_weight);
     $("#fu-journey").replaceChildren(...[...new Set([...fu.meta.journeys, ...fu.meta.graphs])]
       .map((id) => h("option", { value: id }, id === "demo" ? "demo-1 (timeline example)" : id)));
     if (fu.meta.missing) $("#fu-error").textContent = fu.meta.missing;
@@ -27,13 +28,15 @@ function fuBusy(busy) {
 async function fuRun() {
   const id = $("#fu-journey").value;
   if (!id) return;
+  const tuning = fu.temporal();
+  if (!tuning) return;
   const ticket = ++fu.ticket;
   const kind = fu.meta.graphs.includes(id) ? "graph" : "journey";
   $("#fu-error").textContent = "";
   fuBusy(true);
   try {
     const patient = await api(`/api/match/journey?${queryString({ id, kind })}`);
-    const request = { [kind]: patient, algorithm: "graph_keyword", limit: 10 };
+    const request = { [kind]: patient, tuning, algorithm: "graph_keyword", limit: 10 };
     const result = await api("/api/match", { method: "POST", body: JSON.stringify({ request, via: "direct" }) });
     if (ticket !== fu.ticket) return;
     fu.result = result;

@@ -81,9 +81,12 @@ test("keeps the translation of the list", () => {
   ]);
 });
 
-test("keeps abbreviations in capitals as papers write them", () => {
+test("standardizes abbreviations and groups compound imaging names", () => {
   // MeSH: pulmonary disease chronic obstructive
-  expect(eventTerms({ label: "COPD, PET-CT" })).toEqual(["copd", "pet", "ct"]);
+  expect(eventTerms({ label: "COPD, PET-CT" })).toEqual([
+    "chronic obstructive pulmonary disease",
+    "pet ct",
+  ]);
 });
 
 test("does not translate a negated word", () => {
@@ -113,13 +116,7 @@ test("leaves out negated findings, up to the end of their clause", () => {
     },
   });
 
-  expect(terms).toEqual([
-    "psma",
-    "pet",
-    "ct",
-    "local recurrence",
-    "prostate bed",
-  ]);
+  expect(terms).toEqual(["psma pet ct", "local recurrence", "prostate bed"]);
   expect(eventTerms({ label: "Kein Nachweis von Fernmetastasen" })).toEqual([]);
   expect(
     eventTerms({
@@ -197,7 +194,7 @@ test("tells generic terms from medical ones", () => {
 
 // patientdata/ words searched as they are; a new one fails: translate or skip it, or add it here
 const UNCHANGED =
-  "abdomen abiraterone active alt alternative ap ast bilateral biochemical bone brca2 cabazitaxel castrate castration chemotherapy concurrent ct ct1c ct2a ct2b ct3a deceased declining depot disease docetaxel eau enzalutamide expected extended flare gleason goserelin hb inhibitor initial intention isup latitude ldh liver lymph management molecular multiple mutation nadir node olaparib oncology open pain parp patient pet phosphatase pi primary progression propel prostatectomy psa psma psycho pt2 pt2c radical radiotherapy radium rads recurrence resistance retropubic rising s3 salvage screening short staging stampede suppressed surveillance terminal testing testosterone vinci xofigo".split(
+  "abdomen abiraterone active alt alternative ap ast bilateral biochemical bone brca2 cabazitaxel castrate castration chemotherapy concurrent ct ct1c ct2a ct2b ct3a deceased declining depot disease docetaxel eau enzalutamide expected extended flare gleason goserelin inhibitor initial intention isup latitude ldh liver lymph management molecular multiple mutation nadir node olaparib oncology open pain parp patient phosphatase primary progression propel prostatectomy psa psycho pt2 pt2c radical radiotherapy recurrence resistance retropubic rising s3 salvage screening short staging stampede suppressed surveillance terminal testing testosterone vinci".split(
     " ",
   );
 
@@ -216,7 +213,56 @@ test("translates or skips every German word of the synthetic journeys", () => {
     }
   }
 
-  expect([...unchanged].sort()).toEqual(UNCHANGED);
+  expect([...unchanged].sort()).toEqual(
+    [...UNCHANGED, "pi rads", "psma pet ct", "radium 223"].sort(),
+  );
+});
+
+test("groups medical names before applying negation and respects clause boundaries", () => {
+  expect(eventTerms({ label: "not radiation therapy, NSCLC" })).toEqual([
+    "non small cell lung cancer",
+  ]);
+  expect(eventTerms({ label: "radiation, therapy" })).toEqual([
+    "radiation",
+    "therapy",
+  ]);
+  expect(
+    eventTerms({ label: "non-small-cell lung carcinoma (NSCLC)" }),
+  ).toEqual(["non small cell lung cancer"]);
+  expect(
+    eventTerms({
+      label: "Brustkrebs",
+      parameters: { diagnosis: "Mammakarzinom" },
+    }),
+  ).toEqual(["breast cancer"]);
+});
+
+test("lets a longer German MeSH name win over the lists, numbers included", () => {
+  expect(eventTerms({ label: "Nichtkleinzelliges Lungenkarzinom" })).toEqual([
+    "non small cell lung cancer",
+  ]);
+  expect(eventTerms({ label: "Ischämischer Schlaganfall" })).toEqual([
+    "ischemic stroke",
+  ]);
+  // T-DM1, a drug of its own
+  expect(eventTerms({ label: "Trastuzumab Emtansin" })).toEqual([
+    "ado trastuzumab emtansine",
+  ]);
+  expect(eventTerms({ label: "HIV-assoziierte Nephropathie" })).toEqual([
+    "aids associated nephropathy",
+  ]);
+  expect(eventTerms({ label: "Diabetes mellitus Typ 2" })).toEqual([
+    "type 2 diabetes mellitus",
+  ]);
+});
+
+test("spells a German word as its English MeSH word", () => {
+  expect(eventTerms({ label: "Exazerbation, Mesalazin" })).toEqual([
+    "exacerbation",
+    "mesalazine",
+  ]);
+  // "costen" is in one MeSH name only (Costen syndrome)
+  expect(eventTerms({ label: "Kosten" })).toEqual(["kosten"]);
 });
 
 test("names health problems and medicines by MeSH, and the disease of an ICD-10 code", () => {

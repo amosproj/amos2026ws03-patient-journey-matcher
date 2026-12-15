@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:35843791",
+      "title": "Impact of simultaneous management of hypertension and hypercholesterolemia with ACE inhibitors and statins on cardiovascular outcomes in the Brisighella Heart Study: A 8-year follow-up"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:11386927",
+      "title": "Effect of ramipril vs amlodipine on renal outcomes in hypertensive nephrosclerosis: a randomized controlled trial"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:34211246",
+      "title": "Drugs in secondary stroke prevention"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:38686894",
+      "title": "Clinical Benefit of Fixed-Dose Combination of Amlodipine and Potent Atorvastatin in Patients With Concomitant Hypertension and Hypercholesterolemia"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:27174332",
+      "title": "Benefits of Fixed Dose Combination of Ramipril/Amlodipine in Hypertensive Diabetic Patients: A Subgroup Analysis of RAMONA Trial"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:20108992",
+      "title": "Amlodipine/Atorvastatin: a review of its use in the treatment of hypertension and dyslipidaemia and the prevention of cardiovascular disease"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:41779342",
+      "title": "Challenges and Perspectives in Optimising the Treatment of Arterial Hypertension: Role of the Ramipril-Amlodipine-Hydrochlorothiazide Single-Pill Combination"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:20505173",
+      "title": "Stenting versus endarterectomy for treatment of carotid-artery stenosis"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:1674060",
+      "title": "MRC European Carotid Surgery Trial: interim results for symptomatic patients with severe (70-99%) or with mild (0-29%) carotid stenosis. European Carotid Surgery Trialists' Collaborative Group"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:22857850",
+      "title": "Restenosis after carotid artery stenting and endarterectomy: a secondary analysis of CREST, a randomised controlled trial"
+    }
+  ]
+}

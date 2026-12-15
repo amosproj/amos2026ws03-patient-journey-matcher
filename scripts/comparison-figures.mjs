@@ -205,6 +205,10 @@ const NAMES = {
   "keyword-proximity": "Keyword + term proximity",
   keyword: "Keyword",
   graph: "Graph",
+  "graph_keyword_rerank-temporal": "Graph + keyword + reranker, temporal bonus",
+  "graph_keyword-temporal": "Graph + keyword, temporal bonus",
+  "keyword-temporal": "Keyword, temporal bonus",
+  "graph-temporal": "Graph, temporal bonus",
 };
 const name = (variant) =>
   NAMES[variant] ?? variant.replace(/^ai_summary-(.+)$/, "AI summary ($1)");

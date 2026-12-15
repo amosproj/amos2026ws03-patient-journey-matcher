@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:35179323",
+      "title": "Darolutamide and Survival in Metastatic, Hormone-Sensitive Prostate Cancer"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:37542594",
+      "title": "Darolutamide: A Review in Metastatic Hormone-Sensitive Prostate Cancer"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:36795843",
+      "title": "Darolutamide Plus Androgen-Deprivation Therapy and Docetaxel in Metastatic Hormone-Sensitive Prostate Cancer by Disease Volume and Risk Subgroups in the Phase III ARASENS Trial"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:35656777",
+      "title": "Darolutamide and survival in metastatic, hormone-sensitive prostate cancer: a patient and caregiver perspective and plain language summary of the ARASENS trial"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:38722620",
+      "title": "Metastatic Hormone-Sensitive Prostate Cancer and Combination Treatment Outcomes: A Review"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:23306100",
+      "title": "Androgen-deprivation therapy alone or with docetaxel in non-castrate metastatic prostate cancer (GETUG-AFU 15): a randomised, open-label, phase 3 trial"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:36763112",
+      "title": "[Androgen deprivation therapy plus chemotherapy ± androgen receptor-targeting agents for metastatic hormone-sensitive prostate cancer]"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:42232182",
+      "title": "The efficacy and safety of darolutamide combination therapy in advanced prostate cancer: a systematic review and meta-analysis of randomized controlled trials"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:30197098",
+      "title": "Clinical Development of Darolutamide: A Novel Androgen Receptor Antagonist for the Treatment of Prostate Cancer"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:35995644",
+      "title": "Androgen Receptor Signaling Inhibitors in Addition to Docetaxel with Androgen Deprivation Therapy for Metastatic Hormone-sensitive Prostate Cancer: A Systematic Review and Meta-analysis"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:15824513",
+      "title": "Mycophenolate mofetil for remission induction in severe lupus nephritis"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:38251484",
+      "title": "Impact of low disease activity, remission, and complete remission on flares following tapering of corticosteroids and immunosuppressive therapy in patients with systemic lupus erythematous: a multinational cohort study"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:28564619",
+      "title": "Repeated pulses of methyl-prednisolone with reduced doses of prednisone improve the outcome of class III, IV and V lupus nephritis: An observational comparative study of the Lupus-Cruces and lupus-Bordeaux cohorts"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:9561342",
+      "title": "A practical guide to the management of distal ulcerative colitis"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:28780657",
+      "title": "Combination therapy of rituximab and mycophenolate mofetil in childhood lupus nephritis"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:34894070",
+      "title": "Outcome of low-dose prednisolone use for the induction of remission in lupus nephritis patients"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:31553834",
+      "title": "Vedolizumab versus Adalimumab for Moderate-to-Severe Ulcerative Colitis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:8335191",
+      "title": "Azathioprine combined with prednisolone or monotherapy with prednisolone in active Crohn's disease"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:10659481",
+      "title": "Role of azathioprine in severe ulcerative colitis: one-year, placebo-controlled, randomized trial"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:37803294",
+      "title": "Network meta-analysis on efficacy and safety of different biologics for ulcerative colitis"
+    }
+  ]
+}

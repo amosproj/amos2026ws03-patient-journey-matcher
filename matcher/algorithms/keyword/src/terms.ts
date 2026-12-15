@@ -6,9 +6,14 @@ import {
   normalizeName,
   phraseLookup,
 } from "@matcher/terminology";
-
 // journey vocabulary: translations, skip words, negations, generic terms
 import german from "../data/german-terms.json" with { type: "json" };
+import {
+  englishSpelling,
+  groupMedicalNames,
+  medicalNames,
+  medicalTerm,
+} from "./synonyms.ts";
 
 // Map: a plain object also answers "constructor"
 const ENGLISH = new Map<string, string>(Object.entries(german.translations));
@@ -30,8 +35,10 @@ const CLAUSE_END = /[;:()]|[,.]\s|\s[–—-]\s/;
 const GERMAN_MESH = phraseLookup(germanHeadings());
 
 /** The words of the English terms, e.g. "radical" and "prostatectomy". */
-export const ENGLISH_WORDS = [...ENGLISH.values()].flatMap((term) =>
-  term.split(" "),
+const CONNECTORS = new Set(["the", "of", "with"]);
+export const ENGLISH_WORDS = [...ENGLISH.values(), ...medicalNames].flatMap(
+  (term) =>
+    term.split(" ").filter((word) => !SKIP.has(word) && !CONNECTORS.has(word)),
 );
 
 /** A word of an event, or a German MeSH name of several, and the search term it becomes; `null` for skipped words and numbers. */
@@ -64,6 +71,21 @@ export function eventWords(event: TermSource): EventWord[] {
 
 function clauseWords(clause: string): EventWord[] {
   const words = clause.match(/[\p{L}\p{N}]+/gu) ?? [];
+  // per word: the form medical names are matched in, English for a German word
+  const lookup = words.map((word) => {
+    const english = ENGLISH.get(word);
+    return english && !english.includes(" ") ? english : word;
+  });
+  // a longer German MeSH name keeps its words: "HIV-assoziierte Nephropathie"
+  const meshNames = GERMAN_MESH(words.map(normalizeName));
+  groupMedicalNames(words, lookup, (start, end) =>
+    meshNames.some(
+      (name) =>
+        name.start <= start &&
+        name.end >= end &&
+        name.end - name.start > end - start,
+    ),
+  );
   // per word: the scope of the negation it is part of
   const scopes = words.map((): Scope | undefined => undefined);
   words.forEach((_, at) => {
@@ -106,21 +128,31 @@ function clauseWords(clause: string): EventWord[] {
     if (negated(at)) return { word, term: null, negated: true };
     return {
       word,
-      term: searched(word, at) ? (ENGLISH.get(word) ?? word) : null,
+      term: searched(word, at)
+        ? (ENGLISH.get(word) ?? medicalTerm(lookup[at]) ?? word)
+        : null,
     };
   });
-  // "" matches no name: a phrase never spans a known, skipped or negated word
-  const unknown = words.map((word, at) =>
-    searched(word, at) && !negated(at) && !ENGLISH.has(word)
-      ? normalizeName(word)
-      : "",
+  // "" matches no name: a phrase never spans a skipped or negated word; numbers stay ("Typ 2")
+  const names = words.map((word, at) =>
+    !scopes[at] && !negated(at) && !SKIP.has(word) ? normalizeName(word) : "",
   );
-  for (const { value, start, end } of GERMAN_MESH(unknown).toReversed()) {
+  for (const { value, start, end } of GERMAN_MESH(names).toReversed()) {
     const word = words.slice(start, end).join(" ");
-    if (value !== word)
-      result.splice(start, end - start, { word, term: value });
+    // the lists beat a one-word MeSH name, a longer one beats them: "nichtkleinzelliges Lungenkarzinom"
+    if (end - start === 1 && (ENGLISH.has(word) || medicalTerm(word))) continue;
+    const term = medicalTerm(value) ?? value;
+    // also when the same if it holds a number, which would be dropped on its own
+    if (term !== word || words.slice(start, end).some((w) => !/\p{L}/u.test(w)))
+      result.splice(start, end - start, { word, term });
   }
-  return result;
+  return result.map((entry) => {
+    if (entry.term !== entry.word || medicalTerm(entry.word)) return entry;
+    const english = englishSpelling(entry.word);
+    return english
+      ? { ...entry, term: medicalTerm(english) ?? english }
+      : entry;
+  });
 }
 
 /** German MeSH names, each to its English heading, both normalized; none in capitals. */

@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:29582084",
+      "title": "Dual Antiplatelet Therapy in Transient Ischemic Attack and Minor Stroke With Different Infarction Patterns: Subgroup Analysis of the CHANCE Randomized Clinical Trial"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:33940954",
+      "title": "Carotid Stenosis and Recurrent Ischemic Stroke: A Post-Hoc Analysis of the POINT Trial"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:18774746",
+      "title": "Results of the Stent-Protected Angioplasty versus Carotid Endarterectomy (SPACE) study to treat symptomatic stenoses at 2 years: a multinational, prospective, randomised trial"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:9811916",
+      "title": "Benefit of carotid endarterectomy in patients with symptomatic moderate or severe stenosis. North American Symptomatic Carotid Endarterectomy Trial Collaborators"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:35758073",
+      "title": "[Long-term results of carotid endarterectomy and carotid artery stenting in patients with high bifurcation of common carotid artery: a multiple-center study]"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:12531577",
+      "title": "Analysis of pooled data from the randomised controlled trials of endarterectomy for symptomatic carotid stenosis"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:29376964",
+      "title": "[Perioperative complications prognosis in carotid endarterectomy]"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:9593407",
+      "title": "Randomised trial of endarterectomy for recently symptomatic carotid stenosis: final results of the MRC European Carotid Surgery Trial (ECST)"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:21743166",
+      "title": "Recent concepts in the management of extracranial carotid stenosis: carotid endarterectomy versus carotid artery stenting"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:15135594",
+      "title": "Prevention of disabling and fatal strokes by successful carotid endarterectomy in patients without recent neurological symptoms: randomised controlled trial"
+    }
+  ]
+}

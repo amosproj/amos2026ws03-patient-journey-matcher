@@ -1,0 +1,55 @@
+{
+  "algorithm": "graph_keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:42334795",
+      "title": "Anti-CD20 Therapies in Pediatric Acquired Demyelinating Syndromes: Evidence Across MS, AQP4-IgG-Positive NMOSD and MOGAD"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:10570723",
+      "title": "Perfusion weighted imaging during migraine: spontaneous visual aura and headache"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:35003758",
+      "title": "Infectious risk in multiple sclerosis patients treated with disease-modifying therapies: A three-year observational cohort study"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:28130412",
+      "title": "Update on disease-modifying therapies for multiple sclerosis"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:39823554",
+      "title": "Conformational Antibodies to Proteolipid Protein-1 and Its Peripheral Isoform DM20 in Patients With CNS Autoimmune Demyelinating Disorders"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:40848619",
+      "title": "Efficacy and safety of ocrelizumab in pediatric multiple sclerosis"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:43069565",
+      "title": "Paraclinical Fulfillment of the 2017 and 2024 McDonald Criteria in MS-Mimicking Conditions: A Multicentre Real-World Study"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:29205270",
+      "title": "Severe multiple sclerosis reactivation during prolonged lymphopenia after dimethyl fumarate discontinuation"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:21161447",
+      "title": "Cluster headache with aura"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:33480077",
+      "title": "Disease-Modifying Therapies and Coronavirus Disease 2019 Severity in Multiple Sclerosis"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:17414743",
+      "title": "Duloxetine as an SNRI treatment for generalized anxiety disorder: results from a placebo and active-controlled trial"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:18050245",
+      "title": "Randomized placebo-controlled trial of escitalopram and venlafaxine XR in the treatment of generalized anxiety disorder"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:20806989",
+      "title": "Escitalopram: a review of its use in the management of major depressive disorder in adults"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:34353051",
+      "title": "Higher baseline serum adiponectin predicts better treatment remission in patients with generalized anxiety disorder treated with escitalopram"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:19173371",
+      "title": "Current considerations in the treatment of generalized anxiety disorder"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:16533131",
+      "title": "Treatment of anxiety disorders with venlafaxine XR"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:19393384",
+      "title": "[Severe forms of depression: the efficacy of escitalopram]"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:12755657",
+      "title": "Venlafaxine in treatment-resistant obsessive-compulsive disorder"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:16736393",
+      "title": "[Cost-effectiveness of venlafaxine for the treatment of depression and anxiety. Bibliographic review]"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:23271894",
+      "title": "Escitalopram for the management of major depressive disorder: a review of its efficacy, safety, and patient acceptability"
+    }
+  ]
+}

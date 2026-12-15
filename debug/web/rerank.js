@@ -37,7 +37,8 @@ async function rrShow() {
   rrEncoderHint();
   if (rr.meta) return;
   try {
-    rr.meta = await api("/api/match/meta");
+    rr.meta = await matchMeta();
+    rr.temporal = temporalControls("rr", rr.meta.temporal_weight);
     $("#rr-journey").replaceChildren(...[...new Set([...rr.meta.journeys, ...rr.meta.graphs])]
       .map((id) => h("option", { value: id }, id === "demo" ? "demo-1 (timeline example)" : id)));
     $("#rr-model").replaceChildren(...(rr.meta.rerankers || []).map((name) => h("option", { value: name }, name)));
@@ -268,8 +269,11 @@ function rrBusy(busy, run) {
 async function rrRun(explainDocument) {
   const id = $("#rr-journey").value;
   if (!id || !rr.meta) return;
-  const ticket = ++rr.ticket;
   const ai = rr.input === "ai_summary_rerank";
+  // the temporal bonus is one of graph and keyword: the AI approach goes without it
+  const tuning = ai ? undefined : rr.temporal();
+  if (!ai && !tuning) return;
+  const ticket = ++rr.ticket;
   // as on the Matcher screen: the AI approach reads the timeline, graph + keyword the graph
   const kind = rr.meta.graphs.includes(id) && !(ai && rr.meta.journeys.includes(id)) ? "graph" : "journey";
   const run = { ticket, id: crypto.randomUUID(), abort: new AbortController(), kind: explainDocument ? "test" : "match", input: rr.input, model: $("#rr-model").value, variants: explainDocument ? rrVariants() : [] };
@@ -283,7 +287,7 @@ async function rrRun(explainDocument) {
     if (ticket !== rr.ticket) return; // another journey was chosen meanwhile
     if (explainDocument) run.variants = rrVariants(patient);
     // no summaries: this screen shows none, and Gemma would take minutes
-    const request = { [kind]: patient, algorithm: run.input, limit: 10, summaries: false };
+    const request = { [kind]: patient, tuning, algorithm: run.input, limit: 10, summaries: false };
     if (explainDocument) request.explain_document = explainDocument;
     const body = { request, via: "direct", reranker: run.model || undefined, technique: (ai && $("#rr-encoder").value) || undefined, run: run.id };
     const result = await api("/api/match", { method: "POST", body: JSON.stringify(body), signal: run.abort.signal });
@@ -613,6 +617,7 @@ function rrRenderInput() {
     button.setAttribute("aria-pressed", String(button.dataset.value === rr.input));
   }
   $("#rr-encoder-field").hidden = rr.input !== "ai_summary_rerank";
+  if ($("#rr-temporal")) $("#rr-temporal").hidden = rr.input === "ai_summary_rerank";
   $("#rr-empty-source").textContent = `${rrSource().title} finds the first 20 papers for the journey.`;
 }
 

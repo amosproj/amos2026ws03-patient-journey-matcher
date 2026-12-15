@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:43080271",
+      "title": "Belimumab added to multi-target therapy in lupus nephritis: a retrospective cohort study of efficacy, divergent temporal response patterns, and safety"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:31264525",
+      "title": "Effectiveness and safety of belimumab in patients with systemic lupus erythematosus in a real-world setting"
+    },
+    {
+      "rank": 3,
+      "source_id": "zenodo:23881768",
+      "title": "Impact of belimumab on the utility of serological markers for assessing systemic lupus erythematosus activity"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:38836366",
+      "title": "IgG4-associated disease with systemic lupus erythematosus: A case report and review"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:27365721",
+      "title": "Correlation between Systemic Lupus Erythematosus Disease Activity Index, C3, C4 and Anti-dsDNA Antibodies"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:27390293",
+      "title": "Effects of Belimumab on Flare Rate and Expected Damage Progression in Patients With Active Systemic Lupus Erythematosus"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:23754628",
+      "title": "Baseline predictors of systemic lupus erythematosus flares: data from the combined placebo groups in the phase III belimumab trials"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:42183268",
+      "title": "Elevated interleukin-6 levels predict short-term flare in systemic lupus erythematosus"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:21706294",
+      "title": "Nonrenal and renal activity of systemic lupus erythematosus: a comparison of two anti-C1q and five anti-dsDNA assays and complement C3 and C4"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:42389424",
+      "title": "Case Series of the Combination of Voclosporin and Belimumab Treatment of Lupus Nephritis"
+    }
+  ]
+}

@@ -108,6 +108,56 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
     };
   }
 
+  test.each([
+    ["Mammakarzinom", "breast carcinoma"],
+    ["ADT", "adt"],
+    ["COPD", "chronic obstructive pulmonary disease"],
+    ["NSCLC", "non small cell lung cancer"],
+    ["Strahlentherapie", "radiation therapy"],
+    ["radiation therapy", "radiotherapy"],
+    ["Bluthochdruck", "hypertension"],
+    ["PSA", "prostate specific antigen"],
+    ["MRT", "magnetic resonance imaging"],
+    ["EKG", "ecg"],
+    ["KHK", "coronary artery disease"],
+    ["Lynparza", "olaparib"],
+    ["Pembrolizumab", "keytruda"],
+    ["triple-negative breast cancer", "tnbc"],
+    ["PD-L1", "pdl1"],
+  ])("retrieves %s under the name %s", async (label, term) => {
+    await insert("pubmed:1", `Advances in ${term}`);
+    await insert("pubmed:2", "Cancer therapy and lung function");
+    await indexMetadata(pool);
+    const hits = await createKeywordMatcher(pool).match(
+      { focus: event(label), context: [] },
+      { limit: 10 },
+    );
+    expect(hits.map((hit) => hit.documentId)).toEqual(["pubmed:1"]);
+    expect(hits[0].matchedTerms).toContain(term);
+  });
+
+  test("finds an abbreviation only in full text and respects negation", async () => {
+    await insert("pubmed:1", "Clinical review", {
+      full_text: ["https://example.org/1.xml"],
+    });
+    await indexMetadata(pool);
+    await indexFullTexts(
+      pool,
+      fakeDownloader({
+        "https://example.org/1.xml": "The effects of COPD on the patients.",
+      }),
+    );
+    const search = (label: string) =>
+      createKeywordMatcher(pool).match(
+        { focus: event(label), context: [] },
+        { limit: 10 },
+      );
+    expect(await search("chronic obstructive pulmonary disease")).toMatchObject(
+      [{ matchedTerms: ["copd"] }],
+    );
+    expect(await search("keine COPD")).toEqual([]);
+  });
+
   test("indexes the keywords of English full texts and downloads failed ones again", async () => {
     await insert("pubmed:1", "Olaparib in prostate cancer", {
       full_text: ["https://example.org/1.xml"],
@@ -565,6 +615,28 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
     expect(hits.map((hit) => hit.documentId)).toEqual(["pubmed:1", "pubmed:2"]);
   });
 
+  test("swapping history dates changes the top hit for the same focus", async () => {
+    await insert("pubmed:1", "PSA and olaparib");
+    await insert("pubmed:2", "PSA and enzalutamide");
+    await indexMetadata(pool);
+
+    const top = async (recent: string, older: string) => {
+      const [hit] = await createKeywordMatcher(pool).match(
+        {
+          focus: event("PSA"),
+          context: [
+            { ...event(older), date: "2016-01-01" },
+            { ...event(recent), date: "2025-12-31" },
+          ],
+        },
+        { limit: 1 },
+      );
+      return hit.documentId;
+    };
+    expect(await top("Olaparib", "Enzalutamid")).toBe("pubmed:1");
+    expect(await top("Enzalutamid", "Olaparib")).toBe("pubmed:2");
+  });
+
   test("searches only the context terms that weigh most: of many events, then of new ones", async () => {
     await insert("pubmed:1", "Olaparib");
     await indexMetadata(pool);
@@ -698,7 +770,7 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
       context: ["docetaxel", "psa", "bisoprolol"],
       conditions: ["docetaxel"],
       conditionWeight: 3,
-      query: "olaparib docetaxel psa bisoprolol docetaxel docetaxel",
+      query: "olaparib lynparza docetaxel psa bisoprolol docetaxel docetaxel",
     });
     // without extra places the weight changes nothing
     expect(
@@ -765,6 +837,7 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
     ]);
     // for the debug UI: the codes the events name
     expect(on.searchedAs).toEqual({
+      "type 2 diabetes mellitus": "diabetes mellitus type 2",
       e11: "diabetes mellitus type 2",
       n18: "kidney failure chronic",
     });
@@ -802,7 +875,7 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
       focus: ["olaparib"],
       generic: ["follow up", "rising"],
       context: ["prostate cancer"],
-      query: "olaparib olaparib follow up rising prostate cancer",
+      query: "olaparib olaparib lynparza follow up rising prostate cancer",
     });
     expect(hits.map((hit) => hit.documentId)).toEqual(["pubmed:1"]);
   });
@@ -939,7 +1012,7 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
       focusWeight: 2,
       generic: [],
       context: ["prostate cancer"],
-      query: "olaparib olaparib prostate cancer",
+      query: "olaparib olaparib lynparza prostate cancer",
       searchedAs: {},
       events: [
         {
@@ -964,6 +1037,7 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
     const candidates = steps.get("candidates") as {
       id: string;
       score: number | null;
+      recencyBonus: number;
       metadataScore: number | null;
       fullTextScore: number | null;
       metadataBm25: number | null;
@@ -979,20 +1053,25 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
     // The two parts rank fusion adds up: weight / (60 + rank) per index.
     expect(first?.fullTextScore).toBeCloseTo(1 / 61);
     expect(first?.score).toBeCloseTo(
-      (first?.metadataScore ?? 0) + (first?.fullTextScore ?? 0),
+      (first?.metadataScore ?? 0) +
+        (first?.fullTextScore ?? 0) +
+        (first?.recencyBonus ?? 0),
+      10,
     );
     // BM25 of each index, positive; nothing from an index that did not return it.
     expect(first?.metadataBm25).toBeGreaterThan(0);
     expect(first?.fullTextBm25).toBeGreaterThan(0);
     const query = steps.get("terms") as KeywordQuery;
-    const [drug, diagnosis] =
+    const [drug, brand, diagnosis] =
       (await keywordTermEvidence(pool, "pubmed:1", query)) ?? [];
     expect(drug).toMatchObject({ term: "olaparib", metadata: 0 });
+    expect(brand).toMatchObject({ term: "lynparza", metadata: 0, fullText: 0 });
     expect(drug.fullText).toBeGreaterThan(0);
     expect(diagnosis).toMatchObject({ term: "prostate cancer", metadata: 1 });
     expect(diagnosis.fullText).toBeGreaterThan(0);
     expect(await keywordTermEvidence(pool, "pubmed:2", query)).toEqual([
       { term: "olaparib", metadata: 1, fullText: null },
+      { term: "lynparza", metadata: 0, fullText: null },
       { term: "prostate cancer", metadata: 0, fullText: null },
     ]);
     // Without a full text, the metadata rank counts for it too.
