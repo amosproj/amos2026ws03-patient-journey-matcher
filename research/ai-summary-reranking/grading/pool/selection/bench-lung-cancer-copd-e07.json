@@ -1,0 +1,29 @@
+{
+  "algorithm": "selection",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:31436226"
+    },
+    {
+      "rank": 2,
+      "source_id": "zenodo:17543600"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:29145737"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:30207786"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:43099908"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:34122422"
+    }
+  ]
+}

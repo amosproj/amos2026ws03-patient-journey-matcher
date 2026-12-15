@@ -228,7 +228,8 @@ async def graph_index_stats(connection: Any) -> dict[str, Any]:
 def semantic_profiles() -> list[dict[str, Any]]:
     """Read the canonical encoder configuration and table names from the matcher."""
     script = (
-        "import {configuration,indexTable} from '../algorithms/ai-summary/src/encoder.ts';"
+        "import {configuration} from '../models/src/encoder.ts';"
+        "import {indexTable} from '../algorithms/ai-summary/src/schema.ts';"
         f"console.log(JSON.stringify({json.dumps(list(CATALOG['models']))}.map(model=>"
         "({...configuration(model),table:indexTable(model)}))));"
     )

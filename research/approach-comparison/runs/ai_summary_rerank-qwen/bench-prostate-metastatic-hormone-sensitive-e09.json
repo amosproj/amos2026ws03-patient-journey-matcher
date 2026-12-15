@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:27417033",
+      "title": "Docetaxel for Metastatic Hormone-sensitive Prostate Cancer: Urgent Need to Minimize the Risk of Neutropenic Fever"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:26169616",
+      "title": "Recommendations for the Use of WBC Growth Factors: American Society of Clinical Oncology Clinical Practice Guideline Update"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:26244877",
+      "title": "Chemohormonal Therapy in Metastatic Hormone-Sensitive Prostate Cancer"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:43077626",
+      "title": "Serum procalcitonin in the assessment of febrile neutropenia in hematological patients"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:29045523",
+      "title": "The evolution of chemotherapy for the treatment of prostate cancer"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:43082454",
+      "title": "Beyond Febrile Neutropenia: Reframing Neutropenic Infection as a Clinical Spectrum in Oncology-A Narrative Review and Conceptual Framework"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:9164195",
+      "title": "Phase II trial of docetaxel in patients with advanced or metastatic transitional-cell carcinoma"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:29282494",
+      "title": "Incidence of neutropenia and use of granulocyte colony-stimulating factors in multiple myeloma: is current clinical practice adequate?"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:9522971",
+      "title": "Out-patient management of febrile neutropenia in indigent paediatric patients"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:37183160",
+      "title": "Re: Darolutamide plus Androgen-deprivation Therapy and Docetaxel in Metastatic Hormone-sensitive Prostate Cancer by Disease Volume and Risk Subgroups in the Phase III ARASENS Trial"
+    }
+  ]
+}

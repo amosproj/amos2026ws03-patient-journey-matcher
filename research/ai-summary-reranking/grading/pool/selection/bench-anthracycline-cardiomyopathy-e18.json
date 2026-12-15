@@ -1,0 +1,29 @@
+{
+  "algorithm": "selection",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:35753058"
+    },
+    {
+      "rank": 2,
+      "source_id": "podcast:hfa_cardio_talk:7d5e922a-d8a5-47b5-88f8-2c43d2fed555"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:33191081"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:39915204"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:41123523"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:19723462"
+    }
+  ]
+}

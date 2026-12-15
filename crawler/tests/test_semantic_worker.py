@@ -522,7 +522,7 @@ def test_the_8_bit_reranker_runs_on_llama_cpp_with_the_prompt_of_bf16(worker, mo
 
 
 def test_the_models_and_settings_are_those_of_the_matcher(worker):
-    matcher = (ROOT / "matcher/algorithms/ai-summary/src/encoder.ts").read_text(encoding="utf-8")
+    matcher = (ROOT / "matcher/models/src/encoder.ts").read_text(encoding="utf-8")
     assert "../models.json" in matcher  # the catalog the worker reads
     assert f'"{worker.INSTRUCTION}"' in matcher
     assert f"maxTokens: {worker.MAX_TOKENS}," in matcher
@@ -531,7 +531,7 @@ def test_the_models_and_settings_are_those_of_the_matcher(worker):
         assert len(model["revision"]) == 40, f"{name} is not pinned to a commit"
         assert model["pooling"] in ("last-token", "cls")
     assert set(worker.CATALOG["default"]) <= set(worker.MODELS)
-    reranker = (ROOT / "matcher/algorithms/ai-summary/src/reranker.ts").read_text(encoding="utf-8")
+    reranker = (ROOT / "matcher/models/src/reranker.ts").read_text(encoding="utf-8")
     assert "../models.json" in reranker and f"maxTokens: {worker.MAX_TOKENS}," in reranker
     for name, model in worker.RERANKERS.items():
         assert len(model["revision"]) == 40, f"{name} is not pinned to a commit"

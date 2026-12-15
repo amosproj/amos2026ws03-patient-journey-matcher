@@ -1,10 +1,11 @@
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { configuration, indexTable } from "@matcher/ai-summary";
+import { indexTable } from "@matcher/ai-summary";
 import { createApproaches } from "@matcher/approaches";
 import { createDocumentStore } from "@matcher/db";
 import { createTestDatabase, testDatabaseUrl } from "@matcher/db/testing";
 import { createDownloader } from "@matcher/download";
+import { configuration } from "@matcher/models";
 import { expect, test } from "vitest";
 import { matchJourneyInputSchema } from "./contract.ts";
 import { createMatchService } from "./match.ts";

@@ -1,9 +1,5 @@
 import { text } from "node:stream/consumers";
-import {
-  createAbstractGenerator,
-  createApproaches,
-  createFusions,
-} from "@matcher/approaches";
+import { createApproaches, createFusions } from "@matcher/approaches";
 import {
   createDocumentStore,
   createPool,
@@ -11,6 +7,7 @@ import {
   storedTranscripts,
 } from "@matcher/db";
 import { createDownloader } from "@matcher/download";
+import { createAbstractGenerator } from "@matcher/models";
 import { explain, explainSource } from "./explain.ts";
 import { createMcpHttpServer } from "./http.ts";
 import { explainKeyword } from "./keyword-explain.ts";

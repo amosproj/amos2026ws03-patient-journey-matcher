@@ -10,6 +10,7 @@
     "@matcher/download": "workspace:*",
     "@matcher/graph": "workspace:*",
     "@matcher/keyword": "workspace:*",
+    "@matcher/models": "workspace:*",
     "@matcher/ai-summary": "workspace:*"
   }
 }

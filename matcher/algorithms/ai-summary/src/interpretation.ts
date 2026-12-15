@@ -1,6 +1,6 @@
 import type { JourneyEvent, JourneyState } from "@matcher/core";
 import { metadataText } from "@matcher/db";
-import type { EncodedBatch, Encoder, Model } from "./encoder.ts";
+import type { EncodedBatch, Encoder, Model } from "@matcher/models";
 
 export function dot(a: number[], b: number[]): number {
   return a.reduce((sum, value, index) => sum + value * b[index], 0);

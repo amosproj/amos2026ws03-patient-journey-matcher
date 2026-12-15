@@ -60,6 +60,12 @@
         "evidence": "suggest using a non-vitamin K antagonist oral anticoagulant drug rather than adjusted-dose vitamin K antagonist therapy"
       },
       {
+        "source_id": "pubmed:31307056",
+        "grade": 3,
+        "flags": "",
+        "evidence": "In AF, compared with VKAs, NOACs reduced risks for stroke or systemic embolism"
+      },
+      {
         "source_id": "pubmed:32200488",
         "grade": 3,
         "flags": "",
@@ -542,6 +548,12 @@
         "grade": 3,
         "flags": "",
         "evidence": "Switching therapy in eligible HFrEF patients from a RAS-blocker to sacubitril/valsartan induces beneficial reverse remodeling"
+      },
+      {
+        "source_id": "pubmed:30741494",
+        "grade": 3,
+        "flags": "",
+        "evidence": "treatment with sacubitril/valsartan may reduce the requirement for loop diuretics relative to enalapril in patients with heart failure with reduced ejection fraction"
       },
       {
         "source_id": "pubmed:31475295",
@@ -1650,6 +1662,12 @@
         "grade": 3,
         "flags": "",
         "evidence": "Patients with colorectal cancer who received adjuvant CAPOX"
+      },
+      {
+        "source_id": "pubmed:25582667",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Participants were 91 colorectal cancer patients treated with OXA-based chemotherapy"
       },
       {
         "source_id": "pubmed:27550718",
@@ -3838,6 +3856,12 @@
         "evidence": "Flushing and gastrointestinal side effects are relatively common for the approved DMF dose"
       },
       {
+        "source_id": "pubmed:25800129",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Two Phase III clinical trials (DEFINE, CONFIRM) have evaluated the safety and efficacy of DMF in patients with relapsing-remitting MS."
+      },
+      {
         "source_id": "pubmed:25900414",
         "grade": 3,
         "flags": "",
@@ -4146,6 +4170,12 @@
         "evidence": "evaluate risk factors for DMF-induced lymphopenia and drug failure"
       },
       {
+        "source_id": "pubmed:28900067",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "Flushing and gastrointestinal events (e.g., nausea, vomiting, abdominal pain, and diarrhea) occurring within 1 month of the initiation of DMF treatment are major causes of discontinuation of the drug."
+      },
+      {
         "source_id": "pubmed:29205270",
         "grade": 1,
         "flags": "wrong_phase_or_setting",
@@ -4162,6 +4192,12 @@
         "grade": 1,
         "flags": "wrong_phase_or_setting",
         "evidence": "Progressive multifocal leukoencephalopathy (PML) has been associated with several disease-modifying therapies (DMTs), including DMF"
+      },
+      {
+        "source_id": "pubmed:33091427",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "We carried out an extensive literature review to understand the molecular mechanisms underlying this adverse reaction."
       },
       {
         "source_id": "pubmed:33855897",
@@ -4358,6 +4394,12 @@
         "evidence": "efficacy of GLP-1RAs for weight loss in patients without diabetes"
       },
       {
+        "source_id": "pubmed:38782182",
+        "grade": 2,
+        "flags": "",
+        "evidence": "discuss liver-related and metabolic effects induced by different MASLD treatments and their association with weight loss"
+      },
+      {
         "source_id": "pubmed:38813830",
         "grade": 2,
         "flags": "",
@@ -4404,6 +4446,18 @@
         "grade": 2,
         "flags": "",
         "evidence": "established benefits in diabetes and obesity, emerging evidence suggests potential therapeutic roles for semaglutide in non-alcoholic fatty liver disease"
+      },
+      {
+        "source_id": "zenodo:24431879",
+        "grade": 2,
+        "flags": "",
+        "evidence": "assessing fibrosis risk with FIB-4 and elastography and treating weight and cardiometabolic risk in everyone, with drug therapy considered for stage 2 or 3 fibrosis"
+      },
+      {
+        "source_id": "zenodo:24581467",
+        "grade": 2,
+        "flags": "",
+        "evidence": "incorporation of pharmacologic treatment along with lifestyle modifications"
       },
       {
         "source_id": "pubmed:34465857",
@@ -5088,6 +5142,12 @@
         "grade": 1,
         "flags": "wrong_phase_or_setting",
         "evidence": "optimal management of severe CAP, including antibiotic therapy"
+      },
+      {
+        "source_id": "pubmed:36517046",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "role of biomarkers for initial management; duration of treatment, macrolides or quinolones in the initial empirical antibiotic therapy"
       },
       {
         "source_id": "pubmed:41358774",
@@ -5840,6 +5900,12 @@
         "evidence": "Is pelvic lymph node dissection necessary in patients with a serum PSA<10ng/ml undergoing radical prostatectomy for prostate cancer?"
       },
       {
+        "source_id": "pubmed:1700156",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "Role of nerve-sparing radical prostatectomy for clinical stage B2 prostate cancer"
+      },
+      {
         "source_id": "pubmed:17850361",
         "grade": 1,
         "flags": "",
@@ -6167,6 +6233,12 @@
       }
     ],
     "bench-pulmonary-fibrosis-e06": [
+      {
+        "source_id": "pubmed:24782550",
+        "grade": 3,
+        "flags": "",
+        "evidence": "High-dose nintedanib improved the quality of life, slowed the progression of lung fibrosis and the decline of lung function, and reduced the rate of exacerbations in individuals with mild and moderate IPF."
+      },
       {
         "source_id": "pubmed:26400368",
         "grade": 3,
@@ -6954,6 +7026,12 @@
         "evidence": "Resistant hypertension, secondary hypertension, and hypertensive crises: diagnostic evaluation and treatment"
       },
       {
+        "source_id": "pubmed:21091270",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "useful option among first-line drug treatments of hypertension in this age group"
+      },
+      {
         "source_id": "pubmed:21091596",
         "grade": 1,
         "flags": "",
@@ -7026,10 +7104,22 @@
         "evidence": "conducted in 1094 African Americans aged 18 to 70 years with hypertensive renal disease (glomerular filtration rate [GFR] of 20-65 mL/min per 1.73 m(2))"
       },
       {
+        "source_id": "pubmed:11390702",
+        "grade": 0,
+        "flags": "wrong_phase_or_setting insufficient",
+        "evidence": "Drug treatment of isolated systolic hypertension"
+      },
+      {
         "source_id": "pubmed:12746751",
         "grade": 0,
         "flags": "wrong_disease_or_population wrong_phase_or_setting",
         "evidence": "rate control can be considered as an initial approach to therapy in patients with paroxysmal or persistent atrial fibrillation"
+      },
+      {
+        "source_id": "pubmed:19846849",
+        "grade": 0,
+        "flags": "wrong_disease_or_population wrong_phase_or_setting",
+        "evidence": "385 children, 3 to 18 years of age, with chronic kidney disease"
       },
       {
         "source_id": "pubmed:22515416",
@@ -7548,6 +7638,12 @@
         "evidence": "patients treated with vedolizumab for clinically active Crohn's disease (n = 67) or ulcerative colitis (n = 60)"
       },
       {
+        "source_id": "pubmed:28333288",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Higher vedolizumab serum concentrations were associated with higher remission rates after induction therapy in patients with moderately to severely active UC or CD"
+      },
+      {
         "source_id": "pubmed:30063077",
         "grade": 3,
         "flags": "",
@@ -7558,6 +7654,12 @@
         "grade": 3,
         "flags": "",
         "evidence": "vedolizumab efficacy for inducing deep remission in patients with ulcerative colitis"
+      },
+      {
+        "source_id": "pubmed:30835029",
+        "grade": 3,
+        "flags": "",
+        "evidence": "Vedolizumab concentrations during induction were associated with endoscopic remission at week 52"
       },
       {
         "source_id": "pubmed:31470005",
@@ -8286,6 +8388,12 @@
         "evidence": "noninvasive assessment of liver fibrosis in a paediatric cohort"
       },
       {
+        "source_id": "pubmed:24014569",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "19-year-old woman with progressive proliferative lupus nephritis (LN) class III"
+      },
+      {
         "source_id": "pubmed:24353357",
         "grade": 0,
         "flags": "wrong_disease_or_population",
@@ -8302,6 +8410,12 @@
         "grade": 0,
         "flags": "wrong_disease_or_population",
         "evidence": "simvastatin plus vitamin D for migraine prevention in adults with episodic migraine"
+      },
+      {
+        "source_id": "pubmed:26712500",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "severe membranous lupus nephritis and retinal vasculitis"
       },
       {
         "source_id": "pubmed:29930161",
@@ -8344,6 +8458,12 @@
         "grade": 0,
         "flags": "wrong_disease_or_population",
         "evidence": "alpha-mercaptopropionylglycine was examined in 66 patients with cystinuria"
+      },
+      {
+        "source_id": "pubmed:39980455",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "histopathologic findings in patients with SLE with proteinuria ≤500 mg/g"
       },
       {
         "source_id": "pubmed:40097925",
@@ -8392,6 +8512,12 @@
         "grade": 0,
         "flags": "wrong_disease_or_population",
         "evidence": "Controlled trial of D-penicillamine in rheumatoid arthritis"
+      },
+      {
+        "source_id": "pubmed:8488818",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "Two cystinuric patients intolerant of traditional therapy were treated with captopril"
       },
       {
         "source_id": "pubmed:8863541",

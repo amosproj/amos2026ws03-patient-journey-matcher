@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:27417033",
+      "title": "Docetaxel for Metastatic Hormone-sensitive Prostate Cancer: Urgent Need to Minimize the Risk of Neutropenic Fever"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:35179323",
+      "title": "Darolutamide and Survival in Metastatic, Hormone-Sensitive Prostate Cancer"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:37542594",
+      "title": "Darolutamide: A Review in Metastatic Hormone-Sensitive Prostate Cancer"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:26244877",
+      "title": "Chemohormonal Therapy in Metastatic Hormone-Sensitive Prostate Cancer"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:35656777",
+      "title": "Darolutamide and survival in metastatic, hormone-sensitive prostate cancer: a patient and caregiver perspective and plain language summary of the ARASENS trial"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:42232182",
+      "title": "The efficacy and safety of darolutamide combination therapy in advanced prostate cancer: a systematic review and meta-analysis of randomized controlled trials"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:37183160",
+      "title": "Re: Darolutamide plus Androgen-deprivation Therapy and Docetaxel in Metastatic Hormone-sensitive Prostate Cancer by Disease Volume and Risk Subgroups in the Phase III ARASENS Trial"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:39643549",
+      "title": "Triplet or Doublet Therapy in Metastatic Hormone-sensitive Prostate Cancer Patients: An Updated Network Meta-analysis Including ARANOTE Data"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:38030379",
+      "title": "Darolutamide Added to Docetaxel Augments Antitumor Effect in Models of Prostate Cancer through Cell Cycle Arrest at the G1-S Transition"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:39527466",
+      "title": "Darolutamide in Japanese patients with metastatic hormone-sensitive prostate cancer: Phase 3 ARASENS subgroup analysis"
+    }
+  ]
+}

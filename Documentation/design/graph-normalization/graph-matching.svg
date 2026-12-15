@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg viewBox="0 0 1056 676" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="graph-matching-title graph-matching-desc" id="graph-matching-root">
         <title id="graph-matching-title">Graph matching</title>
-        <desc id="graph-matching-desc">UML activity diagram of graph matching. Ahead of time, the indexer fetches the PubTator3 annotations of new papers and stores their concepts and relations in graph.documents, beside the MeSH headings. Per request, the matcher normalizes the patient into weighted concepts; PostgreSQL keeps the papers that name one of the patient's diagnoses and scores them by evidence, inverse document frequency and weight; the matcher re-ranks the best by their fit to the patient. Disease profiles plug into these generic steps, one per disease in PROFILES: prostate cancer, lung cancer, and a next disease as a JSON file in data/profiles and a module in src/profiles. The reading rules of all profiles go into normalizing the patient, the patient's diagnoses pick his profiles, and their ranking rules go into the re-rank, for each paper those of the profile of its disease.</desc>
+        <desc id="graph-matching-desc">UML activity diagram of graph matching. Ahead of time, the indexer fetches the PubTator3 annotations of new and changed papers and stores their concepts and relations in graph.documents, beside the MeSH headings. Per request, the matcher normalizes the patient into weighted concepts; PostgreSQL keeps the papers that name one of the patient's diagnoses and scores them by evidence, inverse document frequency and weight; the matcher re-ranks the best by their fit to the patient. Disease profiles plug into these generic steps, one per disease in PROFILES: prostate cancer, lung cancer, and a next disease as a JSON file in data/profiles and a module in src/profiles. The reading rules of all profiles go into normalizing the patient, the patient's diagnoses pick his profiles, and their ranking rules go into the re-rank, for each paper those of the profile of its disease.</desc>
 <defs>
       <style>#graph-matching-root { --color-paper:   #fafafa;
       --color-ink:     #1f2328;
@@ -54,8 +54,9 @@
 <rect x="526" y="396" width="240" height="12" fill="#fafafa"/><text x="646.0" y="405" fill="#656d76" font-size="8.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">ranking rules: per paper, the profile of its disease</text>
 <circle cx="152" cy="104" r="8" fill="#1f2328"/>
 <rect x="184" y="80" width="152" height="48" rx="10" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
-<text x="260.0" y="101.0" fill="#1f2328" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Fetch the PubTator3</text>
-<text x="260.0" y="114.0" fill="#1f2328" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">annotations of new papers</text>
+<text x="260.0" y="94.5" fill="#1f2328" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Fetch the PubTator3</text>
+<text x="260.0" y="107.5" fill="#1f2328" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">annotations of new and</text>
+<text x="260.0" y="120.5" fill="#1f2328" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">changed papers</text>
 <rect x="376" y="172" width="152" height="72" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
 <text x="452.0" y="189" fill="#57606a" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">«datastore»</text>
 <text x="452.0" y="203" fill="#1f2328" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">graph.documents</text>

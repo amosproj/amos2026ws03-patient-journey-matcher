@@ -98,7 +98,7 @@ The reranker comes on top of the encoder and the search, which take about 3 s pe
 
 ## Open steps
 
-The reranker stage is `ai_summary_rerank` (#134); the steps still open, the controlled pairs, the response time on the full database and a new check before any tuning, are in [reranking the AI summary approach](ai-summary-reranking.md#next-steps).
+The reranker stage is `ai_summary_rerank` (#134), measured on the VMs on 2026-12-14; a new check of its depth before any tuning is still open ([reranking the AI summary approach](ai-summary-reranking.md#the-vm-run)).
 
 ## Reproduce
 

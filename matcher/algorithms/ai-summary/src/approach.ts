@@ -9,32 +9,17 @@ import {
   configuration,
   createEncoder,
   type Encoder,
-  indexTable,
   type Model,
   queryText,
-} from "./encoder.ts";
+} from "@matcher/models";
+import { indexTable } from "./schema.ts";
 import { createSemanticSearch } from "./search.ts";
 
-export { type AbstractGenerator, createAbstractGenerator } from "./abstract.ts";
-export type { Model } from "./encoder.ts";
-export {
-  configuration,
-  createEncoder,
-  indexTable,
-  parseModel,
-  queryText,
-} from "./encoder.ts";
 export {
   createSemanticExplanation,
   type SemanticProgress,
 } from "./explanation.ts";
-export {
-  createRerankedMatcher,
-  createReranker,
-  parseRerankModel,
-  type Reranker,
-  type RerankModel,
-} from "./reranker.ts";
+export { indexTable } from "./schema.ts";
 
 /** Texts in one request to the encoder: the most its worker takes (scripts/semantic.py). */
 const REQUEST_SIZE = 16;

@@ -23,7 +23,7 @@ Our quota is 50 vCPUs, 146.5 GB RAM and 2000 GB volume storage.
 
 ## The GPU VM
 
-A second VM has the GPU. The local models run on it: the encoders of [semantic matching](../../matcher/README.md#semantic-matching), the model that writes the summaries, the [document classifier](../../research/document-classes.md) and speech-to-text.
+A second VM has the GPU. The local models run on it: the encoders of [semantic matching](../../matcher/README.md#semantic-matching), the reranker, the model that writes the summaries, the [document classifier](../../research/document-classes.md) and speech-to-text.
 
 | | |
 |---|---|
@@ -33,13 +33,13 @@ A second VM has the GPU. The local models run on it: the encoders of [semantic m
 | Size | Flavour `SCS-8V-96-80n_GNb-1-96` (8 vCPUs, 96 GB RAM, one NVIDIA RTX PRO 6000 with 96 GB), 1290 GB volume |
 | Login user | `debian`, with the same SSH keys as the matcher VM |
 | Repository on the VM | `/opt/patient-journey-matcher` |
-| Encoders and summaries | Service `matcher-models`, `http://127.0.0.1:8766` on the VM |
+| Encoders, reranker and summaries | Service `matcher-models`, `http://127.0.0.1:8766` on the VM |
 | Document classifier | Service `matcher-classifier`: Kev-9B, `http://127.0.0.1:8009` on the VM, about 27 GB of the GPU |
 | Speech-to-text | Command `matcher-transcribe`, which the [transcription job](#transcription) of the matcher VM runs for each audio file |
 
 Both VMs are in the security group `default`, so they reach each other on every port. Log in from the matcher VM with `ssh gpu`, or directly with `ssh debian@172.17.66.139` over eduVPN. A new SSH key goes on both VMs.
 
-**How the matcher VM uses it.** [`deploy/vm-setup.sh`](../../deploy/vm-setup.sh) connects the two when the SSH configuration of `debian` names the host `gpu`. The service `matcher-gpu` is an SSH tunnel: the models of the GPU VM answer at `127.0.0.1:8766` of the matcher VM, where the matcher looks for its encoder, and the document classifier at `127.0.0.1:8009`, where `make classify` looks for it. So it needs no setting, and no text of a patient journey crosses the network unencrypted. The transcription job sends each audio file with `ssh gpu matcher-transcribe`. The MCP server then offers semantic matching (`algorithm: "ai_summary"`) with the first default encoder of the [model catalog](../../matcher/algorithms/ai-summary/models.json), and the timer `matcher-index-ai` brings the AI index of the default encoders up to date every day. It runs apart from `make index`, whose full texts can take days; `sudo systemctl start --no-block matcher-index-ai` runs it now, and the debug UI builds the index under Index › AI too. The MCP server writes summaries once the root `.env` has `SUMMARY_URL=http://127.0.0.1:8766` ([settings](../../.env.example)). Do not run `make index-ai` on the matcher VM: it starts an encoder of its own on the processors there.
+**How the matcher VM uses it.** [`deploy/vm-setup.sh`](../../deploy/vm-setup.sh) connects the two when the SSH configuration of `debian` names the host `gpu`. The service `matcher-gpu` is an SSH tunnel: the models of the GPU VM answer at `127.0.0.1:8766` of the matcher VM, where the matcher looks for its encoder, and the document classifier at `127.0.0.1:8009`, where `make classify` looks for it. So it needs no setting, and no text of a patient journey crosses the network unencrypted. The transcription job sends each audio file with `ssh gpu matcher-transcribe`. The MCP server then offers semantic matching (`algorithm: "ai_summary"`) with the first default encoder of the [model catalog](../../matcher/models/models.json), and the timer `matcher-index-ai` brings the AI index of the default encoders up to date every day. It runs apart from `make index`, whose full texts can take days; `sudo systemctl start --no-block matcher-index-ai` runs it now, and the debug UI builds the index under Index › AI too. The MCP server writes summaries once the root `.env` has `SUMMARY_URL=http://127.0.0.1:8766` ([settings](../../.env.example)). Do not run `make index-ai` on the matcher VM: it starts an encoder of its own on the processors there.
 
 **The models choose the GPU themselves.** Without one, or with one that is full, they run on the processors of their VM, many times slower. The vectors are the same as on a processor, so an index built there stays valid.
 
@@ -110,6 +110,22 @@ On the VM:
 | Update to the newest `main` | `cd /opt/patient-journey-matcher && git pull && sudo bash deploy/vm-setup.sh` |
 | Log of the setup | `/var/log/matcher-setup.log` |
 
+**Debug UI.** Two [debug UIs](../../debug/README.md) run on the VM: `matcher-debug` on port 8765 with the full database and `matcher-debug-benchmark` on port 8767 with the [benchmark snapshot](../../research/benchmark-dataset.md#corpus-snapshot). One tunnel opens both, at `http://127.0.0.1:8765` and `http://127.0.0.1:8767`:
+
+```sh
+ssh -N -L 8765:127.0.0.1:8765 -L 8767:127.0.0.1:8767 debian@172.17.72.205
+```
+
+An update does not restart them: run `sudo systemctl restart matcher-debug matcher-debug-benchmark` after it. A reboot stops them; start them again on the VM:
+
+```sh
+# full database, port 8765
+sudo systemd-run --unit matcher-debug --uid debian --working-directory /opt/patient-journey-matcher make debug
+# benchmark snapshot, port 8767: the database URL of crawler/.env with the database benchmark_v1
+sudo systemd-run --unit matcher-debug-benchmark --uid debian --working-directory /opt/patient-journey-matcher \
+  bash -c 'DATABASE_URL=$(grep ^DATABASE_URL= crawler/.env | cut -d= -f2- | sed s#/patient_journey_matcher#/benchmark_v1#) exec make debug PORT=8767'
+```
+
 ## Scheduled crawls
 
 Every night a systemd timer starts one crawler container per data source (`crawler-<source>` in [`compose.yaml`](../../compose.yaml)), and in the morning `make index` adds the new documents to the indexes. Each run goes through the topics one after another, stores each when it is done and continues from that topic's last successful run (`--since auto`, see [crawler](../../crawler/README.md#run)). A topic without one, as on a new VM or with a new topic file, is crawled without a date. `--max-results` caps every query, channel or feed in every run, so it also sets the size of this first crawl. Any successful run counts, even a small one such as that of `make seed`, and a query, channel or feed added to a topic later starts from the topic's last run. To fill in such a topic, crawl it once without a date and with the results per run below (see the tasks).
@@ -128,7 +144,7 @@ arXiv is harvested instead (`arxiv-harvest`): each run reads the papers that arX
 | AI index | 06:10 | New and changed documents, with a [GPU VM](#the-gpu-vm) only | The encoders of the GPU VM; the documents of a day take minutes |
 | Document classes | 06:20 | Documents without classes from the current classifier, with a [GPU VM](#the-gpu-vm) only (`make classify`) | Kev-9B on the GPU VM: the first run classifies the whole table ([estimate](../../research/document-classes.md#classification-job-and-routing)), then the documents of a day take minutes. A run that is still going is not started again |
 
-The PubMed run does not follow references (`--max-depth 0`): on a first crawl it would fetch millions of cited papers. The other sources have no references to follow.
+The PubMed run does not follow references (`--max-depth 0`): on a first crawl it would fetch millions of cited papers. The scheduled arXiv run reads a feed without references, and the other sources have none. The references of PubMed and arXiv papers are crawled [by hand](#crawl-the-cited-papers).
 
 **API keys** go into `/opt/patient-journey-matcher/crawler/.env`, which the setup creates from [`crawler/.env.example`](../../crawler/.env.example). YouTube needs `YOUTUBE_API_KEY`; PubMed should have `NCBI_ENTREZ_EMAIL` and `NCBI_API_KEY`. Without a YouTube key, turn its timer off: `sudo systemctl disable --now crawler-youtube.timer`; an update of the VM turns it on again.
 
@@ -188,7 +204,7 @@ docker exec -i amos-postgres sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES
 1. In the dashboard, open **Compute → Instances → Launch Instance**.
 2. **Details:** a name. **Source:** image `Debian 13`, create a new volume. **Flavour:** one without a root disk, such as `SCS-4V-8`. **Networks:** `FAU-Intern`. **Key Pair:** your key.
 3. **Configuration:** paste the content of `deploy/vm-setup.sh` into **Customisation Script**.
-4. Launch. The setup takes a few minutes. Follow it in the **Log** tab of the instance; it ends with the line `matcher-setup: done`.
+4. Launch. The setup takes a few minutes. Follow it in the **Log** tab of the instance; its last line starts with `=== matcher-setup: done`.
 
 The GPU VM is set up the same way with [`deploy/gpu-setup.sh`](../../deploy/gpu-setup.sh) and the flavour `SCS-8V-96-80n_GNb-1-96`, which only our project can use; it ends with `gpu-setup: done`, after the output of `nvidia-smi` and the device of the models. The script installs NVIDIA's driver, uv, this repository and the local models, with PyTorch, llama.cpp and whisper.cpp in their builds for the GPU; compiling the last two takes about ten minutes the first time. The SSH keys it does not copy: append the matcher VM's `/home/debian/.ssh/authorized_keys` and its `/home/debian/.ssh/id_ed25519.pub` to the new VM's `authorized_keys`, and put the new address into `/etc/hosts` and `~/.ssh/config` (`Host gpu`) on the matcher VM. Log in from there once with `ssh gpu` to accept the new VM's host key: the services do not ask. Then run the update command on the matcher VM, which connects it to the GPU VM.
 

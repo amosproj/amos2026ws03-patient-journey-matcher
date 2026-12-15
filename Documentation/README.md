@@ -19,12 +19,12 @@ How to use the software.
 
 The architecture and the code.
 
-- [Software architecture](design/architecture.md): runtime and code components, technology stack, choices
+- [Software architecture](design/architecture.md): runtime and code components, the approaches and their combinations, technology stack, choices
 - [Data sources](design/sources.md): what is crawled, keys, request budgets, licences
 - [Storage and retrieval](design/storage.md): tables, columns, who writes and who reads them
 - [Keyword matching](design/keyword-matching.md): how the keyword approach ranks sources, and its limits
 - [Multi-condition matching](design/multi-condition-matching.md) follows one patient journey from earlier diagnoses to ranked papers.
-- [Semantic matching explainability](../research/semantic-explainability.md)
+- [Semantic matching](../matcher/README.md#semantic-matching): the AI summary approach, the reranker and the summaries; how its matches are explained: [explainability](../research/semantic-explainability.md)
 - [Graph matching](design/graph-normalization.md): how the graph approach gives patients and papers shared IDs and ranks the papers
 - Next to the code: [crawler](../crawler/README.md), [matcher packages](../matcher/README.md), [adding an approach](../matcher/algorithms/README.md)
 
@@ -32,4 +32,8 @@ The architecture and the code.
 
 - [Build, run and test](build-deploy/build.md): prerequisites, make targets, tests, CI
 - [Local database](build-deploy/database.md)
-- [Deployment](build-deploy/deployment.md): the VM, scheduled crawls, backups
+- [Deployment](build-deploy/deployment.md): the two VMs, scheduled crawls, transcription, backups
+
+## Diagrams
+
+The diagrams are SVG files in UML 2.5 notation next to their pages, such as [`runtime-view.svg`](design/architecture/runtime-view.svg) and [`code-view.svg`](design/architecture/code-view.svg). Edit them as text, in greyscale with blue only for the MCP interface; the `.html` files next to them are previews. Update the [software architecture](design/architecture.md) in the pull request that changes the architecture.

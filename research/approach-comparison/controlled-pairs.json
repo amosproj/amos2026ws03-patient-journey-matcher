@@ -1,5 +1,5 @@
 {
- "about": "Results of scripts/controlled-pairs.mjs on 2026-12-09: every variant, timeline as input, on the database patient_journey_matcher with 776,642 documents. A journey and a copy with one fact changed are matched at the date of the changed event; titles_with_fact and titles_without count the results in the first 10 whose title names the fact. same_other_id and same_reversed: events at which another patient_id, or the events in reverse order, leave the first 10 unchanged. The rules: research/benchmarking-metrics/without-expert-grades.md.",
+ "about": "Results of scripts/controlled-pairs.mjs with the timeline as input on the database patient_journey_matcher: every variant but ai_summary_rerank-qwen on 2026-12-09 with 776,642 documents, ai_summary_rerank-qwen on 2026-12-14 with 790,029 documents, by a copy of the script limited to it. A journey and a copy with one fact changed are matched at the date of the changed event; titles_with_fact and titles_without count the results in the first 10 whose title names the fact. same_other_id and same_reversed: events at which another patient_id, or the events in reverse order, leave the first 10 unchanged. The rules: research/benchmarking-metrics/without-expert-grades.md.",
  "Patient-1 to Patient-20": {
   "keyword": {
    "pairs": 18,
@@ -46,6 +46,15 @@
    "same_other_id": 368,
    "same_reversed": 343
   },
+  "ai_summary_rerank-qwen": {
+   "pairs": 18,
+   "passed": 15,
+   "titles_with_fact": 106,
+   "titles_without": 34,
+   "events": 368,
+   "same_other_id": 368,
+   "same_reversed": 342
+  },
   "ai_summary-bge": {
    "pairs": 18,
    "passed": 9,
@@ -72,10 +81,13 @@
    "Patient-5 e17 negation keyword-proximity",
    "Patient-7 e15 fact ai_summary-bge",
    "Patient-8 e04 negation ai_summary-bge",
+   "Patient-9 e14 negation ai_summary_rerank-qwen",
    "Patient-10 e04 negation ai_summary-bge",
    "Patient-12 e04 negation ai_summary-bge",
+   "Patient-15 e14 negation ai_summary_rerank-qwen",
    "Patient-17 e16 fact ai_summary-bge",
    "Patient-18 e04 negation ai_summary-bge",
+   "Patient-19 e13 negation ai_summary_rerank-qwen",
    "Patient-20 e04 negation ai_summary-bge"
   ]
  }

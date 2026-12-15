@@ -2,13 +2,9 @@ import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { text } from "node:stream/consumers";
 import {
-  configuration,
-  createEncoder,
   createSemanticApproach,
   createSemanticExplanation,
   indexTable,
-  type Model,
-  queryText,
 } from "@matcher/ai-summary";
 import type { MatchOptions } from "@matcher/core";
 import { createDocumentStore, type Queryable } from "@matcher/db";
@@ -17,6 +13,12 @@ import {
   type TestDatabase,
   testDatabaseUrl,
 } from "@matcher/db/testing";
+import {
+  configuration,
+  createEncoder,
+  type Model,
+  queryText,
+} from "@matcher/models";
 import {
   Client,
   StreamableHTTPClientTransport,
