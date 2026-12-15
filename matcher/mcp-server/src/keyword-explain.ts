@@ -12,6 +12,8 @@ const requestSchema = z.object({
       generic: terms,
       context: terms,
       focusWeight: z.number().int().min(1).max(20),
+      conditions: terms.optional(),
+      conditionWeight: z.number().int().min(1).max(20).optional(),
     })
     .refine(
       ({ focus, generic, context }) =>

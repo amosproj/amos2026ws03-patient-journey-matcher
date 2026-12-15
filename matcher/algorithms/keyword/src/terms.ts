@@ -1,5 +1,6 @@
 import type { JourneyEvent } from "@matcher/core";
 import {
+  icdToMesh,
   mesh,
   nameIndex,
   normalizeName,
@@ -174,6 +175,33 @@ function germanHeadings(): Map<string, string> {
 /** The English search terms of an event, each once. */
 export function eventTerms(event: TermSource): string[] {
   return [...new Set(eventWords(event).flatMap(({ term }) => term ?? []))];
+}
+
+// each name of a MeSH disease or chemical with its heading: "prostate cancer" → "prostatic
+// neoplasms"; a name of several keeps the first, diseases before chemicals (#132)
+const CONDITION_HEADINGS = new Map<string, string>();
+for (const [name, aliases] of [
+  ...Object.values(mesh.diseases),
+  ...Object.values(mesh.chemicals),
+]) {
+  const heading = normalizeName(name);
+  for (const each of [name, ...aliases].map(normalizeName)) {
+    if (!CONDITION_HEADINGS.has(each)) CONDITION_HEADINGS.set(each, heading);
+  }
+}
+
+/** The disease an ICD-10 code term names, e.g. "e11" → "diabetes mellitus type 2". */
+export function codedDisease(term: string): string | undefined {
+  const id = icdToMesh(term);
+  const disease = id?.startsWith("mesh:")
+    ? mesh.diseases[id.slice("mesh:".length)]
+    : undefined;
+  return disease && normalizeName(disease[0]);
+}
+
+/** The MeSH heading of a health problem or medicine: of a coded disease, or of a MeSH disease or chemical name. */
+export function conditionTerm(term: string): string | undefined {
+  return codedDisease(term) ?? CONDITION_HEADINGS.get(term);
 }
 
 /** Too general to say much about a patient, e.g. "initial". */

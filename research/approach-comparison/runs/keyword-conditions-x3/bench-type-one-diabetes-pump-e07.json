@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:25667022",
+      "title": "Diabetic gastroparesis"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:36689144",
+      "title": "Euglycemic Diabetic Ketoacidosis Caused by Alcoholic Pancreatitis and Starvation Ketosis"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:28441163",
+      "title": "Recognizing type 1 diabetes mellitus in children & adolescents"
+    },
+    {
+      "rank": 4,
+      "source_id": "zenodo:14202465",
+      "title": "Recurrent Diabetic Ketoacidosis in Adolescents with Type 1 Diabetes Mellitus"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:32908282",
+      "title": "Insulin dose optimization using an automated artificial intelligence-based decision support system in youths with type 1 diabetes"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:39760123",
+      "title": "Synchronous Acute Appendicitis and Cholecystitis"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:40097925",
+      "title": "Eye catching"
+    },
+    {
+      "rank": 8,
+      "source_id": "zenodo:24212942",
+      "title": "Hemolysis During Diabetic Ketoacidosis Revealing Glucose-6-Phosphate Dehydrogenase Deficiency in New-Onset Type 1 Diabetes Mellitus: A Case Report"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:26537317",
+      "title": "Effect of the EndoBarrier Gastrointestinal Liner on obesity and type 2 diabetes: a systematic review and meta-analysis"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:35551290",
+      "title": "Empagliflozin add-on therapy to closed-loop insulin delivery in type 1 diabetes: a 2 × 2 factorial randomized crossover trial"
+    }
+  ]
+}

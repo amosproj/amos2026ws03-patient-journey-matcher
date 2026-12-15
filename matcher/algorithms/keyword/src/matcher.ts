@@ -15,7 +15,13 @@ import {
   metadataDistance,
 } from "./evidence.ts";
 import { eventTermPairs, measureProximity } from "./proximity.ts";
-import { eventTerms, eventWords, isGeneric } from "./terms.ts";
+import {
+  codedDisease,
+  conditionTerm,
+  eventTerms,
+  eventWords,
+  isGeneric,
+} from "./terms.ts";
 
 // ranking constants; `tuning` sets others within min..max (debug UI)
 const SETTINGS = {
@@ -34,6 +40,10 @@ const SETTINGS = {
   focusWeight: { value: 12, min: 1, max: 20, whole: true },
   // weightiest first; none ranked worse, 20 no better (#58)
   contextTerms: { value: 10, min: 0, max: 100, whole: true },
+  // older health problems and medicines, before and besides those; 5 at weight 3 ranked best (#132)
+  conditionTerms: { value: 5, min: 0, max: 20, whole: true },
+  // how often each of them counts, as focusWeight for the focus (#132)
+  conditionWeight: { value: 3, min: 1, max: 20, whole: true },
   // half or twice the weight ranked as well (#58)
   fullTextWeight: { value: 1, min: 0, max: 10, whole: false },
   // per index: scoring a full text outside the BM25 index scan costs milliseconds
@@ -92,27 +102,47 @@ export function createKeywordMatcher(db: Queryable): Matcher {
         proximityWeight,
         proximityWindow,
         contextTerms: contextLimit,
+        conditionTerms: conditionLimit,
+        conditionWeight,
       } = settings(tuning, trace);
       const focusTerms = eventTerms(focus).filter((term) => !isGeneric(term));
       // generic terms: once, focus only ("initial", "follow up")
       const genericTerms = eventTerms(focus).filter(isGeneric);
-      const history = weightiestTerms(context, focusTerms).slice(
-        0,
-        contextLimit,
+      const older = weightiestTerms(context, focusTerms);
+      const conditions = conditionTerms(
+        older.map(([term]) => term),
+        focusTerms,
+      ).slice(0, conditionLimit);
+      // by MeSH heading: "prostatic neoplasms" is left out besides "prostate cancer"
+      const kept = new Map(
+        conditions.map((term) => [conditionTerm(term), term]),
       );
-      const contextTerms = history.map(([term]) => term);
-      // Only the latest mention counts. Measure age in the journey, even for historical queries.
-      const recency = new Map(
-        history.map(([term, { date }]) => [
-          term,
-          historyBonus(focus.date, date, recencyWeight),
-        ]),
+      const searched = (term: string) => kept.get(conditionTerm(term)) ?? term;
+      const history = older
+        .filter(([term]) => !kept.has(conditionTerm(term) ?? term))
+        .slice(0, contextLimit);
+      const contextTerms = [...conditions, ...history.map(([term]) => term)];
+      // debug UI: "e11" searched as "diabetes mellitus type 2"
+      const searchedAs = Object.fromEntries(
+        older.flatMap(([term]): [string, string][] =>
+          searched(term) === term ? [] : [[term, searched(term)]],
+        ),
       );
+      // Only the latest mention counts, of a condition its newest name. Measure age in the journey, even for historical queries.
+      const recency = new Map<string, number>();
+      for (const [term, { date }] of older) {
+        const bonus = historyBonus(focus.date, date, recencyWeight);
+        recency.set(
+          searched(term),
+          Math.max(recency.get(searched(term)) ?? 0, bonus),
+        );
+      }
       const query = {
         focus: focusTerms,
         generic: genericTerms,
         context: contextTerms,
         focusWeight,
+        ...(conditions.length > 0 && { conditions, conditionWeight }),
       };
       const weighted = keywordQueryTerms(query);
       const terms = [...new Set(weighted)];
@@ -120,6 +150,7 @@ export function createKeywordMatcher(db: Queryable): Matcher {
       trace?.("terms", {
         ...query,
         query: text,
+        searchedAs,
         events: [focus, ...context].map((event) => ({
           id: event.id,
           label: event.label,
@@ -203,7 +234,7 @@ export function createKeywordMatcher(db: Queryable): Matcher {
       const temporal = matched.map((row) => {
         const base = fused.get(row.id) ?? 0;
         const focusBoost =
-          history.length &&
+          contextTerms.length &&
           row.matchedTerms.some((term) => focusTerms.includes(term))
             ? recencyWeight
             : 0;
@@ -315,6 +346,28 @@ function weightiestTerms(
   }
   // stable sort: ties keep the order of the newest events
   return [...events].sort((a, b) => b[1].count - a[1].count);
+}
+
+/**
+ * The health problems and medicines among the older terms, one per MeSH heading in the words of
+ * the journey, and none of the focus: coded diagnoses first, as a code records one, while a name
+ * may be only a warning ("bei Erbrechen").
+ */
+function conditionTerms(
+  older: readonly string[],
+  focusTerms: readonly string[],
+): string[] {
+  const coded = (term: string) => (codedDisease(term) ? 0 : 1);
+  const focus = new Set(focusTerms.map((term) => conditionTerm(term) ?? term));
+  const byHeading = new Map<string, string>();
+  for (const term of older.toSorted((a, b) => coded(a) - coded(b))) {
+    const heading = conditionTerm(term);
+    if (heading && !focus.has(heading) && !byHeading.has(heading)) {
+      // a code is not searched for, the disease it names is
+      byHeading.set(heading, codedDisease(term) ?? term);
+    }
+  }
+  return [...byHeading.values()];
 }
 
 /** The constants with `tuning` applied; traced, and refused when out of range. */

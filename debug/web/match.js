@@ -447,8 +447,9 @@ function mtRenderTerms() {
   const totals = mt.result.found?.totals;
   const generic = terms.generic || [];
   const [focusEvent, ...older] = terms.events;
+  const searchedTerm = searchedAs(terms);
   // How many older events name a term: what picks and orders the context terms.
-  const named = (term) => older.filter((event) => event.words.some((word) => word.term === term)).length;
+  const named = (term) => older.filter((event) => event.words.some((word) => searchedTerm(word.term) === term)).length;
   const chip = (term, note) => {
     const count = found.get(term);
     if (!count) return h("span", { class: "term", title: note }, term);
@@ -477,9 +478,11 @@ function mtRenderTerms() {
       else pairs.set(`${word}→${term}`, { word, term });
     }
     const termChip = ({ word, term }) => {
-      const inQuery = terms.focus.includes(term) || terms.context.includes(term) || (isFocus && generic.includes(term));
-      const how = word === term ? "Searched as it is: neither the term lists nor the German MeSH translates it" : "Translated by german-terms.json, medical-synonyms.json or the German MeSH";
-      return h("span", { class: `term${inQuery ? "" : " unused"}`, title: `${how}\n${role(term, isFocus)}` }, word, word === term ? null : h("small", {}, `→ ${term}`));
+      const searched = searchedTerm(term);
+      const inQuery = terms.focus.includes(searched) || terms.context.includes(searched) || (isFocus && generic.includes(searched));
+      const how = searched !== term ? `Searched as ${searched}, the health problem or medicine it names`
+        : word === term ? "Searched as it is: neither the term lists nor the German MeSH translates it" : "Translated by german-terms.json, medical-synonyms.json or the German MeSH";
+      return h("span", { class: `term${inQuery ? "" : " unused"}`, title: `${how}\n${role(searched, isFocus)}` }, word, word === searched ? null : h("small", {}, `→ ${searched}`));
     };
     const left = [
       skipped.size && `Skipped: ${[...skipped].join(" ")}`,
@@ -494,7 +497,7 @@ function mtRenderTerms() {
   };
   box.replaceChildren(
     row(`Focus ${focusEvent.id}`, `×${mtSetting("focusWeight") ?? 1} in the query`, "The medical terms of the focus event, repeated this often in the query, so that the sources on the focus rank first.", terms.focus.map((term) => chip(term))),
-    row("Context", "older events, ×1", `Up to ${mtSetting("contextTerms") ?? terms.context.length} terms that the most older events name, each once in the query; of two named equally often, the more recent first. Generic terms of older events are left out.`, terms.context.map((term) => chip(term, `Named by ${named(term)} of ${older.length} older events`))),
+    row("Context", `older events, ×1; health problems and medicines ×${mtSetting("conditionWeight") ?? 1}`, `First up to ${mtSetting("conditionTerms") ?? 0} health problems and medicines (MeSH, or the disease of an ICD-10 code), each ×${mtSetting("conditionWeight") ?? 1}; then up to ${mtSetting("contextTerms") ?? terms.context.length} terms that the most older events name, each once in the query; of two named equally often, the more recent first. Generic terms of older events are left out.`, terms.context.map((term) => chip(term, `Named by ${named(term)} of ${older.length} older events`))),
     row("Generic", "once, never a hit alone", "The generic terms of the focus event (german-terms.json): each once in the query, and a source with only these is no hit.", generic.map((term) => chip(term))),
     h("div", { class: "term-key" }, "Documents with the term", h("i", { class: "sq m" }), "in their metadata", h("i", { class: "sq f" }), "in their full text; ∅ finds nothing; ⚠ in more than half of them"),
     // Stays open from one match to the next, e.g. while the as-of date moves.

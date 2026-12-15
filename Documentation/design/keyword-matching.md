@@ -4,6 +4,8 @@ The keyword baseline: `match_journey` with `algorithm: keyword` ranks the stored
 
 How the ranking was tuned and measured: [keyword tuning](../../research/keyword-tuning.md). The Matcher screen of the [debug UI](../../debug/README.md) shows every step below for a synthetic journey, and its Index › Keyword screen what the index holds per source.
 
+See [multi-condition matching](multi-condition-matching.md) for a worked example of how earlier diagnoses affect the ranking.
+
 ## How it works
 
 **Indexing.** `make index` ([`matcher/indexer/`](../../matcher/indexer/src/main.ts)) reads the new and changed documents ([storage](storage.md#reading)) and writes two tables in the schema `keyword`, each with a BM25 index of [pg_textsearch](https://github.com/timescale/pg_textsearch) (PostgreSQL License; English stemming and stop words):
@@ -26,7 +28,7 @@ Deleting a document deletes its index rows.
 
 Remaining words are looked up in the German MeSH ([`@matcher/terminology`](../../matcher/terminology/src/), credits in [NOTICE](../../NOTICE)). A German name, single word or phrase, becomes its English heading, or the term of its concept: `Herzinsuffizienz` → heart failure, `rheumatoide Arthritis` → arthritis rheumatoid, `Brustkarzinom` → breast cancer. A name of several words, numbers included, wins over the lists: `nichtkleinzelliges Lungenkarzinom` → non small cell lung cancer, `Diabetes mellitus Typ 2` → type 2 diabetes mellitus. Names in capitals such as COPD are not used: papers write them the same way. A German word that neither the lists nor MeSH know takes the English spelling MeSH has for it, with c for k and z and English endings: `Exazerbation` → exacerbation, `Mesalazin` → mesalazine. Other words pass unchanged (Olaparib, PSA); numbers are dropped. No LLM or outside service sees the journey.
 
-The query holds the medical focus terms twelve times and their other names once, the generic focus terms once and the 10 context terms that weigh most once. A context term weighs more the more events name it; of two that weigh the same, the one named more recently comes first. Generic terms of older events are left out.
+The query holds the medical focus terms twelve times and their other names once, the generic focus terms once and the 10 context terms that weigh most once. A context term weighs more the more events name it; of two that weigh the same, the one named more recently comes first. Generic terms of older events are left out. Up to 5 health problems and medicines of the older events come in addition, three times each: MeSH diseases and chemicals, or the disease of an ICD-10 code, coded diagnoses first. Names of one MeSH heading share one place and keep the words of the journey, as BM25 matches words: "Prostatakarzinom" stays prostate cancer, not prostatic neoplasms, and ASS stays ass. Every one recorded so far counts, even if over or stopped, as studies often ask about earlier treatment. Medicines that MeSH does not list, such as olaparib, get no such place.
 
 **Ranking.** Each index returns its best 100 documents for the query. Their BM25 scores cannot be compared, as abstracts are short and full texts long, so only the ranks are merged, by [reciprocal rank fusion](https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf):
 
@@ -113,9 +115,11 @@ Full texts keep their medical words, even those named once; numbers and basic wo
   - a finding negated in an unlisted way ("o. B.", "noch nie") is searched as if present;
   - a finding named before "nicht" is dropped only in a listed phrase: "Lymphknoten nicht befallen" yes, "Lymphknoten nicht tastbar" no, and inflected forms ("nicht befallenen") no;
   - "not detected in lymph nodes" still searches the lymph nodes.
+  - "verworfen", "V. a." and a list that goes on after a comma ("Keine Hinweise auf Kollagenose, Myositis oder Vaskulitis") are not read as negations, so such a diagnosis can take one of the five places of older health problems and count three times.
 
   The synthetic journeys negate with "kein" and "negative" only, so the rules for "nicht" are checked by examples, not measured.
 - **Tuned on synthetic prostate cancer journeys with LLM grades.** Real journeys may need other constants.
+- **Lab and exam words as health problems.** A word that is a MeSH name can take a place of the older health problems and medicines though the journey means a test or an exam: IgG of a biopsy, "Auto-Modus" (an alias of nimodipine), "Fundoskopie in Mydriasis", "Migräne mit Aura" (epilepsy).
 - **Keyword filter.** It drops a few medical words ("doctor", "rising" for "rise") and keeps rare non-medical ones (names, typos).
 - **Scores** compare within one list only, not between journeys or approaches.
 

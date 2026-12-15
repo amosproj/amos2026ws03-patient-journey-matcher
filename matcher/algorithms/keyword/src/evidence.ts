@@ -12,6 +12,9 @@ export interface KeywordQuery {
   generic: readonly string[];
   context: readonly string[];
   focusWeight: number;
+  /** The older health problems and medicines among `context`, counted `conditionWeight` times (#132). */
+  conditions?: readonly string[];
+  conditionWeight?: number;
 }
 
 export function keywordQueryTerms({
@@ -19,12 +22,16 @@ export function keywordQueryTerms({
   generic,
   context,
   focusWeight,
+  conditions = [],
+  conditionWeight = 1,
 }: KeywordQuery): string[] {
   return [
     ...Array.from({ length: focusWeight }, () => focus).flat(),
     ...focusAliases(focus),
     ...generic,
     ...context,
+    // `context` holds them once
+    ...Array.from({ length: conditionWeight - 1 }, () => conditions).flat(),
   ];
 }
 

@@ -1,0 +1,55 @@
+{
+  "algorithm": "keyword",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:9561342",
+      "title": "A practical guide to the management of distal ulcerative colitis"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:10659481",
+      "title": "Role of azathioprine in severe ulcerative colitis: one-year, placebo-controlled, randomized trial"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:31553834",
+      "title": "Vedolizumab versus Adalimumab for Moderate-to-Severe Ulcerative Colitis"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:31875986",
+      "title": "Efficacy and safety of induction therapy with calcineurin inhibitors followed by vedolizumab maintenance in 71 patients with severe steroid-refractory ulcerative colitis"
+    },
+    {
+      "rank": 5,
+      "source_id": "zenodo:7773900",
+      "title": "Real-world effectiveness and safety of vedolizumab induction therapy for ulcerative colitis: a prospective nationwide Polish observational study"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:37656880",
+      "title": "Tofacitinib Versus Oral Prednisolone for Induction of Remission in Moderately Active Ulcerative Colitis [ORCHID]: A Prospective, Open-Label, Randomized, Pilot Study"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:37803294",
+      "title": "Network meta-analysis on efficacy and safety of different biologics for ulcerative colitis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:15824513",
+      "title": "Mycophenolate mofetil for remission induction in severe lupus nephritis"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:17944732",
+      "title": "Review article: increasing the dose of oral mesalazine therapy for active ulcerative colitis does not improve remission rates"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:30835029",
+      "title": "Vedolizumab Concentrations Are Associated with Long-Term Endoscopic Remission in Patients with Inflammatory Bowel Diseases"
+    }
+  ]
+}

@@ -52,6 +52,12 @@ function evidenceHeat(value) {
   return value == null ? null : `--heat:${10 + 64 * Math.min(1, Math.abs(value))}%`;
 }
 
+// older terms searched under a health problem's or medicine's name: "e11" as "diabetes mellitus type 2"
+function searchedAs(terms) {
+  const renamed = new Map(Object.entries(terms?.searchedAs ?? {}));
+  return (term) => renamed.get(term) ?? term;
+}
+
 function keywordEvidence(candidate, query, { defer = false } = {}) {
   const { metadataRank, fullTextRank, metadataScore, fullTextScore, metadataTerms, fullTextTerms, hasFullText, proximityBonus } = candidate;
   const fields = [
@@ -62,11 +68,12 @@ function keywordEvidence(candidate, query, { defer = false } = {}) {
   const searchedTerms = query ? [...query.focus, ...query.generic, ...query.context] : [];
   const terms = [...new Set([...matched, ...searchedTerms])];
   const events = new Map(terms.map((term) => [term, []]));
+  const searchedTerm = searchedAs(query);
   for (const [index, event] of (query?.events ?? []).entries()) {
     const searched = index === 0 ? [...query.focus, ...query.generic] : query.context;
-    for (const term of new Set(event.words.map(({ term }) => term))) {
+    for (const term of new Set(event.words.map((word) => searchedTerm(word.term)))) {
       if (!events.has(term) || !searched.includes(term)) continue;
-      const words = [...new Set(event.words.filter((word) => word.term === term).map(({ word }) => word))];
+      const words = [...new Set(event.words.filter((word) => searchedTerm(word.term) === term).map(({ word }) => word))];
       events.get(term).push({ ...event, words, focus: index === 0 });
     }
   }
@@ -154,10 +161,10 @@ function keywordEvidence(candidate, query, { defer = false } = {}) {
     if (!searchedTerms.length) return;
     status.replaceChildren(matchNote("Measuring how each term affects the text score…"));
     try {
-      const { focus, generic, context, focusWeight } = query;
+      const { focus, generic, context, focusWeight, conditions, conditionWeight } = query;
       const reply = await api("/api/match/keyword-explain", {
         method: "POST",
-        body: JSON.stringify({ source_id: candidate.id, query: { focus, generic, context, focusWeight } }),
+        body: JSON.stringify({ source_id: candidate.id, query: { focus, generic, context, focusWeight, conditions, conditionWeight } }),
       });
       if (reply.error) throw new Error(reply.error);
       values = new Map(reply.terms.map((row) => [row.term, row]));

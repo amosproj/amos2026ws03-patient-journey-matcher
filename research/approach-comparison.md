@@ -205,6 +205,20 @@ The two variants of 2026-12-09 and the two reranker builds of the [first study](
 
 All three pass the bar of 0.88, but all three graded the calibration pairs a little more leniently than before. No result depends on it: with the 34 new sources at grade 0, the reranked fusion scores 0.565 and is still ahead of the fusion beyond chance (corrected p 0.003), and keyword with the bonus scores 0.389. The rule of the jury gave 27 of the new pairs a grade, and 7 went to the fourth judge (3 to Claude Opus 5.5, 2 to each of the others); its rulings are in [`rulings.json`](../matcher/evaluation/benchmark/v1/rulings.json). As the whole pool was not graded again, the reading with every source graded in one round is missing for these variants.
 
+### Older health problems and medicines (#132)
+
+Keyword keeps up to 5 health problems and medicines of the older events in the query, three times each by default ([how](../Documentation/design/keyword-matching.md#how-it-works)); a variant with `conditionWeight` 1 counts them once. Their 17 new sources were graded by Claude Opus 5.5 and GPT-6.1 Sol only (weighted kappa 0.894 to 0.955), so the votes are not in benchmark v1 and each judge is given alone. The lists are in [`runs/keyword-conditions-x3`](approach-comparison/runs/keyword-conditions-x3/) (three times) and [`runs/keyword-conditions`](approach-comparison/runs/keyword-conditions/) (once), and each judge's votes with the new ones in [`votes-132/`](approach-comparison/votes-132/); `compare` with one of those as `--votes` gives the table again.
+
+| Points | Measure | Claude Opus 5.5: three times / once / before | GPT-6.1 Sol: three times / once / before |
+|---|---|---|---|
+| 6 `dev` points with several health problems | nDCG@10 | 0.363 / 0.312 / 0.304 | 0.437 / 0.357 / 0.359 |
+| 15 `holdout` points with one health problem | Precision@5 | 0.520 / 0.493 / 0.493 | 0.507 / 0.493 / 0.480 |
+| 2 `holdout` points with several health problems (anthracycline) | nDCG@10 | 0.412 / 0.412 / 0.412 | 0.359 / 0.359 / 0.359 |
+| 11 `negation_trap` points | nDCG@10 | 0.455 / 0.441 / 0.423 | 0.529 / 0.514 / 0.496 |
+| All 37 points | nDCG@10, three times − before | +0.026 (p 0.035) | +0.035 (p 0.008) |
+
+Three times helps the points with several health problems without lowering precision for those with one; once changes little. Only 8 points have several health problems, and the gain shows only on the 6 `dev` ones: the 2 `holdout` ones keep their score, so no held-out point confirms it. A ruled-out diagnosis the negation handling misses, such as "TIA wird verworfen", now counts three times too, yet the `negation_trap` points score higher. The lists of `keyword` and `keyword-proximity` in [`runs/`](approach-comparison/runs/) predate this change; those of three times and once predate the one place per MeSH heading, which keeps the words of the journey and changes 2 points (prostate e07 and e14).
+
 ### The reranked AI summary approach
 
 Its 21 new sources were graded in the same cheaper round by two judges, Claude Opus 5.5 and Gemini 4 Neon at High; GPT-6.1 Sol could not run. Both pass the bar of 0.88 (weighted kappa 0.915 and 0.941). Until GPT-6.1 Sol has graded them, its votes file holds a marked stand-in for each: the lower grade of the other two, who differ by one grade on 3 of the 21 (with the higher one the variant scores 0.695). The sources and how to add the third judge's votes: [grades of the VM run](ai-summary-reranking.md#grades-of-the-vm-run).
