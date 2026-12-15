@@ -102,13 +102,22 @@ export function createKeywordMatcher(db: Queryable): Matcher {
         conditionLimit,
       );
       // by MeSH heading: "prostatic neoplasms" is left out besides "prostate cancer"
-      const kept = new Set(conditions.map((term) => conditionTerm(term)));
+      const kept = new Map(
+        conditions.map((term) => [conditionTerm(term), term]),
+      );
       const contextTerms = [
         ...conditions,
         ...older
           .filter((term) => !kept.has(conditionTerm(term) ?? term))
           .slice(0, contextLimit),
       ];
+      // debug UI: "e11" searched as "diabetes mellitus type 2"
+      const searchedAs = Object.fromEntries(
+        older.flatMap((term): [string, string][] => {
+          const condition = kept.get(conditionTerm(term));
+          return condition && condition !== term ? [[term, condition]] : [];
+        }),
+      );
       const terms = [...focusTerms, ...genericTerms, ...contextTerms];
       const query = {
         focus: focusTerms,
@@ -121,6 +130,7 @@ export function createKeywordMatcher(db: Queryable): Matcher {
       trace?.("terms", {
         ...query,
         query: text,
+        searchedAs,
         events: [focus, ...context].map((event) => ({
           id: event.id,
           label: event.label,

@@ -660,9 +660,10 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
       { limit: 10, trace: (step, data) => steps.set(step, data) },
     );
 
-    expect((steps.get("terms") as { context: string[] }).context).toEqual([
-      "prostate cancer",
-    ]);
+    expect(steps.get("terms")).toMatchObject({
+      context: ["prostate cancer"],
+      searchedAs: { "prostatic neoplasms": "prostate cancer" },
+    });
   });
 
   test("counts the older health problems and medicines conditionWeight times (#132)", async () => {
@@ -735,8 +736,11 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
         tuning,
         trace: (step, data) => steps.set(step, data),
       });
-      const { context } = steps.get("terms") as { context: string[] };
-      return { context, ids: hits.map((hit) => hit.documentId) };
+      const { context, searchedAs } = steps.get("terms") as {
+        context: string[];
+        searchedAs: Record<string, string>;
+      };
+      return { context, searchedAs, ids: hits.map((hit) => hit.documentId) };
     };
 
     const off = await run({ conditionTerms: 0 });
@@ -759,6 +763,12 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
       "deutlicher",
       "nierenfunktionsverlust",
     ]);
+    // for the debug UI: the codes the events name
+    expect(on.searchedAs).toEqual({
+      e11: "diabetes mellitus type 2",
+      n18: "kidney failure chronic",
+    });
+    expect(off.searchedAs).toEqual({});
     expect(on.context).not.toContain("glomerulonephritis");
     expect(on.context).not.toContain("vomiting");
     // nothing from after the dose change
@@ -930,6 +940,7 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
       generic: [],
       context: ["prostate cancer"],
       query: "olaparib olaparib prostate cancer",
+      searchedAs: {},
       events: [
         {
           id: "Olaparib nach 3",

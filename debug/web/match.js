@@ -411,8 +411,9 @@ function mtRenderTerms() {
   const totals = mt.result.found?.totals;
   const generic = terms.generic || [];
   const [focusEvent, ...older] = terms.events;
+  const searchedTerm = searchedAs(terms);
   // How many older events name a term: what picks and orders the context terms.
-  const named = (term) => older.filter((event) => event.words.some((word) => word.term === term)).length;
+  const named = (term) => older.filter((event) => event.words.some((word) => searchedTerm(word.term) === term)).length;
   const chip = (term, note) => {
     const count = found.get(term);
     if (!count) return h("span", { class: "term", title: note }, term);
@@ -441,9 +442,11 @@ function mtRenderTerms() {
       else pairs.set(`${word}→${term}`, { word, term });
     }
     const termChip = ({ word, term }) => {
-      const inQuery = terms.focus.includes(term) || terms.context.includes(term) || (isFocus && generic.includes(term));
-      const how = word === term ? "Searched as it is: neither german-terms.json nor the German MeSH translates it" : "Translated by german-terms.json or the German MeSH";
-      return h("span", { class: `term${inQuery ? "" : " unused"}`, title: `${how}\n${role(term, isFocus)}` }, word, word === term ? null : h("small", {}, `→ ${term}`));
+      const searched = searchedTerm(term);
+      const inQuery = terms.focus.includes(searched) || terms.context.includes(searched) || (isFocus && generic.includes(searched));
+      const how = searched !== term ? `Searched as ${searched}, the health problem or medicine it names`
+        : word === term ? "Searched as it is: neither german-terms.json nor the German MeSH translates it" : "Translated by german-terms.json or the German MeSH";
+      return h("span", { class: `term${inQuery ? "" : " unused"}`, title: `${how}\n${role(searched, isFocus)}` }, word, word === searched ? null : h("small", {}, `→ ${searched}`));
     };
     const left = [
       skipped.size && `Skipped: ${[...skipped].join(" ")}`,
