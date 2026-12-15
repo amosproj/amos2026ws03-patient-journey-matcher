@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:43065597",
+      "title": "Suspected Penicillamine-Associated Acquired Cutis Laxa With Ulceration in a Patient With Wilson's Disease: A Case Report"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:7342491",
+      "title": "The use of D-penicillamine in cystinuria: efficacy and untoward reactions"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:43105292",
+      "title": "D-Penicillamine Therapy and Aortic Root Dimensions in Wilson's Disease: A Cardiovascular Magnetic Resonance Study"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:6378208",
+      "title": "Azathioprine versus D-penicillamine in rheumatoid arthritis patients who have been treated unsuccessfully with gold"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:35212719",
+      "title": "High incidence of proliferative and membranous nephritis in SLE patients with low proteinuria in the Accelerating Medicines Partnership"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:39980455",
+      "title": "Association of low-grade proteinuria with changes of lupus nephritis in kidney biopsy in SLE patients"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:8488818",
+      "title": "Successful treatment of cystinuria with captopril"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:8863541",
+      "title": "Medical treatment of cystinuria: results of contemporary clinical practice"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:26712500",
+      "title": "Case report: successful treatment of membranous lupus nephritis with belimumab in an African female immigrant"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:24014569",
+      "title": "Successful treatment of a mycophenolate mofetil-refractory proliferative lupus nephritis with Belimumab in a 19-year-old woman"
+    }
+  ]
+}

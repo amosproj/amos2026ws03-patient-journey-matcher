@@ -1,0 +1,29 @@
+{
+  "algorithm": "selection",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:32220834"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:16221103"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:36063165"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:15803928"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:24014569"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:29514612"
+    }
+  ]
+}

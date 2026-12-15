@@ -108,14 +108,15 @@ export function createKeywordMatcher(db: Queryable): Matcher {
           historyBonus(focus.date, date, recencyWeight),
         ]),
       );
-      const terms = [...focusTerms, ...genericTerms, ...contextTerms];
       const query = {
         focus: focusTerms,
         generic: genericTerms,
         context: contextTerms,
         focusWeight,
       };
-      const text = keywordQueryTerms(query).join(" ");
+      const weighted = keywordQueryTerms(query);
+      const terms = [...new Set(weighted)];
+      const text = weighted.join(" ");
       trace?.("terms", {
         ...query,
         query: text,

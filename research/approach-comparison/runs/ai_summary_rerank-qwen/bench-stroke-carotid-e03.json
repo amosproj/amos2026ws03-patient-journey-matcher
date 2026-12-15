@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:9593407",
+      "title": "Randomised trial of endarterectomy for recently symptomatic carotid stenosis: final results of the MRC European Carotid Surgery Trial (ECST)"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:10471419",
+      "title": "The North American Symptomatic Carotid Endarterectomy Trial : surgical results in 1415 patients"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:1852179",
+      "title": "Beneficial effect of carotid endarterectomy in symptomatic patients with high-grade carotid stenosis"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:43062745",
+      "title": "Compared strategies of carotid revascularization periprocedural risks and long-term outcomes: a systematic review and meta-analysis of randomized trials of stenting versus endarterectomy"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:1674060",
+      "title": "MRC European Carotid Surgery Trial: interim results for symptomatic patients with severe (70-99%) or with mild (0-29%) carotid stenosis. European Carotid Surgery Trialists' Collaborative Group"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:20505173",
+      "title": "Stenting versus endarterectomy for treatment of carotid-artery stenosis"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:35021240",
+      "title": "[Anesthetic and Perioperative Management in Carotid Endarterectomy (CEA), Part 1: Anesthetic Procedures]"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:7723155",
+      "title": "Endarterectomy for asymptomatic carotid artery stenosis. Executive Committee for the Asymptomatic Carotid Atherosclerosis Study"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:38477243",
+      "title": "[Advisability of carotid endarterectomy in asymptomatic patients]"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:21743166",
+      "title": "Recent concepts in the management of extracranial carotid stenosis: carotid endarterectomy versus carotid artery stenting"
+    }
+  ]
+}

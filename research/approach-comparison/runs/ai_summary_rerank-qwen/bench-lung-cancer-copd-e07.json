@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:43099908",
+      "title": "Pembrolizumab-Induced Pneumonitis in Esophageal Cancer: Three Clinical Scenarios and a Management Framework"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:34122422",
+      "title": "Immune Checkpoint Inhibitor-Associated Pneumonitis in Non-Small Cell Lung Cancer: Current Understanding in Characteristics, Diagnosis, and Management"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:31436226",
+      "title": "Pembrolizumab for the treatment of nonsmall cell lung cancer: Current status and future directions"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:28818019",
+      "title": "Pembrolizumab in the treatment of metastatic non-small cell lung cancer: a review of current evidence"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:29145737",
+      "title": "Pembrolizumab as first-line therapy for metastatic non-small-cell lung cancer"
+    },
+    {
+      "rank": 6,
+      "source_id": "zenodo:10597720",
+      "title": "Pembrolizumab-induced Takutsubo's, Pneumonitis, and Hypophysitis"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:28338376",
+      "title": "Pembrolizumab for the treatment of non-small cell lung cancer"
+    },
+    {
+      "rank": 8,
+      "source_id": "zenodo:17543600",
+      "title": "Evaluating the Predictive Value of Clinical Factors for Pembrolizumab Efficacy and Safety in Advanced NSCLC with High PD-L1 Expression (TPS ≥ 50%)"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:28168303",
+      "title": "Pembrolizumab as first-line therapy for patients with PD-L1-positive advanced non-small cell lung cancer: a phase 1 trial"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:30207786",
+      "title": "Pembrolizumab for the first-line treatment of non-small cell lung cancer"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "algorithm": "ai_summary_rerank",
+  "results": [
+    {
+      "rank": 1,
+      "source_id": "pubmed:30844611",
+      "title": "Ocrelizumab infusion experience in patients with relapsing and primary progressive multiple sclerosis: Results from the phase 3 randomized OPERA I, OPERA II, and ORATORIO studies"
+    },
+    {
+      "rank": 2,
+      "source_id": "pubmed:28130412",
+      "title": "Update on disease-modifying therapies for multiple sclerosis"
+    },
+    {
+      "rank": 3,
+      "source_id": "pubmed:37236189",
+      "title": "Impact of extended interval dosing of ocrelizumab on immunoglobulin levels in multiple sclerosis"
+    },
+    {
+      "rank": 4,
+      "source_id": "pubmed:35003758",
+      "title": "Infectious risk in multiple sclerosis patients treated with disease-modifying therapies: A three-year observational cohort study"
+    },
+    {
+      "rank": 5,
+      "source_id": "pubmed:33855897",
+      "title": "Switch from sequestering to anti-CD20 depleting treatment: disease activity outcomes during wash-out and in the first 6 months of ocrelizumab therapy"
+    },
+    {
+      "rank": 6,
+      "source_id": "pubmed:29600441",
+      "title": "Efficacy and Safety of the Newer Multiple Sclerosis Drugs Approved Since 2010"
+    },
+    {
+      "rank": 7,
+      "source_id": "pubmed:35636269",
+      "title": "Delayed and recurrent dimethyl fumarate induced-lymphopenia in patients with multiple sclerosis"
+    },
+    {
+      "rank": 8,
+      "source_id": "pubmed:28900067",
+      "title": "[Dimethyl Fumarate in Multiple Sclerosis]"
+    },
+    {
+      "rank": 9,
+      "source_id": "pubmed:33091427",
+      "title": "Dimethyl fumarate induced lymphopenia in multiple sclerosis: A review of the literature"
+    },
+    {
+      "rank": 10,
+      "source_id": "pubmed:37273217",
+      "title": "Comparison Between Dimethyl Fumarate, Fingolimod, and Ocrelizumab After Natalizumab Cessation"
+    }
+  ]
+}

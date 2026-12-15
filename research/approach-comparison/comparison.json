@@ -8,11 +8,540 @@
   ],
   "variants": [
     {
+      "name": "ai_summary_rerank-qwen",
+      "all": {
+        "points": 37,
+        "ndcg_10_fixed": 0.694151,
+        "ndcg_10": 0.73534,
+        "precision_5": 0.794595,
+        "off_target_10": 0.108108,
+        "judged_10": 1
+      },
+      "split": {
+        "dev": {
+          "points": 20,
+          "ndcg_10_fixed": 0.652673,
+          "ndcg_10": 0.684814,
+          "precision_5": 0.74,
+          "off_target_10": 0.11,
+          "judged_10": 1
+        },
+        "holdout": {
+          "points": 17,
+          "ndcg_10_fixed": 0.742948,
+          "ndcg_10": 0.794782,
+          "precision_5": 0.858824,
+          "off_target_10": 0.105882,
+          "judged_10": 1
+        }
+      },
+      "disease_area": {
+        "autoimmune": {
+          "points": 4,
+          "ndcg_10_fixed": 0.665445,
+          "ndcg_10": 0.677184,
+          "precision_5": 0.65,
+          "off_target_10": 0,
+          "judged_10": 1
+        },
+        "cardiology": {
+          "points": 4,
+          "ndcg_10_fixed": 0.848241,
+          "ndcg_10": 0.848241,
+          "precision_5": 0.95,
+          "off_target_10": 0.025,
+          "judged_10": 1
+        },
+        "diabetes_metabolic": {
+          "points": 6,
+          "ndcg_10_fixed": 0.454501,
+          "ndcg_10": 0.566898,
+          "precision_5": 0.5,
+          "off_target_10": 0.316667,
+          "judged_10": 1
+        },
+        "infections": {
+          "points": 4,
+          "ndcg_10_fixed": 0.652903,
+          "ndcg_10": 0.703201,
+          "precision_5": 0.7,
+          "off_target_10": 0.15,
+          "judged_10": 1
+        },
+        "mental_health": {
+          "points": 4,
+          "ndcg_10_fixed": 0.773879,
+          "ndcg_10": 0.78869,
+          "precision_5": 1,
+          "off_target_10": 0.05,
+          "judged_10": 1
+        },
+        "neurology": {
+          "points": 4,
+          "ndcg_10_fixed": 0.659307,
+          "ndcg_10": 0.697536,
+          "precision_5": 0.8,
+          "off_target_10": 0.1,
+          "judged_10": 1
+        },
+        "oncology_other": {
+          "points": 4,
+          "ndcg_10_fixed": 0.800445,
+          "ndcg_10": 0.819959,
+          "precision_5": 0.85,
+          "off_target_10": 0.05,
+          "judged_10": 1
+        },
+        "oncology_prostate": {
+          "points": 4,
+          "ndcg_10_fixed": 0.707412,
+          "ndcg_10": 0.779635,
+          "precision_5": 0.9,
+          "off_target_10": 0.125,
+          "judged_10": 1
+        },
+        "pulmonology": {
+          "points": 3,
+          "ndcg_10_fixed": 0.842016,
+          "ndcg_10": 0.849465,
+          "precision_5": 1,
+          "off_target_10": 0.033333,
+          "judged_10": 1
+        }
+      },
+      "edge_case": {
+        "adverse_event_switch": {
+          "points": 8,
+          "ndcg_10_fixed": 0.609532,
+          "ndcg_10": 0.68543,
+          "precision_5": 0.7,
+          "off_target_10": 0.125,
+          "judged_10": 1
+        },
+        "comorbidity": {
+          "points": 6,
+          "ndcg_10_fixed": 0.698581,
+          "ndcg_10": 0.71159,
+          "precision_5": 0.8,
+          "off_target_10": 0.083333,
+          "judged_10": 1
+        },
+        "cross_disease_drug": {
+          "points": 1,
+          "ndcg_10_fixed": 0.933746,
+          "ndcg_10": 0.933746,
+          "precision_5": 1,
+          "off_target_10": 0.1,
+          "judged_10": 1
+        },
+        "long_history_old_event": {
+          "points": 2,
+          "ndcg_10_fixed": 0.938006,
+          "ndcg_10": 0.938006,
+          "precision_5": 1,
+          "off_target_10": 0,
+          "judged_10": 1
+        },
+        "negation_trap": {
+          "points": 11,
+          "ndcg_10_fixed": 0.795663,
+          "ndcg_10": 0.828902,
+          "precision_5": 0.927273,
+          "off_target_10": 0.054545,
+          "judged_10": 1
+        },
+        "rare_disease": {
+          "points": 2,
+          "ndcg_10_fixed": 0.163331,
+          "ndcg_10": 0.432272,
+          "precision_5": 0.2,
+          "off_target_10": 0.5,
+          "judged_10": 1
+        },
+        "revised_diagnosis": {
+          "points": 2,
+          "ndcg_10_fixed": 0.747895,
+          "ndcg_10": 0.779756,
+          "precision_5": 0.8,
+          "off_target_10": 0,
+          "judged_10": 1
+        },
+        "short_journey": {
+          "points": 1,
+          "ndcg_10_fixed": 0.933746,
+          "ndcg_10": 0.933746,
+          "precision_5": 1,
+          "off_target_10": 0.1,
+          "judged_10": 1
+        },
+        "suspected_unconfirmed": {
+          "points": 2,
+          "ndcg_10_fixed": 0.64366,
+          "ndcg_10": 0.64366,
+          "precision_5": 0.8,
+          "off_target_10": 0.1,
+          "judged_10": 1
+        }
+      },
+      "judge": {
+        "claude-opus-5-5": {
+          "points": 37,
+          "ndcg_10_fixed": 0.738799,
+          "ndcg_10": 0.775908,
+          "precision_5": 0.881081,
+          "off_target_10": 0.062162,
+          "judged_10": 1
+        },
+        "gpt-6.1-sol": {
+          "points": 37,
+          "ndcg_10_fixed": 0.715613,
+          "ndcg_10": 0.742644,
+          "precision_5": 0.8,
+          "off_target_10": 0.113514,
+          "judged_10": 1
+        },
+        "gemini-4-neon": {
+          "points": 37,
+          "ndcg_10_fixed": 0.65112,
+          "ndcg_10": 0.719322,
+          "precision_5": 0.789189,
+          "off_target_10": 0.110811,
+          "judged_10": 1
+        }
+      },
+      "empty": 0,
+      "without_fit": 2,
+      "grades": {
+        "0": 40,
+        "1": 57,
+        "2": 55,
+        "3": 218,
+        "none": 0
+      },
+      "sources": {
+        "podcast": {
+          "results": 2,
+          "mean_grade": 3
+        },
+        "pubmed": {
+          "results": 353,
+          "mean_grade": 2.226629
+        },
+        "zenodo": {
+          "results": 15,
+          "mean_grade": 1.933333
+        }
+      },
+      "flags": {},
+      "alone": {
+        "fitting": 56,
+        "grade_3": 44
+      },
+      "by_point": {
+        "bench-afib-diabetes-kidney-e04": {
+          "point_id": "bench-afib-diabetes-kidney-e04",
+          "ndcg_10": 0.772799,
+          "ndcg_10_fixed": 0.772799,
+          "precision_5": 0.8,
+          "off_target_10": 0.1,
+          "judged_10": 1
+        },
+        "bench-afib-diabetes-kidney-e10": {
+          "point_id": "bench-afib-diabetes-kidney-e10",
+          "ndcg_10": 0.744152,
+          "ndcg_10_fixed": 0.744152,
+          "precision_5": 1,
+          "off_target_10": 0,
+          "judged_10": 1
+        },
+        "bench-anthracycline-cardiomyopathy-e15": {
+          "point_id": "bench-anthracycline-cardiomyopathy-e15",
+          "ndcg_10": 0.876012,
+          "ndcg_10_fixed": 0.876012,
+          "precision_5": 1,
+          "off_target_10": 0,
+          "judged_10": 1
+        },
+        "bench-anthracycline-cardiomyopathy-e18": {
+          "point_id": "bench-anthracycline-cardiomyopathy-e18",
+          "ndcg_10": 1,
+          "ndcg_10_fixed": 1,
+          "precision_5": 1,
+          "off_target_10": 0,
+          "judged_10": 1
+        },
+        "bench-anxiety-disorder-e04": {
+          "point_id": "bench-anxiety-disorder-e04",
+          "ndcg_10": 0.903546,
+          "ndcg_10_fixed": 0.903546,
+          "precision_5": 1,
+          "off_target_10": 0,
+          "judged_10": 1
+        },
+        "bench-anxiety-disorder-e08": {
+          "point_id": "bench-anxiety-disorder-e08",
+          "ndcg_10": 0.798321,
+          "ndcg_10_fixed": 0.739074,
+          "precision_5": 1,
+          "off_target_10": 0,
+          "judged_10": 1
+        },
+        "bench-asthma-biologic-e01": {
+          "point_id": "bench-asthma-biologic-e01",
+          "ndcg_10": 0.933746,
+          "ndcg_10_fixed": 0.933746,
+          "precision_5": 1,
+          "off_target_10": 0.1,
+          "judged_10": 1
+        },
+        "bench-colon-cancer-adjuvant-e08": {
+          "point_id": "bench-colon-cancer-adjuvant-e08",
+          "ndcg_10": 0.856489,
+          "ndcg_10_fixed": 0.856489,
+          "precision_5": 1,
+          "off_target_10": 0,
+          "judged_10": 1
+        },
+        "bench-colon-cancer-adjuvant-e11": {
+          "point_id": "bench-colon-cancer-adjuvant-e11",
+          "ndcg_10": 0.958078,
+          "ndcg_10_fixed": 0.958078,
+          "precision_5": 1,
+          "off_target_10": 0,
+          "judged_10": 1
+        },
+        "bench-depression-recurrent-e05": {
+          "point_id": "bench-depression-recurrent-e05",
+          "ndcg_10": 0.586347,
+          "ndcg_10_fixed": 0.586347,
+          "precision_5": 1,
+          "off_target_10": 0.1,
+          "judged_10": 1
+        },
+        "bench-depression-recurrent-e11": {
+          "point_id": "bench-depression-recurrent-e11",
+          "ndcg_10": 0.866547,
+          "ndcg_10_fixed": 0.866547,
+          "precision_5": 1,
+          "off_target_10": 0.1,
+          "judged_10": 1
+        },
+        "bench-hiv-new-diagnosis-e05": {
+          "point_id": "bench-hiv-new-diagnosis-e05",
+          "ndcg_10": 0.874233,
+          "ndcg_10_fixed": 0.874233,
+          "precision_5": 1,
+          "off_target_10": 0.1,
+          "judged_10": 1
+        },
+        "bench-hiv-new-diagnosis-e09": {
+          "point_id": "bench-hiv-new-diagnosis-e09",
+          "ndcg_10": 0.903536,
+          "ndcg_10_fixed": 0.903536,
+          "precision_5": 1,
+          "off_target_10": 0,
+          "judged_10": 1
+        },
+        "bench-lung-cancer-copd-e07": {
+          "point_id": "bench-lung-cancer-copd-e07",
+          "ndcg_10": 0.779908,
+          "ndcg_10_fixed": 0.779908,
+          "precision_5": 0.8,
+          "off_target_10": 0.1,
+          "judged_10": 1
+        },
+        "bench-lung-cancer-copd-e10": {
+          "point_id": "bench-lung-cancer-copd-e10",
+          "ndcg_10": 0.685362,
+          "ndcg_10_fixed": 0.607306,
+          "precision_5": 0.6,
+          "off_target_10": 0.1,
+          "judged_10": 1
+        },
+        "bench-lupus-nephritis-e07": {
+          "point_id": "bench-lupus-nephritis-e07",
+          "ndcg_10": 0.556951,
+          "ndcg_10_fixed": 0.556951,
+          "precision_5": 0.6,
+          "off_target_10": 0,
+          "judged_10": 1
+        },
+        "bench-lupus-nephritis-e13": {
+          "point_id": "bench-lupus-nephritis-e13",
+          "ndcg_10": 0.632732,
+          "ndcg_10_fixed": 0.585774,
+          "precision_5": 0.6,
+          "off_target_10": 0,
+          "judged_10": 1
+        },
+        "bench-multiple-sclerosis-revised-e06": {
+          "point_id": "bench-multiple-sclerosis-revised-e06",
+          "ndcg_10": 1,
+          "ndcg_10_fixed": 1,
+          "precision_5": 1,
+          "off_target_10": 0,
+          "judged_10": 1
+        },
+        "bench-multiple-sclerosis-revised-e11": {
+          "point_id": "bench-multiple-sclerosis-revised-e11",
+          "ndcg_10": 0.559512,
+          "ndcg_10_fixed": 0.49579,
+          "precision_5": 0.6,
+          "off_target_10": 0,
+          "judged_10": 1
+        },
+        "bench-obesity-fatty-liver-e05": {
+          "point_id": "bench-obesity-fatty-liver-e05",
+          "ndcg_10": 0.571496,
+          "ndcg_10_fixed": 0.571496,
+          "precision_5": 0.8,
+          "off_target_10": 0,
+          "judged_10": 1
+        },
+        "bench-obesity-fatty-liver-e12": {
+          "point_id": "bench-obesity-fatty-liver-e12",
+          "ndcg_10": 0.715824,
+          "ndcg_10_fixed": 0.715824,
+          "precision_5": 0.8,
+          "off_target_10": 0.2,
+          "judged_10": 1
+        },
+        "bench-pneumonia-sepsis-e03": {
+          "point_id": "bench-pneumonia-sepsis-e03",
+          "ndcg_10": 0.756818,
+          "ndcg_10_fixed": 0.756818,
+          "precision_5": 0.8,
+          "off_target_10": 0,
+          "judged_10": 1
+        },
+        "bench-pneumonia-sepsis-e09": {
+          "point_id": "bench-pneumonia-sepsis-e09",
+          "ndcg_10": 0.278218,
+          "ndcg_10_fixed": 0.077027,
+          "precision_5": 0,
+          "off_target_10": 0.5,
+          "judged_10": 1
+        },
+        "bench-prostate-metastatic-hormone-sensitive-e07": {
+          "point_id": "bench-prostate-metastatic-hormone-sensitive-e07",
+          "ndcg_10": 0.804298,
+          "ndcg_10_fixed": 0.804298,
+          "precision_5": 1,
+          "off_target_10": 0,
+          "judged_10": 1
+        },
+        "bench-prostate-metastatic-hormone-sensitive-e09": {
+          "point_id": "bench-prostate-metastatic-hormone-sensitive-e09",
+          "ndcg_10": 0.726081,
+          "ndcg_10_fixed": 0.505767,
+          "precision_5": 0.6,
+          "off_target_10": 0.4,
+          "judged_10": 1
+        },
+        "bench-prostate-surveillance-upgrade-e10": {
+          "point_id": "bench-prostate-surveillance-upgrade-e10",
+          "ndcg_10": 0.664103,
+          "ndcg_10_fixed": 0.664103,
+          "precision_5": 1,
+          "off_target_10": 0.1,
+          "judged_10": 1
+        },
+        "bench-prostate-surveillance-upgrade-e14": {
+          "point_id": "bench-prostate-surveillance-upgrade-e14",
+          "ndcg_10": 0.924058,
+          "ndcg_10_fixed": 0.85548,
+          "precision_5": 1,
+          "off_target_10": 0,
+          "judged_10": 1
+        },
+        "bench-pulmonary-fibrosis-e06": {
+          "point_id": "bench-pulmonary-fibrosis-e06",
+          "ndcg_10": 1,
+          "ndcg_10_fixed": 1,
+          "precision_5": 1,
+          "off_target_10": 0,
+          "judged_10": 1
+        },
+        "bench-pulmonary-fibrosis-e09": {
+          "point_id": "bench-pulmonary-fibrosis-e09",
+          "ndcg_10": 0.614648,
+          "ndcg_10_fixed": 0.592302,
+          "precision_5": 1,
+          "off_target_10": 0,
+          "judged_10": 1
+        },
+        "bench-stroke-carotid-e03": {
+          "point_id": "bench-stroke-carotid-e03",
+          "ndcg_10": 0.786038,
+          "ndcg_10_fixed": 0.786038,
+          "precision_5": 1,
+          "off_target_10": 0.2,
+          "judged_10": 1
+        },
+        "bench-stroke-carotid-e11": {
+          "point_id": "bench-stroke-carotid-e11",
+          "ndcg_10": 0.444592,
+          "ndcg_10_fixed": 0.355402,
+          "precision_5": 0.6,
+          "off_target_10": 0.2,
+          "judged_10": 1
+        },
+        "bench-type-one-diabetes-pump-e04": {
+          "point_id": "bench-type-one-diabetes-pump-e04",
+          "ndcg_10": 0.92702,
+          "ndcg_10_fixed": 0.92702,
+          "precision_5": 0.8,
+          "off_target_10": 0,
+          "judged_10": 1
+        },
+        "bench-type-one-diabetes-pump-e07": {
+          "point_id": "bench-type-one-diabetes-pump-e07",
+          "ndcg_10": 0.322505,
+          "ndcg_10_fixed": 0.186003,
+          "precision_5": 0.2,
+          "off_target_10": 0.7,
+          "judged_10": 1
+        },
+        "bench-ulcerative-colitis-e07": {
+          "point_id": "bench-ulcerative-colitis-e07",
+          "ndcg_10": 0.757185,
+          "ndcg_10_fixed": 0.757185,
+          "precision_5": 0.8,
+          "off_target_10": 0,
+          "judged_10": 1
+        },
+        "bench-ulcerative-colitis-e12": {
+          "point_id": "bench-ulcerative-colitis-e12",
+          "ndcg_10": 0.761868,
+          "ndcg_10_fixed": 0.761868,
+          "precision_5": 0.6,
+          "off_target_10": 0,
+          "judged_10": 1
+        },
+        "bench-wilson-disease-e08": {
+          "point_id": "bench-wilson-disease-e08",
+          "ndcg_10": 0.694194,
+          "ndcg_10_fixed": 0.279499,
+          "precision_5": 0.4,
+          "off_target_10": 0.2,
+          "judged_10": 1
+        },
+        "bench-wilson-disease-e11": {
+          "point_id": "bench-wilson-disease-e11",
+          "ndcg_10": 0.17035,
+          "ndcg_10_fixed": 0.047163,
+          "precision_5": 0,
+          "off_target_10": 0.8,
+          "judged_10": 1
+        }
+      }
+    },
+    {
       "name": "graph_keyword_rerank",
       "all": {
         "points": 37,
         "ndcg_10_fixed": 0.582389,
-        "ndcg_10": 0.631983,
+        "ndcg_10": 0.631599,
         "precision_5": 0.72973,
         "off_target_10": 0.140541,
         "judged_10": 1
@@ -29,7 +558,7 @@
         "holdout": {
           "points": 17,
           "ndcg_10_fixed": 0.582977,
-          "ndcg_10": 0.658156,
+          "ndcg_10": 0.657321,
           "precision_5": 0.694118,
           "off_target_10": 0.152941,
           "judged_10": 1
@@ -47,7 +576,7 @@
         "cardiology": {
           "points": 4,
           "ndcg_10_fixed": 0.451715,
-          "ndcg_10": 0.455263,
+          "ndcg_10": 0.451715,
           "precision_5": 0.4,
           "off_target_10": 0.15,
           "judged_10": 1
@@ -137,7 +666,7 @@
         "long_history_old_event": {
           "points": 2,
           "ndcg_10_fixed": 0.361032,
-          "ndcg_10": 0.368127,
+          "ndcg_10": 0.361032,
           "precision_5": 0.2,
           "off_target_10": 0.2,
           "judged_10": 1
@@ -203,7 +732,7 @@
         "gemini-4-neon": {
           "points": 37,
           "ndcg_10_fixed": 0.524813,
-          "ndcg_10": 0.596739,
+          "ndcg_10": 0.59619,
           "precision_5": 0.702703,
           "off_target_10": 0.148649,
           "judged_10": 1
@@ -238,8 +767,8 @@
       },
       "flags": {},
       "alone": {
-        "fitting": 13,
-        "grade_3": 9
+        "fitting": 11,
+        "grade_3": 7
       },
       "by_point": {
         "bench-afib-diabetes-kidney-e04": {
@@ -260,7 +789,7 @@
         },
         "bench-anthracycline-cardiomyopathy-e15": {
           "point_id": "bench-anthracycline-cardiomyopathy-e15",
-          "ndcg_10": 0.390323,
+          "ndcg_10": 0.376133,
           "ndcg_10_fixed": 0.376133,
           "precision_5": 0.2,
           "off_target_10": 0.1,
@@ -545,7 +1074,7 @@
       "all": {
         "points": 37,
         "ndcg_10_fixed": 0.563008,
-        "ndcg_10": 0.597937,
+        "ndcg_10": 0.597383,
         "precision_5": 0.610811,
         "off_target_10": 0.178378,
         "judged_10": 1
@@ -562,7 +1091,7 @@
         "holdout": {
           "points": 17,
           "ndcg_10_fixed": 0.59031,
-          "ndcg_10": 0.628869,
+          "ndcg_10": 0.627663,
           "precision_5": 0.6,
           "off_target_10": 0.194118,
           "judged_10": 1
@@ -580,7 +1109,7 @@
         "cardiology": {
           "points": 4,
           "ndcg_10_fixed": 0.600813,
-          "ndcg_10": 0.605937,
+          "ndcg_10": 0.600813,
           "precision_5": 0.75,
           "off_target_10": 0.2,
           "judged_10": 1
@@ -670,7 +1199,7 @@
         "long_history_old_event": {
           "points": 2,
           "ndcg_10_fixed": 0.700245,
-          "ndcg_10": 0.710493,
+          "ndcg_10": 0.700245,
           "precision_5": 0.9,
           "off_target_10": 0.2,
           "judged_10": 1
@@ -736,7 +1265,7 @@
         "gemini-4-neon": {
           "points": 37,
           "ndcg_10_fixed": 0.521894,
-          "ndcg_10": 0.574851,
+          "ndcg_10": 0.574102,
           "precision_5": 0.616216,
           "off_target_10": 0.194595,
           "judged_10": 1
@@ -767,8 +1296,8 @@
       },
       "flags": {},
       "alone": {
-        "fitting": 82,
-        "grade_3": 63
+        "fitting": 23,
+        "grade_3": 14
       },
       "by_point": {
         "bench-afib-diabetes-kidney-e04": {
@@ -789,7 +1318,7 @@
         },
         "bench-anthracycline-cardiomyopathy-e15": {
           "point_id": "bench-anthracycline-cardiomyopathy-e15",
-          "ndcg_10": 0.563782,
+          "ndcg_10": 0.543286,
           "ndcg_10_fixed": 0.543286,
           "precision_5": 0.8,
           "off_target_10": 0.2,
@@ -1074,7 +1603,7 @@
       "all": {
         "points": 37,
         "ndcg_10_fixed": 0.469132,
-        "ndcg_10": 0.487443,
+        "ndcg_10": 0.487006,
         "precision_5": 0.535135,
         "off_target_10": 0.294595,
         "judged_10": 1
@@ -1091,7 +1620,7 @@
         "holdout": {
           "points": 17,
           "ndcg_10_fixed": 0.475461,
-          "ndcg_10": 0.49397,
+          "ndcg_10": 0.493019,
           "precision_5": 0.576471,
           "off_target_10": 0.335294,
           "judged_10": 1
@@ -1109,7 +1638,7 @@
         "cardiology": {
           "points": 4,
           "ndcg_10_fixed": 0.630462,
-          "ndcg_10": 0.634504,
+          "ndcg_10": 0.630462,
           "precision_5": 0.6,
           "off_target_10": 0.2,
           "judged_10": 1
@@ -1199,7 +1728,7 @@
         "long_history_old_event": {
           "points": 2,
           "ndcg_10_fixed": 0.63703,
-          "ndcg_10": 0.645115,
+          "ndcg_10": 0.63703,
           "precision_5": 0.7,
           "off_target_10": 0.35,
           "judged_10": 1
@@ -1265,7 +1794,7 @@
         "gemini-4-neon": {
           "points": 37,
           "ndcg_10_fixed": 0.437708,
-          "ndcg_10": 0.472977,
+          "ndcg_10": 0.472327,
           "precision_5": 0.524324,
           "off_target_10": 0.3,
           "judged_10": 1
@@ -1292,8 +1821,8 @@
       },
       "flags": {},
       "alone": {
-        "fitting": 55,
-        "grade_3": 29
+        "fitting": 42,
+        "grade_3": 21
       },
       "by_point": {
         "bench-afib-diabetes-kidney-e04": {
@@ -1314,7 +1843,7 @@
         },
         "bench-anthracycline-cardiomyopathy-e15": {
           "point_id": "bench-anthracycline-cardiomyopathy-e15",
-          "ndcg_10": 0.444805,
+          "ndcg_10": 0.428634,
           "ndcg_10_fixed": 0.428634,
           "precision_5": 0.6,
           "off_target_10": 0.5,
@@ -1599,7 +2128,7 @@
       "all": {
         "points": 37,
         "ndcg_10_fixed": 0.410623,
-        "ndcg_10": 0.450943,
+        "ndcg_10": 0.450674,
         "precision_5": 0.502703,
         "off_target_10": 0.256757,
         "judged_10": 1
@@ -1616,7 +2145,7 @@
         "holdout": {
           "points": 17,
           "ndcg_10_fixed": 0.413224,
-          "ndcg_10": 0.473735,
+          "ndcg_10": 0.473148,
           "precision_5": 0.529412,
           "off_target_10": 0.288235,
           "judged_10": 1
@@ -1634,7 +2163,7 @@
         "cardiology": {
           "points": 4,
           "ndcg_10_fixed": 0.365461,
-          "ndcg_10": 0.367953,
+          "ndcg_10": 0.365461,
           "precision_5": 0.4,
           "off_target_10": 0.325,
           "judged_10": 1
@@ -1724,7 +2253,7 @@
         "long_history_old_event": {
           "points": 2,
           "ndcg_10_fixed": 0.434121,
-          "ndcg_10": 0.439105,
+          "ndcg_10": 0.434121,
           "precision_5": 0.5,
           "off_target_10": 0.45,
           "judged_10": 1
@@ -1790,7 +2319,7 @@
         "gemini-4-neon": {
           "points": 37,
           "ndcg_10_fixed": 0.373927,
-          "ndcg_10": 0.429564,
+          "ndcg_10": 0.429184,
           "precision_5": 0.481081,
           "off_target_10": 0.286486,
           "judged_10": 1
@@ -1839,7 +2368,7 @@
         },
         "bench-anthracycline-cardiomyopathy-e15": {
           "point_id": "bench-anthracycline-cardiomyopathy-e15",
-          "ndcg_10": 0.274184,
+          "ndcg_10": 0.264216,
           "ndcg_10_fixed": 0.264216,
           "precision_5": 0.2,
           "off_target_10": 0.5,
@@ -2124,7 +2653,7 @@
       "all": {
         "points": 37,
         "ndcg_10_fixed": 0.393657,
-        "ndcg_10": 0.426112,
+        "ndcg_10": 0.425598,
         "precision_5": 0.47027,
         "off_target_10": 0.359459,
         "judged_10": 1
@@ -2141,7 +2670,7 @@
         "holdout": {
           "points": 17,
           "ndcg_10_fixed": 0.415164,
-          "ndcg_10": 0.471942,
+          "ndcg_10": 0.470823,
           "precision_5": 0.470588,
           "off_target_10": 0.358824,
           "judged_10": 1
@@ -2159,7 +2688,7 @@
         "cardiology": {
           "points": 4,
           "ndcg_10_fixed": 0.330403,
-          "ndcg_10": 0.33516,
+          "ndcg_10": 0.330403,
           "precision_5": 0.3,
           "off_target_10": 0.35,
           "judged_10": 1
@@ -2249,7 +2778,7 @@
         "long_history_old_event": {
           "points": 2,
           "ndcg_10_fixed": 0.421865,
-          "ndcg_10": 0.431378,
+          "ndcg_10": 0.421865,
           "precision_5": 0.3,
           "off_target_10": 0.4,
           "judged_10": 1
@@ -2315,7 +2844,7 @@
         "gemini-4-neon": {
           "points": 37,
           "ndcg_10_fixed": 0.353079,
-          "ndcg_10": 0.403629,
+          "ndcg_10": 0.402865,
           "precision_5": 0.443243,
           "off_target_10": 0.378378,
           "judged_10": 1
@@ -2372,7 +2901,7 @@
         },
         "bench-anthracycline-cardiomyopathy-e15": {
           "point_id": "bench-anthracycline-cardiomyopathy-e15",
-          "ndcg_10": 0.523371,
+          "ndcg_10": 0.504344,
           "ndcg_10_fixed": 0.504344,
           "precision_5": 0.4,
           "off_target_10": 0.4,
@@ -2657,7 +3186,7 @@
       "all": {
         "points": 37,
         "ndcg_10_fixed": 0.380889,
-        "ndcg_10": 0.411109,
+        "ndcg_10": 0.410595,
         "precision_5": 0.448649,
         "off_target_10": 0.359459,
         "judged_10": 1
@@ -2674,7 +3203,7 @@
         "holdout": {
           "points": 17,
           "ndcg_10_fixed": 0.39355,
-          "ndcg_10": 0.44606,
+          "ndcg_10": 0.444941,
           "precision_5": 0.447059,
           "off_target_10": 0.364706,
           "judged_10": 1
@@ -2692,7 +3221,7 @@
         "cardiology": {
           "points": 4,
           "ndcg_10_fixed": 0.30867,
-          "ndcg_10": 0.313427,
+          "ndcg_10": 0.30867,
           "precision_5": 0.25,
           "off_target_10": 0.35,
           "judged_10": 1
@@ -2782,7 +3311,7 @@
         "long_history_old_event": {
           "points": 2,
           "ndcg_10_fixed": 0.389471,
-          "ndcg_10": 0.398985,
+          "ndcg_10": 0.389471,
           "precision_5": 0.3,
           "off_target_10": 0.4,
           "judged_10": 1
@@ -2848,7 +3377,7 @@
         "gemini-4-neon": {
           "points": 37,
           "ndcg_10_fixed": 0.340287,
-          "ndcg_10": 0.388962,
+          "ndcg_10": 0.388198,
           "precision_5": 0.427027,
           "off_target_10": 0.375676,
           "judged_10": 1
@@ -2879,7 +3408,7 @@
       },
       "flags": {},
       "alone": {
-        "fitting": 3,
+        "fitting": 2,
         "grade_3": 2
       },
       "by_point": {
@@ -2901,7 +3430,7 @@
         },
         "bench-anthracycline-cardiomyopathy-e15": {
           "point_id": "bench-anthracycline-cardiomyopathy-e15",
-          "ndcg_10": 0.523371,
+          "ndcg_10": 0.504344,
           "ndcg_10_fixed": 0.504344,
           "precision_5": 0.4,
           "off_target_10": 0.4,
@@ -3186,7 +3715,7 @@
       "all": {
         "points": 37,
         "ndcg_10_fixed": 0.309127,
-        "ndcg_10": 0.345558,
+        "ndcg_10": 0.345399,
         "precision_5": 0.405405,
         "off_target_10": 0.216216,
         "judged_10": 1
@@ -3203,7 +3732,7 @@
         "holdout": {
           "points": 17,
           "ndcg_10_fixed": 0.257302,
-          "ndcg_10": 0.312782,
+          "ndcg_10": 0.312435,
           "precision_5": 0.364706,
           "off_target_10": 0.241176,
           "judged_10": 1
@@ -3221,7 +3750,7 @@
         "cardiology": {
           "points": 4,
           "ndcg_10_fixed": 0.430781,
-          "ndcg_10": 0.432255,
+          "ndcg_10": 0.430781,
           "precision_5": 0.5,
           "off_target_10": 0.2,
           "judged_10": 1
@@ -3311,7 +3840,7 @@
         "long_history_old_event": {
           "points": 2,
           "ndcg_10_fixed": 0.385516,
-          "ndcg_10": 0.388463,
+          "ndcg_10": 0.385516,
           "precision_5": 0.5,
           "off_target_10": 0.25,
           "judged_10": 1
@@ -3377,7 +3906,7 @@
         "gemini-4-neon": {
           "points": 37,
           "ndcg_10_fixed": 0.27739,
-          "ndcg_10": 0.327453,
+          "ndcg_10": 0.327232,
           "precision_5": 0.367568,
           "off_target_10": 0.25,
           "judged_10": 1
@@ -3400,8 +3929,8 @@
       },
       "flags": {},
       "alone": {
-        "fitting": 24,
-        "grade_3": 9
+        "fitting": 22,
+        "grade_3": 8
       },
       "by_point": {
         "bench-afib-diabetes-kidney-e04": {
@@ -3422,7 +3951,7 @@
         },
         "bench-anthracycline-cardiomyopathy-e15": {
           "point_id": "bench-anthracycline-cardiomyopathy-e15",
-          "ndcg_10": 0.162173,
+          "ndcg_10": 0.156277,
           "ndcg_10_fixed": 0.156277,
           "precision_5": 0.2,
           "off_target_10": 0.4,
@@ -3705,6 +4234,517 @@
   ],
   "pairs": [
     {
+      "a": "ai_summary_rerank-qwen",
+      "b": "graph_keyword_rerank",
+      "ndcg_10_fixed": {
+        "difference": 0.111762,
+        "p": 0.005684,
+        "q": 0.009695,
+        "journeys_higher": 14,
+        "journeys_lower": 5,
+        "split": {
+          "dev": 0.070784,
+          "holdout": 0.159971
+        }
+      },
+      "precision_5": {
+        "difference": 0.064865,
+        "p": 0.277771,
+        "q": 0.370361,
+        "journeys_higher": 9,
+        "journeys_lower": 6,
+        "split": {
+          "dev": -0.02,
+          "holdout": 0.164706
+        }
+      },
+      "off_target_10": {
+        "difference": -0.032432,
+        "p": 0.412872,
+        "q": 0.462417,
+        "journeys_higher": 7,
+        "journeys_lower": 9,
+        "split": {
+          "dev": -0.02,
+          "holdout": -0.047059
+        }
+      },
+      "judge": {
+        "claude-opus-5-5": {
+          "difference": 0.126685,
+          "p": 0.000324,
+          "q": 0.000871,
+          "journeys_higher": 16,
+          "journeys_lower": 3,
+          "split": {
+            "dev": 0.097238,
+            "holdout": 0.161328
+          }
+        },
+        "gpt-6.1-sol": {
+          "difference": 0.11175,
+          "p": 0.006184,
+          "q": 0.010821,
+          "journeys_higher": 15,
+          "journeys_lower": 4,
+          "split": {
+            "dev": 0.091552,
+            "holdout": 0.135512
+          }
+        },
+        "gemini-4-neon": {
+          "difference": 0.126307,
+          "p": 0.001659,
+          "q": 0.003319,
+          "journeys_higher": 15,
+          "journeys_lower": 4,
+          "split": {
+            "dev": 0.096209,
+            "holdout": 0.161717
+          }
+        }
+      },
+      "overlap": 0.20409
+    },
+    {
+      "a": "ai_summary_rerank-qwen",
+      "b": "ai_summary-qwen",
+      "ndcg_10_fixed": {
+        "difference": 0.131143,
+        "p": 0.000145,
+        "q": 0.000338,
+        "journeys_higher": 16,
+        "journeys_lower": 3,
+        "split": {
+          "dev": 0.112872,
+          "holdout": 0.152638
+        }
+      },
+      "precision_5": {
+        "difference": 0.183784,
+        "p": 0.000732,
+        "q": 0.00293,
+        "journeys_higher": 14,
+        "journeys_lower": 1,
+        "split": {
+          "dev": 0.12,
+          "holdout": 0.258824
+        }
+      },
+      "off_target_10": {
+        "difference": -0.07027,
+        "p": 0.000977,
+        "q": 0.003228,
+        "journeys_higher": 0,
+        "journeys_lower": 11,
+        "split": {
+          "dev": -0.055,
+          "holdout": -0.088235
+        }
+      },
+      "judge": {
+        "claude-opus-5-5": {
+          "difference": 0.13145,
+          "p": 0.000057,
+          "q": 0.000229,
+          "journeys_higher": 17,
+          "journeys_lower": 2,
+          "split": {
+            "dev": 0.118787,
+            "holdout": 0.146347
+          }
+        },
+        "gpt-6.1-sol": {
+          "difference": 0.130367,
+          "p": 0.000225,
+          "q": 0.000573,
+          "journeys_higher": 16,
+          "journeys_lower": 3,
+          "split": {
+            "dev": 0.106958,
+            "holdout": 0.157907
+          }
+        },
+        "gemini-4-neon": {
+          "difference": 0.129226,
+          "p": 0.000244,
+          "q": 0.00057,
+          "journeys_higher": 16,
+          "journeys_lower": 3,
+          "split": {
+            "dev": 0.112312,
+            "holdout": 0.149124
+          }
+        }
+      },
+      "overlap": 0.451861
+    },
+    {
+      "a": "ai_summary_rerank-qwen",
+      "b": "ai_summary-bge",
+      "ndcg_10_fixed": {
+        "difference": 0.225018,
+        "p": 0.000004,
+        "q": 0.000053,
+        "journeys_higher": 19,
+        "journeys_lower": 0,
+        "split": {
+          "dev": 0.188919,
+          "holdout": 0.267488
+        }
+      },
+      "precision_5": {
+        "difference": 0.259459,
+        "p": 0.000015,
+        "q": 0.000427,
+        "journeys_higher": 17,
+        "journeys_lower": 0,
+        "split": {
+          "dev": 0.24,
+          "holdout": 0.282353
+        }
+      },
+      "off_target_10": {
+        "difference": -0.186486,
+        "p": 0.000015,
+        "q": 0.000214,
+        "journeys_higher": 0,
+        "journeys_lower": 17,
+        "split": {
+          "dev": -0.15,
+          "holdout": -0.229412
+        }
+      },
+      "judge": {
+        "claude-opus-5-5": {
+          "difference": 0.231689,
+          "p": 0.000004,
+          "q": 0.000036,
+          "journeys_higher": 19,
+          "journeys_lower": 0,
+          "split": {
+            "dev": 0.183414,
+            "holdout": 0.288484
+          }
+        },
+        "gpt-6.1-sol": {
+          "difference": 0.229619,
+          "p": 0.000004,
+          "q": 0.000107,
+          "journeys_higher": 19,
+          "journeys_lower": 0,
+          "split": {
+            "dev": 0.197136,
+            "holdout": 0.267834
+          }
+        },
+        "gemini-4-neon": {
+          "difference": 0.213413,
+          "p": 0.000004,
+          "q": 0.000053,
+          "journeys_higher": 19,
+          "journeys_lower": 0,
+          "split": {
+            "dev": 0.183405,
+            "holdout": 0.248716
+          }
+        }
+      },
+      "overlap": 0.229168
+    },
+    {
+      "a": "ai_summary_rerank-qwen",
+      "b": "graph_keyword",
+      "ndcg_10_fixed": {
+        "difference": 0.283528,
+        "p": 0.000027,
+        "q": 0.000125,
+        "journeys_higher": 17,
+        "journeys_lower": 2,
+        "split": {
+          "dev": 0.244261,
+          "holdout": 0.329724
+        }
+      },
+      "precision_5": {
+        "difference": 0.291892,
+        "p": 0.000206,
+        "q": 0.001154,
+        "journeys_higher": 16,
+        "journeys_lower": 2,
+        "split": {
+          "dev": 0.26,
+          "holdout": 0.329412
+        }
+      },
+      "off_target_10": {
+        "difference": -0.148649,
+        "p": 0.006935,
+        "q": 0.014937,
+        "journeys_higher": 4,
+        "journeys_lower": 14,
+        "split": {
+          "dev": -0.12,
+          "holdout": -0.182353
+        }
+      },
+      "judge": {
+        "claude-opus-5-5": {
+          "difference": 0.293043,
+          "p": 0.000015,
+          "q": 0.000071,
+          "journeys_higher": 18,
+          "journeys_lower": 1,
+          "split": {
+            "dev": 0.264258,
+            "holdout": 0.326908
+          }
+        },
+        "gpt-6.1-sol": {
+          "difference": 0.274694,
+          "p": 0.000069,
+          "q": 0.00032,
+          "journeys_higher": 16,
+          "journeys_lower": 3,
+          "split": {
+            "dev": 0.250336,
+            "holdout": 0.30335
+          }
+        },
+        "gemini-4-neon": {
+          "difference": 0.277193,
+          "p": 0.000027,
+          "q": 0.000125,
+          "journeys_higher": 17,
+          "journeys_lower": 2,
+          "split": {
+            "dev": 0.250321,
+            "holdout": 0.308808
+          }
+        }
+      },
+      "overlap": 0.099267
+    },
+    {
+      "a": "ai_summary_rerank-qwen",
+      "b": "keyword-proximity",
+      "ndcg_10_fixed": {
+        "difference": 0.300494,
+        "p": 0.000008,
+        "q": 0.000053,
+        "journeys_higher": 18,
+        "journeys_lower": 1,
+        "split": {
+          "dev": 0.277297,
+          "holdout": 0.327784
+        }
+      },
+      "precision_5": {
+        "difference": 0.324324,
+        "p": 0.000069,
+        "q": 0.000587,
+        "journeys_higher": 16,
+        "journeys_lower": 2,
+        "split": {
+          "dev": 0.27,
+          "holdout": 0.388235
+        }
+      },
+      "off_target_10": {
+        "difference": -0.251351,
+        "p": 0.000084,
+        "q": 0.00047,
+        "journeys_higher": 2,
+        "journeys_lower": 17,
+        "split": {
+          "dev": -0.25,
+          "holdout": -0.252941
+        }
+      },
+      "judge": {
+        "claude-opus-5-5": {
+          "difference": 0.317296,
+          "p": 0.000008,
+          "q": 0.000043,
+          "journeys_higher": 18,
+          "journeys_lower": 1,
+          "split": {
+            "dev": 0.318623,
+            "holdout": 0.315734
+          }
+        },
+        "gpt-6.1-sol": {
+          "difference": 0.299972,
+          "p": 0.000015,
+          "q": 0.000107,
+          "journeys_higher": 17,
+          "journeys_lower": 2,
+          "split": {
+            "dev": 0.282942,
+            "holdout": 0.320007
+          }
+        },
+        "gemini-4-neon": {
+          "difference": 0.298041,
+          "p": 0.000008,
+          "q": 0.000053,
+          "journeys_higher": 18,
+          "journeys_lower": 1,
+          "split": {
+            "dev": 0.286204,
+            "holdout": 0.311967
+          }
+        }
+      },
+      "overlap": 0.117482
+    },
+    {
+      "a": "ai_summary_rerank-qwen",
+      "b": "keyword",
+      "ndcg_10_fixed": {
+        "difference": 0.313262,
+        "p": 0.000004,
+        "q": 0.000053,
+        "journeys_higher": 19,
+        "journeys_lower": 0,
+        "split": {
+          "dev": 0.282545,
+          "holdout": 0.349398
+        }
+      },
+      "precision_5": {
+        "difference": 0.345946,
+        "p": 0.000084,
+        "q": 0.000587,
+        "journeys_higher": 16,
+        "journeys_lower": 2,
+        "split": {
+          "dev": 0.29,
+          "holdout": 0.411765
+        }
+      },
+      "off_target_10": {
+        "difference": -0.251351,
+        "p": 0.000057,
+        "q": 0.000401,
+        "journeys_higher": 2,
+        "journeys_lower": 17,
+        "split": {
+          "dev": -0.245,
+          "holdout": -0.258824
+        }
+      },
+      "judge": {
+        "claude-opus-5-5": {
+          "difference": 0.326258,
+          "p": 0.000004,
+          "q": 0.000036,
+          "journeys_higher": 19,
+          "journeys_lower": 0,
+          "split": {
+            "dev": 0.320755,
+            "holdout": 0.332732
+          }
+        },
+        "gpt-6.1-sol": {
+          "difference": 0.310238,
+          "p": 0.000011,
+          "q": 0.000107,
+          "journeys_higher": 18,
+          "journeys_lower": 1,
+          "split": {
+            "dev": 0.285019,
+            "holdout": 0.339906
+          }
+        },
+        "gemini-4-neon": {
+          "difference": 0.310833,
+          "p": 0.000004,
+          "q": 0.000053,
+          "journeys_higher": 19,
+          "journeys_lower": 0,
+          "split": {
+            "dev": 0.289166,
+            "holdout": 0.336324
+          }
+        }
+      },
+      "overlap": 0.117482
+    },
+    {
+      "a": "ai_summary_rerank-qwen",
+      "b": "graph",
+      "ndcg_10_fixed": {
+        "difference": 0.385024,
+        "p": 0.000011,
+        "q": 0.000064,
+        "journeys_higher": 18,
+        "journeys_lower": 1,
+        "split": {
+          "dev": 0.299495,
+          "holdout": 0.485646
+        }
+      },
+      "precision_5": {
+        "difference": 0.389189,
+        "p": 0.000076,
+        "q": 0.000587,
+        "journeys_higher": 16,
+        "journeys_lower": 1,
+        "split": {
+          "dev": 0.3,
+          "holdout": 0.494118
+        }
+      },
+      "off_target_10": {
+        "difference": -0.108108,
+        "p": 0.064823,
+        "q": 0.100836,
+        "journeys_higher": 6,
+        "journeys_lower": 13,
+        "split": {
+          "dev": -0.085,
+          "holdout": -0.135294
+        }
+      },
+      "judge": {
+        "claude-opus-5-5": {
+          "difference": 0.406933,
+          "p": 0.000004,
+          "q": 0.000036,
+          "journeys_higher": 19,
+          "journeys_lower": 0,
+          "split": {
+            "dev": 0.332545,
+            "holdout": 0.494449
+          }
+        },
+        "gpt-6.1-sol": {
+          "difference": 0.36537,
+          "p": 0.000015,
+          "q": 0.000107,
+          "journeys_higher": 17,
+          "journeys_lower": 2,
+          "split": {
+            "dev": 0.284105,
+            "holdout": 0.460976
+          }
+        },
+        "gemini-4-neon": {
+          "difference": 0.37373,
+          "p": 0.000011,
+          "q": 0.000064,
+          "journeys_higher": 18,
+          "journeys_lower": 1,
+          "split": {
+            "dev": 0.301492,
+            "holdout": 0.458715
+          }
+        }
+      },
+      "overlap": 0.064705
+    },
+    {
       "a": "graph_keyword_rerank",
       "b": "ai_summary-qwen",
       "ndcg_10_fixed": {
@@ -3721,7 +4761,7 @@
       "precision_5": {
         "difference": 0.118919,
         "p": 0.162415,
-        "q": 0.262362,
+        "q": 0.239348,
         "journeys_higher": 13,
         "journeys_lower": 3,
         "split": {
@@ -3783,7 +4823,7 @@
       "ndcg_10_fixed": {
         "difference": 0.113256,
         "p": 0.036331,
-        "q": 0.058689,
+        "q": 0.050864,
         "journeys_higher": 15,
         "journeys_lower": 4,
         "split": {
@@ -3794,7 +4834,7 @@
       "precision_5": {
         "difference": 0.194595,
         "p": 0.010536,
-        "q": 0.044252,
+        "q": 0.026819,
         "journeys_higher": 15,
         "journeys_lower": 3,
         "split": {
@@ -3805,7 +4845,7 @@
       "off_target_10": {
         "difference": -0.154054,
         "p": 0.001373,
-        "q": 0.00412,
+        "q": 0.003496,
         "journeys_higher": 2,
         "journeys_lower": 15,
         "split": {
@@ -3817,7 +4857,7 @@
         "claude-opus-5-5": {
           "difference": 0.105005,
           "p": 0.022015,
-          "q": 0.035562,
+          "q": 0.03082,
           "journeys_higher": 15,
           "journeys_lower": 4,
           "split": {
@@ -3828,7 +4868,7 @@
         "gpt-6.1-sol": {
           "difference": 0.117869,
           "p": 0.014488,
-          "q": 0.030425,
+          "q": 0.023863,
           "journeys_higher": 14,
           "journeys_lower": 5,
           "split": {
@@ -3839,7 +4879,7 @@
         "gemini-4-neon": {
           "difference": 0.087105,
           "p": 0.075474,
-          "q": 0.105663,
+          "q": 0.096058,
           "journeys_higher": 14,
           "journeys_lower": 5,
           "split": {
@@ -3856,7 +4896,7 @@
       "ndcg_10_fixed": {
         "difference": 0.171766,
         "p": 0.000137,
-        "q": 0.000481,
+        "q": 0.000338,
         "journeys_higher": 15,
         "journeys_lower": 4,
         "split": {
@@ -3867,7 +4907,7 @@
       "precision_5": {
         "difference": 0.227027,
         "p": 0.004044,
-        "q": 0.021229,
+        "q": 0.011322,
         "journeys_higher": 13,
         "journeys_lower": 4,
         "split": {
@@ -3878,7 +4918,7 @@
       "off_target_10": {
         "difference": -0.116216,
         "p": 0.001038,
-        "q": 0.00412,
+        "q": 0.003228,
         "journeys_higher": 1,
         "journeys_lower": 15,
         "split": {
@@ -3890,7 +4930,7 @@
         "claude-opus-5-5": {
           "difference": 0.166358,
           "p": 0.000404,
-          "q": 0.001415,
+          "q": 0.000871,
           "journeys_higher": 15,
           "journeys_lower": 4,
           "split": {
@@ -3901,7 +4941,7 @@
         "gpt-6.1-sol": {
           "difference": 0.162944,
           "p": 0.000111,
-          "q": 0.000581,
+          "q": 0.000344,
           "journeys_higher": 16,
           "journeys_lower": 3,
           "split": {
@@ -3912,7 +4952,7 @@
         "gemini-4-neon": {
           "difference": 0.150886,
           "p": 0.000095,
-          "q": 0.000545,
+          "q": 0.000334,
           "journeys_higher": 16,
           "journeys_lower": 3,
           "split": {
@@ -3929,7 +4969,7 @@
       "ndcg_10_fixed": {
         "difference": 0.188732,
         "p": 0.000065,
-        "q": 0.000288,
+        "q": 0.000192,
         "journeys_higher": 16,
         "journeys_lower": 3,
         "split": {
@@ -3940,7 +4980,7 @@
       "precision_5": {
         "difference": 0.259459,
         "p": 0.002354,
-        "q": 0.016476,
+        "q": 0.007323,
         "journeys_higher": 14,
         "journeys_lower": 5,
         "split": {
@@ -3951,7 +4991,7 @@
       "off_target_10": {
         "difference": -0.218919,
         "p": 0.000031,
-        "q": 0.00032,
+        "q": 0.000285,
         "journeys_higher": 1,
         "journeys_lower": 17,
         "split": {
@@ -3963,7 +5003,7 @@
         "claude-opus-5-5": {
           "difference": 0.190611,
           "p": 0.000546,
-          "q": 0.001637,
+          "q": 0.001091,
           "journeys_higher": 16,
           "journeys_lower": 3,
           "split": {
@@ -3974,7 +5014,7 @@
         "gpt-6.1-sol": {
           "difference": 0.188222,
           "p": 0.000095,
-          "q": 0.000581,
+          "q": 0.000334,
           "journeys_higher": 16,
           "journeys_lower": 3,
           "split": {
@@ -3985,7 +5025,7 @@
         "gemini-4-neon": {
           "difference": 0.171734,
           "p": 0.00013,
-          "q": 0.000545,
+          "q": 0.000363,
           "journeys_higher": 16,
           "journeys_lower": 3,
           "split": {
@@ -4002,7 +5042,7 @@
       "ndcg_10_fixed": {
         "difference": 0.2015,
         "p": 0.000038,
-        "q": 0.000288,
+        "q": 0.000153,
         "journeys_higher": 16,
         "journeys_lower": 3,
         "split": {
@@ -4013,7 +5053,7 @@
       "precision_5": {
         "difference": 0.281081,
         "p": 0.001976,
-        "q": 0.016476,
+        "q": 0.006916,
         "journeys_higher": 14,
         "journeys_lower": 5,
         "split": {
@@ -4024,7 +5064,7 @@
       "off_target_10": {
         "difference": -0.218919,
         "p": 0.000015,
-        "q": 0.00032,
+        "q": 0.000214,
         "journeys_higher": 0,
         "journeys_lower": 17,
         "split": {
@@ -4036,7 +5076,7 @@
         "claude-opus-5-5": {
           "difference": 0.199573,
           "p": 0.000378,
-          "q": 0.001415,
+          "q": 0.000871,
           "journeys_higher": 16,
           "journeys_lower": 3,
           "split": {
@@ -4047,7 +5087,7 @@
         "gpt-6.1-sol": {
           "difference": 0.198488,
           "p": 0.00008,
-          "q": 0.000581,
+          "q": 0.00032,
           "journeys_higher": 17,
           "journeys_lower": 2,
           "split": {
@@ -4058,7 +5098,7 @@
         "gemini-4-neon": {
           "difference": 0.184526,
           "p": 0.000061,
-          "q": 0.000545,
+          "q": 0.000244,
           "journeys_higher": 16,
           "journeys_lower": 3,
           "split": {
@@ -4075,7 +5115,7 @@
       "ndcg_10_fixed": {
         "difference": 0.273262,
         "p": 0.000008,
-        "q": 0.00016,
+        "q": 0.000053,
         "journeys_higher": 18,
         "journeys_lower": 1,
         "split": {
@@ -4086,7 +5126,7 @@
       "precision_5": {
         "difference": 0.324324,
         "p": 0.00029,
-        "q": 0.006088,
+        "q": 0.001353,
         "journeys_higher": 16,
         "journeys_lower": 1,
         "split": {
@@ -4097,7 +5137,7 @@
       "off_target_10": {
         "difference": -0.075676,
         "p": 0.054382,
-        "q": 0.095169,
+        "q": 0.089571,
         "journeys_higher": 5,
         "journeys_lower": 11,
         "split": {
@@ -4109,7 +5149,7 @@
         "claude-opus-5-5": {
           "difference": 0.280248,
           "p": 0.000008,
-          "q": 0.00016,
+          "q": 0.000043,
           "journeys_higher": 18,
           "journeys_lower": 1,
           "split": {
@@ -4120,7 +5160,7 @@
         "gpt-6.1-sol": {
           "difference": 0.25362,
           "p": 0.000023,
-          "q": 0.000481,
+          "q": 0.000128,
           "journeys_higher": 17,
           "journeys_lower": 2,
           "split": {
@@ -4131,7 +5171,7 @@
         "gemini-4-neon": {
           "difference": 0.247423,
           "p": 0.000008,
-          "q": 0.00016,
+          "q": 0.000053,
           "journeys_higher": 18,
           "journeys_lower": 1,
           "split": {
@@ -4148,7 +5188,7 @@
       "ndcg_10_fixed": {
         "difference": 0.093876,
         "p": 0.002861,
-        "q": 0.006676,
+        "q": 0.005341,
         "journeys_higher": 15,
         "journeys_lower": 4,
         "split": {
@@ -4159,7 +5199,7 @@
       "precision_5": {
         "difference": 0.075676,
         "p": 0.086426,
-        "q": 0.20166,
+        "q": 0.161328,
         "journeys_higher": 10,
         "journeys_lower": 5,
         "split": {
@@ -4170,7 +5210,7 @@
       "off_target_10": {
         "difference": -0.116216,
         "p": 0.001221,
-        "q": 0.00412,
+        "q": 0.003418,
         "journeys_higher": 2,
         "journeys_lower": 14,
         "split": {
@@ -4182,7 +5222,7 @@
         "claude-opus-5-5": {
           "difference": 0.10024,
           "p": 0.001251,
-          "q": 0.003284,
+          "q": 0.002336,
           "journeys_higher": 15,
           "journeys_lower": 4,
           "split": {
@@ -4193,7 +5233,7 @@
         "gpt-6.1-sol": {
           "difference": 0.099252,
           "p": 0.00148,
-          "q": 0.00444,
+          "q": 0.003188,
           "journeys_higher": 16,
           "journeys_lower": 3,
           "split": {
@@ -4204,7 +5244,7 @@
         "gemini-4-neon": {
           "difference": 0.084187,
           "p": 0.009094,
-          "q": 0.019098,
+          "q": 0.014979,
           "journeys_higher": 15,
           "journeys_lower": 4,
           "split": {
@@ -4221,7 +5261,7 @@
       "ndcg_10_fixed": {
         "difference": 0.152385,
         "p": 0.00193,
-        "q": 0.005067,
+        "q": 0.00386,
         "journeys_higher": 15,
         "journeys_lower": 4,
         "split": {
@@ -4232,7 +5272,7 @@
       "precision_5": {
         "difference": 0.108108,
         "p": 0.106476,
-        "q": 0.212652,
+        "q": 0.183464,
         "journeys_higher": 13,
         "journeys_lower": 4,
         "split": {
@@ -4243,7 +5283,7 @@
       "off_target_10": {
         "difference": -0.078378,
         "p": 0.127274,
-        "q": 0.205596,
+        "q": 0.187561,
         "journeys_higher": 5,
         "journeys_lower": 12,
         "split": {
@@ -4255,7 +5295,7 @@
         "claude-opus-5-5": {
           "difference": 0.161594,
           "p": 0.001541,
-          "q": 0.003596,
+          "q": 0.002697,
           "journeys_higher": 16,
           "journeys_lower": 3,
           "split": {
@@ -4266,7 +5306,7 @@
         "gpt-6.1-sol": {
           "difference": 0.144327,
           "p": 0.005817,
-          "q": 0.013574,
+          "q": 0.010821,
           "journeys_higher": 16,
           "journeys_lower": 3,
           "split": {
@@ -4277,7 +5317,7 @@
         "gemini-4-neon": {
           "difference": 0.147968,
           "p": 0.00272,
-          "q": 0.00714,
+          "q": 0.005077,
           "journeys_higher": 15,
           "journeys_lower": 4,
           "split": {
@@ -4294,7 +5334,7 @@
       "ndcg_10_fixed": {
         "difference": 0.169351,
         "p": 0.000069,
-        "q": 0.000288,
+        "q": 0.000192,
         "journeys_higher": 16,
         "journeys_lower": 3,
         "split": {
@@ -4305,7 +5345,7 @@
       "precision_5": {
         "difference": 0.140541,
         "p": 0.034882,
-        "q": 0.091564,
+        "q": 0.069763,
         "journeys_higher": 12,
         "journeys_lower": 4,
         "split": {
@@ -4316,7 +5356,7 @@
       "off_target_10": {
         "difference": -0.181081,
         "p": 0.000267,
-        "q": 0.001402,
+        "q": 0.001068,
         "journeys_higher": 2,
         "journeys_lower": 16,
         "split": {
@@ -4328,7 +5368,7 @@
         "claude-opus-5-5": {
           "difference": 0.185846,
           "p": 0.000153,
-          "q": 0.001068,
+          "q": 0.000475,
           "journeys_higher": 17,
           "journeys_lower": 2,
           "split": {
@@ -4339,7 +5379,7 @@
         "gpt-6.1-sol": {
           "difference": 0.169605,
           "p": 0.000351,
-          "q": 0.001228,
+          "q": 0.000819,
           "journeys_higher": 14,
           "journeys_lower": 5,
           "split": {
@@ -4350,7 +5390,7 @@
         "gemini-4-neon": {
           "difference": 0.168815,
           "p": 0.000214,
-          "q": 0.000748,
+          "q": 0.000544,
           "journeys_higher": 16,
           "journeys_lower": 3,
           "split": {
@@ -4367,7 +5407,7 @@
       "ndcg_10_fixed": {
         "difference": 0.182119,
         "p": 0.00005,
-        "q": 0.000288,
+        "q": 0.000174,
         "journeys_higher": 17,
         "journeys_lower": 2,
         "split": {
@@ -4378,7 +5418,7 @@
       "precision_5": {
         "difference": 0.162162,
         "p": 0.018555,
-        "q": 0.064941,
+        "q": 0.043294,
         "journeys_higher": 12,
         "journeys_lower": 4,
         "split": {
@@ -4389,7 +5429,7 @@
       "off_target_10": {
         "difference": -0.181081,
         "p": 0.000175,
-        "q": 0.001228,
+        "q": 0.000819,
         "journeys_higher": 2,
         "journeys_lower": 16,
         "split": {
@@ -4401,7 +5441,7 @@
         "claude-opus-5-5": {
           "difference": 0.194808,
           "p": 0.000099,
-          "q": 0.001041,
+          "q": 0.000347,
           "journeys_higher": 17,
           "journeys_lower": 2,
           "split": {
@@ -4412,7 +5452,7 @@
         "gpt-6.1-sol": {
           "difference": 0.179871,
           "p": 0.000183,
-          "q": 0.000769,
+          "q": 0.000513,
           "journeys_higher": 16,
           "journeys_lower": 3,
           "split": {
@@ -4423,7 +5463,7 @@
         "gemini-4-neon": {
           "difference": 0.181608,
           "p": 0.000111,
-          "q": 0.000545,
+          "q": 0.000344,
           "journeys_higher": 16,
           "journeys_lower": 3,
           "split": {
@@ -4440,7 +5480,7 @@
       "ndcg_10_fixed": {
         "difference": 0.253881,
         "p": 0.000462,
-        "q": 0.001385,
+        "q": 0.000994,
         "journeys_higher": 16,
         "journeys_lower": 3,
         "split": {
@@ -4451,7 +5491,7 @@
       "precision_5": {
         "difference": 0.205405,
         "p": 0.022171,
-        "q": 0.066513,
+        "q": 0.047753,
         "journeys_higher": 13,
         "journeys_lower": 4,
         "split": {
@@ -4462,7 +5502,7 @@
       "off_target_10": {
         "difference": -0.037838,
         "p": 0.650169,
-        "q": 0.682678,
+        "q": 0.67425,
         "journeys_higher": 9,
         "journeys_lower": 10,
         "split": {
@@ -4474,7 +5514,7 @@
         "claude-opus-5-5": {
           "difference": 0.275484,
           "p": 0.000362,
-          "q": 0.001415,
+          "q": 0.000871,
           "journeys_higher": 15,
           "journeys_lower": 4,
           "split": {
@@ -4485,7 +5525,7 @@
         "gpt-6.1-sol": {
           "difference": 0.235003,
           "p": 0.001873,
-          "q": 0.004917,
+          "q": 0.003746,
           "journeys_higher": 15,
           "journeys_lower": 4,
           "split": {
@@ -4496,7 +5536,7 @@
         "gemini-4-neon": {
           "difference": 0.244504,
           "p": 0.000622,
-          "q": 0.001865,
+          "q": 0.001339,
           "journeys_higher": 15,
           "journeys_lower": 4,
           "split": {
@@ -4513,7 +5553,7 @@
       "ndcg_10_fixed": {
         "difference": 0.058509,
         "p": 0.133896,
-        "q": 0.175738,
+        "q": 0.163004,
         "journeys_higher": 12,
         "journeys_lower": 7,
         "split": {
@@ -4535,7 +5575,7 @@
       "off_target_10": {
         "difference": 0.037838,
         "p": 0.464386,
-        "q": 0.513269,
+        "q": 0.500108,
         "journeys_higher": 9,
         "journeys_lower": 7,
         "split": {
@@ -4547,7 +5587,7 @@
         "claude-opus-5-5": {
           "difference": 0.061354,
           "p": 0.076138,
-          "q": 0.106593,
+          "q": 0.096902,
           "journeys_higher": 12,
           "journeys_lower": 7,
           "split": {
@@ -4558,7 +5598,7 @@
         "gpt-6.1-sol": {
           "difference": 0.045075,
           "p": 0.280483,
-          "q": 0.368134,
+          "q": 0.341458,
           "journeys_higher": 13,
           "journeys_lower": 6,
           "split": {
@@ -4569,7 +5609,7 @@
         "gemini-4-neon": {
           "difference": 0.063781,
           "p": 0.100193,
-          "q": 0.131503,
+          "q": 0.121974,
           "journeys_higher": 13,
           "journeys_lower": 6,
           "split": {
@@ -4586,7 +5626,7 @@
       "ndcg_10_fixed": {
         "difference": 0.075475,
         "p": 0.053753,
-        "q": 0.075254,
+        "q": 0.068413,
         "journeys_higher": 14,
         "journeys_lower": 5,
         "split": {
@@ -4597,7 +5637,7 @@
       "precision_5": {
         "difference": 0.064865,
         "p": 0.308136,
-        "q": 0.43139,
+        "q": 0.392173,
         "journeys_higher": 11,
         "journeys_lower": 5,
         "split": {
@@ -4608,7 +5648,7 @@
       "off_target_10": {
         "difference": -0.064865,
         "p": 0.252945,
-        "q": 0.312461,
+        "q": 0.307933,
         "journeys_higher": 6,
         "journeys_lower": 11,
         "split": {
@@ -4620,7 +5660,7 @@
         "claude-opus-5-5": {
           "difference": 0.085606,
           "p": 0.035408,
-          "q": 0.053112,
+          "q": 0.047211,
           "journeys_higher": 12,
           "journeys_lower": 7,
           "split": {
@@ -4631,7 +5671,7 @@
         "gpt-6.1-sol": {
           "difference": 0.070353,
           "p": 0.076622,
-          "q": 0.114933,
+          "q": 0.102163,
           "journeys_higher": 12,
           "journeys_lower": 7,
           "split": {
@@ -4642,7 +5682,7 @@
         "gemini-4-neon": {
           "difference": 0.084628,
           "p": 0.03392,
-          "q": 0.054794,
+          "q": 0.047488,
           "journeys_higher": 14,
           "journeys_lower": 5,
           "split": {
@@ -4659,7 +5699,7 @@
       "ndcg_10_fixed": {
         "difference": 0.088243,
         "p": 0.028942,
-        "q": 0.050649,
+        "q": 0.042652,
         "journeys_higher": 12,
         "journeys_lower": 7,
         "split": {
@@ -4670,7 +5710,7 @@
       "precision_5": {
         "difference": 0.086486,
         "p": 0.182205,
-        "q": 0.273308,
+        "q": 0.255087,
         "journeys_higher": 12,
         "journeys_lower": 5,
         "split": {
@@ -4681,7 +5721,7 @@
       "off_target_10": {
         "difference": -0.064865,
         "p": 0.24292,
-        "q": 0.312461,
+        "q": 0.307933,
         "journeys_higher": 7,
         "journeys_lower": 10,
         "split": {
@@ -4693,7 +5733,7 @@
         "claude-opus-5-5": {
           "difference": 0.094568,
           "p": 0.0182,
-          "q": 0.03185,
+          "q": 0.026821,
           "journeys_higher": 14,
           "journeys_lower": 5,
           "split": {
@@ -4704,7 +5744,7 @@
         "gpt-6.1-sol": {
           "difference": 0.080619,
           "p": 0.046467,
-          "q": 0.075062,
+          "q": 0.065054,
           "journeys_higher": 12,
           "journeys_lower": 7,
           "split": {
@@ -4715,7 +5755,7 @@
         "gemini-4-neon": {
           "difference": 0.097421,
           "p": 0.016586,
-          "q": 0.029026,
+          "q": 0.024443,
           "journeys_higher": 14,
           "journeys_lower": 5,
           "split": {
@@ -4732,7 +5772,7 @@
       "ndcg_10_fixed": {
         "difference": 0.160006,
         "p": 0.005886,
-        "q": 0.012361,
+        "q": 0.009695,
         "journeys_higher": 13,
         "journeys_lower": 6,
         "split": {
@@ -4743,7 +5783,7 @@
       "precision_5": {
         "difference": 0.12973,
         "p": 0.126175,
-        "q": 0.220806,
+        "q": 0.196272,
         "journeys_higher": 11,
         "journeys_lower": 6,
         "split": {
@@ -4754,7 +5794,7 @@
       "off_target_10": {
         "difference": 0.078378,
         "p": 0.243652,
-        "q": 0.312461,
+        "q": 0.307933,
         "journeys_higher": 12,
         "journeys_lower": 6,
         "split": {
@@ -4766,7 +5806,7 @@
         "claude-opus-5-5": {
           "difference": 0.175244,
           "p": 0.003319,
-          "q": 0.006336,
+          "q": 0.005163,
           "journeys_higher": 14,
           "journeys_lower": 5,
           "split": {
@@ -4777,7 +5817,7 @@
         "gpt-6.1-sol": {
           "difference": 0.135751,
           "p": 0.033539,
-          "q": 0.064029,
+          "q": 0.052171,
           "journeys_higher": 13,
           "journeys_lower": 6,
           "split": {
@@ -4788,7 +5828,7 @@
         "gemini-4-neon": {
           "difference": 0.160317,
           "p": 0.004581,
-          "q": 0.01069,
+          "q": 0.008018,
           "journeys_higher": 13,
           "journeys_lower": 6,
           "split": {
@@ -4805,7 +5845,7 @@
       "ndcg_10_fixed": {
         "difference": 0.016966,
         "p": 0.608948,
-        "q": 0.639395,
+        "q": 0.631501,
         "journeys_higher": 11,
         "journeys_lower": 8,
         "split": {
@@ -4816,7 +5856,7 @@
       "precision_5": {
         "difference": 0.032432,
         "p": 0.549805,
-        "q": 0.577295,
+        "q": 0.570168,
         "journeys_higher": 8,
         "journeys_lower": 7,
         "split": {
@@ -4827,7 +5867,7 @@
       "off_target_10": {
         "difference": -0.102703,
         "p": 0.011047,
-        "q": 0.025777,
+        "q": 0.022095,
         "journeys_higher": 2,
         "journeys_lower": 13,
         "split": {
@@ -4839,7 +5879,7 @@
         "claude-opus-5-5": {
           "difference": 0.024253,
           "p": 0.477833,
-          "q": 0.501724,
+          "q": 0.49553,
           "journeys_higher": 8,
           "journeys_lower": 11,
           "split": {
@@ -4850,7 +5890,7 @@
         "gpt-6.1-sol": {
           "difference": 0.025278,
           "p": 0.498741,
-          "q": 0.523678,
+          "q": 0.517213,
           "journeys_higher": 11,
           "journeys_lower": 8,
           "split": {
@@ -4861,7 +5901,7 @@
         "gemini-4-neon": {
           "difference": 0.020848,
           "p": 0.504753,
-          "q": 0.529991,
+          "q": 0.523448,
           "journeys_higher": 10,
           "journeys_lower": 8,
           "split": {
@@ -4878,7 +5918,7 @@
       "ndcg_10_fixed": {
         "difference": 0.029734,
         "p": 0.376663,
-        "q": 0.416312,
+        "q": 0.405637,
         "journeys_higher": 11,
         "journeys_lower": 6,
         "split": {
@@ -4889,7 +5929,7 @@
       "precision_5": {
         "difference": 0.054054,
         "p": 0.383057,
-        "q": 0.452463,
+        "q": 0.434364,
         "journeys_higher": 9,
         "journeys_lower": 5,
         "split": {
@@ -4900,7 +5940,7 @@
       "off_target_10": {
         "difference": -0.102703,
         "p": 0.006531,
-        "q": 0.017143,
+        "q": 0.014937,
         "journeys_higher": 2,
         "journeys_lower": 13,
         "split": {
@@ -4912,7 +5952,7 @@
         "claude-opus-5-5": {
           "difference": 0.033215,
           "p": 0.323837,
-          "q": 0.357925,
+          "q": 0.348748,
           "journeys_higher": 9,
           "journeys_lower": 8,
           "split": {
@@ -4923,7 +5963,7 @@
         "gpt-6.1-sol": {
           "difference": 0.035544,
           "p": 0.358047,
-          "q": 0.410439,
+          "q": 0.399915,
           "journeys_higher": 11,
           "journeys_lower": 6,
           "split": {
@@ -4934,7 +5974,7 @@
         "gemini-4-neon": {
           "difference": 0.03364,
           "p": 0.286011,
-          "q": 0.316117,
+          "q": 0.308012,
           "journeys_higher": 12,
           "journeys_lower": 5,
           "split": {
@@ -4951,7 +5991,7 @@
       "ndcg_10_fixed": {
         "difference": 0.101496,
         "p": 0.012836,
-        "q": 0.024506,
+        "q": 0.019968,
         "journeys_higher": 15,
         "journeys_lower": 4,
         "split": {
@@ -4962,7 +6002,7 @@
       "precision_5": {
         "difference": 0.097297,
         "p": 0.111389,
-        "q": 0.212652,
+        "q": 0.183464,
         "journeys_higher": 10,
         "journeys_lower": 5,
         "split": {
@@ -4973,7 +6013,7 @@
       "off_target_10": {
         "difference": 0.040541,
         "p": 0.246399,
-        "q": 0.312461,
+        "q": 0.307933,
         "journeys_higher": 10,
         "journeys_lower": 5,
         "split": {
@@ -4985,7 +6025,7 @@
         "claude-opus-5-5": {
           "difference": 0.11389,
           "p": 0.00304,
-          "q": 0.006336,
+          "q": 0.005008,
           "journeys_higher": 14,
           "journeys_lower": 5,
           "split": {
@@ -4996,7 +6036,7 @@
         "gpt-6.1-sol": {
           "difference": 0.090676,
           "p": 0.041798,
-          "q": 0.073146,
+          "q": 0.061597,
           "journeys_higher": 12,
           "journeys_lower": 7,
           "split": {
@@ -5007,7 +6047,7 @@
         "gemini-4-neon": {
           "difference": 0.096537,
           "p": 0.011047,
-          "q": 0.02109,
+          "q": 0.017185,
           "journeys_higher": 14,
           "journeys_lower": 5,
           "split": {
@@ -5024,7 +6064,7 @@
       "ndcg_10_fixed": {
         "difference": 0.012768,
         "p": 0.049286,
-        "q": 0.073929,
+        "q": 0.065715,
         "journeys_higher": 15,
         "journeys_lower": 3,
         "split": {
@@ -5035,7 +6075,7 @@
       "precision_5": {
         "difference": 0.021622,
         "p": 0.34375,
-        "q": 0.451172,
+        "q": 0.418478,
         "journeys_higher": 7,
         "journeys_lower": 3,
         "split": {
@@ -5058,7 +6098,7 @@
         "claude-opus-5-5": {
           "difference": 0.008962,
           "p": 0.177601,
-          "q": 0.207201,
+          "q": 0.198913,
           "journeys_higher": 12,
           "journeys_lower": 7,
           "split": {
@@ -5069,7 +6109,7 @@
         "gpt-6.1-sol": {
           "difference": 0.010266,
           "p": 0.128906,
-          "q": 0.180469,
+          "q": 0.164063,
           "journeys_higher": 14,
           "journeys_lower": 4,
           "split": {
@@ -5080,7 +6120,7 @@
         "gemini-4-neon": {
           "difference": 0.012792,
           "p": 0.05777,
-          "q": 0.086655,
+          "q": 0.077026,
           "journeys_higher": 14,
           "journeys_lower": 3,
           "split": {
@@ -5097,7 +6137,7 @@
       "ndcg_10_fixed": {
         "difference": 0.08453,
         "p": 0.15572,
-        "q": 0.19236,
+        "q": 0.181673,
         "journeys_higher": 13,
         "journeys_lower": 6,
         "split": {
@@ -5108,7 +6148,7 @@
       "precision_5": {
         "difference": 0.064865,
         "p": 0.387825,
-        "q": 0.452463,
+        "q": 0.434364,
         "journeys_higher": 9,
         "journeys_lower": 9,
         "split": {
@@ -5119,7 +6159,7 @@
       "off_target_10": {
         "difference": 0.143243,
         "p": 0.020081,
-        "q": 0.038336,
+        "q": 0.035141,
         "journeys_higher": 15,
         "journeys_lower": 2,
         "split": {
@@ -5131,7 +6171,7 @@
         "claude-opus-5-5": {
           "difference": 0.089637,
           "p": 0.137959,
-          "q": 0.181071,
+          "q": 0.16795,
           "journeys_higher": 12,
           "journeys_lower": 7,
           "split": {
@@ -5142,7 +6182,7 @@
         "gpt-6.1-sol": {
           "difference": 0.065398,
           "p": 0.309067,
-          "q": 0.381788,
+          "q": 0.360578,
           "journeys_higher": 12,
           "journeys_lower": 7,
           "split": {
@@ -5153,7 +6193,7 @@
         "gemini-4-neon": {
           "difference": 0.075689,
           "p": 0.18082,
-          "q": 0.223366,
+          "q": 0.210957,
           "journeys_higher": 12,
           "journeys_lower": 7,
           "split": {
@@ -5170,7 +6210,7 @@
       "ndcg_10_fixed": {
         "difference": 0.071762,
         "p": 0.208946,
-        "q": 0.243771,
+        "q": 0.23402,
         "journeys_higher": 12,
         "journeys_lower": 7,
         "split": {
@@ -5181,7 +6221,7 @@
       "precision_5": {
         "difference": 0.043243,
         "p": 0.547997,
-        "q": 0.577295,
+        "q": 0.570168,
         "journeys_higher": 9,
         "journeys_lower": 10,
         "split": {
@@ -5192,7 +6232,7 @@
       "off_target_10": {
         "difference": 0.143243,
         "p": 0.016037,
-        "q": 0.033678,
+        "q": 0.029936,
         "journeys_higher": 15,
         "journeys_lower": 2,
         "split": {
@@ -5204,7 +6244,7 @@
         "claude-opus-5-5": {
           "difference": 0.080675,
           "p": 0.166557,
-          "q": 0.205747,
+          "q": 0.194317,
           "journeys_higher": 12,
           "journeys_lower": 7,
           "split": {
@@ -5215,7 +6255,7 @@
         "gpt-6.1-sol": {
           "difference": 0.055132,
           "p": 0.371349,
-          "q": 0.410439,
+          "q": 0.399915,
           "journeys_higher": 12,
           "journeys_lower": 7,
           "split": {
@@ -5226,7 +6266,7 @@
         "gemini-4-neon": {
           "difference": 0.062897,
           "p": 0.244446,
-          "q": 0.285187,
+          "q": 0.273779,
           "journeys_higher": 12,
           "journeys_lower": 7,
           "split": {

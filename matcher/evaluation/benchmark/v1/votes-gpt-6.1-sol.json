@@ -60,6 +60,12 @@
         "evidence": "we suggest using a non-vitamin K antagonist oral anticoagulant drug"
       },
       {
+        "source_id": "pubmed:31307056",
+        "grade": 3,
+        "flags": "",
+        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
+      },
+      {
         "source_id": "pubmed:32200488",
         "grade": 3,
         "flags": "",
@@ -560,6 +566,12 @@
         "grade": 3,
         "flags": "",
         "evidence": "Among patients with secondary functional MR, sacubitril/valsartan reduced MR to a greater extent than did valsartan."
+      },
+      {
+        "source_id": "pubmed:30741494",
+        "grade": 3,
+        "flags": "",
+        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
       },
       {
         "source_id": "pubmed:31475295",
@@ -1656,6 +1668,12 @@
         "grade": 3,
         "flags": "",
         "evidence": "acute neurotoxicity of oxaliplatin"
+      },
+      {
+        "source_id": "pubmed:25582667",
+        "grade": 3,
+        "flags": "",
+        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
       },
       {
         "source_id": "pubmed:25956750",
@@ -3838,6 +3856,12 @@
         "evidence": "Flushing and gastrointestinal side effects are relatively common"
       },
       {
+        "source_id": "pubmed:25800129",
+        "grade": 3,
+        "flags": "",
+        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
+      },
+      {
         "source_id": "pubmed:25900414",
         "grade": 3,
         "flags": "",
@@ -4152,6 +4176,12 @@
         "evidence": "Novel Agents for Relapsing Forms of Multiple Sclerosis"
       },
       {
+        "source_id": "pubmed:28900067",
+        "grade": 1,
+        "flags": "",
+        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
+      },
+      {
         "source_id": "pubmed:29205270",
         "grade": 1,
         "flags": "wrong_phase_or_setting",
@@ -4162,6 +4192,12 @@
         "grade": 1,
         "flags": "",
         "evidence": "utilization of disease-modifying treatments (DMTs)"
+      },
+      {
+        "source_id": "pubmed:33091427",
+        "grade": 1,
+        "flags": "",
+        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
       },
       {
         "source_id": "pubmed:33855897",
@@ -4398,6 +4434,24 @@
         "grade": 3,
         "flags": "",
         "evidence": "clinical efficacy, safety, and emerging therapeutic applications of semaglutide in weight management"
+      },
+      {
+        "source_id": "pubmed:38782182",
+        "grade": 2,
+        "flags": "",
+        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
+      },
+      {
+        "source_id": "zenodo:24431879",
+        "grade": 2,
+        "flags": "",
+        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
+      },
+      {
+        "source_id": "zenodo:24581467",
+        "grade": 2,
+        "flags": "",
+        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
       },
       {
         "source_id": "pubmed:33185364",
@@ -5106,6 +5160,12 @@
         "grade": 1,
         "flags": "wrong_phase_or_setting",
         "evidence": "optimal management of severe CAP, including antibiotic therapy"
+      },
+      {
+        "source_id": "pubmed:36517046",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
       },
       {
         "source_id": "pubmed:41358774",
@@ -5870,6 +5930,12 @@
         "evidence": "reclassification (upgrade ≥ 3+4), treatment, metastasis, adverse surgical pathology"
       },
       {
+        "source_id": "pubmed:1700156",
+        "grade": 1,
+        "flags": "wrong_phase_or_setting",
+        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
+      },
+      {
         "source_id": "pubmed:17925537",
         "grade": 1,
         "flags": "wrong_phase_or_setting",
@@ -6167,6 +6233,12 @@
       }
     ],
     "bench-pulmonary-fibrosis-e06": [
+      {
+        "source_id": "pubmed:24782550",
+        "grade": 3,
+        "flags": "",
+        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
+      },
       {
         "source_id": "pubmed:26400368",
         "grade": 3,
@@ -6966,6 +7038,12 @@
         "evidence": "The combination telmisartan/amlodipine"
       },
       {
+        "source_id": "pubmed:21091270",
+        "grade": 1,
+        "flags": "",
+        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
+      },
+      {
         "source_id": "pubmed:21091596",
         "grade": 1,
         "flags": "wrong_phase_or_setting",
@@ -7008,6 +7086,12 @@
         "evidence": "hypertensive renal disease and proteinuria"
       },
       {
+        "source_id": "pubmed:11390702",
+        "grade": 0,
+        "flags": "insufficient",
+        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
+      },
+      {
         "source_id": "pubmed:12746751",
         "grade": 0,
         "flags": "wrong_disease_or_population",
@@ -7018,6 +7102,12 @@
         "grade": 0,
         "flags": "wrong_disease_or_population wrong_phase_or_setting",
         "evidence": "coexisting conditions that potentially increased the risk posed by endarterectomy"
+      },
+      {
+        "source_id": "pubmed:19846849",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
       },
       {
         "source_id": "pubmed:20937447",
@@ -7554,6 +7644,12 @@
         "evidence": "patients who started vedolizumab for active inflammatory bowel disease"
       },
       {
+        "source_id": "pubmed:28333288",
+        "grade": 3,
+        "flags": "",
+        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
+      },
+      {
         "source_id": "pubmed:28523450",
         "grade": 3,
         "flags": "",
@@ -7570,6 +7666,12 @@
         "grade": 3,
         "flags": "",
         "evidence": "Vedolizumab was associated with significantly higher deep remission rates than placebo"
+      },
+      {
+        "source_id": "pubmed:30835029",
+        "grade": 3,
+        "flags": "",
+        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
       },
       {
         "source_id": "pubmed:31553834",
@@ -8292,6 +8394,12 @@
         "evidence": "Children undergoing liver biopsy for chronic liver disease"
       },
       {
+        "source_id": "pubmed:24014569",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
+      },
+      {
         "source_id": "pubmed:25383320",
         "grade": 0,
         "flags": "wrong_disease_or_population",
@@ -8302,6 +8410,12 @@
         "grade": 0,
         "flags": "wrong_disease_or_population",
         "evidence": "migraine prevention in adults with episodic migraine"
+      },
+      {
+        "source_id": "pubmed:26712500",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
       },
       {
         "source_id": "pubmed:29930161",
@@ -8344,6 +8458,12 @@
         "grade": 0,
         "flags": "wrong_disease_or_population",
         "evidence": "66 patients with cystinuria"
+      },
+      {
+        "source_id": "pubmed:39980455",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
       },
       {
         "source_id": "pubmed:40097925",
@@ -8392,6 +8512,12 @@
         "grade": 0,
         "flags": "wrong_disease_or_population",
         "evidence": "66 rheumatoid arthritis patients"
+      },
+      {
+        "source_id": "pubmed:8488818",
+        "grade": 0,
+        "flags": "wrong_disease_or_population",
+        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
       },
       {
         "source_id": "pubmed:8863541",

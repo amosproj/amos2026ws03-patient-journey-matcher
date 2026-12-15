@@ -1,4 +1,5 @@
 import type { Queryable } from "@matcher/db";
+import { focusAliases } from "./synonyms.ts";
 
 // pg_textsearch returns negative scores, with the strongest match first.
 export const metadataDistance = (query: string) =>
@@ -21,6 +22,7 @@ export function keywordQueryTerms({
 }: KeywordQuery): string[] {
   return [
     ...Array.from({ length: focusWeight }, () => focus).flat(),
+    ...focusAliases(focus),
     ...generic,
     ...context,
   ];
@@ -33,9 +35,8 @@ export async function keywordTermEvidence(
   query: KeywordQuery,
 ) {
   // BM25 can count part of a multiword term that failed the whole-term check.
-  const terms = [
-    ...new Set([...query.focus, ...query.generic, ...query.context]),
-  ];
+  const weighted = keywordQueryTerms(query);
+  const terms = [...new Set(weighted)];
   const { rows } = await db.query<{
     ordinal: number;
     metadata: number;
@@ -57,7 +58,7 @@ export async function keywordTermEvidence(
       WHERE k.document_id = $1
       ORDER BY omitted.ordinal
     `,
-    [documentId, keywordQueryTerms(query), [null, ...terms]],
+    [documentId, weighted, [null, ...terms]],
   );
   const [baseline, ...probes] = rows;
   if (!baseline) return;
