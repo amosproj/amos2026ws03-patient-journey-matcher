@@ -35,6 +35,9 @@ function reviewBrowser(saved) {
 }
 
 test('all four displayed result lists exactly retain the saved top four and the date cutoff', async () => {
+  assert.deepEqual(Object.keys(key.variants).sort(), ['ai_summary-qwen-rerank4b', 'keyword']);
+  assert.deepEqual(key.cases.prostate.groups, { A: 'ai_summary-qwen-rerank4b', B: 'keyword' });
+  assert.deepEqual(key.cases.lung.groups, { A: 'keyword', B: 'ai_summary-qwen-rerank4b' });
   for (const c of data.cases) {
     assert.ok(c.events.every((e) => e.date <= c.asOf));
     assert.equal(c.events.at(-1).date, c.asOf);
@@ -62,21 +65,21 @@ test('references include all grade-3 papers: three for prostate and five for lun
   // Removing the grade-2 reference must not remove it from the matching results.
   const prostate = data.cases.find((c) => c.id === 'prostate');
   assert.ok(!prostate.references.includes('pubmed:23306100'));
-  assert.ok(prostate.groups.A.includes('pubmed:23306100'));
+  assert.ok(!prostate.groups.A.includes('pubmed:23306100'));
   assert.ok(prostate.groups.B.includes('pubmed:23306100'));
 });
 
 test('the portable reviewer file contains neither the approach mapping nor reference grades', async () => {
   const hasPdfs = Object.values(data.papers).some((p) => p.fullTextUrl);
   assert.deepEqual((await readdir(new URL('out/oncology-review/', root))).sort(), hasPdfs ? ['onkologie-review.html', 'papers'] : ['onkologie-review.html']);
-  assert.equal(Object.keys(data.papers).length, 20);
+  assert.equal(Object.keys(data.papers).length, 19);
   for (const variant of Object.keys(key.variants)) assert.equal(html.includes(variant), false);
   for (const c of data.cases) { assert.equal('judgments' in c, false); assert.ok(c.references.every((id) => typeof id === 'string')); }
   assert.doesNotThrow(() => new Script(html.match(/<script>([\s\S]*?)<\/script>/)[1]));
   assert.equal(/<(?:script|link)[^>]+(?:src|href)=/i.test(html), false);
 });
 
-test('all twenty papers have structured summaries with explicit and correct source basis', () => {
+test('all nineteen papers have structured summaries with explicit and correct source basis', () => {
   const abstractIds = [];
   for (const paper of Object.values(data.papers)) {
     assert.ok(['abstract', 'fulltext'].includes(paper.summary.basis));
@@ -152,8 +155,8 @@ test('completion counts shared papers only once per patient and includes not-ass
   }
   const progress = completion(state, data);
   assert.equal(progress.answered, progress.total);
-  assert.equal(progress.total, 20);
-  assert.deepEqual(progress.perCase, { prostate: { answered: 7, total: 7 }, lung: { answered: 13, total: 13 } });
+  assert.equal(progress.total, 19);
+  assert.deepEqual(progress.perCase, { prostate: { answered: 8, total: 8 }, lung: { answered: 11, total: 11 } });
 });
 
 test('drag reorder supports both directions and rejects another group or unknown IDs', () => {
@@ -209,7 +212,7 @@ test('the print report includes answers from both cases and escapes reviewer tex
     for (const group of ['A', 'B']) assert.ok(report.includes(`${id}_${group}_REASON`));
   }
   assert.equal((report.match(/class="report-case"/g) ?? []).length, 2);
-  assert.equal((report.match(/class="report-paper"/g) ?? []).length, 20);
+  assert.equal((report.match(/class="report-paper"/g) ?? []).length, 19);
 });
 
 test('switching languages preserves answers, comments, rankings and navigation and persists the language', () => {
@@ -281,7 +284,7 @@ test('all English pages and the print report use English labels and summaries wi
   const report = browser.run('report()');
   assert.match(report, /Based on: abstract only/);
   assert.match(report, /Based on: supplied full text/);
-  assert.equal((report.match(/class="report-paper"/g) ?? []).length, 20);
+  assert.equal((report.match(/class="report-paper"/g) ?? []).length, 19);
   for (const paper of Object.values(english.data.papers)) assert.ok(report.includes(paper.summary.findings));
   browser.switchLanguage('de');
   assert.doesNotMatch(browser.nodes.get('app').innerHTML, /draft-note|Erster Entwurf/);

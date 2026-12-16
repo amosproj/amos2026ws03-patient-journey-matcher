@@ -1,4 +1,25 @@
 {
+  "pubmed:43077626": {
+    "basis": "fulltext", "year": 2026, "type": "Narrativer Review", "sourcePages": [1, 8, 9], "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/43077626/",
+    "population": "Patienten mit hämatologischen Malignomen und chemotherapiebedingter febriler Neutropenie.",
+    "question": "Wie unterstützt Prokalzitonin (PCT) die Einschätzung von Infektionsschwere und Prognose?",
+    "findings": "Beobachtungsstudien sprechen für einen Nutzen von PCT-Messungen. Studien zur PCT-gesteuerten Sepsisbehandlung berichten kürzere Antibiotikatherapien; die Übertragbarkeit auf febrile Neutropenie ist jedoch unzureichend untersucht.",
+    "limitations": "Narrativer, nicht systematischer Review. Wenige, widersprüchliche Interventionsstudien bei febriler Neutropenie; Neutropenie war in mehreren Studien ein Ausschlusskriterium. Unterschiedliche Messmethoden und Grenzwerte erschweren die Übertragung. Schwerpunkt auf hämatologischen Erkrankungen, nicht Prostatakarzinom."
+  },
+  "pubmed:32554618": {
+    "basis": "fulltext", "year": 2020, "type": "Retrospektive Kohortenstudie", "sourcePages": [1, 2, 4, 6], "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/32554618/",
+    "population": "299 Patienten mit fortgeschrittenem NSCLC oder Melanom unter Checkpoint-Inhibitoren; sechs entwickelten chronische Pneumonitis.",
+    "question": "Welche Merkmale hat Pneumonitis, die mindestens zwölf Wochen Immunsuppression erfordert?",
+    "findings": "Chronische Pneumonitis trat bei 2 % auf. Bei den sechs Betroffenen kehrten Beschwerden beim Steroidausschleichen zurück, im Median nach sechs Wochen. Die mediane Steroidbehandlung dauerte 37 Wochen.",
+    "limitations": "Retrospektive Untersuchung einer Einrichtung mit sechs chronischen Fällen und gemischten Tumorerkrankungen. Mögliche Überlebens- und Selektionsverzerrung; kein randomisierter Therapievergleich oder validiertes individuelles Vorhersagemodell."
+  },
+  "pubmed:43099908": {
+    "basis": "fulltext", "year": 2026, "type": "Fallserie mit drei Patienten", "sourcePages": [1, 2, 3, 5, 6], "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/43099908/",
+    "population": "Drei Männer mit Ösophagus-Plattenepithelkarzinom im Stadium IV unter Pembrolizumab plus Chemotherapie und mit assoziierter Pneumonitis; einer mit COPD.",
+    "question": "Welche unterschiedlichen Verläufe und Behandlungsentscheidungen werden bei Pneumonitis beschrieben?",
+    "findings": "Beschrieben werden ein steroidrefraktärer Verlauf mit Tumorprogression und palliativer Versorgung, Erholung mit dauerhaftem Absetzen bei COPD sowie Erholung mit erfolgreicher erneuter Pembrolizumab-Gabe nach Grad-2-Pneumonitis.",
+    "limitations": "Unkontrollierte Fallserie einer Einrichtung und andere Tumorerkrankung. Keine BAL zur diagnostischen Absicherung; alle drei erhielten zusätzlich empirische Antibiotika. Kurze Nachbeobachtung nach erneuter Pembrolizumab-Gabe. Hypothesengenerierend, keine validierte Behandlungsleitlinie oder gesicherte Aussage zur langfristigen Sicherheit einer erneuten Gabe."
+  },
   "pubmed:27417033": {
     "basis": "fulltext", "year": 2016, "type": "Expertenkommentar", "sourcePages": [1, 2],
     "population": "Männer mit metastasiertem hormonsensitivem Prostatakarzinom, die Docetaxel zusätzlich zur Androgendeprivation (ADT) erhalten. Der Beitrag diskutiert bestehende Studien; er erhebt keine eigenen klinischen Daten.",

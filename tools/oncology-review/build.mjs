@@ -22,7 +22,7 @@ const englishPapers = await read('tools/oncology-review/papers.en.json');
 const englishJourneys = await read('tools/oncology-review/journeys.en.json');
 const messages = await read('tools/oncology-review/messages.en.json');
 const fulltextDir = values['fulltext-dir'] ? resolve(values['fulltext-dir']) : fileURLToPath(new URL('../Paper%20FullText/', root));
-const variants = ['graph_keyword_rerank-qwen4b-q8', 'keyword'];
+const variants = ['ai_summary-qwen-rerank4b', 'keyword'];
 const definitions = [
   {
     id: 'prostate', journey: 'Bench-Prostate-Metastatic-Hormone-Sensitive', event: 'e09',
@@ -79,7 +79,7 @@ for (const [index, definition] of definitions.entries()) {
     if (top.length !== 4 || new Set(top.map((r) => r.source_id)).size !== 4) throw new Error(`Invalid run: ${variant}/${point.id}`);
     groups[name] = top.map((r) => r.source_id);
     key.cases[definition.id].groups[name] = variant;
-    key.variants[variant] = { path: `research/approach-comparison/runs/${variant}`, model: variant.includes('rerank') ? 'Qwen3-Reranker-4B, 8-bit (q8), benchmark run 2026-12-06' : null };
+    key.variants[variant] = { path: `research/approach-comparison/runs/${variant}`, model: variant.includes('rerank') ? 'Qwen3-Embedding-0.6B + Qwen3-Reranker-4B, benchmark run 2026-12-05' : null };
     for (const r of top) papers[r.source_id] = { id: r.source_id, title: r.title, summary: null, fullTextUrl: null };
   }
   // Keep every grade-3 reference rather than cutting ties at an arbitrary rank.

@@ -1,4 +1,25 @@
 {
+  "pubmed:43077626": {
+    "type": "Narrative review",
+    "population": "Patients with haematological malignancies and chemotherapy-induced febrile neutropenia.",
+    "question": "How can procalcitonin (PCT) help assess infection severity and prognosis?",
+    "findings": "Observational studies support the usefulness of PCT measurements. Studies of PCT-guided sepsis treatment report shorter antibiotic courses, but applicability to febrile neutropenia remains insufficiently studied.",
+    "limitations": "Narrative rather than systematic review. Few, inconsistent interventional studies in febrile neutropenia; several studies excluded neutropenic patients. Varying assays and thresholds limit applicability. Focuses on haematological diseases rather than prostate cancer."
+  },
+  "pubmed:32554618": {
+    "type": "Retrospective cohort study",
+    "population": "299 patients with advanced NSCLC or melanoma receiving checkpoint inhibitors; six developed chronic pneumonitis.",
+    "question": "What characterises pneumonitis requiring at least twelve weeks of immunosuppression?",
+    "findings": "Chronic pneumonitis occurred in 2%. In the six affected patients, symptoms recurred during steroid tapering, after a median of six weeks. Median steroid treatment duration was 37 weeks.",
+    "limitations": "Retrospective single-centre study with six chronic cases and mixed tumour types. Possible survival and selection bias; no randomised treatment comparison or validated individual prediction model."
+  },
+  "pubmed:43099908": {
+    "type": "Three-patient case series",
+    "population": "Three men with stage IV oesophageal squamous cell carcinoma receiving pembrolizumab plus chemotherapy who developed associated pneumonitis; one had COPD.",
+    "question": "Which different clinical courses and treatment decisions are described for pneumonitis?",
+    "findings": "Cases describe steroid-refractory disease with tumour progression and palliative care, recovery with permanent discontinuation in COPD, and recovery with successful pembrolizumab rechallenge after grade 2 pneumonitis.",
+    "limitations": "Uncontrolled single-centre case series involving a different cancer. No BAL for diagnostic confirmation; all three also received empirical antibiotics. Short follow-up after pembrolizumab rechallenge. Hypothesis-generating, not a validated treatment guideline or reliable evidence of long-term rechallenge safety."
+  },
   "pubmed:27417033": {
     "type": "Expert commentary",
     "population": "Men with metastatic hormone-sensitive prostate cancer receiving docetaxel in addition to androgen deprivation therapy (ADT). The article discusses existing studies and does not collect original clinical data.",

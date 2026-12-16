@@ -22,7 +22,7 @@ node tools/oncology-review/build.mjs
 
 For a different PDF location, use `node tools/oncology-review/build.mjs --fulltext-dir "path/to/PDFs"`.
 
-The build writes `out/oncology-review/onkologie-review.html` and copies available PDFs into `out/oncology-review/papers/`. Summaries are included in the repository. Missing PDFs are reported; summaries remain available without a local PDF link. Two papers currently use abstract-only summaries.
+The build writes `out/oncology-review/onkologie-review.html` and copies available PDFs into `out/oncology-review/papers/`. Summaries are included in the repository. Missing PDFs are reported; summaries remain available without a local PDF link. Each summary states whether it is based on the full text or only the abstract.
 
 Each build replaces `out/oncology-review/`. Keep original PDFs in the separate source folder.
 
