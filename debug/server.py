@@ -143,7 +143,8 @@ DOC_FILE_TYPES = {
 
 def checkout_files(suffixes: tuple[str, ...]) -> list[str]:
     """The files of the checkout with these suffixes that git tracks or would add, so none it
-    ignores (`.env`, `node_modules/`, `out/`) and none in a dot directory; relative to ROOT."""
+    ignores (`.env`, `node_modules/`, `out/`) and none in a dot directory but `.agents/`, which
+    holds the skills for coding agents; relative to ROOT."""
     listed = probe(
         ["git", "-C", str(ROOT), "ls-files", "-z", "--cached", "--others", "--exclude-standard"]
     )
@@ -153,7 +154,7 @@ def checkout_files(suffixes: tuple[str, ...]) -> list[str]:
         name
         for name in listed.split("\0")
         if name.lower().endswith(suffixes)
-        and not any(part.startswith(".") for part in name.split("/"))
+        and not any(part.startswith(".") for part in name.removeprefix(".agents/").split("/"))
         and (ROOT / name).is_file()
     )
 

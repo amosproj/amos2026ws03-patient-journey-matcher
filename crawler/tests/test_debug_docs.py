@@ -15,6 +15,7 @@ FILES = {
     "docs/diagram.svg": "<svg xmlns='http://www.w3.org/2000/svg'/>",
     "docs/notes.txt": "not a doc",
     ".github/template.md": "# Template\n",
+    ".agents/skills/setup/SKILL.md": "# Setup\n",
     ".env": "SECRET=1\n",
     "out/report.md": "# Generated\n",
     ".gitignore": "out/\n.env\n",
@@ -38,8 +39,12 @@ def server(monkeypatch, tmp_path):
 
 def test_the_docs_are_the_markdown_files_git_lists(server):
     docs = server.docs()["docs"]
-    assert [doc["path"] for doc in docs] == ["README.md", "docs/guide.md"]
-    assert docs[1]["text"] == "# Guide\n"
+    assert [doc["path"] for doc in docs] == [
+        ".agents/skills/setup/SKILL.md",
+        "README.md",
+        "docs/guide.md",
+    ]
+    assert docs[2]["text"] == "# Guide\n"
 
 
 def test_an_image_of_the_checkout_is_served(server):

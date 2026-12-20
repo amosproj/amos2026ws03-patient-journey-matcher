@@ -3,13 +3,14 @@
 # SPDX-License-Identifier: MIT
 #
 # Sets up the Patient Journey Matcher on a fresh Debian 13 VM. Paste it as the customization
-# script when you launch the VM, or run it there with sudo. It is safe to run again. On a server
-# of your own, name the login user that runs the services: sudo APP_USER=<user> bash vm-setup.sh.
+# script when you launch the VM, or run it there with sudo. It is safe to run again.
 # See Documentation/build-deploy/deployment.md.
 set -euo pipefail
 
-APP_USER=${APP_USER:-debian}
 APP_DIR=/opt/patient-journey-matcher
+# The services run as the owner of the repository folder: debian on a new VM, and on a server of
+# your own the login user that made the folder. APP_USER=<user> names another.
+APP_USER=${APP_USER:-$(stat -c %U "$APP_DIR" 2>/dev/null || echo debian)}
 REPO_URL=https://github.com/amosproj/amos2026ws03-patient-journey-matcher.git
 LOG=/var/log/matcher-setup.log
 
