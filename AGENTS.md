@@ -1,5 +1,7 @@
 # Agent instructions
 
+To set up, install or deploy the project for a user, or to restore a database dump, read and follow [`.agents/skills/setup-matcher/SKILL.md`](.agents/skills/setup-matcher/SKILL.md).
+
 ## Project structure
 
 What each folder holds: [repository](README.md#repository). Where new things go:

@@ -31,6 +31,8 @@ All libraries, what they are used for and their licences: [technology stack](Doc
 
 ## Getting started
 
+A coding agent can do the whole setup, locally or on a server and with or without a database dump of the team: ask it to follow the [setup skill](.agents/skills/setup-matcher/SKILL.md).
+
 **Prerequisites:** [Git](https://git-scm.com/downloads), [Docker](https://docs.docker.com/get-docker/) with Compose, [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.13 or newer, [Node.js](https://nodejs.org/en/download) 24 LTS, [pnpm](https://pnpm.io/installation) 12 (pinned in `matcher/package.json`) and [Make](https://www.gnu.org/software/make/).
 
 ```sh
