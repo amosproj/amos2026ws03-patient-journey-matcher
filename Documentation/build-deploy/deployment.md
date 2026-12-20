@@ -210,6 +210,8 @@ The GPU VM is set up the same way with [`deploy/gpu-setup.sh`](../../deploy/gpu-
 
 On a VM that already exists, run the update command from [Use the server](#use-the-server). It pulls before it runs the script, so the newest version of the script runs. It is safe to run again. A crawl that is running goes on with the version it started with; to move it to the new one, restart it (`sudo systemctl restart --no-block crawler@pubmed-references`): it goes on with the topic it was working on.
 
+On a Debian server of your own, make the folder as the login user (`sudo install -d -o "$USER" /opt/patient-journey-matcher`), clone the repository into it and run `sudo bash deploy/vm-setup.sh` there. The services run as the owner of the folder, and a checked-out tag, such as the release that a database dump was made with, stays. The [setup skill](../../.agents/skills/setup-matcher/SKILL.md) leads a coding agent through it, also with a dump.
+
 ## Limitations
 
 - **No access from outside the FAU network.** The VM has no public address. AIlixir's app cannot call the server yet; it will with the planned authentication layer ([choices](../design/architecture.md#choices)).

@@ -1,5 +1,7 @@
 # Agent instructions
 
+To set up, install or deploy the project for a user, or to restore a database dump, read and follow [`.agents/skills/setup-matcher/SKILL.md`](.agents/skills/setup-matcher/SKILL.md).
+
 ## Project structure
 
 What each folder holds: [repository](README.md#repository). Where new things go:
@@ -17,6 +19,8 @@ What each folder holds: [repository](README.md#repository). Where new things go:
 - `out/`: generated files, such as the SBOM; not committed
 
 Tests go next to the code in `matcher/` (`x.test.ts`, [rules](matcher/README.md#rules)), [end-to-end tests](Documentation/build-deploy/build.md#end-to-end-tests) into `matcher/mcp-server/src/integration/` and crawler tests into `crawler/tests/`.
+
+Before you finish, run the checks of the part you changed ([development](Documentation/build-deploy/build.md#development)); `make test` runs all of them, and the database tests need `make db`. After a dependency change, commit the lockfile and run `make sbom`, or CI fails.
 
 ## Documentation
 

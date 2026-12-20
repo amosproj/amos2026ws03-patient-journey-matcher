@@ -7,8 +7,10 @@
 # See Documentation/build-deploy/deployment.md.
 set -euo pipefail
 
-APP_USER=debian
 APP_DIR=/opt/patient-journey-matcher
+# The services run as the owner of the repository folder: debian on a new VM, and on a server of
+# your own the login user that made the folder. APP_USER=<user> names another.
+APP_USER=${APP_USER:-$(stat -c %U "$APP_DIR" 2>/dev/null || echo debian)}
 REPO_URL=https://github.com/amosproj/amos2026ws03-patient-journey-matcher.git
 LOG=/var/log/matcher-setup.log
 
@@ -40,7 +42,10 @@ mkdir -p "$APP_DIR"
 chown "$APP_USER": "$APP_DIR"
 as_app() { sudo -u "$APP_USER" -H "$@"; }
 if [ -d "$APP_DIR/.git" ]; then
-  as_app git -C "$APP_DIR" pull --ff-only
+  # A checked-out tag stays, such as the release that a database dump was made with.
+  if as_app git -C "$APP_DIR" symbolic-ref -q HEAD >/dev/null; then
+    as_app git -C "$APP_DIR" pull --ff-only
+  fi
 else
   as_app git clone "$REPO_URL" "$APP_DIR"
 fi

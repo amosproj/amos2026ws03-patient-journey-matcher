@@ -31,6 +31,7 @@ The architecture and the code.
 
 ## Build and deploy documentation
 
+- [Setup skill](../.agents/skills/setup-matcher/SKILL.md): a coding agent sets up the matcher, locally or on a server, empty or from a database dump of the team
 - [Build, run and test](build-deploy/build.md): prerequisites, make targets, tests, CI
 - [Local database](build-deploy/database.md)
 - [Deployment](build-deploy/deployment.md): the two VMs, scheduled crawls, transcription, backups
