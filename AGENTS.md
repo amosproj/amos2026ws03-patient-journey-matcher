@@ -20,6 +20,8 @@ What each folder holds: [repository](README.md#repository). Where new things go:
 
 Tests go next to the code in `matcher/` (`x.test.ts`, [rules](matcher/README.md#rules)), [end-to-end tests](Documentation/build-deploy/build.md#end-to-end-tests) into `matcher/mcp-server/src/integration/` and crawler tests into `crawler/tests/`.
 
+Before you finish, run the checks of the part you changed ([development](Documentation/build-deploy/build.md#development)); `make test` runs all of them, and the database tests need `make db`. After a dependency change, commit the lockfile and run `make sbom`, or CI fails.
+
 ## Documentation
 
 Most changes need no documentation. Don't document a change just because you made it. Update the docs only when:
