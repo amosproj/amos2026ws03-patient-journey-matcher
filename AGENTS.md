@@ -11,6 +11,7 @@ What each folder holds: [repository](README.md#repository). Where new things go:
 - `matcher/algorithms/<name>/`: a new matching approach ([add an approach](matcher/algorithms/README.md#add-an-approach))
 - `matcher/core/`, `matcher/db/`, `matcher/download/`, `matcher/terminology/`: code that several matcher packages share (contracts, database access, full-text downloads, MeSH and ICD-10 lookup)
 - `matcher/mcp-server/src/`: the MCP tools
+- `matcher/demo/src/web/`: the [demo UI](matcher/README.md#demo-ui); a new synthetic patient gets its title in `matcher/demo/src/patients.json`
 - `debug/web/`: a new screen of the debug UI, one script each ([debug UI](debug/README.md))
 - `db/init/`: changes to the shared tables, in a new numbered file ([schema changes](Documentation/design/storage.md#schema-changes)); an approach keeps its own tables in its package
 - `scripts/`: single-file scripts, such as the sample crawl; `deploy/`: scripts for the VM
