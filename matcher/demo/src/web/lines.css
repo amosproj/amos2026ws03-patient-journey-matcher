@@ -1,0 +1,165 @@
+/* The picture over both sides: the line of the journey and the branches to its sources. */
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+[data-screen="start"] .lines {
+  visibility: hidden;
+}
+
+/* they come once the line has unfolded, and are gone at once when the next one starts */
+.lines:not(.unfolding) :is(.rows, .years, .labels, .stations, .branches) {
+  transition: opacity 0.35s ease;
+}
+
+.lines.unfolding :is(.rows, .years, .labels, .stations, .branches) {
+  opacity: 0;
+}
+
+/* the graph is on top, the line lies flat below it */
+.lines.flat :is(.rows, .labels) {
+  opacity: 0;
+}
+
+.rows line {
+  stroke: #fff;
+  stroke-opacity: 0.1;
+}
+
+.lines text {
+  font-size: 0.98rem;
+  text-anchor: middle;
+}
+
+.years text {
+  fill: var(--on-navy-soft);
+  transition: opacity 0.2s ease;
+}
+
+.years .covered {
+  opacity: 0;
+}
+
+.labels text {
+  fill: #fff;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+.labels .ahead {
+  opacity: 0.4;
+}
+
+.line,
+.stem,
+.signal,
+.branches path {
+  fill: none;
+  stroke-width: 0.44rem;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.line {
+  stroke-width: var(--weight);
+}
+
+.past {
+  stroke: #fff;
+}
+
+.future {
+  stroke: #3a5a88;
+}
+
+.evidence {
+  stroke: var(--teal-bright);
+}
+
+.station {
+  fill: var(--navy);
+  stroke: #fff;
+  stroke-width: 0.26rem;
+  transition:
+    fill 0.2s ease,
+    stroke 0.2s ease;
+}
+
+.station.visit {
+  stroke: none;
+}
+
+.station.turning {
+  fill: var(--sun);
+}
+
+.station.context {
+  fill: var(--teal-bright);
+}
+
+.station.ahead {
+  fill: var(--navy);
+  stroke: #3a5a88;
+}
+
+.station.lit:not(.visit) {
+  fill: #fff;
+  stroke: var(--teal-bright);
+}
+
+.lines .now {
+  r: 0.95rem;
+  fill: var(--navy);
+  stroke: var(--teal-bright);
+  stroke-width: 0.5rem;
+}
+
+.stem {
+  stroke: var(--teal-bright);
+  stroke-linecap: butt;
+}
+
+.branches path {
+  stroke: var(--teal);
+  stroke-width: 0.26rem;
+  stroke-linecap: butt;
+  transition:
+    opacity 0.2s ease,
+    stroke-width 0.2s ease;
+}
+
+.chosen .branches path {
+  opacity: 0.22;
+}
+
+.chosen .branches .on {
+  opacity: 1;
+  stroke-width: 0.4rem;
+}
+
+/* a light on the trunk while the matcher works */
+.signal {
+  stroke: #fff;
+  stroke-width: 0.2rem;
+  stroke-dasharray: 0.12 1.1;
+  opacity: 0;
+}
+
+.waiting .signal {
+  opacity: 1;
+  animation: signal 1.1s linear infinite;
+}
+
+@keyframes signal {
+  from {
+    stroke-dashoffset: 0.12;
+  }
+  to {
+    stroke-dashoffset: -1.1;
+  }
+}

@@ -1,0 +1,217 @@
+@font-face {
+  font-family: Figtree;
+  src: url("/fonts/figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+/* names of authors, such as Dušan */
+@font-face {
+  font-family: Figtree;
+  src: url("/fonts/figtree-ext.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  /* The two colours of the logo. On the navy side a lighter teal takes its place. */
+  --navy: #0e3465;
+  --navy-raised: #17437b;
+  --teal: #06938c;
+  --teal-ink: #05736d;
+  --teal-bright: #37d3c4;
+  /* turning points only */
+  --sun: #ffc24b;
+  --ink: #0d2445;
+  --ink-soft: #4a5d7c;
+  --on-navy-soft: #b9c9e2;
+  --rule: #dfe6ef;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* how much of the page belongs to the sources */
+  --panel: 39.5%;
+  /* the controls on white; the navy side has its own */
+  --focus: var(--teal-ink);
+  --action: var(--teal-ink);
+  --action-hover: #045e59;
+  --on-action: #fff;
+  --choice: var(--ink-soft);
+  --chosen: var(--ink);
+  --chosen-line: var(--teal);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+/* The page grows with the screen, so a room can read it from a projector. */
+html {
+  font-size: clamp(14px, 0.42vw + 9.6px, 28px);
+  background: var(--navy);
+}
+
+body {
+  font-family: Figtree, system-ui, sans-serif;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 0.16rem solid var(--focus);
+  outline-offset: 0.2rem;
+  border-radius: 0.3rem;
+}
+
+/* A choice of a few, written as words with a line under the chosen one. */
+fieldset {
+  display: flex;
+  gap: clamp(0.8rem, 4vw - 2.2rem, 1.2rem);
+  border: 0;
+  padding: 0;
+}
+
+legend {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+fieldset label {
+  color: var(--choice);
+  cursor: pointer;
+}
+
+fieldset label:hover {
+  color: var(--chosen);
+}
+
+fieldset input {
+  position: absolute;
+  opacity: 0;
+}
+
+fieldset span {
+  padding-bottom: 0.2rem;
+  border-bottom: 0.16rem solid transparent;
+}
+
+fieldset :checked + span {
+  color: var(--chosen);
+  font-weight: 650;
+  border-color: var(--chosen-line);
+}
+
+fieldset :focus-visible + span {
+  outline: 0.16rem solid var(--focus);
+  outline-offset: 0.2rem;
+  border-radius: 0.3rem;
+}
+
+/* `clip`: the page must not scroll sideways to what is not on the screen yet */
+.app {
+  position: relative;
+  height: max(100dvh, 43rem);
+  overflow: clip;
+}
+
+.action {
+  display: inline-block;
+  padding: 0.7rem 1.25rem;
+  border-radius: 0.6rem;
+  background: var(--action);
+  color: var(--on-action);
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.action:hover {
+  background: var(--action-hover);
+}
+
+/* ── Files ──────────────────────────────────────────────────────────────── */
+
+dialog {
+  margin: auto;
+  width: min(34rem, 90vw);
+  padding: 2rem 2.2rem;
+  border: 0;
+  border-radius: 1.2rem;
+  color: var(--ink);
+}
+
+dialog::backdrop {
+  background: rgb(6 24 48 / 0.6);
+}
+
+dialog h2 {
+  font-size: 1.6rem;
+  letter-spacing: -0.015em;
+}
+
+dialog p {
+  margin: 0.8rem 0 1.6rem;
+  max-height: 40vh;
+  overflow-y: auto;
+  white-space: pre-line;
+  overflow-wrap: break-word;
+}
+
+dialog form {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.drop {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  background: var(--teal);
+  color: #fff;
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.drop p {
+  pointer-events: none;
+}
+
+:is(fieldset, #play, .drop)[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    /* biome-ignore lint/complexity/noImportantStyles: over every other rule */
+    animation: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: over every other rule */
+    transition: none !important;
+  }
+}
