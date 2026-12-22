@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Journey Matcher</title>
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/demo.css" />
+    <link rel="stylesheet" href="/journey.css" />
+    <link rel="stylesheet" href="/start.css" />
+    <link rel="stylesheet" href="/stage.css" />
+    <link rel="stylesheet" href="/graph.css" />
+    <link rel="stylesheet" href="/lines.css" />
+    <link rel="stylesheet" href="/sources.css" />
+    <link rel="stylesheet" href="/benchmark.css" />
+    <link rel="stylesheet" href="/narrow.css" />
+    <script type="module" src="/main.ts"></script>
+  </head>
+  <body>
+    <main id="app" class="app" data-screen="start">
+      <section class="journey" aria-label="Patient journey">
+        <header>
+          <a class="brand" href="/">
+            <svg viewBox="252 170 812 700" aria-hidden="true">
+              <path class="cross" d="M308 375h161V226a48 48 0 0 1 48-48h195a48 48 0 0 1 48 48v114c-3 62-41 108-97 125l-19-86a17 17 0 0 0-33-1l-51 186-22-68a17 17 0 0 0-31-3l-17 41H260V423a48 48 0 0 1 48-48zM260 567h232c13 0 21-9 27-24l18 53c-32 19-57 41-71 72H308a48 48 0 0 1-48-48z" />
+              <path class="pulse" d="m626 457 38 193a17 17 0 0 0 32 3l37-93c5-14 16-23 33-23h109c42 0 60-54 96-58v141a48 48 0 0 1-48 48H760v145a48 48 0 0 1-48 48H520a48 48 0 0 1-48-48v-73c3-70 48-115 103-134 7-3 11-8 13-14z" />
+              <path class="pulse" d="M667 490c67-19 126-71 126-105v-90l52-52a44 44 0 1 1 20 19l-44 45v80c0 28-14 52-44 78h23l50-45v-70l45-45h44a44 44 0 1 1 0 28h-33l-28 29v70l-34 33h38l52-51h31a44 44 0 1 1 1 28h-20l-52 51c-8 6-15 9-26 13H766c-28 1-42 14-52 37l-29 72zM880 202a17 17 0 1 0 0 34 17 17 0 0 0 0-34zm100 100a17 17 0 1 0 0 34 17 17 0 0 0 0-34zm32 111a17 17 0 1 0 0 34 17 17 0 0 0 0-34z" />
+            </svg>
+            <span>Journey <b>Matcher</b></span>
+          </a>
+          <nav>
+            <button type="button" id="back" class="on-stage">All patients</button>
+            <button type="button" class="open-file on-stage">Open a file</button>
+            <button type="button" id="compare">Benchmark</button>
+          </nav>
+        </header>
+
+        <div class="start" id="start">
+          <div class="intro">
+            <h1>Find the research that fits a patient’s journey</h1>
+            <p>
+              Choose a synthetic patient. The matcher looks for papers, videos
+              and podcasts that fit the latest event.
+            </p>
+            <button type="button" class="open-file action">Open your own file</button>
+            <p class="note">
+              A timeline.json or graph.json, or drop it anywhere on this page.
+              The matcher does not store it. Use synthetic data only.
+            </p>
+          </div>
+          <div class="choice">
+            <fieldset id="areas">
+              <legend>Show patients with</legend>
+            </fieldset>
+            <div class="patients" id="patients"></div>
+          </div>
+        </div>
+
+        <div class="stage" id="stage" inert>
+          <div class="title">
+            <div>
+              <h1 id="title">Patient</h1>
+              <p id="subtitle"></p>
+            </div>
+            <fieldset id="views" hidden>
+              <legend>Read the patient from</legend>
+              <label><input type="radio" name="view" value="timeline" /><span>Timeline</span></label>
+              <label><input type="radio" name="view" value="graph" /><span>Graph</span></label>
+            </fieldset>
+          </div>
+          <div class="map" id="map">
+            <ul class="row-names" id="rows"></ul>
+            <svg class="graph" id="graph" aria-hidden="true"></svg>
+            <div class="wings" aria-hidden="true">
+              <span>Findings</span><span>The closer, the more recent</span><span>Treatment</span>
+            </div>
+            <button type="button" id="play">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path /></svg>
+              <span></span>
+            </button>
+            <div
+              class="handle"
+              id="now"
+              role="slider"
+              tabindex="0"
+              aria-label="Current event"
+              aria-valuemin="1"
+              aria-valuenow="1"
+            ></div>
+            <div class="tip" id="tip" hidden></div>
+          </div>
+          <div class="event">
+            <section aria-live="polite">
+              <p class="when" id="when"></p>
+              <h2 id="label" lang="de">Event</h2>
+              <dl id="figures"></dl>
+            </section>
+            <section>
+              <h3 id="context-heading">Earlier events</h3>
+              <ul class="context" id="context"></ul>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="sources" id="sources" aria-label="Best matches" inert>
+        <header>
+          <h2>Best matches</h2>
+          <fieldset id="filter">
+            <legend>Show</legend>
+          </fieldset>
+        </header>
+        <ol id="list"></ol>
+        <footer>
+          <p id="status" role="status"></p>
+          <label>
+            Approach
+            <select id="approach"></select>
+          </label>
+        </footer>
+      </section>
+
+      <svg class="lines" id="lines" aria-hidden="true"></svg>
+    </main>
+
+    <div class="drop" id="drop" hidden><p>Drop the file to open it</p></div>
+    <dialog id="refused" aria-labelledby="refused-title">
+      <h2 id="refused-title">This file cannot be opened</h2>
+      <p id="refused-text"></p>
+      <form method="dialog">
+        <button type="button" class="open-file action">Choose another file</button>
+        <button type="submit">Close</button>
+      </form>
+    </dialog>
+    <dialog id="benchmark" class="benchmark" aria-labelledby="benchmark-title" closedby="any">
+      <header>
+        <h2 id="benchmark-title">Which approach finds the best sources?</h2>
+        <form method="dialog"><button type="submit">Close</button></form>
+      </header>
+      <p id="benchmark-lede"></p>
+      <table id="benchmark-table">
+        <thead>
+          <tr>
+            <th scope="col">Approach</th>
+            <th scope="col">Ranking quality<small>nDCG@10 from 0 to 1, higher is better</small></th>
+            <th scope="col">Response time<small id="benchmark-timed"></small></th>
+          </tr>
+        </thead>
+        <tbody id="benchmark-rows"></tbody>
+      </table>
+      <p class="note" id="benchmark-note"></p>
+    </dialog>
+    <input type="file" id="file" accept=".json,application/json" hidden />
+  </body>
+</html>

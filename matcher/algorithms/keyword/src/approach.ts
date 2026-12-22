@@ -5,6 +5,7 @@ import { createKeywordIndexer } from "./indexer.ts";
 import { createKeywordMatcher } from "./matcher.ts";
 
 export { keywordTermEvidence } from "./evidence.ts";
+export { conditionTerm, eventWords, isGeneric } from "./terms.ts";
 
 /**
  * The keyword approach (#8): BM25 on the words a document shares with the journey, in its

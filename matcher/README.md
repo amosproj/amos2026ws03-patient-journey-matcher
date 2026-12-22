@@ -6,6 +6,7 @@ The TypeScript side: MCP server, indexer job, transcription job and matching app
 
 ```text
 mcp-server, indexer  →  approaches  →  algorithms/*  →  core, db, download, models, terminology
+demo                 →  mcp-server (its contract), approaches
 transcriber          →  db, download
 evaluation           (no matcher package)
 ```
@@ -17,6 +18,7 @@ Programs reach the approaches only through `approaches` and the contracts in `co
 | Package                                | Holds                                                                                                                                                                                                                                                                                                       |
 | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `mcp-server`, `indexer`, `transcriber` | The programs: the MCP server, the indexer job and the transcription job                                                                                                                                                                                                                                     |
+| `demo`                                 | The [demo UI](#demo-ui): a page and a small server that hands its requests to the MCP server                                                                                                                                                                                                                |
 | `evaluation`                           | Scores saved `match_journey` results against relevance judgments ([matching evaluation](../research/matching-evaluation.md))                                                                                                                                                                                |
 | `approaches`                           | The list of the approaches and of their combinations (`createApproaches`, `createFusions`), and the wrapper that reorders the first hits of any matcher with the reranker (`createRerankedMatcher`)                                                                                                         |
 | `algorithms/*`                         | One package per approach ([matching approaches](algorithms/README.md))                                                                                                                                                                                                                                      |
@@ -32,6 +34,22 @@ Programs reach the approaches only through `approaches` and the contracts in `co
 - **Factories get their dependencies:** `createX(dependencies)`; only `main.ts` creates the database pool and the downloader.
 - **Tests sit next to the code** (`x.test.ts`); database tests use `createTestDatabase()`, skip without `TEST_DATABASE_URL` and must run on CI.
 - **Checks:** `pnpm lint`, `pnpm typecheck` (strict, no unused code) and `pnpm test`; `make test` and CI run them.
+
+## Demo UI
+
+Shows a match to an audience. `make -j2 start demo` starts the MCP server and the page on http://127.0.0.1:8770; for the AI approaches, run `make start-ai` and `make demo` in two terminals. The page is a client like any other: it shows what `match_journey` and `get_source` answer, and stores nothing.
+
+- **Patient:** a synthetic journey of [`patientdata/`](../patientdata/patientdata.md), or your own `timeline.json` or `graph.json`, chosen or dropped on the page. Synthetic data only.
+- **Current event:** drag the ring, click an event, use the arrow keys or a clicker, or play the journey; the sources follow. The address keeps the place, so a reload returns to it.
+- **Why a source fits:** point at a source to see which events its terms come from, open it for its summary and files.
+- **Which approach is best:** Benchmark shows the ranking quality and response time of each approach from the [comparison of the approaches](../research/approach-comparison-summary.md).
+
+Limits:
+
+- An approach that names no `matched_terms`, such as `ai_summary`, cannot be traced to events; the page shows its `explanation` instead.
+- The row of an event follows from the words of its `type`; a type without a known word counts as a visit.
+- The graph shows up to 11 facts on each side, the latest ones, and none about who treated the patient.
+- Labels stay in the language of the file. Pictures and episodes load from their origin, so they need the internet.
 
 ## Semantic matching
 

@@ -1,0 +1,243 @@
+/* The open journey: its name, the place of the line and its current event. */
+
+.stage {
+  display: grid;
+  /* a fixed height below: the line must not move while the event changes */
+  grid-template-rows: auto minmax(0, 1fr) 16.5rem;
+}
+
+.title {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 2rem;
+  padding-top: 1.5rem;
+}
+
+.title fieldset {
+  padding-top: 0.55rem;
+}
+
+.title h1 {
+  font-size: 2.05rem;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.title p {
+  margin-top: 0.3rem;
+  font-size: 1.05rem;
+  color: var(--on-navy-soft);
+}
+
+.map {
+  position: relative;
+  min-height: 15rem;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.row-names {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 6.6rem;
+  color: var(--on-navy-soft);
+}
+
+.row-names li {
+  position: absolute;
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+
+/* the names of the rows, or the graph */
+.row-names,
+.graph,
+.wings {
+  transition: opacity 0.4s ease;
+}
+
+[data-view="graph"] .row-names,
+[data-view="timeline"] :is(.graph, .wings) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#play {
+  position: absolute;
+  left: -0.2rem;
+  bottom: 1.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+#play svg {
+  width: 1.4rem;
+  fill: var(--teal-bright);
+}
+
+#play:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.handle {
+  position: absolute;
+  top: -1.6rem;
+  left: -1.6rem;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  cursor: grab;
+}
+
+.handle:active {
+  cursor: grabbing;
+}
+
+.handle:focus-visible {
+  outline-offset: -0.1rem;
+  border-radius: 50%;
+}
+
+.tip {
+  position: absolute;
+  z-index: 3;
+  width: max-content;
+  max-width: 19rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.6rem;
+  background: #fff;
+  color: var(--ink);
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+.tip > * {
+  display: block;
+}
+
+.tip small {
+  font-size: 1em;
+  color: var(--ink-soft);
+}
+
+.event {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 3rem;
+}
+
+.event > section {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.when {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--teal-bright);
+}
+
+.event h2 {
+  margin: 0.25rem 0 0.85rem;
+  font-size: 2.05rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.event h2.long {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  font-size: 1.45rem;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+}
+
+/* the words that the sources share */
+.event mark {
+  background: none;
+  color: inherit;
+  text-decoration: underline 0.09em var(--teal-bright);
+  text-underline-offset: 0.16em;
+}
+
+.event dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.2rem 1.2rem;
+}
+
+.event dl > div {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.event dt {
+  color: var(--on-navy-soft);
+}
+
+.event dd {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.event .fact dd {
+  grid-column: 1 / -1;
+}
+
+.event h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.context {
+  margin-top: 0.7rem;
+  transition: opacity 0.2s ease;
+}
+
+.context.old {
+  opacity: 0.45;
+}
+
+.context li {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  column-gap: 0.9rem;
+  padding: 0.32rem 0;
+  line-height: 1.28;
+}
+
+.context time {
+  color: var(--on-navy-soft);
+}
+
+.context span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.context small {
+  grid-column: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.95rem;
+  color: var(--teal-bright);
+}

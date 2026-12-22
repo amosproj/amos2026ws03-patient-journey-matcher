@@ -1,0 +1,86 @@
+/* The navy side of the page: the start screen, then the open journey. */
+
+.journey {
+  --focus: #fff;
+  --action: var(--teal-bright);
+  --action-hover: #6fe3d8;
+  --on-action: var(--navy);
+  --choice: var(--on-navy-soft);
+  --chosen: #fff;
+  --chosen-line: var(--teal-bright);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  padding: 1.5rem 2.6rem 1.8rem;
+  color: #fff;
+}
+
+[data-screen="stage"] .journey {
+  right: var(--panel);
+}
+
+.journey > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 2.6rem;
+}
+
+.journey nav {
+  display: flex;
+  gap: 1.8rem;
+  color: #dbe6f6;
+}
+
+.journey nav button:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+[data-screen="start"] .on-stage {
+  visibility: hidden;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #fff;
+  text-decoration: none;
+}
+
+.brand svg {
+  height: 2.2rem;
+  margin-right: 0.3rem;
+}
+
+.brand b,
+.brand .pulse {
+  color: var(--teal-bright);
+  fill: var(--teal-bright);
+}
+
+.brand .cross {
+  fill: #fff;
+}
+
+.start,
+.stage {
+  grid-area: 2 / 1;
+  min-height: 0;
+  transition: opacity 0.35s ease;
+}
+
+[data-screen="start"] .stage,
+[data-screen="stage"] .start {
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-screen="stage"] .stage {
+  transition-delay: 0.35s;
+}

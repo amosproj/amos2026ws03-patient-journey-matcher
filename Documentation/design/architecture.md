@@ -48,6 +48,7 @@ Only what the code uses today. Versions are pinned in `crawler/uv.lock`, `matche
 | | GitHub Actions | Checks on every pull request | service terms |
 | **Development tools** | MCP Inspector | Manual calls to the MCP server | MIT / Apache-2.0 |
 | | Debug UI (`debug/`) | Browse the database, the index and the matcher | MIT (this repository) |
+| | Demo UI (`matcher/demo/`), with the font Figtree | Show a match to an audience | MIT (this repository); the font OFL-1.1 |
 | | graphiti-core, Kuzu, Gemini (in `tools/patient-graph/`) | `make graph`: patient graphs from the synthetic documents | Apache-2.0, MIT, service terms |
 
 ## 4 Explanation of the diagrams and choices
@@ -78,7 +79,7 @@ Without `algorithm` the server answers with keyword. The [debug UI](../../debug/
 - The combinations have no package of their own: `createFusions` in `approaches` makes them from the matchers of the approaches, with `createFusedMatcher` of `core` for the rank fusion and `createRerankedMatcher`, a wrapper around any matcher, for the reranking.
 - `models` holds the clients of the model services and the model catalog. The encoder serves `ai_summary`, the reranker the wrapper, and the summary generator the MCP server, for the results of every algorithm.
 - `evaluation` imports no other package: it scores saved `match_journey` results against relevance judgments ([matching evaluation](../../research/matching-evaluation.md)).
-- Not drawn: further commands of the crawler such as `harvest` and `classify`, the Python scripts of the local models in `scripts/`, and the helper tool [`tools/patient-graph/`](../../tools/patient-graph/README.md). What each package holds: [crawler](../../crawler/README.md), [matcher](../../matcher/README.md#packages).
+- Not drawn: the [demo UI](../../matcher/README.md#demo-ui), a client of the MCP server, further commands of the crawler such as `harvest` and `classify`, the Python scripts of the local models in `scripts/`, and the helper tool [`tools/patient-graph/`](../../tools/patient-graph/README.md). What each package holds: [crawler](../../crawler/README.md), [matcher](../../matcher/README.md#packages).
 
 ### Choices
 

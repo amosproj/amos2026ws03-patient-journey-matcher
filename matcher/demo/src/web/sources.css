@@ -1,0 +1,267 @@
+/* The white side: the sources that match the current event. */
+
+.sources {
+  position: absolute;
+  inset: 0 0 0 calc(100% - var(--panel));
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  background: #fff;
+  transition: transform 0.45s var(--ease);
+}
+
+/* first the line unfolds, then the sources come to meet it */
+[data-screen="stage"] .sources {
+  transition: transform 0.75s var(--ease) 0.45s;
+}
+
+[data-screen="start"] .sources {
+  transform: translateX(101%);
+}
+
+.sources > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  height: 5.6rem;
+  padding: 1.5rem 2rem 1.5rem 5.2rem;
+}
+
+@media (max-width: 1100px) {
+  .sources > header {
+    padding: 1.5rem 1.2rem 1.5rem 4.4rem;
+  }
+}
+
+.sources h2 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+#list {
+  overflow-y: auto;
+  padding: 0.4rem 0 2rem;
+  scrollbar-width: thin;
+  scrollbar-color: #c3cfde transparent;
+  transition: opacity 0.2s ease;
+}
+
+.waiting #list:has(.source) {
+  opacity: 0.4;
+}
+
+/* why some sources may be missing */
+.notice {
+  margin: 0 2rem 0.8rem 7.7rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.6rem;
+  background: color-mix(in oklab, var(--sun) 24%, #fff);
+}
+
+.message {
+  padding: 4.5rem 3rem 0 5.2rem;
+}
+
+.message h3 {
+  font-size: 1.6rem;
+  letter-spacing: -0.015em;
+}
+
+.message p {
+  margin: 0.5rem 0 1.6rem;
+  max-width: 34ch;
+  font-size: 1.1rem;
+  color: var(--ink-soft);
+  white-space: pre-line;
+}
+
+/* the ground keeps the text readable while rows change places */
+.source {
+  position: relative;
+  background: #fff;
+  display: grid;
+  grid-template-columns: 1.4rem minmax(0, 1fr) auto;
+  column-gap: 1.1rem;
+  padding: 0.75rem 2rem 0.75rem 5.2rem;
+}
+
+.ring {
+  /* above the branches, which run through it on a narrow page */
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-top: 0.08rem;
+  border: 0.34rem solid var(--teal);
+  border-radius: 50%;
+}
+
+/* a video or an episode */
+.ring.filled {
+  border: 0;
+  background: var(--teal);
+}
+
+.ring svg {
+  display: block;
+  width: 1rem;
+  margin: 0.2rem;
+  fill: #fff;
+}
+
+.source h3 {
+  font-size: 1.22rem;
+  font-weight: 650;
+  line-height: 1.26;
+  letter-spacing: -0.008em;
+  text-wrap: pretty;
+}
+
+.source h3 button {
+  font-weight: inherit;
+  text-align: left;
+}
+
+.head {
+  position: relative;
+}
+
+/* the whole head opens the source */
+.source h3 button::after {
+  content: "";
+  position: absolute;
+  inset: -0.75rem -2rem -0.4rem -2.6rem;
+}
+
+.source h3 button:focus-visible {
+  outline: none;
+}
+
+.source h3 button:focus-visible::after {
+  outline: 0.16rem solid var(--teal-ink);
+  border-radius: 0.6rem;
+}
+
+.source:hover h3 {
+  color: var(--teal-ink);
+}
+
+.head p {
+  margin-top: 0.2rem;
+  color: var(--ink-soft);
+}
+
+.source img {
+  width: 8rem;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0.5rem;
+}
+
+.more {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.36s var(--ease);
+}
+
+.more > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.open .more {
+  grid-template-rows: 1fr;
+}
+
+.more section {
+  padding-top: 1.1rem;
+}
+
+.more section:last-child {
+  padding-bottom: 0.9rem;
+}
+
+.more h4 {
+  margin-bottom: 0.3rem;
+  font-size: 1.05rem;
+}
+
+.more p {
+  overflow-wrap: anywhere;
+  max-width: 62ch;
+  margin-top: 0.5rem;
+}
+
+.reasons li {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: 1.2rem;
+  padding: 0.25rem 0;
+  line-height: 1.3;
+}
+
+.reasons b {
+  font-weight: 650;
+  color: var(--teal-ink);
+}
+
+.reasons span {
+  color: var(--ink-soft);
+}
+
+.origin .action {
+  margin-right: 1.2rem;
+}
+
+.files {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.files a {
+  color: var(--teal-ink);
+  font-weight: 600;
+}
+
+audio {
+  height: 2.6rem;
+}
+
+.sources footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  min-height: 3.6rem;
+  padding: 0.6rem 2rem 0.6rem 5.2rem;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+#status {
+  flex: none;
+}
+
+.sources footer label {
+  display: flex;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.sources footer select {
+  field-sizing: content;
+  min-width: 0;
+  text-overflow: ellipsis;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
