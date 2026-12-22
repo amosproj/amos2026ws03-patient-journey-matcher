@@ -4,9 +4,9 @@ import {
   listPatients,
   match,
   openPatient,
-  Refusal,
   type Reply,
   readFile,
+  reasonOf,
   type Source,
 } from "./api.ts";
 import { createEventPanel } from "./event.ts";
@@ -53,7 +53,7 @@ const FILTERS: Record<Filter, { name: string; types?: string[] }> = {
   podcasts: { name: "Podcasts", types: ["podcast_episode"] },
 };
 const AUTOMATIC = "";
-const APPROACHES: Record<string, string> = {
+const APPROACHES: Record<MatchResult["algorithm"] | "", string> = {
   [AUTOMATIC]: "Automatic",
   keyword: "Keyword",
   graph: "Graph",
@@ -79,6 +79,7 @@ let filter: Filter = "all";
 let answers = new Map<string, Reply<MatchResult>>();
 let running: AbortController | undefined;
 let resting: ReturnType<typeof setTimeout> | undefined;
+let remembering: ReturnType<typeof setTimeout> | undefined;
 
 const stage = createStage({
   onMove: (event) => {
@@ -229,14 +230,20 @@ function arrive(event: number) {
   remember();
 }
 
-/** Keeps the place in the address, so a reload in a presentation returns to it. */
+/**
+ * Keeps the place in the address, so a reload in a presentation returns to it. Only once the
+ * ring rests: Safari takes 100 changes in ten seconds and throws an error at the next one.
+ */
 function remember() {
-  const url = new URL(location.href);
-  if (!journey || !url.searchParams.has("patient")) return;
-  url.searchParams.set("event", journey.input.journey.events[journey.now].id);
-  if (journey.view === "graph") url.searchParams.set("view", "graph");
-  else url.searchParams.delete("view");
-  history.replaceState(null, "", url);
+  clearTimeout(remembering);
+  remembering = setTimeout(() => {
+    const url = new URL(location.href);
+    if (journey?.patient.id !== url.searchParams.get("patient")) return;
+    url.searchParams.set("event", journey.input.journey.events[journey.now].id);
+    if (journey.view === "graph") url.searchParams.set("view", "graph");
+    else url.searchParams.delete("view");
+    history.replaceState(null, "", url);
+  }, REST_MS);
 }
 
 // ── Matching ───────────────────────────────────────────────────────────────
@@ -269,7 +276,7 @@ async function search(): Promise<boolean> {
     return showReply(asked, reply);
   } catch (error) {
     if (call.signal.aborted) return true;
-    const text = error instanceof Refusal ? error.message : "";
+    const text = reasonOf(error);
     tell({ title: "The search did not work", text, remedy: "again" });
     return false;
   } finally {

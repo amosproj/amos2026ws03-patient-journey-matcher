@@ -29,6 +29,7 @@ const KINDS: Record<string, { name: string; side: Side; row: number }> = {
   TumorMarker: { name: "Tumour marker", side: "found", row: TEST },
   LabTest: { name: "Lab test", side: "found", row: TEST },
   Symptom: { name: "Symptom", side: "found", row: TEST },
+  Allergy: { name: "Allergy", side: "found", row: TEST },
   VitalSigns: { name: "Vital signs", side: "found", row: TEST },
   Procedure: { name: "Procedure", side: "done", row: TREATMENT },
   Medication: { name: "Medicine", side: "done", row: TREATMENT },

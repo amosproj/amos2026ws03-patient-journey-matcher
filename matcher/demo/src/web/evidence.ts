@@ -26,9 +26,15 @@ export interface Evidence {
   sources: number;
 }
 
-/** The terms of a source, written like the ones of the journey. */
+/** The terms of a source, written like the ones of the journey: "diabetes mellitus type 2". */
 export const termsOf = ({ matched_terms = [] }: Source): string[] =>
-  matched_terms.map((term) => term.toLowerCase());
+  matched_terms.map((term) =>
+    // the graph approach names the MeSH heading "Diabetes Mellitus, Type 2"
+    term
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}]+/gu, " ")
+      .trim(),
+  );
 
 /**
  * The passage that best stands for `term`: one of the current event, else one that names it in
@@ -118,27 +124,23 @@ export function tellingTerms(terms: readonly string[]): string[] {
   );
 }
 
-/** The parts of a label, those that became one of `terms` marked. */
+/** The parts of a label, the words that became one of `terms` marked. */
 export function markTerms(
   label: string,
   words: readonly FoundTerm[],
   terms: ReadonlySet<string>,
 ): { text: string; marked: boolean }[] {
-  const parts: { text: string; marked: boolean }[] = [];
-  let rest = 0;
-  for (const { word, term } of words) {
-    if (!terms.has(term)) continue;
+  const found = words
+    .filter(({ term }) => terms.has(term))
     // the matcher reads "Salvage-Therapie" as "salvage therapie"
-    const pattern = word.split(" ").map(literally).join("[^\\p{L}\\p{N}]+");
-    const found = new RegExp(pattern, "iu").exec(label.slice(rest));
-    if (!found) continue;
-    const start = rest + found.index;
-    parts.push({ text: label.slice(rest, start), marked: false });
-    parts.push({ text: found[0], marked: true });
-    rest = start + found[0].length;
-  }
-  parts.push({ text: label.slice(rest), marked: false });
-  return parts.filter(({ text }) => text !== "");
+    .map(({ word }) => word.replaceAll(" ", "[^\\p{L}\\p{N}]+"))
+    // the first one that fits counts: "prostate cancer" before "prostate"
+    .sort((a, b) => b.length - a.length);
+  if (found.length === 0) return [{ text: label, marked: false }];
+  // whole words: "core" is no part of "Score"
+  const whole = `(?<![\\p{L}\\p{N}])(${found.join("|")})(?![\\p{L}\\p{N}])`;
+  return label
+    .split(new RegExp(whole, "iu"))
+    .map((text, index) => ({ text, marked: index % 2 === 1 }))
+    .filter(({ text }) => text !== "");
 }
-
-const literally = (word: string) => word.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&");

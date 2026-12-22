@@ -14,7 +14,14 @@ export type Reply<Answer> = { seconds: number } & (
 );
 
 /** The demo server refused a request; the message is for the visitor. */
-export class Refusal extends Error {}
+class Refusal extends Error {}
+
+/** What the visitor reads about a failure. An error of the page itself goes to the console. */
+export function reasonOf(error: unknown, otherwise = ""): string {
+  if (error instanceof Refusal) return error.message;
+  console.error(error);
+  return otherwise;
+}
 
 async function ask<Answer>(path: string, init?: RequestInit): Promise<Answer> {
   let response: Response;

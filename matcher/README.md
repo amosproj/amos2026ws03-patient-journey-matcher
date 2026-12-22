@@ -47,7 +47,7 @@ Limits:
 
 - An approach that names no `matched_terms`, such as `ai_summary`, cannot be traced to events; the page shows its `explanation` instead.
 - The row of an event follows from the words of its `type`; a type without a known word counts as a visit.
-- The graph shows the 11 latest facts on each side, and none about who treated the patient.
+- The graph shows up to 11 facts on each side, the latest ones, and none about who treated the patient.
 - Labels stay in the language of the file. Pictures and episodes load from their origin, so they need the internet.
 
 ## Semantic matching

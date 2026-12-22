@@ -76,6 +76,8 @@ test("the details of an event get readable names and units", () => {
       nt_probnp_pg_ml: 3850,
       psa_ng_ml: "< 0,03",
       lvef_percent: 27,
+      cd34_yield_10e6_per_kg: 7.4,
+      dose: "5 mg 1-0-0",
       decision: "radical_prostatectomy",
       concurrent_adt: true,
       medication: ["Bisoprolol 5 mg", "Apixaban"],
@@ -87,8 +89,11 @@ test("the details of an event get readable names and units", () => {
     { name: "NT proBNP", value: "3850 pg/ml" },
     { name: "PSA", value: "< 0,03 ng/ml" },
     { name: "LVEF", value: "27 %" },
+    { name: "Cd34 yield 10e6 per kg", value: "7.4" },
+    { name: "Dose", value: "5 mg 1-0-0" },
     { name: "Decision", value: "radical prostatectomy" },
     { name: "Concurrent ADT", value: "yes" },
     { name: "Medication", value: "Bisoprolol 5 mg, Apixaban" },
   ]);
+  expect(detailsOf({ _percent: 5 })).toEqual([{ name: "", value: "5 %" }]);
 });

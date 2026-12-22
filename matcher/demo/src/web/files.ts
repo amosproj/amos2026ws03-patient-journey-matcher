@@ -1,4 +1,4 @@
-import { Refusal } from "./api.ts";
+import { reasonOf } from "./api.ts";
 import { byId, h } from "./page.ts";
 
 /** Lets the visitor choose a file with a button or drop one anywhere on the page. */
@@ -21,7 +21,10 @@ export function listenForFiles(onFile: (file: File) => void) {
   const holdsFile = (event: DragEvent) =>
     event.dataTransfer?.types.includes("Files") ?? false;
   document.addEventListener("dragenter", (event) => {
-    if (holdsFile(event)) dropArea.hidden = false;
+    if (!holdsFile(event)) return;
+    // it is about an earlier file, and the drop area would lie behind it
+    byId<HTMLDialogElement>("refused").close();
+    dropArea.hidden = false;
   });
   document.addEventListener("dragover", (event) => event.preventDefault());
   dropArea.addEventListener("dragleave", () => {
@@ -37,8 +40,7 @@ export function listenForFiles(onFile: (file: File) => void) {
 
 /** Says why something cannot be opened. */
 export function refuse(error: unknown, name: string) {
-  const reason =
-    error instanceof Refusal ? error.message : "It cannot be read.";
+  const reason = reasonOf(error, "It cannot be read.");
   byId("refused-text").replaceChildren(h("b", {}, name), "\n", reason);
   const dialog = byId<HTMLDialogElement>("refused");
   if (!dialog.open) dialog.showModal();

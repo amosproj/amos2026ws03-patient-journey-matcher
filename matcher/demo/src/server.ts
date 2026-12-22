@@ -33,7 +33,8 @@ const CONTENT_SECURITY_POLICY = [
   "form-action 'none'",
   "frame-ancestors 'none'",
 ].join("; ");
-const MAX_BODY_BYTES = 20_000_000;
+// The MCP server takes 4 MiB: a larger file could be opened, but not matched.
+const MAX_BODY_BYTES = 4_000_000;
 
 /**
  * The demo UI: the page, the synthetic patients and the two tools of the MCP server. It keeps
@@ -139,9 +140,10 @@ async function readBody(request: IncomingMessage): Promise<unknown> {
   let size = 0;
   for await (const chunk of request) {
     size += chunk.length;
-    if (size > MAX_BODY_BYTES) throw new InputError("It is larger than 20 MB.");
-    chunks.push(chunk);
+    // read on to the end: a browser takes no answer while it is still sending
+    if (size <= MAX_BODY_BYTES) chunks.push(chunk);
   }
+  if (size > MAX_BODY_BYTES) throw new InputError("It is larger than 4 MB.");
   try {
     return JSON.parse(Buffer.concat(chunks).toString());
   } catch {

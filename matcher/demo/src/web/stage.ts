@@ -91,6 +91,7 @@ export function createStage({ onMove }: { onMove: (event: number) => void }) {
   /** The earlier events that the sources build on. */
   let marked: readonly number[] = [];
   let stopMoving = () => {};
+  let stopUnfolding = () => {};
   let stopFlattening = () => {};
   /** When the opened journey has unfolded and its sources may appear. */
   let ready = 0;
@@ -356,8 +357,10 @@ export function createStage({ onMove }: { onMove: (event: number) => void }) {
       stops: () => stops,
       now: () => now,
       holds: ({ clientY }) =>
-        flat === 0 ||
-        clientY > byId("graph").getBoundingClientRect().bottom + 0.4 * rem(),
+        // while the line unfolds, a press is the second one of a double click on the patient
+        origin === undefined &&
+        (flat === 0 ||
+          clientY > byId("graph").getBoundingClientRect().bottom + 0.4 * rem()),
       tipOf: (event) => ({
         about: fullDate(track.dates[event]),
         text: track.labels[event],
@@ -390,6 +393,7 @@ export function createStage({ onMove }: { onMove: (event: number) => void }) {
       // a file of the visitor can have the ID of a listed patient and other events
       const from = start?.length === next.dates.length ? start : undefined;
       stopMoving();
+      stopUnfolding();
       stopFlattening();
       flat = Math.round(flat);
       track = next;
@@ -405,7 +409,8 @@ export function createStage({ onMove }: { onMove: (event: number) => void }) {
       layout();
       if (!from) return;
       ready = performance.now() + UNFOLD_MS;
-      stopMoving = animate(
+      // on its own: a step to another event must not leave the line half unfolded
+      stopUnfolding = animate(
         UNFOLD_MS,
         easeInOut,
         (share) => {
@@ -415,7 +420,6 @@ export function createStage({ onMove }: { onMove: (event: number) => void }) {
         () => {
           origin = undefined;
           picture.classList.remove("unfolding");
-          position = stops[now].x;
           draw();
         },
       );

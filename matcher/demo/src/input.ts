@@ -1,9 +1,4 @@
-import {
-  conditionTerm,
-  type EventWord,
-  eventWords,
-  isGeneric,
-} from "@matcher/approaches";
+import { conditionTerm, eventWords, isGeneric } from "@matcher/approaches";
 import {
   type MatchJourneyInput,
   matchJourneyInputSchema,
@@ -91,7 +86,7 @@ function asArguments(file: unknown): unknown {
  * health problem or medicine also under its MeSH heading, which the graph approach matches by.
  */
 function foundTerms(event: Parameters<typeof eventWords>[0]): FoundTerm[] {
-  return eventWords(event).flatMap(({ word, term }: EventWord) => {
+  return eventWords(event).flatMap(({ word, term }) => {
     if (term === null || isGeneric(term)) return [];
     const heading = conditionTerm(term);
     return heading && heading !== term

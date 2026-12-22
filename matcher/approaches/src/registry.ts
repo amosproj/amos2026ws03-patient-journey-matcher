@@ -15,7 +15,6 @@ export {
 // for the demo UI: which words of an event the matcher searches, and as what
 export {
   conditionTerm,
-  type EventWord,
   eventWords,
   isGeneric,
   keywordTermEvidence,

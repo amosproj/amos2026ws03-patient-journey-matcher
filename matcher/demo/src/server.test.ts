@@ -1,5 +1,6 @@
 import { request, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
+import { json } from "node:stream/consumers";
 import { afterAll, beforeAll, beforeEach, expect, test, vi } from "vitest";
 import type { CallTool } from "./mcp.ts";
 import type { Patients } from "./patients.ts";
@@ -128,6 +129,22 @@ test("a file that cannot be read is refused with the reason", async () => {
   expect(await noJson.json()).toEqual({ message: "It is not valid JSON." });
   const other = await post("/api/read", '{"hello": 1}');
   expect(other.status).toBe(400);
+});
+
+test("a file larger than the matcher takes is refused once it has arrived", async () => {
+  const answer = await new Promise((done, fail) => {
+    const upload = request(`${base}/api/read`, { method: "POST" });
+    upload.on("error", fail).on("response", async (response) => {
+      // a browser drops an answer that comes while it is still sending
+      done({ isSent: upload.writableEnded, body: await json(response) });
+    });
+    upload.write(Buffer.alloc(4_000_001));
+    setTimeout(() => upload.end(), 50);
+  });
+  expect(answer).toEqual({
+    isSent: true,
+    body: { message: "It is larger than 4 MB." },
+  });
 });
 
 test("an unexpected failure is not described to the page", async () => {

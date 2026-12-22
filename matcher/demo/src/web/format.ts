@@ -136,7 +136,6 @@ const KEPT_WORDS: Record<string, string> = {
   mwt: "MWT",
   hb: "Hb",
   pt: "pT",
-  dose: "dose",
 };
 const UNITS: [RegExp, string][] = [
   [/_ml_min(_1_73_m2)?$/, "ml/min"],
@@ -145,7 +144,8 @@ const UNITS: [RegExp, string][] = [
   [/_(mg|ng|pg|g)_(ml|dl|g|l)$/, "$1/$2"],
   [/_u_l$/, "U/l"],
   [/_percent$/, "%"],
-  [/_(kg|cm|mm|ms|mg)$/, "$1"],
+  // not a count such as `cd34_yield_10e6_per_kg`
+  [/(?<!_per)_(kg|cm|mm|ms|mg)$/, "$1"],
   [/_gy$/, "Gy"],
   [/_mmhg$/, "mmHg"],
   [/_bpm$/, "/min"],
@@ -192,7 +192,7 @@ export function detailsOf(parameters: Record<string, unknown> = {}): Detail[] {
 }
 
 export const capitalized = (text: string) =>
-  text[0].toUpperCase() + text.slice(1);
+  text.charAt(0).toUpperCase() + text.slice(1);
 
 function readable(value: unknown): string {
   if (typeof value === "string") return value.replaceAll("_", " ").trim();

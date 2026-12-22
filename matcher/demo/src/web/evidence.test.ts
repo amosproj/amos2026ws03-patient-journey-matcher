@@ -83,6 +83,22 @@ test("the event that most sources share comes first", () => {
   ]);
 });
 
+test("a MeSH heading with a comma leads to its event too", () => {
+  const diabetes = {
+    event: 0,
+    label: "Diabetes mellitus Typ 2",
+    row: TURNING_POINT,
+    terms: {
+      label: found(["diabetes mellitus typ 2", "diabetes mellitus type 2"]),
+      details: [],
+    },
+  };
+  const sources = [source("a", "Diabetes Mellitus, Type 2")];
+  expect(evidenceOf(sources, [diabetes], 0)).toMatchObject([
+    { event: 0, terms: ["diabetes mellitus type 2"] },
+  ]);
+});
+
 test("events after the current one and unknown terms are no evidence", () => {
   const evidence = evidenceOf(
     [source("a", "recurrence", "migraine")],
@@ -109,5 +125,14 @@ test("the words behind the terms are marked in the label", () => {
   expect(markTerms("Nachsorge nach Salvage-Therapie", words, terms)).toEqual([
     { text: "Nachsorge nach ", marked: false },
     { text: "Salvage-Therapie", marked: true },
+  ]);
+});
+
+test("only whole words are marked, in any order", () => {
+  const words = found(["prostate", "prostate"], ["gleason", "gleason"]);
+  const terms = new Set(["prostate", "gleason"]);
+  expect(markTerms("Gleason, radical prostatectomy", words, terms)).toEqual([
+    { text: "Gleason", marked: true },
+    { text: ", radical prostatectomy", marked: false },
   ]);
 });
