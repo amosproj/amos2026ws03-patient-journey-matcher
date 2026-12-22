@@ -9,10 +9,11 @@ import {
   reasonOf,
   type Source,
 } from "./api.ts";
+import { showBenchmark } from "./benchmark.ts";
 import { createEventPanel } from "./event.ts";
 import { evidenceOf, termsOf } from "./evidence.ts";
 import { listenForFiles, refuse } from "./files.ts";
-import { counted, span } from "./format.ts";
+import { APPROACH_NAMES, counted, span } from "./format.ts";
 import { createGraphView } from "./graph-view.ts";
 import {
   type OpenJourney,
@@ -53,15 +54,7 @@ const FILTERS: Record<Filter, { name: string; types?: string[] }> = {
   podcasts: { name: "Podcasts", types: ["podcast_episode"] },
 };
 const AUTOMATIC = "";
-const APPROACHES: Record<MatchResult["algorithm"] | "", string> = {
-  [AUTOMATIC]: "Automatic",
-  keyword: "Keyword",
-  graph: "Graph",
-  ai_summary: "AI summary",
-  graph_keyword: "Graph and keyword",
-  graph_keyword_rerank: "Graph and keyword, reranked",
-  ai_summary_rerank: "AI summary, reranked",
-};
+const APPROACHES = { [AUTOMATIC]: "Automatic", ...APPROACH_NAMES };
 /** While the ring moves over the line, only the event it rests on is matched. */
 const REST_MS = 140;
 /** An answer that is there sooner needs no sign of waiting. */
@@ -74,6 +67,8 @@ const status = byId("status");
 const approach = byId<HTMLSelectElement>("approach");
 
 let journey: OpenJourney | undefined;
+/** The approach of the sources on the page. */
+let inUse: MatchResult["algorithm"] | undefined;
 let filter: Filter = "all";
 /** The answers of this journey, for going back and forth without another search. */
 let answers = new Map<string, Reply<MatchResult>>();
@@ -209,6 +204,7 @@ function leave() {
   player.stop();
   running?.abort();
   journey = undefined;
+  inUse = undefined;
   setScreen("start");
   if (id) start.focus(id);
   document.title = "Journey Matcher";
@@ -276,6 +272,7 @@ async function search(): Promise<boolean> {
     return showReply(asked, reply);
   } catch (error) {
     if (call.signal.aborted) return true;
+    inUse = undefined;
     const text = reasonOf(error);
     tell({ title: "The search did not work", text, remedy: "again" });
     return false;
@@ -289,6 +286,7 @@ async function search(): Promise<boolean> {
 }
 
 function showReply(asked: OpenJourney, reply: Reply<MatchResult>): boolean {
+  inUse = reply.answer?.algorithm;
   if (reply.error) {
     tell(failureMessage(reply.error));
     return false;
@@ -379,6 +377,7 @@ approach.append(
   ),
 );
 approach.addEventListener("change", () => search());
+byId("compare").addEventListener("click", () => showBenchmark(inUse));
 byId("back").addEventListener("click", () => {
   leave();
   history.pushState(null, "", location.pathname);

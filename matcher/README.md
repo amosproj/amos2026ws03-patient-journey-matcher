@@ -42,6 +42,7 @@ Shows a match to an audience. `make -j2 start demo` starts the MCP server and th
 - **Patient:** a synthetic journey of [`patientdata/`](../patientdata/patientdata.md), or your own `timeline.json` or `graph.json`, chosen or dropped on the page. Synthetic data only.
 - **Current event:** drag the ring, click an event, use the arrow keys or a clicker, or play the journey; the sources follow. The address keeps the place, so a reload returns to it.
 - **Why a source fits:** point at a source to see which events its terms come from, open it for its summary and files.
+- **Which approach is best:** Benchmark shows the ranking quality and response time of each approach from the [comparison of the approaches](../research/approach-comparison-summary.md).
 
 Limits:
 

@@ -143,6 +143,38 @@
     gap: 0.2rem 2rem;
     padding: 0.9rem 1.25rem 0.9rem 3.75rem;
   }
+
+  /* the name of an approach stands above its two bars */
+  .benchmark {
+    padding: 1.6rem 1.25rem;
+  }
+
+  .benchmark h2 {
+    font-size: 1.5rem;
+  }
+
+  .benchmark tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 1rem;
+  }
+
+  .benchmark thead th {
+    padding: 0 0 0.6rem;
+  }
+
+  .benchmark thead th:first-child {
+    display: none;
+  }
+
+  .benchmark tbody th {
+    grid-column: 1 / -1;
+    padding: 0.8rem 0 0.3rem;
+  }
+
+  .benchmark td {
+    padding: 0.15rem 0;
+  }
 }
 
 @media (max-width: 480px) {

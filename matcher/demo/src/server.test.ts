@@ -2,6 +2,7 @@ import { request, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { json } from "node:stream/consumers";
 import { afterAll, beforeAll, beforeEach, expect, test, vi } from "vitest";
+import type { Benchmark } from "./benchmark.ts";
 import type { CallTool } from "./mcp.ts";
 import type { Patients } from "./patients.ts";
 import { createDemoServer } from "./server.ts";
@@ -11,11 +12,19 @@ const patients: Patients = {
   list: async () => [{ id: "a", title: "A", area: "B", events: [] }],
   open: async (id) => (id === "a" ? { id, title: "A" } : undefined),
 };
+const benchmark = {
+  journeys: 1,
+  approaches: [{ algorithm: "keyword", quality: 0.4, seconds: 0.1 }],
+} as Benchmark;
 let server: Server;
 let base = "";
 
 beforeAll(async () => {
-  server = createDemoServer({ patients, callTool });
+  server = createDemoServer({
+    patients,
+    benchmark: async () => benchmark,
+    callTool,
+  });
   await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
   base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
 });
@@ -76,6 +85,12 @@ test("patients are listed and opened", async () => {
     title: "A",
   });
   expect((await fetch(`${base}/api/patient?id=b`)).status).toBe(404);
+});
+
+test("the comparison of the approaches comes as it was read", async () => {
+  expect(await (await fetch(`${base}/api/benchmark`)).json()).toEqual(
+    benchmark,
+  );
 });
 
 test("a match goes to the tool as it is and says how long it took", async () => {

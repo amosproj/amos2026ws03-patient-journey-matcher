@@ -2,6 +2,7 @@ import type {
   MatchResult,
   SourceDownloads,
 } from "@matcher/mcp-server/contract";
+import type { Benchmark } from "../benchmark.ts";
 import type { PatientInput } from "../input.ts";
 import type { Patient, PatientSummary } from "../patients.ts";
 
@@ -51,5 +52,6 @@ export const readFile = (text: string) =>
   ask<PatientInput>("/api/read", post(text));
 export const match = (request: object, signal: AbortSignal) =>
   ask<Reply<MatchResult>>("/api/match", post(JSON.stringify(request), signal));
+export const getBenchmark = () => ask<Benchmark>("/api/benchmark");
 export const getSource = (id: string) =>
   ask<Reply<SourceDownloads>>(`/api/source?id=${encodeURIComponent(id)}`);

@@ -1,0 +1,128 @@
+/* How the approaches compare: one row each, the best ranking first. */
+
+.benchmark {
+  /* the other approaches, beside the best one in teal */
+  --context: #a9b6c7;
+  --axis: #c2cbd8;
+  width: min(68rem, 94vw);
+  padding: 2.4rem 2.8rem 2.2rem;
+}
+
+.benchmark > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2rem;
+}
+
+.benchmark h2 {
+  font-size: 2rem;
+  line-height: 1.15;
+}
+
+.benchmark header button {
+  color: var(--ink-soft);
+}
+
+.benchmark header button:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.benchmark p {
+  max-height: none;
+  white-space: normal;
+}
+
+#benchmark-lede {
+  margin: 0.5rem 0 2.2rem;
+  max-width: 52ch;
+  font-size: 1.2rem;
+  color: var(--ink-soft);
+}
+
+.benchmark table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.benchmark table[hidden] {
+  display: none;
+}
+
+.benchmark th {
+  text-align: left;
+  font-weight: 600;
+}
+
+.benchmark thead th {
+  vertical-align: bottom;
+  padding: 0 1rem 0.9rem;
+  font-weight: 650;
+}
+
+.benchmark thead th:first-child {
+  width: 16rem;
+  padding-left: 0;
+}
+
+.benchmark thead small {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.benchmark tbody th {
+  padding: 0.5rem 1rem 0.5rem 0;
+}
+
+/* the approach whose sources the page shows */
+.benchmark tbody small {
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--teal) 14%, #fff);
+  color: var(--teal-ink);
+  font-size: 0.8rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+/* each bar grows from the axis at the left of its column */
+.benchmark td {
+  padding: 0.5rem 1rem 0.5rem 0;
+  border-left: 1px solid var(--axis);
+}
+
+.benchmark td div {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.benchmark .fill {
+  /* the room after the longest bar is for its value */
+  width: calc(var(--share) * (100% - 4.4rem));
+  height: 1.05rem;
+  border-radius: 0 4px 4px 0;
+  background: var(--context);
+}
+
+.benchmark .best .fill {
+  background: var(--teal);
+}
+
+.benchmark td span:last-child {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.benchmark .note {
+  margin: 2rem 0 0;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}

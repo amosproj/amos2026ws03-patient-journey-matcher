@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="/graph.css" />
     <link rel="stylesheet" href="/lines.css" />
     <link rel="stylesheet" href="/sources.css" />
+    <link rel="stylesheet" href="/benchmark.css" />
     <link rel="stylesheet" href="/narrow.css" />
     <script type="module" src="/main.ts"></script>
   </head>
@@ -31,6 +32,7 @@
           <nav>
             <button type="button" id="back" class="on-stage">All patients</button>
             <button type="button" class="open-file on-stage">Open a file</button>
+            <button type="button" id="compare">Benchmark</button>
           </nav>
         </header>
 
@@ -130,6 +132,24 @@
         <button type="button" class="open-file action">Choose another file</button>
         <button type="submit">Close</button>
       </form>
+    </dialog>
+    <dialog id="benchmark" class="benchmark" aria-labelledby="benchmark-title" closedby="any">
+      <header>
+        <h2 id="benchmark-title">Which approach finds the best sources?</h2>
+        <form method="dialog"><button type="submit">Close</button></form>
+      </header>
+      <p id="benchmark-lede"></p>
+      <table id="benchmark-table">
+        <thead>
+          <tr>
+            <th scope="col">Approach</th>
+            <th scope="col">Ranking quality<small>nDCG@10 from 0 to 1, higher is better</small></th>
+            <th scope="col">Response time<small id="benchmark-timed"></small></th>
+          </tr>
+        </thead>
+        <tbody id="benchmark-rows"></tbody>
+      </table>
+      <p class="note" id="benchmark-note"></p>
     </dialog>
     <input type="file" id="file" accept=".json,application/json" hidden />
   </body>

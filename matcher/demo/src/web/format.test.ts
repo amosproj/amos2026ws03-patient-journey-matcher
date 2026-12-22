@@ -3,10 +3,12 @@ import type { Source } from "./api.ts";
 import {
   abstractParts,
   detailsOf,
+  duration,
   fullDate,
   people,
   sourceLine,
   span,
+  verdict,
 } from "./format.ts";
 
 const plain = (text: string) => text.replaceAll("\xa0", " ");
@@ -96,4 +98,37 @@ test("the details of an event get readable names and units", () => {
     { name: "Medication", value: "Bisoprolol 5 mg, Apixaban" },
   ]);
   expect(detailsOf({ _percent: 5 })).toEqual([{ name: "", value: "5 %" }]);
+});
+
+test("a response time keeps two figures", () => {
+  expect([4.064, 1.2059, 0.3214, 0.1484].map(duration)).toEqual([
+    "4.1 s",
+    "1.2 s",
+    "0.32 s",
+    "0.15 s",
+  ]);
+});
+
+test("the comparison names the best approach and whether it is more than chance", () => {
+  const benchmark = {
+    journeys: 19,
+    points: 37,
+    judges: 3,
+    rankedOn: 10_000,
+    timedOn: 790_029,
+    approaches: [
+      { algorithm: "ai_summary_rerank" as const, quality: 0.69, seconds: 4 },
+      { algorithm: "keyword" as const, quality: 0.38, seconds: 0.1 },
+    ],
+    isClearlyBest: true,
+  };
+  expect(verdict(benchmark)).toBe(
+    "Best: AI summary, reranked. It is ahead of every other approach beyond chance, for each judge.",
+  );
+  expect(verdict({ ...benchmark, isClearlyBest: false })).toBe(
+    "Best: AI summary, reranked. Its lead over some approaches may be chance.",
+  );
+  expect(verdict({ ...benchmark, approaches: [] })).toBe(
+    "There is no comparison yet.",
+  );
 });

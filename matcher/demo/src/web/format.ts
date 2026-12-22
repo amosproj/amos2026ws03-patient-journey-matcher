@@ -1,6 +1,18 @@
+import type { MatchResult } from "@matcher/mcp-server/contract";
+import type { Benchmark } from "../benchmark.ts";
 import type { Source } from "./api.ts";
 
 // The texts of the page that are made from the data.
+
+/** The approaches as the page names them, in the order of its choice. */
+export const APPROACH_NAMES: Record<MatchResult["algorithm"], string> = {
+  keyword: "Keyword",
+  graph: "Graph",
+  ai_summary: "AI summary",
+  graph_keyword: "Graph and keyword",
+  graph_keyword_rerank: "Graph and keyword, reranked",
+  ai_summary_rerank: "AI summary, reranked",
+};
 
 const format = (options: Intl.DateTimeFormatOptions) => {
   const formatter = new Intl.DateTimeFormat("en-GB", {
@@ -189,6 +201,20 @@ export function detailsOf(parameters: Record<string, unknown> = {}): Detail[] {
       },
     ];
   });
+}
+
+/** "4.1 s", "0.32 s" */
+export const duration = (seconds: number) =>
+  `${seconds.toFixed(seconds < 1 ? 2 : 1)} s`;
+
+/** Which approach ranks best, and whether that is more than chance. */
+export function verdict({ approaches, isClearlyBest }: Benchmark): string {
+  const [best] = approaches;
+  if (!best) return "There is no comparison yet.";
+  const lead = isClearlyBest
+    ? "It is ahead of every other approach beyond chance, for each judge."
+    : "Its lead over some approaches may be chance.";
+  return `Best: ${APPROACH_NAMES[best.algorithm]}. ${lead}`;
 }
 
 export const capitalized = (text: string) =>

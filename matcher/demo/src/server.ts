@@ -10,6 +10,7 @@ import {
   localhostHostValidation,
   localhostOriginValidation,
 } from "@modelcontextprotocol/node";
+import type { Benchmark } from "./benchmark.ts";
 import { InputError, readInput } from "./input.ts";
 import type { CallTool } from "./mcp.ts";
 import type { Patients } from "./patients.ts";
@@ -37,14 +38,17 @@ const CONTENT_SECURITY_POLICY = [
 const MAX_BODY_BYTES = 4_000_000;
 
 /**
- * The demo UI: the page, the synthetic patients and the two tools of the MCP server. It keeps
- * and logs nothing of a journey, and like the MCP server it only accepts calls of this computer.
+ * The demo UI: the page, the synthetic patients, the comparison of the approaches and the two
+ * tools of the MCP server. It keeps and logs nothing of a journey, and like the MCP server it
+ * only accepts calls of this computer.
  */
 export function createDemoServer({
   patients,
+  benchmark,
   callTool,
 }: {
   patients: Patients;
+  benchmark: () => Promise<Benchmark>;
   callTool: CallTool;
 }): Server {
   const validateHost = localhostHostValidation();
@@ -72,6 +76,8 @@ export function createDemoServer({
       const patient = await patients.open(url.searchParams.get("id") ?? "");
       if (patient) sendJson(response, 200, patient);
       else sendJson(response, 404, { message: "There is no such patient." });
+    } else if (called === "GET /api/benchmark") {
+      sendJson(response, 200, await benchmark());
     } else if (called === "POST /api/read") {
       sendJson(response, 200, readInput(await readBody(request)));
     } else if (called === "POST /api/match") {
