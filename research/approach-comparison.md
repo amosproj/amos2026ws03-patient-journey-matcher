@@ -7,9 +7,9 @@ For #70: the four matchers that `match_journey` offered then, compared on [bench
 ## Result
 
 - **The reranked AI summary approach ranks best.** Reranking the first 20 of the AI summary approach with Qwen3-Reranker-4B gives an nDCG@10 of 0.695, ahead of every other variant beyond chance, also for each judge alone: of the reranked fusion by 0.113 (corrected p 0.009) and of the AI summary approach alone by 0.132 (<0.001). It has the best precision@5 (0.795) and the fewest results on a wrong disease or situation (11 %).
-- **Then come the reranked fusion and the AI summary approach with Qwen, level with each other.** Reranking the first 20 of the fusion of graph and keyword with Qwen3-Reranker-4B gives an nDCG@10 of 0.582, the AI summary approach with Qwen 0.563; the difference is not beyond chance. Then come the AI summary approach with BGE-M3 (0.469), the fusion (0.411), keyword with the term proximity bonus (0.394), keyword (0.381) and graph (0.309). Both leaders are ahead of the fusion, keyword and graph beyond chance, on both sets of journeys and with the votes of each judge alone; ahead of BGE-M3 only Qwen is (corrected p 0.005, the reranked fusion 0.051).
+- **Then come the reranked fusion and the AI summary approach with Qwen, level with each other.** Reranking the first 20 of the fusion of graph and keyword with Qwen3-Reranker-4B gives an nDCG@10 of 0.582, the AI summary approach with Qwen 0.563; the difference is not beyond chance. Then come the AI summary approach with BGE-M3 (0.469), the fusion (0.411), keyword with the term proximity bonus (0.394), keyword (0.381) and graph (0.309). The reranked fusion and Qwen are both ahead of the fusion, keyword and graph beyond chance, on both sets of journeys and with the votes of each judge alone; of the two, only Qwen is also ahead of BGE-M3 beyond chance (corrected p 0.005, the reranked fusion 0.051).
 - **The reranker lifts the fusion by 0.172,** in 15 of 19 journeys. Precision@5 rises to 0.730 and the results on a wrong disease or situation fall to 14 % ([what the reranker adds](#what-the-reranker-adds)).
-- **The term proximity bonus does not raise keyword beyond chance.** It adds 0.013 (0.381 to 0.394), higher in 15 journeys and lower in 3, but the corrected p is 0.074, and no judge alone puts it beyond chance either. It mostly reorders the same results: as many have grade 3 and as many grade 0 as keyword's ([term proximity](#term-proximity)).
+- **The term proximity bonus does not raise keyword beyond chance.** It adds 0.013 (0.381 to 0.394), higher in 15 journeys and lower in 3, but the corrected p is 0.066, and no judge alone puts it beyond chance either. It mostly reorders the same results: as many have grade 3 and as many grade 0 as keyword's ([term proximity](#term-proximity)).
 - **BGE-M3 comes fourth, but is not clearly ahead of the variants without a model.** The jury puts it ahead of graph and keyword (corrected p 0.010 and 0.043), but GPT-6.1 Sol alone puts it ahead of neither, and the method asks that a lead of an AI-based variant holds for each judge. Whether it beats the fusion is open. Its new sources were graded later by the three judges of the jury ([later variants](#later-variants)). It also fails 9 of the 18 controlled pairs, a guard of the method.
 - **Keyword, graph and their fusion are close.** The fusion is ahead of graph beyond chance. Between keyword and graph, and between the fusion and keyword, the benchmark cannot tell.
 - **Keyword shows the most results on a wrong disease or situation:** 36 % of its first 10, with or without the bonus, against 11 to 30 % for the others.
@@ -126,9 +126,9 @@ The reranked AI summary approach is the best variant in seven of nine areas, mos
 | Fusion of graph and keyword | 0.411 | 0.582 | +0.172 | 15 / 4 | <0.001 |
 | AI summary with Qwen | 0.563 | 0.695 | +0.132 | 16 / 3 | <0.001 |
 
-- **The gain holds** for each judge alone (corrected p 0.002 or less), on `dev` (+0.173) and on `holdout` (+0.170). Precision@5 rises from 0.503 to 0.730, the share of grade 0 in the first 10 falls from 26 % to 14 %.
+- **The gain holds** for each judge alone (corrected p <0.001), on `dev` (+0.173) and on `holdout` (+0.170). Precision@5 rises from 0.503 to 0.730, the share of grade 0 in the first 10 falls from 26 % to 14 %.
 - **It wins by the order, not by new sources.** Its first 10 come from the first 20 of the fusion, and only 11 of its fitting sources are in no other first 10, against 58 for the reranked AI summary approach.
-- **Clearly the best variant in prostate cancer (0.753) and autoimmune diseases (0.656),** about 0.12 ahead of the next, and weakest in heart (0.452). At `anthracycline-cardiomyopathy-e18` it moves the treatments of the history above the focus and drops from the fusion's 0.604 to 0.346 ([failure modes](graph-keyword-reranking.md#failure-modes)).
+- **The best variant in prostate cancer (0.753) and in diabetes and metabolism (0.472),** and weakest in heart (0.452). At `anthracycline-cardiomyopathy-e18` it moves the treatments of the history above the focus and drops from the fusion's 0.604 to 0.346 ([failure modes](graph-keyword-reranking.md#failure-modes)).
 - **The 8-bit build of the first study ranks alike.** Its lists, made on a MacBook, score 0.584 with the same grades; they have the same first 10 as the bf16 lists at 8 of 37 points and the same ten sources at 25, 9.7 of 10 on average.
 - **The AI summary approach with the same reranker.** `ai_summary_rerank` (#134) reranks the first 20 of `ai_summary` and lifts it by 0.132 to 0.695, in 16 of 19 journeys and for each judge alone (corrected p <0.001), ahead of the reranked fusion by 0.113 (0.009). The offline study reranked the first 50 and reached 0.712 ([candidates](ai-model-candidates.md)); 20 rank as well, with a few more results of grade 0 ([study](ai-summary-reranking.md#the-vm-run)).
 
@@ -136,7 +136,7 @@ The reranked AI summary approach is the best variant in seven of nine areas, mos
 
 `keyword-proximity` is keyword with the [term proximity](../Documentation/design/keyword-matching.md) bonus switched on (#130): a source whose title or summary names two medical terms of the focus close together gains up to 15 % of the best keyword score. The weight 0.15 and the window of 10 words are the values the debug UI starts with, fixed before any run. The bonus is off by default.
 
-- **No gain beyond chance.** +0.013 in nDCG@10 (0.381 to 0.394): higher at 23 points, lower at 7, the same at 7; higher in 15 journeys, lower in 3. The corrected p is 0.074, for each judge alone 0.087 to 0.207. Precision@5 rises from 0.449 to 0.470, off-target@10 stays at 0.359.
+- **No gain beyond chance.** +0.013 in nDCG@10 (0.381 to 0.394): higher at 23 points, lower at 7, the same at 7; higher in 15 journeys, lower in 3. The corrected p is 0.066, for each judge alone 0.077 to 0.199. Precision@5 rises from 0.449 to 0.470, off-target@10 stays at 0.359.
 - **It reorders, it does not find.** On average 9.3 of its first 10 are keyword's, at 3 points in the same order, and their grades add up alike: 107 of grade 3 and 133 of grade 0 for both.
 - **It lifts a title that names the drug and the disease.** At `prostate-metastatic-hormone-sensitive-e07` (+0.110) "Darolutamide and Survival in Metastatic, Hormone-Sensitive Prostate Cancer" moves from third to first. Three papers on anaemia and transfusion (grade 0) stay in the first 10.
 - **It lifts as readily a title that only names the disease.** At `lupus-nephritis-e07` (−0.140) a case report of lupus nephritis after belimumab, whose title names lupus nephritis and SLE side by side (grade 1), moves to the top, and the review "Lupus nephritis: an update" (grade 3) drops out of the first 10.
@@ -203,7 +203,7 @@ The two variants of 2026-12-09 and the two reranker builds of the [first study](
 | GPT-6.1 Sol | 90 % | 98 % | 0.948 | +0.06 |
 | Gemini 4 Neon | 85 % | 100 % | 0.941 | +0.09 |
 
-All three pass the bar of 0.88, but all three graded the calibration pairs a little more leniently than before. No result depends on it: with the 34 new sources at grade 0, the reranked fusion scores 0.565 and is still ahead of the fusion beyond chance (corrected p 0.003), and keyword with the bonus scores 0.389. The rule of the jury gave 27 of the new pairs a grade, and 7 went to the fourth judge (3 to Claude Opus 5.5, 2 to each of the others); its rulings are in [`rulings.json`](../matcher/evaluation/benchmark/v1/rulings.json). As the whole pool was not graded again, the reading with every source graded in one round is missing for these variants.
+All three pass the bar of 0.88, but all three graded the calibration pairs a little more leniently than before. No result depends on it: with the 34 new sources at grade 0, the reranked fusion scores 0.565 and is still ahead of the fusion beyond chance (corrected p 0.002), and keyword with the bonus scores 0.389. The rule of the jury gave 27 of the new pairs a grade, and 7 went to the fourth judge (3 to Claude Opus 5.5, 2 to each of the others); its rulings are in [`rulings.json`](../matcher/evaluation/benchmark/v1/rulings.json). As the whole pool was not graded again, the reading with every source graded in one round is missing for these variants.
 
 ### Older health problems and medicines (#132)
 
@@ -266,7 +266,7 @@ Read from the lists of this run and the steps of the matchers at their worst poi
 
 ### Graph
 
-- **Strong** where it knows the diagnosis and the drug: at `pulmonary-fibrosis-e06` (0.836, eight of ten results of grade 3) only the reranked fusion does better, and at `afib-diabetes-kidney-e04` (0.690) only BGE-M3. It is the best single approach for prostate cancer.
+- **Strong** where it knows the diagnosis and the drug: at `pulmonary-fibrosis-e06` (0.836, eight of ten results of grade 3) only the two reranked variants do better, and at `afib-diabetes-kidney-e04` (0.690) only the reranked AI summary approach and BGE-M3. It is the best single approach for prostate cancer.
 - **Weak:** the lowest nDCG@10, and 7 of 37 points without any fitting source. It returns PubMed papers only, as its index comes from PubTator3.
 - **No diagnosis, no results.** At 4 points the list is empty, because no diagnosis of the journey could be mapped: severe asthma in a journey of one event (`asthma-biologic-e01`), HIV (`hiv-new-diagnosis-e05` and `-e09`, where only the infections the journey rules out were mapped), and a fatty liver that is still a suspicion (`obesity-fatty-liver-e05`).
 - **A revised diagnosis stays.** At `multiple-sclerosis-revised-e06` the first working diagnosis, migraine with aura, is still the patient's diagnosis and multiple sclerosis is not: five of ten results are about migraine or a headache with aura (0.050). The same journey scores 0.020 at its second point.
@@ -275,18 +275,18 @@ Read from the lists of this run and the steps of the matchers at their worst poi
 
 ### Fusion of graph and keyword
 
-- **Strong** as the safest of the three without a model: only 1 point without a fitting source (keyword 4, graph 7), fewer off-target results than keyword beyond chance, and the best scores for prostate cancer after the reranked fusion.
+- **Strong** as the safest of the three without a model: only 1 point without a fitting source (keyword 4, graph 7), fewer off-target results than keyword beyond chance, and the best scores for prostate cancer after the two reranked variants.
 - **Weak:** on nDCG@10 it cannot be told from keyword (+0.030), and it costs the time of both parts.
 - **The weaker part pulls it down.** Both parts count the same. The fused score is above both parts at 11 points, between them at 23 and below both at 3. At `pulmonary-fibrosis-e06` graph scores 0.836 and keyword 0, the fusion 0.530; at `multiple-sclerosis-revised-e06` keyword scores 0.643 and graph 0.050, the fusion 0.295. Where graph returns nothing (4 points), the fusion is the keyword list.
 
 ### AI summary
 
-- **Strong** in every disease area (0.45 to 0.72), and with Qwen the best of the seven variants without its reranked form at 15 of 37 points, as often as the reranked fusion, with BGE-M3 at 4 more. 176 of its 370 results have grade 3 (the reranked fusion 151, keyword 107, graph 64). It matches German journeys to English abstracts without term lists or a mapped diagnosis, and it returned two podcast episodes, more than any other variant.
+- **Strong** in every disease area (0.45 to 0.72), and with Qwen the best of the seven variants without its reranked form at 15 of 37 points, as often as the reranked fusion, with BGE-M3 at 4 more. 176 of its 370 results have grade 3 (the reranked fusion 151, keyword 107, graph 64). It matches German journeys to English abstracts without term lists or a mapped diagnosis, and it returned two podcast episodes, more than any other variant except its reranked form, which has the same two.
 - **Weak:** its response time grows with the number of documents ([response time](#response-time)), it needs the encoder for every query, and it is the only approach whose results carry neither matched terms nor an explanation.
 - **The right drug in the wrong disease.** At `wilson-disease-e11` the patient switches from D-penicillamine to trientine. Five of ten results are about cystinuria, which is treated with the same drug, and one is about rheumatoid arthritis (score 0.030). At `depression-recurrent-e05`, the switch to mirtazapine, three results are about mirtazapine for post-traumatic stress disorder.
 - **The wrong patient group.** At `type-one-diabetes-pump-e07` the patient is 24 years old; four of ten results are about children, adolescents or teens (grade 0).
 - **A treatment that has ended.** At `multiple-sclerosis-revised-e11` the patient moves on from dimethyl fumarate to ocrelizumab; five of ten results are still about dimethyl fumarate.
-- **A rare disease gets look-alikes.** The list always has ten results, however few fit. For Wilson disease the snapshot holds few sources, and both points score 0.2 or less, as for every other variant but the reranked fusion at `wilson-disease-e08` (0.339).
+- **A rare disease gets look-alikes.** The list always has ten results, however few fit. For Wilson disease the snapshot holds few sources, and both points score 0.2 or less, as for every other variant but the two reranked ones at `wilson-disease-e08` (0.339 and 0.279).
 
 One point, `pneumonia-sepsis-e09`, has no fitting source in the snapshot, so every variant scores below 0.08 there.
 
