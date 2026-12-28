@@ -153,6 +153,12 @@
     ],
     "bench-stroke-carotid-e11": [
       {
+        "source_id": "pubmed:21091270",
+        "grade": 2,
+        "adjudicator": "claude-opus-5-5",
+        "reason": "The trial covers the patient's elderly hypertension and ramipril titration up to 10 mg, which fits the context of the blood-pressure trend, but it tests first-line monotherapy against olmesartan in essential hypertension rather than this post-stroke patient's dual-therapy intensification (amlodipine plus ramipril), so it does not fit the focus for a 3 (B's quote is accurate but overreaches); it is also not a different phase that would justify A's 1."
+      },
+      {
         "source_id": "pubmed:22573127",
         "grade": 3,
         "adjudicator": "claude-opus-5-5",

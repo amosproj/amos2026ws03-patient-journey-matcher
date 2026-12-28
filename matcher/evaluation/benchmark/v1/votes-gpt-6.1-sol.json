@@ -63,7 +63,7 @@
         "source_id": "pubmed:31307056",
         "grade": 3,
         "flags": "",
-        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
+        "evidence": "In early-stage CKD, NOACs had a benefit-risk profile superior to that of VKAs."
       },
       {
         "source_id": "pubmed:32200488",
@@ -571,7 +571,7 @@
         "source_id": "pubmed:30741494",
         "grade": 3,
         "flags": "",
-        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
+        "evidence": "Treatment with sacubitril/valsartan was associated with more loop diuretic dose reductions"
       },
       {
         "source_id": "pubmed:31475295",
@@ -1673,7 +1673,7 @@
         "source_id": "pubmed:25582667",
         "grade": 3,
         "flags": "",
-        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
+        "evidence": "oxaliplatin-induced peripheral neuropathy"
       },
       {
         "source_id": "pubmed:25956750",
@@ -3859,7 +3859,7 @@
         "source_id": "pubmed:25800129",
         "grade": 3,
         "flags": "",
-        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
+        "evidence": "evaluated the safety and efficacy of DMF in patients with relapsing-remitting MS"
       },
       {
         "source_id": "pubmed:25900414",
@@ -4140,10 +4140,22 @@
         "evidence": "In the case of breakthrough disease on first-line therapy"
       },
       {
+        "source_id": "pubmed:28900067",
+        "grade": 2,
+        "flags": "",
+        "evidence": "Grade 3 lymphopenia (less than 500/mm3) due to apoptosis occurs in some DMF-treated patients with MS"
+      },
+      {
         "source_id": "pubmed:32808554",
         "grade": 2,
         "flags": "",
         "evidence": "PML incidence in DMF-treated patients is 0.02 per 1000 patients"
+      },
+      {
+        "source_id": "pubmed:33091427",
+        "grade": 2,
+        "flags": "",
+        "evidence": "Periodic monitoring of absolute lymphocyte counts, currently performed in clinical practise, allows for the early detection of lymphopenia"
       },
       {
         "source_id": "pubmed:35636269",
@@ -4176,12 +4188,6 @@
         "evidence": "Novel Agents for Relapsing Forms of Multiple Sclerosis"
       },
       {
-        "source_id": "pubmed:28900067",
-        "grade": 1,
-        "flags": "",
-        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
-      },
-      {
         "source_id": "pubmed:29205270",
         "grade": 1,
         "flags": "wrong_phase_or_setting",
@@ -4192,12 +4198,6 @@
         "grade": 1,
         "flags": "",
         "evidence": "utilization of disease-modifying treatments (DMTs)"
-      },
-      {
-        "source_id": "pubmed:33091427",
-        "grade": 1,
-        "flags": "",
-        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
       },
       {
         "source_id": "pubmed:33855897",
@@ -4439,19 +4439,19 @@
         "source_id": "pubmed:38782182",
         "grade": 2,
         "flags": "",
-        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
+        "evidence": "liver-related and metabolic effects induced by different MASLD treatments and their association with weight loss"
       },
       {
         "source_id": "zenodo:24431879",
         "grade": 2,
         "flags": "",
-        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
+        "evidence": "assessing fibrosis risk with FIB-4 and elastography and treating weight and cardiometabolic risk in everyone"
       },
       {
         "source_id": "zenodo:24581467",
         "grade": 2,
         "flags": "",
-        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
+        "evidence": "incorporation of pharmacologic treatment along with lifestyle modifications"
       },
       {
         "source_id": "pubmed:33185364",
@@ -5165,7 +5165,7 @@
         "source_id": "pubmed:36517046",
         "grade": 1,
         "flags": "wrong_phase_or_setting",
-        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
+        "evidence": "initial empirical antibiotic therapy"
       },
       {
         "source_id": "pubmed:41358774",
@@ -5933,7 +5933,7 @@
         "source_id": "pubmed:1700156",
         "grade": 1,
         "flags": "wrong_phase_or_setting",
-        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
+        "evidence": "patients with clinical stage B2 prostate cancer"
       },
       {
         "source_id": "pubmed:17925537",
@@ -6237,7 +6237,7 @@
         "source_id": "pubmed:24782550",
         "grade": 3,
         "flags": "",
-        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
+        "evidence": "slowed the progression of lung fibrosis and the decline of lung function, and reduced the rate of exacerbations in individuals with mild and moderate IPF"
       },
       {
         "source_id": "pubmed:26400368",
@@ -6906,6 +6906,12 @@
         "evidence": "doses could be doubled in non-normalized"
       },
       {
+        "source_id": "pubmed:21091270",
+        "grade": 3,
+        "flags": "",
+        "evidence": "doses could be doubled in non-normalized"
+      },
+      {
         "source_id": "pubmed:22573127",
         "grade": 3,
         "flags": "",
@@ -7020,6 +7026,12 @@
         "evidence": "the long-term risk of stroke without surgery"
       },
       {
+        "source_id": "pubmed:11390702",
+        "grade": 1,
+        "flags": "insufficient",
+        "evidence": "Drug treatment of isolated systolic hypertension"
+      },
+      {
         "source_id": "pubmed:20189239",
         "grade": 1,
         "flags": "wrong_phase_or_setting",
@@ -7036,12 +7048,6 @@
         "grade": 1,
         "flags": "wrong_phase_or_setting",
         "evidence": "The combination telmisartan/amlodipine"
-      },
-      {
-        "source_id": "pubmed:21091270",
-        "grade": 1,
-        "flags": "",
-        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
       },
       {
         "source_id": "pubmed:21091596",
@@ -7086,12 +7092,6 @@
         "evidence": "hypertensive renal disease and proteinuria"
       },
       {
-        "source_id": "pubmed:11390702",
-        "grade": 0,
-        "flags": "insufficient",
-        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
-      },
-      {
         "source_id": "pubmed:12746751",
         "grade": 0,
         "flags": "wrong_disease_or_population",
@@ -7107,7 +7107,7 @@
         "source_id": "pubmed:19846849",
         "grade": 0,
         "flags": "wrong_disease_or_population",
-        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
+        "evidence": "children, 3 to 18 years of age, with chronic kidney disease"
       },
       {
         "source_id": "pubmed:20937447",
@@ -7647,7 +7647,7 @@
         "source_id": "pubmed:28333288",
         "grade": 3,
         "flags": "",
-        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
+        "evidence": "Higher vedolizumab serum concentrations were associated with higher remission rates after induction therapy"
       },
       {
         "source_id": "pubmed:28523450",
@@ -7671,7 +7671,7 @@
         "source_id": "pubmed:30835029",
         "grade": 3,
         "flags": "",
-        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
+        "evidence": "patients with active IBD initiating standard therapy with vedolizumab"
       },
       {
         "source_id": "pubmed:31553834",
@@ -8397,7 +8397,7 @@
         "source_id": "pubmed:24014569",
         "grade": 0,
         "flags": "wrong_disease_or_population",
-        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
+        "evidence": "progressive proliferative lupus nephritis (LN) class III"
       },
       {
         "source_id": "pubmed:25383320",
@@ -8415,7 +8415,7 @@
         "source_id": "pubmed:26712500",
         "grade": 0,
         "flags": "wrong_disease_or_population",
-        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
+        "evidence": "severe membranous lupus nephritis and retinal vasculitis"
       },
       {
         "source_id": "pubmed:29930161",
@@ -8463,7 +8463,7 @@
         "source_id": "pubmed:39980455",
         "grade": 0,
         "flags": "wrong_disease_or_population",
-        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
+        "evidence": "histopathologic findings in patients with SLE"
       },
       {
         "source_id": "pubmed:40097925",
@@ -8517,7 +8517,7 @@
         "source_id": "pubmed:8488818",
         "grade": 0,
         "flags": "wrong_disease_or_population",
-        "evidence": "stand-in: the grade of Claude Opus 5.5 and Gemini 4 Neon, the lower where they differ; GPT-6.1 Sol has not graded this source yet (research/ai-summary-reranking.md)"
+        "evidence": "Two cystinuric patients intolerant of traditional therapy"
       },
       {
         "source_id": "pubmed:8863541",

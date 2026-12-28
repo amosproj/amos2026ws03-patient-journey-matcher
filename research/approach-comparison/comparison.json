@@ -11,25 +11,25 @@
       "name": "ai_summary_rerank-qwen",
       "all": {
         "points": 37,
-        "ndcg_10_fixed": 0.694151,
-        "ndcg_10": 0.73534,
+        "ndcg_10_fixed": 0.695499,
+        "ndcg_10": 0.736961,
         "precision_5": 0.794595,
-        "off_target_10": 0.108108,
+        "off_target_10": 0.105405,
         "judged_10": 1
       },
       "split": {
         "dev": {
           "points": 20,
-          "ndcg_10_fixed": 0.652673,
-          "ndcg_10": 0.684814,
+          "ndcg_10_fixed": 0.654175,
+          "ndcg_10": 0.686693,
           "precision_5": 0.74,
-          "off_target_10": 0.11,
+          "off_target_10": 0.105,
           "judged_10": 1
         },
         "holdout": {
           "points": 17,
-          "ndcg_10_fixed": 0.742948,
-          "ndcg_10": 0.794782,
+          "ndcg_10_fixed": 0.744115,
+          "ndcg_10": 0.796099,
           "precision_5": 0.858824,
           "off_target_10": 0.105882,
           "judged_10": 1
@@ -78,10 +78,10 @@
         },
         "neurology": {
           "points": 4,
-          "ndcg_10_fixed": 0.659307,
-          "ndcg_10": 0.697536,
+          "ndcg_10_fixed": 0.671779,
+          "ndcg_10": 0.71253,
           "precision_5": 0.8,
-          "off_target_10": 0.1,
+          "off_target_10": 0.075,
           "judged_10": 1
         },
         "oncology_other": {
@@ -144,8 +144,8 @@
         },
         "negation_trap": {
           "points": 11,
-          "ndcg_10_fixed": 0.795663,
-          "ndcg_10": 0.828902,
+          "ndcg_10_fixed": 0.797466,
+          "ndcg_10": 0.830937,
           "precision_5": 0.927273,
           "off_target_10": 0.054545,
           "judged_10": 1
@@ -160,8 +160,8 @@
         },
         "revised_diagnosis": {
           "points": 2,
-          "ndcg_10_fixed": 0.747895,
-          "ndcg_10": 0.779756,
+          "ndcg_10_fixed": 0.757814,
+          "ndcg_10": 0.79095,
           "precision_5": 0.8,
           "off_target_10": 0,
           "judged_10": 1
@@ -194,10 +194,10 @@
         },
         "gpt-6.1-sol": {
           "points": 37,
-          "ndcg_10_fixed": 0.715613,
-          "ndcg_10": 0.742644,
+          "ndcg_10_fixed": 0.718606,
+          "ndcg_10": 0.745398,
           "precision_5": 0.8,
-          "off_target_10": 0.113514,
+          "off_target_10": 0.110811,
           "judged_10": 1
         },
         "gemini-4-neon": {
@@ -212,9 +212,9 @@
       "empty": 0,
       "without_fit": 2,
       "grades": {
-        "0": 40,
-        "1": 57,
-        "2": 55,
+        "0": 39,
+        "1": 56,
+        "2": 57,
         "3": 218,
         "none": 0
       },
@@ -225,7 +225,7 @@
         },
         "pubmed": {
           "results": 353,
-          "mean_grade": 2.226629
+          "mean_grade": 2.235127
         },
         "zenodo": {
           "results": 15,
@@ -234,7 +234,7 @@
       },
       "flags": {},
       "alone": {
-        "fitting": 56,
+        "fitting": 58,
         "grade_3": 44
       },
       "by_point": {
@@ -384,8 +384,8 @@
         },
         "bench-multiple-sclerosis-revised-e11": {
           "point_id": "bench-multiple-sclerosis-revised-e11",
-          "ndcg_10": 0.559512,
-          "ndcg_10_fixed": 0.49579,
+          "ndcg_10": 0.5819,
+          "ndcg_10_fixed": 0.515627,
           "precision_5": 0.6,
           "off_target_10": 0,
           "judged_10": 1
@@ -480,10 +480,10 @@
         },
         "bench-stroke-carotid-e11": {
           "point_id": "bench-stroke-carotid-e11",
-          "ndcg_10": 0.444592,
-          "ndcg_10_fixed": 0.355402,
+          "ndcg_10": 0.482183,
+          "ndcg_10_fixed": 0.385452,
           "precision_5": 0.6,
-          "off_target_10": 0.2,
+          "off_target_10": 0.1,
           "judged_10": 1
         },
         "bench-type-one-diabetes-pump-e04": {
@@ -724,7 +724,7 @@
         "gpt-6.1-sol": {
           "points": 37,
           "ndcg_10_fixed": 0.603864,
-          "ndcg_10": 0.638101,
+          "ndcg_10": 0.637386,
           "precision_5": 0.735135,
           "off_target_10": 0.172973,
           "judged_10": 1
@@ -1257,7 +1257,7 @@
         "gpt-6.1-sol": {
           "points": 37,
           "ndcg_10_fixed": 0.585246,
-          "ndcg_10": 0.607153,
+          "ndcg_10": 0.606658,
           "precision_5": 0.610811,
           "off_target_10": 0.189189,
           "judged_10": 1
@@ -1786,7 +1786,7 @@
         "gpt-6.1-sol": {
           "points": 37,
           "ndcg_10_fixed": 0.485995,
-          "ndcg_10": 0.496195,
+          "ndcg_10": 0.495911,
           "precision_5": 0.545946,
           "off_target_10": 0.310811,
           "judged_10": 1
@@ -2311,7 +2311,7 @@
         "gpt-6.1-sol": {
           "points": 37,
           "ndcg_10_fixed": 0.44092,
-          "ndcg_10": 0.469962,
+          "ndcg_10": 0.469083,
           "precision_5": 0.502703,
           "off_target_10": 0.281081,
           "judged_10": 1
@@ -2836,7 +2836,7 @@
         "gpt-6.1-sol": {
           "points": 37,
           "ndcg_10_fixed": 0.415642,
-          "ndcg_10": 0.439961,
+          "ndcg_10": 0.439181,
           "precision_5": 0.481081,
           "off_target_10": 0.362162,
           "judged_10": 1
@@ -3369,7 +3369,7 @@
         "gpt-6.1-sol": {
           "points": 37,
           "ndcg_10_fixed": 0.405376,
-          "ndcg_10": 0.426855,
+          "ndcg_10": 0.426142,
           "precision_5": 0.459459,
           "off_target_10": 0.367568,
           "judged_10": 1
@@ -3898,7 +3898,7 @@
         "gpt-6.1-sol": {
           "points": 37,
           "ndcg_10_fixed": 0.350243,
-          "ndcg_10": 0.376061,
+          "ndcg_10": 0.375789,
           "precision_5": 0.410811,
           "off_target_10": 0.232432,
           "judged_10": 1
@@ -4237,14 +4237,14 @@
       "a": "ai_summary_rerank-qwen",
       "b": "graph_keyword_rerank",
       "ndcg_10_fixed": {
-        "difference": 0.111762,
-        "p": 0.005684,
-        "q": 0.009695,
-        "journeys_higher": 14,
-        "journeys_lower": 5,
+        "difference": 0.11311,
+        "p": 0.005077,
+        "q": 0.008885,
+        "journeys_higher": 15,
+        "journeys_lower": 4,
         "split": {
-          "dev": 0.070784,
-          "holdout": 0.159971
+          "dev": 0.072286,
+          "holdout": 0.161138
         }
       },
       "precision_5": {
@@ -4259,13 +4259,13 @@
         }
       },
       "off_target_10": {
-        "difference": -0.032432,
-        "p": 0.412872,
-        "q": 0.462417,
+        "difference": -0.035135,
+        "p": 0.368423,
+        "q": 0.412634,
         "journeys_higher": 7,
-        "journeys_lower": 9,
+        "journeys_lower": 10,
         "split": {
-          "dev": -0.02,
+          "dev": -0.025,
           "holdout": -0.047059
         }
       },
@@ -4282,14 +4282,14 @@
           }
         },
         "gpt-6.1-sol": {
-          "difference": 0.11175,
-          "p": 0.006184,
-          "q": 0.010821,
-          "journeys_higher": 15,
-          "journeys_lower": 4,
+          "difference": 0.114743,
+          "p": 0.004829,
+          "q": 0.009015,
+          "journeys_higher": 16,
+          "journeys_lower": 3,
           "split": {
-            "dev": 0.091552,
-            "holdout": 0.135512
+            "dev": 0.09515,
+            "holdout": 0.137793
           }
         },
         "gemini-4-neon": {
@@ -4310,14 +4310,14 @@
       "a": "ai_summary_rerank-qwen",
       "b": "ai_summary-qwen",
       "ndcg_10_fixed": {
-        "difference": 0.131143,
-        "p": 0.000145,
-        "q": 0.000338,
+        "difference": 0.132491,
+        "p": 0.000141,
+        "q": 0.000329,
         "journeys_higher": 16,
         "journeys_lower": 3,
         "split": {
-          "dev": 0.112872,
-          "holdout": 0.152638
+          "dev": 0.114374,
+          "holdout": 0.153805
         }
       },
       "precision_5": {
@@ -4332,13 +4332,13 @@
         }
       },
       "off_target_10": {
-        "difference": -0.07027,
+        "difference": -0.072973,
         "p": 0.000977,
         "q": 0.003228,
         "journeys_higher": 0,
         "journeys_lower": 11,
         "split": {
-          "dev": -0.055,
+          "dev": -0.06,
           "holdout": -0.088235
         }
       },
@@ -4355,14 +4355,14 @@
           }
         },
         "gpt-6.1-sol": {
-          "difference": 0.130367,
-          "p": 0.000225,
-          "q": 0.000573,
+          "difference": 0.13336,
+          "p": 0.000202,
+          "q": 0.000515,
           "journeys_higher": 16,
           "journeys_lower": 3,
           "split": {
-            "dev": 0.106958,
-            "holdout": 0.157907
+            "dev": 0.110557,
+            "holdout": 0.160187
           }
         },
         "gemini-4-neon": {
@@ -4383,14 +4383,14 @@
       "a": "ai_summary_rerank-qwen",
       "b": "ai_summary-bge",
       "ndcg_10_fixed": {
-        "difference": 0.225018,
+        "difference": 0.226367,
         "p": 0.000004,
         "q": 0.000053,
         "journeys_higher": 19,
         "journeys_lower": 0,
         "split": {
-          "dev": 0.188919,
-          "holdout": 0.267488
+          "dev": 0.190422,
+          "holdout": 0.268655
         }
       },
       "precision_5": {
@@ -4405,13 +4405,13 @@
         }
       },
       "off_target_10": {
-        "difference": -0.186486,
+        "difference": -0.189189,
         "p": 0.000015,
         "q": 0.000214,
         "journeys_higher": 0,
         "journeys_lower": 17,
         "split": {
-          "dev": -0.15,
+          "dev": -0.155,
           "holdout": -0.229412
         }
       },
@@ -4428,14 +4428,14 @@
           }
         },
         "gpt-6.1-sol": {
-          "difference": 0.229619,
+          "difference": 0.232612,
           "p": 0.000004,
           "q": 0.000107,
           "journeys_higher": 19,
           "journeys_lower": 0,
           "split": {
-            "dev": 0.197136,
-            "holdout": 0.267834
+            "dev": 0.200735,
+            "holdout": 0.270114
           }
         },
         "gemini-4-neon": {
@@ -4456,14 +4456,14 @@
       "a": "ai_summary_rerank-qwen",
       "b": "graph_keyword",
       "ndcg_10_fixed": {
-        "difference": 0.283528,
+        "difference": 0.284876,
         "p": 0.000027,
         "q": 0.000125,
         "journeys_higher": 17,
         "journeys_lower": 2,
         "split": {
-          "dev": 0.244261,
-          "holdout": 0.329724
+          "dev": 0.245763,
+          "holdout": 0.330891
         }
       },
       "precision_5": {
@@ -4478,13 +4478,13 @@
         }
       },
       "off_target_10": {
-        "difference": -0.148649,
-        "p": 0.006935,
-        "q": 0.014937,
+        "difference": -0.151351,
+        "p": 0.005226,
+        "q": 0.012194,
         "journeys_higher": 4,
         "journeys_lower": 14,
         "split": {
-          "dev": -0.12,
+          "dev": -0.125,
           "holdout": -0.182353
         }
       },
@@ -4501,14 +4501,14 @@
           }
         },
         "gpt-6.1-sol": {
-          "difference": 0.274694,
-          "p": 0.000069,
-          "q": 0.00032,
+          "difference": 0.277687,
+          "p": 0.000065,
+          "q": 0.000303,
           "journeys_higher": 16,
           "journeys_lower": 3,
           "split": {
-            "dev": 0.250336,
-            "holdout": 0.30335
+            "dev": 0.253934,
+            "holdout": 0.305631
           }
         },
         "gemini-4-neon": {
@@ -4529,14 +4529,14 @@
       "a": "ai_summary_rerank-qwen",
       "b": "keyword-proximity",
       "ndcg_10_fixed": {
-        "difference": 0.300494,
+        "difference": 0.301842,
         "p": 0.000008,
         "q": 0.000053,
         "journeys_higher": 18,
         "journeys_lower": 1,
         "split": {
-          "dev": 0.277297,
-          "holdout": 0.327784
+          "dev": 0.278799,
+          "holdout": 0.328951
         }
       },
       "precision_5": {
@@ -4551,13 +4551,13 @@
         }
       },
       "off_target_10": {
-        "difference": -0.251351,
-        "p": 0.000084,
-        "q": 0.00047,
+        "difference": -0.254054,
+        "p": 0.000065,
+        "q": 0.000363,
         "journeys_higher": 2,
         "journeys_lower": 17,
         "split": {
-          "dev": -0.25,
+          "dev": -0.255,
           "holdout": -0.252941
         }
       },
@@ -4574,14 +4574,14 @@
           }
         },
         "gpt-6.1-sol": {
-          "difference": 0.299972,
+          "difference": 0.302965,
           "p": 0.000015,
           "q": 0.000107,
           "journeys_higher": 17,
           "journeys_lower": 2,
           "split": {
-            "dev": 0.282942,
-            "holdout": 0.320007
+            "dev": 0.286541,
+            "holdout": 0.322287
           }
         },
         "gemini-4-neon": {
@@ -4602,14 +4602,14 @@
       "a": "ai_summary_rerank-qwen",
       "b": "keyword",
       "ndcg_10_fixed": {
-        "difference": 0.313262,
+        "difference": 0.31461,
         "p": 0.000004,
         "q": 0.000053,
         "journeys_higher": 19,
         "journeys_lower": 0,
         "split": {
-          "dev": 0.282545,
-          "holdout": 0.349398
+          "dev": 0.284048,
+          "holdout": 0.350565
         }
       },
       "precision_5": {
@@ -4624,13 +4624,13 @@
         }
       },
       "off_target_10": {
-        "difference": -0.251351,
-        "p": 0.000057,
-        "q": 0.000401,
+        "difference": -0.254054,
+        "p": 0.00005,
+        "q": 0.000347,
         "journeys_higher": 2,
         "journeys_lower": 17,
         "split": {
-          "dev": -0.245,
+          "dev": -0.25,
           "holdout": -0.258824
         }
       },
@@ -4647,14 +4647,14 @@
           }
         },
         "gpt-6.1-sol": {
-          "difference": 0.310238,
+          "difference": 0.313231,
           "p": 0.000011,
           "q": 0.000107,
           "journeys_higher": 18,
           "journeys_lower": 1,
           "split": {
-            "dev": 0.285019,
-            "holdout": 0.339906
+            "dev": 0.288618,
+            "holdout": 0.342187
           }
         },
         "gemini-4-neon": {
@@ -4675,14 +4675,14 @@
       "a": "ai_summary_rerank-qwen",
       "b": "graph",
       "ndcg_10_fixed": {
-        "difference": 0.385024,
+        "difference": 0.386372,
         "p": 0.000011,
         "q": 0.000064,
         "journeys_higher": 18,
         "journeys_lower": 1,
         "split": {
-          "dev": 0.299495,
-          "holdout": 0.485646
+          "dev": 0.300997,
+          "holdout": 0.486813
         }
       },
       "precision_5": {
@@ -4697,13 +4697,13 @@
         }
       },
       "off_target_10": {
-        "difference": -0.108108,
-        "p": 0.064823,
-        "q": 0.100836,
+        "difference": -0.110811,
+        "p": 0.053371,
+        "q": 0.084595,
         "journeys_higher": 6,
         "journeys_lower": 13,
         "split": {
-          "dev": -0.085,
+          "dev": -0.09,
           "holdout": -0.135294
         }
       },
@@ -4720,14 +4720,14 @@
           }
         },
         "gpt-6.1-sol": {
-          "difference": 0.36537,
+          "difference": 0.368363,
           "p": 0.000015,
           "q": 0.000107,
           "journeys_higher": 17,
           "journeys_lower": 2,
           "split": {
-            "dev": 0.284105,
-            "holdout": 0.460976
+            "dev": 0.287703,
+            "holdout": 0.463257
           }
         },
         "gemini-4-neon": {
@@ -4896,7 +4896,7 @@
       "ndcg_10_fixed": {
         "difference": 0.171766,
         "p": 0.000137,
-        "q": 0.000338,
+        "q": 0.000329,
         "journeys_higher": 15,
         "journeys_lower": 4,
         "split": {
@@ -5137,7 +5137,7 @@
       "off_target_10": {
         "difference": -0.075676,
         "p": 0.054382,
-        "q": 0.089571,
+        "q": 0.084595,
         "journeys_higher": 5,
         "journeys_lower": 11,
         "split": {
@@ -5306,7 +5306,7 @@
         "gpt-6.1-sol": {
           "difference": 0.144327,
           "p": 0.005817,
-          "q": 0.010821,
+          "q": 0.01018,
           "journeys_higher": 16,
           "journeys_lower": 3,
           "split": {
@@ -5940,7 +5940,7 @@
       "off_target_10": {
         "difference": -0.102703,
         "p": 0.006531,
-        "q": 0.014937,
+        "q": 0.014066,
         "journeys_higher": 2,
         "journeys_lower": 13,
         "split": {

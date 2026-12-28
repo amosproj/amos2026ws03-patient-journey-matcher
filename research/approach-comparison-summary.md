@@ -8,14 +8,14 @@
 
 - **Four approaches got the same requests:** keyword (the words a source shares with the journey), graph (the medical concepts that papers are annotated with, such as diagnoses and drugs), the fusion of the two, and the AI summary approach, where the model Qwen compares the meaning of the journey with each abstract. Each answered 37 points in time of 19 synthetic patient journeys from nine disease areas, on the same 10,000 documents.
 - **Three additions were measured the same way:** a reranker, a second model that reads the journey with each of the first 20 results of graph plus keyword and puts them in a new order, the same reranker on the first 20 of the AI summary approach, and a bonus for keyword when two medical terms of the latest event stand close together in a title or abstract.
-- **Three LLM judges graded the results, no clinician did.** Every source in a first 10 has a grade from 0, a wrong disease or situation, to 3, a fit for the latest event of the journey. The 21 sources that only the reranked AI summary approach returned have the grades of two judges so far; the third will grade them later.
+- **Three LLM judges graded the results, no clinician did.** Every source in a first 10 has a grade from 0, a wrong disease or situation, to 3, a fit for the latest event of the journey.
 - **The response time** was measured on the matcher VM, also on the full database of 790,029 documents.
 
 ## Results
 
 | Approach | Ranking quality (10,000 documents) | Results on a wrong disease or situation (10,000 documents) | Response time (790,029 documents) |
 |---|---:|---:|---:|
-| AI summary (Qwen) + reranker | 0.694 | 11 % | 4.1 s |
+| AI summary (Qwen) + reranker | 0.695 | 11 % | 4.1 s |
 | Graph + keyword + reranker | 0.582 | 14 % | 1.2 s |
 | AI summary (Qwen) | 0.563 | 18 % | 3.1 s |
 | Graph + keyword | 0.411 | 26 % | 0.32 s |
@@ -25,7 +25,7 @@
 
 Ranking quality is the score nDCG@10 of the first 10 results: 1 would mean ten sources of grade 3. The second column is the share of the first 10 with grade 0, the third the median.
 
-- **The reranker lifts the AI summary approach from 0.563 to 0.694,** ahead of every other approach beyond chance, for the jury and for each judge alone. It returns the fewest results on a wrong disease or situation, 11 % of its first 10.
+- **The reranker lifts the AI summary approach from 0.563 to 0.695,** ahead of every other approach beyond chance, for the jury and for each judge alone. It returns the fewest results on a wrong disease or situation, 11 % of its first 10.
 - **The reranker lifts graph plus keyword from 0.411 to 0.582,** level with the AI summary approach alone. Both leads over keyword, graph and their plain fusion are beyond chance, and each of the three judges alone puts the approaches in the same order.
 - **The term proximity bonus adds 0.013 to keyword, which is within chance.** It mostly reorders the same results and costs about 0.2 s per request.
 - **The other three are close.** Only the fusion is ahead of graph beyond chance; the rest of their order is not settled.

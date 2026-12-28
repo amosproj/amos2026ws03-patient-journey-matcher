@@ -1,0 +1,2922 @@
+{
+  "judge": "gpt-6.1-sol",
+  "model": "gpt-6.1-sol",
+  "votes": [
+    {
+      "point": "bench-afib-diabetes-kidney-e04",
+      "doc": "472dd46287",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Renal function should be monitored at least annually in patients receiving a novel oral anticoagulant",
+      "grade": 3
+    },
+    {
+      "point": "bench-afib-diabetes-kidney-e04",
+      "doc": "4f111c2013",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "In early-stage CKD, NOACs had a benefit-risk profile superior to that of VKAs.",
+      "grade": 3
+    },
+    {
+      "point": "bench-afib-diabetes-kidney-e04",
+      "doc": "5293216889",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "rivaroxaban 20 mg/day [15 mg/day if creatinine clearance (CrCl) 30-49 mL/min]",
+      "grade": 3
+    },
+    {
+      "point": "bench-afib-diabetes-kidney-e04",
+      "doc": "5d14ba43b8",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "the setting of advanced CKD, where the decision to commence anticoagulation poses a conundrum",
+      "grade": 1
+    },
+    {
+      "point": "bench-afib-diabetes-kidney-e04",
+      "doc": "6bd8a98114",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "The large majority of participants included in this study were CKD stage G3",
+      "grade": 3
+    },
+    {
+      "point": "bench-afib-diabetes-kidney-e04",
+      "doc": "7bd87af98e",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "safely anticoagulating patients with CKD diagnosed with atrial fibrillation",
+      "grade": 3
+    },
+    {
+      "point": "bench-afib-diabetes-kidney-e04",
+      "doc": "8075d377c8",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "moderate to advanced chronic kidney disease (creatinine clearance 15-49ml/min) and those on dialysis",
+      "grade": 1
+    },
+    {
+      "point": "bench-afib-diabetes-kidney-e10",
+      "doc": "280a91c754",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Renal benefits among patients with CKD are similar to those without CKD",
+      "grade": 2
+    },
+    {
+      "point": "bench-afib-diabetes-kidney-e10",
+      "doc": "34fb792c95",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "non valvular AF in patients with mild and moderate reduction of renal function",
+      "grade": 3
+    },
+    {
+      "point": "bench-afib-diabetes-kidney-e10",
+      "doc": "522d280bc4",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Among patients with on-treatment WRF, rivaroxaban was associated with lower rates of stroke and systemic embolism",
+      "grade": 3
+    },
+    {
+      "point": "bench-afib-diabetes-kidney-e10",
+      "doc": "8890fb87bc",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Empagliflozin may improve CV and kidney outcomes and slow the progression of kidney disease",
+      "grade": 2
+    },
+    {
+      "point": "bench-afib-diabetes-kidney-e10",
+      "doc": "a9c3fd98c8",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "SGLT2 inhibitors are now a pillar of CKD treatment, added to renin-angiotensin blockade",
+      "grade": 2
+    },
+    {
+      "point": "bench-afib-diabetes-kidney-e10",
+      "doc": "c3132a2c12",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Reductions in HbA1c with empagliflozin versus placebo significantly diminished with decreasing baseline eGFR.",
+      "grade": 2
+    },
+    {
+      "point": "bench-anthracycline-cardiomyopathy-e15",
+      "doc": "0152b70624",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "hospitalized for acute decompensated heart failure",
+      "grade": 1
+    },
+    {
+      "point": "bench-anthracycline-cardiomyopathy-e15",
+      "doc": "24ba8521a9",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Treatment with sacubitril/valsartan was associated with more loop diuretic dose reductions",
+      "grade": 3
+    },
+    {
+      "point": "bench-anthracycline-cardiomyopathy-e15",
+      "doc": "4a317bb204",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "rEFHF patients with an implantable cardioverter-defibrillator (ICD) and remote monitoring",
+      "grade": 1
+    },
+    {
+      "point": "bench-anthracycline-cardiomyopathy-e15",
+      "doc": "54267fd165",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Treatment with sacubitril-valsartan provides reasonable value in reducing cardiovascular mortality and morbidity",
+      "grade": 3
+    },
+    {
+      "point": "bench-anthracycline-cardiomyopathy-e15",
+      "doc": "81e9ac381e",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Switching therapy in eligible HFrEF patients from a RAS-blocker to sacubitril/valsartan induces beneficial reverse remodeling",
+      "grade": 3
+    },
+    {
+      "point": "bench-anthracycline-cardiomyopathy-e15",
+      "doc": "8a89561d9a",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "ARNI+BB+MRA was shown to be superior to ACEI+BB+MRA or ARB+BB+MRA in LVEF improvement",
+      "grade": 3
+    },
+    {
+      "point": "bench-anthracycline-cardiomyopathy-e15",
+      "doc": "a40d0b3af8",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Sacubitril-valsartan was initiated and the dose adjusted.",
+      "grade": 3
+    },
+    {
+      "point": "bench-anthracycline-cardiomyopathy-e18",
+      "doc": "2ecba57a12",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "left ventricular ejection fraction ≤35% after at least 3 months of optimized HF treatment",
+      "grade": 3
+    },
+    {
+      "point": "bench-anthracycline-cardiomyopathy-e18",
+      "doc": "2ee1e6658d",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "ICD/CRT implantation in non-ischemic cardiomyopathy for primary prevention",
+      "grade": 3
+    },
+    {
+      "point": "bench-anthracycline-cardiomyopathy-e18",
+      "doc": "34813cb680",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "ICD use in patients with ADHF and reduced LVEF",
+      "grade": 3
+    },
+    {
+      "point": "bench-anthracycline-cardiomyopathy-e18",
+      "doc": "4abe0a923a",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "routine implantation of a primary prevention ICD in patients with HFrEF",
+      "grade": 3
+    },
+    {
+      "point": "bench-anthracycline-cardiomyopathy-e18",
+      "doc": "9a074865de",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "primary prevention ICD implantation, compared with usual clinical care, in patients with nonischemic HFrEF",
+      "grade": 3
+    },
+    {
+      "point": "bench-anthracycline-cardiomyopathy-e18",
+      "doc": "9a1927f1a8",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "nonischemic dilated cardiomyopathy benefit from ICD therapy for primary prevention of sudden cardiac arrest",
+      "grade": 3
+    },
+    {
+      "point": "bench-anxiety-disorder-e04",
+      "doc": "080133a753",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "persistent GAD symptoms after a course of CBT",
+      "grade": 1
+    },
+    {
+      "point": "bench-anxiety-disorder-e04",
+      "doc": "086bbdfa83",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "current guidelines for the treatment of GAD recommend SSRIs as first-line pharmacological therapy",
+      "grade": 3
+    },
+    {
+      "point": "bench-anxiety-disorder-e04",
+      "doc": "104354746b",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "These results support the long-term tolerability and effectiveness of escitalopram in the treatment of GAD.",
+      "grade": 2
+    },
+    {
+      "point": "bench-anxiety-disorder-e04",
+      "doc": "459305b974",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "escitalopram is effective and well tolerated in both the short- and long-term treatment of generalized anxiety disorder",
+      "grade": 3
+    },
+    {
+      "point": "bench-anxiety-disorder-e04",
+      "doc": "5fac73fd24",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "These results support the use of escitalopram as a first-line treatment for GAD.",
+      "grade": 3
+    },
+    {
+      "point": "bench-anxiety-disorder-e04",
+      "doc": "a480b346f2",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "a period of at least 4 weeks is worthwhile before considering further intervention",
+      "grade": 3
+    },
+    {
+      "point": "bench-anxiety-disorder-e08",
+      "doc": "2b119b1ab8",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "venlafaxine XR in outpatients with GAD without associated MDD",
+      "grade": 3
+    },
+    {
+      "point": "bench-anxiety-disorder-e08",
+      "doc": "3703896658",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "escitalopram (10 mg/day for the first 4 weeks and then flexibly dosed from 10-20 mg/day)",
+      "grade": 2
+    },
+    {
+      "point": "bench-anxiety-disorder-e08",
+      "doc": "5793e75dd9",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "infer the optimal duration of initial escitalopram treatment in clinical practice",
+      "grade": 2
+    },
+    {
+      "point": "bench-anxiety-disorder-e08",
+      "doc": "d7a2eec841",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "escitalopram and venlafaxine XR are both effective treatments for GAD",
+      "grade": 3
+    },
+    {
+      "point": "bench-anxiety-disorder-e08",
+      "doc": "dddf32ea0a",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "anxiety severity changes following 30-90 days of venlafaxine prescription in adults with GAD",
+      "grade": 3
+    },
+    {
+      "point": "bench-anxiety-disorder-e08",
+      "doc": "efe2c182d4",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Its demonstrated efficacy for both short- and long-term treatment of GAD",
+      "grade": 3
+    },
+    {
+      "point": "bench-asthma-biologic-e01",
+      "doc": "1866a1e2ac",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Dupilumab significantly reduced the rate of severe asthma exacerbations in patients with (48.8%) and without (64.0%) evidence of allergic asthma",
+      "grade": 3
+    },
+    {
+      "point": "bench-asthma-biologic-e01",
+      "doc": "1ef914c528",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "adding subcutaneous dupilumab (200 or 300 mg every 2 weeks) to background therapy was generally well tolerated",
+      "grade": 3
+    },
+    {
+      "point": "bench-asthma-biologic-e01",
+      "doc": "318fc298d7",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "biologic therapy that is currently being used in eosinophilic asthma management in mainly the adult population",
+      "grade": 3
+    },
+    {
+      "point": "bench-asthma-biologic-e01",
+      "doc": "39420b11da",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "All biologicals reduce exacerbation rates with high certainty of evidence",
+      "grade": 3
+    },
+    {
+      "point": "bench-asthma-biologic-e01",
+      "doc": "7905faa0ef",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "In patients with fractional exhaled nitric oxide-high endotypes, anti-IL-4rα such as dupilumab is deemed to be most effective",
+      "grade": 3
+    },
+    {
+      "point": "bench-asthma-biologic-e01",
+      "doc": "8c61411f8d",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "dupilumab as add-on therapy in patients with uncontrolled persistent asthma on medium-to-high-dose inhaled corticosteroids plus a long-acting β2 agonist",
+      "grade": 3
+    },
+    {
+      "point": "bench-colon-cancer-adjuvant-e08",
+      "doc": "0bf72c1b77",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "high-risk stage II colon and rectal cancers",
+      "grade": 1
+    },
+    {
+      "point": "bench-colon-cancer-adjuvant-e08",
+      "doc": "26ac5f0d68",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "oxaliplatin-induced peripheral neuropathy",
+      "grade": 3
+    },
+    {
+      "point": "bench-colon-cancer-adjuvant-e08",
+      "doc": "4624a047f7",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Peripheral Neuropathy, Myelosuppression, Gastrointestinal issues, and Hand-Foot Syndrome",
+      "grade": 3
+    },
+    {
+      "point": "bench-colon-cancer-adjuvant-e08",
+      "doc": "4f8f3de017",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "PN incidence and associations during CapOx, and 6 and 12 months after CapOx",
+      "grade": 3
+    },
+    {
+      "point": "bench-colon-cancer-adjuvant-e08",
+      "doc": "524bbaabcf",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Neuropathy following oxaliplatin containing adjuvant chemotherapy",
+      "grade": 3
+    },
+    {
+      "point": "bench-colon-cancer-adjuvant-e08",
+      "doc": "5e3f28b3f0",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "patients with colorectal cancer (CRC) receiving adjuvant CAPOX therapy",
+      "grade": 3
+    },
+    {
+      "point": "bench-colon-cancer-adjuvant-e08",
+      "doc": "6c81f2df8f",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "3 months to 6 months of oxaliplatin-containing adjuvant chemotherapy",
+      "grade": 3
+    },
+    {
+      "point": "bench-colon-cancer-adjuvant-e11",
+      "doc": "0a5a522975",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "a chronic cumulative neuropathy, which can require dose modification and impact quality of life",
+      "grade": 3
+    },
+    {
+      "point": "bench-colon-cancer-adjuvant-e11",
+      "doc": "27720f8650",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Patients receiving a dose reduction because of acute neuropathy are still at risk of developing long-term CIPN.",
+      "grade": 3
+    },
+    {
+      "point": "bench-colon-cancer-adjuvant-e11",
+      "doc": "3170b8bb2c",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Persistent oxaliplatin-induced neuropathy is not as uncommon as previously suggested",
+      "grade": 3
+    },
+    {
+      "point": "bench-colon-cancer-adjuvant-e11",
+      "doc": "4a97c9d221",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Neuropathy following oxaliplatin containing adjuvant chemotherapy is present in two-thirds, years after cessation",
+      "grade": 3
+    },
+    {
+      "point": "bench-colon-cancer-adjuvant-e11",
+      "doc": "9008a502e4",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Chronic PN at 6 months affected 57% and 18% of adjuvant and palliative patients, respectively.",
+      "grade": 3
+    },
+    {
+      "point": "bench-colon-cancer-adjuvant-e11",
+      "doc": "9438bee4fc",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "associated with long-term, seemingly chronic, sensory neuropathy and impairment of QoL",
+      "grade": 3
+    },
+    {
+      "point": "bench-depression-recurrent-e05",
+      "doc": "177a0391c2",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "initiating combined antidepressant therapy at the outset of treatment",
+      "grade": 1
+    },
+    {
+      "point": "bench-depression-recurrent-e05",
+      "doc": "39ec8bef9f",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Mirtazapine significantly increased total sleep time (TST)",
+      "grade": 3
+    },
+    {
+      "point": "bench-depression-recurrent-e05",
+      "doc": "44820c34c9",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "whose current depressive episode had not responded adequately to treatment in three prior prospective medication trials",
+      "grade": 0
+    },
+    {
+      "point": "bench-depression-recurrent-e05",
+      "doc": "5e048f0dde",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "156 fully remitted patients",
+      "grade": 0
+    },
+    {
+      "point": "bench-depression-recurrent-e05",
+      "doc": "844813d2f5",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Switching to a third antidepressant monotherapy regimen after two consecutive unsuccessful antidepressant trials",
+      "grade": 1
+    },
+    {
+      "point": "bench-depression-recurrent-e05",
+      "doc": "9372625348",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Improvements in sleep latency, sleep efficiency, and wake after sleep onset were significant after only 2 weeks of mirtazapine treatment.",
+      "grade": 3
+    },
+    {
+      "point": "bench-depression-recurrent-e11",
+      "doc": "0047c15fdc",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "participants who entered continuation treatment at Week 12 in full remission",
+      "grade": 3
+    },
+    {
+      "point": "bench-depression-recurrent-e11",
+      "doc": "0b9e3d5767",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Chronic depression, which is marked by a course of illness lasting 2 years or more",
+      "grade": 1
+    },
+    {
+      "point": "bench-depression-recurrent-e11",
+      "doc": "187a51d451",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "prevention strategies for patients in remission",
+      "grade": 3
+    },
+    {
+      "point": "bench-depression-recurrent-e11",
+      "doc": "28a143d7e7",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Guidelines suggest maintenance with antidepressant drugs in recurrent depression",
+      "grade": 3
+    },
+    {
+      "point": "bench-depression-recurrent-e11",
+      "doc": "837fa7f061",
+      "flags": {
+        "wrong_disease_or_population": true,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "patients with bipolar I disorder",
+      "grade": 0
+    },
+    {
+      "point": "bench-depression-recurrent-e11",
+      "doc": "a4eeee130c",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Antidepressants robustly reduce relapse risk in the maintenance phase",
+      "grade": 3
+    },
+    {
+      "point": "bench-hiv-new-diagnosis-e05",
+      "doc": "293e401be1",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "an effective regimen B/F/TAF for treatment-naïve patients",
+      "grade": 3
+    },
+    {
+      "point": "bench-hiv-new-diagnosis-e05",
+      "doc": "4c8faad333",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "comparing initial HIV-1 treatment with bictegravir",
+      "grade": 3
+    },
+    {
+      "point": "bench-hiv-new-diagnosis-e05",
+      "doc": "5261f2c536",
+      "flags": {
+        "wrong_disease_or_population": true,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "individuals with HIV-1 and HBV coinfection",
+      "grade": 0
+    },
+    {
+      "point": "bench-hiv-new-diagnosis-e05",
+      "doc": "8c642320fb",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "for initial treatment of HIV-1 infection",
+      "grade": 3
+    },
+    {
+      "point": "bench-hiv-new-diagnosis-e05",
+      "doc": "8f6085833c",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "participants with PHI of <3 months (seroconversion or incomplete serological pattern)",
+      "grade": 1
+    },
+    {
+      "point": "bench-hiv-new-diagnosis-e05",
+      "doc": "8f73506435",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "No serious adverse events were attributable to BIC/FTC/TAF.",
+      "grade": 3
+    },
+    {
+      "point": "bench-hiv-new-diagnosis-e09",
+      "doc": "1430bc0adc",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "INSTI ± TAF has been associated with significant weight gain",
+      "grade": 3
+    },
+    {
+      "point": "bench-hiv-new-diagnosis-e09",
+      "doc": "3893a5c982",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "associated with increased risk of diabetes regardless of pre-ART BMI",
+      "grade": 3
+    },
+    {
+      "point": "bench-hiv-new-diagnosis-e09",
+      "doc": "49b374012d",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "concomitant effects on lipids, glucose metabolism, and inflammatory markers",
+      "grade": 3
+    },
+    {
+      "point": "bench-hiv-new-diagnosis-e09",
+      "doc": "617a486c1a",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "prevention and treatment of weight-associated T2DM",
+      "grade": 3
+    },
+    {
+      "point": "bench-hiv-new-diagnosis-e09",
+      "doc": "7e6be461fa",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "discontinuing INSTI or TAF rarely reverses established gain",
+      "grade": 3
+    },
+    {
+      "point": "bench-hiv-new-diagnosis-e09",
+      "doc": "90b803c4ac",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "the clinical management of weight gain in PWH",
+      "grade": 3
+    },
+    {
+      "point": "bench-lung-cancer-copd-e07",
+      "doc": "0223a3ce9d",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "first-line treatment for patients with advanced NSCLC with PD-L1 expression of ≥50%",
+      "grade": 3
+    },
+    {
+      "point": "bench-lung-cancer-copd-e07",
+      "doc": "52831bc070",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "pembrolizumab as a first-line therapy for mNSCLC with a PD-L1 TPS ≥ 50%",
+      "grade": 3
+    },
+    {
+      "point": "bench-lung-cancer-copd-e07",
+      "doc": "52d555ccb5",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "pembrolizumab monotherapy significantly improved progression-free survival",
+      "grade": 3
+    },
+    {
+      "point": "bench-lung-cancer-copd-e07",
+      "doc": "63433152f7",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "pembrolizumab becomes one of the standards of care in the first-line of NSCLC",
+      "grade": 3
+    },
+    {
+      "point": "bench-lung-cancer-copd-e07",
+      "doc": "6f1ae77aad",
+      "flags": {
+        "wrong_disease_or_population": true,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "3 cases of stage IV esophageal squamous cell carcinoma",
+      "grade": 0
+    },
+    {
+      "point": "bench-lung-cancer-copd-e07",
+      "doc": "9acaa9caed",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Immune Checkpoint Inhibitor-Associated Pneumonitis in Non-Small Cell Lung Cancer",
+      "grade": 3
+    },
+    {
+      "point": "bench-lung-cancer-copd-e10",
+      "doc": "0d7dfb4492",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "characteristics, diagnosis, and management of CIP",
+      "grade": 3
+    },
+    {
+      "point": "bench-lung-cancer-copd-e10",
+      "doc": "540e291667",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "clinical characteristics, incidence, and risk factors for CIP",
+      "grade": 3
+    },
+    {
+      "point": "bench-lung-cancer-copd-e10",
+      "doc": "5890e316a1",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "potentially fatal immune-mediated pneumonitis",
+      "grade": 3
+    },
+    {
+      "point": "bench-lung-cancer-copd-e10",
+      "doc": "6c29d5b952",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "recovered with drug cessation with or without corticosteroid therapy",
+      "grade": 3
+    },
+    {
+      "point": "bench-lung-cancer-copd-e10",
+      "doc": "9d4b6f1bcd",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "relationship between pulmonary fibrosis/emphysema and the incidence of anti-PD-1-related pneumonitis",
+      "grade": 2
+    },
+    {
+      "point": "bench-lung-cancer-copd-e10",
+      "doc": "affa88d130",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "The incidence was higher in NSCLC",
+      "grade": 3
+    },
+    {
+      "point": "bench-lupus-nephritis-e07",
+      "doc": "0d95021876",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "In active proliferative LN, initial (induction) treatment with mycophenolate mofetil",
+      "grade": 3
+    },
+    {
+      "point": "bench-lupus-nephritis-e07",
+      "doc": "189bf93122",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "MMF in combination with corticosteroids is an effective induction therapy for moderately severe proliferative lupus nephritis.",
+      "grade": 3
+    },
+    {
+      "point": "bench-lupus-nephritis-e07",
+      "doc": "2d1a7c8402",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "The type and extent of the histological alterations are decisive for treatment.",
+      "grade": 2
+    },
+    {
+      "point": "bench-lupus-nephritis-e07",
+      "doc": "2fc882c1f7",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "the combined use of mycophenolate mofetil and corticosteroid presents an effective treatment for severe proliferative lupus nephritis",
+      "grade": 3
+    },
+    {
+      "point": "bench-lupus-nephritis-e07",
+      "doc": "73e87fbb59",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "progressive proliferative lupus nephritis (LN) class III after induction and maintenance therapy with mycophenolate mofetil (MMF)",
+      "grade": 1
+    },
+    {
+      "point": "bench-lupus-nephritis-e07",
+      "doc": "7c3ccc77db",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Mycophenolate mofetil (MMF), as induction therapy, was poorly tolerated because of gastrointestinal toxicity.",
+      "grade": 1
+    },
+    {
+      "point": "bench-lupus-nephritis-e13",
+      "doc": "6410d14a59",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "belimumab decreased disease activity and allowed tapering of the daily glucocorticoid dose",
+      "grade": 3
+    },
+    {
+      "point": "bench-lupus-nephritis-e13",
+      "doc": "682893077f",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Flare rate was lower 1 and 2 years after belimumab initiation",
+      "grade": 3
+    },
+    {
+      "point": "bench-lupus-nephritis-e13",
+      "doc": "7345621d66",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "add-on therapy in autoantibody-positive SLE patients with high disease activity unresponsive to standard treatment",
+      "grade": 3
+    },
+    {
+      "point": "bench-lupus-nephritis-e13",
+      "doc": "735bf7ea93",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "early systemic lupus erythematosus (SLE), defined as having a disease duration of less than 6 months",
+      "grade": 1
+    },
+    {
+      "point": "bench-lupus-nephritis-e13",
+      "doc": "96d8aa8ae2",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "attenuate the risk of lupus nephritis flare and eGFR decline",
+      "grade": 2
+    },
+    {
+      "point": "bench-lupus-nephritis-e13",
+      "doc": "ac07685b7d",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "anti-dsDNA positivity remained associated with increased flare risk",
+      "grade": 3
+    },
+    {
+      "point": "bench-multiple-sclerosis-revised-e06",
+      "doc": "1898abb4b9",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "evaluated the safety and efficacy of DMF in patients with relapsing-remitting MS",
+      "grade": 3
+    },
+    {
+      "point": "bench-multiple-sclerosis-revised-e06",
+      "doc": "28f7ad6299",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "first-line therapy for adult patients with relapsing-remitting MS",
+      "grade": 3
+    },
+    {
+      "point": "bench-multiple-sclerosis-revised-e06",
+      "doc": "2e1afbaa30",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "long-term data on efficacy, tolerability and safety",
+      "grade": 3
+    },
+    {
+      "point": "bench-multiple-sclerosis-revised-e06",
+      "doc": "52eefe5eee",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "a sustained treatment benefit and an acceptable safety profile with DMF",
+      "grade": 3
+    },
+    {
+      "point": "bench-multiple-sclerosis-revised-e06",
+      "doc": "818d891b33",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Flushing and gastrointestinal side effects are relatively common",
+      "grade": 3
+    },
+    {
+      "point": "bench-multiple-sclerosis-revised-e06",
+      "doc": "a6c878572f",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "the PML incidence in DMF-treated patients is 0.02 per 1000 patients",
+      "grade": 3
+    },
+    {
+      "point": "bench-multiple-sclerosis-revised-e06",
+      "doc": "b286b634aa",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "the most common tolerability issues being flushing and gastrointestinal events",
+      "grade": 3
+    },
+    {
+      "point": "bench-multiple-sclerosis-revised-e11",
+      "doc": "0086181a4a",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Grade 3 lymphopenia (less than 500/mm3) due to apoptosis occurs in some DMF-treated patients with MS",
+      "grade": 2
+    },
+    {
+      "point": "bench-multiple-sclerosis-revised-e11",
+      "doc": "13e2b85d3a",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "should be taken in consideration when switching therapies after dimethyl fumarate",
+      "grade": 2
+    },
+    {
+      "point": "bench-multiple-sclerosis-revised-e11",
+      "doc": "2225227e3c",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "ocrelizumab, is mainly associated with infusion-related reactions",
+      "grade": 3
+    },
+    {
+      "point": "bench-multiple-sclerosis-revised-e11",
+      "doc": "4f1d911ae4",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "patients with relapsing-remitting multiple sclerosis (RRMS) who discontinued natalizumab",
+      "grade": 1
+    },
+    {
+      "point": "bench-multiple-sclerosis-revised-e11",
+      "doc": "8cc7e106d4",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "MS patients were evaluated for infectious risk before starting, switching or during DMT.",
+      "grade": 3
+    },
+    {
+      "point": "bench-multiple-sclerosis-revised-e11",
+      "doc": "a570b633fc",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "IRRs most commonly occurred with the first infusion.",
+      "grade": 3
+    },
+    {
+      "point": "bench-multiple-sclerosis-revised-e11",
+      "doc": "ab65d901ba",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Periodic monitoring of absolute lymphocyte counts, currently performed in clinical practise, allows for the early detection of lymphopenia",
+      "grade": 2
+    },
+    {
+      "point": "bench-multiple-sclerosis-revised-e11",
+      "doc": "b92776b6e9",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Changes in therapy should be considered when there is evidence of disease activity as well as accumulation of disability or safety or tolerability concerns.",
+      "grade": 3
+    },
+    {
+      "point": "bench-obesity-fatty-liver-e05",
+      "doc": "03414a3408",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "incorporation of pharmacologic treatment along with lifestyle modifications",
+      "grade": 2
+    },
+    {
+      "point": "bench-obesity-fatty-liver-e05",
+      "doc": "0bf2964893",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "People with MASLD/MASH had similar semaglutide-mediated weight loss regardless of type 2 diabetes status",
+      "grade": 3
+    },
+    {
+      "point": "bench-obesity-fatty-liver-e05",
+      "doc": "1ace72434d",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Liraglutide and semaglutide have therefore been approved for treating people with obesity.",
+      "grade": 3
+    },
+    {
+      "point": "bench-obesity-fatty-liver-e05",
+      "doc": "68ed21c100",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "semaglutide was associated with a higher risk of gastrointestinal-related adverse events",
+      "grade": 3
+    },
+    {
+      "point": "bench-obesity-fatty-liver-e05",
+      "doc": "729dce149b",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Pharmacotherapy is recommended for adults with non-cirrhotic MASH and fibrosis stages 2-3",
+      "grade": 1
+    },
+    {
+      "point": "bench-obesity-fatty-liver-e05",
+      "doc": "76014805e9",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "oral semaglutide for type 2 diabetes mellitus (T2DM) in patients with metabolic dysfunction-associated steatotic liver disease (MASLD)",
+      "grade": 1
+    },
+    {
+      "point": "bench-obesity-fatty-liver-e05",
+      "doc": "c3dc5b7c4c",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "liver-related and metabolic effects induced by different MASLD treatments and their association with weight loss",
+      "grade": 2
+    },
+    {
+      "point": "bench-obesity-fatty-liver-e05",
+      "doc": "cf7014e58b",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "assessing fibrosis risk with FIB-4 and elastography and treating weight and cardiometabolic risk in everyone",
+      "grade": 2
+    },
+    {
+      "point": "bench-obesity-fatty-liver-e05",
+      "doc": "dad2368b34",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "this review explores the potential mechanisms of semaglutide action",
+      "grade": 1
+    },
+    {
+      "point": "bench-obesity-fatty-liver-e12",
+      "doc": "0f0aa606d8",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "compare weight loss outcomes between MBS and GLP-1 RA therapy in adults with obesity",
+      "grade": 3
+    },
+    {
+      "point": "bench-obesity-fatty-liver-e12",
+      "doc": "17febd9ea4",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "In MASLD, GLP1-RA and bariatric surgery improve hepatic steatosis and steatohepatitis without aggravation of fibrosis.",
+      "grade": 3
+    },
+    {
+      "point": "bench-obesity-fatty-liver-e12",
+      "doc": "31d85020c6",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "morbidly obese patients with moderate to severe obstructive sleep apnea",
+      "grade": 2
+    },
+    {
+      "point": "bench-obesity-fatty-liver-e12",
+      "doc": "36726bca60",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "better resolution of hypertension, dyslipidemia, gastroesophageal reflux disease",
+      "grade": 3
+    },
+    {
+      "point": "bench-obesity-fatty-liver-e12",
+      "doc": "73436cc928",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "BMI > 35 kg/m2 with obesity-related comorbidities",
+      "grade": 3
+    },
+    {
+      "point": "bench-obesity-fatty-liver-e12",
+      "doc": "8c611dbef7",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Bariatric surgery is associated with dramatic weight loss and improvements in physical functioning and daytime sleepiness.",
+      "grade": 3
+    },
+    {
+      "point": "bench-pneumonia-sepsis-e03",
+      "doc": "173690488e",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "piperacillin-tazobactam compared with cefepime in 90-day mortality in patients treated empirically for sepsis",
+      "grade": 3
+    },
+    {
+      "point": "bench-pneumonia-sepsis-e03",
+      "doc": "198b7b70c9",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "respiratory failure or symptoms of severe sepsis or septic shock",
+      "grade": 3
+    },
+    {
+      "point": "bench-pneumonia-sepsis-e03",
+      "doc": "1e508bb16b",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "optimal management of severe CAP, including antibiotic therapy",
+      "grade": 3
+    },
+    {
+      "point": "bench-pneumonia-sepsis-e03",
+      "doc": "33c38a2fce",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "early use of vasopressors (primarily norepinephrine)",
+      "grade": 3
+    },
+    {
+      "point": "bench-pneumonia-sepsis-e03",
+      "doc": "34f25387b1",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Use of combination therapy is warranted in severe infections with shock",
+      "grade": 3
+    },
+    {
+      "point": "bench-pneumonia-sepsis-e03",
+      "doc": "7b0656e4d5",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "a combination of a beta-lactam/beta-lactamase inhibitor or a third G cephalosporin plus a macrolide in most SCAP patients",
+      "grade": 3
+    },
+    {
+      "point": "bench-pneumonia-sepsis-e09",
+      "doc": "0c9d552099",
+      "flags": {
+        "wrong_disease_or_population": true,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Physical therapists actively treated patients with COVID-19 in the intensive care unit.",
+      "grade": 0
+    },
+    {
+      "point": "bench-pneumonia-sepsis-e09",
+      "doc": "0e6b2beeb8",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": true
+      },
+      "evidence": "[Not Available]",
+      "grade": 0
+    },
+    {
+      "point": "bench-pneumonia-sepsis-e09",
+      "doc": "1511294949",
+      "flags": {
+        "wrong_disease_or_population": true,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "subjects with subacute COVID-19",
+      "grade": 0
+    },
+    {
+      "point": "bench-pneumonia-sepsis-e09",
+      "doc": "5721dcdddc",
+      "flags": {
+        "wrong_disease_or_population": true,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "young immunocompetent individuals with nonsevere, community-acquired pneumonia",
+      "grade": 0
+    },
+    {
+      "point": "bench-pneumonia-sepsis-e09",
+      "doc": "6661696ff3",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "50% of patients with pneumococcal pneumonia have radiographic clearing at 5 weeks, and the majority clear within 2 to 3 months",
+      "grade": 2
+    },
+    {
+      "point": "bench-pneumonia-sepsis-e09",
+      "doc": "9f4bb42b88",
+      "flags": {
+        "wrong_disease_or_population": true,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Thirty-four subjects with mild to very severe COPD",
+      "grade": 0
+    },
+    {
+      "point": "bench-pneumonia-sepsis-e09",
+      "doc": "c9fc486c4c",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "initial empirical antibiotic therapy",
+      "grade": 1
+    },
+    {
+      "point": "bench-prostate-metastatic-hormone-sensitive-e07",
+      "doc": "182aefedd8",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "First-line docetaxel treatment for metastatic castration-sensitive prostate cancer is associated with higher rates of neutropenic fever",
+      "grade": 3
+    },
+    {
+      "point": "bench-prostate-metastatic-hormone-sensitive-e07",
+      "doc": "2826d56877",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "combining darolutamide with ADT and docetaxel increased the chance of survival",
+      "grade": 3
+    },
+    {
+      "point": "bench-prostate-metastatic-hormone-sensitive-e07",
+      "doc": "5b5957709a",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Six cycles of docetaxel at the beginning of ADT for metastatic prostate cancer",
+      "grade": 3
+    },
+    {
+      "point": "bench-prostate-metastatic-hormone-sensitive-e07",
+      "doc": "661238dbba",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "an updated network meta-analysis (NMA) embedding the doublet therapy with darolutamide within the current treatment regimens",
+      "grade": 2
+    },
+    {
+      "point": "bench-prostate-metastatic-hormone-sensitive-e07",
+      "doc": "7216f5ca84",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": true,
+        "insufficient": false
+      },
+      "evidence": "Combination treatment increased antitumor effect in androgen-sensitive, AR-positive prostate cancer organoids and PDXs.",
+      "grade": 1
+    },
+    {
+      "point": "bench-prostate-metastatic-hormone-sensitive-e07",
+      "doc": "9bff371ab5",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "overall survival was significantly longer with the combination of darolutamide, androgen-deprivation therapy, and docetaxel",
+      "grade": 3
+    },
+    {
+      "point": "bench-prostate-metastatic-hormone-sensitive-e09",
+      "doc": "083ca69ebb",
+      "flags": {
+        "wrong_disease_or_population": true,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Out-patient management of febrile neutropenia in indigent paediatric patients",
+      "grade": 0
+    },
+    {
+      "point": "bench-prostate-metastatic-hormone-sensitive-e09",
+      "doc": "1e117bd129",
+      "flags": {
+        "wrong_disease_or_population": true,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "hematological patients with chemotherapy-induced febrile neutropenia",
+      "grade": 0
+    },
+    {
+      "point": "bench-prostate-metastatic-hormone-sensitive-e09",
+      "doc": "2edae6b6c6",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "the rate of grade 3 or 4 febrile neutropenia was 6.2%",
+      "grade": 3
+    },
+    {
+      "point": "bench-prostate-metastatic-hormone-sensitive-e09",
+      "doc": "3d5cbbbaae",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "prophylactic granulocyte colony-stimulating factor should be considered in those harboring risk factors for developing neutropenia",
+      "grade": 3
+    },
+    {
+      "point": "bench-prostate-metastatic-hormone-sensitive-e09",
+      "doc": "527f0c42a9",
+      "flags": {
+        "wrong_disease_or_population": true,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "management of neutropenia associated with new and commonly used anti-myeloma agents",
+      "grade": 0
+    },
+    {
+      "point": "bench-prostate-metastatic-hormone-sensitive-e09",
+      "doc": "7aa6f992cf",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "patients with metastatic castration-sensitive disease",
+      "grade": 2
+    },
+    {
+      "point": "bench-prostate-surveillance-upgrade-e10",
+      "doc": "27c8c82932",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Gleason 6 FIR disease",
+      "grade": 1
+    },
+    {
+      "point": "bench-prostate-surveillance-upgrade-e10",
+      "doc": "28153b08ff",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "patients with clinical stage B2 prostate cancer",
+      "grade": 1
+    },
+    {
+      "point": "bench-prostate-surveillance-upgrade-e10",
+      "doc": "37e2ec5e8c",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "mpMRI-suspected EPE (icT3a)",
+      "grade": 0
+    },
+    {
+      "point": "bench-prostate-surveillance-upgrade-e10",
+      "doc": "500ac6eb79",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "patients with biopsy GS 3 + 4 and otherwise fulfilling the NCCN low-risk definition",
+      "grade": 3
+    },
+    {
+      "point": "bench-prostate-surveillance-upgrade-e10",
+      "doc": "70de7ad412",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Gleason 3+4 disease, prostate-specific antigen (PSA) <10ng/ml, and cT1c-2a prostate cancer",
+      "grade": 3
+    },
+    {
+      "point": "bench-prostate-surveillance-upgrade-e10",
+      "doc": "798982bd45",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "To test the expandability of active surveillance (AS) to Gleason score 3+4 cancers",
+      "grade": 3
+    },
+    {
+      "point": "bench-prostate-surveillance-upgrade-e10",
+      "doc": "82bdaf912d",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "MRI-targeted transperineal prostate biopsy for accurate risk stratification and localization",
+      "grade": 2
+    },
+    {
+      "point": "bench-prostate-surveillance-upgrade-e14",
+      "doc": "3fed658cb8",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Sparing the periprostatic neurovascular bundles during robot-assisted radical prostatectomy (RARP) improves postoperative erectile function and early urinary continence recovery.",
+      "grade": 2
+    },
+    {
+      "point": "bench-prostate-surveillance-upgrade-e14",
+      "doc": "52af09f3ae",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Penile prosthesis implantation is considered the third-line treatment option for RP ED patients",
+      "grade": 1
+    },
+    {
+      "point": "bench-prostate-surveillance-upgrade-e14",
+      "doc": "5879ff6ef2",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "To investigate the impact of penile rehabilitation on the recovery of erectile function after robot-assisted radical prostatectomy.",
+      "grade": 3
+    },
+    {
+      "point": "bench-prostate-surveillance-upgrade-e14",
+      "doc": "58bec94ffe",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Taking PDE-5 inhibitors for a year and bilateral nerve-sparing RP increased IIEF-5 score.",
+      "grade": 3
+    },
+    {
+      "point": "bench-prostate-surveillance-upgrade-e14",
+      "doc": "76a26bd632",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Tadalafil OaD started early after nsRP improved drug-assisted EF, but had no effect on unassisted EF following treatment cessation after 9 months.",
+      "grade": 3
+    },
+    {
+      "point": "bench-prostate-surveillance-upgrade-e14",
+      "doc": "7f8a460326",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "We analyzed EF recovery rates of patients treated with bilateral nerve-sparing surgery and free from adjuvant/salvage treatment at the time of EF assessment.",
+      "grade": 3
+    },
+    {
+      "point": "bench-pulmonary-fibrosis-e06",
+      "doc": "0a6cdc9330",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "The recommended dose of nintedanib is 150 mg twice daily (BID).",
+      "grade": 3
+    },
+    {
+      "point": "bench-pulmonary-fibrosis-e06",
+      "doc": "2f175347a9",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "its efficacy and safety for patients with IPF",
+      "grade": 3
+    },
+    {
+      "point": "bench-pulmonary-fibrosis-e06",
+      "doc": "57664b7e3f",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Gastrointestinal events, mainly diarrhoea, are the main adverse events caused by the treatment.",
+      "grade": 3
+    },
+    {
+      "point": "bench-pulmonary-fibrosis-e06",
+      "doc": "5866fd02c2",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Sixty-two patients (48 male/14 female) with moderate IPF (FVC 64 ± 17% pred. and DLCO 40 ± 10% pred.) were treated with nintedanib.",
+      "grade": 3
+    },
+    {
+      "point": "bench-pulmonary-fibrosis-e06",
+      "doc": "8e4df8545f",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "To investigate the safety and efficacy of nintedanib in patients with IPF in a real-life setting.",
+      "grade": 3
+    },
+    {
+      "point": "bench-pulmonary-fibrosis-e06",
+      "doc": "9715bece08",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "prompt treatment is critical to preserving patients' lung function and improving outcomes",
+      "grade": 3
+    },
+    {
+      "point": "bench-pulmonary-fibrosis-e06",
+      "doc": "b96cf1f835",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "slowed the progression of lung fibrosis and the decline of lung function, and reduced the rate of exacerbations in individuals with mild and moderate IPF",
+      "grade": 3
+    },
+    {
+      "point": "bench-pulmonary-fibrosis-e09",
+      "doc": "015d6e3891",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Anorexia, rash and gastrointestinal disturbance were reported most commonly as the reason for cessation of pirfenidone",
+      "grade": 3
+    },
+    {
+      "point": "bench-pulmonary-fibrosis-e09",
+      "doc": "360d9756c7",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Adverse events that occurred with highest frequency on pirfenidone were nausea (26.4%), rash/photosensitivity (14.7%) and dyspepsia/gastroesophageal reflux disease (GERD) (12.4%).",
+      "grade": 3
+    },
+    {
+      "point": "bench-pulmonary-fibrosis-e09",
+      "doc": "3e5bc4ddb3",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "liver enzyme elevations [defined as transaminase elevations equal or greater than 3 times the upper limit of normal] and diarrhea",
+      "grade": 2
+    },
+    {
+      "point": "bench-pulmonary-fibrosis-e09",
+      "doc": "8679b94603",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "liver enzyme elevations could be managed through dose reduction or treatment interruption",
+      "grade": 2
+    },
+    {
+      "point": "bench-pulmonary-fibrosis-e09",
+      "doc": "8a61a70ed8",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Gastrointestinal events, mainly diarrhoea, are the main adverse events caused by the treatment.",
+      "grade": 2
+    },
+    {
+      "point": "bench-pulmonary-fibrosis-e09",
+      "doc": "9c6786098a",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Diarrhea was the most common adverse effect associated with nintedanib use.",
+      "grade": 2
+    },
+    {
+      "point": "bench-stroke-carotid-e03",
+      "doc": "1440cd38f9",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "its surgical and anesthetic treatment as well as perioperative characteristics",
+      "grade": 3
+    },
+    {
+      "point": "bench-stroke-carotid-e03",
+      "doc": "2f9f6643ab",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "perioperative stroke and death at 30 days",
+      "grade": 3
+    },
+    {
+      "point": "bench-stroke-carotid-e03",
+      "doc": "3be68ab66a",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "recent non-disabling carotid-territory ischaemic event",
+      "grade": 3
+    },
+    {
+      "point": "bench-stroke-carotid-e03",
+      "doc": "5fed296af5",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "patients with asymptomatic carotid artery stenosis",
+      "grade": 0
+    },
+    {
+      "point": "bench-stroke-carotid-e03",
+      "doc": "686bd72f8b",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "patients with symptomatic or asymptomatic carotid stenosis",
+      "grade": 3
+    },
+    {
+      "point": "bench-stroke-carotid-e03",
+      "doc": "84af082726",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "nondisabling strokes and ipsilateral high-grade stenosis (70 to 99 percent)",
+      "grade": 3
+    },
+    {
+      "point": "bench-stroke-carotid-e11",
+      "doc": "0d8e1b59d2",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "doses could be doubled in non-normalized",
+      "grade": 3
+    },
+    {
+      "point": "bench-stroke-carotid-e11",
+      "doc": "19fef5cddb",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": true
+      },
+      "evidence": "Intensive blood pressure treatment vs. less intensive treatment",
+      "grade": 1
+    },
+    {
+      "point": "bench-stroke-carotid-e11",
+      "doc": "25e9bc5c2f",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "BP remains uncontrolled in spite of use of 3 or more antihypertensive agents",
+      "grade": 1
+    },
+    {
+      "point": "bench-stroke-carotid-e11",
+      "doc": "2c3f065719",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "coadministered as two separate tablets",
+      "grade": 3
+    },
+    {
+      "point": "bench-stroke-carotid-e11",
+      "doc": "335dc12f64",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "failure to intensify therapy when BP goals are unmet",
+      "grade": 3
+    },
+    {
+      "point": "bench-stroke-carotid-e11",
+      "doc": "4c31086ad9",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": true
+      },
+      "evidence": "Drug treatment of isolated systolic hypertension",
+      "grade": 1
+    },
+    {
+      "point": "bench-stroke-carotid-e11",
+      "doc": "50f4848066",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "doses could be doubled in non-normalized",
+      "grade": 3
+    },
+    {
+      "point": "bench-stroke-carotid-e11",
+      "doc": "6f253672ce",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "patients with a high or very high cardiovascular risk",
+      "grade": 2
+    },
+    {
+      "point": "bench-stroke-carotid-e11",
+      "doc": "eafcdd083c",
+      "flags": {
+        "wrong_disease_or_population": true,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "children, 3 to 18 years of age, with chronic kidney disease",
+      "grade": 0
+    },
+    {
+      "point": "bench-type-one-diabetes-pump-e04",
+      "doc": "239b1ea7b1",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "these AID systems significantly improve time spent in a near-normal range with a reduction of the risk of hypoglycemia",
+      "grade": 3
+    },
+    {
+      "point": "bench-type-one-diabetes-pump-e04",
+      "doc": "46bb85c6ee",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "hybrid closed-loop systems are safe and effective, consistently improving glycemic control",
+      "grade": 3
+    },
+    {
+      "point": "bench-type-one-diabetes-pump-e04",
+      "doc": "7bc8221907",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Hybrid closed-loop therapy systems, requiring user-initiated prandial insulin doses",
+      "grade": 3
+    },
+    {
+      "point": "bench-type-one-diabetes-pump-e04",
+      "doc": "83ee46e82a",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "we review the largest studies involving these AID systems",
+      "grade": 3
+    },
+    {
+      "point": "bench-type-one-diabetes-pump-e04",
+      "doc": "848ea3aeb0",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "remaining challenges, including post-prandial hyperglycemia and exercise-related dysglycemia",
+      "grade": 3
+    },
+    {
+      "point": "bench-type-one-diabetes-pump-e04",
+      "doc": "aad3caeaef",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Initializing hybrid closed-loop in clinical practice will involve individualizing initiation parameters",
+      "grade": 3
+    },
+    {
+      "point": "bench-type-one-diabetes-pump-e07",
+      "doc": "1d6810cc60",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "The most common cause of DKA in group 2 was pump/tubing related",
+      "grade": 3
+    },
+    {
+      "point": "bench-type-one-diabetes-pump-e07",
+      "doc": "34852a2198",
+      "flags": {
+        "wrong_disease_or_population": true,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "diabetic ketoacidosis (DKA) at onset",
+      "grade": 0
+    },
+    {
+      "point": "bench-type-one-diabetes-pump-e07",
+      "doc": "46245a0a66",
+      "flags": {
+        "wrong_disease_or_population": true,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "a 17-year-old adolescent patient with a history of type 1 diabetes mellitus who had recurrent diabetic ketoacidosis",
+      "grade": 0
+    },
+    {
+      "point": "bench-type-one-diabetes-pump-e07",
+      "doc": "4ba7c474c3",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "adults with T1D received 5 mg/day empagliflozin (EMPA) or no drug (NOEMPA) as adjunct to insulin therapy",
+      "grade": 1
+    },
+    {
+      "point": "bench-type-one-diabetes-pump-e07",
+      "doc": "5ed49adb19",
+      "flags": {
+        "wrong_disease_or_population": true,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Hypoglycemia and ketoacidosis with insulin pump therapy in children and adolescents",
+      "grade": 0
+    },
+    {
+      "point": "bench-type-one-diabetes-pump-e07",
+      "doc": "63993a845e",
+      "flags": {
+        "wrong_disease_or_population": true,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "a minority of pediatric admissions documented insulin pump use",
+      "grade": 0
+    },
+    {
+      "point": "bench-ulcerative-colitis-e07",
+      "doc": "0f00457511",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "vedolizumab induction therapy for ulcerative colitis",
+      "grade": 3
+    },
+    {
+      "point": "bench-ulcerative-colitis-e07",
+      "doc": "1ea8c3518f",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "In UC, clinical remission at 3, 6, and 12 months",
+      "grade": 3
+    },
+    {
+      "point": "bench-ulcerative-colitis-e07",
+      "doc": "2e19448b01",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Among patients who started vedolizumab for active inflammatory bowel disease",
+      "grade": 3
+    },
+    {
+      "point": "bench-ulcerative-colitis-e07",
+      "doc": "733d33f372",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "patients with CD or UC who failed previous anti-tumor necrosis factor therapy",
+      "grade": 1
+    },
+    {
+      "point": "bench-ulcerative-colitis-e07",
+      "doc": "803ffc15b8",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "adult IBD patients with active disease (HBI >7/partial Mayo >4) newly receiving VDZ",
+      "grade": 3
+    },
+    {
+      "point": "bench-ulcerative-colitis-e07",
+      "doc": "8f0d92eff0",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Vedolizumab is superior to placebo as induction and maintenance therapy for ulcerative colitis.",
+      "grade": 3
+    },
+    {
+      "point": "bench-ulcerative-colitis-e07",
+      "doc": "c8622be5b8",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "patients with active IBD initiating standard therapy with vedolizumab",
+      "grade": 3
+    },
+    {
+      "point": "bench-ulcerative-colitis-e07",
+      "doc": "fc591ddebb",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Higher vedolizumab serum concentrations were associated with higher remission rates after induction therapy",
+      "grade": 3
+    },
+    {
+      "point": "bench-ulcerative-colitis-e12",
+      "doc": "1ae0ab47c4",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "higher mucosal healing rates at maintenance in patients with UC",
+      "grade": 3
+    },
+    {
+      "point": "bench-ulcerative-colitis-e12",
+      "doc": "444aa4e389",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "after 14 weeks of induction therapy with vedolizumab",
+      "grade": 1
+    },
+    {
+      "point": "bench-ulcerative-colitis-e12",
+      "doc": "4ad2109ac4",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "endoscopic and histological responses were evaluated over 1 year",
+      "grade": 3
+    },
+    {
+      "point": "bench-ulcerative-colitis-e12",
+      "doc": "5d19c8d283",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "steroid-free clinical remission at weeks 30 and 54",
+      "grade": 3
+    },
+    {
+      "point": "bench-ulcerative-colitis-e12",
+      "doc": "719ef12bc9",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "patients with active disease (HBI >7/partial Mayo >4) newly receiving VDZ",
+      "grade": 1
+    },
+    {
+      "point": "bench-ulcerative-colitis-e12",
+      "doc": "8afcd9f64e",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "maintenance with vedolizumab IV 300 mg every 8 weeks",
+      "grade": 3
+    },
+    {
+      "point": "bench-wilson-disease-e08",
+      "doc": "27ba45eb97",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "predict the risk of developing WD cirrhosis",
+      "grade": 1
+    },
+    {
+      "point": "bench-wilson-disease-e08",
+      "doc": "5ce3c66639",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "targeted cardiovascular follow-up may be considered after prolonged DPA exposure",
+      "grade": 1
+    },
+    {
+      "point": "bench-wilson-disease-e08",
+      "doc": "65e7808dd1",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "treated with penicillamine for 47 years",
+      "grade": 1
+    },
+    {
+      "point": "bench-wilson-disease-e08",
+      "doc": "9ff6ec01f2",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Twelve patients needed urgent liver transplantation for acute liver failure, and 12 underwent transplantation for decompensated liver cirrhosis.",
+      "grade": 0
+    },
+    {
+      "point": "bench-wilson-disease-e08",
+      "doc": "a39a224879",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "inpatients who had WD-associated cirrhosis or hepatitis B-associated cirrhosis",
+      "grade": 0
+    },
+    {
+      "point": "bench-wilson-disease-e08",
+      "doc": "ad2cb83d91",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "The rate of hepatobiliary malignancies in Wilson disease is very low",
+      "grade": 1
+    },
+    {
+      "point": "bench-wilson-disease-e11",
+      "doc": "2a05ac2b0c",
+      "flags": {
+        "wrong_disease_or_population": true,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Two cystinuric patients intolerant of traditional therapy",
+      "grade": 0
+    },
+    {
+      "point": "bench-wilson-disease-e11",
+      "doc": "3786a50864",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "late degenerative skin changes such as acquired cutis laxa",
+      "grade": 1
+    },
+    {
+      "point": "bench-wilson-disease-e11",
+      "doc": "435cc2ddad",
+      "flags": {
+        "wrong_disease_or_population": true,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "rheumatoid arthritis patients who have been treated unsuccessfully with gold",
+      "grade": 0
+    },
+    {
+      "point": "bench-wilson-disease-e11",
+      "doc": "44cc18b99c",
+      "flags": {
+        "wrong_disease_or_population": true,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "histopathologic findings in patients with SLE",
+      "grade": 0
+    },
+    {
+      "point": "bench-wilson-disease-e11",
+      "doc": "6c2904ed71",
+      "flags": {
+        "wrong_disease_or_population": true,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "D-penicillamine in the management of cystinuria",
+      "grade": 0
+    },
+    {
+      "point": "bench-wilson-disease-e11",
+      "doc": "9787fa6c26",
+      "flags": {
+        "wrong_disease_or_population": false,
+        "wrong_phase_or_setting": true,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "targeted cardiovascular follow-up may be considered after prolonged DPA exposure",
+      "grade": 1
+    },
+    {
+      "point": "bench-wilson-disease-e11",
+      "doc": "9a83d75075",
+      "flags": {
+        "wrong_disease_or_population": true,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "Medical treatment of cystinuria",
+      "grade": 0
+    },
+    {
+      "point": "bench-wilson-disease-e11",
+      "doc": "b1651dd72b",
+      "flags": {
+        "wrong_disease_or_population": true,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "A total of 275 SLE patients",
+      "grade": 0
+    },
+    {
+      "point": "bench-wilson-disease-e11",
+      "doc": "f707118ba4",
+      "flags": {
+        "wrong_disease_or_population": true,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "severe membranous lupus nephritis and retinal vasculitis",
+      "grade": 0
+    },
+    {
+      "point": "bench-wilson-disease-e11",
+      "doc": "fda1bf74a4",
+      "flags": {
+        "wrong_disease_or_population": true,
+        "wrong_phase_or_setting": false,
+        "lab_only": false,
+        "insufficient": false
+      },
+      "evidence": "progressive proliferative lupus nephritis (LN) class III",
+      "grade": 0
+    }
+  ]
+}
