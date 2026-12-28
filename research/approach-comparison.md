@@ -1,12 +1,12 @@
 # Comparison of the matching approaches
 
-For #70: the four matchers that `match_journey` offered then, compared on [benchmark v1](benchmark-dataset.md) by the method of [benchmarking metrics](benchmarking-metrics.md), with three later variants: keyword with the term proximity bonus (#130), the reranked fusion of graph and keyword (#116) and the reranked AI summary approach (#134). Measured on the matcher VM: the ranking of the first five variants on 2026-12-04, of the next two on 2026-12-09 and of the reranked AI summary approach on 2026-12-14, the response time of all of them on 2026-12-14, the controlled pairs of the reranked AI summary approach on 2026-12-14 and of the others on 2026-12-09. Two of the three judges have graded the new sources of the reranked AI summary approach so far; their grade stands in for the third's ([its round](#the-reranked-ai-summary-approach)). The ranked lists and the numbers of the tables are in [`approach-comparison/`](approach-comparison/), so a new model or approach can be added as one more variant ([add a variant](#add-a-variant)). The short version for stakeholders is the [summary](approach-comparison-summary.md).
+For #70: the four matchers that `match_journey` offered then, compared on [benchmark v1](benchmark-dataset.md) by the method of [benchmarking metrics](benchmarking-metrics.md), with three later variants: keyword with the term proximity bonus (#130), the reranked fusion of graph and keyword (#116) and the reranked AI summary approach (#134). Measured on the matcher VM: the ranking of the first five variants on 2026-12-04, of the next two on 2026-12-09 and of the reranked AI summary approach on 2026-12-14, the response time of all of them on 2026-12-14, the controlled pairs of the reranked AI summary approach on 2026-12-14 and of the others on 2026-12-09. The ranked lists and the numbers of the tables are in [`approach-comparison/`](approach-comparison/), so a new model or approach can be added as one more variant ([add a variant](#add-a-variant)). The short version for stakeholders is the [summary](approach-comparison-summary.md).
 
-![nDCG@10 by variant: the reranked AI summary approach 0.694, the reranked fusion of graph and keyword 0.582, the AI summary approach with Qwen 0.563 and with BGE-M3 0.469, the fusion 0.411, keyword with the term proximity bonus 0.394, keyword 0.381, graph 0.309; the votes of each judge alone give the same order.](approach-comparison/figures/quality.svg)
+![nDCG@10 by variant: the reranked AI summary approach 0.695, the reranked fusion of graph and keyword 0.582, the AI summary approach with Qwen 0.563 and with BGE-M3 0.469, the fusion 0.411, keyword with the term proximity bonus 0.394, keyword 0.381, graph 0.309; the votes of each judge alone give the same order.](approach-comparison/figures/quality.svg)
 
 ## Result
 
-- **The reranked AI summary approach ranks best.** Reranking the first 20 of the AI summary approach with Qwen3-Reranker-4B gives an nDCG@10 of 0.694, ahead of every other variant beyond chance, also for each judge alone: of the reranked fusion by 0.112 (corrected p 0.010) and of the AI summary approach alone by 0.131 (<0.001). It has the best precision@5 (0.795) and the fewest results on a wrong disease or situation (11 %).
+- **The reranked AI summary approach ranks best.** Reranking the first 20 of the AI summary approach with Qwen3-Reranker-4B gives an nDCG@10 of 0.695, ahead of every other variant beyond chance, also for each judge alone: of the reranked fusion by 0.113 (corrected p 0.009) and of the AI summary approach alone by 0.132 (<0.001). It has the best precision@5 (0.795) and the fewest results on a wrong disease or situation (11 %).
 - **Then come the reranked fusion and the AI summary approach with Qwen, level with each other.** Reranking the first 20 of the fusion of graph and keyword with Qwen3-Reranker-4B gives an nDCG@10 of 0.582, the AI summary approach with Qwen 0.563; the difference is not beyond chance. Then come the AI summary approach with BGE-M3 (0.469), the fusion (0.411), keyword with the term proximity bonus (0.394), keyword (0.381) and graph (0.309). Both leaders are ahead of the fusion, keyword and graph beyond chance, on both sets of journeys and with the votes of each judge alone; ahead of BGE-M3 only Qwen is (corrected p 0.005, the reranked fusion 0.051).
 - **The reranker lifts the fusion by 0.172,** in 15 of 19 journeys. Precision@5 rises to 0.730 and the results on a wrong disease or situation fall to 14 % ([what the reranker adds](#what-the-reranker-adds)).
 - **The term proximity bonus does not raise keyword beyond chance.** It adds 0.013 (0.381 to 0.394), higher in 15 journeys and lower in 3, but the corrected p is 0.074, and no judge alone puts it beyond chance either. It mostly reorders the same results: as many have grade 3 and as many grade 0 as keyword's ([term proximity](#term-proximity)).
@@ -25,7 +25,7 @@ For #70: the four matchers that `match_journey` offered then, compared on [bench
 | Variants | `keyword`, `graph`, their fusion `graph_keyword`, and `ai_summary` with the encoders Qwen3-Embedding-0.6B (`ai_summary-qwen`) and BGE-M3 (`ai_summary-bge`). Three later variants: `keyword-proximity`, keyword with the term proximity bonus ([term proximity](#term-proximity)), `graph_keyword_rerank`, the fusion reranked by Qwen3-Reranker-4B ([what the reranker adds](#what-the-reranker-adds)), and `ai_summary_rerank-qwen`, the AI summary approach with Qwen reranked by the same model ([study](ai-summary-reranking.md)). A variant is an approach with its settings; for the AI summary approach and the reranker, with its model |
 | Code | `main` at `6e2ba1d` for the first five variants, with default settings; `check` gives their lists unchanged at `823789a`. The next two at `823789a` with the registry of #130, which gives a setting a variant of its own, and `RERANK_MODEL=qwen-4b`; `ai_summary_rerank-qwen` at `fa74217`, where `check` gives the lists of all earlier variants unchanged. The response time of all variants and the controlled pairs of `ai_summary_rerank-qwen` at `fa74217` |
 | Request | `match_journey` over MCP with the `timeline.json` of the journey, the `as_of` of the point and `limit` 10 |
-| Ranking quality | The 37 points of benchmark v1 (19 journeys, nine disease areas) on its snapshot of 10,000 documents. Every source in a first 10 has a grade of the benchmark's jury of three LLM judges; the sources that only BGE-M3 or the later variants returned got theirs later from the same three ([later variants](#later-variants)), those of `ai_summary_rerank-qwen` so far from two of them |
+| Ranking quality | The 37 points of benchmark v1 (19 journeys, nine disease areas) on its snapshot of 10,000 documents. Every source in a first 10 has a grade of the benchmark's jury of three LLM judges; the sources that only BGE-M3 or the later variants returned got theirs later from the same three ([later variants](#later-variants)) |
 | Response time | On the snapshot and on the full database of the VM with 790,029 documents. Only the response time and the controlled pairs are measured there: the grades hold for the snapshot only |
 | Machine | The matcher VM: 16 virtual cores (AMD EPYC Genoa), 31 GB of memory, PostgreSQL 18 in Docker with its default memory settings. The AI summary approach encodes each query on the GPU VM, and the reranker runs there |
 
@@ -35,7 +35,7 @@ nDCG@10 is the main score, with the fixed divisor: 1 means ten sources of grade 
 
 | Variant | nDCG@10 | `dev` (20 points) | `holdout` (17 points) | Precision@5 | Off-target@10 | Points without a fitting source |
 |---|---:|---:|---:|---:|---:|---:|
-| `ai_summary_rerank-qwen` | 0.694 | 0.653 | 0.743 | 0.795 | 0.108 | 2 |
+| `ai_summary_rerank-qwen` | 0.695 | 0.654 | 0.744 | 0.795 | 0.105 | 2 |
 | `graph_keyword_rerank` | 0.582 | 0.582 | 0.583 | 0.730 | 0.141 | 1 |
 | `ai_summary-qwen` | 0.563 | 0.540 | 0.590 | 0.611 | 0.178 | 2 |
 | `ai_summary-bge` | 0.469 | 0.464 | 0.475 | 0.535 | 0.295 | 3 |
@@ -46,21 +46,21 @@ nDCG@10 is the main score, with the fixed divisor: 1 means ten sources of grade 
 
 A fitting source has grade 2 or 3. The divisor of the runner, the best order of the graded sources of a point, grows with every source graded later, so its scores are only in `comparison.json`. With it PR #102 reported 0.648, 0.489, 0.444 and 0.372 for `ai_summary-qwen`, `graph_keyword`, `keyword` and `graph`, in this order.
 
-![The first 10 of all points by grade: the reranked AI summary approach holds 218 results of grade 3 and 40 of grade 0, the reranked fusion 151 and 52, the AI summary approach 176 and 66 with Qwen and 136 and 109 with BGE-M3, keyword 107 and 133 with or without the term proximity bonus.](approach-comparison/figures/grades.svg)
+![The first 10 of all points by grade: the reranked AI summary approach holds 218 results of grade 3 and 39 of grade 0, the reranked fusion 151 and 52, the AI summary approach 176 and 66 with Qwen and 136 and 109 with BGE-M3, keyword 107 and 133 with or without the term proximity bonus.](approach-comparison/figures/grades.svg)
 
 **Is a difference more than chance?** The sign-flip test over the 19 journeys, with the p-values corrected for the 28 comparisons. On 19 journeys only differences of about 0.07 to 0.12 can be detected reliably ([why](benchmarking-metrics.md#does-the-method-hold)).
 
-![Difference in nDCG@10 per journey, each variant against the next: the reranked AI summary approach is ahead of the reranked fusion in 14 of 19 journeys, the reranked fusion ahead of Qwen in 11, Qwen ahead of BGE-M3 in 15, BGE-M3 ahead of the fusion in 12, the fusion ahead of keyword with the term proximity bonus in 11, that ahead of keyword in 15, keyword ahead of graph in 12.](approach-comparison/figures/journeys.svg)
+![Difference in nDCG@10 per journey, each variant against the next: the reranked AI summary approach is ahead of the reranked fusion in 15 of 19 journeys, the reranked fusion ahead of Qwen in 11, Qwen ahead of BGE-M3 in 15, BGE-M3 ahead of the fusion in 12, the fusion ahead of keyword with the term proximity bonus in 11, that ahead of keyword in 15, keyword ahead of graph in 12.](approach-comparison/figures/journeys.svg)
 
 | Difference in nDCG@10 | All points | `dev` | `holdout` | Journeys where the first is higher / lower | p, corrected | With each judge alone |
 |---|---:|---:|---:|---:|---:|---|
-| `ai_summary_rerank-qwen` − `graph_keyword_rerank` | +0.112 | +0.071 | +0.160 | 14 / 5 | 0.010 | Holds: 0.011 or less |
-| `ai_summary_rerank-qwen` − `ai_summary-qwen` | +0.131 | +0.113 | +0.153 | 16 / 3 | <0.001 | Holds: <0.001 for each |
-| `ai_summary_rerank-qwen` − `ai_summary-bge` | +0.225 | +0.189 | +0.267 | 19 / 0 | <0.001 | Holds: <0.001 for each |
-| `ai_summary_rerank-qwen` − `graph_keyword` | +0.284 | +0.244 | +0.330 | 17 / 2 | <0.001 | Holds: <0.001 for each |
-| `ai_summary_rerank-qwen` − `keyword-proximity` | +0.300 | +0.277 | +0.328 | 18 / 1 | <0.001 | Holds: <0.001 for each |
-| `ai_summary_rerank-qwen` − `keyword` | +0.313 | +0.283 | +0.349 | 19 / 0 | <0.001 | Holds: <0.001 for each |
-| `ai_summary_rerank-qwen` − `graph` | +0.385 | +0.299 | +0.486 | 18 / 1 | <0.001 | Holds: <0.001 for each |
+| `ai_summary_rerank-qwen` − `graph_keyword_rerank` | +0.113 | +0.072 | +0.161 | 15 / 4 | 0.009 | Holds: 0.009 or less |
+| `ai_summary_rerank-qwen` − `ai_summary-qwen` | +0.132 | +0.114 | +0.154 | 16 / 3 | <0.001 | Holds: <0.001 for each |
+| `ai_summary_rerank-qwen` − `ai_summary-bge` | +0.226 | +0.190 | +0.269 | 19 / 0 | <0.001 | Holds: <0.001 for each |
+| `ai_summary_rerank-qwen` − `graph_keyword` | +0.285 | +0.246 | +0.331 | 17 / 2 | <0.001 | Holds: <0.001 for each |
+| `ai_summary_rerank-qwen` − `keyword-proximity` | +0.302 | +0.279 | +0.329 | 18 / 1 | <0.001 | Holds: <0.001 for each |
+| `ai_summary_rerank-qwen` − `keyword` | +0.315 | +0.284 | +0.351 | 19 / 0 | <0.001 | Holds: <0.001 for each |
+| `ai_summary_rerank-qwen` − `graph` | +0.386 | +0.301 | +0.487 | 18 / 1 | <0.001 | Holds: <0.001 for each |
 | `graph_keyword_rerank` − `ai_summary-qwen` | +0.019 | +0.042 | −0.007 | 11 / 8 | 0.928 | Not beyond chance |
 | `graph_keyword_rerank` − `ai_summary-bge` | +0.113 | +0.118 | +0.108 | 15 / 4 | 0.051 | For two of three: 0.024, 0.031, 0.096 |
 | `graph_keyword_rerank` − `graph_keyword` | +0.172 | +0.173 | +0.170 | 15 / 4 | <0.001 | Holds: <0.001 for each |
@@ -68,7 +68,7 @@ A fitting source has grade 2 or 3. The divisor of the runner, the best order of 
 | `graph_keyword_rerank` − `keyword` | +0.201 | +0.212 | +0.189 | 16 / 3 | <0.001 | Holds: <0.001 for each |
 | `graph_keyword_rerank` − `graph` | +0.273 | +0.229 | +0.326 | 18 / 1 | <0.001 | Holds: <0.001 for each |
 | `ai_summary-qwen` − `ai_summary-bge` | +0.094 | +0.076 | +0.115 | 15 / 4 | 0.005 | Holds: 0.002 to 0.015 |
-| `ai_summary-qwen` − `graph_keyword` | +0.152 | +0.131 | +0.177 | 15 / 4 | 0.004 | Holds: 0.003 to 0.011 |
+| `ai_summary-qwen` − `graph_keyword` | +0.152 | +0.131 | +0.177 | 15 / 4 | 0.004 | Holds: 0.003 to 0.010 |
 | `ai_summary-qwen` − `keyword-proximity` | +0.169 | +0.164 | +0.175 | 16 / 3 | <0.001 | Holds: <0.001 for each |
 | `ai_summary-qwen` − `keyword` | +0.182 | +0.170 | +0.197 | 17 / 2 | <0.001 | Holds: <0.001 for each |
 | `ai_summary-qwen` − `graph` | +0.254 | +0.187 | +0.333 | 16 / 3 | <0.001 | Holds: 0.004 or less |
@@ -83,12 +83,12 @@ A fitting source has grade 2 or 3. The divisor of the runner, the best order of 
 | `keyword-proximity` − `graph` | +0.085 | +0.022 | +0.158 | 13 / 6 | 0.182 | Not beyond chance |
 | `keyword` − `graph` | +0.072 | +0.017 | +0.136 | 12 / 7 | 0.234 | Not beyond chance |
 
-- **The guards.** Off-target@10 is lower for the reranked AI summary approach than for Qwen, BGE-M3, the fusion and keyword with or without the bonus beyond chance (corrected p 0.015 or less). It is higher for keyword, with or without the bonus, than for the reranked fusion, Qwen, the fusion and graph (0.035 or less), and higher for BGE-M3 than for Qwen and the reranked fusion (0.003), and for the fusion than for the reranked fusion (0.003). For precision@5 the reranked AI summary approach is ahead of every variant but the reranked fusion beyond chance (0.003 or less), the reranked fusion ahead of every variant but Qwen and the reranked AI summary approach (0.001 to 0.027), and Qwen ahead of keyword and graph (0.043 and 0.048).
+- **The guards.** Off-target@10 is lower for the reranked AI summary approach than for Qwen, BGE-M3, the fusion and keyword with or without the bonus beyond chance (corrected p 0.012 or less). It is higher for keyword, with or without the bonus, than for the reranked fusion, Qwen, the fusion and graph (0.035 or less), and higher for BGE-M3 than for Qwen and the reranked fusion (0.003), and for the fusion than for the reranked fusion (0.003). For precision@5 the reranked AI summary approach is ahead of every variant but the reranked fusion beyond chance (0.003 or less), the reranked fusion ahead of every variant but Qwen and the reranked AI summary approach (0.001 to 0.027), and Qwen ahead of keyword and graph (0.043 and 0.048).
 - **The judges.** LLM judges may favour AI-based results, so the scores are also computed from the votes of each judge alone. All three put the eight variants in the same order:
 
   | Variant | Jury | Claude Opus 5.5 | GPT-6.1 Sol | Gemini 4 Neon |
   |---|---:|---:|---:|---:|
-  | `ai_summary_rerank-qwen` | 0.694 | 0.739 | 0.716 | 0.651 |
+  | `ai_summary_rerank-qwen` | 0.695 | 0.739 | 0.719 | 0.651 |
   | `graph_keyword_rerank` | 0.582 | 0.612 | 0.604 | 0.525 |
   | `ai_summary-qwen` | 0.563 | 0.607 | 0.585 | 0.522 |
   | `ai_summary-bge` | 0.469 | 0.507 | 0.486 | 0.438 |
@@ -97,7 +97,7 @@ A fitting source has grade 2 or 3. The divisor of the runner, the best order of 
   | `keyword` | 0.381 | 0.413 | 0.405 | 0.340 |
   | `graph` | 0.309 | 0.332 | 0.350 | 0.277 |
 
-  For GPT-6.1 Sol the 21 new sources of the reranked AI summary approach count with the grade of the other two judges, which stands in for its vote until it has graded them ([its round](#the-reranked-ai-summary-approach)). A bias that all three LLM judges share would not show here. Only a clinician's grades or the [controlled pairs](#controlled-pairs) are free of it.
+  A bias that all three LLM judges share would not show here. Only a clinician's grades or the [controlled pairs](#controlled-pairs) are free of it.
 
 **By disease area.** nDCG@10, with three to six points per area, so this describes and cannot carry a test.
 
@@ -109,7 +109,7 @@ A fitting source has grade 2 or 3. The divisor of the runner, the best order of 
 | Other cancers (4) | 0.800 | 0.672 | 0.715 | 0.568 | 0.466 | 0.401 | 0.392 | 0.396 |
 | Heart (4) | 0.848 | 0.452 | 0.601 | 0.630 | 0.365 | 0.330 | 0.309 | 0.431 |
 | Diabetes and metabolism (6) | 0.455 | 0.472 | 0.459 | 0.248 | 0.298 | 0.366 | 0.343 | 0.160 |
-| Neurology (4) | 0.659 | 0.611 | 0.545 | 0.472 | 0.447 | 0.514 | 0.485 | 0.217 |
+| Neurology (4) | 0.672 | 0.611 | 0.545 | 0.472 | 0.447 | 0.514 | 0.485 | 0.217 |
 | Mental health (4) | 0.774 | 0.558 | 0.538 | 0.365 | 0.313 | 0.312 | 0.311 | 0.218 |
 | Lung (3) | 0.842 | 0.624 | 0.680 | 0.632 | 0.510 | 0.317 | 0.304 | 0.427 |
 | Autoimmune (4) | 0.665 | 0.656 | 0.452 | 0.532 | 0.360 | 0.348 | 0.367 | 0.362 |
@@ -124,13 +124,13 @@ The reranked AI summary approach is the best variant in seven of nine areas, mos
 | Approach | nDCG@10 without the reranker | With it | Difference | Journeys higher / lower | p, corrected |
 |---|---:|---:|---:|---:|---:|
 | Fusion of graph and keyword | 0.411 | 0.582 | +0.172 | 15 / 4 | <0.001 |
-| AI summary with Qwen | 0.563 | 0.694 | +0.131 | 16 / 3 | <0.001 |
+| AI summary with Qwen | 0.563 | 0.695 | +0.132 | 16 / 3 | <0.001 |
 
 - **The gain holds** for each judge alone (corrected p 0.002 or less), on `dev` (+0.173) and on `holdout` (+0.170). Precision@5 rises from 0.503 to 0.730, the share of grade 0 in the first 10 falls from 26 % to 14 %.
-- **It wins by the order, not by new sources.** Its first 10 come from the first 20 of the fusion, and only 11 of its fitting sources are in no other first 10, against 56 for the reranked AI summary approach.
+- **It wins by the order, not by new sources.** Its first 10 come from the first 20 of the fusion, and only 11 of its fitting sources are in no other first 10, against 58 for the reranked AI summary approach.
 - **Clearly the best variant in prostate cancer (0.753) and autoimmune diseases (0.656),** about 0.12 ahead of the next, and weakest in heart (0.452). At `anthracycline-cardiomyopathy-e18` it moves the treatments of the history above the focus and drops from the fusion's 0.604 to 0.346 ([failure modes](graph-keyword-reranking.md#failure-modes)).
 - **The 8-bit build of the first study ranks alike.** Its lists, made on a MacBook, score 0.584 with the same grades; they have the same first 10 as the bf16 lists at 8 of 37 points and the same ten sources at 25, 9.7 of 10 on average.
-- **The AI summary approach with the same reranker.** `ai_summary_rerank` (#134) reranks the first 20 of `ai_summary` and lifts it by 0.131 to 0.694, in 16 of 19 journeys and for each judge alone (corrected p <0.001), ahead of the reranked fusion by 0.112 (0.010). The offline study reranked the first 50 and reached 0.712 ([candidates](ai-model-candidates.md)); 20 rank as well, with a few more results of grade 0 ([study](ai-summary-reranking.md#the-vm-run)).
+- **The AI summary approach with the same reranker.** `ai_summary_rerank` (#134) reranks the first 20 of `ai_summary` and lifts it by 0.132 to 0.695, in 16 of 19 journeys and for each judge alone (corrected p <0.001), ahead of the reranked fusion by 0.113 (0.009). The offline study reranked the first 50 and reached 0.712 ([candidates](ai-model-candidates.md)); 20 rank as well, with a few more results of grade 0 ([study](ai-summary-reranking.md#the-vm-run)).
 
 ## Term proximity
 
@@ -189,7 +189,7 @@ Claude Opus 5.5 lowers the sources of keyword, graph and the fusion, and hardly 
 | `keyword` | 99 | 67 |
 | `graph` | 57 | 76 |
 
-GPT-6.1 Sol and Gemini 4 Neon flag in the same pattern: keyword has the most results on a wrong disease or population (110 and 116), the fusion the most on a wrong phase or setting (142 and 164), and the reranked AI summary approach the fewest of both: 29 for each on a wrong disease or population, 63 and 67 on a wrong phase or setting; for GPT-6.1 Sol its 21 new sources carry the flags both other judges set. This fits the failure modes below.
+GPT-6.1 Sol and Gemini 4 Neon flag in the same pattern: keyword has the most results on a wrong disease or population (110 and 116), the fusion the most on a wrong phase or setting (142 and 164), and the reranked AI summary approach the fewest of both: 29 for each on a wrong disease or population, 63 and 67 on a wrong phase or setting. This fits the failure modes below.
 
 **The lists of BGE-M3** were first made from its vectors in the full database, restricted to the 10,000 documents of the snapshot. Since 2026-12-05 the snapshot has its own BGE-M3 index, and `pool` gives the same lists at all 37 points.
 
@@ -221,7 +221,7 @@ Three times helps the points with several health problems without lowering preci
 
 ### The reranked AI summary approach
 
-Its 21 new sources were graded in the same cheaper round by two judges, Claude Opus 5.5 and Gemini 4 Neon at High; GPT-6.1 Sol could not run. Both pass the bar of 0.88 (weighted kappa 0.915 and 0.941). Until GPT-6.1 Sol has graded them, its votes file holds a marked stand-in for each: the lower grade of the other two, who differ by one grade on 3 of the 21 (with the higher one the variant scores 0.695). The sources and how to add the third judge's votes: [grades of the VM run](ai-summary-reranking.md#grades-of-the-vm-run).
+Its 21 new sources were graded in the same cheaper round by the three judges, GPT-6.1 Sol last, on 2026-12-28. All three pass the bar of 0.88 (weighted kappa 0.915 to 0.963). The rule of the jury gave 20 of the sources a grade, and one went to the fourth judge ([grades of the VM run](ai-summary-reranking.md#grades-of-the-vm-run)).
 
 ## Response time
 
@@ -328,7 +328,7 @@ Our reading of the results, not a measurement.
 - **Wrong results are grade 0 for the jury.** Its flags for a wrong disease or phase are not kept in `benchmark.json` ([open steps](benchmarking-metrics.md#next-steps)); the flags above are those the judges set later.
 - **Timeline input only.** The benchmark journeys have no patient graph, so the graph input of `match_journey` is not compared.
 - **The full database grows.** On 2026-12-09 its indexes were current: the daily index jobs had run that morning, the keyword index lacked 165 of the 776,642 documents, the AI index 71 for each encoder and the graph index no PubMed paper. On 2026-12-14, with 790,029 documents, the daily index jobs had again run that morning, after the night's crawls. The response times hold for that day, the controlled pairs for the day each variant was checked; the ranking quality uses the snapshot.
-- **The later variants were graded later.** The new sources of BGE-M3, of keyword with the term proximity bonus and of the reranked fusion got their grades from the three judges in later rounds, with settings that are known, while those of the jury are not; the sources the jury saw keep its grades. In the round of 2026-12-09 the judges graded a little more leniently than before ([grading round](#the-term-proximity-bonus-and-the-reranker)). The 21 new sources of the reranked AI summary approach have the grades of two judges so far, which stand in for the third's ([its round](#the-reranked-ai-summary-approach)).
+- **The later variants were graded later.** The new sources of BGE-M3, of keyword with the term proximity bonus and of the two reranked variants got their grades from the three judges in later rounds, with settings that are known, while those of the jury are not; the sources the jury saw keep its grades. In the round of 2026-12-09 the judges graded a little more leniently than before ([grading round](#the-term-proximity-bonus-and-the-reranker)).
 - **Title and abstract.** Grades and matching use the abstract; podcasts with vague show notes score low whatever the episode says.
 
 ## Add a variant
