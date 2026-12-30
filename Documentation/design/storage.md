@@ -9,7 +9,7 @@ The crawler stores what it collects in PostgreSQL; the indexer and the MCP serve
 | `transcripts` | transcription job; the indexer drops the text once every index has read it | indexer (as a full text), transcription job |
 | `transcription` | transcription job (its report), debug UI (how many files at once) | transcription job, debug UI |
 | `document_summaries` | MCP server | MCP server; generated summaries are reused until the source input or model and prompt change |
-| `document_classes` | `crawler classify` ([document classes](#document-classes)) | people; the matcher does not use them yet |
+| `document_classes` | `crawler classify` ([document classes](#document-classes)) | MCP server, with `CLASS_FILTER` only |
 | index tables, e.g. `keyword.documents` and `keyword.full_texts` ([keyword matching](keyword-matching.md)) | indexer | MCP server |
 
 ## Storing
@@ -75,6 +75,8 @@ Lists and objects are `[]` or `{}`, never null. The crawler's JSON Lines use oth
 | `classifier` | Model and question, e.g. `kev-9b short-none-1` |
 
 A document gets every class with at least 1% of the probability of its most likely class, at most 8; on the study's sample that is about 5. A document without rows has not been classified yet. When the model or the question changes, the next run classifies every document again and replaces its rows. Nothing is dropped: `none` is stored like any other class. As a low class next to others it means little; a document is about no disease only when `none` is its most likely class.
+
+With `CLASS_FILTER=1` ([settings](../../.env.example)) every approach searches only the documents with at least one class of the patient; documents not classified yet are left out. The classes are those of the diagnoses up to `as_of`, from ICD-10 codes and text: also suspected and past ones, but not those the text rules out or gives to relatives ([`class-diagnoses.json`](../../matcher/approaches/data/class-diagnoses.json)). If the patient has no class, or no document has one of them, all documents are searched. The filter is off by default ([results and limits](../../research/class-filter.md)).
 
 ```sql
 -- the documents of a class (routing)
