@@ -95,12 +95,26 @@ test("keeps negative findings and numeric values in the focus before history", (
 
 test("refuses malformed or unnormalized inference responses", async () => {
   let vectors: unknown;
-  const answering = await worker(() => ({ vectors }));
+  const answering = await worker(() => (vectors === null ? null : { vectors }));
   try {
     vectors = [[Number.NaN]];
     await expect(
       createEncoder(answering.url).encode("qwen", "query", ["test"]),
-    ).rejects.toThrow("Invalid embedding");
+    ).rejects.toMatchObject({
+      kind: "invalid",
+      message: "Invalid embedding vector",
+    });
+    vectors = [];
+    await expect(
+      createEncoder(answering.url).encode("qwen", "query", ["test"]),
+    ).rejects.toMatchObject({
+      kind: "invalid",
+      message: "Invalid embedding count",
+    });
+    vectors = null; // the whole answer is null
+    await expect(
+      createEncoder(answering.url).encode("qwen", "query", ["test"]),
+    ).rejects.toMatchObject({ kind: "invalid" });
     vectors = [Array(1024).fill(0)];
     await expect(
       createEncoder(answering.url).encode("bge", "query", ["test"]),
