@@ -392,7 +392,7 @@ const VERSION = `date_trunc('milliseconds', greatest(d.changed_at,
 // Copies the documents of corpus.tsv into the empty database TARGET (db/init
 // applied), with their transcripts and what the indexes hold of their current
 // version: the full texts, the graph index and the embeddings of every encoder of
-// models.json. Any other document gets a skipped full text row, so no indexer
+// models.json, and their classes. Any other document gets a skipped full text row, so no indexer
 // downloads anything for it. The source is the full database, while its documents
 // still equal corpus.tsv, or a snapshot. From a snapshot the copy is complete: only
 // the keyword index is built after it, and nothing is asked of PubTator3 or an
@@ -422,6 +422,7 @@ async function copy(target) {
       // As the source has the papers, with a retry that is due: the graph indexer would ask
       // PubTator3 for those again and could get other annotations than were graded.
       ["graph.documents", `document_id = ANY($1) AND ${current}`],
+      ["document_classes", "document_id = ANY($1)"],
     ];
     // The embeddings of every encoder of models.json that the source has an index of, so that
     // only documents without one are encoded again; the table as its indexer creates it.
