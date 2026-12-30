@@ -333,27 +333,30 @@ test.each(["ai_summary", "ai_summary_rerank"] as const)(
   },
 );
 
-test("does not fall back when the documents of a successful AI search cannot be read", async () => {
-  vi.spyOn(console, "error").mockImplementation(() => {});
-  const hits = [{ documentId: "pubmed:1", score: 1 }];
-  const fallback = keyword(hits);
-  const result = await createMatchService(
-    [{ ...keyword(hits), name: "ai_summary" }, fallback],
-    {
-      ...store([]),
-      getDocuments: async () => {
-        throw new Error("connection lost");
+test.each(["ai_summary", "ai_summary_rerank"] as const)(
+  "does not fall back when the documents of a successful search of %s cannot be read",
+  async (algorithm) => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const hits = [{ documentId: "pubmed:1", score: 1 }];
+    const fallback = keyword(hits);
+    const result = await createMatchService(
+      [{ ...keyword(hits), name: algorithm }, fallback],
+      {
+        ...store([]),
+        getDocuments: async () => {
+          throw new Error("connection lost");
+        },
       },
-    },
-  ).matchJourney({ journey, algorithm: "ai_summary", limit: 10 });
-  expect(result).toMatchObject({
-    algorithm: "ai_summary",
-    results: [],
-    degraded: true,
-    degraded_reason: "The ai_summary index could not be searched.",
-  });
-  expect(fallback.matcher.match).not.toHaveBeenCalled();
-});
+    ).matchJourney({ journey, algorithm, limit: 10 });
+    expect(result).toMatchObject({
+      algorithm,
+      results: [],
+      degraded: true,
+      degraded_reason: `The ${algorithm} index could not be searched.`,
+    });
+    expect(fallback.matcher.match).not.toHaveBeenCalled();
+  },
+);
 
 test("names both failures when the fallback fails too", async () => {
   vi.spyOn(console, "error").mockImplementation(() => {});
@@ -374,22 +377,27 @@ test("names both failures when the fallback fails too", async () => {
   });
 });
 
-test("does not fall back from an AI approach that is not set up", async () => {
-  const fallback = keyword([{ documentId: "pubmed:1", score: 1 }]);
-  const notReady = Object.assign(new Error("Run make index-ai"), {
-    code: "NOT_AVAILABLE",
-  });
-  const request = { journey, algorithm: "ai_summary" as const, limit: 10 };
-  for (const approaches of [
-    [failing("ai_summary", notReady), fallback],
-    [fallback],
-  ]) {
-    await expect(
-      createMatchService(approaches, store(["pubmed:1"])).matchJourney(request),
-    ).rejects.toMatchObject({ code: "NOT_AVAILABLE" });
-  }
-  expect(fallback.matcher.match).not.toHaveBeenCalled();
-});
+test.each(["ai_summary", "ai_summary_rerank"] as const)(
+  "does not fall back from %s when it is not set up",
+  async (algorithm) => {
+    const fallback = keyword([{ documentId: "pubmed:1", score: 1 }]);
+    const notReady = Object.assign(new Error("Run make index-ai"), {
+      code: "NOT_AVAILABLE",
+    });
+    const request = { journey, algorithm, limit: 10 };
+    for (const approaches of [
+      [failing(algorithm, notReady), fallback],
+      [fallback],
+    ]) {
+      await expect(
+        createMatchService(approaches, store(["pubmed:1"])).matchJourney(
+          request,
+        ),
+      ).rejects.toMatchObject({ code: "NOT_AVAILABLE" });
+    }
+    expect(fallback.matcher.match).not.toHaveBeenCalled();
+  },
+);
 
 test("does not fall back from the graph search", async () => {
   vi.spyOn(console, "error").mockImplementation(() => {});
