@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import type { Approach, Hit } from "@matcher/core";
 import type { DocumentRow, DocumentStore } from "@matcher/db";
+import { WorkerError } from "@matcher/models";
 import type { MatchResult } from "./contract.ts";
 import { journeyState } from "./journey.ts";
 import { type MatchService, ToolError, withSqlState } from "./server.ts";
@@ -17,6 +18,10 @@ const CACHE_SIZE = 200;
 const SUMMARY_WAIT_MS = 45_000;
 /** Instead of a summary: the answer stopped waiting for it. */
 const LATE = Symbol("late");
+
+/** The approach that answers when the search of an AI approach fails: it needs only the database. */
+const FALLBACK = "keyword";
+const AI_ALGORITHMS: readonly string[] = ["ai_summary", "ai_summary_rerank"];
 
 /** Why the encoder or the reranker failed, for `degraded_reason`, without the worker's address. */
 function modelFailure(model: "encoder" | "reranker", error: unknown): string {
@@ -36,6 +41,8 @@ function modelFailure(model: "encoder" | "reranker", error: unknown): string {
 
 /** Why `name` found nothing, for `degraded_reason`; SQLSTATE 57014 is the statement timeout. */
 function failure(name: string, error: unknown): string {
+  // A failed reranker does not end a search, so this is the encoder.
+  if (error instanceof WorkerError) return modelFailure("encoder", error);
   return (error as { code?: unknown } | null | undefined)?.code === "57014"
     ? `The ${name} search took longer than allowed`
     : `The ${name} index could not be searched`;
@@ -44,7 +51,7 @@ function failure(name: string, error: unknown): string {
 /**
  * `match_journey` with the matcher of the approach the request names as `algorithm`, and the
  * metadata and links of its hits; `get_source` with the download links of one stored document.
- * Works for every approach alike.
+ * Works for every approach alike, except that `keyword` answers when an AI search fails.
  */
 export function createMatchService(
   approaches: readonly Pick<Approach, "name" | "matcher">[],
@@ -112,12 +119,14 @@ export function createMatchService(
           message,
         });
       };
-      /** The answer of one approach. */
+      let matched = false;
+      /** The answer of one approach; `fallbackReason` says why it stands in for another. */
       const search = async (
         name: typeof algorithm,
         approach: typeof matcher,
+        fallbackReason?: string,
       ): Promise<MatchResult> => {
-        const missing: string[] = [];
+        const missing = fallbackReason === undefined ? [] : [fallbackReason];
         const hits = await approach.match(state, {
           limit,
           contentTypes: content_types,
@@ -133,6 +142,7 @@ export function createMatchService(
             );
           },
         });
+        matched = true;
         const documents = await store.getDocuments(
           hits.map((hit) => hit.documentId),
         );
@@ -163,6 +173,7 @@ export function createMatchService(
         }
         return result;
       };
+      const reasons: string[] = [];
       try {
         return await search(algorithm, matcher);
       } catch (error) {
@@ -174,14 +185,32 @@ export function createMatchService(
           throw new ToolError("NOT_AVAILABLE", error.message);
         }
         report(algorithm, error);
-        return {
-          algorithm,
-          focus_event_id: state.focus.id,
-          results: [],
-          degraded: true,
-          degraded_reason: `${failure(algorithm, error)}.`,
-        };
+        reasons.push(failure(algorithm, error));
       }
+      // Not for a failure after the search, such as reading the documents of its hits.
+      const fallback =
+        !matched && AI_ALGORITHMS.includes(algorithm)
+          ? byAlgorithm.get(FALLBACK)
+          : undefined;
+      if (fallback) {
+        try {
+          return await search(
+            FALLBACK,
+            fallback,
+            `${reasons[0]}; these are the results of ${FALLBACK}.`,
+          );
+        } catch (error) {
+          report(FALLBACK, error);
+          reasons.push(failure(FALLBACK, error));
+        }
+      }
+      return {
+        algorithm,
+        focus_event_id: state.focus.id,
+        results: [],
+        degraded: true,
+        degraded_reason: reasons.map((reason) => `${reason}.`).join(" "),
+      };
     },
     async getSource(sourceId) {
       const document = await store.getDocument(sourceId);
