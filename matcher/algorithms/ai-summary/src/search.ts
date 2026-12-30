@@ -1,6 +1,7 @@
 import type { MatchOptions } from "@matcher/core";
 import {
   type DocumentRow,
+  inClasses,
   publishedBetween,
   type Queryable,
 } from "@matcher/db";
@@ -9,7 +10,7 @@ import { indexTable } from "./schema.ts";
 
 type SearchFilters = Pick<
   MatchOptions,
-  "contentTypes" | "publishedFrom" | "publishedTo"
+  "contentTypes" | "classes" | "publishedFrom" | "publishedTo"
 >;
 export type SearchOptions = SearchFilters & Pick<MatchOptions, "limit">;
 type Resource = Pick<DocumentRow, "id" | "title" | "summary" | "subjects"> & {
@@ -23,12 +24,13 @@ class SemanticNotReady extends Error {
 
 export function createSemanticSearch(db: Queryable, model: Model) {
   const table = indexTable(model);
-  const eligible = `
+  const eligible = (classes: SearchFilters["classes"]) => `
     i.embedding IS NOT NULL
     AND i.document_changed_at >= date_trunc('milliseconds', d.changed_at)
     AND (d.expires_at IS NULL OR d.expires_at > now())
     AND ($2::text[] IS NULL OR d.content_type = ANY($2))
     AND ${publishedBetween(4, 5)}
+    AND ${inClasses(6, classes)}
   `;
   return {
     async ready() {
@@ -50,7 +52,13 @@ export function createSemanticSearch(db: Queryable, model: Model) {
     },
     async rank(
       vector: number[],
-      { limit, contentTypes, publishedFrom, publishedTo }: SearchOptions,
+      {
+        limit,
+        contentTypes,
+        classes,
+        publishedFrom,
+        publishedTo,
+      }: SearchOptions,
     ) {
       // OFFSET 0 keeps the distance calculation in the subquery so it runs once per row.
       const { rows } = await db.query<{
@@ -62,7 +70,7 @@ export function createSemanticSearch(db: Queryable, model: Model) {
         FROM (
           SELECT i.document_id, i.embedding <=> $1::vector AS distance
           FROM ${table} AS i JOIN public.documents AS d ON d.id = i.document_id
-          WHERE ${eligible}
+          WHERE ${eligible(classes)}
           OFFSET 0
         ) AS scored
         WHERE distance < 1
@@ -75,6 +83,7 @@ export function createSemanticSearch(db: Queryable, model: Model) {
           limit,
           publishedFrom ?? null,
           publishedTo ?? null,
+          classes ?? null,
         ],
       );
       const best = rows[0]?.similarity ?? 1;
@@ -88,14 +97,14 @@ export function createSemanticSearch(db: Queryable, model: Model) {
     async resources(
       vector: number[],
       ids: string[],
-      { contentTypes, publishedFrom, publishedTo }: SearchFilters,
+      { contentTypes, classes, publishedFrom, publishedTo }: SearchFilters,
     ) {
       const { rows } = await db.query<Resource>(
         `
         SELECT d.id, d.title, d.summary, d.subjects, i.embedding::real[] AS embedding,
                1 - (i.embedding <=> $1::vector) AS similarity
         FROM ${table} AS i JOIN public.documents AS d ON d.id = i.document_id
-        WHERE ${eligible} AND d.id = ANY($3::text[])
+        WHERE ${eligible(classes)} AND d.id = ANY($3::text[])
       `,
         [
           JSON.stringify(vector),
@@ -103,6 +112,7 @@ export function createSemanticSearch(db: Queryable, model: Model) {
           ids,
           publishedFrom ?? null,
           publishedTo ?? null,
+          classes ?? null,
         ],
       );
       return rows;

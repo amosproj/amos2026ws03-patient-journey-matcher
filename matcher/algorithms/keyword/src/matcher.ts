@@ -8,7 +8,7 @@ import {
   reciprocalRankFusion,
   temporalWeight,
 } from "@matcher/core";
-import { publishedBetween, type Queryable } from "@matcher/db";
+import { inClasses, publishedBetween, type Queryable } from "@matcher/db";
 import {
   fullTextDistance,
   keywordQueryTerms,
@@ -52,24 +52,35 @@ const SETTINGS = {
 };
 type Setting = keyof typeof SETTINGS;
 
-const FILTERS = `(d.expires_at IS NULL OR d.expires_at > now())
+const filters = (
+  classes: MatchOptions["classes"],
+) => `(d.expires_at IS NULL OR d.expires_at > now())
   AND ($2::text[] IS NULL OR d.content_type = ANY ($2::text[]))
-  AND ${publishedBetween(3, 4)}`;
+  AND ${publishedBetween(3, 4)}
+  AND ${inClasses(5, classes)}`;
 const METADATA_BM25 = metadataDistance("$1");
 const FULL_TEXT_BM25 = fullTextDistance("$1");
 // `candidates`: whole number checked by `settings`; `scored`: trace only, ~2 ms per full text
-const metadataRanking = (candidates: number, scored: boolean) => `
+const metadataRanking = (
+  candidates: number,
+  scored: boolean,
+  classes: MatchOptions["classes"],
+) => `
   SELECT k.document_id AS id${scored ? `, ${METADATA_BM25} AS score` : ""}
   FROM keyword.documents AS k
   JOIN public.documents AS d ON d.id = k.document_id
-  WHERE ${FILTERS}
+  WHERE ${filters(classes)}
   ORDER BY ${METADATA_BM25}
   LIMIT ${candidates}`;
-const fullTextRanking = (candidates: number, scored: boolean) => `
+const fullTextRanking = (
+  candidates: number,
+  scored: boolean,
+  classes: MatchOptions["classes"],
+) => `
   SELECT f.document_id AS id${scored ? `, ${FULL_TEXT_BM25} AS score` : ""}
   FROM keyword.full_texts AS f
   JOIN public.documents AS d ON d.id = f.document_id
-  WHERE f.status = 'indexed' AND ${FILTERS}
+  WHERE f.status = 'indexed' AND ${filters(classes)}
   ORDER BY ${FULL_TEXT_BM25}
   LIMIT ${candidates}`;
 // MATERIALIZED: terms parsed once, not per candidate
@@ -91,7 +102,15 @@ export function createKeywordMatcher(db: Queryable): Matcher {
   return {
     async match(
       { focus, context },
-      { limit, contentTypes, publishedFrom, publishedTo, tuning, trace },
+      {
+        limit,
+        contentTypes,
+        classes,
+        publishedFrom,
+        publishedTo,
+        tuning,
+        trace,
+      },
     ): Promise<Hit[]> {
       const {
         focusWeight,
@@ -165,14 +184,15 @@ export function createKeywordMatcher(db: Queryable): Matcher {
         contentTypes ?? null,
         publishedFrom ?? null,
         publishedTo ?? null,
+        classes ?? null,
       ];
       const scored = trace !== undefined;
       const [
         { ranks: metadata, bm25: metadataBm25 },
         { ranks: fullTexts, bm25: fullTextBm25 },
       ] = await Promise.all([
-        ranks(db, metadataRanking(candidates, scored), parameters),
-        ranks(db, fullTextRanking(candidates, scored), parameters),
+        ranks(db, metadataRanking(candidates, scored, classes), parameters),
+        ranks(db, fullTextRanking(candidates, scored, classes), parameters),
       ]);
       trace?.("rankings", {
         metadata: [...metadata.keys()],

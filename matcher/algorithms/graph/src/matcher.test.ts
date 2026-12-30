@@ -569,6 +569,17 @@ test.skipIf(!databaseUrl)(
       expect(order(await until("2024-01-01"))).toEqual(["pubmed:1"]);
       expect(await until("2023-12-31")).toEqual([]);
 
+      await db.pool.query(
+        `INSERT INTO document_classes (document_id, class, probability, classifier)
+         VALUES ('pubmed:1', 'prostate_cancer', 0.9, 'test'), ('pubmed:1', 'depression', 0.1, 'test')`,
+      );
+      const ofClasses = (...classes: string[]) =>
+        matcher.match(sameQuery, { limit: 10, classes });
+      expect(order(await ofClasses("prostate_cancer", "depression"))).toEqual([
+        "pubmed:1",
+      ]);
+      expect(await ofClasses("gout")).toEqual([]);
+
       // Patient-5 has a suspected diagnosis at referral, before the later confirmation.
       const graph = JSON.parse(
         readFileSync(

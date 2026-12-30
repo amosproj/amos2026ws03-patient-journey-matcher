@@ -14,7 +14,15 @@ export function createGraphMatcher(
   return {
     async match(
       state,
-      { contentTypes, publishedFrom, publishedTo, limit, tuning, trace },
+      {
+        contentTypes,
+        classes,
+        publishedFrom,
+        publishedTo,
+        limit,
+        tuning,
+        trace,
+      },
     ) {
       const values = settings(tuning);
       const terms = await terminology();
@@ -55,6 +63,7 @@ export function createGraphMatcher(
       if (!query.diagnoses.size) return [];
       const rows = await shortlist(db, query, values, diagnosisOnly, {
         contentTypes,
+        classes,
         publishedFrom,
         publishedTo,
       });
