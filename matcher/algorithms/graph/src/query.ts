@@ -1,4 +1,5 @@
 import type { JourneyState } from "@matcher/core";
+import { eventCodes, graphCodes, rulesOut, withCodeStatus } from "./codes.ts";
 import { readGraph } from "./graph-reader.ts";
 import { HISTOLOGIES } from "./histology.ts";
 import { type DiseaseProfile, profileOf, profilesOf } from "./profile.ts";
@@ -497,4 +498,44 @@ export function patientQuery(
   if (state.graph) readGraph(state.graph, reading);
   else readTimeline(state.context, reading);
   return buildQuery(reading, state.graph !== undefined);
+}
+
+/**
+ * The patient's diagnoses: the IDs this approach reads, without the narrower forms a paper may
+ * have, and the ICD-10 codes recorded, also those without an ID. Suspected and past ones count;
+ * not those of relatives, nor those ruled out on the same or a later day.
+ */
+export function patientDiagnoses(state: JourneyState): {
+  ids: string[];
+  codes: string[];
+} {
+  const focus = withCodeStatus(state.focus);
+  const context = state.context.map(withCodeStatus);
+  const reading = startReading(
+    { ...state, focus, context },
+    DEFAULT_WEIGHTS,
+    defaultTerminology,
+  );
+  if (state.graph) readGraph(state.graph, reading);
+  else readTimeline(context, reading);
+  const { concepts } = buildQuery(reading, state.graph !== undefined);
+  const codes = state.graph
+    ? graphCodes(state.graph, reading)
+    : [focus, ...context].flatMap(eventCodes);
+  // only what a statement names, not the narrower diseases that `excluded` adds to it
+  const ruledOut = [...reading.excluded].flatMap((id) => {
+    const date = reading.diagnosisDates.get(id);
+    return date ? [{ id, date }] : [];
+  });
+  return {
+    ids: concepts.flatMap(({ role, ids }) =>
+      role === "diagnosis" ? ids.slice(0, 1) : [],
+    ),
+    codes: codes
+      .filter(
+        ({ code, date }) =>
+          !ruledOut.some((it) => it.date > date && rulesOut(it.id, code)),
+      )
+      .map(({ code }) => code),
+  };
 }
