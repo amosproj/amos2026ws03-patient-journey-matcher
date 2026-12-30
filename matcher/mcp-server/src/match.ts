@@ -95,7 +95,6 @@ export function createMatchService(
           : createHash("sha256").update(JSON.stringify(request)).digest("hex");
       const cached = key === undefined ? undefined : cache.get(key);
       if (cached && cached.expires > Date.now()) return cached.answer;
-      const answer = { algorithm, focus_event_id: state.focus.id };
       const report = (part: string, error: unknown) => {
         console.error(withSqlState(`${part} search failed`, error));
         // The trace goes back to the developer who sent the journey, so it gets the message.
@@ -113,9 +112,13 @@ export function createMatchService(
           message,
         });
       };
-      const missing: string[] = [];
-      try {
-        const hits = await matcher.match(state, {
+      /** The answer of one approach. */
+      const search = async (
+        name: typeof algorithm,
+        approach: typeof matcher,
+      ): Promise<MatchResult> => {
+        const missing: string[] = [];
+        const hits = await approach.match(state, {
           limit,
           contentTypes: content_types,
           publishedFrom: published_from,
@@ -135,7 +138,8 @@ export function createMatchService(
         );
         let summaryFailed = false;
         const result: MatchResult = {
-          ...answer,
+          algorithm: name,
+          focus_event_id: state.focus.id,
           results: await results(
             hits,
             documents,
@@ -158,6 +162,9 @@ export function createMatchService(
             cache.delete(cache.keys().next().value as string);
         }
         return result;
+      };
+      try {
+        return await search(algorithm, matcher);
       } catch (error) {
         if (
           error instanceof Error &&
@@ -168,7 +175,8 @@ export function createMatchService(
         }
         report(algorithm, error);
         return {
-          ...answer,
+          algorithm,
+          focus_event_id: state.focus.id,
           results: [],
           degraded: true,
           degraded_reason: `${failure(algorithm, error)}.`,
