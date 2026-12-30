@@ -145,6 +145,7 @@ async function check(runs) {
         available = false;
         break;
       }
+      if (answer.degraded) throw Error(`${point.id}/${name}: degraded result`);
       const results = answer.results.map(({ rank, source_id, title }) => ({
         rank,
         source_id,
