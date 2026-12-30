@@ -1,0 +1,78 @@
+{
+  "Prostate cancer": {
+    "Patient-5": "Prostate cancer, PSA relapse after surgery",
+    "Patient-9": "Prostate cancer, early relapse after surgery",
+    "Bench-Prostate-Surveillance-Upgrade": "Prostate cancer, from surveillance to surgery",
+    "Patient-3": "Prostate cancer, surgery",
+    "Patient-4": "Prostate cancer, surgery and radiotherapy",
+    "Patient-6": "Prostate cancer, radiotherapy and hormone therapy",
+    "Patient-1": "Prostate cancer, active surveillance",
+    "Patient-2": "Prostate cancer, hormone therapy",
+    "Patient-8": "Metastatic prostate cancer, second hormone therapy",
+    "Bench-Prostate-Metastatic-Hormone-Sensitive": "Metastatic prostate cancer, triple therapy",
+    "Patient-7": "Metastatic prostate cancer, radium-223",
+    "Patient-10": "Metastatic prostate cancer, BRCA2 mutation",
+    "Patient-15": "Prostate cancer, PSA relapse after surgery",
+    "Patient-19": "Prostate cancer, early relapse after surgery",
+    "Patient-13": "Prostate cancer, surgery",
+    "Patient-14": "Prostate cancer, surgery and radiotherapy",
+    "Patient-16": "Prostate cancer, radiotherapy and hormone therapy",
+    "Patient-11": "Prostate cancer, active surveillance",
+    "Patient-12": "Prostate cancer, hormone therapy",
+    "Patient-18": "Metastatic prostate cancer, second hormone therapy",
+    "Patient-17": "Metastatic prostate cancer, radium-223",
+    "Patient-20": "Metastatic prostate cancer, BRCA2 mutation"
+  },
+  "Other cancers": {
+    "Holdout-Breast": "Breast cancer, late metastases",
+    "Breast": "Breast cancer with a BRCA1 mutation",
+    "Lung-EGFR": "Lung cancer with an EGFR mutation",
+    "Bench-Lung-Cancer-COPD": "Lung cancer and COPD, immunotherapy",
+    "Lung": "Lung cancer, start of immunotherapy",
+    "Colon": "Colon cancer, liver metastases",
+    "Bench-Colon-Cancer-Adjuvant": "Colon cancer, chemotherapy after surgery",
+    "Holdout-Colorectal": "Rectal cancer, lung and liver metastases",
+    "Stomach": "Stomach cancer, relapse after surgery",
+    "Pancreas": "Pancreatic cancer, relapse in the liver",
+    "Kidney": "Kidney cancer, metastases after surgery",
+    "Bladder": "Bladder cancer, relapse after BCG",
+    "Holdout-Ovarian": "Ovarian cancer, first relapse",
+    "Melanoma": "Melanoma, change to targeted therapy",
+    "Myeloma": "Multiple myeloma, CAR T-cell therapy",
+    "Thyroid": "Thyroid cancer, second radioiodine therapy"
+  },
+  "Heart and vessels": {
+    "HeartFailure": "Heart failure, listed for a transplant",
+    "Infarction": "Heart attack, later bypass surgery",
+    "Bench-Anthracycline-Cardiomyopathy": "Heart failure after breast cancer chemotherapy",
+    "Bench-AFib-Diabetes-Kidney": "Atrial fibrillation, diabetes and kidney disease",
+    "Stroke": "Stroke, later epilepsy",
+    "Bench-Stroke-Carotid": "Stroke from a narrowed carotid artery"
+  },
+  "Lungs": {
+    "COPD": "COPD with repeated flare-ups",
+    "Bench-Pulmonary-Fibrosis": "Pulmonary fibrosis, worse under treatment",
+    "Bench-Pneumonia-Sepsis": "Pneumonia with sepsis, recovery",
+    "Bench-Asthma-Biologic": "Severe asthma, start of dupilumab"
+  },
+  "Metabolism": {
+    "Diabetes": "Type 2 diabetes, start of insulin",
+    "Bench-Type-One-Diabetes-Pump": "Type 1 diabetes with an insulin pump",
+    "Bench-Obesity-Fatty-Liver": "Obesity and fatty liver, gastric bypass planned",
+    "Gout": "Gout, change of medicine",
+    "Bench-Wilson-Disease": "Wilson disease, change of medicine"
+  },
+  "Immune system": {
+    "Bench-Lupus-Nephritis": "Lupus with kidney inflammation",
+    "Bench-Ulcerative-Colitis": "Ulcerative colitis, healed under vedolizumab",
+    "Bench-HIV-New-Diagnosis": "HIV, first year of treatment",
+    "Crohn": "Crohn's disease, start of infliximab",
+    "Arthritis": "Rheumatoid arthritis, start of methotrexate"
+  },
+  "Mind and nerves": {
+    "Depression": "Depression, relapse and lithium",
+    "Bench-Depression-Recurrent": "Recurrent depression, stable remission",
+    "Bench-Anxiety-Disorder": "Anxiety disorder, change of medicine",
+    "Bench-Multiple-Sclerosis-Revised": "Multiple sclerosis, first taken for migraine"
+  }
+}

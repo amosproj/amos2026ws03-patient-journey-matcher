@@ -25,6 +25,7 @@ Run the commands from the repository root. Each `make` target runs the `uv`, `pn
 | `make index` | Builds, then updates the indexes of enabled approaches ([keyword](../design/keyword-matching.md), [graph](../design/graph-normalization.md), [semantic](../../matcher/README.md#semantic-matching)) |
 | `WHISPER_MODEL=tiny-q5_1 make transcribe` | Builds, then runs the [transcription job](../design/keyword-matching.md#speech-to-text) until you stop it: speech-to-text for podcast audio that has no transcript, for the indexes. It reads no file until you set how many at once: [options](#options) or the debug UI |
 | `make start` | Builds, then starts the MCP server on `http://127.0.0.1:3000/mcp`; needs the root `.env` |
+| `make demo` | Builds, then starts the [demo UI](../../matcher/README.md#demo-ui) on `http://127.0.0.1:8770`; it asks the MCP server, so `make -j2 start demo` starts both |
 | `make index-ai` | Prepares the local encoder and indexes metadata with Qwen and BGE-M3 |
 | `make classify` | Sorts the documents without classes into the crawl topics with a decision model, by default Kev-9B of the [GPU VM](deployment.md#the-gpu-vm) ([document classes](../../research/document-classes.md)); settings `CLASSIFIER_*` in [`crawler/.env`](../../crawler/.env.example) |
 | `make benchmark-graph` | Compares graph, keyword and their fusion on the synthetic patients, against an indexed database ([compare matchers](../../research/matching-evaluation.md#compare-matchers)) |
@@ -50,7 +51,8 @@ Then call it from a second terminal with the MCP Inspector: [MCP interface, try 
 | Option | Effect |
 |---|---|
 | `make index APPROACHES=keyword` | Indexes only the named approaches |
-| `MCP_PORT=3001 make start` | Starts the MCP server on another port |
+| `MCP_PORT=3001 make start` | Starts the MCP server on another port; `make demo` asks the server on the same `MCP_PORT` |
+| `DEMO_PORT=9001 make demo` | Starts the demo UI on another port |
 | `POSTGRES_PORT=5433` in `.env` | Publishes the database on another port, if 5432 is taken |
 | `make debug PORT=9000` | Starts the debug UI on another port |
 | `DATABASE_URL=… make index`, `TEST_DATABASE_URL=… make test` | Uses another database; a variable that is set wins over `.env` |

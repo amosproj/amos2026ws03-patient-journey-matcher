@@ -24,3 +24,7 @@ clinical name forms of neoplasms by site and German genitive forms of disease
 names. It includes ICD-10-WHO and ICD-10-CM code-to-MeSH retrieval
 IDs derived from the Mondo 2026-11-03 exact mapping sets, CC0 1.0,
 https://github.com/monarch-initiative/mondo/tree/v2026-11-03/src/ontology/mappings.
+
+matcher/demo/src/web/fonts/ holds the font Figtree, Copyright 2022 The Figtree
+Project Authors (https://github.com/erikdkennedy/figtree), under the SIL Open
+Font License 1.1, see OFL.txt there.

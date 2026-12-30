@@ -1,0 +1,134 @@
+/* The start screen: every patient as the line of their journey. */
+
+.start {
+  width: calc(100vw - 5.2rem);
+  display: grid;
+  grid-template-columns: 25rem minmax(0, 1fr);
+  gap: 5rem;
+}
+
+.intro {
+  align-self: center;
+  padding-bottom: 5rem;
+}
+
+.intro h1 {
+  font-size: 3.1rem;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+.intro p {
+  margin-top: 1.3rem;
+  font-size: 1.2rem;
+  line-height: 1.45;
+  color: #dbe6f6;
+  text-wrap: pretty;
+}
+
+.intro .action {
+  margin-top: 2rem;
+}
+
+.intro .note {
+  font-size: 1rem;
+  color: var(--on-navy-soft);
+}
+
+.choice {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+}
+
+#areas {
+  flex-wrap: wrap;
+  padding: 1.4rem 0 0.4rem 1.1rem;
+}
+
+.patients {
+  overflow-y: auto;
+  margin-right: -2.6rem;
+  padding: 1.5rem 2.6rem 3rem 0;
+  scrollbar-color: #3b5f92 transparent;
+  mask-image: linear-gradient(
+    transparent,
+    #000 1.5rem calc(100% - 3rem),
+    transparent
+  );
+}
+
+.patients h2 {
+  margin: 0 0 0.5rem 1.1rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--on-navy-soft);
+}
+
+.patients section {
+  margin-bottom: 2.4rem;
+}
+
+/* the choice above says it already */
+.one-area h2 {
+  display: none;
+}
+
+.patients a {
+  display: grid;
+  grid-template-columns: 22rem minmax(0, 1fr);
+  align-items: center;
+  gap: 2.4rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 0.8rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.patients b {
+  display: block;
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.patients small {
+  font-size: 0.92rem;
+  color: var(--on-navy-soft);
+}
+
+.patients svg {
+  width: 100%;
+  height: 3.8rem;
+  overflow: visible;
+}
+
+.patients path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 0.16rem;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  opacity: 0.6;
+  transition: opacity 0.15s ease;
+}
+
+.patients circle {
+  fill: var(--navy);
+  stroke: var(--teal-bright);
+  stroke-width: 0.2rem;
+}
+
+.patients a:is(:hover, :focus-visible) {
+  background: var(--navy-raised);
+}
+
+.patients a:is(:hover, :focus-visible) path {
+  opacity: 1;
+}
+
+.patients a:is(:hover, :focus-visible) circle {
+  fill: var(--navy-raised);
+}

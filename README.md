@@ -47,6 +47,10 @@ Then call it with the MCP Inspector: [try it](Documentation/user/mcp-interface.m
 
 Podcast audio without a transcript: `WHISPER_MODEL=tiny-q5_1 make transcribe WORKERS=2` transcribes it, two files at a time, until you stop it; the next `make index` reads the text.
 
+### Show it to an audience
+
+`make -j2 start demo` starts the MCP server and the [demo UI](matcher/README.md#demo-ui) on http://127.0.0.1:8770: choose a synthetic patient or open a `timeline.json` or `graph.json`, move through the journey and watch the best matches change.
+
 ### Explore the pipeline
 
 For semantic matching, run `make index-ai` once, then `make debug-ai` to start the encoder, MCP server and debug UI together ([settings](matcher/README.md#semantic-matching)).
@@ -76,7 +80,7 @@ Single checks, run in the project's folder:
 
 ## Documentation
 
-- **User:** [MCP interface](Documentation/user/mcp-interface.md), [synthetic patients](patientdata/patientdata.md), [patient graph tool](tools/patient-graph/README.md), [debug UI](debug/README.md)
+- **User:** [MCP interface](Documentation/user/mcp-interface.md), [synthetic patients](patientdata/patientdata.md), [patient graph tool](tools/patient-graph/README.md), [demo UI](matcher/README.md#demo-ui), [debug UI](debug/README.md)
 - **Design:** [software architecture](Documentation/design/architecture.md), [data sources](Documentation/design/sources.md), [storage](Documentation/design/storage.md), [keyword matching](Documentation/design/keyword-matching.md), [graph matching](Documentation/design/graph-normalization.md)
 - **Build and deploy:** [build, run and test](Documentation/build-deploy/build.md), [local database](Documentation/build-deploy/database.md), [deployment](Documentation/build-deploy/deployment.md)
 - **Research:** [the team's investigations](research/README.md)
@@ -88,7 +92,7 @@ Index of all pages and the [glossary](Documentation/glossary.md): [Documentation
 | Folder | Content |
 |---|---|
 | `crawler/` | Python crawler ([README](crawler/README.md)) |
-| `matcher/` | TypeScript pnpm workspace: MCP server, indexer, transcription job, approaches and shared packages ([README](matcher/README.md)) |
+| `matcher/` | TypeScript pnpm workspace: MCP server, demo UI, indexer, transcription job, approaches and shared packages ([README](matcher/README.md)) |
 | `db/` | PostgreSQL image and schema |
 | `deploy/` | Setup scripts of the two VMs and the backup script ([deployment](Documentation/build-deploy/deployment.md)) |
 | `debug/` | [Debug UI](debug/README.md) for the crawler, the database, the index and the matcher |

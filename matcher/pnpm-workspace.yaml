@@ -2,6 +2,7 @@ packages:
   - approaches
   - core
   - db
+  - demo
   - download
   - evaluation
   - indexer

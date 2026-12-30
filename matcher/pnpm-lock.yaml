@@ -267,6 +267,18 @@ importers:
         specifier: ^8.23.1
         version: 8.23.1
 
+  demo:
+    dependencies:
+      '@matcher/approaches':
+        specifier: workspace:*
+        version: link:../approaches
+      '@matcher/mcp-server':
+        specifier: workspace:*
+        version: link:../mcp-server
+      '@modelcontextprotocol/node':
+        specifier: ^2.1.2
+        version: 2.1.2(@modelcontextprotocol/server@2.4.0)
+
   download:
     dependencies:
       htmlparser2:

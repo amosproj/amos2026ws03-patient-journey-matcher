@@ -1,4 +1,4 @@
-.PHONY: build test start debug sbom db seed index classify benchmark-graph transcribe graph
+.PHONY: build test start demo debug sbom db seed index classify benchmark-graph transcribe graph
 
 PORT ?= 8765
 export TEMPORAL_WEIGHT
@@ -37,6 +37,11 @@ test: build
 
 start: build
 	cd matcher && pnpm --filter @matcher/mcp-server start
+
+# Shows matches to an audience on http://127.0.0.1:8770. It asks the MCP server, so start both:
+# `make -j2 start demo`.
+demo: build
+	cd matcher && pnpm --filter @matcher/demo start
 
 debug:
 	cd crawler && uv run --locked python ../debug/server.py --port $(PORT)

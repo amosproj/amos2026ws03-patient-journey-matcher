@@ -11,6 +11,7 @@ New here: read the [software architecture](design/architecture.md) first, then e
 How to use the software.
 
 - [MCP interface](user/mcp-interface.md): connect, try it, the tools `match_journey` and `get_source`, errors
+- [Demo UI](../matcher/README.md#demo-ui): show a match to an audience
 - [Debug UI](../debug/README.md): the best way to explore the pipeline, one screen per step: crawler runs, stored documents, the index, the transcription job and each step of a match
 - [Synthetic patients](../patientdata/patientdata.md): journeys and graphs to send for testing
 - [Patient graph tool](../tools/patient-graph/README.md): build the patient graph of a synthetic patient, the second input form of `match_journey`

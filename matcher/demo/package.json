@@ -1,0 +1,14 @@
+{
+  "name": "@matcher/demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/main.ts"
+  },
+  "dependencies": {
+    "@matcher/approaches": "workspace:*",
+    "@matcher/mcp-server": "workspace:*",
+    "@modelcontextprotocol/node": "^2.1.2"
+  }
+}

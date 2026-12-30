@@ -1,0 +1,68 @@
+/* The patient graph. It takes the place of the rows, and the line lies flat below it. */
+
+.graph {
+  position: absolute;
+  inset: 2.6rem 0 6.4rem;
+  width: 100%;
+  height: calc(100% - 9rem);
+  overflow: visible;
+  cursor: default;
+}
+
+.graph text {
+  font-size: 0.98rem;
+  fill: #fff;
+}
+
+.graph .more-facts {
+  fill: var(--on-navy-soft);
+}
+
+/* Older facts fade into the ground (--shown), so no ring lets its line shine through. */
+.links path {
+  --line: #6f8db8;
+  fill: none;
+  stroke: color-mix(in oklab, var(--line) var(--shown), var(--navy));
+  stroke-width: 0.13rem;
+}
+
+.links .lit {
+  --line: var(--teal-bright);
+}
+
+.node {
+  --dot: var(--navy);
+}
+
+.node circle {
+  fill: color-mix(in oklab, var(--dot) var(--shown), var(--navy));
+  stroke: color-mix(in oklab, #fff var(--shown), var(--navy));
+  stroke-width: 0.24rem;
+}
+
+.node text {
+  fill: color-mix(in oklab, #fff var(--shown), var(--navy));
+}
+
+.node:has(.turning) {
+  --dot: var(--sun);
+}
+
+.node.lit {
+  --dot: var(--teal-bright);
+}
+
+.graph .patient {
+  r: 1.4rem;
+  fill: var(--navy);
+  stroke: #fff;
+  stroke-width: 0.5rem;
+}
+
+.wings {
+  position: absolute;
+  inset: 1rem 0 auto;
+  display: flex;
+  justify-content: space-between;
+  color: var(--on-navy-soft);
+}

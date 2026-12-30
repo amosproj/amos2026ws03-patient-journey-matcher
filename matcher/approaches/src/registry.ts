@@ -12,7 +12,13 @@ export {
   createSemanticExplanation,
   type SemanticProgress,
 } from "@matcher/ai-summary";
-export { keywordTermEvidence } from "@matcher/keyword";
+// for the demo UI: which words of an event the matcher searches, and as what
+export {
+  conditionTerm,
+  eventWords,
+  isGeneric,
+  keywordTermEvidence,
+} from "@matcher/keyword";
 
 /** What the approaches need from the process that runs them. */
 export interface Dependencies {
