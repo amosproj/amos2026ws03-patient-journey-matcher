@@ -108,7 +108,7 @@ The server derives daily events for focus and context. With `algorithm` set to `
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `algorithm` | string | yes | The approach that produced the list: `keyword` if the search of `ai_summary` or `ai_summary_rerank` failed, for example because the models cannot be reached |
+| `algorithm` | string | yes | The approach that produced the list: the requested one, or `keyword` if it answered after the search of `ai_summary` or `ai_summary_rerank` failed, for example because the models cannot be reached |
 | `focus_event_id` | string | yes | The event treated as most recent |
 | `results` | list | yes | Best match first. Empty if nothing fits |
 | `degraded` | boolean | yes | `true` if a search failed or timed out, so an empty list does not mean "nothing relevant"; with `graph_keyword` also if one part failed, and `results` hold the other's; with `graph_keyword_rerank` or `ai_summary_rerank` also if the reranker failed, and `results` keep the order of `graph_keyword` or `ai_summary`; with `ai_summary` or `ai_summary_rerank` also if their search failed, and `results` are those of `keyword` |
