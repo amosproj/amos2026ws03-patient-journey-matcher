@@ -13,8 +13,10 @@ function mtRenderClient() {
   }
   const answer = result.answer;
   const focus = mtEvents(mt.request).find((event) => event?.id === answer.focus_event_id);
-  const state = answer.degraded ? h("div", { class: "notice" }, `The search is not available right now, so this is not “nothing relevant”.\n${answer.degraded_reason || ""}`)
-    : answer.results.length ? null : h("div", { class: "notice quiet" }, "Nothing relevant for this event.");
+  const empty = !answer.results.length;
+  const state = answer.degraded
+    ? h("div", { class: "notice" }, [empty && "The search is not available right now, so this is not “nothing relevant”.", answer.degraded_reason].filter(Boolean).join("\n"))
+    : empty ? h("div", { class: "notice quiet" }, "Nothing relevant for this event.") : null;
   box.replaceChildren(...[
     h("div", { class: "client-head" },
       h("small", {}, [plural(answer.results.length, "source"), focus?.date].filter(Boolean).join(", ")),

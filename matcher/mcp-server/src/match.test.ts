@@ -1,5 +1,6 @@
 import type { Hit, Matcher } from "@matcher/core";
 import type { DocumentRow, DocumentStore } from "@matcher/db";
+import { WorkerError } from "@matcher/models";
 import { expect, test, vi } from "vitest";
 import { matchResultSchema } from "./contract.ts";
 import { createMatchService } from "./match.ts";
@@ -239,6 +240,177 @@ test.each([
     expect(result.degraded_reason).not.toContain("127.0.0.1");
   },
 );
+
+/** An AI approach whose search fails with `error`. */
+function failing(name: "ai_summary" | "ai_summary_rerank", error: unknown) {
+  return {
+    name,
+    matcher: {
+      match: vi.fn<Matcher["match"]>(async () => {
+        throw error;
+      }),
+    },
+  };
+}
+
+test.each([
+  [
+    new WorkerError(
+      "Nothing answers at http://127.0.0.1:8766: the encoder is not running",
+      "unreachable",
+    ),
+    "The encoder is not reachable",
+  ],
+  [
+    new WorkerError("late", "timeout", undefined, 45_000),
+    "The encoder did not answer within 45 s",
+  ],
+  [new WorkerError("busy", "http", 503), "The encoder failed with HTTP 503"],
+  [new WorkerError("no JSON", "invalid"), "The encoder gave an invalid answer"],
+  [
+    Object.assign(new Error("canceled"), { code: "57014" }),
+    "The ai_summary search took longer than allowed",
+  ],
+  [
+    Object.assign(new Error("no relation"), { code: "42P01" }),
+    "The ai_summary index could not be searched",
+  ],
+])(
+  "answers with the results of keyword when the AI search fails: %o",
+  async (error, reason) => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const result = await createMatchService(
+      [
+        failing("ai_summary", error),
+        keyword([{ documentId: "pubmed:1", score: 1 }]),
+      ],
+      store(["pubmed:1"]),
+    ).matchJourney({ journey, algorithm: "ai_summary", limit: 10 });
+    expect(result).toMatchObject({
+      algorithm: "keyword",
+      focus_event_id: "e2",
+      results: [{ rank: 1, source_id: "pubmed:1" }],
+      degraded: true,
+      degraded_reason: `${reason}; these are the results of keyword.`,
+    });
+    expect(JSON.stringify(result)).not.toContain("127.0.0.1");
+  },
+);
+
+test.each(["ai_summary", "ai_summary_rerank"] as const)(
+  "falls back from %s with the same filters, and tries the models again next time",
+  async (algorithm) => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    const unreachable = failing(
+      algorithm,
+      new WorkerError("down", "unreachable"),
+    );
+    const fallback = keyword([{ documentId: "pubmed:1", score: 1 }]);
+    const service = createMatchService(
+      [unreachable, fallback],
+      store(["pubmed:1"]),
+    );
+    const request = {
+      journey,
+      algorithm,
+      limit: 5,
+      content_types: ["journal_article" as const],
+      published_from: "2020-01-01",
+      published_to: "2026-06-30",
+    };
+    expect((await service.matchJourney(request)).algorithm).toBe("keyword");
+    expect(log).toHaveBeenLastCalledWith(
+      `${algorithm} search failed (unreachable)`,
+    );
+    expect(fallback.matcher.match).toHaveBeenCalledWith(
+      { focus: journey.events[1], context: [journey.events[0]] },
+      expect.objectContaining({
+        limit: 5,
+        contentTypes: ["journal_article"],
+        publishedFrom: "2020-01-01",
+        publishedTo: "2026-06-30",
+      }),
+    );
+    await service.matchJourney(request);
+    expect(unreachable.matcher.match).toHaveBeenCalledTimes(2);
+  },
+);
+
+test.each(["ai_summary", "ai_summary_rerank"] as const)(
+  "does not fall back when the documents of a successful search of %s cannot be read",
+  async (algorithm) => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const hits = [{ documentId: "pubmed:1", score: 1 }];
+    const fallback = keyword(hits);
+    const result = await createMatchService(
+      [{ ...keyword(hits), name: algorithm }, fallback],
+      {
+        ...store([]),
+        getDocuments: async () => {
+          throw new Error("connection lost");
+        },
+      },
+    ).matchJourney({ journey, algorithm, limit: 10 });
+    expect(result).toMatchObject({
+      algorithm,
+      results: [],
+      degraded: true,
+      degraded_reason: `The ${algorithm} index could not be searched.`,
+    });
+    expect(fallback.matcher.match).not.toHaveBeenCalled();
+  },
+);
+
+test("names both failures when the fallback fails too", async () => {
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  const result = await createMatchService(
+    [
+      failing("ai_summary", new WorkerError("down", "unreachable")),
+      keyword(new Error("no database")),
+    ],
+    store([]),
+  ).matchJourney({ journey, algorithm: "ai_summary", limit: 10 });
+  expect(result).toEqual({
+    algorithm: "ai_summary",
+    focus_event_id: "e2",
+    results: [],
+    degraded: true,
+    degraded_reason:
+      "The encoder is not reachable. The keyword index could not be searched.",
+  });
+});
+
+test.each(["ai_summary", "ai_summary_rerank"] as const)(
+  "does not fall back from %s when it is not set up",
+  async (algorithm) => {
+    const fallback = keyword([{ documentId: "pubmed:1", score: 1 }]);
+    const notReady = Object.assign(new Error("Run make index-ai"), {
+      code: "NOT_AVAILABLE",
+    });
+    const request = { journey, algorithm, limit: 10 };
+    for (const approaches of [
+      [failing(algorithm, notReady), fallback],
+      [fallback],
+    ]) {
+      await expect(
+        createMatchService(approaches, store(["pubmed:1"])).matchJourney(
+          request,
+        ),
+      ).rejects.toMatchObject({ code: "NOT_AVAILABLE" });
+    }
+    expect(fallback.matcher.match).not.toHaveBeenCalled();
+  },
+);
+
+test("does not fall back from the graph search", async () => {
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  const graph = { ...keyword(new Error("down")), name: "graph" };
+  const result = await createMatchService(
+    [graph, keyword([{ documentId: "pubmed:1", score: 1 }])],
+    store(["pubmed:1"]),
+  ).matchJourney({ journey, algorithm: "graph", limit: 10 });
+  expect(result).toMatchObject({ algorithm: "graph", results: [] });
+});
 
 test("answers a repeated request from memory, but searches again for a traced one", async () => {
   const approach = keyword([{ documentId: "pubmed:1", score: 1 }]);

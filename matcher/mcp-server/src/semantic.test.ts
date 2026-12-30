@@ -6,6 +6,7 @@ import {
   createSemanticExplanation,
   indexTable,
 } from "@matcher/ai-summary";
+import { createApproaches, selectApproaches } from "@matcher/approaches";
 import type { MatchOptions } from "@matcher/core";
 import { createDocumentStore, type Queryable } from "@matcher/db";
 import {
@@ -13,17 +14,19 @@ import {
   type TestDatabase,
   testDatabaseUrl,
 } from "@matcher/db/testing";
+import { createDownloader } from "@matcher/download";
 import {
   configuration,
   createEncoder,
   type Model,
   queryText,
+  WorkerError,
 } from "@matcher/models";
 import {
   Client,
   StreamableHTTPClientTransport,
 } from "@modelcontextprotocol/client";
-import { beforeAll, describe, expect, test, vi } from "vitest";
+import { beforeAll, describe, expect, onTestFinished, test, vi } from "vitest";
 import { matchJourneyInputSchema, matchResultSchema } from "./contract.ts";
 import { createMcpHttpServer } from "./http.ts";
 import { createMatchService } from "./match.ts";
@@ -95,12 +98,26 @@ test("keeps negative findings and numeric values in the focus before history", (
 
 test("refuses malformed or unnormalized inference responses", async () => {
   let vectors: unknown;
-  const answering = await worker(() => ({ vectors }));
+  const answering = await worker(() => (vectors === null ? null : { vectors }));
   try {
     vectors = [[Number.NaN]];
     await expect(
       createEncoder(answering.url).encode("qwen", "query", ["test"]),
-    ).rejects.toThrow("Invalid embedding");
+    ).rejects.toMatchObject({
+      kind: "invalid",
+      message: "Invalid embedding vector",
+    });
+    vectors = [];
+    await expect(
+      createEncoder(answering.url).encode("qwen", "query", ["test"]),
+    ).rejects.toMatchObject({
+      kind: "invalid",
+      message: "Invalid embedding count",
+    });
+    vectors = null; // the whole answer is null
+    await expect(
+      createEncoder(answering.url).encode("qwen", "query", ["test"]),
+    ).rejects.toMatchObject({ kind: "invalid" });
     vectors = [Array(1024).fill(0)];
     await expect(
       createEncoder(answering.url).encode("bge", "query", ["test"]),
@@ -548,24 +565,51 @@ describe.skipIf(!testDatabaseUrl())(
       ).toEqual([]);
     });
 
-    test("a ready index returns a degraded MCP result during inference outage", async () => {
+    test("a ready index answers with the results of keyword during an inference outage", async () => {
+      await database.pool.query(
+        "INSERT INTO documents (id, source, native_id, content_type, title, canonical_url, retrieved_at) VALUES ('pubmed:olaparib', 'pubmed', 'olaparib', 'journal_article', 'Olaparib', 'https://example.org', now())",
+      );
+      onTestFinished(async () => {
+        await database.pool.query(
+          "DELETE FROM documents WHERE id = 'pubmed:olaparib'",
+        );
+      });
+      const [keyword] = selectApproaches(
+        createApproaches({ db: database.pool, downloader: createDownloader() }),
+        ["keyword"],
+      );
+      await keyword.indexer.index(() => {});
       const approach = createSemanticApproach({
         db: database.pool,
         model: "qwen",
         encoder: {
           encode: async () => {
-            throw new Error("private input must not escape");
+            throw new WorkerError("private input must not escape", "http", 500);
           },
         },
       });
       const service = createMatchService(
-        [approach],
+        [approach, keyword],
         createDocumentStore(database.pool),
       );
       const result = await service.matchJourney(
-        matchJourneyInputSchema.parse({ journey, algorithm: "ai_summary" }),
+        matchJourneyInputSchema.parse({
+          journey: {
+            ...journey,
+            events: [{ ...journey.events[1], label: "Olaparib" }],
+          },
+          algorithm: "ai_summary",
+        }),
       );
-      expect(result.degraded).toBe(true);
+      expect(result).toMatchObject({
+        algorithm: "keyword",
+        degraded: true,
+        degraded_reason:
+          "The encoder failed with HTTP 500; these are the results of keyword.",
+      });
+      expect(result.results.map((hit) => hit.source_id)).toEqual([
+        "pubmed:olaparib",
+      ]);
       expect(JSON.stringify(result)).not.toContain("private input");
     });
 

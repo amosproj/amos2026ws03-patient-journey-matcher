@@ -56,7 +56,7 @@ Both VMs are in the security group `default`, so they reach each other on every 
 - **Update both VMs together.** The models refuse the requests of a matcher with other model settings.
 - **The tunnel needs port 8766 of the matcher VM.** While an encoder that was started there holds it, such as one of the debug UI, the tunnel waits: stop that encoder.
 - **A GPU that fails while the models run** is not replaced by the processors: restart `matcher-models`.
-- **While the GPU VM is down,** the transcription job waits and keeps trying, and summaries and semantic matching are not available. An encoder started in the debug UI of the matcher VM takes over on its processors.
+- **While the GPU VM is down,** the transcription job waits and keeps trying, summaries are not available, and `ai_summary` and `ai_summary_rerank` answer with the results of `keyword`. An encoder started in the debug UI of the matcher VM takes over on its processors.
 - **NVIDIA's driver and CUDA libraries are not open source.** They are on the GPU VM only; no lockfile names them, and without them everything runs on processors.
 - **The document classifier is not in our lockfiles.** [`deploy/gpu-setup.sh`](../../deploy/gpu-setup.sh) installs Kev at a fixed commit with Kev's own lockfile, pins Kev-9B's weights to a fixed Hugging Face revision, and pins its kernels there: flash-linear-attention 0.5.2 and Triton 3.7.1 (MIT), causal-conv1d 1.7.0 (BSD-3-Clause). Kev and the weights of Kev-9B are Apache-2.0. Without its kernels Kev answers at a third of the speed; the setup says so at the end.
 - **While the classifier is down,** `make classify` stops after the first batch, and the documents are classified by a later run.

@@ -1,5 +1,5 @@
 import catalog from "../models.json" with { type: "json" };
-import { createWorkerPost, cut } from "./worker.ts";
+import { createWorkerPost, cut, WorkerError } from "./worker.ts";
 
 /** The encoders, shared with their worker (scripts/semantic.py): a new one is an entry there. */
 const models = catalog.encoders.models;
@@ -108,8 +108,8 @@ export function createEncoder(
     texts: string[],
   ): Promise<number[][]> {
     const data = await send(model, mode, texts);
-    if (!Array.isArray(data.vectors) || data.vectors.length !== texts.length) {
-      throw new Error("Invalid embedding count");
+    if (!Array.isArray(data?.vectors) || data.vectors.length !== texts.length) {
+      throw new WorkerError("Invalid embedding count", "invalid");
     }
     return data.vectors.map((vector: unknown) => {
       if (
@@ -120,7 +120,7 @@ export function createEncoder(
         ) ||
         Math.abs(Math.hypot(...vector) - 1) > 0.01
       ) {
-        throw new Error("Invalid embedding vector");
+        throw new WorkerError("Invalid embedding vector", "invalid");
       }
       return vector as number[];
     });

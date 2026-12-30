@@ -18,15 +18,17 @@ export function generationConfiguration(
 
 export type SummarySource = "abstract" | "full_text";
 
-function unavailable(message: string) {
+function unavailable(message: string, unreachable = false) {
   return Object.assign(new Error(message), {
     code: "SUMMARY_GENERATION_FAILED",
+    unreachable,
   });
 }
 
 export interface AbstractGenerator {
   /** Changes with the model revision or prompt, so older summaries are not reused. */
   key: string;
+  /** Its error has `unreachable: true` if the model could not be reached, whatever the text. */
   generate(
     text: string,
     source: SummarySource,
@@ -75,6 +77,7 @@ function createGeminiGenerator(): AbstractGenerator {
           signal.aborted
             ? "Gemini summarization exceeded the request time limit."
             : "Could not reach the Gemini API.",
+          !signal.aborted,
         );
       }
       if (!response.ok) {
@@ -148,6 +151,7 @@ export function createAbstractGenerator(
           signal.aborted
             ? "Gemma summarization exceeded the request time limit."
             : `Cannot reach the Gemma summary worker at ${endpoint.origin}.`,
+          !signal.aborted,
         );
       }
       if (!response.ok) {

@@ -1,7 +1,7 @@
 import { type ChildProcess, spawn } from "node:child_process";
 import { once } from "node:events";
 import { fileURLToPath } from "node:url";
-import { createApproaches } from "@matcher/approaches";
+import { createApproaches, createFusions } from "@matcher/approaches";
 import { createDocumentStore } from "@matcher/db";
 import { createTestDatabase } from "@matcher/db/testing";
 import { createDownloader } from "@matcher/download";
@@ -48,7 +48,11 @@ export function zenodoSearch(
 
 export type Harness = Awaited<ReturnType<typeof createHarness>>;
 
-export async function createHarness(url: string) {
+/** `encoder` and `reranker` name models of the catalog, which a worker at SEMANTIC_URL serves. */
+export async function createHarness(
+  url: string,
+  { encoder = "", reranker = "" } = {},
+) {
   const cleanup: (() => Promise<unknown>)[] = [];
   async function close() {
     const failures: unknown[] = [];
@@ -78,10 +82,14 @@ export async function createHarness(url: string) {
       timeoutMs: 100,
       maxBytes: 100000,
     });
-    const approaches = createApproaches({ db: db.pool, downloader });
+    const approaches = createApproaches({ db: db.pool, downloader }, encoder);
     const server = createMcpHttpServer(
       // No answer cache: the tests match the same journey again after each index change.
-      createMatchService(approaches, createDocumentStore(db.pool), 0),
+      createMatchService(
+        [...approaches, ...createFusions(approaches, db.pool, reranker)],
+        createDocumentStore(db.pool),
+        0,
+      ),
     );
     cleanup.push(async () => {
       server.closeAllConnections();
