@@ -1,0 +1,221 @@
+{
+  "acute_kidney_injury": { "icd": "N17", "mesh": "D058186" },
+  "adhd": { "icd": "F90", "mesh": "D001289" },
+  "allergies": { "icd": "J30 L23 T78", "mesh": "D004342 D006967" },
+  "anemia": {
+    "icd": "D50 D51 D52 D53 D55 D58 D59 D60 D61 D62 D63 D64",
+    "mesh": "D000090463 D000740 D005494 D014806"
+  },
+  "anxiety_disorders": { "icd": "F40 F41", "mesh": "D001008 D009155 D057215" },
+  "aortic_aneurysm": { "icd": "I71", "mesh": "D000094683 D001014" },
+  "appendicitis": { "icd": "K35 K36 K37", "mesh": "D001064" },
+  "asthma": { "icd": "J45 J46", "mesh": "D001249" },
+  "atopic_dermatitis": { "icd": "L20", "mesh": "D003876 D004485" },
+  "atrial_fibrillation": { "icd": "I48", "mesh": "D001281 D001282" },
+  "autism_spectrum_disorder": { "icd": "F84", "mesh": "D002659" },
+  "axial_spondyloarthritis": {
+    "icd": "M45 M46.8 M46.9",
+    "mesh": "D025241 D058566"
+  },
+  "benign_prostatic_hyperplasia": {
+    "icd": "N40",
+    "mesh": "D001748 D011470 D059411"
+  },
+  "bipolar_disorder": {
+    "icd": "F30 F31",
+    "mesh": "D000087122 D001714 D003527"
+  },
+  "bladder_cancer": { "icd": "C67 D09.0", "mesh": "D001749 D002295" },
+  "brain_tumor": {
+    "icd": "C70 C71 C79.3 D32 D33",
+    "mesh": "D005910 D009464 D016543"
+  },
+  "breast_cancer": { "icd": "C50 D05", "mesh": "D001943" },
+  "bronchiectasis": { "icd": "J47", "mesh": "D001987 D002925" },
+  "bronchiolitis": { "icd": "J21", "mesh": "D001988 D018357" },
+  "cardiac_arrhythmias": {
+    "icd": "I44 I45 I47 I49",
+    "mesh": "D001145 D016757 D058687",
+    "not": "D001281"
+  },
+  "cardiomyopathy": { "icd": "I42 I43", "mesh": "D009202" },
+  "cataract": { "icd": "H25 H26 H28", "mesh": "D001035 D002386 D019591" },
+  "celiac_disease": { "icd": "K90.0", "mesh": "D002446 D003874" },
+  "cellulitis": {
+    "icd": "L03",
+    "mesh": "D002481 D004886 D007169 D018461 D019115"
+  },
+  "cervical_cancer": { "icd": "C53 D06", "mesh": "D000081483 D002578 D002583" },
+  "chronic_kidney_disease": {
+    "icd": "N08.3 N18",
+    "mesh": "D003928 D007690 D051436"
+  },
+  "chronic_urticaria": { "icd": "L50", "mesh": "D014581" },
+  "colorectal_cancer": {
+    "icd": "C18 C19 C20 D01.0 D01.1 D01.2",
+    "mesh": "D015179"
+  },
+  "constipation": { "icd": "K59.0", "mesh": "D003248 D005244" },
+  "copd": { "icd": "J43 J44", "mesh": "D004646 D029424" },
+  "coronary_artery_disease": {
+    "icd": "I20 I21 I22 I23 I24 I25",
+    "mesh": "D017202"
+  },
+  "covid_19": { "icd": "U07.1 U07.2 U09 U10", "mesh": "D000086382" },
+  "dementia": { "icd": "F00 F01 F02 F03 G30 G31", "mesh": "D019965" },
+  "depression": { "icd": "F32 F33 F34.1", "mesh": "D003866" },
+  "diverticular_disease": { "icd": "K57", "mesh": "D000076385" },
+  "eating_disorders": { "icd": "F50", "mesh": "D001068 D002032" },
+  "endometrial_cancer": { "icd": "C54", "mesh": "D004714 D014594" },
+  "endometriosis": { "icd": "N80", "mesh": "D004715 D018194 D062788" },
+  "epilepsy": { "icd": "G40 G41", "mesh": "D004827 D012640" },
+  "fatty_liver_disease": { "icd": "K75.8 K76.0", "mesh": "D005234" },
+  "fibromyalgia": { "icd": "M79.7", "mesh": "D005356" },
+  "gallstone_disease": { "icd": "K80 K81", "mesh": "D002769 D005705 D057792" },
+  "gastroesophageal_cancer": { "icd": "C15 C16", "mesh": "D004938 D013274" },
+  "gerd": { "icd": "K21", "mesh": "D001471 D004942 D005764 D006356" },
+  "gestational_diabetes": { "icd": "O24.4", "mesh": "D016640" },
+  "glaucoma": { "icd": "H40 H42", "mesh": "D009798 D017889" },
+  "gout": { "icd": "M10", "mesh": "D006073 D033461" },
+  "head_and_neck_cancer": {
+    "icd": "C00 C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11 C12 C13 C14 C30 C31 C32",
+    "mesh": "D006258 D009914"
+  },
+  "hearing_loss": {
+    "icd": "H90 H91",
+    "mesh": "D000081015 D010040 D014012 D034381"
+  },
+  "heart_failure": {
+    "icd": "I11.0 I13.0 I13.2 I50",
+    "mesh": "D006333 D018487"
+  },
+  "heart_valve_disease": {
+    "icd": "I05 I06 I07 I08 I34 I35 I36 I37",
+    "mesh": "D006349 D012214"
+  },
+  "hernia": {
+    "icd": "K40 K41 K42 K43 K44 K45 K46",
+    "mesh": "D000069290 D046449"
+  },
+  "hiv": { "icd": "B20 B21 B22 B23 B24 O98.7 Z21", "mesh": "D015658" },
+  "hypercholesterolemia": { "icd": "E78", "mesh": "D050171" },
+  "hypertension": { "icd": "I10 I11 I12 I13", "mesh": "D006973" },
+  "infertility": { "icd": "N46 N97", "mesh": "D000026 D007246" },
+  "inflammatory_bowel_disease": { "icd": "K50 K51", "mesh": "D015212 D019449" },
+  "influenza": { "icd": "J09 J10 J11", "mesh": "D007251" },
+  "insomnia": { "icd": "F51.0 G47.0", "mesh": "D007319" },
+  "irritable_bowel_syndrome": { "icd": "K58", "mesh": "D043183" },
+  "kidney_cancer": { "icd": "C64 C65", "mesh": "D007680" },
+  "kidney_stones": { "icd": "N20 N21 N22 N23", "mesh": "D052878 D056844" },
+  "leukemia": { "icd": "C91 C92 C93 C94 C95", "mesh": "D007938" },
+  "liver_cancer": { "icd": "C22", "mesh": "D001661 D008113 D018197 D018281" },
+  "liver_cirrhosis": {
+    "icd": "K70.3 K71.7 K74 K76.6 K76.7",
+    "mesh": "D006501 D006530 D006975 D008103 D008108 D020065 D065290"
+  },
+  "low_back_pain": {
+    "icd": "M51 M54.4 M54.5",
+    "mesh": "D000077684 D007405 D012585 D013130 D017116 D055111"
+  },
+  "lung_cancer": { "icd": "C33 C34", "mesh": "D008175" },
+  "lupus": { "icd": "L93 M32", "mesh": "D008180" },
+  "lymphoma": {
+    "icd": "C81 C82 C83 C84 C85 C86 C88",
+    "mesh": "D008223 D008258"
+  },
+  "macular_degeneration": {
+    "icd": "H35.30 H35.31 H35.39",
+    "mesh": "D000092342 D008268 D015593"
+  },
+  "menopause": { "icd": "N95", "mesh": "D008594 D016649" },
+  "migraine": { "icd": "G43 G44.0 G44.2", "mesh": "D020773" },
+  "multiple_myeloma": { "icd": "C90", "mesh": "D010265 D054219" },
+  "multiple_sclerosis": { "icd": "G35", "mesh": "D000098542 D009103 D009902" },
+  "myasthenia_gravis": { "icd": "G70.0", "mesh": "D009157" },
+  "neck_pain": {
+    "icd": "M50 M54.2",
+    "mesh": "D011843 D014911 D019547 D055009"
+  },
+  "obesity": { "icd": "E66", "mesh": "D009765" },
+  "osteoarthritis": { "icd": "M15 M16 M17 M18 M19", "mesh": "D010003" },
+  "osteoporosis": { "icd": "M80 M81 M82", "mesh": "D005265 D010024 D058866" },
+  "otitis_media": { "icd": "H65 H66 H67", "mesh": "D010033" },
+  "ovarian_cancer": { "icd": "C56 C57.0", "mesh": "D005185 D010051" },
+  "pancreatic_cancer": { "icd": "C25", "mesh": "D010190" },
+  "pancreatitis": {
+    "icd": "K85 K86.0 K86.1",
+    "mesh": "D010188 D010192 D010195"
+  },
+  "parkinsons_disease": { "icd": "G20", "mesh": "D018476 D020734" },
+  "peptic_ulcer_disease": {
+    "icd": "K25 K26 K27 K28",
+    "mesh": "D004415 D005756 D010437 D016481"
+  },
+  "peripheral_artery_disease": { "icd": "I70.2 I73.9", "mesh": "D016491" },
+  "pneumonia": {
+    "icd": "J12 J13 J14 J15 J16 J17 J18",
+    "mesh": "D007877 D011008 D011014 D016724"
+  },
+  "polycystic_ovary_syndrome": { "icd": "E28.2", "mesh": "D011085" },
+  "preeclampsia": { "icd": "O11 O13 O14 O15", "mesh": "D046110" },
+  "pregnancy_complications": {
+    "icd": "O20 O21 O22 O26 O36 O42 O44 O45 O46 O60",
+    "mesh": "D011248"
+  },
+  "prostate_cancer": { "icd": "C61 D07.5", "mesh": "D011471" },
+  "psoriasis": { "icd": "L40", "mesh": "D011565" },
+  "ptsd": { "icd": "F43.1", "mesh": "D040921" },
+  "pulmonary_fibrosis": { "icd": "J84", "mesh": "D017563" },
+  "rheumatoid_arthritis": { "icd": "M05 M06", "mesh": "D001172" },
+  "schizophrenia": { "icd": "F20 F25", "mesh": "D011618 D012559" },
+  "sepsis": { "icd": "A40 A41 R57.2 R65.0 R65.1", "mesh": "D018805" },
+  "sexually_transmitted_infections": {
+    "icd": "A50 A51 A52 A53 A54 A55 A56 A57 A58 A59 A60 A63 A64",
+    "mesh": "D000292 D012749 D014245 D045908"
+  },
+  "sickle_cell_disease": { "icd": "D56 D57", "mesh": "D006453" },
+  "sinusitis": { "icd": "J01 J32", "mesh": "D009298 D012852" },
+  "skin_cancer": {
+    "icd": "C43 C44 D03 D04",
+    "mesh": "D012878 D015266 D055623"
+  },
+  "sleep_apnea": { "icd": "G47.3", "mesh": "D012891" },
+  "stroke": {
+    "icd": "G45 I60 I61 I62 I63 I64 I69",
+    "mesh": "D002545 D020300 D020521"
+  },
+  "substance_use_disorders": {
+    "icd": "F10 F11 F12 F13 F14 F15 F16 F17 F18 F19",
+    "mesh": "D019966"
+  },
+  "thyroid_cancer": { "icd": "C73", "mesh": "D013964" },
+  "thyroid_disease": {
+    "icd": "E01 E02 E03 E04 E05 E06 E07",
+    "mesh": "D013959"
+  },
+  "traumatic_brain_injury": { "icd": "S06", "mesh": "D006259" },
+  "tuberculosis": { "icd": "A15 A16 A17 A18 A19", "mesh": "D014376" },
+  "type1_diabetes": {
+    "icd": "E10",
+    "mesh": "D000071698 D003922 D003929 D003930 D016883"
+  },
+  "type2_diabetes": { "icd": "E11", "mesh": "D003924 D003929 D003930 D011236" },
+  "urinary_incontinence": {
+    "icd": "N39.3 N39.4 R32",
+    "mesh": "D004775 D014549 D053201"
+  },
+  "urinary_tract_infection": {
+    "icd": "N10 N30 N39.0",
+    "mesh": "D011704 D014552"
+  },
+  "uterine_fibroids": { "icd": "D25", "mesh": "D007889 D009214" },
+  "venous_thromboembolism": {
+    "icd": "I26 I80 I82",
+    "mesh": "D011655 D020246 D054556"
+  },
+  "vestibular_disorders": {
+    "icd": "H81 H82",
+    "mesh": "D007762 D008575 D015837 D020338"
+  },
+  "viral_hepatitis": { "icd": "B15 B16 B17 B18 B19", "mesh": "D006525" }
+}
