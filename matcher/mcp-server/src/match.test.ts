@@ -300,7 +300,7 @@ test.each([
 test.each(["ai_summary", "ai_summary_rerank"] as const)(
   "falls back from %s with the same filters, and tries the models again next time",
   async (algorithm) => {
-    vi.spyOn(console, "error").mockImplementation(() => {});
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
     const unreachable = failing(
       algorithm,
       new WorkerError("down", "unreachable"),
@@ -319,6 +319,9 @@ test.each(["ai_summary", "ai_summary_rerank"] as const)(
       published_to: "2026-06-30",
     };
     expect((await service.matchJourney(request)).algorithm).toBe("keyword");
+    expect(log).toHaveBeenLastCalledWith(
+      `${algorithm} search failed (unreachable)`,
+    );
     expect(fallback.matcher.match).toHaveBeenCalledWith(
       { focus: journey.events[1], context: [journey.events[0]] },
       expect.objectContaining({

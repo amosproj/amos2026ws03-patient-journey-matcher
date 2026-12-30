@@ -143,6 +143,19 @@ test("reports a failure once and does not repeat it until the retry time", async
   expect(f.downloader.fullText).toHaveBeenCalledTimes(2);
 });
 
+test("tries again after a minute when the generator could not be reached", async () => {
+  const f = fixture();
+  const now = vi.spyOn(Date, "now").mockReturnValue(0);
+  f.generator.generate.mockRejectedValueOnce(
+    Object.assign(new Error("down"), { unreachable: true }),
+  );
+  await expect(f.summarize(document)).rejects.toThrow("down");
+  now.mockReturnValue(59_999);
+  expect(await f.summarize(document)).toBeUndefined();
+  now.mockReturnValue(60_000);
+  expect(await f.summarize(document)).toBe("Generated abstract.");
+});
+
 /** Never answers: it ends only with its signal, like a download or a request to the worker. */
 function untilAborted(signal?: AbortSignal): Promise<never> {
   return new Promise((_resolve, reject) => {

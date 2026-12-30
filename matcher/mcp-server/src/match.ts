@@ -103,7 +103,9 @@ export function createMatchService(
       const cached = key === undefined ? undefined : cache.get(key);
       if (cached && cached.expires > Date.now()) return cached.answer;
       const report = (part: string, error: unknown) => {
-        console.error(withSqlState(`${part} search failed`, error));
+        // The kind is one of four fixed words, so it holds nothing of the journey.
+        const kind = error instanceof WorkerError ? ` (${error.kind})` : "";
+        console.error(withSqlState(`${part} search failed${kind}`, error));
         // The trace goes back to the developer who sent the journey, so it gets the message.
         const details =
           typeof error === "object" && error !== null ? error : {};

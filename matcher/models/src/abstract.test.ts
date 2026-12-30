@@ -131,6 +131,24 @@ test("reports an unavailable generator with the reason its worker gives", async 
   ).rejects.toThrow("HTTP 503 (Gemma is not downloaded)");
 });
 
+test("tells a worker that cannot be reached from one that takes too long", async () => {
+  vi.stubGlobal("fetch", async () => {
+    throw new TypeError("fetch failed");
+  });
+  await expect(
+    local().generate("Source", "abstract", AbortSignal.timeout(1000)),
+  ).rejects.toMatchObject({
+    message: "Cannot reach the Gemma summary worker at http://127.0.0.1:8766.",
+    unreachable: true,
+  });
+  await expect(
+    local().generate("Source", "abstract", AbortSignal.abort()),
+  ).rejects.toMatchObject({
+    message: "Gemma summarization exceeded the request time limit.",
+    unreachable: false,
+  });
+});
+
 test("identifies a stale worker that has no summarization endpoint", async () => {
   vi.stubGlobal("fetch", async () => new Response(null, { status: 404 }));
   await expect(
@@ -221,9 +239,12 @@ test("reports a refusal of Gemini, an unreachable API and a missing key", async 
   vi.stubGlobal("fetch", async () => {
     throw new TypeError("fetch failed");
   });
-  await expect(gemini().generate("Source", "abstract", signal)).rejects.toThrow(
-    "Could not reach the Gemini API.",
-  );
+  await expect(
+    gemini().generate("Source", "abstract", signal),
+  ).rejects.toMatchObject({
+    message: "Could not reach the Gemini API.",
+    unreachable: true,
+  });
   const fetch = vi.fn();
   vi.stubGlobal("fetch", fetch);
   vi.stubEnv("GEMINI_API_KEY", "");

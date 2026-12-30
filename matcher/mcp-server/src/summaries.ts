@@ -13,6 +13,8 @@ const TIMEOUT_MS = 180_000;
 // A document that got no summary is not tried again before. What the worker refuses or cannot
 // finish in time fails the same way every time, and so does a full text that cannot be read.
 const RETRY_MS = 3_600_000;
+// A generator that cannot be reached, as while the GPU VM is down, may be back soon.
+const UNREACHABLE_RETRY_MS = 60_000;
 const REMEMBERED = 10_000;
 
 /** Reuse generated text across requests and restarts, without overwriting source metadata. */
@@ -74,14 +76,19 @@ export function createDocumentSummarizer({
     })();
     pending.set(key, work);
     let summary: string | undefined;
+    let wait = retryMs;
     try {
       summary = await work;
       return summary;
+    } catch (error) {
+      if ((error as { unreachable?: unknown } | null)?.unreachable)
+        wait = UNREACHABLE_RETRY_MS;
+      throw error;
     } finally {
       pending.delete(key);
       // Also after an error, which the caller gets this once.
       if (summary === undefined) {
-        retryAt.set(key, Date.now() + retryMs);
+        retryAt.set(key, Date.now() + wait);
         if (retryAt.size > REMEMBERED)
           retryAt.delete(retryAt.keys().next().value as string);
       } else {
