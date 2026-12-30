@@ -76,7 +76,7 @@ The Python crawler and the TypeScript matcher are separate projects with their o
 
 The tests in [`matcher/mcp-server/src/integration/`](../../matcher/mcp-server/src/integration/) run the whole workflow with the real components: the crawler stores documents in a new database, the indexer downloads and indexes their full texts, and an MCP client calls `match_journey` and `get_source` over HTTP. A local HTTP server stands in for Zenodo, PubMed, PMC, PubTator3 and the podcast feeds, so the tests need no internet access and no credentials. Run them with `make db` and `make test-integration`; `make test` and CI run them too.
 
-Not covered: the live data sources, the quality of the ranking, the `ai_summary` approach and the combinations, reading a valid PDF, and transcribing audio with Whisper.
+Not covered: the live data sources, the quality of the ranking, the `ai_summary` approach with a real model, the combinations, reading a valid PDF, and transcribing audio with Whisper.
 
 ### CI
 
