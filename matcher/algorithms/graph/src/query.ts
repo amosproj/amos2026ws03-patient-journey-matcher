@@ -1,4 +1,4 @@
-import type { JourneyState } from "@matcher/core";
+import type { JourneyEvent, JourneyState } from "@matcher/core";
 import {
   coversSide,
   eventCodes,
@@ -33,6 +33,7 @@ import {
   patientStage,
   unspecificDiagnoses,
 } from "./stages.ts";
+import { statusFromAttribute } from "./status.ts";
 import { readTimeline } from "./timeline-reader.ts";
 import type { Status } from "./types.ts";
 
@@ -518,13 +519,24 @@ export function patientDiagnoses(state: JourneyState): {
 } {
   const focus = withCodeStatus(state.focus);
   const context = state.context.map(withCodeStatus);
+  // The reader takes a planned diagnosis as ruled out, which would end an earlier one.
+  const isPlanned = ({ parameters }: JourneyEvent) =>
+    statusFromAttribute(parameters?.diagnosis_status) === "planned";
   const reading = startReading(
-    { ...state, focus, context },
+    {
+      ...state,
+      focus: isPlanned(focus) ? { ...focus, label: "", parameters: {} } : focus,
+      context,
+    },
     DEFAULT_WEIGHTS,
     defaultTerminology,
   );
   if (state.graph) readGraph(state.graph, reading);
-  else readTimeline(context, reading);
+  else
+    readTimeline(
+      context.filter((event) => !isPlanned(event)),
+      reading,
+    );
   const { concepts } = buildQuery(reading, state.graph !== undefined);
   const recorded = state.graph ? [] : [focus, ...context].flatMap(eventCodes);
   const codes = state.graph

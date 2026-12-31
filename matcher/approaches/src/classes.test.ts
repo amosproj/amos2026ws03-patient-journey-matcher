@@ -394,6 +394,57 @@ test.each(["father_icd_code", "relative_icd_code", "familienanamnese_icd"])(
   },
 );
 
+test.each<[string, JourneyEvent["parameters"]]>([
+  ["Befund", { icd_code: "C61" }],
+  ["Befund", { diagnosis: "Prostatakarzinom" }],
+  ["Prostatakarzinom", {}],
+])(
+  "a planned diagnosis is none, but keeps an earlier one: %s %o",
+  (label, parameters) => {
+    const planned = {
+      ...event(label, {
+        ...parameters,
+        diagnosis_status: "planned",
+        comorbidities: ["I10"],
+      }),
+      type: "diagnosis",
+    };
+    const earlier = {
+      ...event("Befund", { icd_code: "C61" }),
+      date: "2025-01-01",
+    };
+    const later = { ...event("Kontrolle"), date: "2026-02-01" };
+    expect(patientClasses({ focus: planned, context: [] })).toEqual([
+      "hypertension",
+    ]);
+    for (const state of [
+      { focus: planned, context: [earlier] },
+      { focus: later, context: [earlier, planned] },
+    ])
+      expect(patientClasses(state)).toEqual([
+        "hypertension",
+        "prostate_cancer",
+      ]);
+  },
+);
+
+test("the code of a field on what was excluded ends an earlier one, not a relative's", () => {
+  const earlier = {
+    ...event("Befund", { icd_codes: ["C61", "I10"] }),
+    date: "2025-01-01",
+  };
+  const classes = (name: string) =>
+    patientClasses({
+      focus: event("Kontrolle", { [name]: "C61" }),
+      context: [earlier],
+    });
+  expect(classes("excluded_icd_code")).toEqual(["hypertension"]);
+  expect(classes("family_excluded_icd_code")).toEqual([
+    "hypertension",
+    "prostate_cancer",
+  ]);
+});
+
 test("keeps atrial fibrillation out of the arrhythmias other than it", () => {
   expect(classesOfEvent("Vorhofflimmern", { icd_code: "I48.0" })).toEqual([
     "atrial_fibrillation",

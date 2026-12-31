@@ -44,8 +44,11 @@ const UNDOTTED = new RegExp(
 const CODE_FIELD = /icd/i;
 const DIAGNOSIS_FIELD = /diagnos|comorbid|condition/i;
 const OTHER_FIELD = /^(?:label|assessment)$/i;
-const NOT_THE_PATIENTS =
-  /famil(?:y|ial_icd|ien)|relative|mother|father|maternal|paternal|sibling|sister|brother|mutter|vater|schwester|bruder|exclu/i;
+const RELATIVES =
+  /famil(?:y|ial_icd|ien)|relative|mother|father|maternal|paternal|sibling|sister|brother|mutter|vater|schwester|bruder/i;
+const EXCLUDED_FIELD = /exclu/i;
+const isPatients = (name: string) =>
+  !RELATIVES.test(name) && !EXCLUDED_FIELD.test(name);
 /** `icd_certainty` and `diagnosis_status` of a ruled out diagnosis, beside the known statuses. */
 const EXCLUDED = /^\s*(?:a|ausgeschlossen|excluded|refuted)\s*$/i;
 const isExcluded = (value: unknown) =>
@@ -104,7 +107,7 @@ export const coversSide = (out: SidedCode, { side }: SidedCode) =>
 
 const isOwnCode = (name: string) =>
   CODE_FIELD.test(name) &&
-  !NOT_THE_PATIENTS.test(name) &&
+  isPatients(name) &&
   !/secondary|comorbid|condition/i.test(name);
 
 /**
@@ -168,7 +171,7 @@ export function eventCodes(
   const fields = Object.entries({ ...parameters, label }).filter(
     ([name]) =>
       [CODE_FIELD, DIAGNOSIS_FIELD, OTHER_FIELD].some((it) => it.test(name)) &&
-      !NOT_THE_PATIENTS.test(name),
+      isPatients(name),
   );
   const own = fields
     .filter(([name]) => isOwnCode(name))
@@ -177,7 +180,19 @@ export function eventCodes(
   const notHeld = status === "negated" || status === "planned";
   // The only code of an event that only rules something out is the code of that, known or not.
   const ownRuledOut = notHeld || (own.length === 1 && allNegated(mentions));
-  const codes = fields.flatMap(([name, value]) => readCodes(name, value));
+  const excluded = Object.entries(parameters)
+    .filter(
+      ([name]) =>
+        CODE_FIELD.test(name) &&
+        EXCLUDED_FIELD.test(name) &&
+        !RELATIVES.test(name),
+    )
+    .flatMap(([name, value]) => readCodes(name, value))
+    .map((it) => ({ ...it, out: true }));
+  const codes = [
+    ...fields.flatMap(([name, value]) => readCodes(name, value)),
+    ...excluded,
+  ];
   const ruledOut = [
     ...codes.filter(({ out }) => out),
     ...(ownRuledOut ? own : []),
