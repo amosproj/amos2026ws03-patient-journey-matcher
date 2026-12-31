@@ -39,7 +39,7 @@ Keep it off by default. Turn it on where the AI summary search is too slow, or f
 - **Rebuilt snapshot:** no full texts, and a graph index from MeSH terms only, as PubTator3 did not answer. Compare keyword, graph and their fusions only within this page; AI summary gives the same sources in the same order as the approach comparison at 37 of 37 points.
 - **Unclassified documents** are not found when the patient has a class.
 - **Diseases without a class,** such as Wilson disease, are searched without the filter, but not if the patient also has a disease with a class.
-- **Diagnoses are read with mistakes,** also those ruled out or of relatives: "Keine Allergien, kein Asthma" can still give a class, and a code without a MeSH disease in our terminology stays when a later event rules it out.
+- **Diagnoses are read with mistakes,** also those ruled out or of relatives: "Keine Allergien, kein Asthma" can still give a class, and a code without a MeSH disease in our terminology stays when a later event rules it out in text only.
 - **The ICD-10 codes** in [`class-diagnoses.json`](../matcher/approaches/data/class-diagnoses.json) were written with an AI model and not reviewed by a clinician.
 
 ## Reproduce

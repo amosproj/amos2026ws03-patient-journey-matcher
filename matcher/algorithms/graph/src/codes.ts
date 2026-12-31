@@ -11,9 +11,15 @@ import {
 } from "./status.ts";
 import { clip } from "./text.ts";
 
-/** An ICD-10 code with the day it was recorded. */
-export interface DatedCode {
+/** An ICD-10 code with its side (R, L, B or none). */
+interface SidedCode {
   code: string;
+  side: string;
+}
+
+/** An ICD-10 code with the event or edge and the day it was recorded. */
+export interface DatedCode extends SidedCode {
+  ref: string;
   date: string;
 }
 
@@ -38,10 +44,18 @@ const UNDOTTED = new RegExp(
 const CODE_FIELD = /icd/i;
 const DIAGNOSIS_FIELD = /diagnos|comorbid|condition/i;
 const OTHER_FIELD = /^(?:label|assessment)$/i;
-const NOT_THE_PATIENTS = /family|exclu/i;
+const NOT_THE_PATIENTS =
+  /famil(?:y|ial_icd|ien)|relative|mother|father|maternal|paternal|sibling|sister|brother|mutter|vater|schwester|bruder|exclu/i;
+/** `icd_certainty` and `diagnosis_status` of a ruled out diagnosis, beside the known statuses. */
+const EXCLUDED = /^\s*(?:a|ausgeschlossen|excluded|refuted)\s*$/i;
+const isExcluded = (value: unknown) =>
+  typeof value === "string" && EXCLUDED.test(value);
 
 /** A field's codes, each with whether its own sentence or its certainty rules it out. */
-function readCodes(name: string, value: unknown): [string, boolean][] {
+function readCodes(
+  name: string,
+  value: unknown,
+): (SidedCode & { out: boolean })[] {
   if (Array.isArray(value))
     return value.flatMap((item) => readCodes(name, item));
   if (typeof value !== "string") return [];
@@ -60,15 +74,14 @@ function readCodes(name: string, value: unknown): [string, boolean][] {
             ...text.matchAll(IN_TEXT),
             ...(DIAGNOSIS_FIELD.test(name) ? text.matchAll(UNDOTTED) : []),
           ];
-      return matches.map(
-        ([written, category, subcode, flags]) =>
-          [
-            subcode ? `${category}.${subcode}` : category,
-            flags.includes("A") ||
-              allNegated(named) ||
-              statusFromText(text, [written])?.status === "negated",
-          ] satisfies [string, boolean],
-      );
+      return matches.map(([written, category, subcode, flags]) => ({
+        code: subcode ? `${category}.${subcode}` : category,
+        side: flags.match(/[RLB]/)?.[0] ?? "",
+        out:
+          flags.includes("A") ||
+          allNegated(named) ||
+          statusFromText(text, [written])?.status === "negated",
+      }));
     });
 }
 
@@ -85,8 +98,14 @@ export function rulesOut(id: string, code: string): boolean {
   );
 }
 
+/** Whether ruling out one side rules out the other: not the left one if only the right one is. */
+export const coversSide = (out: SidedCode, { side }: SidedCode) =>
+  !out.side || out.side === "B" || !side || out.side === side;
+
 const isOwnCode = (name: string) =>
-  CODE_FIELD.test(name) && !/secondary|comorbid|condition/i.test(name);
+  CODE_FIELD.test(name) &&
+  !NOT_THE_PATIENTS.test(name) &&
+  !/secondary|comorbid|condition/i.test(name);
 
 /**
  * The event with what its other fields say about its own code: none if the diagnosis is a
@@ -94,6 +113,7 @@ const isOwnCode = (name: string) =>
  */
 export function withCodeStatus(event: JourneyEvent): JourneyEvent {
   const { diagnosis, icd_certainty, ...parameters } = event.parameters ?? {};
+  const { diagnosis_status, icd_code } = parameters;
   if (typeof diagnosis === "string" && diagnosis && !patientText(diagnosis))
     return {
       ...event,
@@ -104,19 +124,33 @@ export function withCodeStatus(event: JourneyEvent): JourneyEvent {
   const own = Object.entries(parameters)
     .filter(([name]) => isOwnCode(name))
     .flatMap(([name, value]) => readCodes(name, value));
-  if (icd_certainty === "A" || (own.length > 0 && own.every(([, out]) => out)))
+  if (
+    isExcluded(icd_certainty) ||
+    isExcluded(diagnosis_status) ||
+    (own.length > 0 && own.every(({ out }) => out))
+  )
     return {
       ...event,
-      parameters: { ...event.parameters, diagnosis_status: "excluded" },
+      parameters: {
+        ...event.parameters,
+        // Only as a code with its side: the reader would rule out the disease on both sides.
+        ...(typeof icd_code === "string" &&
+        own.some(({ side }) => /[RL]/.test(side))
+          ? { icd_code: `${icd_code} A` }
+          : {}),
+        diagnosis_status: "excluded",
+      },
     };
   return event;
 }
 
 /**
- * The codes an event of `withCodeStatus` records as diagnoses of the patient. One that is ruled
- * out anywhere in the event is left out.
+ * The codes an event of `withCodeStatus` records as diagnoses of the patient, and those it rules
+ * out. One that is ruled out anywhere in the event is no diagnosis.
  */
-export function eventCodes(event: JourneyEvent): DatedCode[] {
+export function eventCodes(
+  event: JourneyEvent,
+): (DatedCode & { ruledOut: boolean })[] {
   const { label, type, date, parameters = {} } = event;
   if (normalizeName(type) === "family history" || !patientText(label))
     return [];
@@ -140,23 +174,31 @@ export function eventCodes(event: JourneyEvent): DatedCode[] {
     .filter(([name]) => isOwnCode(name))
     .flatMap(([name, value]) => readCodes(name, value));
   const status = statusFromAttribute(parameters.diagnosis_status);
+  const notHeld = status === "negated" || status === "planned";
   // The only code of an event that only rules something out is the code of that, known or not.
-  const ownRuledOut =
-    status === "negated" ||
-    status === "planned" ||
-    (own.length === 1 && allNegated(mentions));
+  const ownRuledOut = notHeld || (own.length === 1 && allNegated(mentions));
   const codes = fields.flatMap(([name, value]) => readCodes(name, value));
-  const ruledOut = new Set([
-    ...codes.filter(([, out]) => out).map(([code]) => code),
-    ...(ownRuledOut ? own.map(([code]) => code) : []),
-  ]);
-  return codes
-    .map(([code]) => code)
-    .filter(
-      (code) =>
-        !ruledOut.has(code) && !negated.some((id) => rulesOut(id, code)),
-    )
-    .map((code) => ({ code, date }));
+  const ruledOut = [
+    ...codes.filter(({ out }) => out),
+    ...(ownRuledOut ? own : []),
+    // the status is that of the field `diagnosis` too
+    ...(notHeld ? readCodes("diagnosis", parameters.diagnosis) : []),
+  ];
+  return (
+    codes
+      .map(({ code, side }) => ({
+        code,
+        side,
+        ref: event.id,
+        date,
+        ruledOut:
+          ruledOut.some(
+            (it) => it.code === code && coversSide(it, { code, side }),
+          ) || negated.some((id) => rulesOut(id, code)),
+      }))
+      // a planned diagnosis is none yet, but does not end an earlier one
+      .filter((it) => !(it.ruledOut && status === "planned"))
+  );
 }
 
 /** The codes of the nodes of a patient graph whose diagnosis holds at the cutoff. */
@@ -181,12 +223,10 @@ export function graphCodes(
               (attributes as { date_confirmed?: unknown }).date_confirmed,
             );
             return CODE_FIELD.test(name) && !(confirmed && confirmed > cutoff)
-              ? readCodes(name, value).flatMap(([code, out]) =>
-                  out ? [] : code,
-                )
+              ? readCodes(name, value).filter(({ out }) => !out)
               : [];
           }),
         )
-        .map((code) => ({ code, date: validAt }));
+        .map(({ code, side }) => ({ code, side, ref, date: validAt }));
     });
 }

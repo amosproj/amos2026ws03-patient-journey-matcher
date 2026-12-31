@@ -1,5 +1,11 @@
 import type { JourneyState } from "@matcher/core";
-import { eventCodes, graphCodes, rulesOut, withCodeStatus } from "./codes.ts";
+import {
+  coversSide,
+  eventCodes,
+  graphCodes,
+  rulesOut,
+  withCodeStatus,
+} from "./codes.ts";
 import { readGraph } from "./graph-reader.ts";
 import { HISTOLOGIES } from "./histology.ts";
 import { type DiseaseProfile, profileOf, profilesOf } from "./profile.ts";
@@ -19,6 +25,7 @@ import {
   type Concept,
   conceptOf,
   defaultTerminology,
+  resolveIcd,
   type Terminology,
 } from "./resolve.ts";
 import {
@@ -519,22 +526,52 @@ export function patientDiagnoses(state: JourneyState): {
   if (state.graph) readGraph(state.graph, reading);
   else readTimeline(context, reading);
   const { concepts } = buildQuery(reading, state.graph !== undefined);
+  const recorded = state.graph ? [] : [focus, ...context].flatMap(eventCodes);
   const codes = state.graph
     ? graphCodes(state.graph, reading)
-    : [focus, ...context].flatMap(eventCodes);
+    : recorded.filter((it) => !it.ruledOut);
+  const ruledOutCodes = recorded.filter((it) => it.ruledOut);
   // only what a statement names, not the narrower diseases that `excluded` adds to it
   const ruledOut = [...reading.excluded].flatMap((id) => {
     const date = reading.diagnosisDates.get(id);
-    return date ? [{ id, date }] : [];
+    const refs = reading.diagnosticHistory
+      .filter(
+        (it) =>
+          it.entity === id && it.status === "negated" && it.validAt === date,
+      )
+      .map(({ ref }) => ref);
+    return date ? [{ id, date, refs }] : [];
   });
+  // Within an event, `eventCodes` has weighed what rules a code out against what states it.
+  const ends = (
+    it: { date: string; refs: string[] },
+    { date, ref }: { date: string; ref: string },
+  ) =>
+    it.date > date ||
+    (it.date === date && it.refs.some((other) => other !== ref));
   return {
-    ids: concepts.flatMap(({ role, ids }) =>
-      role === "diagnosis" ? ids.slice(0, 1) : [],
-    ),
+    ids: concepts
+      .flatMap(({ role, ids }) => (role === "diagnosis" ? ids.slice(0, 1) : []))
+      .filter(
+        (id) =>
+          !ruledOutCodes.some(
+            (it) =>
+              it.date >= (reading.diagnosisDates.get(id) ?? "") &&
+              resolveIcd(it.code)?.id === id,
+          ),
+      ),
     codes: codes
       .filter(
-        ({ code, date }) =>
-          !ruledOut.some((it) => it.date > date && rulesOut(it.id, code)),
+        ({ code, side, date, ref }) =>
+          !ruledOut.some(
+            (it) => ends(it, { date, ref }) && rulesOut(it.id, code),
+          ) &&
+          !ruledOutCodes.some(
+            (it) =>
+              ends({ ...it, refs: [it.ref] }, { date, ref }) &&
+              code.startsWith(it.code) &&
+              coversSide(it, { code, side }),
+          ),
       )
       .map(({ code }) => code),
   };

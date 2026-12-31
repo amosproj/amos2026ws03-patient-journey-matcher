@@ -282,6 +282,118 @@ test("does not read the codes of a family history", () => {
   ).toEqual([]);
 });
 
+test.each<
+  [string, JourneyEvent["parameters"], string, JourneyEvent["parameters"]]
+>([
+  ["a text", { icd_code: "C61" }, "Prostatakarzinom ausgeschlossen", {}],
+  ["its code", { icd_code: "C61" }, "Befund", { icd_code: "C61 A" }],
+  ["a wider code", { icd_code: "C61.9" }, "Befund", { icd_code: "C61 A" }],
+  [
+    "one of several codes",
+    { icd_codes: ["C61"] },
+    "Befund",
+    { icd_codes: ["C61 A", "R52 G"] },
+  ],
+])(
+  "%s ends a code of the same or an earlier day",
+  (_, code, label, parameters) => {
+    const exclusion = event(label, parameters);
+    for (const date of ["2025-01-01", exclusion.date]) {
+      const recorded = { ...event("Kontrolle", code), date };
+      expect(patientClasses({ focus: exclusion, context: [recorded] })).toEqual(
+        [],
+      );
+    }
+  },
+);
+
+test("a code of the same day in the event that rules out another disease stays", () => {
+  expect(
+    classesOfEvent("Asthma (DD COPD ausgeschlossen)", {
+      diagnosis: "Asthma bronchiale",
+      icd_code: "J45.15",
+    }),
+  ).toEqual(["asthma"]);
+});
+
+test("a diagnosis confirmed after its exclusion counts", () => {
+  const excluded = {
+    ...event("Befund", { icd_code: "C61 A" }),
+    date: "2025-01-01",
+  };
+  expect(
+    patientClasses({
+      focus: event("Kontrolle", { icd_code: "C61" }),
+      context: [excluded],
+    }),
+  ).toEqual(["prostate_cancer"]);
+});
+
+test("diagnosis_status also excludes a code in the diagnosis, not the comorbidities", () => {
+  expect(
+    classesOfEvent("Befund", {
+      diagnosis: "F41.1",
+      diagnosis_status: "excluded",
+      comorbidities: ["I10"],
+    }),
+  ).toEqual(["hypertension"]);
+});
+
+test("a relative's code says nothing about the patient's diagnosis", () => {
+  const parameters = {
+    diagnosis: "Mammakarzinom",
+    family_icd_code: "C61 A",
+  };
+  expect(classesOfEvent("Befund", parameters)).toEqual(["breast_cancer"]);
+});
+
+test.each<[string, JourneyEvent["parameters"], string[]]>([
+  ["the other side", { icd_code: "C50.4 R A" }, ["breast_cancer"]],
+  [
+    "the other side in a field",
+    { icd_code: "C50.4 R", icd_certainty: "A" },
+    ["breast_cancer"],
+  ],
+  ["the same side", { icd_code: "C50.4 L A" }, []],
+  ["both sides", { icd_code: "C50.4 B A" }, []],
+  ["no side", { icd_code: "C50.4 A" }, []],
+])("ruling out %s of a code of the left side", (_, parameters, classes) => {
+  const left = {
+    ...event("Befund", { icd_code: "C50.4 L" }),
+    date: "2025-01-01",
+  };
+  expect(
+    patientClasses({ focus: event("Kontrolle", parameters), context: [left] }),
+  ).toEqual(classes);
+});
+
+test("keeps the confirmed side beside the excluded one", () => {
+  expect(
+    classesOfEvent("Befund", { icd_codes: ["C50.4 L G", "C50.4 R A"] }),
+  ).toEqual(["breast_cancer"]);
+});
+
+test.each([
+  { icd_certainty: "a" },
+  { icd_certainty: "ausgeschlossen" },
+  { diagnosis_status: "ausgeschlossen" },
+  { diagnosis_status: "refuted" },
+])("reads %o as excluded", (parameters) => {
+  expect(classesOfEvent("Befund", { icd_code: "C61", ...parameters })).toEqual(
+    [],
+  );
+});
+
+test.each(["father_icd_code", "relative_icd_code", "familienanamnese_icd"])(
+  "does not read %s as the patient's",
+  (name) => {
+    for (const code of ["C61", "C61 A"])
+      expect(
+        classesOfEvent("Befund", { diagnosis: "Mammakarzinom", [name]: code }),
+      ).toEqual(["breast_cancer"]);
+  },
+);
+
 test("keeps atrial fibrillation out of the arrhythmias other than it", () => {
   expect(classesOfEvent("Vorhofflimmern", { icd_code: "I48.0" })).toEqual([
     "atrial_fibrillation",
