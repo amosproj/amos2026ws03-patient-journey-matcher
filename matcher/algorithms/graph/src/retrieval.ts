@@ -1,5 +1,5 @@
 import type { MatchOptions } from "@matcher/core";
-import { publishedBetween, type Queryable } from "@matcher/db";
+import { inClasses, publishedBetween, type Queryable } from "@matcher/db";
 import { profileOf } from "./profile.ts";
 import type { GraphQuery } from "./query.ts";
 import {
@@ -51,7 +51,7 @@ function treatmentPatterns(
 // The papers that name a diagnosis (the newest `pool` of them), each concept counted once with
 // its strongest evidence × its rarity among them × its weight, and the best `candidates` with
 // the columns of the re-rank. graph.evidence holds one row per concept of a paper.
-const SQL = `WITH q AS (
+const searchSql = (classes: MatchOptions["classes"]) => `WITH q AS (
     SELECT grp, id, weight, scope FROM unnest($1::int[], $2::text[], $3::float8[]) AS terms(grp, id, weight)
     LEFT JOIN jsonb_to_recordset($11::jsonb) AS bindings(grp int, scope text[]) USING (grp)
   ),
@@ -62,6 +62,7 @@ const SQL = `WITH q AS (
       AND (d.expires_at IS NULL OR d.expires_at > now())
       AND ($5::text[] IS NULL OR d.content_type = ANY ($5::text[]))
       AND ${publishedBetween(18, 19)}
+      AND ${inClasses(20, classes)}
     ORDER BY d.published_at DESC NULLS LAST, d.id
     LIMIT $16
   ),
@@ -140,9 +141,13 @@ export async function shortlist(
   diagnosisOnly: boolean,
   {
     contentTypes,
+    classes,
     publishedFrom,
     publishedTo,
-  }: Pick<MatchOptions, "contentTypes" | "publishedFrom" | "publishedTo">,
+  }: Pick<
+    MatchOptions,
+    "contentTypes" | "classes" | "publishedFrom" | "publishedTo"
+  >,
 ): Promise<Candidate[]> {
   // One group per concept: its IDs count once, with the strongest evidence.
   const groups = query.concepts.flatMap((concept, index) =>
@@ -152,7 +157,7 @@ export async function shortlist(
     c.diagnoses ? [{ grp, scope: c.diagnoses }] : [],
   );
   const patterns = treatmentPatterns(query, diagnosisOnly);
-  const { rows } = await db.query<Candidate>(SQL, [
+  const { rows } = await db.query<Candidate>(searchSql(classes), [
     groups.map(({ index }) => index),
     groups.map(({ id }) => id),
     groups.map(({ weight }) => weight),
@@ -179,6 +184,7 @@ export async function shortlist(
     values.candidates,
     publishedFrom ?? null,
     publishedTo ?? null,
+    classes ?? null,
   ]);
   return rows;
 }

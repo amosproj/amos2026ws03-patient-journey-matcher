@@ -326,6 +326,15 @@ describe.skipIf(!testDatabaseUrl())(
       expect(await ids({ publishedFrom: "2024-03-15" })).toEqual(["pubmed:a"]);
       expect(await ids({ publishedTo: "2024-02-29" })).toEqual([]);
 
+      await database.pool.query(
+        `INSERT INTO document_classes (document_id, class, probability, classifier)
+         VALUES ('youtube:v', 'prostate_cancer', 0.9, 'test'), ('youtube:v', 'depression', 0.1, 'test')`,
+      );
+      expect(await ids({ classes: ["prostate_cancer", "depression"] })).toEqual(
+        ["youtube:v"],
+      );
+      expect(await ids({ classes: ["gout"] })).toEqual([]);
+
       const answering = await worker(async ({ mode, offsets, texts }, path) =>
         path === "/health"
           ? undefined
@@ -381,6 +390,27 @@ describe.skipIf(!testDatabaseUrl())(
             sentences: true,
           }),
         ).toHaveProperty("error");
+
+        // only youtube:v has the patient's class
+        vi.stubEnv("CLASS_FILTER", "1");
+        const [first, ...others] = journey.events;
+        const explained = (source_id: string) =>
+          explainSemantic(database.pool, "qwen", {
+            request: {
+              algorithm: "ai_summary",
+              journey: {
+                ...journey,
+                events: [
+                  { ...first, parameters: { icd_code: "C61" } },
+                  ...others,
+                ],
+              },
+            },
+            source_id,
+            sentences: true,
+          });
+        expect(await explained("youtube:v")).toHaveProperty("passages");
+        expect(await explained("pubmed:a")).toHaveProperty("error");
       } finally {
         vi.unstubAllEnvs();
         await answering.close();

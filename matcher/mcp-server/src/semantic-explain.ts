@@ -1,6 +1,8 @@
 import {
   createSemanticExplanation,
+  readClassFilter,
   type SemanticProgress,
+  searchedClasses,
 } from "@matcher/approaches";
 import type { JourneyEvent } from "@matcher/core";
 import type { Queryable } from "@matcher/db";
@@ -80,6 +82,10 @@ export async function explainSemantic(
     variant = journeyState({ ...request.journey, events });
   }
   try {
+    // the documents the match searched, also for an edited journey
+    const classes = readClassFilter()
+      ? await searchedClasses(db, { ...state, graph: request.graph })
+      : {};
     return await createSemanticExplanation(
       db,
       parseModel(model),
@@ -91,6 +97,7 @@ export async function explainSemantic(
         contentTypes: request.content_types,
         publishedFrom: request.published_from,
         publishedTo: request.published_to,
+        ...classes,
       },
       variant,
       experiment,

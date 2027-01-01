@@ -154,3 +154,51 @@ test("refuses an unknown name and lists the known ones", () => {
     "Unknown approach bm25; choose from keyword, ai_summary, graph",
   );
 });
+
+test("names the variants of a run with CLASS_FILTER, whose matchers search only the patient's classes", async () => {
+  const query = vi.fn(async (text: string, _values?: unknown[]) => ({
+    rows: text.includes("unnest($1::text[]) AS class")
+      ? [{ class: "prostate_cancer" }]
+      : [],
+  }));
+  const variants = (classFilter: boolean) =>
+    createVariants(
+      { db: { query } as never, downloader: {} as never },
+      ["qwen"],
+      "",
+      undefined,
+      classFilter,
+    );
+  const names = variants(false).variants.map(({ name }) => name);
+  const filtered = variants(true);
+  expect(filtered.variants.map(({ name }) => name)).toEqual(
+    names.map((name) => `${name}-classes`),
+  );
+
+  const state = {
+    focus: {
+      id: "e1",
+      type: "diagnosis",
+      label: "Prostatakarzinom",
+      date: "2024-01-01",
+    },
+    context: [],
+  };
+  const search = async (classFilter: boolean) => {
+    query.mockClear();
+    const [matchers] = variants(classFilter).sets;
+    await matchers
+      .find(({ name }) => name === "graph_keyword")
+      ?.matcher.match(state, { limit: 10 });
+    return query.mock.calls
+      .filter(([text]) => text.includes("d.expires_at IS NULL"))
+      .map(([, values]) =>
+        values?.some(
+          (value) => JSON.stringify(value) === '["prostate_cancer"]',
+        ),
+      );
+  };
+  // keyword on metadata and on full texts, and graph
+  expect(await search(true)).toEqual([true, true, true]);
+  expect(await search(false)).toEqual([false, false, false]);
+});

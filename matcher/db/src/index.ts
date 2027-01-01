@@ -2,6 +2,7 @@ export {
   createDocumentStore,
   type DocumentRow,
   type DocumentStore,
+  inClasses,
   metadataText,
   publishedBetween,
   publishedDate,

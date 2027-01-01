@@ -38,6 +38,8 @@ export interface MatchOptions {
   limit: number;
   /** `content_type` values to keep; all if left out. */
   contentTypes?: readonly string[];
+  /** Classes of `document_classes`; keeps the documents that have at least one. All if left out. */
+  classes?: readonly string[];
   /** Inclusive ISO dates; either one drops undated documents. */
   publishedFrom?: string;
   publishedTo?: string;

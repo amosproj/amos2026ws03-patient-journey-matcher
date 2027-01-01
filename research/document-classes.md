@@ -6,7 +6,7 @@ Can a decision model sort every stored document into the disease areas we crawl,
 
 ## Question and success criteria
 
-The classes are the topic files in `crawler/topics/`: 116 diseases and 18 fields such as "Cardiology in general". A document gets every class it is about; it is not removed. The classes are meant to narrow the matcher's search to the documents of a patient's diseases, in a follow-up issue.
+The classes are the topic files in `crawler/topics/`: 116 diseases and 18 fields such as "Cardiology in general". A document gets every class it is about; it is not removed. The classes can narrow the matcher's search to the documents of a patient's diseases ([class filter](class-filter.md)).
 
 We judged the models against these bars:
 
@@ -88,7 +88,7 @@ The option does not change the PubMed results of any model by more than a point.
 ## Classification job and routing
 
 - **Job:** [`crawler classify`](../crawler/src/crawler/classify.py) (`make classify`) asks the model about every document that has no classes from the current classifier, 16 at a time, and stores the classes it keeps in `document_classes` ([storage](../Documentation/design/storage.md#document-classes)). On the VM a timer runs it every morning at 06:20 UTC after the crawls; Kev-9B runs on the GPU VM as the service `matcher-classifier` ([deployment](../Documentation/build-deploy/deployment.md#the-gpu-vm)). The first run classifies the whole table, about 19 to 20 hours.
-- **Routing:** a document belongs to the scope of every class it keeps, so a paper on diabetes and kidney disease is in both. `SELECT document_id FROM document_classes WHERE class = 'lung_cancer'` gives the documents of a class. The classes of a patient's diagnoses and the narrowing of the matcher's search to their documents are a follow-up; the matcher does not read the classes yet.
+- **Routing:** a document belongs to the scope of every class it keeps, so a paper on diabetes and kidney disease is in both. `SELECT document_id FROM document_classes WHERE class = 'lung_cancer'` gives the documents of a class. The [class filter](class-filter.md) searches only the documents of the classes of a patient's diagnoses.
 - **No disease:** `none` is kept like any other class. It often comes as a low class next to diseases: on 77 of the 300 PubMed papers, none of them with `none` first. A document is about no disease only when `none` is its most likely class.
 - **Same question as the study:** the job builds the same request as [`classify.py`](document-classes/classify.py) for all 400 documents of both samples, byte for byte. Run end to end on them, with the 400 documents in a database and Kev installed as `deploy/gpu-setup.sh` installs it, it gives the numbers above again: 97.7% first class right, 93.2% of the right classes kept with 4.84 classes per paper, and a right class for every disease document from the other sources, at 10.9 documents per second.
 

@@ -59,7 +59,7 @@ Only what the code uses today. Versions are pinned in `crawler/uv.lock`, `matche
 3. **Transcribe.** The transcription job turns podcast audio without a transcript into text for the indexes. It runs offline with Whisper, on idle processor time or on the GPU VM, and the indexer never waits for it.
 4. **Match.** A client calls `match_journey` and names an approach or a combination with `algorithm`; the latest event is the focus, older events are context. Where summaries are switched on, a model service writes a summary for each result whose abstract is long or missing; the database keeps it for later requests. An optional bonus of keyword and graph for sources on recent events is off by default ([event recency](keyword-matching.md)).
 5. **Fetch.** `get_source` returns the links to a source's files at its origin; the client downloads them itself.
-6. **Classify.** A nightly job stores the disease classes of each document; the matcher does not use them yet.
+6. **Classify.** A nightly job stores the disease classes of each document; with `CLASS_FILTER=1` the matcher searches only [the classes of the patient](storage.md#document-classes).
 
 | `algorithm` | Ranks by | Needs |
 |---|---|---|

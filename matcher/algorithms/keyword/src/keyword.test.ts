@@ -963,6 +963,42 @@ describe.skipIf(!databaseUrl)("with PostgreSQL", () => {
     ).toMatchObject([{ documentId: "youtube:a", score: 1 }]);
   });
 
+  test("filters by class: a document with several counts once, one without classes drops out", async () => {
+    await insert("pubmed:1", "Prostate cancer");
+    await insert("pubmed:2", "Prostate cancer screening");
+    await insert("pubmed:3", "Prostate cancer treatment");
+    await insert("youtube:a", "Prostate cancer explained", {
+      content_type: "video",
+      expires_at: FAR_AHEAD,
+    });
+    await pool.query(
+      `INSERT INTO document_classes (document_id, class, probability, classifier)
+       VALUES ('pubmed:1', 'prostate_cancer', 0.9, 'test'), ('pubmed:1', 'depression', 0.1, 'test'),
+              ('pubmed:2', 'depression', 1, 'test'), ('youtube:a', 'prostate_cancer', 1, 'test')`,
+    );
+    await indexMetadata(pool);
+    const matcher = createKeywordMatcher(pool);
+    const ids = async (options: Omit<MatchOptions, "limit">) =>
+      (
+        await matcher.match(
+          { focus: event("Prostata"), context: [] },
+          { limit: 10, ...options },
+        )
+      )
+        .map((hit) => hit.documentId)
+        .sort();
+
+    expect(await ids({ classes: ["prostate_cancer", "depression"] })).toEqual([
+      "pubmed:1",
+      "pubmed:2",
+      "youtube:a",
+    ]);
+    expect(
+      await ids({ classes: ["prostate_cancer"], contentTypes: ["video"] }),
+    ).toEqual(["youtube:a"]);
+    expect(await ids({})).toHaveLength(4);
+  });
+
   test("traces its settings, terms, rankings and candidates", async () => {
     await insert("pubmed:1", "Prostate cancer care", {
       full_text: ["https://example.org/1.xml"],

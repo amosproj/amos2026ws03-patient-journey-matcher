@@ -5,6 +5,7 @@ import type { Downloader } from "@matcher/download";
 import { createGraphApproach } from "@matcher/graph";
 import { createKeywordApproach } from "@matcher/keyword";
 import { parseModel, parseRerankModel } from "@matcher/models";
+import { createClassMatcher, readClassFilter } from "./classes.ts";
 import { createRerankedMatcher } from "./rerank.ts";
 
 // for the explain commands of the MCP server
@@ -13,6 +14,7 @@ export {
   type SemanticProgress,
 } from "@matcher/ai-summary";
 export { keywordTermEvidence } from "@matcher/keyword";
+export { readClassFilter, searchedClasses } from "./classes.ts";
 
 /** What the approaches need from the process that runs them. */
 export interface Dependencies {
@@ -25,11 +27,14 @@ export interface Dependencies {
  * Every matching approach, in the order the indexer job runs them. The MCP server and the
  * indexer job know the approaches only through this list: a new approach (AI summary #9,
  * graph #10) is one more entry here. `semanticModel` is the encoder of the AI summary approach,
- * SEMANTIC_MODEL by default; without one that approach is left out.
+ * SEMANTIC_MODEL by default; without one that approach is left out. With `classFilter`,
+ * CLASS_FILTER by default, they search only the documents of the patient's classes, and so do the
+ * fusions made of them.
  */
 export function createApproaches(
   dependencies: Dependencies,
   semanticModel = process.env.SEMANTIC_MODEL,
+  classFilter = readClassFilter(),
 ): Approach[] {
   const approaches = [
     createKeywordApproach(dependencies),
@@ -46,6 +51,11 @@ export function createApproaches(
       }),
     );
   }
+  if (classFilter)
+    return approaches.map((approach) => ({
+      ...approach,
+      matcher: createClassMatcher(dependencies.db, approach.matcher),
+    }));
   return approaches;
 }
 
@@ -78,7 +88,8 @@ export const TUNED_VARIANTS: readonly TunedVariant[] = [
  * named `<matcher>-<encoder>`. A tuned variant gets a set of its own, in which its algorithm
  * passes the tuning to the matcher; the fusions keep the defaults. A variant calls `algorithm`
  * on the matchers `sets[set]`. The encoders are SEMANTIC_MODELS by default, or SEMANTIC_MODEL
- * alone; the reranker is RERANK_MODEL.
+ * alone; the reranker is RERANK_MODEL. With `classFilter`, every variant uses it and is named
+ * `<variant>-classes`.
  */
 export function createVariants(
   dependencies: Dependencies,
@@ -92,9 +103,10 @@ export function createVariants(
     .filter(Boolean),
   reranker = process.env.RERANK_MODEL,
   tuned: readonly TunedVariant[] = TUNED_VARIANTS,
+  classFilter = readClassFilter(),
 ) {
   const matchers = (encoder: string): Matcher[] => {
-    const approaches = createApproaches(dependencies, encoder);
+    const approaches = createApproaches(dependencies, encoder, classFilter);
     return [
       ...approaches,
       ...createFusions(approaches, dependencies.db, reranker),
@@ -134,7 +146,12 @@ export function createVariants(
     ]);
     variants.push({ name, algorithm, set: sets.length - 1 });
   }
-  return { sets, variants };
+  return {
+    sets,
+    variants: classFilter
+      ? variants.map((each) => ({ ...each, name: `${each.name}-classes` }))
+      : variants,
+  };
 }
 
 /**

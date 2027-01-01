@@ -234,6 +234,23 @@ export function publishedBetween(from: number, to: number): string {
     AND ($${to}::date IS NULL OR d.published_at <= $${to}::date)`;
 }
 
+/**
+ * SQL for `d` with at least one of `classes` (`document_classes`), the array in the parameter
+ * with this number; without `classes`, that is null, every document. No `IS NULL OR EXISTS`:
+ * PostgreSQL then checks the classes of every document instead of starting from theirs, which
+ * made the AI summary search ten times slower.
+ */
+export function inClasses(
+  parameter: number,
+  classes: readonly string[] | undefined,
+): string {
+  return classes
+    ? `EXISTS (
+    SELECT FROM public.document_classes AS c
+    WHERE c.document_id = d.id AND c.class = ANY ($${parameter}::text[]))`
+    : `$${parameter}::text[] IS NULL`;
+}
+
 /** `published_at` at its precision, as the MCP results show it: `2026`, `2026-09` or `2026-09-13`. */
 export function publishedDate(
   document: Pick<DocumentRow, "published_at" | "published_precision">,
