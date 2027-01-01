@@ -112,10 +112,28 @@ test("without a cue, or without the name in the sentence, there is no status", (
   ).toBeUndefined();
 });
 
+test.each([
+  ["No evidence of recurrent prostate cancer.", undefined],
+  ["Kein Hinweis auf Progress des Prostatakarzinoms.", undefined],
+  ["Prostatakarzinom, Rezidiv ausgeschlossen.", undefined],
+  ["Kein Hinweis auf ein Prostatakarzinom.", "negated"],
+  ["Prostatakarzinom ausgeschlossen.", "negated"],
+])("ruling out a relapse does not rule out the disease: %s", (text, status) => {
+  const names = [...PROSTATE_CANCER, "Prostatakarzinoms"];
+  expect(statusFromText(text, names)?.status).toBe(status);
+});
+
+test("a relapse or metastases themselves can be ruled out", () => {
+  const text = "No evidence of progression or bone metastases.";
+  expect(statusFromText(text, ["bone metastases"])?.status).toBe("negated");
+});
+
 test("node attributes: only known values", () => {
   expect(statusFromAttribute("active")).toBe("asserted");
   expect(statusFromAttribute("Active")).toBe("asserted");
   expect(statusFromAttribute("confirmed")).toBe("asserted");
+  for (const value of ["ruled_out", "ausgeschlossen", "refuted"])
+    expect(statusFromAttribute(value)).toBe("negated");
   expect(statusFromAttribute("resolved")).toBeUndefined();
   expect(statusFromAttribute(null)).toBeUndefined();
 });

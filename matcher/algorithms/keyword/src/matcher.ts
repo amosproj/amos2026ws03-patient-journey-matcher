@@ -52,12 +52,14 @@ const SETTINGS = {
 };
 type Setting = keyof typeof SETTINGS;
 
+// The classes as a subquery of their own, so that PostgreSQL cannot start from the documents of a
+// class and score each of their full texts outside the BM25 index.
 const filters = (
   classes: MatchOptions["classes"],
 ) => `(d.expires_at IS NULL OR d.expires_at > now())
   AND ($2::text[] IS NULL OR d.content_type = ANY ($2::text[]))
   AND ${publishedBetween(3, 4)}
-  AND ${inClasses(5, classes)}`;
+  AND ${classes ? `(SELECT ${inClasses(5, classes)})` : inClasses(5, classes)}`;
 const METADATA_BM25 = metadataDistance("$1");
 const FULL_TEXT_BM25 = fullTextDistance("$1");
 // `candidates`: whole number checked by `settings`; `scored`: trace only, ~2 ms per full text

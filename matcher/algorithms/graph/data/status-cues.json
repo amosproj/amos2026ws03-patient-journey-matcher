@@ -22,6 +22,8 @@
     "suspected": "suspected",
     "ruled out": "negated",
     "excluded": "negated",
+    "ausgeschlossen": "negated",
+    "refuted": "negated",
     "planned": "planned",
     "confirmed": "asserted"
   },

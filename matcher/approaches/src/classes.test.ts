@@ -1,7 +1,8 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import type { JourneyEvent, Matcher, MatchOptions } from "@matcher/core";
 import { createTestDatabase, testDatabaseUrl } from "@matcher/db/testing";
 import { describe, expect, test, vi } from "vitest";
+import classDiagnoses from "../data/class-diagnoses.json" with { type: "json" };
 import {
   createClassMatcher,
   patientClasses,
@@ -37,7 +38,21 @@ test.each([
   ["Bench-HIV-New-Diagnosis", ["hiv"]],
   ["Bench-Asthma-Biologic", ["asthma"]],
   // codes in parentheses, beside other diagnoses
-  ["Stroke", ["atrial_fibrillation", "epilepsy", "hypertension", "stroke"]],
+  [
+    "Stroke",
+    [
+      "atrial_fibrillation",
+      "epilepsy",
+      "hypercholesterolemia",
+      "hypertension",
+      "stroke",
+    ],
+  ],
+  // secondary diagnoses in text only
+  [
+    "Holdout-Colorectal",
+    ["colorectal_cancer", "hypertension", "type2_diabetes"],
+  ],
   // diagnoses in text only, without a code
   ["Patient-1", ["prostate_cancer"]],
   ["Crohn", ["inflammatory_bowel_disease"]],
@@ -376,6 +391,7 @@ test("keeps the confirmed side beside the excluded one", () => {
 test.each([
   { icd_certainty: "a" },
   { icd_certainty: "ausgeschlossen" },
+  { icd_certainty: "ruled_out" },
   { diagnosis_status: "ausgeschlossen" },
   { diagnosis_status: "refuted" },
 ])("reads %o as excluded", (parameters) => {
@@ -443,6 +459,123 @@ test("the code of a field on what was excluded ends an earlier one, not a relati
     "hypertension",
     "prostate_cancer",
   ]);
+});
+
+test.each([
+  ["Kein Hinweis auf Progress des Lungenkarzinoms", "C34.1", "lung_cancer"],
+  ["No evidence of recurrent breast cancer", "C50.4", "breast_cancer"],
+  ["Mammakarzinom, Rezidiv ausgeschlossen", "C50.4", "breast_cancer"],
+  [
+    "Kein Anhalt für einen Schub des Morbus Crohn",
+    "K50.9",
+    "inflammatory_bowel_disease",
+  ],
+])("a good follow-up keeps the disease: %s", (label, icd_code, name) => {
+  const earlier = { ...event("Befund", { icd_code }), date: "2025-01-01" };
+  for (const parameters of [{ icd_code }, {}])
+    expect(
+      patientClasses({ focus: event(label, parameters), context: [earlier] }),
+    ).toEqual([name]);
+});
+
+test.each<[string, JourneyEvent["parameters"], string[]]>([
+  [
+    "a list",
+    { comorbidities: ["Arterielle Hypertonie", "Epilepsie"] },
+    ["epilepsy", "hypertension"],
+  ],
+  [
+    "those not negated",
+    { secondary_diagnoses: "Arterielle Hypertonie, keine Epilepsie" },
+    ["hypertension"],
+  ],
+  [
+    "none of a relative",
+    { secondary_diagnoses: "Vater mit Prostatakarzinom" },
+    [],
+  ],
+  ["none of a relative's field", { family_conditions: "Epilepsie" }, []],
+  ["no differential diagnoses", { differential_diagnoses: ["Epilepsie"] }, []],
+  ["no metastases as a cancer", { secondary_diagnoses: "Lebermetastasen" }, []],
+  [
+    "none whose code is excluded",
+    { secondary_diagnoses: ["Mammakarzinom C50.4 A"] },
+    [],
+  ],
+])("reads secondary diagnoses by name: %s", (_, parameters, classes) => {
+  expect(classesOfEvent("Befund", parameters)).toEqual(classes);
+});
+
+test.each<[string, JourneyEvent["parameters"]]>([
+  ["Epilepsie ausgeschlossen", {}],
+  ["Befund", { icd_code: "G40 A" }],
+  ["Befund", { comorbidities: "Keine Epilepsie" }],
+])("a later %s %o ends a secondary diagnosis", (label, parameters) => {
+  const earlier = {
+    ...event("Aufnahme", { comorbidities: "Epilepsie, Hypertonie" }),
+    date: "2025-01-01",
+  };
+  const exclusion = event(label, parameters);
+  expect(patientClasses({ focus: exclusion, context: [earlier] })).toEqual([
+    "hypertension",
+  ]);
+  // and counts again when it is recorded after that
+  const again = {
+    ...event("Kontrolle", { comorbidities: "Epilepsie" }),
+    date: "2026-02-01",
+  };
+  expect(
+    patientClasses({ focus: again, context: [earlier, exclusion] }),
+  ).toEqual(["epilepsy", "hypertension"]);
+});
+
+test.each<[string, JourneyEvent["parameters"]]>([
+  ["Diabetes mellitus Typ 2", {}],
+  ["Aufnahme", { comorbidities: "Diabetes mellitus Typ 2" }],
+])(
+  "ruling out one form in another event keeps the disease: %s %o",
+  (label, parameters) => {
+    const earlier = {
+      ...event(label, parameters),
+      type: "diagnosis",
+      date: "2025-01-01",
+    };
+    const classes = (exclusion: JourneyEvent["parameters"]) =>
+      patientClasses({
+        focus: event("Befund", exclusion),
+        context: [earlier],
+      });
+    for (const form of [
+      { icd_code: "E11.20 A" },
+      { icd_code: "E11.20", icd_certainty: "A" },
+      { icd_codes: ["E11.20 A", "R52 G"] },
+    ])
+      expect(classes(form)).toEqual(["type2_diabetes"]);
+    expect(classes({ icd_code: "E11 A" })).toEqual([]);
+  },
+);
+
+test.each([
+  ["E14.90", ["type1_diabetes", "type2_diabetes"]],
+  ["I15.0", ["hypertension"]],
+  ["K29.5", ["peptic_ulcer_disease"]],
+  ["K30", ["peptic_ulcer_disease"]],
+  ["M48.06", ["low_back_pain"]],
+  ["M54.3", ["low_back_pain"]],
+  ["N87.1", ["cervical_cancer"]],
+  ["K22.7", ["gerd"]],
+  ["E79.0", ["gout"]],
+])("knows the code %s", (icd_code, classes) => {
+  expect(classesOfEvent("Befund", { icd_code })).toEqual(classes);
+});
+
+test("has the diagnoses of every disease with a topic file", () => {
+  const topics = readdirSync(
+    new URL("../../../crawler/topics", import.meta.url),
+  )
+    .filter((file) => file.endsWith(".yaml") && !file.startsWith("general_"))
+    .map((file) => file.slice(0, -".yaml".length));
+  expect(Object.keys(classDiagnoses).sort()).toEqual(topics.sort());
 });
 
 test("keeps atrial fibrillation out of the arrhythmias other than it", () => {

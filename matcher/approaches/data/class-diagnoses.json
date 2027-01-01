@@ -45,7 +45,10 @@
     "icd": "L03",
     "mesh": "D002481 D004886 D007169 D018461 D019115"
   },
-  "cervical_cancer": { "icd": "C53 D06", "mesh": "D000081483 D002578 D002583" },
+  "cervical_cancer": {
+    "icd": "C53 D06 N87",
+    "mesh": "D000081483 D002578 D002583"
+  },
   "chronic_kidney_disease": {
     "icd": "N08.3 N18",
     "mesh": "D003928 D007690 D051436"
@@ -73,10 +76,10 @@
   "fibromyalgia": { "icd": "M79.7", "mesh": "D005356" },
   "gallstone_disease": { "icd": "K80 K81", "mesh": "D002769 D005705 D057792" },
   "gastroesophageal_cancer": { "icd": "C15 C16", "mesh": "D004938 D013274" },
-  "gerd": { "icd": "K21", "mesh": "D001471 D004942 D005764 D006356" },
+  "gerd": { "icd": "K21 K22.7", "mesh": "D001471 D004942 D005764 D006356" },
   "gestational_diabetes": { "icd": "O24.4", "mesh": "D016640" },
   "glaucoma": { "icd": "H40 H42", "mesh": "D009798 D017889" },
-  "gout": { "icd": "M10", "mesh": "D006073 D033461" },
+  "gout": { "icd": "E79.0 M10", "mesh": "D006073 D033461" },
   "head_and_neck_cancer": {
     "icd": "C00 C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11 C12 C13 C14 C30 C31 C32",
     "mesh": "D006258 D009914"
@@ -99,7 +102,7 @@
   },
   "hiv": { "icd": "B20 B21 B22 B23 B24 O98.7 Z21", "mesh": "D015658" },
   "hypercholesterolemia": { "icd": "E78", "mesh": "D050171" },
-  "hypertension": { "icd": "I10 I11 I12 I13", "mesh": "D006973" },
+  "hypertension": { "icd": "I10 I11 I12 I13 I15", "mesh": "D006973" },
   "infertility": { "icd": "N46 N97", "mesh": "D000026 D007246" },
   "inflammatory_bowel_disease": { "icd": "K50 K51", "mesh": "D015212 D019449" },
   "influenza": { "icd": "J09 J10 J11", "mesh": "D007251" },
@@ -114,7 +117,7 @@
     "mesh": "D006501 D006530 D006975 D008103 D008108 D020065 D065290"
   },
   "low_back_pain": {
-    "icd": "M51 M54.4 M54.5",
+    "icd": "M48.0 M51 M54.3 M54.4 M54.5",
     "mesh": "D000077684 D007405 D012585 D013130 D017116 D055111"
   },
   "lung_cancer": { "icd": "C33 C34", "mesh": "D008175" },
@@ -148,7 +151,7 @@
   },
   "parkinsons_disease": { "icd": "G20", "mesh": "D018476 D020734" },
   "peptic_ulcer_disease": {
-    "icd": "K25 K26 K27 K28",
+    "icd": "K25 K26 K27 K28 K29 K30",
     "mesh": "D004415 D005756 D010437 D016481"
   },
   "peripheral_artery_disease": { "icd": "I70.2 I73.9", "mesh": "D016491" },
@@ -196,10 +199,13 @@
   "traumatic_brain_injury": { "icd": "S06", "mesh": "D006259" },
   "tuberculosis": { "icd": "A15 A16 A17 A18 A19", "mesh": "D014376" },
   "type1_diabetes": {
-    "icd": "E10",
+    "icd": "E10 E14",
     "mesh": "D000071698 D003922 D003929 D003930 D016883"
   },
-  "type2_diabetes": { "icd": "E11", "mesh": "D003924 D003929 D003930 D011236" },
+  "type2_diabetes": {
+    "icd": "E11 E14",
+    "mesh": "D003924 D003929 D003930 D011236"
+  },
   "urinary_incontinence": {
     "icd": "N39.3 N39.4 R32",
     "mesh": "D004775 D014549 D053201"

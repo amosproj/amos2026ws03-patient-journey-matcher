@@ -1,9 +1,14 @@
 import type { JourneyEvent, JourneyState } from "@matcher/core";
 import {
   coversSide,
+  type DatedCode,
   eventCodes,
   graphCodes,
+  includesDisease,
+  namedDiagnoses,
   rulesOut,
+  rulesOutForm,
+  secondaryDiagnoses,
   withCodeStatus,
 } from "./codes.ts";
 import { readGraph } from "./graph-reader.ts";
@@ -520,12 +525,14 @@ export function patientDiagnoses(state: JourneyState): {
   const focus = withCodeStatus(state.focus);
   const context = state.context.map(withCodeStatus);
   // The reader takes a planned diagnosis as ruled out, which would end an earlier one.
-  const isPlanned = ({ parameters }: JourneyEvent) =>
-    statusFromAttribute(parameters?.diagnosis_status) === "planned";
+  // It also takes a ruled out form (E11.20 A) as its whole disease: the codes decide on that.
+  const isSkipped = (event: JourneyEvent) =>
+    statusFromAttribute(event.parameters?.diagnosis_status) === "planned" ||
+    rulesOutForm(event);
   const reading = startReading(
     {
       ...state,
-      focus: isPlanned(focus) ? { ...focus, label: "", parameters: {} } : focus,
+      focus: isSkipped(focus) ? { ...focus, label: "", parameters: {} } : focus,
       context,
     },
     DEFAULT_WEIGHTS,
@@ -534,11 +541,17 @@ export function patientDiagnoses(state: JourneyState): {
   if (state.graph) readGraph(state.graph, reading);
   else
     readTimeline(
-      context.filter((event) => !isPlanned(event)),
+      context.filter((event) => !isSkipped(event)),
       reading,
     );
   const { concepts } = buildQuery(reading, state.graph !== undefined);
-  const recorded = state.graph ? [] : [focus, ...context].flatMap(eventCodes);
+  const events = state.graph ? [] : [focus, ...context];
+  const recorded = events.flatMap(eventCodes);
+  const secondary = events.flatMap(secondaryDiagnoses);
+  const named = [
+    ...events.flatMap(namedDiagnoses),
+    ...secondary.filter((it) => !it.ruledOut),
+  ];
   const codes = state.graph
     ? graphCodes(state.graph, reading)
     : recorded.filter((it) => !it.ruledOut);
@@ -561,17 +574,47 @@ export function patientDiagnoses(state: JourneyState): {
   ) =>
     it.date > date ||
     (it.date === date && it.refs.some((other) => other !== ref));
-  return {
-    ids: concepts
+  // A ruled out form does not end a disease that another event names without the code of it.
+  const keepsDisease = (out: DatedCode, id: string) =>
+    out.code.includes(".") &&
+    named.some(
+      (it) =>
+        it.id === id &&
+        it.ref !== out.ref &&
+        !recorded.some(
+          ({ ref, code }) => ref === it.ref && code.startsWith(out.code),
+        ),
+    );
+  const endedByCode = (id: string, date: string) =>
+    ruledOutCodes.some(
+      (it) =>
+        it.date >= date &&
+        resolveIcd(it.code)?.id === id &&
+        !keepsDisease(it, id),
+    );
+  const ids = [
+    ...concepts
       .flatMap(({ role, ids }) => (role === "diagnosis" ? ids.slice(0, 1) : []))
+      .filter((id) => !endedByCode(id, reading.diagnosisDates.get(id) ?? "")),
+    ...secondary
       .filter(
-        (id) =>
-          !ruledOutCodes.some(
-            (it) =>
-              it.date >= (reading.diagnosisDates.get(id) ?? "") &&
-              resolveIcd(it.code)?.id === id,
+        (it) =>
+          !it.ruledOut &&
+          !endedByCode(it.id, it.date) &&
+          !ruledOut.some(
+            (out) => ends(out, it) && includesDisease(out.id, it.id),
+          ) &&
+          !secondary.some(
+            (out) =>
+              out.ruledOut &&
+              ends({ ...out, refs: [out.ref] }, it) &&
+              includesDisease(out.id, it.id),
           ),
-      ),
+      )
+      .map(({ id }) => id),
+  ];
+  return {
+    ids: [...new Set(ids)],
     codes: codes
       .filter(
         ({ code, side, date, ref }) =>

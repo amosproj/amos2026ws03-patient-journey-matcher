@@ -422,8 +422,14 @@ async function copy(target) {
       // As the source has the papers, with a retry that is due: the graph indexer would ask
       // PubTator3 for those again and could get other annotations than were graded.
       ["graph.documents", `document_id = ANY($1) AND ${current}`],
-      ["document_classes", "document_id = ANY($1)"],
     ];
+    // A snapshot from before the classes has no table of them.
+    const { rows: classes } = await db.query(
+      "SELECT to_regclass('public.document_classes') IS NOT NULL AS exists",
+    );
+    if (classes[0].exists)
+      tables.push(["document_classes", "document_id = ANY($1)"]);
+    else console.log("document_classes: not in the source");
     // The embeddings of every encoder of models.json that the source has an index of, so that
     // only documents without one are encoded again; the table as its indexer creates it.
     const { configuration } = await source("models/src/encoder.ts");

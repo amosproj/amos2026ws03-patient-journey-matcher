@@ -148,6 +148,10 @@ function clauses(text: string): string[][] {
   return result.filter((clause) => clause.length > 0);
 }
 
+// "Kein Hinweis auf Progress des Lungenkarzinoms" rules out the progress, not the carcinoma.
+const COURSE =
+  /rezidiv|recurren|relaps|progress|progred|metasta|schub|exa[cz]erb|de[ck]ompens|resttumor|residual|flare/;
+
 type Span = { start: number; end: number };
 
 function occurrences(
@@ -169,7 +173,7 @@ function occurrences(
  * counts when it ends at most its window of words before the name, a `post` cue when it starts
  * at most its window after it (`window` and `postWindow` of the file, unless the cue sets
  * one). A name that is not in the text gets no status: a cue is never applied to a whole
- * sentence.
+ * sentence. Nor is a negation that reaches the name only past a word for its course (`COURSE`).
  */
 export function statusFromText(
   text: string,
@@ -218,11 +222,15 @@ export function statusFromText(
         continue;
       const near = effective.flatMap((match) => {
         if (match.start < name.end && name.start < match.end) return [];
-        const distance =
+        const [from, to] =
           match.cue.position === "pre"
-            ? name.start - match.end
-            : match.start - name.end;
-        return distance < 0 || distance > match.cue.window
+            ? [match.end, name.start]
+            : [name.end, match.start];
+        const distance = to - from;
+        if (distance < 0 || distance > match.cue.window) return [];
+        return match.cue.status === "negated" &&
+          COURSE.test(clause.slice(from, to).join(" ")) &&
+          !COURSE.test(clause.slice(name.start, name.end).join(" "))
           ? []
           : [{ distance, length: match.end - match.start, cue: match.cue }];
       });

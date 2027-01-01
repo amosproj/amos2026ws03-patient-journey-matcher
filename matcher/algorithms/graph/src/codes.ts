@@ -1,7 +1,7 @@
 import type { JourneyEvent, JourneyState } from "@matcher/core";
 import { normalizeName } from "@matcher/terminology";
 import { parseDay } from "./patient.ts";
-import { latest, type Reading } from "./reading.ts";
+import { diagnosisRole, latest, type Reading } from "./reading.ts";
 import { conceptOf, defaultTerminology, resolveIcd } from "./resolve.ts";
 import {
   diseaseMentions,
@@ -49,10 +49,10 @@ const RELATIVES =
 const EXCLUDED_FIELD = /exclu/i;
 const isPatients = (name: string) =>
   !RELATIVES.test(name) && !EXCLUDED_FIELD.test(name);
-/** `icd_certainty` and `diagnosis_status` of a ruled out diagnosis, beside the known statuses. */
-const EXCLUDED = /^\s*(?:a|ausgeschlossen|excluded|refuted)\s*$/i;
+/** `icd_certainty` and `diagnosis_status` of a ruled out diagnosis. */
 const isExcluded = (value: unknown) =>
-  typeof value === "string" && EXCLUDED.test(value);
+  typeof value === "string" &&
+  (/^\s*a\s*$/i.test(value) || statusFromAttribute(value) === "negated");
 
 /** A field's codes, each with whether its own sentence or its certainty rules it out. */
 function readCodes(
@@ -92,13 +92,14 @@ type Mentions = ReturnType<typeof diseaseMentions>;
 const allNegated = (mentions: Mentions) =>
   mentions.length > 0 && mentions.every(({ status }) => status === "negated");
 
+/** Whether ruling out the diagnosis `id` rules out another: it or a narrower one. */
+export const includesDisease = (id: string, other: string) =>
+  other === id || (conceptOf(id)?.narrower ?? []).includes(other);
+
 /** Whether ruling out the diagnosis `id` rules out the disease of a code: it or a wider one. */
 export function rulesOut(id: string, code: string): boolean {
   const coded = resolveIcd(code)?.id;
-  return (
-    coded !== undefined &&
-    (coded === id || (conceptOf(id)?.narrower ?? []).includes(coded))
-  );
+  return coded !== undefined && includesDisease(id, coded);
 }
 
 /** Whether ruling out one side rules out the other: not the left one if only the right one is. */
@@ -214,6 +215,68 @@ export function eventCodes(
       // a planned diagnosis is none yet, but does not end an earlier one
       .filter((it) => !(it.ruledOut && status === "planned"))
   );
+}
+
+const ownNames = ({ label, parameters }: JourneyEvent) =>
+  [label, parameters?.diagnosis]
+    .flatMap((text) =>
+      typeof text === "string" ? diseaseMentions(text, defaultTerminology) : [],
+    )
+    .filter(({ code }) => !code);
+
+/** The diseases an event of `withCodeStatus` names in its label and `diagnosis`. */
+export const namedDiagnoses = (event: JourneyEvent) =>
+  ownNames(event)
+    .filter(({ status }) => status !== "negated")
+    .map(({ concept }) => ({ id: concept.id, ref: event.id }));
+
+/** Whether an event of `withCodeStatus` rules out only a form of a disease: E11.20 A, no name. */
+export function rulesOutForm(event: JourneyEvent): boolean {
+  const { parameters = {} } = event;
+  if (statusFromAttribute(parameters.diagnosis_status) !== "negated")
+    return false;
+  const codes = Object.entries(parameters)
+    .filter(([name]) => isOwnCode(name) || name === "diagnosis")
+    .flatMap(([name, value]) => readCodes(name, value));
+  return (
+    codes.length > 0 &&
+    codes.every(({ code }) => code.includes(".")) &&
+    ownNames(event).length === 0
+  );
+}
+
+/** The diseases an event names in its fields on further diagnoses, such as `comorbidities`. */
+export function secondaryDiagnoses(
+  event: JourneyEvent,
+): { id: string; ref: string; date: string; ruledOut: boolean }[] {
+  const { label, type, date, parameters = {} } = event;
+  if (normalizeName(type) === "family history" || !patientText(label))
+    return [];
+  return Object.entries(parameters)
+    .filter(
+      ([name]) =>
+        DIAGNOSIS_FIELD.test(name) &&
+        !CODE_FIELD.test(name) &&
+        !/^diagnosis(?:_status)?$|differential/i.test(name) &&
+        isPatients(name),
+    )
+    .flatMap(([, value]) => (Array.isArray(value) ? value : [value]))
+    .flatMap((value) =>
+      typeof value === "string"
+        ? diseaseMentions(patientText(clip(value)), defaultTerminology)
+        : [],
+    )
+    .filter(
+      // liver metastases have the MeSH ID of liver cancer
+      ({ code, concept, mention }) =>
+        !code && diagnosisRole(concept, mention) === "diagnosis",
+    )
+    .map(({ concept, status }) => ({
+      id: concept.id,
+      ref: event.id,
+      date,
+      ruledOut: status === "negated",
+    }));
 }
 
 /** The codes of the nodes of a patient graph whose diagnosis holds at the cutoff. */
